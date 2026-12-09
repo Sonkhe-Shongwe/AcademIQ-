@@ -29,3 +29,9 @@
 - [continuation/validate_state.py](continuation/validate_state.py)
 
 [Changelog](../CHANGELOG.md) records history. Keep references pinned to exact historical revisions when needed.
+
+## A0 research checkpoint
+
+- [Initial discovery](research/A0_DISCOVERY_INITIAL_2026-12-09.md)
+- [Public source register](research/A0_SOURCE_REGISTER_2026-12-09.md)
+- [A0 receipt](evidence/2026-12-09-A0-initial-discovery.md)

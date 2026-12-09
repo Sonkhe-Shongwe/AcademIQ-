@@ -8,12 +8,12 @@
     "github_repository_id": "1489848071"
   },
   "checkpoint": {
-    "operation_id": "AQ-FOUNDATION-20261209",
-    "parent_sha": "5aa68ed2be9b15a6f44f6f2351b7af532d7589cd",
-    "previous_snapshot_sha": "5aa68ed2be9b15a6f44f6f2351b7af532d7589cd",
+    "operation_id": "AQ-A0-INITIAL-20261209",
+    "parent_sha": "528ae493247f189c146b4a2610c0cc7264319e2c",
+    "previous_snapshot_sha": "528ae493247f189c146b4a2610c0cc7264319e2c",
     "state": "RECONCILED",
-    "scope": "Documentation foundation; observe actual containing commit externally",
-    "receipt": "docs/evidence/2026-12-09-foundation.md"
+    "scope": "Public-source research checkpoint; no application or acceptance change; containing commit verified externally",
+    "receipt": "docs/evidence/2026-12-09-A0-initial-discovery.md"
   },
   "product": {
     "sha": null,
@@ -23,7 +23,7 @@
   "phase": {
     "id": "A0",
     "name": "Product discovery and research",
-    "status": "NOT_STARTED",
+    "status": "IN_PROGRESS",
     "acceptance": {
       "foundation_passed": 0,
       "foundation_total": 4,
@@ -32,16 +32,17 @@
     }
   },
   "task": {
-    "id": "A0.1",
-    "status": "BLOCKED",
-    "scope": "Product discovery proposed; foundation only authorized",
-    "blocker": "Await owner authorization for research; Engineering-OS runtime readiness before implementation",
-    "next_action_kind": "OWNER_SCOPE_CONFIRMATION",
-    "next_action": "Begin evidence-backed AcademIQ research when authorized; keep application implementation held",
+    "id": "A0.2",
+    "status": "READY",
+    "scope": "Continue A0 academic workflow and document-variability discovery; consolidate evidence and product opportunity",
+    "blocker": "No blocking research dependency; user workflow feedback and diverse permitted sample evidence outstanding. Engineering-OS runtime readiness before implementation.",
+    "next_action_kind": "RESEARCH",
+    "next_action": "Investigate additional public tutorial-letter variants and student workflows; refine source reconciliation, planning constraints and comparator depth before owner scope review.",
     "read": [
-      "docs/MASTER_SPECIFICATION.md",
+      "docs/research/A0_DISCOVERY_INITIAL_2026-12-09.md",
+      "docs/research/A0_SOURCE_REGISTER_2026-12-09.md",
       "docs/research/RESEARCH_REGISTER.md",
-      "docs/DEVELOPMENT_ROADMAP.md",
+      "docs/MASTER_SPECIFICATION.md",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md",
       "docs/SECURITY_PRIVACY_AND_DATA_CUSTODY.md"
     ]
@@ -54,7 +55,7 @@
     "recovery": null
   },
   "authority": {
-    "active_scope": "Repository continuation foundation only",
+    "active_scope": "A0 product discovery and public-safe research documentation only; no application implementation or A1 advance",
     "restricted_active": [],
     "consumed": [
       {
@@ -73,8 +74,8 @@
       "Unauthorized deployment/release"
     ],
     "hold": {
-      "active": true,
-      "scope": "New phase execution and application development until authorized"
+      "active": false,
+      "scope": "A0 permitted; A1 onward, implementation, installation and release remain prohibited absent separate authority"
     }
   },
   "pending_runs": [],

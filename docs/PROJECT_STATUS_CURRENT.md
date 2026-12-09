@@ -9,6 +9,6 @@
 | F-03 | Privacy and isolation design | Awaiting independent/owner acceptance |
 | F-04 | Continuation validator and migration readiness | Validator authored; runtime verification pending |
 
-Foundation: 0/4 formally accepted. Product source: not started. Product acceptance denominator not yet adopted. A0 proposed; A1–A7 not started. No application test, AI runtime, academic extraction or release credit. No overall completion percentage.
+Foundation: 0/4 formally accepted. Product source: not started. Product acceptance denominator not yet adopted. A0 active: initial public-source discovery recorded; A1–A7 not started. See [A0 research checkpoint](research/A0_DISCOVERY_INITIAL_2026-12-09.md). No formal acceptance or product credit. No application test, AI runtime, academic extraction or release credit. No overall completion percentage.
 
 See [foundation receipt](evidence/2026-12-09-foundation.md), [criteria](ACCEPTANCE_CRITERIA.md), [roadmap](DEVELOPMENT_ROADMAP.md).

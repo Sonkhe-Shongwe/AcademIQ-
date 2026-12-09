@@ -1,6 +1,6 @@
 # AcademIQ | Research register
 
-No external research completed. A0 proposed questions:
+Initial public-source discovery recorded in [A0 discovery](A0_DISCOVERY_INITIAL_2026-12-09.md) and [source register](A0_SOURCE_REGISTER_2026-12-09.md). A0 remains active; conclusions are proposals. Outstanding discovery includes user-workflow evidence, more document variants, direct comparator checks, feasibility and scope consolidation. A0 questions:
 
 1. Distance-learning student needs and academic planning workflow.
 2. Competitor capabilities, costs, privacy, limitations and opportunities.
