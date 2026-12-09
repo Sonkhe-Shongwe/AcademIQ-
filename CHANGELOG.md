@@ -59,3 +59,7 @@ Owner-authorized native v2.0.0 migration; archived original state, preserved A0-
 ## 2026-12-09 | Governance reconciliation
 
 ChatGPT leads; retire unpublished Claude route, retain original Gemini as historical reference and ChatGPT candidate as current A4.2 design. Synchronize startup, authority, reporting and documentation; P0-P10 proposed, AC/F counts unchanged. No production or new phase authorization.
+
+## 2026-12-09 | Portable continuation prompt
+
+Owner-directed alignment with the PilotODIN master continuation format. Canonical prompt is short and stable; project-specific instructions remain in AGENTS, roadmap, phase policy, live state and referenced governance. Removed redundant hardcoded phase authority from AGENTS without changing actual grants. No source, acceptance, state or phase change. Parent: 89819d1f225f4d1ee54c650f9d94fab49e374030.
