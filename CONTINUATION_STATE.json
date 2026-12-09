@@ -8,12 +8,12 @@
     "github_repository_id": "1489848071"
   },
   "checkpoint": {
-    "operation_id": "AQ-A2-3-PROFILE-20261209",
-    "parent_sha": "e2ebc729f7ee8004a639ba521ef8da4420b930b3",
-    "previous_snapshot_sha": "e2ebc729f7ee8004a639ba521ef8da4420b930b3",
+    "operation_id": "AQ-A2-3-MEMORY-20261209",
+    "parent_sha": "590053340aa384e521ba48e5af8de534b008f3a4",
+    "previous_snapshot_sha": "590053340aa384e521ba48e5af8de534b008f3a4",
     "state": "RECONCILED",
-    "scope": "Generalized reference device profile and AI feasibility shortlist; no actual target runtime tests or acceptance change",
-    "receipt": "docs/evidence/2026-12-09-A2-3-profile.md"
+    "scope": "Owner-reported constrained memory planning assumption; no new runtime measurement or acceptance change",
+    "receipt": "docs/evidence/2026-12-09-A2-3-memory-constraint.md"
   },
   "product": {
     "sha": null,
@@ -32,16 +32,16 @@
     }
   },
   "task": {
-    "id": "A2.3",
+    "id": "A2.4",
     "status": "READY",
-    "scope": "Continue A2.3 with read-only existing runtime and available-memory inventory; native reminder and local AI feasibility still pending",
-    "blocker": "Owner hardware class captured; existing runtime and available memory unknown. Native notification, packaging and model performance require authorized owner-local test route. No A3 or implementation.",
-    "next_action_kind": "TARGET_DEVICE_EVIDENCE",
-    "next_action": "Obtain read-only existing runtime inventory and available memory in ordinary Windows session; do not install or download anything. Select bounded synthetic test route based on actual installed tools and authorization; keep remaining tests unexecuted until evidence exists.",
+    "scope": "Consolidate provisional technical recommendations against the constrained reference device class, preserving unexecuted A2.3 runtime gates",
+    "blocker": "Native notification, packaged app, installed runtime, local-model performance and licence/rights still unverified. No blocking dependency for documentary synthesis; no unconditional A2 closure or A3 advance.",
+    "next_action_kind": "RESEARCH",
+    "next_action": "Prepare A2 consolidated feasibility recommendation, tradeoffs, proposed resource budgets and deferred runtime validation matrix. Use prior owner-reported headroom; do not require repeated hardware checks. Maintain R0 and privacy; no stack adoption, installation, application code or A3 advance.",
     "read": [
       "docs/research/A2_3_RESOURCE_PROFILE_AND_AI_SHORTLIST_2026-12-09.md",
       "docs/research/A2_3_TARGET_DEVICE_EVALUATION_PLAN.md",
-      "docs/evidence/2026-12-09-A2-3-profile.md",
+      "docs/evidence/2026-12-09-A2-3-memory-constraint.md",
       "docs/research/A2_INITIAL_FEASIBILITY_2026-12-09.md",
       "docs/research/A2_2_DOCUMENT_AND_SCHEDULING_PROBES_2026-12-09.md",
       "docs/ACCEPTANCE_CRITERIA.md",

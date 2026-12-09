@@ -78,3 +78,5 @@
 
 - [Reference device class and local AI shortlist](research/A2_3_RESOURCE_PROFILE_AND_AI_SHORTLIST_2026-12-09.md)
 - [Profile receipt](evidence/2026-12-09-A2-3-profile.md)
+
+- [Working-memory refinement receipt](evidence/2026-12-09-A2-3-memory-constraint.md)

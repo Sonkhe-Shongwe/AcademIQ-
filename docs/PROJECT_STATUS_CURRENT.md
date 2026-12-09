@@ -27,3 +27,7 @@ Foundation: 0/4 formally accepted. Product: 0/12 adopted check families passed; 
 ## A2.3 partial evidence
 
 [Reference hardware class and candidate AI shortlist](research/A2_3_RESOURCE_PROFILE_AND_AI_SHORTLIST_2026-12-09.md) recorded from owner-supplied read-only inventory, generalized for public custody. Native notifications, actual model performance and existing runtime discovery remain unverified. No acceptance change.
+
+## A2.3 constrained-memory refinement
+
+Owner-reported normal-session headroom is in the 1–2 GB class, not independently remeasured. Local AI is optional and resource-gated; normal operations must not depend on a resident model. A2.4 documentary consolidation next; target runtime gates remain outstanding. See [receipt](evidence/2026-12-09-A2-3-memory-constraint.md). No product acceptance change.

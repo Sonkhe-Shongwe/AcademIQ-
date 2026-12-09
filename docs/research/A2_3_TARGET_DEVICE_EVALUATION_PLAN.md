@@ -4,7 +4,7 @@ Status: read-only hardware inventory supplied; runtime/notification/model experi
 
 ## 1. Read-only owner-local profile
 
-Run in ordinary Windows PowerShell (no administrator required for typical systems), then review/redact output before sharing privately. Do not include host name, serial numbers, user names, full file paths or credentials. Store only non-identifying hardware classes/aggregate measurements in public receipts if cleared. Hardware inventory command outputs supplied by owner; original outputs retained outside public repository. Runtime inventory and available-memory measurement still pending.
+Run in ordinary Windows PowerShell (no administrator required for typical systems), then review/redact output before sharing privately. Do not include host name, serial numbers, user names, full file paths or credentials. Store only non-identifying hardware classes/aggregate measurements in public receipts if cleared. Hardware inventory command outputs supplied by owner; original outputs retained outside public repository. Owner reports constrained normal-session headroom from previous diagnostics; reuse this for planning instead of repeating the general memory inventory. Runtime inventory and instantaneous pre-test measurements remain pending only for specific future experiments.
 
 ```powershell
 Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors

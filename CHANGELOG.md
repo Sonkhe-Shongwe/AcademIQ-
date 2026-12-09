@@ -35,3 +35,7 @@ Executed synthetic structured-extraction, revision and scheduling comparisons; r
 ## 2026-12-09 | A2.3 partial hardware feasibility
 
 Recorded generalized reference device class and candidate local model sizes/resource implications. No raw inventory screenshots or paths published. Runtime, native reminder and model measurements pending.
+
+## 2026-12-09 | A2.3 constrained memory refinement
+
+Reuse established low-headroom profile, prioritize lightweight core and bounded on-demand processing, defer larger local models and repeated diagnostics. A2.4 provisional consolidation next; runtime evidence still pending.

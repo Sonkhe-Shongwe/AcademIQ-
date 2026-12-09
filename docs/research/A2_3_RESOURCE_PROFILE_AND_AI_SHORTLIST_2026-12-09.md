@@ -12,7 +12,7 @@ Date: 2026-12-09. Partial target-device checkpoint. Read-only hardware inventory
 | Graphics | Integrated Intel graphics, shared system memory expected |
 | Storage | More than 100 GB free observed at capture; not a reserved application budget |
 
-Inventory is not a performance measurement. Available RAM under ordinary concurrent workloads, installed runtime versions, supported GPU acceleration, driver details, power/thermal behavior, actual disk throughput and OS notification behavior are unverified. Intel vendor specifications support the processor-class interpretation. No private device output stored in Git.
+Inventory is not a performance measurement. The owner reports approximately 1–2 GB normally available under concurrent workloads, based on prior project diagnostics; this is a planning observation, not a fresh measurement or guaranteed application budget. Installed runtime versions, supported GPU acceleration, driver details, power/thermal behavior, actual disk throughput and OS notification behavior are unverified. Intel vendor specifications support the processor-class interpretation. No private device output stored in Git.
 
 ## 2. Implications for product design
 
@@ -24,8 +24,8 @@ Ollama official Qwen3 library reports approximate default-tag model download siz
 
 | Candidate | Approximate listed file size | Evaluation priority |
 | --- | --- | --- |
-| qwen3:0.6b | 523 MB | Small resource baseline; accuracy uncertain |
-| qwen3:1.7b | 1.4 GB | First semantic extraction candidate |
+| qwen3:0.6b | 523 MB | Only initial local-model candidate if measured headroom and quality justify it |
+| qwen3:1.7b | 1.4 GB | Defer on constrained reference device; weights alone approach reported headroom |
 | qwen3:4b | 2.5 GB | Optional higher-capability comparison only if measured headroom allows |
 | qwen3:8b | 5.2 GB | Not first-line for 8 GB system; defer unless justified by measured headroom |
 
@@ -33,7 +33,7 @@ Runtime requires memory beyond model weights: context/KV cache, inference buffer
 
 ## 4. Proposed resource and correctness gates
 
-These are proposed test conditions, not adopted thresholds or measured results. First inspect existing runtime discovery and available RAM in a normal session; if a runtime/model is not installed, do not install/download it automatically. Select a bounded permitted synthetic extraction task, capture cold/warm elapsed time, exact structured field precision/recall, source anchor correctness, invalid/ambiguous facts, review effort, memory before/during/after, processor/offload status and cancellation/recovery. Compare 0.6B and 1.7B only if available and authorized; attempt 4B only if measured headroom supports it. Run CPU baseline; do not enable experimental drivers or modify system settings as part of this checkpoint. Keep daily UI responsiveness and existing records available while inference unavailable. No remote private document processing or paid service. Model size is not the correctness measure. If local AI fails resource/quality checks, retain the deterministic/manual path and investigate other approved options. Do not reduce product scope to match a single model.
+These are proposed test conditions, not adopted thresholds or measured results. Reuse the established normal-session memory constraint for planning; do not repeat inventory just to proceed. Inspect existing runtime and measure instantaneous headroom only immediately before an authorized runtime experiment; if a runtime/model is not installed, do not install/download it automatically. Select a bounded permitted synthetic extraction task, capture cold/warm elapsed time, exact structured field precision/recall, source anchor correctness, invalid/ambiguous facts, review effort, memory before/during/after, processor/offload status and cancellation/recovery. Consider 0.6B first only if available, authorized and adequate system headroom remains. Larger models are deferred on this reference profile unless a distinct measured test condition justifies them. Do not rely on paging to make inference fit. Run CPU baseline; do not enable experimental drivers or modify system settings as part of this checkpoint. Keep daily UI responsiveness and existing records available while inference unavailable. No remote private document processing or paid service. Model size is not the correctness measure. If local AI fails resource/quality checks, retain the deterministic/manual path and investigate other approved options. Do not reduce product scope to match a single model.
 
 ## 5. Remaining platform feasibility
 
@@ -49,4 +49,8 @@ Checked 2026-12-09; live docs, approximate model tag sizes and behavior may chan
 - H04 [Ollama context length](https://docs.ollama.com/context-length): context size increases memory requirements.
 - H05 [Ollama FAQ](https://docs.ollama.com/faq): processor/offload reporting via ollama ps and configurable context. No runtime executed on reference device.
 
-Next: owner-local read-only existing runtime inventory and available-memory observation, then choose safe bounded test route. A2.3 partial; no A3 advance or product credit.
+Next: consolidate A2 feasibility recommendations using the constrained reference profile. Existing runtime inventory and native notification/local inference tests remain deferred until a specific owner-local validation route is authorized; no repeated inventory prerequisite for documentary consolidation. A2.3 partial; no A3 advance or product credit.
+
+## Resource strategy refinement
+
+Prefer lightweight shell, incremental parsing with bounded worker concurrency, durable/cancellable processing and a provider-neutral AI boundary. Normal academic management must remain usable with AI disabled. Local inference is optional and never continuously resident on the constrained reference profile; consider authorized no-additional-cost remote processing only after rights, privacy, quota, cost and applicable approvals. No mandatory remote dependency or model download. Exact memory/performance thresholds are unmeasured and not adopted. Retain closed-app reminder tests and native integration gate. See [resource receipt](../evidence/2026-12-09-A2-3-memory-constraint.md).

@@ -19,3 +19,5 @@ EV-0008: [A2 initial feasibility](2026-12-09-A2-initial-feasibility.md). Public 
 EV-0009: [A2.2 synthetic probes](2026-12-09-A2-2-probes.md). Actual JavaScript research execution and observed limitations; no product acceptance.
 
 EV-0010: [A2.3 reference profile](2026-12-09-A2-3-profile.md). Hardware inventory interpreted; target runtime tests pending; no product acceptance.
+
+EV-0011: [A2.3 memory constraint](2026-12-09-A2-3-memory-constraint.md). Owner-reported planning profile; no new benchmark or product acceptance.

@@ -32,3 +32,5 @@ Research deliverables documented and ready for owner review. The proposal separa
 ## A2.3 reference device profile
 
 [Generalized hardware class and AI shortlist](A2_3_RESOURCE_PROFILE_AND_AI_SHORTLIST_2026-12-09.md) records owner-supplied inventory and five public source groups. Actual runtime discovery, available RAM, native notification and local inference tests remain unexecuted. No stack decision or acceptance change.
+
+A2.3 resource refinement: owner-reported constrained normal-session memory; use as planning assumption, no new benchmark. Proceed to A2.4 provisional synthesis with native reminder and local AI runtime gates open.
