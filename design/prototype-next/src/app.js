@@ -40,7 +40,7 @@
     var pendingCount = store.getPendingChangeCount();
 
     document.getElementById("sidebar-programme").textContent = d.programme.title;
-    document.getElementById("sidebar-periods").textContent = "Semester 1 2026 · Full Year 2026";
+    document.getElementById("sidebar-periods").textContent = d.periods.filter(function(p){return p.status==="active";}).map(function(p){return p.label;}).join(" · ") || "No active periods";
     document.getElementById("icon-search-slot").innerHTML = ui.icon("search");
 
     var navHtml = NAV_ITEMS.map(function (item) {
@@ -277,6 +277,13 @@
         showToast(store.toggleSessionComplete(target.getAttribute("data-session-id")));
       } else if (action === "toggle-submitted") {
         showToast(store.toggleAssessmentSubmitted(target.getAttribute("data-assessment-id")));
+      } else if (action === "open-setup-editor") {
+        store.openSetupEditor(target.getAttribute("data-kind"),target.getAttribute("data-id"));
+        var field=document.querySelector("#setup-editor-form input");if(field)field.focus();
+      } else if (action === "module-lifecycle" || action === "period-lifecycle") {
+        var transition=target.getAttribute("data-transition"),id=target.getAttribute("data-id");
+        if(transition==="archive"&&!window.confirm("Archive this record? Existing history is retained."))return;
+        showToast(action==="module-lifecycle"?store.changeModuleLifecycle(id,transition):store.changePeriodLifecycle(id,transition));
       } else if (action === "open-module-editor") {
         store.openModuleEditor();
         var code=document.querySelector("#manual-module-form input[name=code]");if(code)code.focus();
@@ -342,9 +349,14 @@
 
     document.addEventListener("submit", function(e){
       var form=e.target;
-      if(!["personal-target-form","manual-module-form","task-editor-form"].includes(form.id))return;
+      if(!["personal-target-form","manual-module-form","task-editor-form","setup-editor-form"].includes(form.id))return;
       e.preventDefault();
-      if(form.id==="manual-module-form")showToast(store.createManualModule(form.elements.code.value,form.elements.title.value,form.elements.period.value));
+      if(form.id==="setup-editor-form"){
+        var kind=form.getAttribute("data-kind"),id=form.getAttribute("data-id"),values=form.elements;
+        if(kind==="period")showToast(store.savePeriod(id,values.label.value,values.start.value,values.end.value));
+        else if(kind==="module")showToast(store.saveModuleDetails(id,values.code.value,values.title.value));
+        else if(kind==="assessment")showToast(store.createManualAssessment(values.title.value,values.kind.value,values.weight.value,values.date.value,values.time.value));
+      }else if(form.id==="manual-module-form")showToast(store.createManualModule(form.elements.code.value,form.elements.title.value,form.elements.period.value));
       else if(form.id==="task-editor-form")showToast(store.saveTask(form.getAttribute("data-task-id"),form.elements.title.value,form.elements.hours.value,form.elements.priority.value,form.elements.assessment.value));
       else showToast(store.savePersonalTarget(form.getAttribute("data-assessment-id"),form.elements.date.value,form.elements.time.value));
     });

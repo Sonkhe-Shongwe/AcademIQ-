@@ -623,7 +623,7 @@
     var a = data.availability;
     a.weeklyTargetHours = round(data.schedule.reduce(function(n,day){return n+day.capacityHours;},0));
     a.plannedHours = round(data.sessions.filter(function(s){return !s.missed;}).reduce(function(n,s){return n+s.durationHours;},0));
-    a.shortfallHours = round(data.tasks.filter(function(t){return t.state==="Unscheduled";}).reduce(function(n,t){return n+Math.max(0,t.estHours-t.actualHours);},0));
+    a.shortfallHours = round(data.tasks.filter(function(t){return t.state==="Unscheduled"&&data.modules.some(function(m){return m.id===t.moduleId&&!m.archived;});}).reduce(function(n,t){return n+Math.max(0,t.estHours-t.actualHours);},0));
     a.overallocatedHours = round(Math.max(0,a.plannedHours-a.weeklyTargetHours));
     a.shortfallSummary = a.shortfallHours.toFixed(1)+"h of remaining work has no assigned study block. Daily hour caps alone do not establish a feasible time slot.";
     return a;

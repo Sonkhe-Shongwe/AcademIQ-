@@ -15,6 +15,7 @@
     moduleTab: "assessments",
     targetEditorId: null,
     moduleEditor: false,
+    setupEditor: null,
     taskEditorId: null,
     explorerMode: "map",
     explorerExpanded: false,
@@ -67,7 +68,7 @@
 
   function setView(viewId) {
     state.targetEditorId = null;
-    state.moduleEditor=false;state.taskEditorId=null;
+    state.moduleEditor=false;state.taskEditorId=null;state.setupEditor=null;
     state.view = viewId;
     notify();
   }
@@ -75,7 +76,7 @@
   function selectModule(moduleId) {
     if (!getModule(moduleId)) return;
     state.targetEditorId = null;
-    state.moduleEditor=false;state.taskEditorId=null;
+    state.moduleEditor=false;state.taskEditorId=null;state.setupEditor=null;
     state.selectedModuleId = moduleId;
     state.view = "modules";
     notify();
@@ -84,7 +85,7 @@
   function setModuleTab(tab) {
     if (!["assessments","sources","tasks"].includes(tab)) return;
     state.targetEditorId = null;
-    state.moduleEditor=false;state.taskEditorId=null;
+    state.moduleEditor=false;state.taskEditorId=null;state.setupEditor=null;
     state.moduleTab = tab;
     notify();
   }
@@ -134,7 +135,7 @@
   function setDatasetMode(mode) {
     state.datasetMode = mode;
     state.targetEditorId = null;
-    state.moduleEditor=false;state.taskEditorId=null;
+    state.moduleEditor=false;state.taskEditorId=null;state.setupEditor=null;
     state.data = window.AcademIQ.createDataset(mode);
     state.replanPreview = null;
     state.explorerExpanded = false; state.explorerModuleId = null; state.explorerTopicId = null; state.explorerSelectedNodeId = null;
@@ -146,7 +147,7 @@
 
   function resetDemo() {
     state.targetEditorId = null;
-    state.moduleEditor=false;state.taskEditorId=null;
+    state.moduleEditor=false;state.taskEditorId=null;state.setupEditor=null;
     state.data = window.AcademIQ.createDataset(state.datasetMode);
     if(!getModule(state.selectedModuleId))state.selectedModuleId=state.data.modules[0].id;
     state.replanPreview = null;
@@ -158,7 +159,7 @@
     var ses = state.data.sessions.find(function (s) {
       return s.id === sessionId;
     });
-    if (!ses || ses.missed || ses.locked) return null;
+    if (!ses || ses.missed || ses.locked || !getModule(ses.moduleId) || getModule(ses.moduleId).archived) return null;
     ses.completed = !ses.completed;
     var delta = ses.completed ? ses.durationHours : -ses.durationHours;
     var linkedTask = state.data.tasks.find(function (t) {
@@ -226,7 +227,7 @@
   function openTargetEditor(id){
     var a=state.data.assessments.find(function(a){return a.id===id;});
     if(!a||a.moduleId!==state.selectedModuleId||!getModule(a.moduleId)||getModule(a.moduleId).archived||a.submissionStatus!=="Pending")return;
-    state.targetEditorId=id;notify();
+    state.targetEditorId=id;state.moduleEditor=false;state.taskEditorId=null;state.setupEditor=null;notify();
   }
   function closeTargetEditor(){state.targetEditorId=null;notify();}
   function savePersonalTarget(id,date,time){
@@ -247,8 +248,8 @@
 
   function cleanText(value,max){return typeof value==="string"&&value.trim().length>0&&value.trim().length<=max?value.trim():null;}
   function nextId(prefix){return prefix+"-manual-"+state.data.nextManualId++;}
-  function openModuleEditor(){if(state.view!=="modules")return;state.moduleEditor=true;state.taskEditorId=null;state.targetEditorId=null;notify();}
-  function cancelWorkspaceEditor(){state.moduleEditor=false;state.taskEditorId=null;notify();}
+  function openModuleEditor(){if(state.view!=="modules")return;state.moduleEditor=true;state.taskEditorId=null;state.targetEditorId=null;state.setupEditor=null;notify();}
+  function cancelWorkspaceEditor(){state.moduleEditor=false;state.taskEditorId=null;state.setupEditor=null;notify();}
   function createManualModule(code,title,periodId){
     if(!state.moduleEditor||state.view!=="modules")return "Open the module form first.";
     code=cleanText(code,24);title=cleanText(title,120);
@@ -268,7 +269,7 @@
   function openTaskEditor(id){
     var m=activeSelectedModule();if(!m||state.moduleTab!=="tasks")return;
     if(id!=="new"&&!state.data.tasks.some(function(t){return t.id===id&&t.moduleId===m.id&&!["Completed","Archived"].includes(t.state);}))return;
-    state.taskEditorId=id;state.moduleEditor=false;state.targetEditorId=null;notify();
+    state.taskEditorId=id;state.moduleEditor=false;state.targetEditorId=null;state.setupEditor=null;notify();
   }
   function saveTask(id,title,hours,priority,assessmentId){
     var m=activeSelectedModule();
@@ -300,6 +301,85 @@
     if(state.taskEditorId===id)state.taskEditorId=null;
     recordReview(m.id,t.title,"Task state",before,t.state);
     window.AcademIQ.syncAvailability(state.data);notify();return "Task state updated. Study history and assessment submission unchanged.";
+  }
+
+  function validFixtureDate(date){
+    if(typeof date!=="string"||!/^202[6-7]-\d{2}-\d{2}$/.test(date))return false;
+    var parsed=new Date(date+"T00:00:00Z");
+    return !isNaN(parsed.getTime())&&parsed.toISOString().slice(0,10)===date;
+  }
+  function openSetupEditor(kind,id){
+    if(state.view!=="modules")return;
+    if(kind==="period"&&id!=="new"&&!state.data.periods.some(function(p){return p.id===id&&p.status==="active";}))return;
+    if(kind==="module"&&(!activeSelectedModule()||id!==state.selectedModuleId))return;
+    if(kind==="assessment"&&(!activeSelectedModule()||state.moduleTab!=="assessments"||id!=="new"))return;
+    if(!["period","module","assessment"].includes(kind))return;
+    state.moduleEditor=false;state.taskEditorId=null;state.targetEditorId=null;state.setupEditor={kind:kind,id:id};notify();
+  }
+  function editorMatches(kind,id){return state.view==="modules"&&state.setupEditor&&state.setupEditor.kind===kind&&state.setupEditor.id===id;}
+  function savePeriod(id,label,start,end){
+    if(!editorMatches("period",id))return "Period editor unavailable.";
+    label=cleanText(label,80);
+    if(!label||typeof start!=="string"||typeof end!=="string"||(start&&!validFixtureDate(start))||(end&&!validFixtureDate(end))||(start&&end&&start>end))return "Enter a label and valid optional dates in order (2026–2027 fixture).";
+    if(state.data.periods.some(function(p){return p.id!==id&&p.label.toLowerCase()===label.toLowerCase();}))return "Period label already exists.";
+    var p=id==="new"?null:state.data.periods.find(function(p){return p.id===id&&p.status==="active";});
+    if(id!=="new"&&!p)return "Period unavailable.";
+    var before=p?p.label+" · "+p.range:"Not registered";
+    if(!p){p={id:nextId("per"),status:"active",manual:true};state.data.periods.push(p);}
+    // Existing fixture ranges are labels, not invented structured dates.
+    var keepPriorRange=id!=="new"&&!start&&!end&&!p.start&&!p.end&&!p.manual;
+    p.label=label;p.start=start||null;p.end=end||null;
+    if(!keepPriorRange)p.range=(start||"Unknown start")+" to "+(end||"Unknown end");
+    state.data.modules.filter(function(m){return m.periodId===p.id;}).forEach(function(m){m.periodLabel=p.label+(m.archived?" (Archived)":"");});
+    recordReview(null,label,"Academic period",before,p.label+" · "+p.range);
+    state.setupEditor=null;notify();return "Period saved; overlapping periods allowed. Academic due dates unchanged.";
+  }
+  function saveModuleDetails(id,code,title){
+    var m=activeSelectedModule();
+    if(!m||m.id!==id||!editorMatches("module",id))return "Module editor unavailable.";
+    code=cleanText(code,24);title=cleanText(title,120);
+    if(!code||!title||!/^[A-Z0-9][A-Z0-9 _-]*$/.test(code.toUpperCase()))return "Enter a valid module code and title.";
+    code=code.toUpperCase();
+    if(state.data.modules.some(function(o){return o.id!==id&&o.periodId===m.periodId&&o.code.toUpperCase()===code;}))return "Code already exists in this period.";
+    var before=m.code+" · "+m.title;
+    m.code=code;m.title=title;recordReview(m.id,m.title,"Module details",before,code+" · "+title);state.setupEditor=null;notify();return "Module updated without changing identity or links.";
+  }
+  function changeModuleLifecycle(id,action){
+    var m=getModule(id);
+    if(state.view!=="modules"||state.selectedModuleId!==id||!m)return "Module unavailable.";
+    var period=state.data.periods.find(function(p){return p.id===m.periodId;});
+    if(action==="archive"&&!m.archived){
+      if(state.data.sessions.some(function(s){return s.moduleId===id&&!s.completed&&!s.missed;})||state.data.changeSets.some(function(c){return c.moduleId===id&&c.status==="Pending Review";}))return "Resolve active study blocks and pending updates before archiving.";
+      m.archived=true;m.archivedInPreview=true;
+    }else if(action==="restore"&&m.archived&&m.archivedInPreview&&period&&period.status==="active"){m.archived=false;delete m.archivedInPreview;}
+    else return "Module transition unavailable; original archived history stays protected.";
+    state.targetEditorId=null;state.moduleEditor=false;state.taskEditorId=null;state.setupEditor=null;
+    if(state.explorerModuleId===id){state.explorerModuleId=null;state.explorerTopicId=null;state.explorerSelectedNodeId=null;}
+    recordReview(id,m.title,"Module lifecycle",m.archived?"Active":"Archived",m.archived?"Archived":"Active");
+    window.AcademIQ.syncAvailability(state.data);notify();return m.archived?"Archived; historical records retained and active workload excluded.":"Module restored.";
+  }
+  function changePeriodLifecycle(id,action){
+    var p=state.data.periods.find(function(p){return p.id===id;});
+    if(state.view!=="modules"||!p)return "Period unavailable.";
+    if(action==="archive"&&p.status==="active"){
+      if(state.data.modules.some(function(m){return m.periodId===id&&!m.archived;}))return "Archive active modules individually before archiving their period.";
+      p.status="archived";p.archivedInPreview=true;
+    }else if(action==="restore"&&p.status==="archived"&&p.archivedInPreview){p.status="active";delete p.archivedInPreview;}
+    else return "Period transition unavailable.";
+    recordReview(null,p.label,"Period lifecycle",p.status==="archived"?"Active":"Archived",p.status);
+    state.setupEditor=null;notify();return "Period status updated; module and academic history retained.";
+  }
+  function createManualAssessment(title,kind,weight,date,time){
+    var m=activeSelectedModule();
+    if(!m||state.moduleTab!=="assessments"||!editorMatches("assessment","new"))return "Assessment editor unavailable.";
+    title=cleanText(title,160);kind=cleanText(kind,40);
+    if(!title||!kind||typeof weight!=="string"||typeof date!=="string"||typeof time!=="string")return "Enter an assessment title and type.";
+    if(weight&&(!/^\d+(\.\d{1,2})?$/.test(weight)||Number(weight)<0||Number(weight)>100))return "Weight must be blank or 0–100%.";
+    if((date&&!validFixtureDate(date))||(!date&&time)||(time&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)))return "Enter a valid fixture date and optional SAST time.";
+    var due=date?(time?date+" "+time+" SAST":date):"Unknown";
+    var precision=date?(time?"Zoned SAST":"Date-only (no time stated)"):"Follow-up reminder only";
+    state.data.assessments.push({id:nextId("asg"),moduleId:m.id,title:title,kind:kind,weight:weight?Number(weight)+"%":"Unknown",officialDue:due,duePrecision:precision,personalTarget:"Unset",submissionStatus:"Pending",statusVariant:date?"review":"unknown",daysNote:date?"Manual deadline":"Date awaiting information",sourceId:null,anchorId:null,origin:"Manual entry"});
+    recordReview(m.id,title,"Assessment created","Not registered",due);state.setupEditor=null;notify();return "Manual assessment registered; no source, target or deadline precision invented.";
   }
 
   function triggerMissedSessionReplan(sessionId) {
@@ -460,6 +540,12 @@
     closeTargetEditor: closeTargetEditor,
     savePersonalTarget: savePersonalTarget,
     openModuleEditor:openModuleEditor,
+    openSetupEditor:openSetupEditor,
+    savePeriod:savePeriod,
+    saveModuleDetails:saveModuleDetails,
+    changeModuleLifecycle:changeModuleLifecycle,
+    changePeriodLifecycle:changePeriodLifecycle,
+    createManualAssessment:createManualAssessment,
     cancelWorkspaceEditor:cancelWorkspaceEditor,
     createManualModule:createManualModule,
     openTaskEditor:openTaskEditor,

@@ -83,3 +83,7 @@ Link source revisions and module-specific evidence; distinguish candidate review
 ## 2026-12-09 | A4.2 manual setup and tasks
 
 Manual module creation, task lifecycle, workload and explicit session-task links. Regression growth and fixed acceptance denominators reported separately. See EV-0022.
+
+## 2026-12-09 | A4.2 academic setup and lifecycle
+
+Flexible periods, identity-preserving module edits, manual assessment registration, guarded archive/restore and active workload isolation. See EV-0023.

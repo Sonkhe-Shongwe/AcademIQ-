@@ -250,6 +250,11 @@
       "path": "docs/evidence/2026-12-09-A4-manual-setup-tasks.md",
       "purpose": "Manual setup and task lifecycle source verification",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-09-A4-academic-lifecycle.md",
+      "purpose": "Academic setup and lifecycle source verification",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -258,7 +263,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0015 original reported browser QA and EV-0016 28/28 DOM-independent checks retained. Owner screenshot confirms current candidate landing-page rendering locally only. EV-0017 governance audit; no new product/runtime tests. Product 0/12; foundation 0/4; TG01-TG08 open. EV-0018: 10/10 isolated Chromium checks for replacement change-review functions; full candidate integration pending. EV-0019 20/20 isolated triage checks; EV-0020 33/33 isolated planner checks; integrated browser pending. EV-0021 63/63 source checks; integrated browser pending. EV-0022 87/87 source checks; integrated browser pending.",
+    "evidenceSummary": "EV-0015 original reported browser QA and EV-0016 28/28 DOM-independent checks retained. Owner screenshot confirms current candidate landing-page rendering locally only. EV-0017 governance audit; no new product/runtime tests. Product 0/12; foundation 0/4; TG01-TG08 open. EV-0018: 10/10 isolated Chromium checks for replacement change-review functions; full candidate integration pending. EV-0019 20/20 isolated triage checks; EV-0020 33/33 isolated planner checks; integrated browser pending. EV-0021 63/63 source checks; integrated browser pending. EV-0022 87/87 source checks; integrated browser pending. EV-0023 116/116 source checks; integrated browser pending.",
     "unexecutedChecks": [
       "Actual browser interaction/accessibility checks and owner design adoption",
       "Owner-local retirement of Claude branch/files",
@@ -342,7 +347,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "Continue A4.2 build-first in design/prototype-next; automate routine verification and batch indispensable owner-local checks. Obtain owner adoption and separate A5 authorization. Retired alternatives excluded; no production authority. TG07 remains open.",
+  "nextAuthorizedAction": "A4.2: prioritize integrated browser verification and essential interaction/accessibility fixes for design/prototype-next. Automate and batch indispensable owner-local checks. Obtain owner design adoption and separate A5 authorization; no production authority. Retired alternatives excluded; TG07 open.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -407,6 +412,10 @@
     {
       "path": "docs/evidence/2026-12-09-A4-manual-setup-tasks.md",
       "role": "EV-0022 manual setup and tasks; no acceptance credit"
+    },
+    {
+      "path": "docs/evidence/2026-12-09-A4-academic-lifecycle.md",
+      "role": "EV-0023 academic setup source checks; no acceptance credit"
     }
   ],
   "existingGovernance": {
@@ -437,6 +446,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "49564fc855165bb74675be67697ac5a9c08229f8275dd5fdfa1410b6e3961d76"
+    "canonicalSha256": "c9088a2005e992fffdf0f099dedccb5d14ab4d39fe1999000e3cc916fae447aa"
   }
 }

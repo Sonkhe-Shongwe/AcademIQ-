@@ -21,3 +21,5 @@ Planner preview now derives allocation totals from synthetic sessions and capaci
 Modules now includes linked source revisions and a session-only candidate review history. Personal planning targets can be edited or cleared without changing official dates. Synthetic fixture dates only. See EV-0021.
 
 Manual module creation and task management are available in Modules. Use example values only; tasks and modules reset with the preview. Task changes do not submit assessments or move official dates. See EV-0022.
+
+Flexible periods, module editing, guarded archive/restore, and manual assessments are available in Modules. Inputs use synthetic example values only, and changes reset with the preview. See EV-0023.

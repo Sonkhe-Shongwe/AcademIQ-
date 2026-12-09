@@ -122,3 +122,5 @@
 - [EV-0021 module workspace and source trust](evidence/2026-12-09-A4-module-review.md)
 
 - [EV-0022 manual module setup and tasks](evidence/2026-12-09-A4-manual-setup-tasks.md)
+
+- [EV-0023 academic setup and lifecycle](evidence/2026-12-09-A4-academic-lifecycle.md)

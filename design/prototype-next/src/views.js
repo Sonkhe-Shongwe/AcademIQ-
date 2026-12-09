@@ -211,7 +211,15 @@
     }
     var cov = store.getCoverageSummary(selectedMod.id);
     var workspaceForm="";
-    if(state.moduleEditor){
+    if(state.setupEditor){
+      var e=state.setupEditor,p=d.periods.find(function(p){return p.id===e.id;});
+      var fields="",heading="";
+      function field(name,label,value,attrs){return '<label>'+label+' <input name="'+name+'" value="'+esc(value||"")+'" '+attrs+'></label>';}
+      if(e.kind==="period"){heading=p?"Edit period":"Add academic period";fields=field("label","Period label",p&&p.label,'required maxlength="80"')+field("start","Optional start",p&&p.start,'type="date" min="2026-01-01" max="2027-12-31"')+field("end","Optional end",p&&p.end,'type="date" min="2026-01-01" max="2027-12-31"');}
+      else if(e.kind==="module"){heading="Edit module details";fields=field("code","Module code",selectedMod.code,'required maxlength="24"')+field("title","Module title",selectedMod.title,'required maxlength="120"');}
+      else if(e.kind==="assessment"){heading="Register manual assessment";fields=field("title","Assessment title","",'required maxlength="160"')+field("kind","Assessment type (e.g. Exam)","",'required maxlength="40"')+field("weight","Optional weight (%)","",'type="number" min="0" max="100" step="0.01"')+field("date","Optional official due date","",'type="date" min="2026-01-01" max="2027-12-31"')+field("time","Optional official time (SAST)","",'type="time"');}
+      workspaceForm='<form id="setup-editor-form" class="target-form panel-body" data-kind="'+esc(e.kind)+'" data-id="'+esc(e.id)+'"><h3>'+heading+'</h3><p class="panel-meta">Synthetic example values only. Unknown dates and weights stay unknown. Existing records are not moved.</p><div class="target-fields">'+fields+'</div><div class="target-actions"><button type="submit" class="btn btn-primary">Save</button><button type="button" class="btn" data-action="cancel-workspace-editor">Cancel</button></div></form>';
+    }else if(state.moduleEditor){
       workspaceForm='<form id="manual-module-form" class="target-form panel-body"><h3>Add a manual module</h3><p class="panel-meta">Use example values only. No document upload is required.</p><div class="target-fields"><label>Module code <input name="code" required maxlength="24"></label><label>Module title <input name="title" required maxlength="120"></label><label>Academic period <select name="period">'+d.periods.filter(function(p){return p.status==="active";}).map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.label)+'</option>';}).join("")+'</select></label></div><div class="target-actions"><button type="submit" class="btn btn-primary">Create module</button><button type="button" class="btn" data-action="cancel-workspace-editor">Cancel</button></div></form>';
     }else if(state.taskEditorId&&!selectedMod.archived){
       var t=modTasks.find(function(t){return t.id===state.taskEditorId;});
@@ -260,6 +268,7 @@
           }).join("") +
           '</tbody></table></div>';
       }
+      if(!selectedMod.archived)tabContent='<div class="panel-header"><h3 class="panel-title">Assessment register</h3><button type="button" class="btn btn-primary btn-sm" data-action="open-setup-editor" data-kind="assessment" data-id="new">Add assessment</button></div>'+tabContent;
     } else if (state.moduleTab === "sources") {
       var inventory=modSources.length?'<div class="row-list">'+modSources.map(function(src){
         return '<div class="list-row"><div class="list-row-main"><div class="list-row-title">'+esc(src.title)+'</div><div class="list-row-sub">'+esc(src.kind)+' · '+esc(src.revision)+'</div></div>'+ui.sourceAnchorButton(d.sources,src.id,null,"Source")+'</div>';
@@ -296,7 +305,8 @@
       '<div class="modules-layout">' +
         '<aside class="panel" aria-label="Module list">' +
           '<div class="panel-header"><h2 class="panel-title">Modules &amp; Periods</h2><span class="panel-meta">' + d.modules.length + ' instances</span></div>' +
-          '<div class="panel-body"><button type="button" class="btn btn-primary btn-sm" data-action="open-module-editor">Add module</button></div>' +
+          '<div class="panel-body"><div class="target-actions"><button type="button" class="btn btn-primary btn-sm" data-action="open-module-editor">Add module</button><button type="button" class="btn btn-sm" data-action="open-setup-editor" data-kind="period" data-id="new">Add period</button></div></div>' +
+          '<div class="row-list">'+d.periods.map(function(p){return '<div class="list-row"><div class="list-row-main"><div class="list-row-title">'+esc(p.label)+'</div><div class="list-row-sub">'+esc(p.range)+' · '+esc(p.status)+'</div><div class="target-actions">'+(p.status==="active"?'<button type="button" class="btn btn-xs" data-action="open-setup-editor" data-kind="period" data-id="'+esc(p.id)+'">Edit</button><button type="button" class="btn btn-xs" data-action="period-lifecycle" data-id="'+esc(p.id)+'" data-transition="archive">Archive</button>':p.archivedInPreview?'<button type="button" class="btn btn-xs" data-action="period-lifecycle" data-id="'+esc(p.id)+'" data-transition="restore">Restore</button>':'')+'</div></div></div>';}).join("")+'</div>' +
           '<div>' + modListHtml + '</div>' +
         '</aside>' +
         '<section class="panel">' +
@@ -307,6 +317,7 @@
             '</div>' +
             (selectedMod.archived ? ui.statusBadge("unknown", "Archived · Reminders Suppressed") : ui.statusBadge(modSources.length ? "confirmed" : "unknown", modSources.length ? modSources.length+" linked source"+(modSources.length===1?"":"s") : "Manual Only (No Linked Sources)")) +
           '</div>' +
+          '<div class="panel-body"><div class="target-actions">'+(!selectedMod.archived?'<button type="button" class="btn btn-sm" data-action="open-setup-editor" data-kind="module" data-id="'+esc(selectedMod.id)+'">Edit module</button><button type="button" class="btn btn-sm" data-action="module-lifecycle" data-id="'+esc(selectedMod.id)+'" data-transition="archive">Archive module</button>':selectedMod.archivedInPreview?'<button type="button" class="btn btn-sm" data-action="module-lifecycle" data-id="'+esc(selectedMod.id)+'" data-transition="restore">Restore module</button>':'')+'</div></div>' +
           '<div class="tab-strip" role="tablist">' +
             '<button type="button" role="tab" aria-selected="' + (state.moduleTab === "assessments") + '" class="tab-btn ' + (state.moduleTab === "assessments" ? "is-active" : "") + '" data-action="module-tab" data-tab="assessments">Assessments (' + modAssessments.length + ')</button>' +
             '<button type="button" role="tab" aria-selected="' + (state.moduleTab === "sources") + '" class="tab-btn ' + (state.moduleTab === "sources" ? "is-active" : "") + '" data-action="module-tab" data-tab="sources">Sources &amp; Extractions (' + modExtractions.length + ')</button>' +
@@ -431,7 +442,7 @@
       );
     }).join("");
 
-    var unscheduledTasks = d.tasks.filter(function (t) { return t.state === "Unscheduled"; });
+    var unscheduledTasks = d.tasks.filter(function (t) { var m=moduleById(d,t.moduleId);return t.state === "Unscheduled"&&m&&!m.archived; });
 
     return (
       '<div class="stack">' +

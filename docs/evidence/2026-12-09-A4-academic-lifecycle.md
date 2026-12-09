@@ -1,0 +1,123 @@
+# EV-0023 | A4.2 flexible academic setup and lifecycle
+
+Expected parent: 645069566b4e8c950965653349f01ba72e0a0b92. Synthetic design only; C01.1–3/C04.1–2/N01/N03. Delivered flexible period creation/label and optional date editing (overlap allowed), module code/title editing without identity changes, manual assessment registration with unknown or explicit date-only/zoned deadlines and optional weights, and guarded period/module archive/restore. Archival preserves records, excludes archived workload from active totals and suppresses active deadline surfaces; unresolved study blocks or pending updates block module archival. Original archived fixtures cannot be restored through preview lifecycle. No claim of native reminder reconciliation or permanent storage. Programme/qualification lifecycle, manual official corrections and full withdrawal remain outside this increment. Date inputs restricted to synthetic 2026–2027. R0, no owner-local access or unrelated changes.
+
+Executed 116/116 source-only JavaScript regression checks using mocked window/document (prior 87; +29, +33.3% regression-count growth). Controller and browser suite parsed; browser suite extended, not executed. Checks:
+- PASS standard render overview
+- PASS standard render modules
+- PASS standard render calendar
+- PASS standard render changes
+- PASS standard render explorer
+- PASS stress render overview
+- PASS stress render modules
+- PASS stress render calendar
+- PASS stress render changes
+- PASS stress render explorer
+- PASS standard allocated and unscheduled totals
+- PASS standard calendar deadline precision
+- PASS late calendar work surfaced
+- PASS all eligible sessions have selection controls
+- PASS locked/completed not offered
+- PASS locked rejected
+- PASS completed rejected
+- PASS unknown rejected
+- PASS specific selected session
+- PASS second preview cannot replace first
+- PASS cancel preserves whole dataset
+- PASS selected recovery updates only selected block and totals
+- PASS locked and completed preserved
+- PASS official dates and statuses preserved
+- PASS repeat apply inert
+- PASS remaining count stays truthful
+- PASS stale completed target fails closed
+- PASS deadline mapping supports other fixture dates
+- PASS change review revision relocates deadline
+- PASS stress fixture capacity and workload reconcile
+- PASS stress overload visible in planner and overview
+- PASS per-day excess displayed
+- PASS stress recovery recomputes totals
+- PASS prior deadline linked to prior revision
+- PASS inventory shows both revisions
+- PASS revision candidate awaits review
+- PASS conflict confirmation refused
+- PASS unknown confirmation refused
+- PASS reject/reopen preserves original conflict
+- PASS candidate confirmation leaves academic records unchanged
+- PASS reopen known candidate
+- PASS missing provenance blocks confirmation
+- PASS rejected candidate prevents revision apply
+- PASS confirmed revision changes record and anchor
+- PASS prior source remains linked after revision
+- PASS shared and manual source associations
+- PASS shared source without extraction candidates
+- PASS no cross-module candidate leakage
+- PASS manual-only honest empty state
+- PASS archive separate from repeat
+- PASS archived assessment immutable through status control
+- PASS target editor rendered
+- PASS invalid date rejected
+- PASS time without date rejected
+- PASS date-only target preserves official and sessions
+- PASS explicit target time
+- PASS clear target
+- PASS cancel target
+- PASS submission history and official isolation
+- PASS submitted target editor unavailable
+- PASS reopen submission
+- PASS module-scoped review history rendered
+- PASS reset clears session review history
+- PASS manual module form renders
+- PASS same-period duplicate refused
+- PASS archived period refused
+- PASS manual module created without documents
+- PASS duplicate submit does not add another module
+- PASS same code allowed in separate period
+- PASS new task form renders
+- PASS invalid estimate rejected
+- PASS foreign assessment link rejected
+- PASS create unscheduled independent task
+- PASS new task isolated to new module
+- PASS repeat form submit inert
+- PASS task edit updates priority and estimate
+- PASS completion does not invent time
+- PASS reopen restores unscheduled workload
+- PASS archive preserves task and removes workload
+- PASS restore returns archived workload
+- PASS task mutations preserve assessments and study blocks
+- PASS manual task title escaped
+- PASS task from another module cannot change
+- PASS active linked session blocks archival
+- PASS session updates only explicit linked task
+- PASS archived module cannot create task
+- PASS reset restores original module and workload
+- PASS period form renders
+- PASS invalid period range refused
+- PASS duplicate period name refused
+- PASS flexible overlapping period created
+- PASS period form replay inert
+- PASS module archive protects active sessions
+- PASS period archive protects active modules
+- PASS new period can contain module
+- PASS period rename propagates without changing ids
+- PASS period edits preserve prior deadlines and study blocks
+- PASS module rename preserves identity
+- PASS assessment form renders
+- PASS invalid assessment weight refused
+- PASS time without date refused
+- PASS invalid calendar date refused
+- PASS unknown assessment facts preserved
+- PASS date-only assessment has no fabricated time
+- PASS zoned assessment appears in calendar
+- PASS duplicate assessment submit inert
+- PASS manual assessments surface in overview
+- PASS archive removes active workload and deadline surfaces
+- PASS archive preserves assessments and task records
+- PASS archived module rejects assessment editor
+- PASS period archive allowed after module archived
+- PASS module restore blocked inside archived period
+- PASS period then module restoration restores workload
+- PASS historical archived module not silently restored
+- PASS original historical period not silently restored
+- PASS reset restores original fixture counts
+
+Planning 3/8 (37.5%), A4 verified packages 1/2 (50%), product 0/12, foundation 0/4, TG 0/8, proposed P-series started 0/11; all unchanged. A4.2 remains in progress. Next: prioritize integrated browser verification and essential interaction/accessibility gaps rather than unbounded prototype expansion. Owner adoption and separate A5 authority remain required.
