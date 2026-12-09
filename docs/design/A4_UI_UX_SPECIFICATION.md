@@ -47,3 +47,7 @@ Global utilities accessible from any view:
 3. **Default Theme Preference:** Prototype defaults to **Warm Paper Light** with a **Night Study Dark** toggle. Confirm whether system-matched (`prefers-color-scheme`) or explicit Light default is preferred on Windows desktop.
 4. **Onboarding Flow Depth:** Prototype opens directly into the populated workspace (`Today & Overview`). Confirm whether A5/A6 needs a dedicated 3-step progressive first-run wizard (Programme/Period → First Module/Manual-or-PDF → Weekly Availability) in addition to empty states.
 5. **Reminder Quiet Hours & Snooze Presets (`TG02`-dependent):** Exact snooze intervals and quiet-hour UI remain provisional until native Windows toast scheduling (`TG02`) is verified in A2/A6.
+
+## A5 handoff (ADR-021)
+
+Owner adopted the current verified ChatGPT candidate, not the historical original. Use `design/prototype-next` at 3c093c3 as the controlling visual/interaction reference. Earlier descriptions of immutable history and reminder reconciliation are production design intentions, not preview claims; preview history is session-only. Remaining design decisions in section 4 are candidates for A5 refinement; no extra mandatory feature or threshold inferred. See [implementation blueprint](../implementation/A5_IMPLEMENTATION_BLUEPRINT.md).

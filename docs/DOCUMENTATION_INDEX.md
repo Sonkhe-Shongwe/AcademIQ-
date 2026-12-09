@@ -130,3 +130,9 @@
 - [EV-0025 owner browser result and narrow calendar correction](evidence/2026-12-09-A4-narrow-calendar-fix.md)
 
 - [EV-0026 corrected browser verification and adoption handoff](evidence/2026-12-09-A4-corrected-browser-verification.md)
+
+## A5 implementation blueprint
+
+- [Working implementation blueprint](implementation/A5_IMPLEMENTATION_BLUEPRINT.md)
+- [Proposed P-series check matrix](implementation/A5_DELIVERY_MATRIX.json)
+- [EV-0027 A4 adoption and A5 initiation](evidence/2026-12-09-A5-adoption-and-blueprint-start.md)

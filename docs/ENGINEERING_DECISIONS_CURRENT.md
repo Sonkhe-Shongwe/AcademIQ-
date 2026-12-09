@@ -48,3 +48,7 @@ ADR-019 (PROPOSED, 2026-12-09): Adopt the "Calm Academic Precision" Operate-mode
 ## ChatGPT-led delivery and retired alternatives
 
 ADR-020 (owner direction, 2026-12-09): ChatGPT assumes lead delivery; retire Claude's unpublished alternative and do not resume/merge/publish it. Existing public source and historical evidence preserved. Current design candidate is `design/prototype-next/`; original Gemini prototype is a reference only. Owner screenshot confirms landing-page rendering, not formal design adoption. Engineering-OS native continuation stays canonical; runtime optional for connector delivery; TG07 applicability to be reconciled at A5. P0-P10 proposed for measurable development; no new denominator, phase authority, product credit or final stack adoption. Owner-local custody remains unknown until verified. See [EV-0017](evidence/2026-12-09-governance-reconciliation.md).
+
+## A4 acceptance and A5 authority
+
+ADR-021 (owner approval, 2026-12-09): adopt verified ChatGPT candidate `design/prototype-next/` at 3c093c3 as design baseline; close A4 and authorize autonomous A5 implementation blueprint within existing constraints. Preserve historical ADR-019 and original prototype, no new product scope or adoption of provisional runtime stack, EX-01/02, technical thresholds or changed denominators. A6, release and restricted operations require separate authority. [EV-0027](evidence/2026-12-09-A5-adoption-and-blueprint-start.md).

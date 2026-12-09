@@ -1,0 +1,442 @@
+{
+  "version": "0.1",
+  "status": "proposed_for_A5_review",
+  "basis": "f6cf4550e0b30e145c3cf799b0588e00017de245",
+  "scope": "A6/A7 delivery checklist proposal only; does not change adopted AC/F/TG denominators or authorize implementation",
+  "packages": [
+    {
+      "id": "P0",
+      "name": "Desktop foundation and database",
+      "deps": [],
+      "gates": [
+        "TG01",
+        "TG05",
+        "TG07",
+        "TG08"
+      ],
+      "ac": [
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08"
+      ],
+      "checks": [
+        {
+          "id": "P0-C01",
+          "description": "Installed target shell and offline launch; narrow command surface and keyboard focus",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P0-C02",
+          "description": "Versioned SQLite migration and transaction/foreign-key enforcement; failure injection preserves prior or committed state",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P0-C03",
+          "description": "Private storage, bounded process tree and measured launch/idle resource budget",
+          "status": "unexecuted",
+          "evidence": null
+        }
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "P1",
+      "name": "Academic workspace",
+      "deps": [
+        "P0"
+      ],
+      "gates": [
+        "TG05"
+      ],
+      "ac": [
+        "AC-01",
+        "AC-05",
+        "AC-07"
+      ],
+      "checks": [
+        {
+          "id": "P1-C01",
+          "description": "Manual programme/period/module CRUD; overlapping periods and repeat codes maintain stable identities",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P1-C02",
+          "description": "1/5/10-module fixtures, source associations, duplicate import isolation",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P1-C03",
+          "description": "Archive/restore preserves historical records; restart and keyboard journey verified",
+          "status": "unexecuted",
+          "evidence": null
+        }
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "P2",
+      "name": "Tasks, assessments and overview",
+      "deps": [
+        "P1"
+      ],
+      "gates": [
+        "TG05"
+      ],
+      "ac": [
+        "AC-07",
+        "AC-09"
+      ],
+      "checks": [
+        {
+          "id": "P2-C01",
+          "description": "Assessment CRUD and status/withdrawal, optional weights, typed official dates and separate personal targets",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P2-C02",
+          "description": "Task/subtask split, priority, postpone, archive/restore and dependency validation; estimates/actuals separate",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P2-C03",
+          "description": "Daily triage, unknown dates, completed work and keyboard workflows across restart",
+          "status": "unexecuted",
+          "evidence": null
+        }
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "P3",
+      "name": "Calendar and replanning",
+      "deps": [
+        "P2"
+      ],
+      "gates": [
+        "TG04"
+      ],
+      "ac": [
+        "AC-03",
+        "AC-04",
+        "AC-09"
+      ],
+      "checks": [
+        {
+          "id": "P3-C01",
+          "description": "Independent validator rejects overlaps, unavailable slots, cycles, deadline/zone and lock violations",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P3-C02",
+          "description": "Feasible and impossible workload fixtures: positive intervals, explicit unscheduled work, bounded solver status",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P3-C03",
+          "description": "Preview/cancel/stale/repeat apply; preserve official dates and completed/locked work",
+          "status": "unexecuted",
+          "evidence": null
+        }
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "P4",
+      "name": "Reminder intent and native delivery",
+      "deps": [
+        "P3"
+      ],
+      "gates": [
+        "TG02",
+        "TG05"
+      ],
+      "ac": [
+        "AC-09",
+        "AC-10",
+        "AC-11"
+      ],
+      "checks": [
+        {
+          "id": "P4-C01",
+          "description": "Durable reminder intent/outbox; idempotent schedule/cancel/revision reconciliation",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P4-C02",
+          "description": "Installed native closed-app/offline/denied/sleep/resume/retry observations and truthful delivery state",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P4-C03",
+          "description": "In-app fallback, changed dates/completion/withdrawal without obsolete duplicate alerts",
+          "status": "unexecuted",
+          "evidence": null
+        }
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "P5",
+      "name": "Documents and evidence review",
+      "deps": [
+        "P1",
+        "P2"
+      ],
+      "gates": [
+        "TG03",
+        "TG05",
+        "TG08"
+      ],
+      "ac": [
+        "AC-02",
+        "AC-06",
+        "AC-08"
+      ],
+      "checks": [
+        {
+          "id": "P5-C01",
+          "description": "Private staged import, dedup and revision/anchor association; unsupported inputs safely rejected",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P5-C02",
+          "description": "Held-out permitted synthetic corpus: accuracy, ambiguity/missing flags and reviewer effort measured",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P5-C03",
+          "description": "Bounded worker, cancellation, malformed input/path attacks, manual fallback and recovery",
+          "status": "unexecuted",
+          "evidence": null
+        }
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "P6",
+      "name": "Academic updates and revisions",
+      "deps": [
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "gates": [
+        "TG04",
+        "TG05",
+        "TG02"
+      ],
+      "ac": [
+        "AC-04",
+        "AC-05",
+        "AC-11"
+      ],
+      "checks": [
+        {
+          "id": "P6-C01",
+          "description": "Typed diff and provenance; conflict/unknown/rejection leave authoritative facts unchanged",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P6-C02",
+          "description": "Versioned atomic apply and corrections; protect locked/completed work and personal targets",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P6-C03",
+          "description": "Recoverable notification intent reconciliation, crash/stale/repeat safety and history preservation",
+          "status": "unexecuted",
+          "evidence": null
+        }
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "P7",
+      "name": "Curriculum coverage",
+      "deps": [
+        "P1",
+        "P5",
+        "P6"
+      ],
+      "gates": [
+        "TG05"
+      ],
+      "ac": [
+        "AC-12"
+      ],
+      "checks": [
+        {
+          "id": "P7-C01",
+          "description": "Direct and hierarchical objectives, source links, shared edges and unknown scope",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P7-C02",
+          "description": "Coverage changes and revisions preserve stable identities; no fabricated mastery/grade",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P7-C03",
+          "description": "Accessible outline and optional spatial projection evaluated separately under EX-01",
+          "status": "unexecuted",
+          "evidence": null
+        }
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "P8",
+      "name": "Optional AI organization",
+      "deps": [
+        "P5",
+        "P6"
+      ],
+      "gates": [
+        "TG06",
+        "TG08"
+      ],
+      "ac": [
+        "AC-02",
+        "AC-06",
+        "AC-08"
+      ],
+      "checks": [
+        {
+          "id": "P8-C01",
+          "description": "Mandatory manual/rule fallback; no provider required; failure preserves confirmed facts",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P8-C02",
+          "description": "If provider admitted, scoped candidate-only interface, explicit consent/rights/R0 and held-out utility/headroom evidence",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P8-C03",
+          "description": "If optional provider not admitted, record decision and verify capability disabled/manual route; EX-02 stays exploratory",
+          "status": "unexecuted",
+          "evidence": null
+        }
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "P9",
+      "name": "Integrated quality and recovery",
+      "deps": [
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "gates": [
+        "TG01",
+        "TG02",
+        "TG03",
+        "TG04",
+        "TG05",
+        "TG06",
+        "TG07",
+        "TG08"
+      ],
+      "ac": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-11",
+        "AC-12"
+      ],
+      "checks": [
+        {
+          "id": "P9-C01",
+          "description": "Independent end-to-end fixtures and mandatory acceptance families, distinct from package tests",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P9-C02",
+          "description": "Backup/restore, migration, interruption injection, privacy/accessibility and failure recovery",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P9-C03",
+          "description": "Target-device cold/warm runtime, resource and performance observations, R0 audit; unresolved obligations visible",
+          "status": "unexecuted",
+          "evidence": null
+        }
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "P10",
+      "name": "Packaging and release readiness",
+      "deps": [
+        "P9"
+      ],
+      "gates": [
+        "TG01",
+        "TG02",
+        "TG08"
+      ],
+      "ac": [
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-10"
+      ],
+      "checks": [
+        {
+          "id": "P10-C01",
+          "description": "Pinned dependencies, licence/rights/branding review, reproducible installer and integrity evidence",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P10-C02",
+          "description": "Clean install/uninstall/upgrade and user-data preservation; native reminder identity tested",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "P10-C03",
+          "description": "Documented release checklist, rollback and support, independent approval; no actual distribution without grant",
+          "status": "unexecuted",
+          "evidence": null
+        }
+      ],
+      "status": "not_started"
+    }
+  ]
+}

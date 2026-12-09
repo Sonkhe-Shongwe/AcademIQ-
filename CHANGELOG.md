@@ -99,3 +99,7 @@ Preserve owner 43/44 browser report, wrap long unscheduled-task badges and conta
 ## 2026-12-09 | A4.2 browser verification complete
 
 Record owner EV-0025 report 44/44 and preserve prior failed result. Scoped A4.2 verification earned; design adoption and A5 grant pending. Documentation only. See EV-0026.
+
+## 2026-12-09 | A4 accepted; A5 initiated
+
+Owner adopted verified design and granted A5-only authority. Proposed P0-P10 dependency/check matrix and blueprint workstreams drafted; 9/9 structural checks. No executable production source or new acceptance denominator. See EV-0027.

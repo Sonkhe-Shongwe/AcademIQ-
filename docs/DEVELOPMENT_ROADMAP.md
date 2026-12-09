@@ -29,7 +29,7 @@ The A-series governs lifecycle authority; P-series is the proposed delivery brea
 | P9 | Integration, performance, security and recovery | Applicable AC-01 through AC-12 |
 | P10 | Packaging, installation and release readiness | AC-06/07/08/10; TG08 |
 
-All P-series phases are not started; package/check denominators and detailed dependencies will be fixed in A5, not invented now. P10 may span A7; release is separate. Map shared checks without double counting product credit. Optional AI and Explorer do not enlarge the 12-family denominator without explicit owner decision.
+All P-series phases are not started. A5 working [blueprint](implementation/A5_IMPLEMENTATION_BLUEPRINT.md) and [delivery matrix](implementation/A5_DELIVERY_MATRIX.json) propose 33 check IDs and dependencies; formal adoption and exact thresholds remain pending. No A6 authorization. P10 may span A7; release is separate. Map shared checks without double counting product credit. Optional AI and Explorer do not enlarge the 12-family denominator without explicit owner decision.
 
 ## Reporting discipline
 

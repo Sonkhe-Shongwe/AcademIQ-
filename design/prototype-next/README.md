@@ -29,3 +29,5 @@ A4 closure: run the consolidated browser suite at `http://127.0.0.1:4174/qa.html
 EV-0025: owner reported 43/44 browser checks; narrow planner overflow corrected and reproduced in isolated Chromium. After pulling, rerun the same browser suite at `http://127.0.0.1:4174/qa.html?run=1`; report should identify EV-0025. Full corrected candidate verification pending.
 
 EV-0026: corrected owner-browser report 44/44 passed at 3c093c3, source checks 120/120. No executable source changes in evidence checkpoint. Adoption and A5 grant required; see [receipt](../../docs/evidence/2026-12-09-A4-corrected-browser-verification.md).
+
+EV-0027 / ADR-021: owner adopted this verified design baseline and closed A4. A5 planning active; no production implementation authority. Earlier pending-adoption wording above is historical.
