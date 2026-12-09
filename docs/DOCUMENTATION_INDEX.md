@@ -35,3 +35,10 @@
 - [Initial discovery](research/A0_DISCOVERY_INITIAL_2026-12-09.md)
 - [Public source register](research/A0_SOURCE_REGISTER_2026-12-09.md)
 - [A0 receipt](evidence/2026-12-09-A0-initial-discovery.md)
+
+## Current product direction
+
+- [Canonical product narrative and structural outline](MASTER_SPECIFICATION.md#product-narrative-and-structural-outline)
+- [Owner product direction and AI clarification](research/A0_OWNER_PRODUCT_DIRECTION_2026-12-09.md)
+- [Scope-refinement receipt](evidence/2026-12-09-A0-product-direction.md)
+- [Narrative alignment receipt](evidence/2026-12-09-A0-narrative-alignment.md)

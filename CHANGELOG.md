@@ -7,3 +7,7 @@ Documentation foundation: continuation, governance, planning, acceptance, privac
 ## 2026-12-09 | A0 initial discovery
 
 Public-source competitor, UNISA workflow, learning science, extraction and scheduling feasibility, accessibility and naming research. Proposed scope only. No product code or acceptance change.
+
+## 2026-12-09 | A0 narrative alignment
+
+Recorded organizer-first, institution-independent direction, optional Curriculum Explorer and explicit AI-enabling philosophy. Aligned narrative, research, candidate architecture, decision register, index and evidence; no implementation or acceptance change.

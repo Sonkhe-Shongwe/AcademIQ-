@@ -12,3 +12,7 @@
 Foundation: 0/4 formally accepted. Product source: not started. Product acceptance denominator not yet adopted. A0 active: initial public-source discovery recorded; A1–A7 not started. See [A0 research checkpoint](research/A0_DISCOVERY_INITIAL_2026-12-09.md). No formal acceptance or product credit. No application test, AI runtime, academic extraction or release credit. No overall completion percentage.
 
 See [foundation receipt](evidence/2026-12-09-foundation.md), [criteria](ACCEPTANCE_CRITERIA.md), [roadmap](DEVELOPMENT_ROADMAP.md).
+
+## Current product narrative
+
+A0 remains active. AcademIQ is a university-independent academic organizer/reminder; AI is welcome for justified organizational capabilities, not study-content generation or broad tutoring. See [canonical outline](MASTER_SPECIFICATION.md#product-narrative-and-structural-outline). Curriculum Explorer remains exploratory; no application source, phase closure or formal acceptance credit.

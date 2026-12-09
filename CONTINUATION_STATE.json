@@ -8,12 +8,12 @@
     "github_repository_id": "1489848071"
   },
   "checkpoint": {
-    "operation_id": "AQ-A0-DIRECTION-20261209",
-    "parent_sha": "d8b5932ac7e56532e0d832f144387ff90e25d021",
-    "previous_snapshot_sha": "d8b5932ac7e56532e0d832f144387ff90e25d021",
+    "operation_id": "AQ-A0-NARRATIVE-20261209",
+    "parent_sha": "0b7e9ccddfe490412f4f35ede74f3cf5f45daf19",
+    "previous_snapshot_sha": "0b7e9ccddfe490412f4f35ede74f3cf5f45daf19",
     "state": "RECONCILED",
-    "scope": "Owner product direction refinement; no application or acceptance change",
-    "receipt": "docs/evidence/2026-12-09-A0-product-direction.md"
+    "scope": "Canonical product narrative and AI clarification; no implementation or acceptance change",
+    "receipt": "docs/evidence/2026-12-09-A0-narrative-alignment.md"
   },
   "product": {
     "sha": null,
@@ -34,10 +34,10 @@
   "task": {
     "id": "A0.2",
     "status": "READY",
-    "scope": "Continue A0 university-agnostic academic organizer/reminder discovery within owner-confirmed boundaries",
+    "scope": "Continue A0 university-independent intelligent academic organizer/reminder discovery; AI welcome where organizationally useful",
     "blocker": "No blocking research dependency; user workflow feedback and diverse permitted sample evidence outstanding. Engineering-OS runtime readiness before implementation.",
     "next_action_kind": "RESEARCH",
-    "next_action": "Investigate institution-independent academic planner workflows, varied syllabus/course-outline structures, low-friction scheduling and reminders; explore optional Curriculum Explorer without broad AI content generation.",
+    "next_action": "Research diverse academic planner workflows and syllabi, reliable scheduling/reminders, and justified deterministic/AI/hybrid organization capabilities. Keep generated study notes, exercise banks and broad tutoring out of scope; explore optional Curriculum Explorer. Consolidate evidence before A1.",
     "read": [
       "docs/MASTER_SPECIFICATION.md",
       "docs/research/A0_OWNER_PRODUCT_DIRECTION_2026-12-09.md",

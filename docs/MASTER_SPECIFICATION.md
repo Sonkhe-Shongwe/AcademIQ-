@@ -4,7 +4,42 @@
 
 AcademIQ is an academic organizer and reminder application for university students, not a UNISA-specific product. UNISA is one example. Support different academic periods, module structures, syllabi, course outlines, study guides and textbooks. Neither institutional integration, Tutorial Letter 101 nor a textbook is mandatory.
 
-Intelligence supports organization rather than teaching. Use proportionate document extraction and planning assistance. Full generated study notes, exercise/question banks, general AI tutoring/chatbots and sophisticated AI learning engines are outside current product direction. Daily use should not require costly inference. Short objective labels, concept keywords and source pointers are organizational metadata, not teaching material.
+Intelligence supports organization rather than teaching. AI is explicitly welcome, including advanced capabilities where justified by organizational value, accuracy, privacy, performance and R0 feasibility. Full generated study notes, exercise/question banks, general academic tutoring/chatbots and assignment completion remain outside current product direction. Short objective labels, concept keywords and source pointers are organizational metadata, not teaching material. No artificial ceiling on AI sophistication; no mandatory paid inference.
+
+## Product narrative and structural outline
+
+### 1. Purpose and positioning
+
+AcademIQ is an intelligent academic organizer and reminder platform for university students. It helps students manage what they must cover, when work is due, what is complete, whether their workload is realistic, and what needs attention next. It complements the tools students use to learn, rather than replacing them. UNISA is one use case; the product is institution-independent and supports varied qualifications, calendars, module structures and document types.
+
+### 2. Problem and intended experience
+
+Academic requirements are often dispersed across course outlines, syllabi, textbooks, announcements, personal calendars and task lists. Students must manually translate them into actionable plans and keep them current. AcademIQ aims to reduce that coordination burden through a coherent academic workspace. Students can begin with manual entry, authorized documents, or a combination. They review extracted information, organize modules and requirements, plan available time, track completed work and respond to reminders or changed commitments. This is a proposed experience, not a validated workflow or final screen specification.
+
+### 3. Candidate functional pillars
+
+| Pillar | Intended responsibility |
+| --- | --- |
+| Academic workspace | Programmes/qualifications, academic periods, modules, optional documents and source revisions. |
+| Academic information intelligence | Extract and reconcile curriculum structure, deadlines, objectives and concise concept keywords; flag missing/conflicting data for review. |
+| Planning and scheduling | Organize study sessions, classes and commitments using capacity, priorities, deadlines and preferences; surface infeasibility and propose adjustments. |
+| Tasks and assessments | Track assignments, projects, examinations, submission requirements and completion. |
+| Reminders and oversight | Contextual, configurable notifications, upcoming/overdue work, progress and neglected commitments. |
+| Curriculum navigation (exploratory) | Optional expandable Curriculum Explorer from qualification/period to module, chapter/topic, objective and concise concept keywords or source pointers; coverage indicators rather than mastery claims. |
+
+Pillars are a narrative outline, not a committed navigation structure or MVP denominator. The Curriculum Explorer is an owner-originated floating feature; validate its value and design separately.
+
+### 4. Intelligence philosophy
+
+AI is explicitly welcome, including advanced AI when it materially improves academic organization. Do not impose an arbitrary capability ceiling or assume only lightweight extraction is allowed. Investigate document comprehension, curriculum mapping, setup automation, workload estimation, deadline reconciliation, planning recommendations, risk insights and natural-language organizational commands. These are candidate capabilities, not promises or adopted requirements. Select deterministic logic, AI or a hybrid based on measured accuracy, usefulness, reliability, privacy, performance, accessibility and R0 additional-cost feasibility. Routine workflows should remain dependable and offer manual controls/fallbacks when AI is unavailable. Proposed AI changes to consequential dates, schedules or tasks must be transparent, reviewable and correctable; never invent source facts or present estimates as certainty.
+
+### 5. Explicit non-goals and boundaries
+
+Do not build full-length generated notes, exercise/question banks, broad academic tutoring/chatbots or assignment-completion features. The distinction is organizational purpose, not model sophistication: an advanced model supporting organization is in scope for investigation, while a simple generator of extensive study materials is not. No requirement for UNISA integration, a particular tutorial-letter format or textbook. No mandatory paid inference, unauthorized external data transfer, or commercial deployment. Preserve document rights and private student data. No technology stack, AI provider, infrastructure or licence selected.
+
+### 6. Design principles and success direction
+
+Organization over generation; clarity over complexity; practical intelligence over AI for its own sake; institution independence; source traceability; user control and trustworthy reminders. Evaluate whether the product reduces setup/coordination effort, exposes deadlines and workload clearly, maintains reliable task and schedule state, and supports a manageable daily/weekly academic routine. Numeric acceptance thresholds and final feature priorities remain A1/A2 work.
 
 ## Candidate requirements (not yet adopted implementation contracts)
 
@@ -19,6 +54,7 @@ Intelligence supports organization rather than teaching. Use proportionate docum
 | FR-07 | Provide academic overview, module organization, calendar, tasks and configurable reminders. |
 | FR-08 | Earlier tutoring, quizzes and past-paper intelligence proposals superseded; excluded from current scope. |
 | FR-09 | Optional Curriculum Explorer concept: expandable programme/period → module → chapter/topic → objective → concise concept keywords and source pointers. Not a mandatory adopted feature or primary product identity. |
+| FR-10 | Investigate AI-supported academic organization: document comprehension, curriculum mapping, setup automation, workload estimates, conflict detection, planning recommendations, risk insights and natural-language organizational actions. Validate value and feasibility; retain review and correction paths. |
 
 Quality goals: low friction, reliable reminders, privacy, traceability, accessibility, recoverability and R0 additional cost. Local-first and extraction method remain feasibility decisions. Support alternative topic structures; distinguish source page labels from PDF indexes.
 
