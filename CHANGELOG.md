@@ -91,3 +91,7 @@ Flexible periods, identity-preserving module edits, manual assessment registrati
 ## 2026-12-09 | A4.2 closure readiness
 
 Keyboard, focus, modal and responsive interaction fixes; consolidated automated browser QA with portable report. See EV-0024. No phase progression inferred.
+
+## 2026-12-09 | A4.2 narrow calendar correction
+
+Preserve owner 43/44 browser report, wrap long unscheduled-task badges and contain calendar layout without hiding overflow. Keep the browser suite denominator and add overflow measurements. See EV-0025.

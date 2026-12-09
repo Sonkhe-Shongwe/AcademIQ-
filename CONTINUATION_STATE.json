@@ -260,6 +260,11 @@
       "path": "docs/evidence/2026-12-09-A4-closure-readiness.md",
       "purpose": "A4 closure readiness and browser QA handoff",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-09-A4-narrow-calendar-fix.md",
+      "purpose": "Owner browser QA failure and narrow calendar correction evidence",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -268,7 +273,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0015 original reported browser QA and EV-0016 28/28 DOM-independent checks retained. Owner screenshot confirms current candidate landing-page rendering locally only. EV-0017 governance audit; no new product/runtime tests. Product 0/12; foundation 0/4; TG01-TG08 open. EV-0018: 10/10 isolated Chromium checks for replacement change-review functions; full candidate integration pending. EV-0019 20/20 isolated triage checks; EV-0020 33/33 isolated planner checks; integrated browser pending. EV-0021 63/63 source checks; integrated browser pending. EV-0022 87/87 source checks; integrated browser pending. EV-0023 116/116 source checks; integrated browser pending. EV-0024 120/120 source checks; browser suite prepared, actual integrated run pending.",
+    "evidenceSummary": "EV-0015 original reported browser QA and EV-0016 28/28 DOM-independent checks retained. Owner screenshot confirms current candidate landing-page rendering locally only. EV-0017 governance audit; no new product/runtime tests. Product 0/12; foundation 0/4; TG01-TG08 open. EV-0018: 10/10 isolated Chromium checks for replacement change-review functions; full candidate integration pending. EV-0019 20/20 isolated triage checks; EV-0020 33/33 isolated planner checks; integrated browser pending. EV-0021 63/63 source checks; integrated browser pending. EV-0022 87/87 source checks; integrated browser pending. EV-0023 116/116 source checks; integrated browser pending. EV-0024 120/120 source checks; browser suite prepared, actual integrated run pending. EV-0025 owner EV-0024 report 43/44 (97.7%), narrow calendar failure; isolated Chromium correction 3/3 viewport assertions and 120/120 source checks. Full corrected browser rerun pending.",
     "unexecutedChecks": [
       "Actual browser interaction/accessibility checks and owner design adoption",
       "Owner-local retirement of Claude branch/files",
@@ -352,7 +357,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "A4.2: safely synchronize owner-designated clone, run consolidated automated browser QA at /qa.html?run=1 and reconcile report; fix decisive failures, obtain owner design adoption and explicit A5 grant. No further speculative prototype expansion. No production authority.",
+  "nextAuthorizedAction": "A4.2: safely pull corrected checkpoint in designated owner clone, run same automated 44-check browser suite at /qa.html?run=1 (EV-0025), reconcile result, obtain owner design adoption and explicit A5 grant. No speculative expansion or production authority.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -425,6 +430,10 @@
     {
       "path": "docs/evidence/2026-12-09-A4-closure-readiness.md",
       "role": "EV-0024 source verification; integrated browser pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-09-A4-narrow-calendar-fix.md",
+      "role": "EV-0025 owner-reported browser results, isolated Chromium correction; full rerun pending"
     }
   ],
   "existingGovernance": {
@@ -455,6 +464,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "4a9964b62a8c42f0d0cfd755af1fec2dead95da3e8c3baf5c314c34a1049eb8d"
+    "canonicalSha256": "d9f415559b61c51b45a85aa92d2d19cc0e84c31e95ed518af2d6b3b3f5360fb1"
   }
 }

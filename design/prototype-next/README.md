@@ -25,3 +25,5 @@ Manual module creation and task management are available in Modules. Use example
 Flexible periods, module editing, guarded archive/restore, and manual assessments are available in Modules. Inputs use synthetic example values only, and changes reset with the preview. See EV-0023.
 
 A4 closure: run the consolidated browser suite at `http://127.0.0.1:4174/qa.html?run=1` after safely updating the designated clone. Copy the report; all sample data runs in a separate iframe. Checks include keyboard and 1280/390px viewport behavior. Browser evidence and owner adoption are required before requesting A5. See EV-0024.
+
+EV-0025: owner reported 43/44 browser checks; narrow planner overflow corrected and reproduced in isolated Chromium. After pulling, rerun the same browser suite at `http://127.0.0.1:4174/qa.html?run=1`; report should identify EV-0025. Full corrected candidate verification pending.

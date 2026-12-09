@@ -46,3 +46,5 @@ Active preview: [design/prototype-next](../design/prototype-next/README.md). Ori
 **EV-0023:** [Academic setup and lifecycle](evidence/2026-12-09-A4-academic-lifecycle.md). 116/116 source checks, prior 87 (+ 33.3% regression-count growth). Browser integration pending. No formal acceptance change.
 
 **EV-0024:** [Closure readiness and browser QA handoff](evidence/2026-12-09-A4-closure-readiness.md). 120/120 source checks passed; browser suite extended and syntax checked; integrated run and owner adoption still pending. No acceptance change.
+
+**EV-0025:** [Owner browser QA and narrow calendar correction](evidence/2026-12-09-A4-narrow-calendar-fix.md). Owner report 43/44 (97.7%), one narrow-calendar failure; scoped correction passed three isolated Chromium viewport assertions and 120/120 existing source checks. Corrected integrated 44-check rerun pending; no formal acceptance change.

@@ -54,10 +54,10 @@ run.onclick=async function(){
     check("Narrow viewport width",()=>w.innerWidth===390);
     check("Closed mobile navigation is not focusable",()=>{const nav=d.querySelector("#sidebar");return w.getComputedStyle(nav).visibility==="hidden";});
     check("Mobile navigation opens and Escape restores focus",()=>{click('[data-action="toggle-sidebar"]');const nav=d.querySelector("#sidebar"),btn=d.querySelector(".mobile-nav-btn");const ok=nav.classList.contains("is-open")&&nav.contains(d.activeElement);key("Escape");return ok&&!nav.classList.contains("is-open")&&d.activeElement===btn;});
-    for(const view of views){check("Narrow "+view+" fits viewport",()=>{store.setView(view);return d.documentElement.scrollWidth<=w.innerWidth+2;});}
+    for(const view of views){check("Narrow "+view+" fits viewport",()=>{store.setView(view);const rootWidth=d.documentElement.scrollWidth;if(rootWidth>w.innerWidth+2)throw Error("Root width "+rootWidth+"px; viewport "+w.innerWidth+"px");return true;});}
     check("No observed script errors during interactions",()=>errors.length===0);
   }catch(e){check("Suite initialization",()=>{throw e;});}
-  finally{frame.src="about:blank";if(themeRead){try{if(oldTheme===null)localStorage.removeItem("academiq-preview-theme");else localStorage.setItem("academiq-preview-theme",oldTheme);}catch(e){}}run.disabled=false;summary.textContent=passed+" passed, "+failed+" failed";report.value=["AcademIQ browser QA | EV-0024","Browser: "+navigator.userAgent,summary.textContent,...Array.from(results.children,li=>li.textContent)].join("\n");copy.disabled=false;}
+  finally{frame.src="about:blank";if(themeRead){try{if(oldTheme===null)localStorage.removeItem("academiq-preview-theme");else localStorage.setItem("academiq-preview-theme",oldTheme);}catch(e){}}run.disabled=false;summary.textContent=passed+" passed, "+failed+" failed";report.value=["AcademIQ browser QA | EV-0025","Browser: "+navigator.userAgent,summary.textContent,...Array.from(results.children,li=>li.textContent)].join("\n");copy.disabled=false;}
 
 };
 if(new URLSearchParams(location.search).get("run")==="1")run.click();
