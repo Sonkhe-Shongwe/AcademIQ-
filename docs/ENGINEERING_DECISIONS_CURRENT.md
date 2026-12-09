@@ -13,9 +13,12 @@
 | ADR-009 | Institution-agnostic university application; UNISA only an example | Owner direction, 2026-12-09 |
 | ADR-010 | Explore expandable Curriculum Explorer hierarchy and concise keywords | Owner-originated floating feature; not adopted requirement |
 | ADR-011 | AI is welcome at any justified sophistication for organization; evaluate value, accuracy, privacy, performance and R0, not arbitrary model limits. Teaching/content-generation non-goals unchanged. | Owner clarification, 2026-12-09; refines ADR-008 |
+| ADR-012 | Academic information evolves; support progressive setup and review of later changes rather than requiring all information initially | Owner-endorsed product direction, 2026-12-09; proposed core requirement FR-11, detailed contract pending A1 |
 
 ADR-007: PilotODIN and Engineering-OS schemas are not interchangeable. Preserve original state, authority, evidence and history; audit compatibility before running eos-init/migrate. One live authority. Record each future decision's source/date, alternatives, consequences, status and supersession.
 
 New decisions supersede conflicting prior research proposals. See [direction record](research/A0_OWNER_PRODUCT_DIRECTION_2026-12-09.md).
 
 ADR-011: The capability boundary is product purpose, not AI sophistication. Candidate intelligent features are documented in the [product narrative](MASTER_SPECIFICATION.md#product-narrative-and-structural-outline); no provider/model selection or implementation authorization follows.
+
+ADR-012: See [consolidated proposal](research/A0_3_CONSOLIDATED_PRODUCT_PROPOSAL_2026-12-09.md). Later information is not automatically authoritative; confirm consequential changes and preserve history. No assumption of automatic university monitoring or integrations.

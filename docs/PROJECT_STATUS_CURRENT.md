@@ -20,3 +20,7 @@ A0 remains active. AcademIQ is a university-independent academic organizer/remin
 ## A0.2 research checkpoint
 
 Public-source comparator and institution-independent workflow research documented in [A0.2 report](research/A0_2_WORKFLOW_AND_ORGANIZER_RESEARCH_2026-12-09.md). Next: consolidated discovery and recommended scope. A0 remains in progress; no product implementation, acceptance or runtime credit.
+
+## A0.3 consolidation checkpoint
+
+[Consolidated product proposal](research/A0_3_CONSOLIDATED_PRODUCT_PROPOSAL_2026-12-09.md) ready for owner review; A0 documentary deliverables prepared but formal phase acceptance and A1 scope authorization pending. Academic change management is a proposed essential capability. No formal acceptance, product source or runtime credit.

@@ -1,0 +1,5 @@
+# EV-0006 | A0.3 consolidation
+
+Date: 2026-12-09. Expected parent: 42685c27dac685bd8e64e90c9c608ff90458f9b1. Scope: existing A0 public-safe research and documentary authority. Live parent and active references inspected; no pending runs/operations recorded; owner-local state unknown.
+
+Deliverable: [consolidated product proposal](../research/A0_3_CONSOLIDATED_PRODUCT_PROPOSAL_2026-12-09.md), candidate FR-11 and ADR-012 for owner-endorsed progressive academic change management; updated research register, index, state, status and history. Derived from existing research registers (21 + 20 source groups, overlapping), not new source research or measured evidence. Candidate feature priorities and A1 packages are recommendations, not owner-approved implementation scope. A0 documentary exit deliverables prepared; formal acceptance and A1 authorization pending. No application code, tests, private uploads, paid services, provider choice or phase advance. Candidate file links and state references checked before publication; actual remote HEAD readback external to this receipt.

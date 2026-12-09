@@ -55,7 +55,13 @@ Organization over generation; clarity over complexity; practical intelligence ov
 | FR-08 | Earlier tutoring, quizzes and past-paper intelligence proposals superseded; excluded from current scope. |
 | FR-09 | Optional Curriculum Explorer concept: expandable programme/period → module → chapter/topic → objective → concise concept keywords and source pointers. Not a mandatory adopted feature or primary product identity. |
 | FR-10 | Investigate AI-supported academic organization: document comprehension, curriculum mapping, setup automation, workload estimates, conflict detection, planning recommendations, risk insights and natural-language organizational actions. Validate value and feasibility; retain review and correction paths. |
+| FR-11 | Progressive academic change management (core candidate): operate with partial information; compare new/revised sources or manual updates, preview affected requirements/sessions/reminders, confirm changes, preserve prior versions and completed/locked work, reconcile dependent records. No automatic university monitoring assumed. |
 
 Quality goals: low friction, reliable reminders, privacy, traceability, accessibility, recoverability and R0 additional cost. Local-first and extraction method remain feasibility decisions. Support alternative topic structures; distinguish source page labels from PDF indexes.
 
 Unresolved: platform, storage, notification behavior, OCR/extraction, offline/sync, licence, deployment and MVP scope. See [research](research/RESEARCH_REGISTER.md), [decisions](ENGINEERING_DECISIONS_CURRENT.md) and [owner direction](research/A0_OWNER_PRODUCT_DIRECTION_2026-12-09.md).
+
+
+## Consolidated discovery proposal
+
+See [A0.3 product proposal](research/A0_3_CONSOLIDATED_PRODUCT_PROPOSAL_2026-12-09.md) for the recommended product priorities, student jobs, continuous academic change management and A1 requirements handoff. The owner endorsed accommodating evolving university information; exact feature priority and implementation contracts remain subject to A1 adoption.

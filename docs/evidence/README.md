@@ -9,3 +9,5 @@ EV-0003: [A0 product direction](2026-12-09-A0-product-direction.md). Scope refin
 EV-0004: [A0 narrative alignment](2026-12-09-A0-narrative-alignment.md). AI clarification and canonical outline; no product credit.
 
 EV-0005: [A0.2 workflow research](2026-12-09-A0-2-workflows.md). Documentary research only.
+
+EV-0006: [A0.3 consolidated product proposal](2026-12-09-A0-3-consolidation.md). Documentary synthesis only; owner review pending.

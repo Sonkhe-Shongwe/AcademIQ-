@@ -19,4 +19,8 @@ Current product narrative: [master specification outline](../MASTER_SPECIFICATIO
 - [Workflow and organizer research](A0_2_WORKFLOW_AND_ORGANIZER_RESEARCH_2026-12-09.md)
 - [20 source groups](A0_2_SOURCE_REGISTER_2026-12-09.md)
 
-Next: consolidate discovery and feature priorities for owner review; retain actual workflow feedback, feasibility, naming/licensing and scope uncertainties. No A1 advance.
+Consolidated in the [A0.3 proposal](A0_3_CONSOLIDATED_PRODUCT_PROPOSAL_2026-12-09.md).
+
+## A0.3 consolidation
+
+Research deliverables documented and ready for owner review. The proposal separates essential candidates, exploratory features, later considerations and non-goals. It treats academic change management as a core candidate, preserves both source registers and residual limitations. A0 is not formally accepted; A1 scope authorization required. No new external sources or measured tests in this synthesis.

@@ -8,12 +8,12 @@
     "github_repository_id": "1489848071"
   },
   "checkpoint": {
-    "operation_id": "AQ-A0-2-WORKFLOWS-20261209",
-    "parent_sha": "f1e9fc9a00e50558d526448ace5872b01b570e59",
-    "previous_snapshot_sha": "f1e9fc9a00e50558d526448ace5872b01b570e59",
+    "operation_id": "AQ-A0-3-CONSOLIDATION-20261209",
+    "parent_sha": "42685c27dac685bd8e64e90c9c608ff90458f9b1",
+    "previous_snapshot_sha": "42685c27dac685bd8e64e90c9c608ff90458f9b1",
     "state": "RECONCILED",
-    "scope": "A0.2 documentary workflow research; no implementation or acceptance change",
-    "receipt": "docs/evidence/2026-12-09-A0-2-workflows.md"
+    "scope": "Consolidated A0 proposal and candidate change management; formal A0 acceptance/A1 authorization pending",
+    "receipt": "docs/evidence/2026-12-09-A0-3-consolidation.md"
   },
   "product": {
     "sha": null,
@@ -32,18 +32,16 @@
     }
   },
   "task": {
-    "id": "A0.3",
-    "status": "READY",
-    "scope": "Consolidate A0 organizer-first university-independent product discovery and candidate feature priorities",
-    "blocker": "No blocking research dependency; real student workflow feedback, measured feasibility, naming/licensing and Engineering-OS readiness outstanding.",
-    "next_action_kind": "RESEARCH",
-    "next_action": "Synthesize initial and workflow research into product opportunity, core jobs, proposed scope and priorities, open questions and an A1 requirements proposal for owner review. No A1 execution or application code.",
+    "id": "A0.3-REVIEW",
+    "status": "BLOCKED",
+    "scope": "Owner review of consolidated A0 proposal and explicit A1 requirements scope authorization; no implementation",
+    "blocker": "A0 formal acceptance and A1 authorization pending. User evidence, measured feasibility, naming/licensing and Engineering-OS readiness remain outstanding; see proposal for residual limitations.",
+    "next_action_kind": "OWNER_SCOPE_CONFIRMATION",
+    "next_action": "Review consolidated proposal and authorize A1 requirements definition if satisfied; retain A0 history and limitations. No A1 execution or application implementation before applicable authority.",
     "read": [
+      "docs/research/A0_3_CONSOLIDATED_PRODUCT_PROPOSAL_2026-12-09.md",
       "docs/MASTER_SPECIFICATION.md",
-      "docs/research/A0_OWNER_PRODUCT_DIRECTION_2026-12-09.md",
-      "docs/research/A0_DISCOVERY_INITIAL_2026-12-09.md",
-      "docs/research/A0_2_WORKFLOW_AND_ORGANIZER_RESEARCH_2026-12-09.md",
-      "docs/research/A0_2_SOURCE_REGISTER_2026-12-09.md",
+      "docs/ENGINEERING_DECISIONS_CURRENT.md",
       "docs/research/RESEARCH_REGISTER.md",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md",
       "docs/SECURITY_PRIVACY_AND_DATA_CUSTODY.md"

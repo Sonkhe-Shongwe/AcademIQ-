@@ -48,3 +48,8 @@
 - [Workflow and organizer research](research/A0_2_WORKFLOW_AND_ORGANIZER_RESEARCH_2026-12-09.md)
 - [Source register](research/A0_2_SOURCE_REGISTER_2026-12-09.md)
 - [Checkpoint receipt](evidence/2026-12-09-A0-2-workflows.md)
+
+## A0.3 consolidated proposal
+
+- [Consolidated product discovery and A1 proposal](research/A0_3_CONSOLIDATED_PRODUCT_PROPOSAL_2026-12-09.md)
+- [Consolidation receipt](evidence/2026-12-09-A0-3-consolidation.md)
