@@ -1,0 +1,146 @@
+{
+  "schema_version": 2,
+  "schema_family": "academiq-pilotodin-continuation",
+  "repository": {
+    "name": "Sonkhe-Shongwe/AcademIQ-",
+    "branch": "main",
+    "visibility": "public",
+    "github_repository_id": "1489848071"
+  },
+  "checkpoint": {
+    "operation_id": "AQ-A3-ARCHITECTURE-20261209",
+    "parent_sha": "38e458b5e9a76f4960ca9c4bf00d59e5dadced40",
+    "previous_snapshot_sha": "38e458b5e9a76f4960ca9c4bf00d59e5dadced40",
+    "state": "RECONCILED",
+    "scope": "Conditional A2 planning baseline and A3 architecture proposal; A2 runtime gates open; no product credit",
+    "receipt": "docs/evidence/2026-12-09-A3-architecture.md"
+  },
+  "product": {
+    "sha": null,
+    "scope": "No application implementation",
+    "verification": []
+  },
+  "phase": {
+    "id": "A3",
+    "name": "System architecture",
+    "status": "IN_PROGRESS",
+    "acceptance": {
+      "foundation_passed": 0,
+      "foundation_total": 4,
+      "product_passed": 0,
+      "product_total": 12
+    }
+  },
+  "task": {
+    "id": "A3.4-REVIEW",
+    "status": "BLOCKED",
+    "scope": "Owner review of A3 logical architecture and explicit A4 design-only authority; keep technical gates open",
+    "blocker": "Architecture proposal not adopted. TG01–08 remain open; native reminder, target resource, recovery, provider and Engineering-OS readiness outstanding. No product implementation.",
+    "next_action_kind": "OWNER_SCOPE_CONFIRMATION",
+    "next_action": "Review A3 design package and if satisfied adopt provisional logical architecture and authorize A4 UI/UX design only. Retain A2 runtime debt and all acceptance requirements; no application code or installation authority.",
+    "read": [
+      "docs/ARCHITECTURE.md",
+      "docs/architecture/DOMAIN_MODEL.md",
+      "docs/architecture/APPLICATION_CONTRACTS.md",
+      "docs/architecture/CONSISTENCY_AND_RECOVERY.md",
+      "docs/architecture/THREAT_MODEL.md",
+      "docs/architecture/VALIDATION_MATRIX.md",
+      "docs/evidence/2026-12-09-A3-architecture.md",
+      "docs/ACCEPTANCE_CRITERIA.md",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md",
+      "docs/SECURITY_PRIVACY_AND_DATA_CUSTODY.md"
+    ]
+  },
+  "operation": {
+    "state": "NONE",
+    "id": null,
+    "expected_head": null,
+    "scope": null,
+    "recovery": null
+  },
+  "authority": {
+    "active_scope": "A3 architecture design and public-safe documentary checkpoints only; no A4 or application implementation; A2 runtime debt remains open",
+    "restricted_active": [],
+    "consumed": [
+      {
+        "id": "AQ-FOUNDATION-20261209",
+        "scope": "Initialize and publish documentation skeleton",
+        "source": "Owner request 2026-12-09",
+        "status": "CONSUMED"
+      },
+      {
+        "id": "AQ-A0-DISCOVERY-20261209",
+        "scope": "A0 documentary baseline accepted for progression; residual validation remains",
+        "source": "Owner continuation following A0.3 review recommendation 2026-12-09",
+        "status": "CONSUMED"
+      },
+      {
+        "id": "AQ-A1-REQUIREMENTS-20261209",
+        "scope": "A1 baseline accepted for progression; AC-01–AC-12 check families adopted, detailed thresholds pending",
+        "source": "Owner continuation following A1 review recommendation 2026-12-09",
+        "status": "CONSUMED"
+      },
+      {
+        "id": "AQ-A2-PLANNING-20261209",
+        "scope": "Conditional A2 documentary baseline accepted for architecture planning only; TG01–08 remain open",
+        "source": "Owner continuation following A2.4 review recommendation 2026-12-09",
+        "status": "CONSUMED"
+      }
+    ],
+    "forbidden": [
+      "Unauthorized phase advance",
+      "Private document/data publication",
+      "Paid services",
+      "Global installation/unrelated repo changes",
+      "Force-push/history rewrite",
+      "Unauthorized deployment/release"
+    ],
+    "hold": {
+      "active": false,
+      "scope": "A3 permitted; A4 onward, application implementation, paid services, global installation and release prohibited absent separate authority"
+    }
+  },
+  "pending_runs": [],
+  "pending_operations": [],
+  "unpublished_custody": {
+    "owner_local_state": "UNKNOWN",
+    "known_unpublished_count": null,
+    "notes": "Owner-local checkout not inspected"
+  },
+  "context": {
+    "phase_accountability": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md",
+    "protocol": "docs/continuation/PROTOCOL.md",
+    "index": "docs/DOCUMENTATION_INDEX.md",
+    "specification": "docs/MASTER_SPECIFICATION.md",
+    "roadmap": "docs/DEVELOPMENT_ROADMAP.md",
+    "scorecard": "docs/PROJECT_STATUS_CURRENT.md",
+    "decisions": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+    "evidence": "docs/evidence/README.md",
+    "reference": {
+      "repository": "Sonkhe-Shongwe/PilotODIN",
+      "branch": "feature/live-dev-workspace-20261023",
+      "commit": "f0db5bedae348e8e90ff49975e575ae449fe3e5d",
+      "path": "docs/continuation/PROTOCOL.md",
+      "purpose": "Design precedent only"
+    }
+  },
+  "remaining_risks": [
+    "R-01",
+    "R-02",
+    "R-03",
+    "R-04",
+    "R-05",
+    "R-06",
+    "R-07",
+    "R-08",
+    "R-09",
+    "R-10",
+    "R-11"
+  ],
+  "framework": {
+    "name": "Engineering-OS",
+    "reference_version": "0.6.0",
+    "integration": "NOT_VERIFIED_FOR_ACADEMIQ",
+    "compatibility": "Explicit adapter/migration required"
+  }
+}

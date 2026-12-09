@@ -47,3 +47,7 @@ Prepared provisional Windows local-first stack, resource targets, process bounda
 ## 2026-12-09 | A3 architecture proposal
 
 Conditional A2 planning baseline accepted, runtime debt retained. Prepared domain model, scoped application/worker/provider contracts, consistency/recovery, threat model and AC/TG traceability. No code, physical schema, runtime validation, adopted technology versions or acceptance change. A3 owner review pending.
+
+## 2026-12-09 | Native continuation migration and A4
+
+Owner-authorized native v2.0.0 migration; archived original state, preserved A0-A7 and AC-01-12, A4 design/prototypes only. Local hook validation pending; no production or global changes.

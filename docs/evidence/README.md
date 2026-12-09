@@ -25,3 +25,5 @@ EV-0011: [A2.3 memory constraint](2026-12-09-A2-3-memory-constraint.md). Owner-r
 EV-0012: [A2.4 synthesis](2026-12-09-A2-4-consolidation.md). Provisional technical recommendation; runtime feasibility incomplete, no product credit.
 
 EV-0013: [A3 architecture proposal](2026-12-09-A3-architecture.md). Conditional A2 planning baseline and proposed architecture; no product credit.
+
+EV-0014: [Native migration and A4 authority](2026-12-09-A4-eos-migration.md). Structural checks only; local runtime pending; no product credit.

@@ -95,3 +95,10 @@
 - [Threat model](architecture/THREAT_MODEL.md)
 - [Validation matrix](architecture/VALIDATION_MATRIX.md)
 - [Architecture receipt](evidence/2026-12-09-A3-architecture.md)
+
+## Native continuation and A4
+
+- [Migration mapping](continuation/MIGRATION_2026-12-09.md)
+- [Migration receipt](evidence/2026-12-09-A4-eos-migration.md)
+- [Archived legacy state](evidence/history/2026-12-09-pre-eos-continuation.json) (historical only)
+- [A4 design brief](design/DESIGN_BRIEF.md)

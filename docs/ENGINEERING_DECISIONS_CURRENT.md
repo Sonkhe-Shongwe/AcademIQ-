@@ -38,3 +38,7 @@ ADR-015 (PROPOSED, 2026-12-09): Local-first Windows desktop with Tauri/Rust, Rea
 ADR-016 (owner continuation 2026-12-09): accept A2 documentary recommendation as conditional A3 planning baseline; runtime debt retained, no unconditional feasibility closure or implementation authority. ADR-015 remains provisional as technology selection.
 
 ADR-017 (PROPOSED): single authoritative local core, typed application commands, versioned source/change review, durable native reminder intent, private staged file custody, optional provider/worker ports and independently validated schedule proposals. See [architecture package](ARCHITECTURE.md). Logical model and contracts await owner adoption; physical schema and runtime technology remain conditional. Explorer and natural-language commands remain exploratory.
+
+## Native integration and A4 authorization
+
+ADR-018 (owner authorization, 2026-12-09): One-time native Engineering-OS v2.0.0 migration supersedes ADR-007's pending compatibility decision. Preserve all prior history, evidence and approvals with one live authority. A3 logical architecture accepted provisionally for design only; A4 UI/UX and isolated synthetic prototypes authorized. A2 TG01-TG08 open. No production, final stack or global change approval. See [migration](continuation/MIGRATION_2026-12-09.md).

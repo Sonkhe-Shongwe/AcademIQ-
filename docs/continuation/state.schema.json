@@ -1,140 +1,482 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "AcademIQ independent PilotODIN-inspired continuation schema",
+  "$id": "schemas/continuation-state.schema.json",
+  "title": "Engineering-OS Universal Continuation State (v2.0.0)",
+  "description": "Provider-neutral, versioned project intelligence, verification, branch-ownership, and interruption-recovery ledger for Antigravity, ChatGPT, and compatible agents.",
   "type": "object",
-  "required": [
-    "schema_version",
-    "schema_family",
-    "repository",
-    "checkpoint",
-    "product",
-    "phase",
-    "task",
-    "operation",
-    "authority",
-    "pending_runs",
-    "pending_operations",
-    "unpublished_custody",
-    "context",
-    "remaining_risks",
-    "framework"
-  ],
   "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "frameworkVersion",
+    "minCompatibleFrameworkVersion",
+    "repositoryIdentity",
+    "project",
+    "currentPhase",
+    "activePackage",
+    "authorization",
+    "requirementsAndAcceptance",
+    "architectureAndDecisions",
+    "phases",
+    "artifacts",
+    "verification",
+    "knownLimitations",
+    "blockers",
+    "interruptedOperation",
+    "branchOwnership",
+    "checkpoints",
+    "nextAuthorizedAction",
+    "historicalContextRefs",
+    "existingGovernance",
+    "environmentSnapshot",
+    "integrity"
+  ],
   "properties": {
-    "schema_version": {
-      "const": 2
+    "schemaVersion": {
+      "type": "string",
+      "const": "2.0.0"
     },
-    "schema_family": {
-      "const": "academiq-pilotodin-continuation"
+    "frameworkVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
     },
-    "repository": {
+    "minCompatibleFrameworkVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "repositoryIdentity": {
       "type": "object",
-      "required": [
-        "name",
-        "branch",
-        "visibility",
-        "github_repository_id"
-      ]
+      "additionalProperties": false,
+      "required": ["id", "displayName", "remoteUrl", "defaultBranch", "visibility"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "displayName": { "type": "string", "minLength": 1 },
+        "remoteUrl": { "type": ["string", "null"] },
+        "defaultBranch": { "type": "string", "minLength": 1 },
+        "visibility": {
+          "type": ["string", "null"],
+          "enum": ["local", "private", "public", "unknown", null]
+        }
+      }
     },
-    "checkpoint": {
+    "project": {
       "type": "object",
-      "required": [
-        "operation_id",
-        "parent_sha",
-        "previous_snapshot_sha",
-        "state",
-        "scope",
-        "receipt"
-      ]
+      "additionalProperties": false,
+      "required": ["name", "displayName", "pluginVersion", "repositoryScope"],
+      "properties": {
+        "name": { "type": "string" },
+        "displayName": { "type": "string" },
+        "pluginVersion": { "type": "string" },
+        "repositoryScope": { "type": "string" }
+      }
     },
-    "product": {
+    "currentPhase": {
       "type": "object",
-      "required": [
-        "sha",
-        "scope",
-        "verification"
-      ]
+      "additionalProperties": false,
+      "required": ["id", "name", "status"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["not_started", "in_progress", "implemented", "verified", "accepted"]
+        }
+      }
     },
-    "phase": {
+    "activePackage": {
       "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "status"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["not_started", "in_progress", "implemented", "verified", "accepted"]
+        }
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authorizedPhases", "nextAuthorizedPackage", "approvalRequiredFor"],
+      "properties": {
+        "authorizedPhases": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "nextAuthorizedPackage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "phase", "title", "prerequisites", "authorizationRequired"],
+          "properties": {
+            "id": { "type": "string" },
+            "phase": { "type": "string" },
+            "title": { "type": "string" },
+            "prerequisites": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "authorizationRequired": { "type": "boolean" }
+          }
+        },
+        "approvalRequiredFor": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "requirementsAndAcceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["specRefs", "acceptanceCriteriaRef", "summary"],
+      "properties": {
+        "specRefs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "acceptanceCriteriaRef": { "type": ["string", "null"] },
+        "summary": { "type": "string" }
+      }
+    },
+    "architectureAndDecisions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["architectureRef", "decisionRegisterRef", "latestAdr"],
+      "properties": {
+        "architectureRef": { "type": ["string", "null"] },
+        "decisionRegisterRef": { "type": ["string", "null"] },
+        "latestAdr": { "type": ["string", "null"] }
+      }
+    },
+    "phases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "status", "packages"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["not_started", "in_progress", "implemented", "verified", "accepted"]
+          },
+          "packages": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "title", "status"],
+              "properties": {
+                "id": { "type": "string" },
+                "title": { "type": "string" },
+                "status": {
+                  "type": "string",
+                  "enum": ["not_started", "in_progress", "implemented", "verified", "accepted"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "purpose", "status"],
+        "properties": {
+          "path": { "type": "string" },
+          "purpose": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["proposed", "implemented", "tested", "verified", "accepted"]
+          }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
       "required": [
-        "id",
-        "name",
+        "lastRunAt",
+        "validatorCommand",
         "status",
-        "acceptance"
-      ]
+        "checksPassed",
+        "checksFailed",
+        "evidenceSummary",
+        "unexecutedChecks",
+        "sourceRevision"
+      ],
+      "properties": {
+        "lastRunAt": { "type": "string" },
+        "validatorCommand": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "passed", "failed"] },
+        "checksPassed": { "type": "integer", "minimum": 0 },
+        "checksFailed": { "type": "integer", "minimum": 0 },
+        "evidenceSummary": { "type": "string" },
+        "unexecutedChecks": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "approvedVerificationCommands": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "checkedCriteria": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "sourceRevision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["headSha", "treeHash", "sourceTreeSha256", "workingTreeClean"],
+          "properties": {
+            "headSha": { "type": ["string", "null"] },
+            "treeHash": { "type": ["string", "null"] },
+            "sourceTreeSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            "workingTreeClean": { "type": "boolean" }
+          }
+        }
+      }
     },
-    "task": {
-      "type": "object",
+    "knownLimitations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "severity", "summary", "mitigation"],
+        "properties": {
+          "id": { "type": "string" },
+          "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+          "summary": { "type": "string" },
+          "mitigation": { "type": "string" }
+        }
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "summary", "severity", "blockingTarget"],
+        "properties": {
+          "id": { "type": "string" },
+          "summary": { "type": "string" },
+          "severity": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+          "blockingTarget": { "type": "string" }
+        }
+      }
+    },
+    "interruptedOperation": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
       "required": [
-        "id",
-        "status",
-        "scope",
-        "blocker",
-        "next_action_kind",
-        "next_action",
-        "read"
-      ]
+        "operationId",
+        "phase",
+        "package",
+        "startedAt",
+        "lastSafeStep",
+        "pendingSteps",
+        "resumeHint"
+      ],
+      "properties": {
+        "operationId": { "type": "string" },
+        "phase": { "type": "string" },
+        "package": { "type": "string" },
+        "startedAt": { "type": "string" },
+        "lastSafeStep": { "type": "string" },
+        "pendingSteps": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "resumeHint": { "type": "string" }
+      }
     },
-    "operation": {
+    "branchOwnership": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
-        "state",
-        "id",
-        "expected_head",
-        "scope",
-        "recovery"
-      ]
+        "activeBranch",
+        "ownerAgent",
+        "leaseAcquiredAt",
+        "ownedPaths",
+        "concurrentModificationGuard"
+      ],
+      "properties": {
+        "activeBranch": { "type": "string" },
+        "ownerAgent": { "type": "string" },
+        "leaseAcquiredAt": { "type": "string" },
+        "ownedPaths": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "concurrentModificationGuard": { "type": "boolean" }
+      }
     },
-    "authority": {
+    "checkpoints": {
       "type": "object",
-      "required": [
-        "active_scope",
-        "restricted_active",
-        "consumed",
-        "forbidden",
-        "hold"
-      ]
+      "additionalProperties": false,
+      "required": ["local", "published", "globallyInstalled"],
+      "properties": {
+        "local": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "initialized",
+            "branch",
+            "headSha",
+            "treeHash",
+            "dirty",
+            "unpushedCommits",
+            "checkpointTag"
+          ],
+          "properties": {
+            "initialized": { "type": "boolean" },
+            "branch": { "type": "string" },
+            "headSha": { "type": ["string", "null"] },
+            "treeHash": { "type": ["string", "null"] },
+            "dirty": { "type": "boolean" },
+            "unpushedCommits": { "type": "integer", "minimum": 0 },
+            "behindCommits": { "type": "integer", "minimum": 0 },
+            "remoteSyncState": {
+              "type": "string",
+              "enum": [
+                "in_sync_cached",
+                "in_sync_live",
+                "in_sync_caller_asserted",
+                "ahead",
+                "behind",
+                "diverged",
+                "missing_tracking_ref",
+                "no_remote",
+                "unknown"
+              ]
+            },
+            "checkpointTag": { "type": ["string", "null"] }
+          }
+        },
+        "published": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "remoteName",
+            "remoteUrl",
+            "visibility",
+            "remoteHeadSha",
+            "publishedTag",
+            "remotePublished",
+            "synchronized"
+          ],
+          "properties": {
+            "remoteName": { "type": ["string", "null"] },
+            "remoteUrl": { "type": ["string", "null"] },
+            "visibility": {
+              "type": ["string", "null"],
+              "enum": ["local", "private", "public", "unknown", null]
+            },
+            "remoteHeadSha": { "type": ["string", "null"] },
+            "publishedTag": { "type": ["string", "null"] },
+            "remotePublished": { "type": "boolean" },
+            "synchronized": { "type": "boolean" },
+            "remoteSyncSource": {
+              "type": "string",
+              "enum": [
+                "cached_tracking_ref",
+                "live_remote_verified",
+                "caller_asserted_unverified",
+                "remote_probe_failed",
+                "none"
+              ]
+            },
+            "remoteSyncState": {
+              "type": "string",
+              "enum": [
+                "in_sync_cached",
+                "in_sync_live",
+                "in_sync_caller_asserted",
+                "ahead",
+                "behind",
+                "diverged",
+                "missing_tracking_ref",
+                "no_remote",
+                "unknown"
+              ]
+            }
+          }
+        },
+        "globallyInstalled": { "type": "boolean" }
+      }
     },
-    "pending_runs": {
-      "type": "array"
+    "nextAuthorizedAction": {
+      "type": "string",
+      "minLength": 1
     },
-    "pending_operations": {
-      "type": "array"
+    "historicalContextRefs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "role"],
+        "properties": {
+          "path": { "type": "string" },
+          "role": { "type": "string" }
+        }
+      }
     },
-    "unpublished_custody": {
+    "existingGovernance": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
-        "owner_local_state",
-        "known_unpublished_count",
-        "notes"
-      ]
+        "overlayMode",
+        "preservedFiles",
+        "ciPipelines",
+        "branchProtectionsDetected",
+        "migratedFromSchemaVersion"
+      ],
+      "properties": {
+        "overlayMode": { "type": "boolean" },
+        "preservedFiles": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "ciPipelines": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "branchProtectionsDetected": { "type": "boolean" },
+        "migratedFromSchemaVersion": { "type": ["string", "null"] }
+      }
     },
-    "context": {
+    "environmentSnapshot": {
       "type": "object",
-      "required": [
-        "phase_accountability",
-        "protocol",
-        "index",
-        "specification",
-        "roadmap",
-        "scorecard",
-        "decisions",
-        "evidence",
-        "reference"
-      ]
+      "additionalProperties": false,
+      "required": ["capturedAt", "os", "shell", "tools", "ecosystemCounts"],
+      "properties": {
+        "capturedAt": { "type": "string" },
+        "os": { "type": "string" },
+        "shell": { "type": "string" },
+        "tools": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "ecosystemCounts": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        }
+      }
     },
-    "remaining_risks": {
-      "type": "array"
-    },
-    "framework": {
+    "integrity": {
       "type": "object",
-      "required": [
-        "name",
-        "reference_version",
-        "integration",
-        "compatibility"
-      ]
+      "additionalProperties": false,
+      "required": ["algorithm", "canonicalSha256"],
+      "properties": {
+        "algorithm": { "type": "string", "const": "sha256" },
+        "canonicalSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
     }
   }
 }

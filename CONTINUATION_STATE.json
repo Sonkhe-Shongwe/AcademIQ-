@@ -1,146 +1,352 @@
 {
-  "schema_version": 2,
-  "schema_family": "academiq-pilotodin-continuation",
-  "repository": {
-    "name": "Sonkhe-Shongwe/AcademIQ-",
-    "branch": "main",
-    "visibility": "public",
-    "github_repository_id": "1489848071"
+  "schemaVersion": "2.0.0",
+  "frameworkVersion": "0.6.3",
+  "minCompatibleFrameworkVersion": "0.6.3",
+  "repositoryIdentity": {
+    "id": "academiq-1489848071",
+    "displayName": "AcademIQ",
+    "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
+    "defaultBranch": "main",
+    "visibility": "public"
   },
-  "checkpoint": {
-    "operation_id": "AQ-A3-ARCHITECTURE-20261209",
-    "parent_sha": "38e458b5e9a76f4960ca9c4bf00d59e5dadced40",
-    "previous_snapshot_sha": "38e458b5e9a76f4960ca9c4bf00d59e5dadced40",
-    "state": "RECONCILED",
-    "scope": "Conditional A2 planning baseline and A3 architecture proposal; A2 runtime gates open; no product credit",
-    "receipt": "docs/evidence/2026-12-09-A3-architecture.md"
+  "project": {
+    "name": "academiq",
+    "displayName": "AcademIQ",
+    "pluginVersion": "0.6.3",
+    "repositoryScope": "Institution-independent academic organizer; A4 design and isolated synthetic prototypes only; no production implementation."
   },
-  "product": {
-    "sha": null,
-    "scope": "No application implementation",
-    "verification": []
+  "currentPhase": {
+    "id": "A4",
+    "name": "UI/UX and visual identity",
+    "status": "in_progress"
   },
-  "phase": {
-    "id": "A3",
-    "name": "System architecture",
-    "status": "IN_PROGRESS",
-    "acceptance": {
-      "foundation_passed": 0,
-      "foundation_total": 4,
-      "product_passed": 0,
-      "product_total": 12
-    }
+  "activePackage": {
+    "id": "A4.1",
+    "title": "Representative interactive design prototype",
+    "status": "in_progress"
   },
-  "task": {
-    "id": "A3.4-REVIEW",
-    "status": "BLOCKED",
-    "scope": "Owner review of A3 logical architecture and explicit A4 design-only authority; keep technical gates open",
-    "blocker": "Architecture proposal not adopted. TG01–08 remain open; native reminder, target resource, recovery, provider and Engineering-OS readiness outstanding. No product implementation.",
-    "next_action_kind": "OWNER_SCOPE_CONFIRMATION",
-    "next_action": "Review A3 design package and if satisfied adopt provisional logical architecture and authorize A4 UI/UX design only. Retain A2 runtime debt and all acceptance requirements; no application code or installation authority.",
-    "read": [
-      "docs/ARCHITECTURE.md",
-      "docs/architecture/DOMAIN_MODEL.md",
-      "docs/architecture/APPLICATION_CONTRACTS.md",
-      "docs/architecture/CONSISTENCY_AND_RECOVERY.md",
-      "docs/architecture/THREAT_MODEL.md",
-      "docs/architecture/VALIDATION_MATRIX.md",
-      "docs/evidence/2026-12-09-A3-architecture.md",
-      "docs/ACCEPTANCE_CRITERIA.md",
-      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md",
-      "docs/SECURITY_PRIVACY_AND_DATA_CUSTODY.md"
+  "authorization": {
+    "authorizedPhases": [
+      "A4"
+    ],
+    "nextAuthorizedPackage": {
+      "id": "A4.1",
+      "phase": "A4",
+      "title": "Representative interactive design prototype",
+      "prerequisites": [
+        "Reconcile local custody and fast-forward to migrated main",
+        "Verify native integrity, identity and permitted workspace write",
+        "Read requirements, architecture and design brief"
+      ],
+      "authorizationRequired": false
+    },
+    "approvalRequiredFor": [
+      "A5 or later phase",
+      "production application implementation",
+      "scope or acceptance denominator change",
+      "private document/data transfer or publication",
+      "paid services",
+      "global installation or unrelated repository changes",
+      "destructive operations, force push or history rewrite",
+      "deployment or release",
+      "public disclosure beyond approved public-safe A4 checkpoints"
     ]
   },
-  "operation": {
-    "state": "NONE",
-    "id": null,
-    "expected_head": null,
-    "scope": null,
-    "recovery": null
-  },
-  "authority": {
-    "active_scope": "A3 architecture design and public-safe documentary checkpoints only; no A4 or application implementation; A2 runtime debt remains open",
-    "restricted_active": [],
-    "consumed": [
-      {
-        "id": "AQ-FOUNDATION-20261209",
-        "scope": "Initialize and publish documentation skeleton",
-        "source": "Owner request 2026-12-09",
-        "status": "CONSUMED"
-      },
-      {
-        "id": "AQ-A0-DISCOVERY-20261209",
-        "scope": "A0 documentary baseline accepted for progression; residual validation remains",
-        "source": "Owner continuation following A0.3 review recommendation 2026-12-09",
-        "status": "CONSUMED"
-      },
-      {
-        "id": "AQ-A1-REQUIREMENTS-20261209",
-        "scope": "A1 baseline accepted for progression; AC-01–AC-12 check families adopted, detailed thresholds pending",
-        "source": "Owner continuation following A1 review recommendation 2026-12-09",
-        "status": "CONSUMED"
-      },
-      {
-        "id": "AQ-A2-PLANNING-20261209",
-        "scope": "Conditional A2 documentary baseline accepted for architecture planning only; TG01–08 remain open",
-        "source": "Owner continuation following A2.4 review recommendation 2026-12-09",
-        "status": "CONSUMED"
-      }
+  "requirementsAndAcceptance": {
+    "specRefs": [
+      "docs/MASTER_SPECIFICATION.md",
+      "docs/requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md",
+      "docs/design/DESIGN_BRIEF.md",
+      "docs/PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md",
+      "docs/SECURITY_PRIVACY_AND_DATA_CUSTODY.md"
     ],
-    "forbidden": [
-      "Unauthorized phase advance",
-      "Private document/data publication",
-      "Paid services",
-      "Global installation/unrelated repo changes",
-      "Force-push/history rewrite",
-      "Unauthorized deployment/release"
-    ],
-    "hold": {
-      "active": false,
-      "scope": "A3 permitted; A4 onward, application implementation, paid services, global installation and release prohibited absent separate authority"
+    "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
+    "summary": "AC-01 through AC-12 adopted; product 0/12 and foundation 0/4; no product source or tests. EX-01/02 exploratory. Scorecard owns earned credit. TG01-TG08 open. A4 prototype is not production."
+  },
+  "architectureAndDecisions": {
+    "architectureRef": "docs/ARCHITECTURE.md",
+    "decisionRegisterRef": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+    "latestAdr": "ADR-018"
+  },
+  "phases": [
+    {
+      "id": "A0",
+      "name": "Product discovery",
+      "status": "accepted",
+      "packages": [
+        {
+          "id": "A0",
+          "title": "Documentary discovery baseline",
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "name": "Product requirements",
+      "status": "accepted",
+      "packages": [
+        {
+          "id": "A1",
+          "title": "Requirements baseline",
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "Technical feasibility",
+      "status": "in_progress",
+      "packages": [
+        {
+          "id": "A2.4",
+          "title": "Conditional recommendation; TG01-TG08 outstanding",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "System architecture",
+      "status": "accepted",
+      "packages": [
+        {
+          "id": "A3",
+          "title": "Provisional logical architecture only",
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "UI/UX and visual identity",
+      "status": "in_progress",
+      "packages": [
+        {
+          "id": "A4.1",
+          "title": "Representative interactive design prototype",
+          "status": "in_progress"
+        },
+        {
+          "id": "A4.2",
+          "title": "Design review and refinement",
+          "status": "not_started"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "Implementation blueprint",
+      "status": "not_started",
+      "packages": [
+        {
+          "id": "A5",
+          "title": "Implementation blueprint",
+          "status": "not_started"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "name": "Application development",
+      "status": "not_started",
+      "packages": [
+        {
+          "id": "A6",
+          "title": "Working vertical slices",
+          "status": "not_started"
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "name": "Integrated acceptance",
+      "status": "not_started",
+      "packages": [
+        {
+          "id": "A7",
+          "title": "Independent integrated acceptance",
+          "status": "not_started"
+        }
+      ]
     }
-  },
-  "pending_runs": [],
-  "pending_operations": [],
-  "unpublished_custody": {
-    "owner_local_state": "UNKNOWN",
-    "known_unpublished_count": null,
-    "notes": "Owner-local checkout not inspected"
-  },
-  "context": {
-    "phase_accountability": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md",
-    "protocol": "docs/continuation/PROTOCOL.md",
-    "index": "docs/DOCUMENTATION_INDEX.md",
-    "specification": "docs/MASTER_SPECIFICATION.md",
-    "roadmap": "docs/DEVELOPMENT_ROADMAP.md",
-    "scorecard": "docs/PROJECT_STATUS_CURRENT.md",
-    "decisions": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-    "evidence": "docs/evidence/README.md",
-    "reference": {
-      "repository": "Sonkhe-Shongwe/PilotODIN",
-      "branch": "feature/live-dev-workspace-20261023",
-      "commit": "f0db5bedae348e8e90ff49975e575ae449fe3e5d",
-      "path": "docs/continuation/PROTOCOL.md",
-      "purpose": "Design precedent only"
-    }
-  },
-  "remaining_risks": [
-    "R-01",
-    "R-02",
-    "R-03",
-    "R-04",
-    "R-05",
-    "R-06",
-    "R-07",
-    "R-08",
-    "R-09",
-    "R-10",
-    "R-11"
   ],
-  "framework": {
-    "name": "Engineering-OS",
-    "reference_version": "0.6.0",
-    "integration": "NOT_VERIFIED_FOR_ACADEMIQ",
-    "compatibility": "Explicit adapter/migration required"
+  "artifacts": [
+    {
+      "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
+      "purpose": "Exact historical predecessor manifest; no live authority",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-09-A4-eos-migration.md",
+      "purpose": "Migration and authorization receipt",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "purpose": "Provisional logical architecture baseline",
+      "status": "accepted"
+    },
+    {
+      "path": "docs/design/DESIGN_BRIEF.md",
+      "purpose": "A4 design brief",
+      "status": "proposed"
+    }
+  ],
+  "verification": {
+    "lastRunAt": "",
+    "validatorCommand": "python docs/continuation/validate_state.py",
+    "status": "pending",
+    "checksPassed": 0,
+    "checksFailed": 0,
+    "evidenceSummary": "No local or product tests. Remote migration structural checks in receipt. All-zero source digest denotes unverified, not passing evidence. Local custody unknown.",
+    "unexecutedChecks": [
+      "Owner-local native hook write and lifecycle",
+      "A4 browser prototype checks",
+      "TG01-TG08",
+      "AC-01-AC-12"
+    ],
+    "approvedVerificationCommands": [
+      "python docs/continuation/validate_state.py"
+    ],
+    "checkedCriteria": [],
+    "sourceRevision": {
+      "headSha": null,
+      "treeHash": null,
+      "sourceTreeSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "workingTreeClean": false
+    }
+  },
+  "knownLimitations": [
+    {
+      "id": "AQ-A2-DEBT",
+      "severity": "high",
+      "summary": "TG01-TG08 runtime and rights gates outstanding; A2 conditional only.",
+      "mitigation": "Retain gates; no production implementation without applicable evidence and authority."
+    },
+    {
+      "id": "AQ-EOS-RUNTIME",
+      "severity": "medium",
+      "summary": "Local native hook/lifecycle execution not yet verified; patched specialist runtime reprobe deferred.",
+      "mitigation": "Verify on synchronized checkout; use working fallback; no non-blocking framework remediation."
+    },
+    {
+      "id": "AQ-CUSTODY",
+      "severity": "medium",
+      "summary": "Local dirty/unpublished state unknown; remote predecessor pending arrays empty.",
+      "mitigation": "Inspect and reconcile local state; no reset or overwrite."
+    }
+  ],
+  "blockers": [
+    {
+      "id": "AQ-TG",
+      "summary": "TG01-TG08 outstanding and no production authority",
+      "severity": "high",
+      "blockingTarget": "A6 production implementation"
+    },
+    {
+      "id": "AQ-A5-HOLD",
+      "summary": "A4 only; design adoption and next phase grant required",
+      "severity": "high",
+      "blockingTarget": "A5 onward"
+    }
+  ],
+  "interruptedOperation": null,
+  "branchOwnership": {
+    "activeBranch": "main",
+    "ownerAgent": "unassigned",
+    "leaseAcquiredAt": "",
+    "ownedPaths": [],
+    "concurrentModificationGuard": true
+  },
+  "checkpoints": {
+    "local": {
+      "initialized": false,
+      "branch": "main",
+      "headSha": null,
+      "treeHash": null,
+      "dirty": false,
+      "unpushedCommits": 0,
+      "remoteSyncState": "unknown",
+      "checkpointTag": null
+    },
+    "published": {
+      "remoteName": "origin",
+      "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
+      "visibility": "public",
+      "remoteHeadSha": "fc2fb53e75bf8d5f8906b2163f6ef984be8edfc9",
+      "publishedTag": null,
+      "remotePublished": true,
+      "synchronized": false,
+      "remoteSyncSource": "none",
+      "remoteSyncState": "unknown"
+    },
+    "globallyInstalled": false
+  },
+  "nextAuthorizedAction": "Reconcile local custody and fast-forward main to this migration checkpoint. Validate native digest and a permitted workspace write with hooks enabled. Continue A4 only: build an isolated interactive prototype with synthetic data, browser verify and publish a public-safe checkpoint. No production implementation, global changes or A5 advance. Use verified fallback and product-first stopping rule.",
+  "historicalContextRefs": [
+    {
+      "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
+      "role": "Exact historical manifest containing prior grants, custody, checkpoint, task, operation, risks and acceptance. Not live authority."
+    },
+    {
+      "path": "docs/continuation/MIGRATION_2026-12-09.md",
+      "role": "Migration mapping and authority preservation"
+    },
+    {
+      "path": "docs/evidence/2026-12-09-A4-eos-migration.md",
+      "role": "Authorization and migration receipt"
+    },
+    {
+      "path": "docs/PROJECT_STATUS_CURRENT.md",
+      "role": "Earned acceptance scorecard"
+    },
+    {
+      "path": "docs/DEVELOPMENT_ROADMAP.md",
+      "role": "A0-A7 roadmap"
+    },
+    {
+      "path": "docs/RISK_REGISTER.md",
+      "role": "R-01-R-11 and gate risks"
+    },
+    {
+      "path": "docs/evidence/2026-12-09-A3-architecture.md",
+      "role": "Prior architecture receipt"
+    },
+    {
+      "path": "docs/research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md",
+      "role": "Conditional stack and runtime gates"
+    }
+  ],
+  "existingGovernance": {
+    "overlayMode": true,
+    "preservedFiles": [
+      "AGENTS.md",
+      "START_HERE.md",
+      "GEMINI.md",
+      "docs/continuation/PROTOCOL.md",
+      "docs/MASTER_SPECIFICATION.md",
+      "docs/ACCEPTANCE_CRITERIA.md",
+      "docs/DEVELOPMENT_ROADMAP.md",
+      "docs/PROJECT_STATUS_CURRENT.md",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md"
+    ],
+    "ciPipelines": [],
+    "branchProtectionsDetected": false,
+    "migratedFromSchemaVersion": "academiq-pilotodin-continuation:2"
+  },
+  "environmentSnapshot": {
+    "capturedAt": "2026-12-09",
+    "os": "Owner reports Windows 11 x64; remote migration via GitHub connector",
+    "shell": "Owner-local not inspected",
+    "tools": {
+      "Engineering-OS": "0.6.3 reported installed; AcademIQ activation pending"
+    },
+    "ecosystemCounts": {}
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "canonicalSha256": "575ae1327b19e830f9db1e4d013c0c6dfa7536d5b6a791b002282f2b6d3324d7"
   }
 }
