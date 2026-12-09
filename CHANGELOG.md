@@ -11,3 +11,7 @@ Public-source competitor, UNISA workflow, learning science, extraction and sched
 ## 2026-12-09 | A0 narrative alignment
 
 Recorded organizer-first, institution-independent direction, optional Curriculum Explorer and explicit AI-enabling philosophy. Aligned narrative, research, candidate architecture, decision register, index and evidence; no implementation or acceptance change.
+
+## 2026-12-09 | A0.2 workflow research
+
+Expanded organizer benchmarks, diverse institutional source structures, scheduling/reminder distinctions, student journey and illustrative synthetic scenario. No implementation or acceptance change.

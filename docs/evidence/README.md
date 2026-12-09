@@ -7,3 +7,5 @@ EV-0002: [A0 initial discovery](2026-12-09-A0-initial-discovery.md). Public-sour
 EV-0003: [A0 product direction](2026-12-09-A0-product-direction.md). Scope refinement only.
 
 EV-0004: [A0 narrative alignment](2026-12-09-A0-narrative-alignment.md). AI clarification and canonical outline; no product credit.
+
+EV-0005: [A0.2 workflow research](2026-12-09-A0-2-workflows.md). Documentary research only.

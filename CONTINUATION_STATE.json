@@ -8,12 +8,12 @@
     "github_repository_id": "1489848071"
   },
   "checkpoint": {
-    "operation_id": "AQ-A0-NARRATIVE-20261209",
-    "parent_sha": "0b7e9ccddfe490412f4f35ede74f3cf5f45daf19",
-    "previous_snapshot_sha": "0b7e9ccddfe490412f4f35ede74f3cf5f45daf19",
+    "operation_id": "AQ-A0-2-WORKFLOWS-20261209",
+    "parent_sha": "f1e9fc9a00e50558d526448ace5872b01b570e59",
+    "previous_snapshot_sha": "f1e9fc9a00e50558d526448ace5872b01b570e59",
     "state": "RECONCILED",
-    "scope": "Canonical product narrative and AI clarification; no implementation or acceptance change",
-    "receipt": "docs/evidence/2026-12-09-A0-narrative-alignment.md"
+    "scope": "A0.2 documentary workflow research; no implementation or acceptance change",
+    "receipt": "docs/evidence/2026-12-09-A0-2-workflows.md"
   },
   "product": {
     "sha": null,
@@ -32,17 +32,19 @@
     }
   },
   "task": {
-    "id": "A0.2",
+    "id": "A0.3",
     "status": "READY",
-    "scope": "Continue A0 university-independent intelligent academic organizer/reminder discovery; AI welcome where organizationally useful",
-    "blocker": "No blocking research dependency; user workflow feedback and diverse permitted sample evidence outstanding. Engineering-OS runtime readiness before implementation.",
+    "scope": "Consolidate A0 organizer-first university-independent product discovery and candidate feature priorities",
+    "blocker": "No blocking research dependency; real student workflow feedback, measured feasibility, naming/licensing and Engineering-OS readiness outstanding.",
     "next_action_kind": "RESEARCH",
-    "next_action": "Research diverse academic planner workflows and syllabi, reliable scheduling/reminders, and justified deterministic/AI/hybrid organization capabilities. Keep generated study notes, exercise banks and broad tutoring out of scope; explore optional Curriculum Explorer. Consolidate evidence before A1.",
+    "next_action": "Synthesize initial and workflow research into product opportunity, core jobs, proposed scope and priorities, open questions and an A1 requirements proposal for owner review. No A1 execution or application code.",
     "read": [
       "docs/MASTER_SPECIFICATION.md",
       "docs/research/A0_OWNER_PRODUCT_DIRECTION_2026-12-09.md",
+      "docs/research/A0_DISCOVERY_INITIAL_2026-12-09.md",
+      "docs/research/A0_2_WORKFLOW_AND_ORGANIZER_RESEARCH_2026-12-09.md",
+      "docs/research/A0_2_SOURCE_REGISTER_2026-12-09.md",
       "docs/research/RESEARCH_REGISTER.md",
-      "docs/ENGINEERING_DECISIONS_CURRENT.md",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md",
       "docs/SECURITY_PRIVACY_AND_DATA_CUSTODY.md"
     ]

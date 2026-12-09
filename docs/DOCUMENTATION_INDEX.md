@@ -42,3 +42,9 @@
 - [Owner product direction and AI clarification](research/A0_OWNER_PRODUCT_DIRECTION_2026-12-09.md)
 - [Scope-refinement receipt](evidence/2026-12-09-A0-product-direction.md)
 - [Narrative alignment receipt](evidence/2026-12-09-A0-narrative-alignment.md)
+
+## A0.2 workflow research
+
+- [Workflow and organizer research](research/A0_2_WORKFLOW_AND_ORGANIZER_RESEARCH_2026-12-09.md)
+- [Source register](research/A0_2_SOURCE_REGISTER_2026-12-09.md)
+- [Checkpoint receipt](evidence/2026-12-09-A0-2-workflows.md)
