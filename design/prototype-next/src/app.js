@@ -280,7 +280,7 @@
       } else if (action === "extract-status") {
         showToast(store.updateExtractionStatus(target.getAttribute("data-ext-id"), target.getAttribute("data-status")));
       } else if (action === "simulate-missed") {
-        showToast(store.triggerMissedSessionReplan());
+        showToast(store.triggerMissedSessionReplan(target.getAttribute("data-session-id")));
       } else if (action === "accept-replan") {
         showToast(store.acceptReplan());
       } else if (action === "cancel-replan") {

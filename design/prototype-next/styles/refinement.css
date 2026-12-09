@@ -78,3 +78,11 @@ html[data-theme="dark"]{--bg-canvas:#121b18;--bg-sidebar:#182521;--bg-surface:#1
 .two-col-grid>*,.list-row-main{min-width:0}
 .list-row-title,.list-row-sub{overflow-wrap:anywhere}
 @media(max-width:900px){.daily-hero{padding:14px 16px;gap:10px}.daily-hero .btn{align-self:flex-start}}
+
+/* Synthetic planner capacity and recovery controls. */
+.cal-day-head{flex-wrap:wrap}
+.cal-capacity-warning{color:var(--status-overdue-ink);font-weight:650;font-size:11px;flex-basis:100%}
+.cal-deadline-pill{white-space:normal;overflow-wrap:anywhere;align-items:flex-start}
+.cal-deadline-pill span{min-width:0}
+.cal-block .btn{margin-top:6px;max-width:100%;white-space:normal;text-align:left}
+.cal-block .status-badge{max-width:100%;white-space:normal}

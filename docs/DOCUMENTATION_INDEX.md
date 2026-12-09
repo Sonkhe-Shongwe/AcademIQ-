@@ -116,3 +116,5 @@
 - [EV-0018 A4 Change Review correctness](evidence/2026-12-09-A4-change-review-correctness.md)
 
 - [EV-0019 build-first triage and automation](evidence/2026-12-09-A4-build-first-triage.md)
+
+- [EV-0020 planner and selected-session recovery](evidence/2026-12-09-A4-planner-recovery.md)

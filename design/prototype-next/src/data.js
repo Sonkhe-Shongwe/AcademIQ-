@@ -338,13 +338,13 @@
         { id: "tsk-5", moduleId: "mod-cs301-2026", assessmentId: null, title: "Read Topic 6 Randomized Quicksort notes", estHours: 1.0, actualHours: 0.0, priority: "Low", state: "Unscheduled" }
       ],
       schedule: [
-        { dayIndex: 0, dayName: "Wed", dateLabel: "9 Dec", isToday: true, capacityHours: 3.0, unavailableNote: "08:00–13:00 Lectures (Unavailable)" },
-        { dayIndex: 1, dayName: "Thu", dateLabel: "10 Dec", isToday: false, capacityHours: 3.5, unavailableNote: "12:00–16:00 Part-time shift" },
-        { dayIndex: 2, dayName: "Fri", dateLabel: "11 Dec", isToday: false, capacityHours: 3.0, unavailableNote: "09:00–12:00 Unavailable" },
-        { dayIndex: 3, dayName: "Sat", dateLabel: "12 Dec", isToday: false, capacityHours: 2.5, unavailableNote: "13:00–17:00 Unavailable" },
-        { dayIndex: 4, dayName: "Sun", dateLabel: "13 Dec", isToday: false, capacityHours: 2.5, unavailableNote: "08:00–11:00 Seminar" },
-        { dayIndex: 5, dayName: "Mon", dateLabel: "14 Dec", isToday: false, capacityHours: 2.5, unavailableNote: "Evening off (Protected)" },
-        { dayIndex: 6, dayName: "Tue", dateLabel: "15 Dec", isToday: false, capacityHours: 1.0, unavailableNote: "Rest & light review" }
+        { dayIndex: 0, date: "2026-12-09", dayName: "Wed", dateLabel: "9 Dec", isToday: true, capacityHours: 3.0, unavailableNote: "08:00–13:00 Lectures (Unavailable)" },
+        { dayIndex: 1, date: "2026-12-10", dayName: "Thu", dateLabel: "10 Dec", isToday: false, capacityHours: 3.5, unavailableNote: "12:00–16:00 Part-time shift" },
+        { dayIndex: 2, date: "2026-12-11", dayName: "Fri", dateLabel: "11 Dec", isToday: false, capacityHours: 3.0, unavailableNote: "09:00–12:00 Unavailable" },
+        { dayIndex: 3, date: "2026-12-12", dayName: "Sat", dateLabel: "12 Dec", isToday: false, capacityHours: 2.5, unavailableNote: "13:00–17:00 Unavailable" },
+        { dayIndex: 4, date: "2026-12-13", dayName: "Sun", dateLabel: "13 Dec", isToday: false, capacityHours: 2.5, unavailableNote: "08:00–11:00 Seminar" },
+        { dayIndex: 5, date: "2026-12-14", dayName: "Mon", dateLabel: "14 Dec", isToday: false, capacityHours: 2.5, unavailableNote: "Evening off (Protected)" },
+        { dayIndex: 6, date: "2026-12-15", dayName: "Tue", dateLabel: "15 Dec", isToday: false, capacityHours: 1.0, unavailableNote: "Rest & light review" }
       ],
       sessions: [
         { id: "ses-1", dayIndex: 0, time: "14:00–15:30", durationHours: 1.5, moduleId: "mod-st204-2026", assessmentId: "asg-st204-p1", title: "ST204 Project 1: CI Bounds & Plots", locked: false, completed: false, missed: false, replanTag: null },
@@ -597,10 +597,10 @@
     var base = buildStandardDataset();
     base.datasetName = "stress";
     base.programme.title = "BSc Computational Engineering & Quantitative Systems (Extended Multi-Period Honours Track)";
-    base.availability.weeklyTargetHours = 12.0;
-    base.availability.plannedHours = 12.0;
-    base.availability.shortfallHours = 9.5;
-    base.availability.shortfallSummary = "Worst-case stress fixture: 9.5h of urgent unscheduled work exceeds reduced 12.0h weekly availability; official deadlines and locked blocks remain intact.";
+    var reducedCaps = [2, 2, 2, 1.5, 1.5, 2, 1];
+    base.schedule.forEach(function(day,i){day.capacityHours = reducedCaps[i];});
+    base.tasks[2].estHours = 5.5;
+    base.tasks[4].estHours = 4.0;
     base.modules[0].title = "Algorithms, Asymptotic Complexity, Randomized Approximation & Distributed Graph Theory";
     base.modules[3].title = "Ethics of Autonomous Information Infrastructures & Public Data Governance (Zero-Document Manual Setup)";
     base.assessments[0].title = "Project 1: Long-Unbroken-Identifier-Stress_Test_2026_Multi_Revision_Interval_Estimation_Report_v4_FINAL";
@@ -610,7 +610,22 @@
     return base;
   }
 
+  // Synthetic calendar allocations, not a production scheduler.
+  function syncAvailability(data) {
+    var round = function(n){return Math.round(n*10)/10;};
+    var a = data.availability;
+    a.weeklyTargetHours = round(data.schedule.reduce(function(n,day){return n+day.capacityHours;},0));
+    a.plannedHours = round(data.sessions.filter(function(s){return !s.missed;}).reduce(function(n,s){return n+s.durationHours;},0));
+    a.shortfallHours = round(data.tasks.filter(function(t){return t.state==="Unscheduled";}).reduce(function(n,t){return n+Math.max(0,t.estHours-t.actualHours);},0));
+    a.overallocatedHours = round(Math.max(0,a.plannedHours-a.weeklyTargetHours));
+    a.shortfallSummary = a.shortfallHours.toFixed(1)+"h of remaining work has no assigned study block. Daily hour caps alone do not establish a feasible time slot.";
+    return a;
+  }
+
+  window.AcademIQ.syncAvailability = syncAvailability;
   window.AcademIQ.createDataset = function (mode) {
-    return mode === "stress" ? buildStressDataset() : buildStandardDataset();
+    var data = mode === "stress" ? buildStressDataset() : buildStandardDataset();
+    syncAvailability(data);
+    return data;
   };
 })();

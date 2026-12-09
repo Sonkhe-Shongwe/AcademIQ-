@@ -15,3 +15,5 @@ The design introduces a calmer green/cream identity, a daily hero, shorter navig
 Change Review refinement: unresolved conflicting values cannot be accepted generically; the prior value remains until resolved, and the syllabus update adds both promised objectives. History is session-only. See [EV-0018](../../docs/evidence/2026-12-09-A4-change-review-correctness.md) for isolated Chromium checks and outstanding integrated review.
 
 Browser smoke suite: while the local preview server is running, open `http://127.0.0.1:4174/qa.html` and choose Run suite. Synthetic iframe state resets; appearance preference is restored. Not product acceptance.
+
+Planner preview now derives allocation totals from synthetic sessions and capacity from daily caps, shows overload and late allocations, and lets any eligible block enter a conservative missed-session recovery preview. No automatic slot is fabricated. Optional repeatable source checks: `node design/prototype-next/qa-source.cjs` from repository root; browser smoke tests remain separate.

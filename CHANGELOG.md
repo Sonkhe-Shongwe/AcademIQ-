@@ -71,3 +71,7 @@ Prevent false conflict acceptance and incomplete syllabus additions; clarify ses
 ## 2026-12-09 | A4.2 build-first triage
 
 Prioritize study work and known deadlines, separate unknown dates, show remaining counts, wrap module names and introduce browser smoke suite. Owner-directed automated verification cadence. See EV-0019.
+
+## 2026-12-09 | A4.2 planner and recovery
+
+Derive synthetic capacity and workload totals, map official deadline dates generically, expose overload and late work, recover selected missed sessions without fabricated slots. Reusable source-only checks added. See EV-0020.

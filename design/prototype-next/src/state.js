@@ -151,6 +151,7 @@
     if (linkedTask) {
       linkedTask.actualHours = Math.max(0, Number((linkedTask.actualHours + delta).toFixed(1)));
     }
+    window.AcademIQ.syncAvailability(state.data);
     notify();
     if (ses.completed && ses.assessmentId) {
       return "Session logged (" + ses.durationHours + "h actual). Linked assessment stays Pending until submitted.";
@@ -187,37 +188,38 @@
     return "Extraction candidate marked " + newStatus + ".";
   }
 
-  function triggerMissedSessionReplan() {
-    var target = state.data.sessions.find(function (s) {
-      return s.id === "ses-1";
-    });
-    if (!target || target.completed || target.locked || target.missed) return "No eligible missed session to move.";
+  function triggerMissedSessionReplan(sessionId) {
     if (state.replanPreview) return "A preview is already open.";
+    var eligible = state.data.sessions.filter(function(s){
+      var m = getModule(s.moduleId);
+      return m && !m.archived && !s.completed && !s.locked && !s.missed;
+    });
+    var target = sessionId ? eligible.find(function(s){return s.id===sessionId;}) : eligible.find(function(s){return s.dayIndex===0;});
+    if (!target) return "No eligible study block selected.";
     state.replanPreview = {
       missedSessionId: target.id,
       missedTitle: target.title,
-      proposedSummary: "The remaining days before the official deadline have insufficient confirmed capacity for this 1.5h block. Return it to unscheduled work for review. Locked commitments, completed work and official deadlines remain unchanged.",
+      proposedSummary: "Return "+target.title+" ("+target.durationHours.toFixed(1)+"h) to unscheduled work. The fixture provides daily hour caps but no confirmed alternative time window; no new slot is invented. Official dates, locked and completed work remain unchanged.",
       proposedMove: null,
-      newShortfallHours: state.data.availability.shortfallHours + target.durationHours
+      newShortfallHours: Math.round((state.data.availability.shortfallHours+target.durationHours)*10)/10
     };
     notify();
-    return "Replan preview ready: inspect preserved locks and official dates before accepting.";
+    return "Recovery preview ready. Confirm or cancel.";
   }
 
   function acceptReplan() {
     if (!state.replanPreview) return null;
-    var ses = state.data.sessions.find(function (s) {
-      return s.id === state.replanPreview.missedSessionId;
-    });
-    if (ses) {
-      if (ses.completed || ses.locked || ses.missed) { state.replanPreview = null; notify(); return "Plan changed; review again."; }
-      ses.missed = true;
-      state.data.tasks.push({id:"recovery-"+ses.id,moduleId:ses.moduleId,assessmentId:ses.assessmentId,title:"Reschedule: "+ses.title,estHours:ses.durationHours,actualHours:0,priority:"High",state:"Unscheduled"});
-      state.data.availability.shortfallHours = state.replanPreview.newShortfallHours;
-      state.data.availability.plannedHours = Math.max(0,state.data.availability.plannedHours-ses.durationHours);
-      state.data.availability.shortfallSummary = "Missed work needs a new confirmed time slot.";
-      ses.replanTag = null;
+    var ses = state.data.sessions.find(function(s){return s.id===state.replanPreview.missedSessionId;});
+    var m = ses && getModule(ses.moduleId);
+    if (!ses || !m || m.archived || ses.completed || ses.locked || ses.missed || state.data.tasks.some(function(t){return t.id==="recovery-"+ses.id;})) {
+      state.replanPreview = null;
+      notify();
+      return "Plan changed; review again. Nothing applied.";
     }
+    ses.missed = true;
+    ses.replanTag = null;
+    state.data.tasks.push({id:"recovery-"+ses.id,moduleId:ses.moduleId,assessmentId:ses.assessmentId,title:"Reschedule: "+ses.title,estHours:ses.durationHours,actualHours:0,priority:"High",state:"Unscheduled"});
+    window.AcademIQ.syncAvailability(state.data);
     state.replanPreview = null;
     notify();
     return "Missed work returned to unscheduled tasks. Official deadlines and completed or locked work preserved.";

@@ -179,6 +179,7 @@
           '<div class="stack">' +
             alertBanner +
             shortfallBanner +
+            (d.availability.overallocatedHours > 0 ? '<div class="banner banner-danger"><div class="banner-left">'+ui.icon("overdue")+'<div><div class="banner-title">'+d.availability.overallocatedHours.toFixed(1)+'h over weekly capacity</div><div class="banner-desc">Existing study allocations exceed the available hours. Review the planner.</div></div></div></div>' : '') +
             '<section class="panel">' +
               '<div class="panel-header">' +
                 '<h2 class="panel-title">Curriculum coverage</h2>' +
@@ -345,10 +346,12 @@
         '</div>';
     }
 
-    var deadlinesByDay = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
-    d.assessments.forEach(function (a) {
-      if (a.officialDue.indexOf("2026-12-12") === 0) deadlinesByDay[3].push(a);
-      if (a.officialDue.indexOf("2026-12-14") === 0) deadlinesByDay[5].push(a);
+    var deadlinesByDay = {};
+    d.schedule.forEach(function(day){deadlinesByDay[day.dayIndex]=[];});
+    d.assessments.forEach(function(a){
+      var mod = moduleById(d,a.moduleId);
+      var day = d.schedule.find(function(day){return /^\d{4}-\d{2}-\d{2}/.test(a.officialDue)&&a.officialDue.slice(0,10)===day.date;});
+      if(mod&&!mod.archived&&day) deadlinesByDay[day.dayIndex].push(a);
     });
 
     var colsHtml = d.schedule.map(function (day) {
@@ -358,6 +361,8 @@
         .slice()
         .sort(function (a, b) { return a.time.localeCompare(b.time); });
 
+      var allocatedHours = daySessions.filter(function(s){return !s.missed;}).reduce(function(n,s){return n+s.durationHours;},0);
+      var overHours = Math.max(0,allocatedHours-day.capacityHours);
       var previewMoveBlock = "";
       if (state.replanPreview && state.replanPreview.proposedMove && state.replanPreview.proposedMove.dayIndex === day.dayIndex) {
         previewMoveBlock =
@@ -387,6 +392,10 @@
           ? ui.statusBadge("confirmed", "Moved")
           : "";
 
+        var assessment = d.assessments.find(function(a){return a.id===ses.assessmentId;});
+        var dueDate = assessment && /^\d{4}-\d{2}-\d{2}/.test(assessment.officialDue) ? assessment.officialDue.slice(0,10) : null;
+        var warning = !ses.missed && !ses.completed && dueDate && day.date>dueDate ? ui.statusBadge("overdue","After official date") : "";
+        var canRecover = !ses.locked && !ses.completed && !ses.missed && !mod.archived;
         return (
           '<div class="' + cls + '">' +
             '<div class="cal-block-top">' +
@@ -394,6 +403,8 @@
               stateTag +
             '</div>' +
             '<div class="cal-block-title"><span class="mod-dot" style="background:' + mod.colorVar + ';display:inline-block;margin-right:5px;"></span>' + esc(ses.title) + '</div>' +
+            warning +
+            (canRecover ? '<button type="button" class="btn btn-ghost btn-xs" data-action="simulate-missed" data-session-id="'+esc(ses.id)+'"'+(state.replanPreview?' disabled':'')+' aria-label="Preview missed session: '+esc(ses.title)+'">Preview missed</button>' : '') +
           '</div>'
         );
       }).join("");
@@ -401,7 +412,7 @@
       var deadlinesHtml = dayDeadlines.length
         ? dayDeadlines.map(function (a) {
             var m = moduleById(d, a.moduleId);
-            return '<div class="cal-deadline-pill">' + ui.icon("locked") + '<span>' + esc(m.code) + ' Due (' + esc(a.duePrecision === "Zoned SAST" ? a.officialDue.slice(11,16) : "Date-only") + ')</span></div>';
+            return '<div class="cal-deadline-pill" title="'+esc(a.title)+'">' + ui.icon("locked") + '<span>' + esc(m.code+' · '+a.title) + '<br>' + esc(a.duePrecision==="Zoned SAST"?a.officialDue.slice(11):"Date-only") + (a.submissionStatus==="Submitted"?' · Submitted':'') + '</span></div>';
           }).join("")
         : '<span style="font-size:0.6875rem;color:var(--ink-muted);">No official due dates</span>';
 
@@ -409,7 +420,8 @@
         '<div class="cal-day-col">' +
           '<div class="cal-day-head ' + (day.isToday ? 'is-today' : '') + '">' +
             '<span class="cal-day-name">' + esc(day.dayName + ' ' + day.dateLabel) + '</span>' +
-            '<span class="cal-day-cap">' + day.capacityHours.toFixed(1) + 'h cap</span>' +
+            '<span class="cal-day-cap">' + allocatedHours.toFixed(1) + ' / ' + day.capacityHours.toFixed(1) + 'h</span>' +
+            (overHours>0?'<span class="cal-capacity-warning">'+overHours.toFixed(1)+'h over capacity</span>':'') +
           '</div>' +
           '<div class="cal-deadlines-band" aria-label="Official deadlines">' + deadlinesHtml + '</div>' +
           '<div class="cal-slots">' +
@@ -431,10 +443,11 @@
             '<div style="font-size:0.78125rem;color:var(--ink-secondary);">Official deadlines stay pinned at top and are never altered by study replanning.</div>' +
           '</div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-            '<button type="button" class="btn btn-primary btn-sm" data-action="simulate-missed" ' + (state.replanPreview ? 'disabled' : '') + '>Simulate Missed Session → Preview Replan</button>' +
+            '<button type="button" class="btn btn-primary btn-sm" data-action="simulate-missed" ' + (state.replanPreview ? 'disabled' : '') + '>Preview first missed block today</button>' +
           '</div>' +
         '</div>' +
         replanBanner +
+        (d.availability.overallocatedHours>0?'<div class="banner banner-danger"><div class="banner-left">'+ui.icon("overdue")+'<div class="banner-title">'+d.availability.overallocatedHours.toFixed(1)+'h above weekly capacity. Existing allocations have not been silently moved.</div></div></div>':'') +
         '<div class="calendar-grid">' + colsHtml + '</div>' +
         '<div class="cal-unscheduled-tray">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">' +
@@ -444,7 +457,7 @@
           '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">' +
             unscheduledTasks.map(function (t) {
               var mod = moduleById(d, t.moduleId);
-              return '<span class="status-badge status-overdue">' + esc(mod.code) + ': ' + esc(t.title) + ' (' + t.estHours + 'h)</span>';
+              return '<span class="status-badge status-overdue">' + esc(mod.code) + ': ' + esc(t.title) + ' (' + Math.max(0,t.estHours-t.actualHours).toFixed(1) + 'h remaining)</span>';
             }).join("") +
           '</div>' +
         '</div>' +
