@@ -15,11 +15,11 @@ The existing native A5 package stays singular. These four workstreams are docume
 | Workstream | Expected deliverable | Current |
 | --- | --- | --- |
 | B1 | P0-P10 dependency graph and measurable proposed check register; preserve all mandatory families | Drafted and structurally checked |
-| B2 | Physical schema and migration design, typed command/event contracts, offline workspace and failure recovery | Pending |
+| B2 | Physical schema and migration design, typed command/event contracts, offline workspace and failure recovery | Drafted and structurally checked; [design](A5_DATA_AND_RECOVERY.md) |
 | B3 | Runtime gate decision/experiment plan, supported profiles, thresholds, exact dependency/rights/cost verification plan | Pending |
 | B4 | Independent synthetic fixture expectations, test topology, acceptance trace, release/rollback and A6 readiness review | Pending |
 
-Do not turn documents written into earned product progress. B1 drafted 1/4 documentary workstreams, zero formally accepted A5 package credit. Other workstreams require actual completion, review and evidence. A5 closure requires a coherent blueprint, applicable gate disposition and explicit owner review of the baseline; A6 requires separate grant.
+Do not turn documents written into earned product progress. B1 and B2 drafted 2/4 documentary workstreams, zero formally accepted A5 package credit. Other workstreams require actual completion, review and evidence. A5 closure requires a coherent blueprint, applicable gate disposition and explicit owner review of the baseline; A6 requires separate grant.
 
 ## 3. Proposed P-series matrix
 
@@ -59,3 +59,7 @@ A2 prior approximate targets (not measured or adopted): normal application 150â€
 ## 5. Design handoff
 
 Current preview visual identity and primary navigation adopted by owner; design is baseline, not executable product. Preserve per-assessment personal targets and date-only precision, explicit source trust, keyboard interactions, workload honesty and recovery confirmation. Proposed refinement defaults from EV-0026 (not separately adopted): outline-first optional Explorer with spatial view, system appearance with overrides, progressive onboarding/empty states, native reminder presets conditional on TG02. B2/B4 shall specify outstanding workflows (qualification lifecycle, task split/dependencies, withdrawal, real persistence, actual ingestion, native reminder reconciliation); do not extend A4 prototype or claim preview meets production acceptance.
+
+## B2 detailed design
+
+[Data/recovery design](A5_DATA_AND_RECOVERY.md), [physical catalog](A5_PHYSICAL_MODEL.json), [command inventory](A5_COMMAND_CONTRACTS.json). 40 candidate tables, 67 proposed FKs, 62 proposed operations. Not executable DDL or API; full DTOs and fixture detail remain B4. EV-0028 records structural verification.

@@ -136,3 +136,8 @@
 - [Working implementation blueprint](implementation/A5_IMPLEMENTATION_BLUEPRINT.md)
 - [Proposed P-series check matrix](implementation/A5_DELIVERY_MATRIX.json)
 - [EV-0027 A4 adoption and A5 initiation](evidence/2026-12-09-A5-adoption-and-blueprint-start.md)
+
+- [A5 B2 data and recovery design](implementation/A5_DATA_AND_RECOVERY.md)
+- [A5 B2 physical model catalog](implementation/A5_PHYSICAL_MODEL.json)
+- [A5 B2 command inventory](implementation/A5_COMMAND_CONTRACTS.json)
+- [EV-0028 B2 design evidence](evidence/2026-12-09-A5-B2-data-contracts.md)

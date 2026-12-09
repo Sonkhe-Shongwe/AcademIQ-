@@ -103,3 +103,7 @@ Record owner EV-0025 report 44/44 and preserve prior failed result. Scoped A4.2 
 ## 2026-12-09 | A4 accepted; A5 initiated
 
 Owner adopted verified design and granted A5-only authority. Proposed P0-P10 dependency/check matrix and blueprint workstreams drafted; 9/9 structural checks. No executable production source or new acceptance denominator. See EV-0027.
+
+## 2026-12-09 | A5 B2 physical data and contracts
+
+Documentary physical model, scoped command inventory, temporal values, transactional revisions and durable recovery. 22/22 design-structure checks; no executable migration or runtime acceptance. See EV-0028.

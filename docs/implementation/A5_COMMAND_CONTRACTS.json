@@ -1,0 +1,302 @@
+{
+  "version": 1,
+  "status": "candidate_command_inventory_not_implemented",
+  "envelope": {
+    "required": [
+      "contractVersion",
+      "workspaceId",
+      "commandId",
+      "operation",
+      "expectedVersions",
+      "payload"
+    ],
+    "types": {
+      "contractVersion": "integer exactly 1",
+      "workspaceId": "opaque ID",
+      "commandId": "opaque stable idempotency ID",
+      "operation": "explicit allowlist",
+      "expectedVersions": "map of affected authorized record IDs to integer versions (empty for new identity only)",
+      "payload": "operation-specific closed object; schema and byte caps refined in B3/B4"
+    },
+    "success": [
+      "commandId",
+      "recordIds",
+      "resultVersions",
+      "warnings",
+      "pendingExternalOperations"
+    ],
+    "error": [
+      "commandId",
+      "errorCode",
+      "safeMessage",
+      "retryable",
+      "currentVersionIfAuthorized"
+    ],
+    "errors": [
+      "INVALID_INPUT",
+      "UNKNOWN_SOURCE",
+      "CONFLICT",
+      "STALE_VERSION",
+      "RESOURCE_LIMIT",
+      "UNSUPPORTED_FORMAT",
+      "PROVIDER_UNAVAILABLE",
+      "PERMISSION_DENIED",
+      "IO_FAILURE",
+      "CANCELLED",
+      "INCOMPATIBLE_VERSION",
+      "IDEMPOTENCY_MISMATCH"
+    ]
+  },
+  "groups": [
+    {
+      "package": "P1",
+      "name": "academic",
+      "operations": [
+        "CreateProgramme",
+        "EditProgramme",
+        "ArchiveProgramme",
+        "CreatePeriod",
+        "EditPeriod",
+        "ArchivePeriod",
+        "RegisterModule",
+        "EditModule",
+        "SetModulePeriods",
+        "ArchiveModule",
+        "RestoreAcademicRecord"
+      ],
+      "tables": [
+        "programme",
+        "academic_period",
+        "module_instance",
+        "module_period"
+      ],
+      "invariants": "Workspace/programme scope; no identity mutation; lifecycle checks active descendants and reminder impact."
+    },
+    {
+      "package": "P2",
+      "name": "assessment",
+      "operations": [
+        "RegisterAssessment",
+        "PreviewOfficialCorrection",
+        "ConfirmOfficialCorrection",
+        "SetPersonalTarget",
+        "RecordSubmission",
+        "PreviewWithdrawal",
+        "ConfirmWithdrawal",
+        "ReopenAssessment"
+      ],
+      "tables": [
+        "assessment",
+        "assessment_revision",
+        "assessment_status_event",
+        "personal_target"
+      ],
+      "invariants": "Versioned official facts; source evidence or explicit manual origin; reviewed withdrawal; personal target independent."
+    },
+    {
+      "package": "P2",
+      "name": "task",
+      "operations": [
+        "CreateTask",
+        "EditTask",
+        "SplitTask",
+        "SetDependency",
+        "CompleteTask",
+        "PostponeTask",
+        "ReopenTask",
+        "ArchiveTask",
+        "RestoreTask",
+        "RecordTaskEffort"
+      ],
+      "tables": [
+        "task",
+        "task_dependency",
+        "task_event"
+      ],
+      "invariants": "Workspace and optional module scope; positive effort; split preserves accounting; cycle validation; no automatic submission."
+    },
+    {
+      "package": "P3",
+      "name": "planning",
+      "operations": [
+        "SetAvailability",
+        "SetCommitment",
+        "PreviewPlan",
+        "AcceptPlan",
+        "RejectPlan",
+        "PlaceSession",
+        "LockSession",
+        "RecordSessionEvent"
+      ],
+      "tables": [
+        "availability_rule",
+        "commitment",
+        "plan_revision",
+        "study_session",
+        "session_event"
+      ],
+      "invariants": "Preview version/digest, independent hard-constraint validation; preserve official dates, locks and completed work."
+    },
+    {
+      "package": "P4",
+      "name": "reminders",
+      "operations": [
+        "ConfigureReminder",
+        "SnoozeOccurrence",
+        "AcknowledgeReminder",
+        "CancelReminder"
+      ],
+      "tables": [
+        "reminder_rule",
+        "reminder_intent",
+        "reminder_operation",
+        "reminder_observation"
+      ],
+      "invariants": "Target union and time precision; durable generation/outbox; delivery not inferred from acknowledgement."
+    },
+    {
+      "package": "P5",
+      "name": "sources",
+      "operations": [
+        "RegisterSource",
+        "AssociateSource",
+        "ImportDocument",
+        "StartExtraction",
+        "CancelJob",
+        "ReviewCandidate",
+        "ReopenCandidate"
+      ],
+      "tables": [
+        "academic_source",
+        "source_association",
+        "document_blob",
+        "source_revision",
+        "source_anchor",
+        "evidence_link",
+        "extraction_job",
+        "fact_candidate",
+        "custody_operation"
+      ],
+      "invariants": "Core-owned file-picker handle; no raw path; job snapshot and authorized evidence; candidate review only."
+    },
+    {
+      "package": "P6",
+      "name": "changes",
+      "operations": [
+        "PreviewChangeSet",
+        "SetChangeDecision",
+        "ConfirmChangeSet",
+        "RejectChangeSet",
+        "PreviewCorrection"
+      ],
+      "tables": [
+        "change_set",
+        "change_item",
+        "change_history",
+        "assessment_revision",
+        "assessment_status_event",
+        "curriculum_revision",
+        "curriculum_edge",
+        "reminder_intent",
+        "reminder_operation"
+      ],
+      "invariants": "Coherent selected group, stale guards; atomic revisions + outbox; only explicit reviewed consequential mutation."
+    },
+    {
+      "package": "P7",
+      "name": "curriculum",
+      "operations": [
+        "CreateCurriculumItem",
+        "LinkCurriculumItems",
+        "RecordCoverage",
+        "PreviewCurriculumRevision"
+      ],
+      "tables": [
+        "curriculum_item",
+        "curriculum_revision",
+        "curriculum_edge",
+        "coverage_event"
+      ],
+      "invariants": "Module scope, DAG, distinct coverage; unknown denominator; no mastery claim."
+    },
+    {
+      "package": "P0",
+      "name": "recovery",
+      "operations": [
+        "CreateBackup",
+        "ValidateRestore",
+        "ConfirmRestore"
+      ],
+      "tables": [
+        "custody_operation",
+        "schema_migration"
+      ],
+      "invariants": "Private staging, validated manifest, explicit replacement confirmation and recoverable store switch."
+    },
+    {
+      "package": "P8",
+      "name": "optional_intelligence",
+      "operations": [
+        "RequestOrganizationProposal",
+        "CancelProposal"
+      ],
+      "tables": [
+        "extraction_job",
+        "fact_candidate"
+      ],
+      "invariants": "Disabled until TG06 disposition; typed scoped candidate only, no direct confirmed mutation; manual fallback."
+    }
+  ],
+  "queryNames": [
+    "WorkspaceSummary",
+    "ModuleOverview",
+    "AssessmentRegister",
+    "TaskList",
+    "DayWeekTimeline",
+    "ReviewQueue",
+    "CurriculumProjection",
+    "ReminderStatus",
+    "RecoveryStatus"
+  ],
+  "internalOnly": [
+    "CommitExtractionCandidates",
+    "ApplyValidatedChange",
+    "ReconcileReminderOperation",
+    "PromoteStagedBlob",
+    "RunMigration",
+    "RecoverInterruptedStore"
+  ],
+  "payloadExamples": {
+    "SetPersonalTarget": {
+      "assessmentId": "synthetic-assessment",
+      "value": {
+        "kind": "DATE_ONLY",
+        "date": "2027-02-01",
+        "original": "Synthetic personal date"
+      }
+    },
+    "AcceptPlan": {
+      "proposalId": "synthetic-plan",
+      "inputDigest": "synthetic digest",
+      "expectedWorkspaceVersion": 1
+    },
+    "ConfirmChangeSet": {
+      "changeSetId": "synthetic-change",
+      "selectedItemIds": [
+        "synthetic-item"
+      ],
+      "previewDigest": "synthetic digest"
+    },
+    "ConfirmRestore": {
+      "validatedBundleId": "synthetic-bundle",
+      "manifestDigest": "synthetic digest",
+      "replacementConfirmed": true
+    }
+  },
+  "rules": [
+    "No generic SQL/path/shell/network execution; reject unknown operation, unknown properties and unsupported version.",
+    "Preview IDs and digests bind exact scoped inputs; stale rejection no mutation; command receipts committed with domain changes.",
+    "Examples illustrative; full per-command typed DTO schemas, limits and precise transaction write sets require B4 review before implementation.",
+    "Outbox and worker operations internal only, never renderer-authorized. Query projections paginated and not authoritative."
+  ]
+}
