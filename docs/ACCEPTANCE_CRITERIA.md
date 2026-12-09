@@ -1,8 +1,8 @@
 # AcademIQ | Acceptance register
 
-A1 draft; no adopted product denominator or executed product tests. F-01–F-04 remain provisional in [scorecard](PROJECT_STATUS_CURRENT.md). AC-01–08 identities retained/refined; AC-09–12 new proposed checks. [Functional and quality contracts](requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md).
+A1 baseline adopted for progression; 12 mandatory check families adopted as planning denominator, 0 passed. Exact technical thresholds, environment and fixtures pending A2; no executed product tests. F-01–F-04 remain provisional in [scorecard](PROJECT_STATUS_CURRENT.md). AC-01–08 identities retained/refined; AC-09–12 new proposed checks. [Functional and quality contracts](requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md).
 
-## Candidate mandatory checks
+## Adopted check families (detailed thresholds pending)
 
 | ID | Trace | Expected observable result |
 | --- | --- | --- |
@@ -28,4 +28,4 @@ A1 draft; no adopted product denominator or executed product tests. F-01–F-04 
 
 ## Evidence and adoption
 
-12 mandatory candidate rows, 2 exploratory rows. Not an approved denominator or earned score. Owner adoption and A2 technical limits/thresholds/environment needed before implementation. Use independently specified fixture expectations, exact revision, commands, environment, pass/fail/unexecuted counts, evidence and exceptions. Exceptions are not passed tests. No credit from documentation or code existence. Preserve prior criteria in Git history. Current earned status lives in [scorecard](PROJECT_STATUS_CURRENT.md).
+12 adopted mandatory check families, 2 exploratory rows outside the denominator. 0/12 earned. A2 technical limits/thresholds/environment and detailed fixture contracts need owner review before implementation. Changes to check families require recorded owner decision; preserve prior baseline. Use independently specified fixture expectations, exact revision, commands, environment, pass/fail/unexecuted counts, evidence and exceptions. Exceptions are not passed tests. No credit from documentation or code existence. Preserve prior criteria in Git history. Current earned status lives in [scorecard](PROJECT_STATUS_CURRENT.md).

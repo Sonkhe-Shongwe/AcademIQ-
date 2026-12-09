@@ -8,12 +8,12 @@
     "github_repository_id": "1489848071"
   },
   "checkpoint": {
-    "operation_id": "AQ-A1-REQUIREMENTS-20261209",
-    "parent_sha": "e84e7073a26014a35ab2b22a195da32092883de7",
-    "previous_snapshot_sha": "e84e7073a26014a35ab2b22a195da32092883de7",
+    "operation_id": "AQ-A2-INITIAL-20261209",
+    "parent_sha": "20b2a71decdd7c52054f0dee26fe5ecc4d7c6335",
+    "previous_snapshot_sha": "20b2a71decdd7c52054f0dee26fe5ecc4d7c6335",
     "state": "RECONCILED",
-    "scope": "A0 documentary baseline accepted; A1 requirements and acceptance proposals prepared; adoption pending; no product credit",
-    "receipt": "docs/evidence/2026-12-09-A1-requirements.md"
+    "scope": "A1 baseline accepted for progression; initial A2 documentation and synthetic probes; no product credit",
+    "receipt": "docs/evidence/2026-12-09-A2-initial-feasibility.md"
   },
   "product": {
     "sha": null,
@@ -21,28 +21,29 @@
     "verification": []
   },
   "phase": {
-    "id": "A1",
-    "name": "Product requirements",
+    "id": "A2",
+    "name": "Technical feasibility",
     "status": "IN_PROGRESS",
     "acceptance": {
       "foundation_passed": 0,
       "foundation_total": 4,
       "product_passed": 0,
-      "product_total": null
+      "product_total": 12
     }
   },
   "task": {
-    "id": "A1.4-REVIEW",
-    "status": "BLOCKED",
-    "scope": "Owner review/adoption of A1 requirements and acceptance proposal; explicit A2 authorization",
-    "blocker": "A1 proposal not adopted; A2 thresholds, measured feasibility, user evidence, naming/licensing and Engineering-OS readiness outstanding.",
-    "next_action_kind": "OWNER_SCOPE_CONFIRMATION",
-    "next_action": "Review A1 scope, functional contracts, quality invariants and candidate acceptance checks. If satisfied adopt baseline and authorize A2 feasibility; carry technical thresholds forward for evidence-backed refinement. No A2 or application code before authority.",
+    "id": "A2.2",
+    "status": "READY",
+    "scope": "Deepen document/AI and scheduling feasibility with synthetic fixtures and independent expected results; prepare native notification and hardware evaluation",
+    "blocker": "No blocking dependency for bounded synthetic research; owner Windows profile, actual native notifications/local model, user evidence, licence/name and Engineering-OS readiness outstanding.",
+    "next_action_kind": "RESEARCH_AND_BOUNDED_PROBES",
+    "next_action": "Build representative synthetic gold-labelled document and schedule fixtures, measure correctness/limitations, compare candidate approaches; prepare target-device notification and local-AI evaluation. No application implementation or architecture adoption.",
     "read": [
+      "docs/research/A2_INITIAL_FEASIBILITY_2026-12-09.md",
+      "docs/evidence/2026-12-09-A2-initial-feasibility.md",
       "docs/requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md",
       "docs/ACCEPTANCE_CRITERIA.md",
       "docs/MASTER_SPECIFICATION.md",
-      "docs/ENGINEERING_DECISIONS_CURRENT.md",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md",
       "docs/SECURITY_PRIVACY_AND_DATA_CUSTODY.md"
     ]
@@ -55,7 +56,7 @@
     "recovery": null
   },
   "authority": {
-    "active_scope": "A1 product requirements definition and public-safe documentary checkpoints only; no A2 advance or application implementation",
+    "active_scope": "A2 feasibility research, bounded synthetic research-only probes and public-safe documentary checkpoints; no A3 advance or application implementation",
     "restricted_active": [],
     "consumed": [
       {
@@ -69,6 +70,12 @@
         "scope": "A0 documentary baseline accepted for progression; residual validation remains",
         "source": "Owner continuation following A0.3 review recommendation 2026-12-09",
         "status": "CONSUMED"
+      },
+      {
+        "id": "AQ-A1-REQUIREMENTS-20261209",
+        "scope": "A1 baseline accepted for progression; AC-01–AC-12 check families adopted, detailed thresholds pending",
+        "source": "Owner continuation following A1 review recommendation 2026-12-09",
+        "status": "CONSUMED"
       }
     ],
     "forbidden": [
@@ -81,7 +88,7 @@
     ],
     "hold": {
       "active": false,
-      "scope": "A1 permitted; A2 onward, implementation, installation and release prohibited absent separate authority"
+      "scope": "A2 permitted; A3 onward, product implementation, paid services, global installation and release prohibited absent separate authority"
     }
   },
   "pending_runs": [],

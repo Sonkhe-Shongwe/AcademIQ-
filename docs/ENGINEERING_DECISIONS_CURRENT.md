@@ -15,6 +15,7 @@
 | ADR-011 | AI is welcome at any justified sophistication for organization; evaluate value, accuracy, privacy, performance and R0, not arbitrary model limits. Teaching/content-generation non-goals unchanged. | Owner clarification, 2026-12-09; refines ADR-008 |
 | ADR-012 | Academic information evolves; support progressive setup and review of later changes rather than requiring all information initially | Owner-endorsed product direction, 2026-12-09; proposed core requirement FR-11, detailed contract pending A1 |
 | ADR-013 | Accept A0 documentary baseline and proceed to A1 requirements definition; carry unresolved research/feasibility limitations | Owner continuation following A0 review recommendation, 2026-12-09; scope only |
+| ADR-014 | Accept A1 baseline for progression and authorize bounded A2 feasibility; retain AC-01–AC-12 as planning check families, EX-01/02 exploratory | Owner continuation following A1 review recommendation, 2026-12-09; no implementation or architecture approval |
 
 ADR-007: PilotODIN and Engineering-OS schemas are not interchangeable. Preserve original state, authority, evidence and history; audit compatibility before running eos-init/migrate. One live authority. Record each future decision's source/date, alternatives, consequences, status and supersession.
 
@@ -25,3 +26,5 @@ ADR-011: The capability boundary is product purpose, not AI sophistication. Cand
 ADR-012: See [consolidated proposal](research/A0_3_CONSOLIDATED_PRODUCT_PROPOSAL_2026-12-09.md). Later information is not automatically authoritative; confirm consequential changes and preserve history. No assumption of automatic university monitoring or integrations.
 
 ADR-013: [A1 proposal](requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md) defines candidate contracts and quality checks. No inferred adoption of every priority, numerical threshold or implementation decision.
+
+ADR-014: See [A2 initial feasibility](research/A2_INITIAL_FEASIBILITY_2026-12-09.md). Windows-first local-first is a provisional research recommendation, not a platform decision. Exact check thresholds, providers and technologies remain open.

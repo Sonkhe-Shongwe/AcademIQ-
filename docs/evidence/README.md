@@ -13,3 +13,5 @@ EV-0005: [A0.2 workflow research](2026-12-09-A0-2-workflows.md). Documentary res
 EV-0006: [A0.3 consolidated product proposal](2026-12-09-A0-3-consolidation.md). Documentary synthesis only; owner review pending.
 
 EV-0007: [A1 requirements proposal](2026-12-09-A1-requirements.md). A0 documentary baseline accepted; A1 proposal pending adoption. No product acceptance credit.
+
+EV-0008: [A2 initial feasibility](2026-12-09-A2-initial-feasibility.md). Public documentation and bounded synthetic primitive probes; no product acceptance.

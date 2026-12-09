@@ -59,3 +59,9 @@
 - [Detailed A1 requirements proposal](requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md)
 - [Candidate acceptance contracts](ACCEPTANCE_CRITERIA.md)
 - [A1 requirements receipt](evidence/2026-12-09-A1-requirements.md)
+
+## A2 initial technical feasibility
+
+- [Feasibility report and source register](research/A2_INITIAL_FEASIBILITY_2026-12-09.md)
+- [Synthetic research probe](../research/feasibility/a2_synthetic_probe.py)
+- [Observed evidence receipt](evidence/2026-12-09-A2-initial-feasibility.md)

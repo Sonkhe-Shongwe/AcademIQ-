@@ -1,4 +1,4 @@
-# AcademIQ | Master specification (A1 requirements draft)
+# AcademIQ | Master specification (A1 requirements baseline; A2 feasibility active)
 
 ## Owner-directed product boundary (9 December 2026)
 
@@ -68,4 +68,9 @@ See [A0.3 product proposal](research/A0_3_CONSOLIDATED_PRODUCT_PROPOSAL_2026-12-
 
 ## A1 functional and quality contracts
 
-The [A1 product requirements proposal](requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md) is the detailed candidate contract register linked to the narrative and FR IDs above. See [candidate acceptance criteria](ACCEPTANCE_CRITERIA.md). A0 documentary baseline accepted; A1 adoption and A2 authorization pending. No stack, model, platform or architecture selected.
+The [A1 product requirements proposal](requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md) is the detailed candidate contract register linked to the narrative and FR IDs above. See [candidate acceptance criteria](ACCEPTANCE_CRITERIA.md). A0 and A1 baselines accepted for progression; A2 feasibility active. Candidate technical details and exploratory scope remain open. No stack, model, platform or architecture selected.
+
+
+## A2 feasibility
+
+See [initial feasibility report](research/A2_INITIAL_FEASIBILITY_2026-12-09.md). Platform, parser, AI, storage and scheduling options remain candidates pending measured feasibility and owner adoption. The 12 mandatory check families are the planning baseline; exact supported environments and thresholds are not settled.

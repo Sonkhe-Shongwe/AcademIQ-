@@ -23,3 +23,7 @@ Consolidated existing research and owner-endorsed evolving-information direction
 ## 2026-12-09 | A1 product requirements proposal
 
 A0 documentary baseline accepted for progression; prepared 10 domains, 32 functional contracts, 9 quality contracts, 12 mandatory candidate and 2 exploratory acceptance checks. A1 adoption and A2 authorization pending; no code or product credit.
+
+## 2026-12-09 | A2 initial feasibility
+
+Accepted A1 baseline for progression. Compared platform/notification, document/AI, storage and scheduling options; recorded reproducible research-only synthetic parser, scheduling and SQLite probes. No adopted stack, target-device validation or product acceptance.
