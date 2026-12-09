@@ -111,3 +111,7 @@ Documentary physical model, scoped command inventory, temporal values, transacti
 ## 2026-12-10 | A5 B3 technical gate planning
 
 Eight gate decision paths, 37 proposed experiment groups, reference profile/resource budget, rights and cost ledger, TG07 proposed disposition. 17/17 plan checks; no runtime evidence or gate closure. See EV-0029.
+
+## 2026-12-10 | A5 B4 documentary readiness
+
+62 proposed closed request schemas, 33 synthetic fixture scenario groups, acceptance trace and bounded feasibility/readiness route. 22/22 design/shape checks. No product implementation, gate closure or A6 authority. See EV-0030.

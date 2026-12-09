@@ -17,9 +17,9 @@ The existing native A5 package stays singular. These four workstreams are docume
 | B1 | P0-P10 dependency graph and measurable proposed check register; preserve all mandatory families | Drafted and structurally checked |
 | B2 | Physical schema and migration design, typed command/event contracts, offline workspace and failure recovery | Drafted and structurally checked; [design](A5_DATA_AND_RECOVERY.md) |
 | B3 | Runtime gate decision/experiment plan, supported profiles, thresholds, exact dependency/rights/cost verification plan | Drafted and structurally checked; [plan](A5_FEASIBILITY_AND_RESOURCE_PLAN.md) |
-| B4 | Independent synthetic fixture expectations, test topology, acceptance trace, release/rollback and A6 readiness review | Pending |
+| B4 | Independent synthetic fixture expectations, test topology, acceptance trace, release/rollback and A6 readiness review | Drafted and structurally checked; [review](A5_READINESS_REVIEW.md) |
 
-Do not turn documents written into earned product progress. B1, B2 and B3 drafted 3/4 documentary workstreams, zero formally accepted A5 package credit. Other workstreams require actual completion, review and evidence. A5 closure requires a coherent blueprint, applicable gate disposition and explicit owner review of the baseline; A6 requires separate grant.
+Do not turn documents written into earned product progress. B1-B4 drafted 4/4 documentary workstreams, zero formally accepted A5 package credit. Other workstreams require actual completion, review and evidence. A5 closure requires a coherent blueprint, applicable gate disposition and explicit owner review of the baseline; A6 requires separate grant.
 
 ## 3. Proposed P-series matrix
 
@@ -67,3 +67,7 @@ Current preview visual identity and primary navigation adopted by owner; design 
 ## B3 technical feasibility plan
 
 [Feasibility and resource plan](A5_FEASIBILITY_AND_RESOURCE_PLAN.md), [machine-readable gate plan](A5_TECHNICAL_GATE_PLAN.json): all eight gates, 37 planned experiment groups, reference profile, provisional budgets, dependency/rights ledger and proposed TG07 disposition. No runtime gate closed or exact stack adopted; see EV-0029. B4 next.
+
+## B4 readiness review
+
+[Request schemas](A5_REQUEST_SCHEMAS.json), [fixture register](A5_ACCEPTANCE_FIXTURES.json), [readiness review](A5_READINESS_REVIEW.md). All documentary workstreams drafted; 62 payload schemas, 33 proposed fixture groups. Formal A5 acceptance and A6 authority pending; gate experiments not executed. EV-0030. Next bounded feasibility authority and evidence, not further routine design.

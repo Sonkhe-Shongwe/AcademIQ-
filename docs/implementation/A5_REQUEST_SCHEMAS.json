@@ -1,0 +1,3924 @@
+{
+  "version": "0.1",
+  "status": "proposed_not_implemented",
+  "basis": "3827c9b9500259eda70dba1d24692d20f13609de",
+  "scope": "Closed candidate request payloads for existing 62 renderer operation names; semantic guards are core responsibilities; no new production API authority.",
+  "limits": {
+    "status": "candidate engineering safety ceilings not measured acceptance thresholds",
+    "requestUtf8Bytes": 262144,
+    "maxDepth": 16,
+    "maxVersions": 1000,
+    "maxSelectedIds": 1000,
+    "maxIdChars": 96,
+    "maxNoteChars": 2000,
+    "overLimit": "Reject before domain mutation; report RESOURCE_LIMIT; no silent truncation; large work split through reviewed batches; never apply an incomplete coherent change."
+  },
+  "envelope": {
+    "type": "object",
+    "properties": {
+      "contractVersion": {
+        "const": 1
+      },
+      "workspaceId": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+        "maxLength": 96
+      },
+      "commandId": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+        "maxLength": 96
+      },
+      "operation": {
+        "enum": [
+          "CreateProgramme",
+          "EditProgramme",
+          "ArchiveProgramme",
+          "CreatePeriod",
+          "EditPeriod",
+          "ArchivePeriod",
+          "RegisterModule",
+          "EditModule",
+          "SetModulePeriods",
+          "ArchiveModule",
+          "RestoreAcademicRecord",
+          "RegisterAssessment",
+          "PreviewOfficialCorrection",
+          "ConfirmOfficialCorrection",
+          "SetPersonalTarget",
+          "RecordSubmission",
+          "PreviewWithdrawal",
+          "ConfirmWithdrawal",
+          "ReopenAssessment",
+          "CreateTask",
+          "EditTask",
+          "SplitTask",
+          "SetDependency",
+          "CompleteTask",
+          "PostponeTask",
+          "ReopenTask",
+          "ArchiveTask",
+          "RestoreTask",
+          "RecordTaskEffort",
+          "SetAvailability",
+          "SetCommitment",
+          "PreviewPlan",
+          "AcceptPlan",
+          "RejectPlan",
+          "PlaceSession",
+          "LockSession",
+          "RecordSessionEvent",
+          "ConfigureReminder",
+          "SnoozeOccurrence",
+          "AcknowledgeReminder",
+          "CancelReminder",
+          "RegisterSource",
+          "AssociateSource",
+          "ImportDocument",
+          "StartExtraction",
+          "CancelJob",
+          "ReviewCandidate",
+          "ReopenCandidate",
+          "PreviewChangeSet",
+          "SetChangeDecision",
+          "ConfirmChangeSet",
+          "RejectChangeSet",
+          "PreviewCorrection",
+          "CreateCurriculumItem",
+          "LinkCurriculumItems",
+          "RecordCoverage",
+          "PreviewCurriculumRevision",
+          "CreateBackup",
+          "ValidateRestore",
+          "ConfirmRestore",
+          "RequestOrganizationProposal",
+          "CancelProposal"
+        ]
+      },
+      "expectedVersions": {
+        "type": "object",
+        "maxProperties": 1000,
+        "propertyNames": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+          "maxLength": 96
+        },
+        "additionalProperties": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "payload": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "contractVersion",
+      "workspaceId",
+      "commandId",
+      "operation",
+      "expectedVersions",
+      "payload"
+    ],
+    "additionalProperties": false
+  },
+  "operations": {
+    "CreateProgramme": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "institution": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "qualification": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "label",
+          "institution",
+          "qualification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "EditProgramme": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "programmeId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "institution": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "qualification": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "programmeId",
+          "label",
+          "institution",
+          "qualification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ArchiveProgramme": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "programmeId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "reviewedImpactDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "programmeId",
+          "reviewedImpactDigest",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "CreatePeriod": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "programmeId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "startDate": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "endDate": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "zone": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "programmeId",
+          "label",
+          "startDate",
+          "endDate",
+          "zone"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "EditPeriod": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "periodId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "startDate": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "endDate": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "zone": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "periodId",
+          "label",
+          "startDate",
+          "endDate",
+          "zone"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ArchivePeriod": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "periodId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "reviewedImpactDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "periodId",
+          "reviewedImpactDigest",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "RegisterModule": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "programmeId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "homePeriodId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "additionalPeriodIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+              "maxLength": 96
+            },
+            "maxItems": 100,
+            "minItems": 0
+          },
+          "code": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "creditsMilli": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "startDate": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "endDate": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scopeKnown": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "programmeId",
+          "homePeriodId",
+          "additionalPeriodIds",
+          "code",
+          "label",
+          "creditsMilli",
+          "startDate",
+          "endDate",
+          "scopeKnown"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "EditModule": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "code": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "creditsMilli": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "startDate": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "endDate": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scopeKnown": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "moduleId",
+          "code",
+          "label",
+          "creditsMilli",
+          "startDate",
+          "endDate",
+          "scopeKnown"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "SetModulePeriods": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "homePeriodId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "additionalPeriodIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+              "maxLength": 96
+            },
+            "maxItems": 100,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "moduleId",
+          "homePeriodId",
+          "additionalPeriodIds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ArchiveModule": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "reviewedImpactDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "moduleId",
+          "reviewedImpactDigest",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "RestoreAcademicRecord": {
+      "mode": "mutation",
+      "schema": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "PROGRAMME"
+                ]
+              },
+              "recordId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                "maxLength": 96
+              },
+              "confirmed": {
+                "const": true
+              }
+            },
+            "required": [
+              "kind",
+              "recordId",
+              "confirmed"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "PERIOD"
+                ]
+              },
+              "recordId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                "maxLength": 96
+              },
+              "confirmed": {
+                "const": true
+              }
+            },
+            "required": [
+              "kind",
+              "recordId",
+              "confirmed"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "MODULE"
+                ]
+              },
+              "recordId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                "maxLength": 96
+              },
+              "confirmed": {
+                "const": true
+              }
+            },
+            "required": [
+              "kind",
+              "recordId",
+              "confirmed"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "RegisterAssessment": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "details": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "kind": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "weightBp": {
+                "oneOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "officialTime": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "UNKNOWN"
+                        ]
+                      },
+                      "original": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "minLength": 0,
+                            "maxLength": 2000
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "original"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "DATE_ONLY"
+                        ]
+                      },
+                      "date": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      "original": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "minLength": 0,
+                            "maxLength": 2000
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "date",
+                      "original"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "LOCAL_UNRESOLVED"
+                        ]
+                      },
+                      "date": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      "localTime": {
+                        "type": "string",
+                        "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                      },
+                      "zoneIfKnown": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "original": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "minLength": 0,
+                            "maxLength": 2000
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "reason": {
+                        "enum": [
+                          "UNKNOWN_ZONE",
+                          "AMBIGUOUS",
+                          "NONEXISTENT",
+                          "INVALID_SOURCE"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "date",
+                      "localTime",
+                      "zoneIfKnown",
+                      "original",
+                      "reason"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "INSTANT"
+                        ]
+                      },
+                      "utcMs": {
+                        "type": "integer",
+                        "minimum": -62135596800000,
+                        "maximum": 253402300799999
+                      },
+                      "sourceDate": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      "sourceLocalTime": {
+                        "type": "string",
+                        "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                      },
+                      "zoneOrOffset": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "original": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "minLength": 0,
+                            "maxLength": 2000
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "utcMs",
+                      "sourceDate",
+                      "sourceLocalTime",
+                      "zoneOrOffset",
+                      "original"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "submissionDetails": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 2000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "origin": {
+                "enum": [
+                  "MANUAL",
+                  "SOURCE"
+                ]
+              },
+              "evidenceId": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                    "maxLength": 96
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "title",
+              "kind",
+              "weightBp",
+              "officialTime",
+              "submissionDetails",
+              "origin",
+              "evidenceId"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "moduleId",
+          "details"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "PreviewOfficialCorrection": {
+      "mode": "preview",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "assessmentId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "details": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "kind": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "weightBp": {
+                "oneOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "officialTime": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "UNKNOWN"
+                        ]
+                      },
+                      "original": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "minLength": 0,
+                            "maxLength": 2000
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "original"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "DATE_ONLY"
+                        ]
+                      },
+                      "date": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      "original": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "minLength": 0,
+                            "maxLength": 2000
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "date",
+                      "original"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "LOCAL_UNRESOLVED"
+                        ]
+                      },
+                      "date": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      "localTime": {
+                        "type": "string",
+                        "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                      },
+                      "zoneIfKnown": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "original": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "minLength": 0,
+                            "maxLength": 2000
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "reason": {
+                        "enum": [
+                          "UNKNOWN_ZONE",
+                          "AMBIGUOUS",
+                          "NONEXISTENT",
+                          "INVALID_SOURCE"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "date",
+                      "localTime",
+                      "zoneIfKnown",
+                      "original",
+                      "reason"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "INSTANT"
+                        ]
+                      },
+                      "utcMs": {
+                        "type": "integer",
+                        "minimum": -62135596800000,
+                        "maximum": 253402300799999
+                      },
+                      "sourceDate": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      "sourceLocalTime": {
+                        "type": "string",
+                        "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                      },
+                      "zoneOrOffset": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "original": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "minLength": 0,
+                            "maxLength": 2000
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "utcMs",
+                      "sourceDate",
+                      "sourceLocalTime",
+                      "zoneOrOffset",
+                      "original"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "submissionDetails": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 2000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "origin": {
+                "enum": [
+                  "MANUAL",
+                  "SOURCE"
+                ]
+              },
+              "evidenceId": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                    "maxLength": 96
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "title",
+              "kind",
+              "weightBp",
+              "officialTime",
+              "submissionDetails",
+              "origin",
+              "evidenceId"
+            ],
+            "additionalProperties": false
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "assessmentId",
+          "details",
+          "rationale"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ConfirmOfficialCorrection": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "previewId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "previewDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "previewId",
+          "previewDigest",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "SetPersonalTarget": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "assessmentId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "value": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "UNKNOWN"
+                    ]
+                  },
+                  "original": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "original"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "DATE_ONLY"
+                    ]
+                  },
+                  "date": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "original": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "date",
+                  "original"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "LOCAL_UNRESOLVED"
+                    ]
+                  },
+                  "date": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "localTime": {
+                    "type": "string",
+                    "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                  },
+                  "zoneIfKnown": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "original": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "reason": {
+                    "enum": [
+                      "UNKNOWN_ZONE",
+                      "AMBIGUOUS",
+                      "NONEXISTENT",
+                      "INVALID_SOURCE"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "date",
+                  "localTime",
+                  "zoneIfKnown",
+                  "original",
+                  "reason"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "INSTANT"
+                    ]
+                  },
+                  "utcMs": {
+                    "type": "integer",
+                    "minimum": -62135596800000,
+                    "maximum": 253402300799999
+                  },
+                  "sourceDate": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "sourceLocalTime": {
+                    "type": "string",
+                    "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                  },
+                  "zoneOrOffset": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "original": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "utcMs",
+                  "sourceDate",
+                  "sourceLocalTime",
+                  "zoneOrOffset",
+                  "original"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "assessmentId",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "RecordSubmission": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "assessmentId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "state": {
+            "enum": [
+              "SUBMITTED",
+              "COMPLETED"
+            ]
+          },
+          "recordedAtUtcMs": {
+            "type": "integer",
+            "minimum": -62135596800000,
+            "maximum": 253402300799999
+          }
+        },
+        "required": [
+          "assessmentId",
+          "state",
+          "recordedAtUtcMs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "PreviewWithdrawal": {
+      "mode": "preview",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "assessmentId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "assessmentId",
+          "rationale"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ConfirmWithdrawal": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "previewId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "previewDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "previewId",
+          "previewDigest",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ReopenAssessment": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "assessmentId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2000
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "assessmentId",
+          "rationale",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "CreateTask": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                "maxLength": 96
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "assessmentId": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                "maxLength": 96
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "objectiveId": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                "maxLength": 96
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parentId": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                "maxLength": 96
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "remainingMinutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 525600
+          },
+          "priority": {
+            "enum": [
+              "LOW",
+              "NORMAL",
+              "HIGH",
+              "URGENT"
+            ]
+          },
+          "target": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "UNKNOWN"
+                    ]
+                  },
+                  "original": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "original"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "DATE_ONLY"
+                    ]
+                  },
+                  "date": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "original": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "date",
+                  "original"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "LOCAL_UNRESOLVED"
+                    ]
+                  },
+                  "date": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "localTime": {
+                    "type": "string",
+                    "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                  },
+                  "zoneIfKnown": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "original": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "reason": {
+                    "enum": [
+                      "UNKNOWN_ZONE",
+                      "AMBIGUOUS",
+                      "NONEXISTENT",
+                      "INVALID_SOURCE"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "date",
+                  "localTime",
+                  "zoneIfKnown",
+                  "original",
+                  "reason"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "INSTANT"
+                    ]
+                  },
+                  "utcMs": {
+                    "type": "integer",
+                    "minimum": -62135596800000,
+                    "maximum": 253402300799999
+                  },
+                  "sourceDate": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "sourceLocalTime": {
+                    "type": "string",
+                    "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                  },
+                  "zoneOrOffset": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "original": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "utcMs",
+                  "sourceDate",
+                  "sourceLocalTime",
+                  "zoneOrOffset",
+                  "original"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "splittable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "moduleId",
+          "assessmentId",
+          "objectiveId",
+          "parentId",
+          "title",
+          "remainingMinutes",
+          "priority",
+          "target",
+          "splittable"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "EditTask": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "details": {
+            "type": "object",
+            "properties": {
+              "moduleId": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                    "maxLength": 96
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "assessmentId": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                    "maxLength": 96
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "objectiveId": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                    "maxLength": 96
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "parentId": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                    "maxLength": 96
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "remainingMinutes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 525600
+              },
+              "priority": {
+                "enum": [
+                  "LOW",
+                  "NORMAL",
+                  "HIGH",
+                  "URGENT"
+                ]
+              },
+              "target": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "UNKNOWN"
+                        ]
+                      },
+                      "original": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "minLength": 0,
+                            "maxLength": 2000
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "original"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "DATE_ONLY"
+                        ]
+                      },
+                      "date": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      "original": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "minLength": 0,
+                            "maxLength": 2000
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "date",
+                      "original"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "LOCAL_UNRESOLVED"
+                        ]
+                      },
+                      "date": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      "localTime": {
+                        "type": "string",
+                        "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                      },
+                      "zoneIfKnown": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "original": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "minLength": 0,
+                            "maxLength": 2000
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "reason": {
+                        "enum": [
+                          "UNKNOWN_ZONE",
+                          "AMBIGUOUS",
+                          "NONEXISTENT",
+                          "INVALID_SOURCE"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "date",
+                      "localTime",
+                      "zoneIfKnown",
+                      "original",
+                      "reason"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "INSTANT"
+                        ]
+                      },
+                      "utcMs": {
+                        "type": "integer",
+                        "minimum": -62135596800000,
+                        "maximum": 253402300799999
+                      },
+                      "sourceDate": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      "sourceLocalTime": {
+                        "type": "string",
+                        "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                      },
+                      "zoneOrOffset": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "original": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "minLength": 0,
+                            "maxLength": 2000
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "utcMs",
+                      "sourceDate",
+                      "sourceLocalTime",
+                      "zoneOrOffset",
+                      "original"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "splittable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "moduleId",
+              "assessmentId",
+              "objectiveId",
+              "parentId",
+              "title",
+              "remainingMinutes",
+              "priority",
+              "target",
+              "splittable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "taskId",
+          "details"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "SplitTask": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "remainingMinutes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 525600
+                }
+              },
+              "required": [
+                "title",
+                "remainingMinutes"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50,
+            "minItems": 2
+          },
+          "reviewedImpactDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "taskId",
+          "parts",
+          "reviewedImpactDigest",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "SetDependency": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "predecessorId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "successorId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "action": {
+            "enum": [
+              "ADD",
+              "REMOVE"
+            ]
+          },
+          "crossModuleConfirmed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "predecessorId",
+          "successorId",
+          "action",
+          "crossModuleConfirmed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "CompleteTask": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          }
+        },
+        "required": [
+          "taskId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "PostponeTask": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "target": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "UNKNOWN"
+                    ]
+                  },
+                  "original": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "original"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "DATE_ONLY"
+                    ]
+                  },
+                  "date": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "original": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "date",
+                  "original"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "LOCAL_UNRESOLVED"
+                    ]
+                  },
+                  "date": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "localTime": {
+                    "type": "string",
+                    "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                  },
+                  "zoneIfKnown": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "original": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "reason": {
+                    "enum": [
+                      "UNKNOWN_ZONE",
+                      "AMBIGUOUS",
+                      "NONEXISTENT",
+                      "INVALID_SOURCE"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "date",
+                  "localTime",
+                  "zoneIfKnown",
+                  "original",
+                  "reason"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "INSTANT"
+                    ]
+                  },
+                  "utcMs": {
+                    "type": "integer",
+                    "minimum": -62135596800000,
+                    "maximum": 253402300799999
+                  },
+                  "sourceDate": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "sourceLocalTime": {
+                    "type": "string",
+                    "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                  },
+                  "zoneOrOffset": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "original": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "utcMs",
+                  "sourceDate",
+                  "sourceLocalTime",
+                  "zoneOrOffset",
+                  "original"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "taskId",
+          "target"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ReopenTask": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "remainingMinutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 525600
+          }
+        },
+        "required": [
+          "taskId",
+          "remainingMinutes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ArchiveTask": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "reviewedImpactDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "taskId",
+          "reviewedImpactDigest",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "RestoreTask": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          }
+        },
+        "required": [
+          "taskId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "RecordTaskEffort": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "actualMinutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 525600
+          },
+          "recordedAtUtcMs": {
+            "type": "integer",
+            "minimum": -62135596800000,
+            "maximum": 253402300799999
+          }
+        },
+        "required": [
+          "taskId",
+          "actualMinutes",
+          "recordedAtUtcMs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "SetAvailability": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "ruleId": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                "maxLength": 96
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recurrence": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "ONCE"
+                    ]
+                  },
+                  "interval": {
+                    "type": "object",
+                    "properties": {
+                      "startUtcMs": {
+                        "type": "integer",
+                        "minimum": -62135596800000,
+                        "maximum": 253402300799999
+                      },
+                      "endUtcMs": {
+                        "type": "integer",
+                        "minimum": -62135596800000,
+                        "maximum": 253402300799999
+                      },
+                      "zone": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      }
+                    },
+                    "required": [
+                      "startUtcMs",
+                      "endUtcMs",
+                      "zone"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "kind",
+                  "interval"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "WEEKLY"
+                    ]
+                  },
+                  "zone": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "weekdays": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 7
+                    },
+                    "maxItems": 7,
+                    "minItems": 1
+                  },
+                  "startLocal": {
+                    "type": "string",
+                    "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                  },
+                  "endLocal": {
+                    "type": "string",
+                    "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                  },
+                  "fromDate": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "untilDate": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "excludedDates": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    },
+                    "maxItems": 366,
+                    "minItems": 0
+                  },
+                  "dstPolicy": {
+                    "enum": [
+                      "REQUIRE_RESOLUTION"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "zone",
+                  "weekdays",
+                  "startLocal",
+                  "endLocal",
+                  "fromDate",
+                  "untilDate",
+                  "excludedDates",
+                  "dstPolicy"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ruleId",
+          "recurrence",
+          "active"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "SetCommitment": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "commitmentId": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                "maxLength": 96
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "recurrence": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "ONCE"
+                    ]
+                  },
+                  "interval": {
+                    "type": "object",
+                    "properties": {
+                      "startUtcMs": {
+                        "type": "integer",
+                        "minimum": -62135596800000,
+                        "maximum": 253402300799999
+                      },
+                      "endUtcMs": {
+                        "type": "integer",
+                        "minimum": -62135596800000,
+                        "maximum": 253402300799999
+                      },
+                      "zone": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      }
+                    },
+                    "required": [
+                      "startUtcMs",
+                      "endUtcMs",
+                      "zone"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "kind",
+                  "interval"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "WEEKLY"
+                    ]
+                  },
+                  "zone": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "weekdays": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 7
+                    },
+                    "maxItems": 7,
+                    "minItems": 1
+                  },
+                  "startLocal": {
+                    "type": "string",
+                    "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                  },
+                  "endLocal": {
+                    "type": "string",
+                    "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                  },
+                  "fromDate": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "untilDate": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "excludedDates": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    },
+                    "maxItems": 366,
+                    "minItems": 0
+                  },
+                  "dstPolicy": {
+                    "enum": [
+                      "REQUIRE_RESOLUTION"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "zone",
+                  "weekdays",
+                  "startLocal",
+                  "endLocal",
+                  "fromDate",
+                  "untilDate",
+                  "excludedDates",
+                  "dstPolicy"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "commitmentId",
+          "label",
+          "recurrence",
+          "active"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "PreviewPlan": {
+      "mode": "preview",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "horizonStartUtcMs": {
+            "type": "integer",
+            "minimum": -62135596800000,
+            "maximum": 253402300799999
+          },
+          "horizonEndUtcMs": {
+            "type": "integer",
+            "minimum": -62135596800000,
+            "maximum": 253402300799999
+          },
+          "zone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "reason": {
+            "enum": [
+              "INITIAL",
+              "MISSED",
+              "CHANGED_AVAILABILITY",
+              "CHANGED_ESTIMATE",
+              "ACADEMIC_CHANGE"
+            ]
+          },
+          "missedSessionId": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                "maxLength": 96
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "horizonStartUtcMs",
+          "horizonEndUtcMs",
+          "zone",
+          "reason",
+          "missedSessionId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "AcceptPlan": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "proposalId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "inputDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "expectedWorkspaceVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          }
+        },
+        "required": [
+          "proposalId",
+          "inputDigest",
+          "expectedWorkspaceVersion"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "RejectPlan": {
+      "mode": "preview_lifecycle",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "proposalId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          }
+        },
+        "required": [
+          "proposalId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "PlaceSession": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                "maxLength": 96
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "moduleId": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                "maxLength": 96
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "taskId": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                "maxLength": 96
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "interval": {
+            "type": "object",
+            "properties": {
+              "startUtcMs": {
+                "type": "integer",
+                "minimum": -62135596800000,
+                "maximum": 253402300799999
+              },
+              "endUtcMs": {
+                "type": "integer",
+                "minimum": -62135596800000,
+                "maximum": 253402300799999
+              },
+              "zone": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "startUtcMs",
+              "endUtcMs",
+              "zone"
+            ],
+            "additionalProperties": false
+          },
+          "locked": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "sessionId",
+          "moduleId",
+          "taskId",
+          "interval",
+          "locked"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "LockSession": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "locked": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "sessionId",
+          "locked"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "RecordSessionEvent": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "kind": {
+            "enum": [
+              "COMPLETE",
+              "MISSED",
+              "REOPEN"
+            ]
+          },
+          "actualMinutes": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 525600
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "sessionId",
+          "kind",
+          "actualMinutes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ConfigureReminder": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "ruleId": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                "maxLength": 96
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "target": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "ASSESSMENT"
+                    ]
+                  },
+                  "assessmentId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                    "maxLength": 96
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assessmentId"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "TASK"
+                    ]
+                  },
+                  "taskId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                    "maxLength": 96
+                  }
+                },
+                "required": [
+                  "kind",
+                  "taskId"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "SESSION"
+                    ]
+                  },
+                  "sessionId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                    "maxLength": 96
+                  }
+                },
+                "required": [
+                  "kind",
+                  "sessionId"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "CUSTOM"
+                    ]
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                },
+                "required": [
+                  "kind",
+                  "label"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "policy": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "BEFORE_RESOLVED_EVENT"
+                    ]
+                  },
+                  "offsetMinutes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 525600
+                  }
+                },
+                "required": [
+                  "kind",
+                  "offsetMinutes"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "EXPLICIT_TRIGGER"
+                    ]
+                  },
+                  "triggerUtcMs": {
+                    "type": "integer",
+                    "minimum": -62135596800000,
+                    "maximum": 253402300799999
+                  },
+                  "zone": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "required": [
+                  "kind",
+                  "triggerUtcMs",
+                  "zone"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "FOLLOW_UP"
+                    ]
+                  },
+                  "triggerUtcMs": {
+                    "type": "integer",
+                    "minimum": -62135596800000,
+                    "maximum": 253402300799999
+                  },
+                  "zone": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "required": [
+                  "kind",
+                  "triggerUtcMs",
+                  "zone"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ruleId",
+          "target",
+          "policy",
+          "enabled"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "SnoozeOccurrence": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "occurrence": {
+            "type": "object",
+            "properties": {
+              "occurrenceId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                "maxLength": 96
+              },
+              "generation": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "occurrenceId",
+              "generation"
+            ],
+            "additionalProperties": false
+          },
+          "triggerUtcMs": {
+            "type": "integer",
+            "minimum": -62135596800000,
+            "maximum": 253402300799999
+          },
+          "zone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "occurrence",
+          "triggerUtcMs",
+          "zone"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "AcknowledgeReminder": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "occurrenceId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "generation": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          }
+        },
+        "required": [
+          "occurrenceId",
+          "generation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "CancelReminder": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "ruleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "ruleId",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "RegisterSource": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "kind": {
+            "enum": [
+              "DOCUMENT",
+              "MANUAL_REFERENCE"
+            ]
+          },
+          "issuer": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "kind",
+          "issuer"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "AssociateSource": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "sourceId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "moduleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          }
+        },
+        "required": [
+          "sourceId",
+          "moduleId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ImportDocument": {
+      "mode": "staged",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "sourceId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "moduleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "fileSelectionHandle": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "expectedContentDigest": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "effectiveDate": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "sourceId",
+          "moduleId",
+          "fileSelectionHandle",
+          "expectedContentDigest",
+          "effectiveDate"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "StartExtraction": {
+      "mode": "staged",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "sourceRevisionId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          }
+        },
+        "required": [
+          "moduleId",
+          "sourceRevisionId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "CancelJob": {
+      "mode": "staged",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          }
+        },
+        "required": [
+          "jobId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ReviewCandidate": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "candidateId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "decision": {
+            "enum": [
+              "CONFIRM_FOR_REVIEW",
+              "REJECT",
+              "KEEP_UNKNOWN"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "candidateId",
+          "decision",
+          "rationale"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ReopenCandidate": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "candidateId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          }
+        },
+        "required": [
+          "candidateId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "PreviewChangeSet": {
+      "mode": "preview",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "candidateIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+              "maxLength": 96
+            },
+            "maxItems": 1000,
+            "minItems": 1
+          }
+        },
+        "required": [
+          "moduleId",
+          "candidateIds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "SetChangeDecision": {
+      "mode": "preview_lifecycle",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "changeSetId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "itemId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "decision": {
+            "enum": [
+              "ACCEPT",
+              "REJECT",
+              "KEEP_MANUAL",
+              "UNRESOLVED"
+            ]
+          }
+        },
+        "required": [
+          "changeSetId",
+          "itemId",
+          "decision"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ConfirmChangeSet": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "changeSetId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "selectedItemIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+              "maxLength": 96
+            },
+            "maxItems": 1000,
+            "minItems": 1
+          },
+          "previewDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "changeSetId",
+          "selectedItemIds",
+          "previewDigest"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "RejectChangeSet": {
+      "mode": "preview_lifecycle",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "changeSetId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          }
+        },
+        "required": [
+          "changeSetId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "PreviewCorrection": {
+      "mode": "preview",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "changeSetId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "changeSetId",
+          "rationale"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "CreateCurriculumItem": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "kind": {
+            "enum": [
+              "TOPIC",
+              "CHAPTER",
+              "UNIT",
+              "OBJECTIVE",
+              "CONCEPT"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "origin": {
+            "enum": [
+              "MANUAL",
+              "SOURCE"
+            ]
+          },
+          "evidenceId": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                "maxLength": 96
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "moduleId",
+          "kind",
+          "title",
+          "origin",
+          "evidenceId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "LinkCurriculumItems": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "parentId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "childId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "kind": {
+            "enum": [
+              "CONTAINS",
+              "RELATED"
+            ]
+          },
+          "action": {
+            "enum": [
+              "ADD",
+              "REMOVE"
+            ]
+          }
+        },
+        "required": [
+          "parentId",
+          "childId",
+          "kind",
+          "action"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "RecordCoverage": {
+      "mode": "mutation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "revisionNo": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "state": {
+            "enum": [
+              "NOT_STARTED",
+              "IN_PROGRESS",
+              "COVERED"
+            ]
+          }
+        },
+        "required": [
+          "itemId",
+          "revisionNo",
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "PreviewCurriculumRevision": {
+      "mode": "preview",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "origin": {
+            "enum": [
+              "MANUAL",
+              "SOURCE"
+            ]
+          },
+          "evidenceId": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+                "maxLength": 96
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "itemId",
+          "title",
+          "origin",
+          "evidenceId",
+          "rationale"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "CreateBackup": {
+      "mode": "staged",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "destinationSelectionHandle": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          }
+        },
+        "required": [
+          "destinationSelectionHandle"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ValidateRestore": {
+      "mode": "staged_preview",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "bundleSelectionHandle": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          }
+        },
+        "required": [
+          "bundleSelectionHandle"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ConfirmRestore": {
+      "mode": "staged",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "validatedBundleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "manifestDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "replacementConfirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "validatedBundleId",
+          "manifestDigest",
+          "replacementConfirmed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "RequestOrganizationProposal": {
+      "mode": "optional_staged",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          },
+          "sourceRevisionIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+              "maxLength": 96
+            },
+            "maxItems": 20,
+            "minItems": 0
+          },
+          "operation": {
+            "enum": [
+              "EXTRACT_FACTS",
+              "MAP_CURRICULUM",
+              "COMPARE_REVISIONS",
+              "PROPOSE_ORGANIZATION"
+            ]
+          },
+          "consentReceiptId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          }
+        },
+        "required": [
+          "moduleId",
+          "sourceRevisionIds",
+          "operation",
+          "consentReceiptId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "CancelProposal": {
+      "mode": "optional_staged",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+            "maxLength": 96
+          }
+        },
+        "required": [
+          "jobId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "semanticRules": [
+    "Reject duplicate JSON object keys and unknown properties before normalization; byte/depth limits apply before parsing/recursive validation.",
+    "Validate real Gregorian dates, IANA zones/offsets, UTC/source consistency and DST resolution; regex only describes wire syntax.",
+    "All scoped IDs resolved by core; optimistic versions include every affected record, workspace version and preview scope where applicable; no missing-version bypass, no arbitrary version keys.",
+    "SOURCE origin requires valid same-module evidence; MANUAL requires null evidence unless reviewed correction explicitly retains prior source provenance in history.",
+    "Task module required if assessment/objective linked; parent same scope; no cycle; split totals exactly equal original remaining minutes; actuals separate.",
+    "Reviewed impact digest issued by trusted core projection, not a renderer assertion; confirmation must match unchanged base versions and authorized selection. Staged preview and cancellation cannot mutate confirmed facts.",
+    "PreviewCurriculumRevision and PreviewCorrection use ConfirmChangeSet after typed preview; no additional renderer mutation route implied. Complete DTOs for query/response/worker frames and durable write-set mapping remain implementation refinement.",
+    "Weekly overnight windows must be split into two explicit rules in this candidate; reject invalid recurrence rather than silently normalize. Date-only target does not create official time.",
+    "File handles are opaque one-use core-issued selection tokens, never raw file paths; validate operation, expiry, custody, scope. Backup/restore paths remain private.",
+    "Reminder target discriminated union; BEFORE_RESOLVED_EVENT requires resolved target; unknown due uses FOLLOW_UP; no native scheduling authority from user-supplied reference.",
+    "Optional intelligence disabled unless TG06 disposition, applicable consent, rights and R0; no freeform executable input; proposal only.",
+    "External operation receipts, reviewed changes and immutable history persist according to B2; never infer delivery from register/acknowledge."
+  ],
+  "knownDesignGaps": [
+    "No dedicated archive/reactivate assessment operation in existing inventory; withdrawal and reviewed correction do not silently stand in for archive. Reconcile required assessment lifecycle and commands during A5 adoption before P2.",
+    "B2 schema lacks explicit programme/period/module archive event relation but domain events support history; validate concrete writes.",
+    "No direct command for every curriculum or reminder setting; defer exact quiet-hour/native policies to TG02; optional feature not an implicit grant.",
+    "Full query/response/worker DTOs, migration DDL, exact limits and transaction write sets remain pending evidence/implementation refinement."
+  ]
+}

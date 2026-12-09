@@ -145,3 +145,8 @@
 - [A5 B3 feasibility and resource plan](implementation/A5_FEASIBILITY_AND_RESOURCE_PLAN.md)
 - [A5 B3 technical gate plan](implementation/A5_TECHNICAL_GATE_PLAN.json)
 - [EV-0029 B3 planning evidence](evidence/2026-12-10-A5-B3-gate-plan.md)
+
+- [A5 B4 request schemas](implementation/A5_REQUEST_SCHEMAS.json)
+- [A5 B4 acceptance fixture specifications](implementation/A5_ACCEPTANCE_FIXTURES.json)
+- [A5 B4 readiness review](implementation/A5_READINESS_REVIEW.md)
+- [EV-0030 B4 evidence](evidence/2026-12-10-A5-B4-readiness.md)

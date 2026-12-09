@@ -1,0 +1,978 @@
+{
+  "version": "0.1",
+  "status": "proposed_not_executed",
+  "basis": "3827c9b9500259eda70dba1d24692d20f13609de",
+  "fixtureRights": "Original synthetic scenario specifications, no real documents, student records or private paths. Executable fixtures and independent holdout manifest must be created and frozen before tuning.",
+  "fixtures": [
+    {
+      "id": "FX-01",
+      "deliveryCheck": "P0-C01",
+      "package": "P0",
+      "ac": [
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08"
+      ],
+      "gates": [
+        "TG01",
+        "TG05",
+        "TG07",
+        "TG08"
+      ],
+      "description": "Installed target shell and offline launch; narrow command surface and keyboard focus",
+      "route": "installed",
+      "input": "Minimal packaged shell, no network, keyboard-only launch/navigation/exit; attempt unauthorized raw SQL/path/shell command.",
+      "expected": "Usable offline; focus visible; unknown command denied without effects; clean exit.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-02",
+      "deliveryCheck": "P0-C02",
+      "package": "P0",
+      "ac": [
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08"
+      ],
+      "gates": [
+        "TG01",
+        "TG05",
+        "TG07",
+        "TG08"
+      ],
+      "description": "Versioned SQLite migration and transaction/foreign-key enforcement; failure injection preserves prior or committed state",
+      "route": "portable+target",
+      "input": "Synthetic v1 database, wrong-module FK, null composite bypass, duplicate command same/different digest, crash before/after commit.",
+      "expected": "Wrong associations refused; prior or committed snapshot, 1 effect for matching retry, mismatch rejected; FK/integrity checks clean.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-03",
+      "deliveryCheck": "P0-C03",
+      "package": "P0",
+      "ac": [
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08"
+      ],
+      "gates": [
+        "TG01",
+        "TG05",
+        "TG07",
+        "TG08"
+      ],
+      "description": "Private storage, bounded process tree and measured launch/idle resource budget",
+      "route": "installed",
+      "input": "REF-WIN-8 ordinary concurrent session, 5 cold/20 warm proposed runs, no private data; staged blob and worker cancellation.",
+      "expected": "Record raw memory/latency/exit metrics; no private path leakage or orphan worker; compare reviewed resource thresholds, not assumed pass.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-04",
+      "deliveryCheck": "P1-C01",
+      "package": "P1",
+      "ac": [
+        "AC-01",
+        "AC-05",
+        "AC-07"
+      ],
+      "gates": [
+        "TG05"
+      ],
+      "description": "Manual programme/period/module CRUD; overlapping periods and repeat codes maintain stable identities",
+      "route": "portable",
+      "input": "Programme Q1, periods 2027-01-01..06-30 and 2027-04-01..08-31; modules M1/M2 code CS101; M1 links both periods.",
+      "expected": "Distinct module IDs; overlapping periods valid; M1 one home and two memberships; rename preserves identity; no login/doc/AI.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-05",
+      "deliveryCheck": "P1-C02",
+      "package": "P1",
+      "ac": [
+        "AC-01",
+        "AC-05",
+        "AC-07"
+      ],
+      "gates": [
+        "TG05"
+      ],
+      "description": "1/5/10-module fixtures, source associations, duplicate import isolation",
+      "route": "portable",
+      "input": "1/5/10 module variants; source S1 shared M1/M2, same blob hash repeated for M1, wrong association attempted.",
+      "expected": "Exactly requested module count; duplicate scoped import same revision; distinct module facts; reject unauthorized link.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-06",
+      "deliveryCheck": "P1-C03",
+      "package": "P1",
+      "ac": [
+        "AC-01",
+        "AC-05",
+        "AC-07"
+      ],
+      "gates": [
+        "TG05"
+      ],
+      "description": "Archive/restore preserves historical records; restart and keyboard journey verified",
+      "route": "portable+target",
+      "input": "Archive M1 with historical completed work, future pending reminder; restart, restore; keyboard-only navigation.",
+      "expected": "History survives; active work/reminders suppressed or reviewed safely; restoration preserves ID; visible focus and accessible controls.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-07",
+      "deliveryCheck": "P2-C01",
+      "package": "P2",
+      "ac": [
+        "AC-07",
+        "AC-09"
+      ],
+      "gates": [
+        "TG05"
+      ],
+      "description": "Assessment CRUD and status/withdrawal, optional weights, typed official dates and separate personal targets",
+      "route": "portable",
+      "input": "A1 unknown due/weight; A2 date-only 2027-02-01; A3 2027-02-02 09:00 Africa/Johannesburg; A2 personal target 2027-01-30; withdraw after review.",
+      "expected": "No fabricated weight/time; A3 normalized 07:00 UTC; A2 official date unchanged; status independent; withdrawal retained as event.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-08",
+      "deliveryCheck": "P2-C02",
+      "package": "P2",
+      "ac": [
+        "AC-07",
+        "AC-09"
+      ],
+      "gates": [
+        "TG05"
+      ],
+      "description": "Task/subtask split, priority, postpone, archive/restore and dependency validation; estimates/actuals separate",
+      "route": "portable",
+      "input": "T1 120 minutes split into 45/75; invalid 45/80; actual effort 20; cyclic dependency T1->T2->T1; reopen/archive/restore.",
+      "expected": "Valid split sum 120; invalid split atomic reject; actual 20 separate; cycle rejected; no duplicate history or submission.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-09",
+      "deliveryCheck": "P2-C03",
+      "package": "P2",
+      "ac": [
+        "AC-07",
+        "AC-09"
+      ],
+      "gates": [
+        "TG05"
+      ],
+      "description": "Daily triage, unknown dates, completed work and keyboard workflows across restart",
+      "route": "portable+target",
+      "input": "Known past/today/future deadlines, unknown deadline and completed task; restart and keyboard triage.",
+      "expected": "Unknown shown as follow-up not overdue; completed excluded from outstanding; ordering/labels correct; independent assessment status.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-10",
+      "deliveryCheck": "P3-C01",
+      "package": "P3",
+      "ac": [
+        "AC-03",
+        "AC-04",
+        "AC-09"
+      ],
+      "gates": [
+        "TG04"
+      ],
+      "description": "Independent validator rejects overlaps, unavailable slots, cycles, deadline/zone and lock violations",
+      "route": "portable",
+      "input": "Available [09:00,11:00), fixed [09:30,10:00), bad candidate overlaps or outside; dependency cycle, unresolved zone, lock movement.",
+      "expected": "Reject each invalid candidate; touching half-open intervals valid; no confirmed plan changed.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-11",
+      "deliveryCheck": "P3-C02",
+      "package": "P3",
+      "ac": [
+        "AC-03",
+        "AC-04",
+        "AC-09"
+      ],
+      "gates": [
+        "TG04"
+      ],
+      "description": "Feasible and impossible workload fixtures: positive intervals, explicit unscheduled work, bounded solver status",
+      "route": "portable",
+      "input": "Available 120 minutes, lock consumes 30; tasks 45+45 feasible; impossible variant 60+60; deterministic validator; forced timeout.",
+      "expected": "Feasible allocates 90; impossible shortfall at least 30, explicit remaining; zero hard violations; timeout UNKNOWN unless proven.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-12",
+      "deliveryCheck": "P3-C03",
+      "package": "P3",
+      "ac": [
+        "AC-03",
+        "AC-04",
+        "AC-09"
+      ],
+      "gates": [
+        "TG04"
+      ],
+      "description": "Preview/cancel/stale/repeat apply; preserve official dates and completed/locked work",
+      "route": "portable",
+      "input": "Completed S1 08:00..08:30, locked S2 09:00..09:30, missed S3 10:00..10:30; cancel, accept, same-key replay, stale versions.",
+      "expected": "Cancel preserves confirmed snapshot; S1/S2 and official due unchanged; no duplicate sessions; stale rejected.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-13",
+      "deliveryCheck": "P4-C01",
+      "package": "P4",
+      "ac": [
+        "AC-09",
+        "AC-10",
+        "AC-11"
+      ],
+      "gates": [
+        "TG02",
+        "TG05"
+      ],
+      "description": "Durable reminder intent/outbox; idempotent schedule/cancel/revision reconciliation",
+      "route": "portable",
+      "input": "Reminder R generation 1 scheduled; target revision -> generation 2; inject lost cancel response and repeat receipt.",
+      "expected": "Generation 2 not blindly scheduled while cancel unknown; durable operation/receipt survives restart; no double apply.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-14",
+      "deliveryCheck": "P4-C02",
+      "package": "P4",
+      "ac": [
+        "AC-09",
+        "AC-10",
+        "AC-11"
+      ],
+      "gates": [
+        "TG02",
+        "TG05"
+      ],
+      "description": "Installed native closed-app/offline/denied/sleep/resume/retry observations and truthful delivery state",
+      "route": "installed",
+      "input": "Authorized harmless scheduled Windows notification cases: closed-app, offline, denied, sleep/resume, retry; reboot only if separately approved.",
+      "expected": "Capture actual observed results by case; registered != delivered; denial/unknown honest; no assumed delivery; reviewed targets required.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-15",
+      "deliveryCheck": "P4-C03",
+      "package": "P4",
+      "ac": [
+        "AC-09",
+        "AC-10",
+        "AC-11"
+      ],
+      "gates": [
+        "TG02",
+        "TG05"
+      ],
+      "description": "In-app fallback, changed dates/completion/withdrawal without obsolete duplicate alerts",
+      "route": "portable+target",
+      "input": "Revise due, complete/withdraw linked target, deny native permission, in-app fallback; enumerate observed native IDs if supported.",
+      "expected": "Obsolete intents canceled/reconciled, no new duplicate; in-app upcoming/overdue correct; unsupported native path not labeled delivered.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-16",
+      "deliveryCheck": "P5-C01",
+      "package": "P5",
+      "ac": [
+        "AC-02",
+        "AC-06",
+        "AC-08"
+      ],
+      "gates": [
+        "TG03",
+        "TG05",
+        "TG08"
+      ],
+      "description": "Private staged import, dedup and revision/anchor association; unsupported inputs safely rejected",
+      "route": "portable",
+      "input": "Two permitted synthetic revisions, same bytes repeat, distinct module source contexts, malformed file/path; zero-based page 0, printed label 5.",
+      "expected": "Blob dedup only; distinct scoped revision/anchor; bad input rejected/quarantined; no available source references missing blob.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-17",
+      "deliveryCheck": "P5-C02",
+      "package": "P5",
+      "ac": [
+        "AC-02",
+        "AC-06",
+        "AC-08"
+      ],
+      "gates": [
+        "TG03",
+        "TG05",
+        "TG08"
+      ],
+      "description": "Held-out permitted synthetic corpus: accuracy, ambiguity/missing flags and reviewer effort measured",
+      "route": "portable+target",
+      "input": "Held-out corpus manifest frozen before tuning; table weight 2500 bp, date-only, narrative date, missing weight, contradictory revision, distinct page labels.",
+      "expected": "Gold values/anchors independent; measure TP/FP/FN and review time; no fabricated confirmed fact; compare reviewed empirical thresholds.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-18",
+      "deliveryCheck": "P5-C03",
+      "package": "P5",
+      "ac": [
+        "AC-02",
+        "AC-06",
+        "AC-08"
+      ],
+      "gates": [
+        "TG03",
+        "TG05",
+        "TG08"
+      ],
+      "description": "Bounded worker, cancellation, malformed input/path attacks, manual fallback and recovery",
+      "route": "portable+target",
+      "input": "Synthetic oversized/malformed file, cancellation and worker timeout, forged anchor, unauthorized module path, restart.",
+      "expected": "Bounded termination/reap; reject forged and cross-scope output; prior facts unchanged; manual fallback; no raw private paths.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-19",
+      "deliveryCheck": "P6-C01",
+      "package": "P6",
+      "ac": [
+        "AC-04",
+        "AC-05",
+        "AC-11"
+      ],
+      "gates": [
+        "TG04",
+        "TG05",
+        "TG02"
+      ],
+      "description": "Typed diff and provenance; conflict/unknown/rejection leave authoritative facts unchanged",
+      "route": "portable",
+      "input": "A1 official 2027-02-01, candidate 2027-02-03; conflicting candidate 2027-02-04; reject or keep manual.",
+      "expected": "Diff old/proposed plus actual source evidence; generic accept blocked for conflict; rejected/unknown leaves original unchanged.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-20",
+      "deliveryCheck": "P6-C02",
+      "package": "P6",
+      "ac": [
+        "AC-04",
+        "AC-05",
+        "AC-11"
+      ],
+      "gates": [
+        "TG04",
+        "TG05",
+        "TG02"
+      ],
+      "description": "Versioned atomic apply and corrections; protect locked/completed work and personal targets",
+      "route": "portable",
+      "input": "Accept reviewed A1 change to 2027-02-03 and O2 addition; personal target 2027-01-30; locked/completed blocks; replay and stale update.",
+      "expected": "One atomic revision/addition and event; target and protected work unchanged; stale/replay safe; correction new revision.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-21",
+      "deliveryCheck": "P6-C03",
+      "package": "P6",
+      "ac": [
+        "AC-04",
+        "AC-05",
+        "AC-11"
+      ],
+      "gates": [
+        "TG04",
+        "TG05",
+        "TG02"
+      ],
+      "description": "Recoverable notification intent reconciliation, crash/stale/repeat safety and history preservation",
+      "route": "portable+target",
+      "input": "Crash after DB commit before native cancellation receipt; restart, enumerate, retry and correct revision.",
+      "expected": "Committed facts and history intact; pending/unknown until actual reconciliation; no blind reschedule; native evidence separately measured.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-22",
+      "deliveryCheck": "P7-C01",
+      "package": "P7",
+      "ac": [
+        "AC-12"
+      ],
+      "gates": [
+        "TG05"
+      ],
+      "description": "Direct and hierarchical objectives, source links, shared edges and unknown scope",
+      "route": "portable",
+      "input": "Module direct objective O1, topics T1/T2 both link O2; O3 unknown scope; shared source; cross-module edge.",
+      "expected": "O2 counted once; direct objective valid; scope unknown explicitly; cross-module containment rejected.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-23",
+      "deliveryCheck": "P7-C02",
+      "package": "P7",
+      "ac": [
+        "AC-12"
+      ],
+      "gates": [
+        "TG05"
+      ],
+      "description": "Coverage changes and revisions preserve stable identities; no fabricated mastery/grade",
+      "route": "portable",
+      "input": "O2 covered at revision 1, revised title/source at revision 2; archive and restore; restart.",
+      "expected": "Stable O2 ID and prior coverage event retained; current applicability explicit; no inferred grade/mastery.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-24",
+      "deliveryCheck": "P7-C03",
+      "package": "P7",
+      "ac": [
+        "AC-12"
+      ],
+      "gates": [
+        "TG05"
+      ],
+      "description": "Accessible outline and optional spatial projection evaluated separately under EX-01",
+      "route": "portable+target",
+      "input": "Keyboard accessible non-graph curriculum list; optional spatial map if admitted; shared objective paths.",
+      "expected": "Core list usable and distinct identity; EX-01 map evaluated separately only if authorized; omitted optional map not a pass for EX-01.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-25",
+      "deliveryCheck": "P8-C01",
+      "package": "P8",
+      "ac": [
+        "AC-02",
+        "AC-06",
+        "AC-08"
+      ],
+      "gates": [
+        "TG06",
+        "TG08"
+      ],
+      "description": "Mandatory manual/rule fallback; no provider required; failure preserves confirmed facts",
+      "route": "portable",
+      "input": "Provider absent, unavailable and malformed candidate; manual setup and rule extraction/review.",
+      "expected": "Manual route works; confirmed records unchanged; no silent remote transfer or hidden paid fallback.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-26",
+      "deliveryCheck": "P8-C02",
+      "package": "P8",
+      "ac": [
+        "AC-02",
+        "AC-06",
+        "AC-08"
+      ],
+      "gates": [
+        "TG06",
+        "TG08"
+      ],
+      "description": "If provider admitted, scoped candidate-only interface, explicit consent/rights/R0 and held-out utility/headroom evidence",
+      "route": "conditional",
+      "input": "Only if provider admitted: frozen gold corpus, forged anchor/prompt injection, consent/revocation and budget denial; exact digest/runtime/licence.",
+      "expected": "No direct mutation; scoped reviewable output; report actual utility, latency, headroom, cost; not admitted -> deferred, not passed.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-27",
+      "deliveryCheck": "P8-C03",
+      "package": "P8",
+      "ac": [
+        "AC-02",
+        "AC-06",
+        "AC-08"
+      ],
+      "gates": [
+        "TG06",
+        "TG08"
+      ],
+      "description": "If optional provider not admitted, record decision and verify capability disabled/manual route; EX-02 stays exploratory",
+      "route": "conditional",
+      "input": "Only if provider not admitted: disabled capability, attempted provider invocation, manual/rule journey.",
+      "expected": "Decision documented and disabled path rejects invocation; fallback verified; if provider admitted -> nonapplicable pending owner disposition, not pass.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-28",
+      "deliveryCheck": "P9-C01",
+      "package": "P9",
+      "ac": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-11",
+        "AC-12"
+      ],
+      "gates": [
+        "TG01",
+        "TG02",
+        "TG03",
+        "TG04",
+        "TG05",
+        "TG06",
+        "TG07",
+        "TG08"
+      ],
+      "description": "Independent end-to-end fixtures and mandatory acceptance families, distinct from package tests",
+      "route": "independent+target",
+      "input": "Independent reviewer uses AC-01..12 fixtures and exact product revision; includes manual setup, document revision, replan and reminder recovery.",
+      "expected": "Every adopted family independently adjudicated; no double counting or inherited preview credit; unresolved family remains unaccepted.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-29",
+      "deliveryCheck": "P9-C02",
+      "package": "P9",
+      "ac": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-11",
+        "AC-12"
+      ],
+      "gates": [
+        "TG01",
+        "TG02",
+        "TG03",
+        "TG04",
+        "TG05",
+        "TG06",
+        "TG07",
+        "TG08"
+      ],
+      "description": "Backup/restore, migration, interruption injection, privacy/accessibility and failure recovery",
+      "route": "independent+target",
+      "input": "Verified DB+blob backup, corrupted manifest, interrupted migration/restore, keyboard/contrast and privacy checks.",
+      "expected": "Valid restore IDs/hashes match; corrupt/unknown schema refused; old/new complete store only; report actual accessibility/security residuals.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-30",
+      "deliveryCheck": "P9-C03",
+      "package": "P9",
+      "ac": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-11",
+        "AC-12"
+      ],
+      "gates": [
+        "TG01",
+        "TG02",
+        "TG03",
+        "TG04",
+        "TG05",
+        "TG06",
+        "TG07",
+        "TG08"
+      ],
+      "description": "Target-device cold/warm runtime, resource and performance observations, R0 audit; unresolved obligations visible",
+      "route": "installed",
+      "input": "REF-WIN-8 ordinary/idle profiles with cold/warm samples, worker peak/cancel, cost ledger and offline fallback.",
+      "expected": "Report actual units/process scope, sample counts, failures and R0; compare owner-adopted thresholds; no unmeasured pass.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-31",
+      "deliveryCheck": "P10-C01",
+      "package": "P10",
+      "ac": [
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-10"
+      ],
+      "gates": [
+        "TG01",
+        "TG02",
+        "TG08"
+      ],
+      "description": "Pinned dependencies, licence/rights/branding review, reproducible installer and integrity evidence",
+      "route": "documentary+installed",
+      "input": "Exact lockfiles, hashes, dependency licences/notices, model/runtime rights if used, branding and installer build provenance.",
+      "expected": "No unresolved applicable licence/rights issues; reproducibility/integrity evidence pinned; distribution not authorized.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-32",
+      "deliveryCheck": "P10-C02",
+      "package": "P10",
+      "ac": [
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-10"
+      ],
+      "gates": [
+        "TG01",
+        "TG02",
+        "TG08"
+      ],
+      "description": "Clean install/uninstall/upgrade and user-data preservation; native reminder identity tested",
+      "route": "installed",
+      "input": "Authorized clean install/upgrade/uninstall with synthetic existing store, native reminder identity and recovery.",
+      "expected": "User data retained according to policy; migration and rollback verified; native identity/registration actual observations.",
+      "status": "unexecuted",
+      "evidence": null
+    },
+    {
+      "id": "FX-33",
+      "deliveryCheck": "P10-C03",
+      "package": "P10",
+      "ac": [
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-10"
+      ],
+      "gates": [
+        "TG01",
+        "TG02",
+        "TG08"
+      ],
+      "description": "Documented release checklist, rollback and support, independent approval; no actual distribution without grant",
+      "route": "independent",
+      "input": "Release checklist, prior-good version and backup/rollback drill, outstanding TG/AC and support limitations.",
+      "expected": "Independent readiness decision recorded; fail on unresolved applicable obligations; no actual release without explicit authority.",
+      "status": "unexecuted",
+      "evidence": null
+    }
+  ],
+  "families": [
+    {
+      "id": "AC-01",
+      "fixtureIds": [
+        "FX-04",
+        "FX-05",
+        "FX-06",
+        "FX-28",
+        "FX-29",
+        "FX-30"
+      ],
+      "status": "unaccepted",
+      "evidence": null,
+      "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
+    },
+    {
+      "id": "AC-02",
+      "fixtureIds": [
+        "FX-16",
+        "FX-17",
+        "FX-18",
+        "FX-25",
+        "FX-26",
+        "FX-27",
+        "FX-28",
+        "FX-29",
+        "FX-30"
+      ],
+      "status": "unaccepted",
+      "evidence": null,
+      "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
+    },
+    {
+      "id": "AC-03",
+      "fixtureIds": [
+        "FX-10",
+        "FX-11",
+        "FX-12",
+        "FX-28",
+        "FX-29",
+        "FX-30"
+      ],
+      "status": "unaccepted",
+      "evidence": null,
+      "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
+    },
+    {
+      "id": "AC-04",
+      "fixtureIds": [
+        "FX-10",
+        "FX-11",
+        "FX-12",
+        "FX-19",
+        "FX-20",
+        "FX-21",
+        "FX-28",
+        "FX-29",
+        "FX-30"
+      ],
+      "status": "unaccepted",
+      "evidence": null,
+      "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
+    },
+    {
+      "id": "AC-05",
+      "fixtureIds": [
+        "FX-01",
+        "FX-02",
+        "FX-03",
+        "FX-04",
+        "FX-05",
+        "FX-06",
+        "FX-19",
+        "FX-20",
+        "FX-21",
+        "FX-28",
+        "FX-29",
+        "FX-30"
+      ],
+      "status": "unaccepted",
+      "evidence": null,
+      "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
+    },
+    {
+      "id": "AC-06",
+      "fixtureIds": [
+        "FX-01",
+        "FX-02",
+        "FX-03",
+        "FX-16",
+        "FX-17",
+        "FX-18",
+        "FX-25",
+        "FX-26",
+        "FX-27",
+        "FX-28",
+        "FX-29",
+        "FX-30",
+        "FX-31",
+        "FX-32",
+        "FX-33"
+      ],
+      "status": "unaccepted",
+      "evidence": null,
+      "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
+    },
+    {
+      "id": "AC-07",
+      "fixtureIds": [
+        "FX-01",
+        "FX-02",
+        "FX-03",
+        "FX-04",
+        "FX-05",
+        "FX-06",
+        "FX-07",
+        "FX-08",
+        "FX-09",
+        "FX-28",
+        "FX-29",
+        "FX-30",
+        "FX-31",
+        "FX-32",
+        "FX-33"
+      ],
+      "status": "unaccepted",
+      "evidence": null,
+      "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
+    },
+    {
+      "id": "AC-08",
+      "fixtureIds": [
+        "FX-01",
+        "FX-02",
+        "FX-03",
+        "FX-16",
+        "FX-17",
+        "FX-18",
+        "FX-25",
+        "FX-26",
+        "FX-27",
+        "FX-28",
+        "FX-29",
+        "FX-30",
+        "FX-31",
+        "FX-32",
+        "FX-33"
+      ],
+      "status": "unaccepted",
+      "evidence": null,
+      "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
+    },
+    {
+      "id": "AC-09",
+      "fixtureIds": [
+        "FX-07",
+        "FX-08",
+        "FX-09",
+        "FX-10",
+        "FX-11",
+        "FX-12",
+        "FX-13",
+        "FX-14",
+        "FX-15",
+        "FX-28",
+        "FX-29",
+        "FX-30"
+      ],
+      "status": "unaccepted",
+      "evidence": null,
+      "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
+    },
+    {
+      "id": "AC-10",
+      "fixtureIds": [
+        "FX-13",
+        "FX-14",
+        "FX-15",
+        "FX-28",
+        "FX-29",
+        "FX-30",
+        "FX-31",
+        "FX-32",
+        "FX-33"
+      ],
+      "status": "unaccepted",
+      "evidence": null,
+      "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
+    },
+    {
+      "id": "AC-11",
+      "fixtureIds": [
+        "FX-13",
+        "FX-14",
+        "FX-15",
+        "FX-19",
+        "FX-20",
+        "FX-21",
+        "FX-28",
+        "FX-29",
+        "FX-30"
+      ],
+      "status": "unaccepted",
+      "evidence": null,
+      "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
+    },
+    {
+      "id": "AC-12",
+      "fixtureIds": [
+        "FX-22",
+        "FX-23",
+        "FX-24",
+        "FX-28",
+        "FX-29",
+        "FX-30"
+      ],
+      "status": "unaccepted",
+      "evidence": null,
+      "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
+    }
+  ],
+  "foundation": [
+    {
+      "id": "F-01",
+      "route": "TG07 repository/schema identity and governance review",
+      "status": "unaccepted",
+      "evidence": null
+    },
+    {
+      "id": "F-02",
+      "route": "TG07 stale-head/unknown operation and continuation recovery drill",
+      "status": "unaccepted",
+      "evidence": null
+    },
+    {
+      "id": "F-03",
+      "route": "TG05/TG03/TG06/TG08 isolation, privacy, rights and disclosure audit",
+      "status": "unaccepted",
+      "evidence": null
+    },
+    {
+      "id": "F-04",
+      "route": "TG07 native validator/migration compatibility and applicable local hook/runtime evidence",
+      "status": "unaccepted",
+      "evidence": null
+    }
+  ],
+  "conditionalRules": [
+    "P7-C03 core accessible list mandatory; EX-01 spatial projection exploratory only.",
+    "P8-C02 and P8-C03 mutually conditional paths: nonapplicable row stays deferred/unexecuted with explicit disposition; neither automatic pass nor denominator adjustment. Owner must adopt scoring interpretation before formal package progress.",
+    "All 33 proposed check IDs preserved. No new mandatory AC families or gates."
+  ],
+  "executionReceipt": [
+    "fixtureId",
+    "sourceRevision",
+    "fixtureDigest",
+    "environment",
+    "commandOrProcedure",
+    "expected",
+    "observed",
+    "passFailBlockedDeferred",
+    "rawMetrics",
+    "limitations",
+    "evidenceRef"
+  ]
+}
