@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AcademIQ synthetic browser smoke tests</title>
+<style>body{font:15px system-ui;margin:24px;max-width:1000px}iframe{width:100%;height:480px;border:1px solid #999}li{padding:4px}button{padding:8px 16px}</style>
+<h1>AcademIQ browser smoke tests</h1><p>Isolated synthetic preview. No production data or acceptance claims. The demo state resets; appearance preference is restored.</p>
+<button id="run">Run suite</button><p id="summary" role="status">Not run</p><ol id="results"></ol><iframe id="preview" title="Synthetic preview under test"></iframe>
+<script>
+"use strict";
+const frame=document.querySelector("#preview"),summary=document.querySelector("#summary"),results=document.querySelector("#results"),run=document.querySelector("#run");
+run.onclick=async function(){
+  run.disabled=true;results.replaceChildren();summary.textContent="Running";let passed=0,failed=0,oldTheme=null,themeRead=false;
+  try{oldTheme=localStorage.getItem("academiq-preview-theme");themeRead=true;}catch(e){}
+  const check=(name,fn)=>{const li=document.createElement("li");try{if(!fn())throw Error("Expected condition not met");passed++;li.textContent="PASS: "+name;}catch(e){failed++;li.textContent="FAIL: "+name+" ("+e.message+")";}results.append(li);};
+  try{
+    await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error("Preview load timeout")),10000);frame.onload=()=>{clearTimeout(timer);resolve();};frame.src="index.html?qa="+Date.now();});
+    const w=frame.contentWindow,d=w.document,store=w.AcademIQ.store,main=()=>d.querySelector("#main-content"),click=(s)=>{const e=d.querySelector(s);if(!e)throw Error("Missing control "+s);e.click();};
+    check("Today remaining count",()=>main().textContent.includes("2 study blocks remaining today"));
+    check("Unknown date follow-up",()=>main().textContent.includes("Dates to confirm"));
+    check("Submitted excluded",()=>!main().textContent.includes("Technical Memo: Method Critique"));
+    check("Study completion independent of submission",()=>{click('[data-action="toggle-session"][data-session-id="ses-1"]');return main().textContent.includes("1 study block remaining today")&&store.getState().data.assessments.find(a=>a.id==="asg-st204-p1").submissionStatus==="Pending";});
+    click('[data-action="reset-demo"]');
+    for(const [view,title] of [["modules","Modules & Documents"],["calendar","Calendar & Planner"],["changes","Change Review"],["explorer","Curriculum Explorer"],["overview","Today & Overview"]]){
+      check("Navigate "+view,()=>{click('#primary-nav [data-view="'+view+'"]');return d.querySelector("#topbar-title").textContent===title&&main().children.length>0;});
+    }
+    check("Keyboard shortcut navigates",()=>{d.dispatchEvent(new w.KeyboardEvent("keydown",{key:"4",bubbles:true}));return store.getState().view==="changes";});
+    check("Conflict accept disabled",()=>d.querySelector('[data-item-id="ci-2"][data-decision="accept"]').disabled);
+    check("Revision adds both objectives and preserves target",()=>{const before=store.getState().data.assessments.find(a=>a.id==="asg-cs301-a2").personalTarget;const cs=store.getState().data.changeSets.find(c=>c.items.some(i=>i.id==="ci-3"));click('[data-action="confirm-changeset"][data-cs-id="'+cs.id+'"]');const a=store.getState().data.assessments.find(a=>a.id==="asg-cs301-a2");return a.officialDue==="2026-12-14 17:00 SAST"&&a.personalTarget===before&&store.getState().data.curriculum["mod-cs301-2026"].filter(n=>n.parentId==="cur-cs-t6").length===2;});
+    check("Planner cancellation preserves schedule",()=>{click('#primary-nav [data-view="calendar"]');const before=JSON.stringify(store.getState().data.sessions);click('[data-action="simulate-missed"]');click('[data-action="cancel-replan"]');return JSON.stringify(store.getState().data.sessions)===before;});
+    check("Planner accept preserves locks and completed work",()=>{const before=JSON.stringify(store.getState().data.sessions.filter(s=>s.locked||s.completed));click('[data-action="simulate-missed"]');click('[data-action="accept-replan"]');return JSON.stringify(store.getState().data.sessions.filter(s=>s.locked||s.completed))===before&&store.getState().data.tasks.some(t=>t.id==="recovery-ses-1");});
+    check("Curriculum outline renders",()=>{click('#primary-nav [data-view="explorer"]');click('[data-action="explorer-mode"][data-mode="outline"]');return main().textContent.includes("known");});
+    check("Appearance change",()=>{const el=d.querySelector("#appearance");el.value="dark";el.dispatchEvent(new w.Event("change",{bubbles:true}));return d.documentElement.dataset.theme==="dark";});
+    check("Stress data all five views",()=>{click('#btn-dataset-stress');return ["overview","modules","calendar","changes","explorer"].every(view=>{click('#primary-nav [data-view="'+view+'"]');return main().children.length>0;});});
+    check("Command palette opens and closes",()=>{d.dispatchEvent(new w.KeyboardEvent("keydown",{key:"k",ctrlKey:true,bubbles:true}));const dialog=d.querySelector("#palette-dialog");const open=dialog.open;dialog.close();return open&&!dialog.open;});
+  }catch(e){check("Suite initialization",()=>{throw e;});}
+  finally{frame.src="about:blank";if(themeRead){try{if(oldTheme===null)localStorage.removeItem("academiq-preview-theme");else localStorage.setItem("academiq-preview-theme",oldTheme);}catch(e){}}run.disabled=false;summary.textContent=passed+" passed, "+failed+" failed";}
+};
+</script></html>

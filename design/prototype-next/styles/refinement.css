@@ -64,3 +64,17 @@ html[data-theme="dark"]{--bg-canvas:#121b18;--bg-sidebar:#182521;--bg-surface:#1
 .branch-detail .btn{align-self:flex-start;white-space:normal}
 @media(max-width:900px){.app-shell{grid-template-columns:1fr}.topbar,.main-content,.proto-notice-strip{padding-left:16px;padding-right:16px}.topbar{flex-wrap:wrap}.topbar-controls{flex-shrink:1}.daily-hero{align-items:flex-start;flex-direction:column;padding:22px}.branch-viewport{min-height:360px}.branch-column{width:204px}}
 @media(prefers-reduced-motion:reduce){.branch-node{transition:none}}
+
+/* A4.2 daily triage */
+.daily-hero{align-items:center;padding:14px 20px;border-radius:12px}
+.daily-hero h2{font-size:clamp(19px,2vw,26px);margin:0 0 5px}
+.daily-hero p{font-size:13px;line-height:1.45}
+.summary-cell{padding:12px 15px}
+.summary-cell-value{font-size:21px}
+.sidebar-mod-left{display:grid;grid-template-columns:8px minmax(0,1fr);column-gap:8px;row-gap:3px;flex:1}
+.sidebar-mod-name{grid-column:2;white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.35;font-size:12px}
+.sidebar-mod-btn{align-items:flex-start}
+.sidebar-mod-cov{padding-top:2px}
+.two-col-grid>*,.list-row-main{min-width:0}
+.list-row-title,.list-row-sub{overflow-wrap:anywhere}
+@media(max-width:900px){.daily-hero{padding:14px 16px;gap:10px}.daily-hero .btn{align-self:flex-start}}

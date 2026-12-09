@@ -67,3 +67,7 @@ Owner-directed alignment with the PilotODIN master continuation format. Canonica
 ## 2026-12-09 | A4.2 change-review correctness
 
 Prevent false conflict acceptance and incomplete syllabus additions; clarify session-only history and simulated reminders. Ten isolated Chromium fixture checks passed. Full candidate integration and adoption pending. No production or earned acceptance change. See EV-0018.
+
+## 2026-12-09 | A4.2 build-first triage
+
+Prioritize study work and known deadlines, separate unknown dates, show remaining counts, wrap module names and introduce browser smoke suite. Owner-directed automated verification cadence. See EV-0019.

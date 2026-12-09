@@ -15,10 +15,13 @@
     var todaySessions = d.sessions.filter(function (s) { return s.dayIndex === 0 && !s.missed; });
     var completedCount = d.sessions.filter(function (s) { return s.completed; }).length;
     var pendingChanges = store.getPendingChangeCount();
-    var upcomingAssessments = d.assessments.filter(function (a) {
+    var pendingAssessments = d.assessments.filter(function (a) {
       var mod = moduleById(d, a.moduleId);
-      return mod && !mod.archived;
+      return mod && !mod.archived && a.submissionStatus === "Pending";
     });
+    var upcomingAssessments = pendingAssessments.filter(function(a){return /^\d{4}-\d{2}-\d{2}/.test(a.officialDue);}).sort(function(a,b){return a.officialDue.slice(0,10).localeCompare(b.officialDue.slice(0,10));});
+    var unknownAssessments = pendingAssessments.filter(function(a){return !/^\d{4}-\d{2}-\d{2}/.test(a.officialDue);});
+    var remainingToday = todaySessions.filter(function(s){return !s.completed && !s.locked;});
 
     var alertBanner = "";
     if (pendingChanges > 0) {
@@ -60,7 +63,7 @@
         '</div>' +
         '<div class="summary-cell">' +
           '<div class="summary-cell-label">Today\'s Study Blocks</div>' +
-          '<div class="summary-cell-value">' + todaySessions.length + ' scheduled</div>' +
+          '<div class="summary-cell-value">' + remainingToday.length + ' remaining</div>' +
           '<div class="summary-cell-note">' + completedCount + ' completed this week</div>' +
         '</div>' +
         '<div class="summary-cell">' +
@@ -153,10 +156,8 @@
 
     return (
       '<div class="stack">' +
-        '<section class="daily-hero"><div><p class="daily-date">WEDNESDAY · 9 DECEMBER</p><h2>Make today count.</h2><p>Your next steps, deadlines and available time in one place.</p></div><button class="btn btn-primary" data-action="nav-view" data-view="calendar">Open planner <span aria-hidden="true">↗</span></button></section>' +
+        '<section class="daily-hero"><div><h2>' + (remainingToday.length ? remainingToday.length + ' study block' + (remainingToday.length === 1 ? '' : 's') + ' remaining today' : 'No remaining study blocks today') + '</h2><p>' + pendingAssessments.length + ' pending assessments · ' + unknownAssessments.length + ' without a confirmed date</p></div><button type="button" class="btn btn-primary" data-action="nav-view" data-view="calendar">Open planner</button></section>' +
         summaryStrip +
-        alertBanner +
-        shortfallBanner +
         '<div class="two-col-grid">' +
           '<div class="stack">' +
             '<section class="panel">' +
@@ -164,17 +165,20 @@
                 '<h2 class="panel-title">Today\'s Study Sessions</h2>' +
                 '<span class="panel-meta">Mark completed work; submissions are tracked separately.</span>' +
               '</div>' +
-              '<div class="row-list">' + sessionRows + '</div>' +
+              '<div class="row-list">' + (sessionRows || '<div class="panel-body">No study blocks scheduled for today.</div>') + '</div>' +
             '</section>' +
             '<section class="panel">' +
               '<div class="panel-header">' +
                 '<h2 class="panel-title">Upcoming deadlines</h2>' +
                 '<span class="panel-meta">Official dates and personal targets</span>' +
               '</div>' +
-              '<div class="row-list">' + deadlineRows + '</div>' +
+              '<div class="row-list">' + (deadlineRows || '<div class="panel-body">No pending assessments with a confirmed date.</div>') + '</div>' +
             '</section>' +
+            (unknownAssessments.length ? '<section class="panel"><div class="panel-header"><h2 class="panel-title">Dates to confirm</h2></div><div class="row-list">' + unknownAssessments.map(function(a){return '<div class="list-row"><div class="list-row-main"><div class="list-row-title">' + esc(a.title) + '</div><div class="list-row-sub">Official deadline unknown · Personal target: ' + esc(a.personalTarget) + '</div></div><button type="button" class="btn btn-sm" data-action="select-module" data-module-id="' + esc(a.moduleId) + '">Open module</button></div>';}).join("") + '</div></section>' : '') +
           '</div>' +
           '<div class="stack">' +
+            alertBanner +
+            shortfallBanner +
             '<section class="panel">' +
               '<div class="panel-header">' +
                 '<h2 class="panel-title">Curriculum coverage</h2>' +

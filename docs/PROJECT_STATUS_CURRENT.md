@@ -34,3 +34,5 @@ Active preview: [design/prototype-next](../design/prototype-next/README.md). Ori
 [A2 gates](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md#5-runtime-gates-and-validation-handoff), [acceptance register](ACCEPTANCE_CRITERIA.md), [architecture](ARCHITECTURE.md), [EV-0017](evidence/2026-12-09-governance-reconciliation.md). TG07's delivery dependency must be reassessed during A5; no automatic gate closure or change to mandatory AC checks. R0 additional expenditure recorded for this governance batch. Next authorized action: complete A4.2 browser/visual review and refine the single current candidate. No A5 or production advancement.
 
 **EV-0018:** [Change Review correctness refinement](evidence/2026-12-09-A4-change-review-correctness.md), 10/10 isolated Chromium fixture checks; full candidate browser/visual approval pending. No A/P phase, product, foundation or TG acceptance change.
+
+**EV-0019:** [Build-first triage and automation](evidence/2026-12-09-A4-build-first-triage.md). 20/20 isolated checks passed; integrated browser suite unexecuted. No acceptance or phase change.

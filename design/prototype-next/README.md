@@ -13,3 +13,5 @@ Open http://127.0.0.1:4174/. Use keys 1–5 and Ctrl+K. In Curriculum, expand pr
 The design introduces a calmer green/cream identity, a daily hero, shorter navigation labels, progressive branch discovery and system/light/dark appearance. The synthetic fixture uses 9–15 December 2026; missed work is explicitly returned to unscheduled tasks rather than claiming a move that exceeds the fixture's daily capacity. Original Gemini prototype remains unchanged. No real scheduling or native notification claim. Visual/browser verification on the actual owner machine remains outstanding.
 
 Change Review refinement: unresolved conflicting values cannot be accepted generically; the prior value remains until resolved, and the syllabus update adds both promised objectives. History is session-only. See [EV-0018](../../docs/evidence/2026-12-09-A4-change-review-correctness.md) for isolated Chromium checks and outstanding integrated review.
+
+Browser smoke suite: while the local preview server is running, open `http://127.0.0.1:4174/qa.html` and choose Run suite. Synthetic iframe state resets; appearance preference is restored. Not product acceptance.
