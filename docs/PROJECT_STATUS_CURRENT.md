@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-2026-12-09. ChatGPT leads delivery. [Native live state](../CONTINUATION_STATE.json) owns routing and authority. Source/design checkpoint: [ab2b2e7](https://github.com/Sonkhe-Shongwe/AcademIQ-/commit/ab2b2e7ae6654d4c9dd8c755e03136449095b05e); governance receipt below. Owner screenshot shows current prototype landing page running locally; not full visual approval or interaction verification.
+2026-12-09. ChatGPT leads delivery. [Native live state](../CONTINUATION_STATE.json) owns routing and authority. Verified synthetic design checkpoint: [3c093c3](https://github.com/Sonkhe-Shongwe/AcademIQ-/commit/3c093c3cd7904f81f8635a12707c1c1c35ed3882). Owner-reported integrated browser suite 44/44; design adoption pending. Historical receipts below.
 
 | Phase | Status |
 | --- | --- |
@@ -9,10 +9,10 @@
 | A2 | Conditional planning baseline; all eight technical gate families formally open |
 | A3 | Provisional logical architecture accepted for design |
 | A4.1 | Original synthetic design prototype verified in reported browser suite |
-| A4.2 | Current ChatGPT design candidate implemented; owner visual review and actual browser interactions pending |
+| A4.2 | Current ChatGPT design candidate verified for scoped browser suite; owner design adoption pending |
 | A5-A7 | Not started; separate authority required |
 
-Planning milestones: 3/8 phases accepted or provisionally accepted (A0/A1/A3). This is a phase count, not application completion. A4 has one of two packages at verified status, not an accepted phase. P0-P10 proposed in [roadmap](DEVELOPMENT_ROADMAP.md); none started; package denominators pending A5.
+Planning milestones: 3/8 phases accepted or provisionally accepted (A0/A1/A3). This is a phase count, not application completion. A4 has two of two packages at verified status (100%, up from 50%); not an accepted phase. P0-P10 proposed in [roadmap](DEVELOPMENT_ROADMAP.md); none started; package denominators pending A5.
 
 | Check | Scope | Status |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Planning milestones: 3/8 phases accepted or provisionally accepted (A0/A1/A3). T
 
 Active preview: [design/prototype-next](../design/prototype-next/README.md). Original Gemini baseline preserved at [design/prototype](../design/prototype/README.md); not an active alternative. No published Claude branch at takeover; user-directed retirement excludes all unpublished Claude work from active development. Owner-local files and branch are outside connector custody. Do not merge or resume them.
 
-[A2 gates](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md#5-runtime-gates-and-validation-handoff), [acceptance register](ACCEPTANCE_CRITERIA.md), [architecture](ARCHITECTURE.md), [EV-0017](evidence/2026-12-09-governance-reconciliation.md). TG07's delivery dependency must be reassessed during A5; no automatic gate closure or change to mandatory AC checks. R0 additional expenditure recorded for this governance batch. Next authorized action: complete A4.2 browser/visual review and refine the single current candidate. No A5 or production advancement.
+[A2 gates](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md#5-runtime-gates-and-validation-handoff), [acceptance register](ACCEPTANCE_CRITERIA.md), [architecture](ARCHITECTURE.md), [EV-0017](evidence/2026-12-09-governance-reconciliation.md). TG07's delivery dependency must be reassessed during A5; no automatic gate closure or change to mandatory AC checks. R0 additional expenditure recorded for this governance batch. Next authorized action: obtain owner design adoption and explicit A5 blueprint authorization; no further routine prototype expansion or production advancement.
 
 **EV-0018:** [Change Review correctness refinement](evidence/2026-12-09-A4-change-review-correctness.md), 10/10 isolated Chromium fixture checks; full candidate browser/visual approval pending. No A/P phase, product, foundation or TG acceptance change.
 
@@ -48,3 +48,5 @@ Active preview: [design/prototype-next](../design/prototype-next/README.md). Ori
 **EV-0024:** [Closure readiness and browser QA handoff](evidence/2026-12-09-A4-closure-readiness.md). 120/120 source checks passed; browser suite extended and syntax checked; integrated run and owner adoption still pending. No acceptance change.
 
 **EV-0025:** [Owner browser QA and narrow calendar correction](evidence/2026-12-09-A4-narrow-calendar-fix.md). Owner report 43/44 (97.7%), one narrow-calendar failure; scoped correction passed three isolated Chromium viewport assertions and 120/120 existing source checks. Corrected integrated 44-check rerun pending; no formal acceptance change.
+
+**EV-0026:** [Corrected integrated browser verification](evidence/2026-12-09-A4-corrected-browser-verification.md). 44/44 reported owner-browser checks at candidate 3c093c3; prior 43/44 (+2.3 pp); 120/120 source regression rerun. A4 verification 2/2 (100%, +50 pp); phase adoption pending. No product, foundation or technical gate acceptance change.

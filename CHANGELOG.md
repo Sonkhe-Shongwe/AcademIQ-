@@ -95,3 +95,7 @@ Keyboard, focus, modal and responsive interaction fixes; consolidated automated 
 ## 2026-12-09 | A4.2 narrow calendar correction
 
 Preserve owner 43/44 browser report, wrap long unscheduled-task badges and contain calendar layout without hiding overflow. Keep the browser suite denominator and add overflow measurements. See EV-0025.
+
+## 2026-12-09 | A4.2 browser verification complete
+
+Record owner EV-0025 report 44/44 and preserve prior failed result. Scoped A4.2 verification earned; design adoption and A5 grant pending. Documentation only. See EV-0026.

@@ -128,3 +128,5 @@
 - [EV-0024 closure readiness and browser QA handoff](evidence/2026-12-09-A4-closure-readiness.md)
 
 - [EV-0025 owner browser result and narrow calendar correction](evidence/2026-12-09-A4-narrow-calendar-fix.md)
+
+- [EV-0026 corrected browser verification and adoption handoff](evidence/2026-12-09-A4-corrected-browser-verification.md)

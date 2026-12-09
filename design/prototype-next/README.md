@@ -10,7 +10,7 @@ python -m http.server 4174 --bind 127.0.0.1 --directory design/prototype-next
 
 Open http://127.0.0.1:4174/. Use keys 1–5 and Ctrl+K. In Curriculum, expand programme → module → topic → objective → concepts. The outline remains available.
 
-The design introduces a calmer green/cream identity, a daily hero, shorter navigation labels, progressive branch discovery and system/light/dark appearance. The synthetic fixture uses 9–15 December 2026; missed work is explicitly returned to unscheduled tasks rather than claiming a move that exceeds the fixture's daily capacity. Original Gemini prototype remains unchanged. No real scheduling or native notification claim. Visual/browser verification on the actual owner machine remains outstanding.
+The design introduces a calmer green/cream identity, a daily hero, shorter navigation labels, progressive branch discovery and system/light/dark appearance. The synthetic fixture uses 9–15 December 2026; missed work is explicitly returned to unscheduled tasks rather than claiming a move that exceeds the fixture's daily capacity. Original Gemini prototype remains unchanged. No real scheduling or native notification claim. Scoped owner-browser verification passed 44/44; owner design adoption remains outstanding.
 
 Change Review refinement: unresolved conflicting values cannot be accepted generically; the prior value remains until resolved, and the syllabus update adds both promised objectives. History is session-only. See [EV-0018](../../docs/evidence/2026-12-09-A4-change-review-correctness.md) for isolated Chromium checks and outstanding integrated review.
 
@@ -27,3 +27,5 @@ Flexible periods, module editing, guarded archive/restore, and manual assessment
 A4 closure: run the consolidated browser suite at `http://127.0.0.1:4174/qa.html?run=1` after safely updating the designated clone. Copy the report; all sample data runs in a separate iframe. Checks include keyboard and 1280/390px viewport behavior. Browser evidence and owner adoption are required before requesting A5. See EV-0024.
 
 EV-0025: owner reported 43/44 browser checks; narrow planner overflow corrected and reproduced in isolated Chromium. After pulling, rerun the same browser suite at `http://127.0.0.1:4174/qa.html?run=1`; report should identify EV-0025. Full corrected candidate verification pending.
+
+EV-0026: corrected owner-browser report 44/44 passed at 3c093c3, source checks 120/120. No executable source changes in evidence checkpoint. Adoption and A5 grant required; see [receipt](../../docs/evidence/2026-12-09-A4-corrected-browser-verification.md).
