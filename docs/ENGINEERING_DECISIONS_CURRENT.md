@@ -5,9 +5,14 @@
 | ADR-001 | Product AcademIQ; GitHub slug AcademIQ- | Product name owner-confirmed; slug observed |
 | ADR-002 | Independent PilotODIN-style continuation skeleton | Owner requested |
 | ADR-003 | R0 additional cost; protect private academic data | Governing constraint |
-| ADR-004 | UNISA textbook and Tutorial Letter 101 initial use case | Owner concept |
+| ADR-004 | UNISA textbook and Tutorial Letter 101 initial use case | Historical example; institution restriction superseded by ADR-009 |
 | ADR-005 | Stack, licence, AI provider, deployment, MVP | Open |
 | ADR-006 | Engineering-OS adoption after controlled validation | Proposed |
 | ADR-007 | PilotODIN-inspired schema, explicit non-destructive Engineering-OS adapter/migration later | Foundation design decision |
+| ADR-008 | Academic organizer/reminder first; exclude full generated notes, exercise banks and broad AI tutoring | Owner direction, 2026-12-09 |
+| ADR-009 | Institution-agnostic university application; UNISA only an example | Owner direction, 2026-12-09 |
+| ADR-010 | Explore expandable Curriculum Explorer hierarchy and concise keywords | Owner-originated floating feature; not adopted requirement |
 
 ADR-007: PilotODIN and Engineering-OS schemas are not interchangeable. Preserve original state, authority, evidence and history; audit compatibility before running eos-init/migrate. One live authority. Record each future decision's source/date, alternatives, consequences, status and supersession.
+
+New decisions supersede conflicting prior research proposals. See [direction record](research/A0_OWNER_PRODUCT_DIRECTION_2026-12-09.md).

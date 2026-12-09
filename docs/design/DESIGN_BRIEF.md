@@ -1,5 +1,5 @@
 # AcademIQ | Design discovery
 
-Candidate journeys: onboarding and study availability, register academic period/modules, upload permitted material, review extracted chapter/assessment evidence, generate timetable, complete sessions, replan, inspect progress. Candidate screens: overview, module workspace, document review, calendar, assessment planner, progress and settings.
+Candidate journeys: onboarding and study availability, register academic period/modules, upload permitted material, review extracted chapter/assessment evidence, generate timetable, complete sessions, replan, inspect progress. Candidate screens: overview, module workspace, document review, calendar, assessment planner, progress, reminders and settings. Explore an optional Curriculum Explorer with expandable navigation from qualification and period through module, chapter/topic, objective and concise concept keywords. Visual tree versus conventional expandable list remains a design question. Keep navigation usable with missing or nonhierarchical sources; do not make this the entire app.
 
 Design for readable density, keyboard access, accessible contrast, meaningful empty/loading/error states and source transparency. Do not imply mastery without evidence. No brand mark, visual identity, UI framework or screen design adopted; A4 will validate these.
