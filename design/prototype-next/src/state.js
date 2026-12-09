@@ -14,6 +14,8 @@
     selectedModuleId: "mod-cs301-2026",
     moduleTab: "assessments",
     targetEditorId: null,
+    moduleEditor: false,
+    taskEditorId: null,
     explorerMode: "map",
     explorerExpanded: false,
     explorerModuleId: null,
@@ -65,6 +67,7 @@
 
   function setView(viewId) {
     state.targetEditorId = null;
+    state.moduleEditor=false;state.taskEditorId=null;
     state.view = viewId;
     notify();
   }
@@ -72,6 +75,7 @@
   function selectModule(moduleId) {
     if (!getModule(moduleId)) return;
     state.targetEditorId = null;
+    state.moduleEditor=false;state.taskEditorId=null;
     state.selectedModuleId = moduleId;
     state.view = "modules";
     notify();
@@ -80,6 +84,7 @@
   function setModuleTab(tab) {
     if (!["assessments","sources","tasks"].includes(tab)) return;
     state.targetEditorId = null;
+    state.moduleEditor=false;state.taskEditorId=null;
     state.moduleTab = tab;
     notify();
   }
@@ -129,6 +134,7 @@
   function setDatasetMode(mode) {
     state.datasetMode = mode;
     state.targetEditorId = null;
+    state.moduleEditor=false;state.taskEditorId=null;
     state.data = window.AcademIQ.createDataset(mode);
     state.replanPreview = null;
     state.explorerExpanded = false; state.explorerModuleId = null; state.explorerTopicId = null; state.explorerSelectedNodeId = null;
@@ -140,7 +146,9 @@
 
   function resetDemo() {
     state.targetEditorId = null;
+    state.moduleEditor=false;state.taskEditorId=null;
     state.data = window.AcademIQ.createDataset(state.datasetMode);
+    if(!getModule(state.selectedModuleId))state.selectedModuleId=state.data.modules[0].id;
     state.replanPreview = null;
     state.explorerExpanded = false; state.explorerModuleId = null; state.explorerTopicId = null; state.explorerSelectedNodeId = null;
     notify();
@@ -154,7 +162,7 @@
     ses.completed = !ses.completed;
     var delta = ses.completed ? ses.durationHours : -ses.durationHours;
     var linkedTask = state.data.tasks.find(function (t) {
-      return t.moduleId === ses.moduleId && t.assessmentId === ses.assessmentId;
+      return Boolean(ses.taskId) && t.id === ses.taskId && t.moduleId === ses.moduleId;
     });
     if (linkedTask) {
       linkedTask.actualHours = Math.max(0, Number((linkedTask.actualHours + delta).toFixed(1)));
@@ -162,7 +170,7 @@
     window.AcademIQ.syncAvailability(state.data);
     notify();
     if (ses.completed && ses.assessmentId) {
-      return "Session logged (" + ses.durationHours + "h actual). Linked assessment stays Pending until submitted.";
+      return "Session logged (" + ses.durationHours + "h). Assessment submission status unchanged.";
     }
     return ses.completed ? "Study session marked complete." : "Study session reopened.";
   }
@@ -235,6 +243,63 @@
     a.personalTarget=next;state.targetEditorId=null;
     if(prior!==next)recordReview(a.moduleId,a.title,"Personal target",prior,next);
     notify();return "Personal target saved. Official deadline and study allocations unchanged.";
+  }
+
+  function cleanText(value,max){return typeof value==="string"&&value.trim().length>0&&value.trim().length<=max?value.trim():null;}
+  function nextId(prefix){return prefix+"-manual-"+state.data.nextManualId++;}
+  function openModuleEditor(){if(state.view!=="modules")return;state.moduleEditor=true;state.taskEditorId=null;state.targetEditorId=null;notify();}
+  function cancelWorkspaceEditor(){state.moduleEditor=false;state.taskEditorId=null;notify();}
+  function createManualModule(code,title,periodId){
+    if(!state.moduleEditor||state.view!=="modules")return "Open the module form first.";
+    code=cleanText(code,24);title=cleanText(title,120);
+    var period=state.data.periods.find(function(p){return p.id===periodId&&p.status==="active";});
+    if(!code||!title||!period)return "Enter a module code, title and active academic period.";
+    code=code.toUpperCase();
+    if(!/^[A-Z0-9][A-Z0-9 _-]*$/.test(code))return "Use letters, digits, spaces, underscores or hyphens for the code.";
+    if(state.data.modules.some(function(m){return m.code.toUpperCase()===code&&m.periodId===periodId;}))return "This code already exists in the selected period.";
+    var id=nextId("mod");
+    state.data.modules.push({id:id,code:code,title:title,periodId:period.id,periodLabel:period.label,colorVar:"var(--accent)",archived:false,hasTextbook:false,unknownDenominator:true,structureMode:"Manual setup"});
+    state.data.curriculum[id]=[];
+    recordReview(id,title,"Module created","Not registered",period.label);
+    state.selectedModuleId=id;state.moduleTab="tasks";state.moduleEditor=false;notify();
+    return "Manual module created. No document required.";
+  }
+  function activeSelectedModule(){var m=getModule(state.selectedModuleId);return state.view==="modules"&&m&&!m.archived?m:null;}
+  function openTaskEditor(id){
+    var m=activeSelectedModule();if(!m||state.moduleTab!=="tasks")return;
+    if(id!=="new"&&!state.data.tasks.some(function(t){return t.id===id&&t.moduleId===m.id&&!["Completed","Archived"].includes(t.state);}))return;
+    state.taskEditorId=id;state.moduleEditor=false;state.targetEditorId=null;notify();
+  }
+  function saveTask(id,title,hours,priority,assessmentId){
+    var m=activeSelectedModule();
+    if(!m||state.moduleTab!=="tasks"||state.taskEditorId!==id)return "Task editor unavailable.";
+    title=cleanText(title,160);
+    if(!title||typeof hours!=="string"||!/^\d+(\.\d)?$/.test(hours)||!Number.isFinite(Number(hours))||Number(hours)<0.1||Number(hours)>200||!["Low","Medium","High"].includes(priority))return "Enter a title, estimated total hours (0.1–200) and priority.";
+    if(assessmentId&&!state.data.assessments.some(function(a){return a.id===assessmentId&&a.moduleId===m.id;}))return "Choose an assessment belonging to this module.";
+    var t=id==="new"?null:state.data.tasks.find(function(t){return t.id===id&&t.moduleId===m.id&&!["Completed","Archived"].includes(t.state);});
+    if(id!=="new"&&!t)return "Task is no longer editable.";
+    if(t&&t.assessmentId!==(assessmentId||null)&&state.data.sessions.some(function(s){return s.taskId===t.id;}))return "The assessment link of a task with study history cannot be changed here.";
+    var before=t?JSON.stringify({title:t.title,hours:t.estHours,priority:t.priority,assessmentId:t.assessmentId}):"Not registered";
+    if(!t){t={id:nextId("tsk"),moduleId:m.id,actualHours:0,state:"Unscheduled"};state.data.tasks.push(t);}
+    t.title=title;t.estHours=Number(hours);t.priority=priority;t.assessmentId=assessmentId||null;
+    var after=JSON.stringify({title:t.title,hours:t.estHours,priority:t.priority,assessmentId:t.assessmentId});
+    if(before!==after)recordReview(m.id,t.title,"Task details",before,after);
+    state.taskEditorId=null;window.AcademIQ.syncAvailability(state.data);notify();return "Task saved; existing study allocations and official deadlines unchanged.";
+  }
+  function changeTaskState(id,action){
+    var m=activeSelectedModule(),t=m&&state.data.tasks.find(function(t){return t.id===id&&t.moduleId===m.id;});
+    if(!t)return "Task unavailable.";
+    var before=t.state;
+    if(action==="complete"&&["Upcoming","Unscheduled"].includes(before)){t.priorState=before;t.state="Completed";}
+    else if(action==="reopen"&&before==="Completed"){t.state=t.priorState||"Unscheduled";delete t.priorState;}
+    else if(action==="archive"&&["Upcoming","Unscheduled","Completed"].includes(before)){
+      if(state.data.sessions.some(function(s){return s.taskId===t.id&&!s.completed&&!s.missed;}))return "Resolve linked active study blocks before archiving this task.";
+      t.preArchiveState=before;t.state="Archived";
+    }else if(action==="restore"&&before==="Archived"){t.state=t.preArchiveState||"Unscheduled";delete t.preArchiveState;}
+    else return "Task transition unavailable.";
+    if(state.taskEditorId===id)state.taskEditorId=null;
+    recordReview(m.id,t.title,"Task state",before,t.state);
+    window.AcademIQ.syncAvailability(state.data);notify();return "Task state updated. Study history and assessment submission unchanged.";
   }
 
   function triggerMissedSessionReplan(sessionId) {
@@ -394,6 +459,12 @@
     openTargetEditor: openTargetEditor,
     closeTargetEditor: closeTargetEditor,
     savePersonalTarget: savePersonalTarget,
+    openModuleEditor:openModuleEditor,
+    cancelWorkspaceEditor:cancelWorkspaceEditor,
+    createManualModule:createManualModule,
+    openTaskEditor:openTaskEditor,
+    saveTask:saveTask,
+    changeTaskState:changeTaskState,
     triggerMissedSessionReplan: triggerMissedSessionReplan,
     acceptReplan: acceptReplan,
     cancelReplan: cancelReplan,

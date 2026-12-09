@@ -633,6 +633,10 @@
   window.AcademIQ.createDataset = function (mode) {
     var data = mode === "stress" ? buildStressDataset() : buildStandardDataset();
     data.extractions.forEach(function(e){e.evidenceState=e.status;});
+    // Explicit synthetic task links. Sharing an assessment does not identify a task.
+    var links={"ses-1":"tsk-1","ses-2":"tsk-2","ses-4":"tsk-4","ses-5":"tsk-1","ses-6":"tsk-2","ses-7":"tsk-2","ses-8":"tsk-4"};
+    data.sessions.forEach(function(s){s.taskId=links[s.id]||null;});
+    data.nextManualId=1;
     syncAvailability(data);
     return data;
   };

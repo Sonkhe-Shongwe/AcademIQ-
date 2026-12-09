@@ -79,3 +79,7 @@ Derive synthetic capacity and workload totals, map official deadline dates gener
 ## 2026-12-09 | A4.2 module workspace
 
 Link source revisions and module-specific evidence; distinguish candidate review from confirmed record changes; add personal target editing and session review history. See EV-0021.
+
+## 2026-12-09 | A4.2 manual setup and tasks
+
+Manual module creation, task lifecycle, workload and explicit session-task links. Regression growth and fixed acceptance denominators reported separately. See EV-0022.

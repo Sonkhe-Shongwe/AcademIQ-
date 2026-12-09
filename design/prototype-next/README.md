@@ -19,3 +19,5 @@ Browser smoke suite: while the local preview server is running, open `http://127
 Planner preview now derives allocation totals from synthetic sessions and capacity from daily caps, shows overload and late allocations, and lets any eligible block enter a conservative missed-session recovery preview. No automatic slot is fabricated. Optional repeatable source checks: `node design/prototype-next/qa-source.cjs` from repository root; browser smoke tests remain separate.
 
 Modules now includes linked source revisions and a session-only candidate review history. Personal planning targets can be edited or cleared without changing official dates. Synthetic fixture dates only. See EV-0021.
+
+Manual module creation and task management are available in Modules. Use example values only; tasks and modules reset with the preview. Task changes do not submit assessments or move official dates. See EV-0022.

@@ -76,6 +76,38 @@ function runChecks(load) {
   check("reopen submission",()=>{S.toggleAssessmentSubmitted(asg().id);return asg().submissionStatus==="Pending"&&asg().officialDue===official;});
   check("module-scoped review history rendered",()=>modules().includes("Review history")&&modules().includes("Personal target"));
   check("reset clears session review history",()=>{S.resetDemo();return data().reviewHistory.length===0;});
+  S.setDatasetMode("standard");S.selectModule("mod-cs301-2026");S.setModuleTab("tasks");
+  const initialCount=data().modules.length;
+  check("manual module form renders",()=>{S.openModuleEditor();return modules().includes('id="manual-module-form"');});
+  check("same-period duplicate refused",()=>{S.createManualModule("CS301","Repeat","per-s1-2026");return data().modules.length===initialCount;});
+  check("archived period refused",()=>{S.createManualModule("NEW101","New","per-s1-2025");return data().modules.length===initialCount;});
+  check("manual module created without documents",()=>{S.createManualModule("NEW101","Synthetic Systems","per-s1-2026");return data().modules.length===initialCount+1&&S.getModule(S.getState().selectedModuleId).unknownDenominator&&S.getModuleSources(S.getState().selectedModuleId).length===0;});
+  const newModule=S.getState().selectedModuleId;
+  check("duplicate submit does not add another module",()=>{S.createManualModule("NEW102","Other","per-s1-2026");return data().modules.length===initialCount+1;});
+  check("same code allowed in separate period",()=>{S.openModuleEditor();S.createManualModule("NEW101","Repeat systems","per-fy-2026");return data().modules.length===initialCount+2&&S.getState().selectedModuleId!==newModule;});
+  S.selectModule(newModule);S.setModuleTab("tasks");
+  const preTasks=data().tasks.length,preShort=data().availability.shortfallHours,preAssess=JSON.stringify(data().assessments),preSessions=JSON.stringify(data().sessions);
+  check("new task form renders",()=>{S.openTaskEditor("new");return modules().includes('id="task-editor-form"');});
+  check("invalid estimate rejected",()=>{S.saveTask("new","New task","-2","High","");return data().tasks.length===preTasks;});
+  check("foreign assessment link rejected",()=>{S.saveTask("new","New task","2","High","asg-cs301-a2");return data().tasks.length===preTasks;});
+  check("create unscheduled independent task",()=>{S.saveTask("new","Synthetic practice","2","High","");return data().tasks.length===preTasks+1&&data().availability.shortfallHours===preShort+2;});
+  const manualTask=data().tasks.find(t=>t.moduleId===newModule);
+  check("new task isolated to new module",()=>manualTask.actualHours===0&&manualTask.assessmentId===null&&manualTask.state==="Unscheduled");
+  check("repeat form submit inert",()=>{S.saveTask("new","Duplicate","2","High","");return data().tasks.length===preTasks+1;});
+  check("task edit updates priority and estimate",()=>{S.openTaskEditor(manualTask.id);S.saveTask(manualTask.id,"Synthetic revision","3.5","Medium","");return manualTask.title==="Synthetic revision"&&manualTask.priority==="Medium"&&data().availability.shortfallHours===preShort+3.5;});
+  check("completion does not invent time",()=>{S.changeTaskState(manualTask.id,"complete");return manualTask.state==="Completed"&&manualTask.actualHours===0&&data().availability.shortfallHours===preShort;});
+  check("reopen restores unscheduled workload",()=>{S.changeTaskState(manualTask.id,"reopen");return manualTask.state==="Unscheduled"&&data().availability.shortfallHours===preShort+3.5;});
+  check("archive preserves task and removes workload",()=>{S.changeTaskState(manualTask.id,"archive");return manualTask.state==="Archived"&&data().tasks.includes(manualTask)&&data().availability.shortfallHours===preShort;});
+  check("restore returns archived workload",()=>{S.changeTaskState(manualTask.id,"restore");return manualTask.state==="Unscheduled"&&data().availability.shortfallHours===preShort+3.5;});
+  check("task mutations preserve assessments and study blocks",()=>JSON.stringify(data().assessments)===preAssess&&JSON.stringify(data().sessions)===preSessions);
+  check("manual task title escaped",()=>{S.openTaskEditor(manualTask.id);S.saveTask(manualTask.id,"<b>Example</b>","3.5","Medium","");return modules().includes("&lt;b&gt;Example&lt;/b&gt;")&&!modules().includes("<b>Example</b>");});
+  S.selectModule("mod-cs301-2026");S.setModuleTab("tasks");
+  check("task from another module cannot change",()=>{S.changeTaskState(manualTask.id,"complete");return manualTask.state==="Unscheduled";});
+  check("active linked session blocks archival",()=>{S.changeTaskState("tsk-2","archive");return data().tasks.find(t=>t.id==="tsk-2").state==="Upcoming";});
+  check("session updates only explicit linked task",()=>{const linked=data().tasks.find(t=>t.id==="tsk-2"),other=data().tasks.find(t=>t.id==="tsk-5"),prior=linked.actualHours,otherPrior=other.actualHours;S.toggleSessionComplete("ses-2");return linked.actualHours===prior+1.5&&other.actualHours===otherPrior;});
+  S.selectModule("mod-ma208-2025");S.setModuleTab("tasks");
+  check("archived module cannot create task",()=>{S.openTaskEditor("new");return !S.getState().taskEditorId&&!modules().includes('data-action="open-task-editor"');});
+  check("reset restores original module and workload",()=>{S.selectModule(newModule);S.resetDemo();return data().modules.length===initialCount&&S.getState().selectedModuleId==="mod-cs301-2026"&&data().availability.shortfallHours===2.5;});
   return results;
 }
 if(require.main===module){const fs=require("node:fs"),path=require("node:path");const results=runChecks(p=>fs.readFileSync(path.join(__dirname,"src",p+".js"),"utf8"));for(const r of results)console.log((r.pass?"PASS ":"FAIL ")+r.name+(r.error?" "+r.error:""));console.log(results.filter(r=>r.pass).length+"/"+results.length+" passed");process.exitCode=results.some(r=>!r.pass)?1:0;}

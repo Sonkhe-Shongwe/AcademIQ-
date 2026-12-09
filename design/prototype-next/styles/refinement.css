@@ -93,3 +93,6 @@ html[data-theme="dark"]{--bg-canvas:#121b18;--bg-sidebar:#182521;--bg-surface:#1
 .target-fields,.target-actions{display:flex;flex-wrap:wrap;gap:12px}
 .target-fields label{display:grid;gap:5px;font-size:13px;color:var(--ink-secondary)}
 .target-fields input{font:inherit;min-height:36px;padding:6px 9px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-surface);color:var(--ink-primary)}
+
+.target-fields select{font:inherit;min-height:36px;padding:6px 9px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-surface);color:var(--ink-primary);max-width:100%}
+.target-fields label{min-width:0;max-width:100%}.target-fields input{max-width:100%}.list-row-right{flex-wrap:wrap}

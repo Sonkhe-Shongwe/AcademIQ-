@@ -277,6 +277,16 @@
         showToast(store.toggleSessionComplete(target.getAttribute("data-session-id")));
       } else if (action === "toggle-submitted") {
         showToast(store.toggleAssessmentSubmitted(target.getAttribute("data-assessment-id")));
+      } else if (action === "open-module-editor") {
+        store.openModuleEditor();
+        var code=document.querySelector("#manual-module-form input[name=code]");if(code)code.focus();
+      } else if (action === "open-task-editor") {
+        store.openTaskEditor(target.getAttribute("data-task-id"));
+        var title=document.querySelector("#task-editor-form input[name=title]");if(title)title.focus();
+      } else if (action === "cancel-workspace-editor") {
+        store.cancelWorkspaceEditor();
+      } else if (action === "task-state") {
+        showToast(store.changeTaskState(target.getAttribute("data-task-id"),target.getAttribute("data-transition")));
       } else if (action === "open-target-editor") {
         store.openTargetEditor(target.getAttribute("data-assessment-id"));
         var field=document.querySelector("#personal-target-form input[name=date]");
@@ -331,10 +341,12 @@
     });
 
     document.addEventListener("submit", function(e){
-      if(e.target.id!=="personal-target-form")return;
-      e.preventDefault();
       var form=e.target;
-      showToast(store.savePersonalTarget(form.getAttribute("data-assessment-id"),form.elements.date.value,form.elements.time.value));
+      if(!["personal-target-form","manual-module-form","task-editor-form"].includes(form.id))return;
+      e.preventDefault();
+      if(form.id==="manual-module-form")showToast(store.createManualModule(form.elements.code.value,form.elements.title.value,form.elements.period.value));
+      else if(form.id==="task-editor-form")showToast(store.saveTask(form.getAttribute("data-task-id"),form.elements.title.value,form.elements.hours.value,form.elements.priority.value,form.elements.assessment.value));
+      else showToast(store.savePersonalTarget(form.getAttribute("data-assessment-id"),form.elements.date.value,form.elements.time.value));
     });
     document.addEventListener("change", function(e) {
       if (e.target && e.target.id === "appearance") store.setTheme(e.target.value);

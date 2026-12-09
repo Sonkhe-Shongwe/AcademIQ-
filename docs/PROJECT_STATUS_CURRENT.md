@@ -40,3 +40,5 @@ Active preview: [design/prototype-next](../design/prototype-next/README.md). Ori
 **EV-0020:** [Planner and selected-session recovery](evidence/2026-12-09-A4-planner-recovery.md), 33/33 isolated source checks passed; browser extension syntax checked only. No product, foundation, phase or TG acceptance change.
 
 **EV-0021:** [Module workspace and source trust](evidence/2026-12-09-A4-module-review.md). 63/63 isolated source checks passed; browser suite extended, not executed. No acceptance change.
+
+**EV-0022:** [Manual setup and tasks](evidence/2026-12-09-A4-manual-setup-tasks.md). 87/87 source checks, up from 63 (+ 38.1% suite coverage count growth, not product completion). Browser suite unexecuted. No acceptance change.

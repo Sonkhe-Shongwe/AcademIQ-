@@ -210,6 +210,13 @@
       targetForm='<form id="personal-target-form" class="target-form panel-body" data-assessment-id="'+esc(editor.id)+'"><h3>Edit personal target</h3><p>'+esc(editor.title)+' · Official due: '+esc(editor.officialDue)+'</p><div class="target-fields"><label>Personal date <input name="date" type="date" min="2026-01-01" max="2027-12-31" value="'+esc(date)+'"></label><label>Optional time (SAST) <input name="time" type="time" value="'+esc(match?match[1]:"")+'"></label></div><p class="panel-meta">Synthetic preview only. Leave both fields empty to clear. No time means date-only. Official dates and sessions are unchanged.</p><div class="target-actions"><button type="submit" class="btn btn-primary">Save personal target</button><button type="button" class="btn" data-action="close-target-editor">Cancel</button></div></form>';
     }
     var cov = store.getCoverageSummary(selectedMod.id);
+    var workspaceForm="";
+    if(state.moduleEditor){
+      workspaceForm='<form id="manual-module-form" class="target-form panel-body"><h3>Add a manual module</h3><p class="panel-meta">Use example values only. No document upload is required.</p><div class="target-fields"><label>Module code <input name="code" required maxlength="24"></label><label>Module title <input name="title" required maxlength="120"></label><label>Academic period <select name="period">'+d.periods.filter(function(p){return p.status==="active";}).map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.label)+'</option>';}).join("")+'</select></label></div><div class="target-actions"><button type="submit" class="btn btn-primary">Create module</button><button type="button" class="btn" data-action="cancel-workspace-editor">Cancel</button></div></form>';
+    }else if(state.taskEditorId&&!selectedMod.archived){
+      var t=modTasks.find(function(t){return t.id===state.taskEditorId;});
+      workspaceForm='<form id="task-editor-form" class="target-form panel-body" data-task-id="'+esc(state.taskEditorId)+'"><h3>'+(t?'Edit task':'New task')+'</h3><div class="target-fields"><label>Task title <input name="title" required maxlength="160" value="'+esc(t?t.title:"")+'"></label><label>Estimated total hours <input name="hours" type="number" min="0.1" max="200" step="0.1" required value="'+esc(t?t.estHours:1)+'"></label><label>Priority <select name="priority">'+["Low","Medium","High"].map(function(p){return '<option'+(p===(t?t.priority:"Medium")?' selected':'')+'>'+p+'</option>';}).join("")+'</select></label><label>Assessment link <select name="assessment"><option value="">Independent task</option>'+modAssessments.map(function(a){return '<option value="'+esc(a.id)+'"'+(t&&t.assessmentId===a.id?' selected':'')+'>'+esc(a.title)+'</option>';}).join("")+'</select></label></div><p class="panel-meta">New work is unscheduled until a study block is assigned. Existing session history is not changed.</p><div class="target-actions"><button type="submit" class="btn btn-primary">Save task</button><button type="button" class="btn" data-action="cancel-workspace-editor">Cancel</button></div></form>';
+    }
 
     var modListHtml = d.modules.map(function (m) {
       var c = store.getCoverageSummary(m.id);
@@ -270,32 +277,26 @@
         '<div class="panel-header"><div><h3 class="panel-title">Candidate review</h3><p class="panel-meta">Review confirms evidence only. Consequential changes must be applied through Updates.</p></div></div>'+
         (rows?'<div class="row-list">'+rows+'</div>':'<div class="panel-body">No extracted candidates for this module.</div>');
     } else {
-      if (modTasks.length === 0) {
-        tabContent = '<div class="panel-body" style="color:var(--ink-secondary);">No tasks registered in this module instance.</div>';
-      } else {
-        tabContent =
-          '<div class="row-list">' +
-          modTasks.map(function (t) {
-            return (
-              '<div class="list-row">' +
-                '<div class="list-row-main">' +
-                  '<div class="list-row-title">' + esc(t.title) + '</div>' +
-                  '<div class="list-row-sub"><span class="mono">Est ' + t.estHours + 'h · Actual ' + t.actualHours + 'h</span><span>·</span><span>Priority: ' + esc(t.priority) + '</span></div>' +
-                '</div>' +
-                '<div class="list-row-right">' +
-                  ui.statusBadge(t.state === "Unscheduled" ? "unknown" : "locked", t.state) +
-                '</div>' +
-              '</div>'
-            );
-          }).join("") +
-          '</div>';
-      }
+      var openTasks=modTasks.filter(function(t){return !["Completed","Archived"].includes(t.state);});
+      var remaining=openTasks.reduce(function(n,t){return n+Math.max(0,t.estHours-t.actualHours);},0);
+      tabContent='<div class="panel-header"><div><h3 class="panel-title">'+openTasks.length+' open tasks · '+remaining.toFixed(1)+'h estimated remaining</h3><p class="panel-meta">Task completion does not submit an assessment or remove study blocks.</p></div>'+(!selectedMod.archived?'<button type="button" class="btn btn-primary btn-sm" data-action="open-task-editor" data-task-id="new">Add task</button>':'')+'</div>';
+      tabContent+=modTasks.length?'<div class="row-list">'+modTasks.map(function(t){
+        var controls="",linked=d.assessments.find(function(a){return a.id===t.assessmentId;});
+        function action(label,key){return '<button type="button" class="btn btn-ghost btn-xs" data-action="task-state" data-task-id="'+esc(t.id)+'" data-transition="'+key+'">'+label+'</button>';}
+        if(!selectedMod.archived){
+          if(["Upcoming","Unscheduled"].includes(t.state))controls='<button type="button" class="btn btn-xs" data-action="open-task-editor" data-task-id="'+esc(t.id)+'">Edit</button>'+action("Complete","complete")+action("Archive","archive");
+          if(t.state==="Completed")controls=action("Reopen","reopen")+action("Archive","archive");
+          if(t.state==="Archived")controls=action("Restore","restore");
+        }
+        return '<div class="list-row"><div class="list-row-main"><div class="list-row-title">'+esc(t.title)+'</div><div class="list-row-sub"><span>Est '+t.estHours.toFixed(1)+'h · Actual '+t.actualHours.toFixed(1)+'h</span><span>Priority: '+esc(t.priority)+'</span><span>'+esc(linked?linked.title:"Independent task")+'</span></div></div><div class="list-row-right">'+ui.statusBadge(t.state==="Completed"?"confirmed":t.state==="Unscheduled"||t.state==="Archived"?"unknown":"locked",t.state)+controls+'</div></div>';
+      }).join("")+'</div>':'<div class="panel-body">No tasks registered in this module instance.</div>';
     }
 
     return (
       '<div class="modules-layout">' +
         '<aside class="panel" aria-label="Module list">' +
           '<div class="panel-header"><h2 class="panel-title">Modules &amp; Periods</h2><span class="panel-meta">' + d.modules.length + ' instances</span></div>' +
+          '<div class="panel-body"><button type="button" class="btn btn-primary btn-sm" data-action="open-module-editor">Add module</button></div>' +
           '<div>' + modListHtml + '</div>' +
         '</aside>' +
         '<section class="panel">' +
@@ -312,6 +313,7 @@
             '<button type="button" role="tab" aria-selected="' + (state.moduleTab === "tasks") + '" class="tab-btn ' + (state.moduleTab === "tasks" ? "is-active" : "") + '" data-action="module-tab" data-tab="tasks">Tasks (' + modTasks.length + ')</button>' +
           '</div>' +
           targetForm +
+          workspaceForm +
           tabContent +
           (history.length?'<div class="panel-header"><h3 class="panel-title">Review history</h3><span class="panel-meta">This preview session only</span></div><div class="row-list">'+history.map(function(h){return '<div class="list-row"><div class="list-row-main"><div class="list-row-title">'+esc(h.kind)+' · '+esc(h.title)+'</div><div class="list-row-sub">'+esc(h.prior)+' → '+esc(h.next)+'</div></div></div>';}).join("")+'</div>':'') +
         '</section>' +
