@@ -74,3 +74,5 @@ The [A1 product requirements proposal](requirements/A1_PRODUCT_REQUIREMENTS_PROP
 ## A2 feasibility
 
 See [initial feasibility report](research/A2_INITIAL_FEASIBILITY_2026-12-09.md). Platform, parser, AI, storage and scheduling options remain candidates pending measured feasibility and owner adoption. The 12 mandatory check families are the planning baseline; exact supported environments and thresholds are not settled.
+
+[A2.4 consolidated recommendation](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md) ready for review. A2 documentary feasibility prepared; runtime validation incomplete. No change to product purpose or adopted AC-01–AC-12 families.

@@ -34,3 +34,7 @@ Research deliverables documented and ready for owner review. The proposal separa
 [Generalized hardware class and AI shortlist](A2_3_RESOURCE_PROFILE_AND_AI_SHORTLIST_2026-12-09.md) records owner-supplied inventory and five public source groups. Actual runtime discovery, available RAM, native notification and local inference tests remain unexecuted. No stack decision or acceptance change.
 
 A2.3 resource refinement: owner-reported constrained normal-session memory; use as planning assumption, no new benchmark. Proceed to A2.4 provisional synthesis with native reminder and local AI runtime gates open.
+
+## A2.4 synthesis
+
+[Consolidated technology proposal](A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md) integrates previous synthetic evidence, six further public technical source groups, candidate resource budgets and deferred validation matrix. No new executable tests. A2 remains open for runtime evidence; conditional architecture-only progression requires owner approval.

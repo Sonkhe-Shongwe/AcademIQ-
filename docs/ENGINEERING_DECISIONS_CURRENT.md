@@ -28,3 +28,7 @@ ADR-012: See [consolidated proposal](research/A0_3_CONSOLIDATED_PRODUCT_PROPOSAL
 ADR-013: [A1 proposal](requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md) defines candidate contracts and quality checks. No inferred adoption of every priority, numerical threshold or implementation decision.
 
 ADR-014: See [A2 initial feasibility](research/A2_INITIAL_FEASIBILITY_2026-12-09.md). Windows-first local-first is a provisional research recommendation, not a platform decision. Exact check thresholds, providers and technologies remain open.
+
+## Proposed technical decision (not adopted)
+
+ADR-015 (PROPOSED, 2026-12-09): Local-first Windows desktop with Tauri/Rust, React/TypeScript/Vite, SQLite and on-demand Python worker; native notification scheduling and bounded constraint optimization require target evidence. Provider-neutral optional AI, no mandatory cloud or persistent model. See [A2.4](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md). Owner review and runtime gates pending; no implementation authority.

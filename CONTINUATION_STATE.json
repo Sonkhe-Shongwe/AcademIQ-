@@ -8,12 +8,12 @@
     "github_repository_id": "1489848071"
   },
   "checkpoint": {
-    "operation_id": "AQ-A2-3-MEMORY-20261209",
-    "parent_sha": "590053340aa384e521ba48e5af8de534b008f3a4",
-    "previous_snapshot_sha": "590053340aa384e521ba48e5af8de534b008f3a4",
+    "operation_id": "AQ-A2-4-CONSOLIDATION-20261209",
+    "parent_sha": "b947fc27831ffe3ab77e7e82d11d41afc5672020",
+    "previous_snapshot_sha": "b947fc27831ffe3ab77e7e82d11d41afc5672020",
     "state": "RECONCILED",
-    "scope": "Owner-reported constrained memory planning assumption; no new runtime measurement or acceptance change",
-    "receipt": "docs/evidence/2026-12-09-A2-3-memory-constraint.md"
+    "scope": "A2 documentary feasibility recommendation prepared; runtime gates open; owner review and A3 authorization pending",
+    "receipt": "docs/evidence/2026-12-09-A2-4-consolidation.md"
   },
   "product": {
     "sha": null,
@@ -32,18 +32,17 @@
     }
   },
   "task": {
-    "id": "A2.4",
-    "status": "READY",
-    "scope": "Consolidate provisional technical recommendations against the constrained reference device class, preserving unexecuted A2.3 runtime gates",
-    "blocker": "Native notification, packaged app, installed runtime, local-model performance and licence/rights still unverified. No blocking dependency for documentary synthesis; no unconditional A2 closure or A3 advance.",
-    "next_action_kind": "RESEARCH",
-    "next_action": "Prepare A2 consolidated feasibility recommendation, tradeoffs, proposed resource budgets and deferred runtime validation matrix. Use prior owner-reported headroom; do not require repeated hardware checks. Maintain R0 and privacy; no stack adoption, installation, application code or A3 advance.",
+    "id": "A2.4-REVIEW",
+    "status": "BLOCKED",
+    "scope": "Owner review of provisional technical planning baseline and explicit conditional A3 architecture-design authorization; retain runtime gates",
+    "blocker": "Target native reminders, packaged resource use, held-out extraction/solver/AI, integrated recovery, licensing and EOS readiness outstanding. A2 documentary synthesis ready; no verified feasibility closure or A3 authority.",
+    "next_action_kind": "OWNER_SCOPE_CONFIRMATION",
+    "next_action": "Review provisional stack, resource targets and outstanding validation gates. If satisfied authorize A3 architecture design only with conditional planning baseline; retain A2 runtime validation debt and no implementation authority. No unconditional feasibility acceptance.",
     "read": [
-      "docs/research/A2_3_RESOURCE_PROFILE_AND_AI_SHORTLIST_2026-12-09.md",
-      "docs/research/A2_3_TARGET_DEVICE_EVALUATION_PLAN.md",
-      "docs/evidence/2026-12-09-A2-3-memory-constraint.md",
-      "docs/research/A2_INITIAL_FEASIBILITY_2026-12-09.md",
-      "docs/research/A2_2_DOCUMENT_AND_SCHEDULING_PROBES_2026-12-09.md",
+      "docs/research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md",
+      "docs/evidence/2026-12-09-A2-4-consolidation.md",
+      "docs/ARCHITECTURE.md",
+      "docs/MASTER_SPECIFICATION.md",
       "docs/ACCEPTANCE_CRITERIA.md",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md",
       "docs/SECURITY_PRIVACY_AND_DATA_CUSTODY.md"
@@ -125,7 +124,9 @@
     "R-06",
     "R-07",
     "R-08",
-    "R-09"
+    "R-09",
+    "R-10",
+    "R-11"
   ],
   "framework": {
     "name": "Engineering-OS",

@@ -80,3 +80,8 @@
 - [Profile receipt](evidence/2026-12-09-A2-3-profile.md)
 
 - [Working-memory refinement receipt](evidence/2026-12-09-A2-3-memory-constraint.md)
+
+## A2.4 consolidated feasibility
+
+- [Technology recommendation and validation gates](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md)
+- [Consolidation receipt](evidence/2026-12-09-A2-4-consolidation.md)

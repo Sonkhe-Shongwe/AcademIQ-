@@ -31,3 +31,7 @@ Foundation: 0/4 formally accepted. Product: 0/12 adopted check families passed; 
 ## A2.3 constrained-memory refinement
 
 Owner-reported normal-session headroom is in the 1–2 GB class, not independently remeasured. Local AI is optional and resource-gated; normal operations must not depend on a resident model. A2.4 documentary consolidation next; target runtime gates remain outstanding. See [receipt](evidence/2026-12-09-A2-3-memory-constraint.md). No product acceptance change.
+
+## A2.4 consolidation
+
+[Consolidated technology recommendation](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md) prepared. A2 documentary review ready, measured target feasibility incomplete; A3 architecture-only conditional handoff awaits owner authority. Proposed stack and budgets are not adopted or benchmarked. Eight outstanding runtime/release gate families tracked; no product or foundation acceptance change.

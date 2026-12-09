@@ -39,3 +39,7 @@ Recorded generalized reference device class and candidate local model sizes/reso
 ## 2026-12-09 | A2.3 constrained memory refinement
 
 Reuse established low-headroom profile, prioritize lightweight core and bounded on-demand processing, defer larger local models and repeated diagnostics. A2.4 provisional consolidation next; runtime evidence still pending.
+
+## 2026-12-09 | A2.4 consolidated technical recommendation
+
+Prepared provisional Windows local-first stack, resource targets, process boundaries and eight outstanding validation gate families. No adopted stack, new executable test, product implementation or phase advance; owner review pending.
