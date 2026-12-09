@@ -1,4 +1,4 @@
-# AcademIQ | Master specification (discovery draft)
+# AcademIQ | Master specification (A1 requirements draft)
 
 ## Owner-directed product boundary (9 December 2026)
 
@@ -65,3 +65,7 @@ Unresolved: platform, storage, notification behavior, OCR/extraction, offline/sy
 ## Consolidated discovery proposal
 
 See [A0.3 product proposal](research/A0_3_CONSOLIDATED_PRODUCT_PROPOSAL_2026-12-09.md) for the recommended product priorities, student jobs, continuous academic change management and A1 requirements handoff. The owner endorsed accommodating evolving university information; exact feature priority and implementation contracts remain subject to A1 adoption.
+
+## A1 functional and quality contracts
+
+The [A1 product requirements proposal](requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md) is the detailed candidate contract register linked to the narrative and FR IDs above. See [candidate acceptance criteria](ACCEPTANCE_CRITERIA.md). A0 documentary baseline accepted; A1 adoption and A2 authorization pending. No stack, model, platform or architecture selected.

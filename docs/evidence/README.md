@@ -11,3 +11,5 @@ EV-0004: [A0 narrative alignment](2026-12-09-A0-narrative-alignment.md). AI clar
 EV-0005: [A0.2 workflow research](2026-12-09-A0-2-workflows.md). Documentary research only.
 
 EV-0006: [A0.3 consolidated product proposal](2026-12-09-A0-3-consolidation.md). Documentary synthesis only; owner review pending.
+
+EV-0007: [A1 requirements proposal](2026-12-09-A1-requirements.md). A0 documentary baseline accepted; A1 proposal pending adoption. No product acceptance credit.

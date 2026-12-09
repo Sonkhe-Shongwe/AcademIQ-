@@ -8,12 +8,12 @@
     "github_repository_id": "1489848071"
   },
   "checkpoint": {
-    "operation_id": "AQ-A0-3-CONSOLIDATION-20261209",
-    "parent_sha": "42685c27dac685bd8e64e90c9c608ff90458f9b1",
-    "previous_snapshot_sha": "42685c27dac685bd8e64e90c9c608ff90458f9b1",
+    "operation_id": "AQ-A1-REQUIREMENTS-20261209",
+    "parent_sha": "e84e7073a26014a35ab2b22a195da32092883de7",
+    "previous_snapshot_sha": "e84e7073a26014a35ab2b22a195da32092883de7",
     "state": "RECONCILED",
-    "scope": "Consolidated A0 proposal and candidate change management; formal A0 acceptance/A1 authorization pending",
-    "receipt": "docs/evidence/2026-12-09-A0-3-consolidation.md"
+    "scope": "A0 documentary baseline accepted; A1 requirements and acceptance proposals prepared; adoption pending; no product credit",
+    "receipt": "docs/evidence/2026-12-09-A1-requirements.md"
   },
   "product": {
     "sha": null,
@@ -21,8 +21,8 @@
     "verification": []
   },
   "phase": {
-    "id": "A0",
-    "name": "Product discovery and research",
+    "id": "A1",
+    "name": "Product requirements",
     "status": "IN_PROGRESS",
     "acceptance": {
       "foundation_passed": 0,
@@ -32,17 +32,17 @@
     }
   },
   "task": {
-    "id": "A0.3-REVIEW",
+    "id": "A1.4-REVIEW",
     "status": "BLOCKED",
-    "scope": "Owner review of consolidated A0 proposal and explicit A1 requirements scope authorization; no implementation",
-    "blocker": "A0 formal acceptance and A1 authorization pending. User evidence, measured feasibility, naming/licensing and Engineering-OS readiness remain outstanding; see proposal for residual limitations.",
+    "scope": "Owner review/adoption of A1 requirements and acceptance proposal; explicit A2 authorization",
+    "blocker": "A1 proposal not adopted; A2 thresholds, measured feasibility, user evidence, naming/licensing and Engineering-OS readiness outstanding.",
     "next_action_kind": "OWNER_SCOPE_CONFIRMATION",
-    "next_action": "Review consolidated proposal and authorize A1 requirements definition if satisfied; retain A0 history and limitations. No A1 execution or application implementation before applicable authority.",
+    "next_action": "Review A1 scope, functional contracts, quality invariants and candidate acceptance checks. If satisfied adopt baseline and authorize A2 feasibility; carry technical thresholds forward for evidence-backed refinement. No A2 or application code before authority.",
     "read": [
-      "docs/research/A0_3_CONSOLIDATED_PRODUCT_PROPOSAL_2026-12-09.md",
+      "docs/requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md",
+      "docs/ACCEPTANCE_CRITERIA.md",
       "docs/MASTER_SPECIFICATION.md",
       "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "docs/research/RESEARCH_REGISTER.md",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md",
       "docs/SECURITY_PRIVACY_AND_DATA_CUSTODY.md"
     ]
@@ -55,13 +55,19 @@
     "recovery": null
   },
   "authority": {
-    "active_scope": "A0 product discovery and public-safe research documentation only; no application implementation or A1 advance",
+    "active_scope": "A1 product requirements definition and public-safe documentary checkpoints only; no A2 advance or application implementation",
     "restricted_active": [],
     "consumed": [
       {
         "id": "AQ-FOUNDATION-20261209",
         "scope": "Initialize and publish documentation skeleton",
         "source": "Owner request 2026-12-09",
+        "status": "CONSUMED"
+      },
+      {
+        "id": "AQ-A0-DISCOVERY-20261209",
+        "scope": "A0 documentary baseline accepted for progression; residual validation remains",
+        "source": "Owner continuation following A0.3 review recommendation 2026-12-09",
         "status": "CONSUMED"
       }
     ],
@@ -75,7 +81,7 @@
     ],
     "hold": {
       "active": false,
-      "scope": "A0 permitted; A1 onward, implementation, installation and release remain prohibited absent separate authority"
+      "scope": "A1 permitted; A2 onward, implementation, installation and release prohibited absent separate authority"
     }
   },
   "pending_runs": [],

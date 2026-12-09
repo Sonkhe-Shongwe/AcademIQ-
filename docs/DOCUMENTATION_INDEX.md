@@ -53,3 +53,9 @@
 
 - [Consolidated product discovery and A1 proposal](research/A0_3_CONSOLIDATED_PRODUCT_PROPOSAL_2026-12-09.md)
 - [Consolidation receipt](evidence/2026-12-09-A0-3-consolidation.md)
+
+## A1 product requirements
+
+- [Detailed A1 requirements proposal](requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md)
+- [Candidate acceptance contracts](ACCEPTANCE_CRITERIA.md)
+- [A1 requirements receipt](evidence/2026-12-09-A1-requirements.md)

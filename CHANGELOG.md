@@ -19,3 +19,7 @@ Expanded organizer benchmarks, diverse institutional source structures, scheduli
 ## 2026-12-09 | A0.3 product discovery consolidation
 
 Consolidated existing research and owner-endorsed evolving-information direction into student jobs, proposed priorities, change management, reference scenario and A1 requirements proposal. No phase closure, implementation or acceptance change.
+
+## 2026-12-09 | A1 product requirements proposal
+
+A0 documentary baseline accepted for progression; prepared 10 domains, 32 functional contracts, 9 quality contracts, 12 mandatory candidate and 2 exploratory acceptance checks. A1 adoption and A2 authorization pending; no code or product credit.

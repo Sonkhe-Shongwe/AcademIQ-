@@ -1,0 +1,5 @@
+# EV-0007 | A1 requirements proposal
+
+Date: 2026-12-09. Expected parent: e84e7073a26014a35ab2b22a195da32092883de7. Owner continuation following recommendation to accept A0 and proceed to A1 interpreted as authorization of A0 documentary acceptance and A1 requirements definition only. Residual research limitations retained. No authorization for implementation, paid services, installation or A2.
+
+Prepared [A1 proposal](../requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md) and [acceptance register](../ACCEPTANCE_CRITERIA.md); aligned policy, decisions, master, status, index and state. 10 domains, 32 functional child contracts (including two exploratory), 9 quality contracts, 12 mandatory candidate and 2 exploratory checks. Counts derived from authored structured records. No adopted denominator or product acceptance. Candidate file references checked against known paths; actual containing commit observed externally after publication. No application code/tests, private data, new external research, provider/stack choice, global changes or A2 execution. Owner-local state unknown; owner adoption and A2 authorization pending.
