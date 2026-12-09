@@ -203,6 +203,12 @@
     var modAssessments = d.assessments.filter(function (a) { return a.moduleId === selectedMod.id; });
     var modExtractions = d.extractions.filter(function (e) { return e.moduleId === selectedMod.id; });
     var modTasks = d.tasks.filter(function (t) { return t.moduleId === selectedMod.id; });
+    var modSources=store.getModuleSources(selectedMod.id),history=d.reviewHistory.filter(function(h){return h.moduleId===selectedMod.id;});
+    var editor=modAssessments.find(function(a){return a.id===state.targetEditorId;}),targetForm="";
+    if(editor&&!selectedMod.archived){
+      var date=/^\d{4}-\d{2}-\d{2}/.test(editor.personalTarget)?editor.personalTarget.slice(0,10):"",match=editor.personalTarget.match(/ (\d{2}:\d{2}) SAST/);
+      targetForm='<form id="personal-target-form" class="target-form panel-body" data-assessment-id="'+esc(editor.id)+'"><h3>Edit personal target</h3><p>'+esc(editor.title)+' · Official due: '+esc(editor.officialDue)+'</p><div class="target-fields"><label>Personal date <input name="date" type="date" min="2026-01-01" max="2027-12-31" value="'+esc(date)+'"></label><label>Optional time (SAST) <input name="time" type="time" value="'+esc(match?match[1]:"")+'"></label></div><p class="panel-meta">Synthetic preview only. Leave both fields empty to clear. No time means date-only. Official dates and sessions are unchanged.</p><div class="target-actions"><button type="submit" class="btn btn-primary">Save personal target</button><button type="button" class="btn" data-action="close-target-editor">Cancel</button></div></form>';
+    }
     var cov = store.getCoverageSummary(selectedMod.id);
 
     var modListHtml = d.modules.map(function (m) {
@@ -234,7 +240,7 @@
                 '<td><strong>' + esc(a.title) + '</strong><div style="font-size:0.71875rem;color:var(--ink-muted);">' + esc(a.kind) + '</div></td>' +
                 '<td class="tabular">' + esc(a.weight) + '</td>' +
                 '<td><div class="mono">' + esc(a.officialDue) + '</div><div style="font-size:0.71875rem;color:var(--ink-muted);">' + esc(a.duePrecision) + '</div></td>' +
-                '<td class="mono">' + esc(a.personalTarget) + '</td>' +
+                '<td><div class="mono">' + esc(a.personalTarget) + '</div>' + (!selectedMod.archived&&a.submissionStatus==="Pending"?'<button type="button" class="btn btn-ghost btn-xs" data-action="open-target-editor" data-assessment-id="'+esc(a.id)+'">Edit target</button>':'') + '</td>' +
                 '<td>' + ui.sourceAnchorButton(d.sources, a.sourceId, a.anchorId, a.origin) + '</td>' +
                 '<td>' +
                   '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
@@ -248,33 +254,21 @@
           '</tbody></table></div>';
       }
     } else if (state.moduleTab === "sources") {
-      if (modExtractions.length === 0) {
-        tabContent =
-          '<div class="panel-body">' +
-            '<div class="banner">' +
-              '<div class="banner-left">' + ui.icon("unknown") + '<div><div class="banner-title">Manual-Only Module (Zero Uploaded Documents)</div><div class="banner-desc">AcademIQ supports manual objectives, assessments, and planning without any textbook, PDF, or AI extraction.</div></div></div>' +
-            '</div>' +
-          '</div>';
-      } else {
-        tabContent =
-          '<div class="row-list">' +
-          modExtractions.map(function (e) {
-            return (
-              '<div class="list-row">' +
-                '<div class="list-row-main">' +
-                  '<div class="list-row-title">' + esc(e.field) + ' — <span class="mono">' + esc(e.extractedValue) + '</span></div>' +
-                  '<div class="list-row-sub">' + ui.sourceAnchorButton(d.sources, e.sourceId, e.anchorId, "Manual") + '</div>' +
-                '</div>' +
-                '<div class="list-row-right">' +
-                  ui.statusBadge(e.variant, e.status) +
-                  '<button type="button" class="btn btn-xs" data-action="extract-status" data-ext-id="' + esc(e.id) + '" data-status="Confirmed" ' + (e.status === "Confirmed" ? "disabled" : "") + '>Confirm</button>' +
-                  '<button type="button" class="btn btn-ghost btn-xs" data-action="extract-status" data-ext-id="' + esc(e.id) + '" data-status="Rejected" ' + (e.status === "Rejected" ? "disabled" : "") + '>Reject</button>' +
-                '</div>' +
-              '</div>'
-            );
-          }).join("") +
-          '</div>';
-      }
+      var inventory=modSources.length?'<div class="row-list">'+modSources.map(function(src){
+        return '<div class="list-row"><div class="list-row-main"><div class="list-row-title">'+esc(src.title)+'</div><div class="list-row-sub">'+esc(src.kind)+' · '+esc(src.revision)+'</div></div>'+ui.sourceAnchorButton(d.sources,src.id,null,"Source")+'</div>';
+      }).join("")+'</div>':'<div class="panel-body">No linked sources for this module instance. Manual records remain available.</div>';
+      var rows=modExtractions.map(function(e){
+        var controls="";
+        if(!selectedMod.archived){
+          if(store.canConfirmExtraction(e))controls+='<button type="button" class="btn btn-xs" data-action="extract-status" data-ext-id="'+esc(e.id)+'" data-status="Confirmed">Confirm candidate</button>';
+          if(["Needs Review","Conflict","Unknown"].includes(e.status))controls+='<button type="button" class="btn btn-ghost btn-xs" data-action="extract-status" data-ext-id="'+esc(e.id)+'" data-status="Rejected">Reject</button>';
+          if(["Confirmed","Rejected"].includes(e.status))controls+='<button type="button" class="btn btn-ghost btn-xs" data-action="extract-status" data-ext-id="'+esc(e.id)+'" data-status="Reopen">Reopen review</button>';
+        }
+        return '<div class="list-row"><div class="list-row-main"><div class="list-row-title">'+esc(e.field)+' · '+esc(e.extractedValue)+'</div><div class="list-row-sub">'+ui.sourceAnchorButton(d.sources,e.sourceId,e.anchorId,"Unlinked")+'<span>Evidence: '+esc(e.evidenceState)+'</span></div>'+ (["Conflict","Unknown"].includes(e.evidenceState)?'<div class="panel-meta">Unresolved source evidence; no generic confirmation available.</div>':'')+'</div><div class="list-row-right">'+ui.statusBadge(e.variant,e.status)+controls+'</div></div>';
+      }).join("");
+      tabContent='<div class="panel-header"><h3 class="panel-title">Linked sources ('+modSources.length+')</h3></div>'+inventory+
+        '<div class="panel-header"><div><h3 class="panel-title">Candidate review</h3><p class="panel-meta">Review confirms evidence only. Consequential changes must be applied through Updates.</p></div></div>'+
+        (rows?'<div class="row-list">'+rows+'</div>':'<div class="panel-body">No extracted candidates for this module.</div>');
     } else {
       if (modTasks.length === 0) {
         tabContent = '<div class="panel-body" style="color:var(--ink-secondary);">No tasks registered in this module instance.</div>';
@@ -310,14 +304,16 @@
               '<h2 class="panel-title"><span class="mod-dot" style="background:' + selectedMod.colorVar + '"></span>' + esc(selectedMod.code) + ' · ' + esc(selectedMod.title) + '</h2>' +
               '<div class="panel-meta" style="margin-top:3px;">' + esc(selectedMod.periodLabel) + ' · ' + esc(selectedMod.structureMode) + ' · ' + cov.covered + '/' + cov.knownTotal + ' known objectives' + (selectedMod.unknownDenominator ? ' (+ unknown scope)' : '') + '</div>' +
             '</div>' +
-            (selectedMod.archived ? ui.statusBadge("unknown", "Archived · Reminders Suppressed") : ui.statusBadge(selectedMod.hasTextbook ? "confirmed" : "unknown", selectedMod.hasTextbook ? "Sources Attached" : "Manual Only (No Textbook)")) +
+            (selectedMod.archived ? ui.statusBadge("unknown", "Archived · Reminders Suppressed") : ui.statusBadge(modSources.length ? "confirmed" : "unknown", modSources.length ? modSources.length+" linked source"+(modSources.length===1?"":"s") : "Manual Only (No Linked Sources)")) +
           '</div>' +
           '<div class="tab-strip" role="tablist">' +
             '<button type="button" role="tab" aria-selected="' + (state.moduleTab === "assessments") + '" class="tab-btn ' + (state.moduleTab === "assessments" ? "is-active" : "") + '" data-action="module-tab" data-tab="assessments">Assessments (' + modAssessments.length + ')</button>' +
             '<button type="button" role="tab" aria-selected="' + (state.moduleTab === "sources") + '" class="tab-btn ' + (state.moduleTab === "sources" ? "is-active" : "") + '" data-action="module-tab" data-tab="sources">Sources &amp; Extractions (' + modExtractions.length + ')</button>' +
             '<button type="button" role="tab" aria-selected="' + (state.moduleTab === "tasks") + '" class="tab-btn ' + (state.moduleTab === "tasks" ? "is-active" : "") + '" data-action="module-tab" data-tab="tasks">Tasks (' + modTasks.length + ')</button>' +
           '</div>' +
+          targetForm +
           tabContent +
+          (history.length?'<div class="panel-header"><h3 class="panel-title">Review history</h3><span class="panel-meta">This preview session only</span></div><div class="row-list">'+history.map(function(h){return '<div class="list-row"><div class="list-row-main"><div class="list-row-title">'+esc(h.kind)+' · '+esc(h.title)+'</div><div class="list-row-sub">'+esc(h.prior)+' → '+esc(h.next)+'</div></div></div>';}).join("")+'</div>':'') +
         '</section>' +
       '</div>'
     );

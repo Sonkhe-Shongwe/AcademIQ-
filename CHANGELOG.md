@@ -75,3 +75,7 @@ Prioritize study work and known deadlines, separate unknown dates, show remainin
 ## 2026-12-09 | A4.2 planner and recovery
 
 Derive synthetic capacity and workload totals, map official deadline dates generically, expose overload and late work, recover selected missed sessions without fabricated slots. Reusable source-only checks added. See EV-0020.
+
+## 2026-12-09 | A4.2 module workspace
+
+Link source revisions and module-specific evidence; distinguish candidate review from confirmed record changes; add personal target editing and session review history. See EV-0021.

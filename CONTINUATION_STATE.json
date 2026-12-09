@@ -240,6 +240,11 @@
       "path": "docs/evidence/2026-12-09-A4-planner-recovery.md",
       "purpose": "Planner recovery refinement and isolated source verification",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-09-A4-module-review.md",
+      "purpose": "Module workspace and source trust verification",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -248,7 +253,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0015 original reported browser QA and EV-0016 28/28 DOM-independent checks retained. Owner screenshot confirms current candidate landing-page rendering locally only. EV-0017 governance audit; no new product/runtime tests. Product 0/12; foundation 0/4; TG01-TG08 open. EV-0018: 10/10 isolated Chromium checks for replacement change-review functions; full candidate integration pending. EV-0019 20/20 isolated triage checks; EV-0020 33/33 isolated planner checks; integrated browser pending.",
+    "evidenceSummary": "EV-0015 original reported browser QA and EV-0016 28/28 DOM-independent checks retained. Owner screenshot confirms current candidate landing-page rendering locally only. EV-0017 governance audit; no new product/runtime tests. Product 0/12; foundation 0/4; TG01-TG08 open. EV-0018: 10/10 isolated Chromium checks for replacement change-review functions; full candidate integration pending. EV-0019 20/20 isolated triage checks; EV-0020 33/33 isolated planner checks; integrated browser pending. EV-0021 63/63 source checks; integrated browser pending.",
     "unexecutedChecks": [
       "Actual browser interaction/accessibility checks and owner design adoption",
       "Owner-local retirement of Claude branch/files",
@@ -389,6 +394,10 @@
     {
       "path": "docs/evidence/2026-12-09-A4-planner-recovery.md",
       "role": "EV-0020 planner synthetic source checks"
+    },
+    {
+      "path": "docs/evidence/2026-12-09-A4-module-review.md",
+      "role": "EV-0021 module workspace source-only checks"
     }
   ],
   "existingGovernance": {
@@ -419,6 +428,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "22af9a283c01ef7db1a3d11f20f415a93851b12756fac5ba1d07247413a54def"
+    "canonicalSha256": "9492c3ce2b25fe58cbd0c427ac875c44da3391d6d136907d4a6aabfec4ecf7e6"
   }
 }

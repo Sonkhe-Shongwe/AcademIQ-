@@ -13,6 +13,7 @@
     datasetMode: "standard",
     selectedModuleId: "mod-cs301-2026",
     moduleTab: "assessments",
+    targetEditorId: null,
     explorerMode: "map",
     explorerExpanded: false,
     explorerModuleId: null,
@@ -63,17 +64,22 @@
   }
 
   function setView(viewId) {
+    state.targetEditorId = null;
     state.view = viewId;
     notify();
   }
 
   function selectModule(moduleId) {
+    if (!getModule(moduleId)) return;
+    state.targetEditorId = null;
     state.selectedModuleId = moduleId;
     state.view = "modules";
     notify();
   }
 
   function setModuleTab(tab) {
+    if (!["assessments","sources","tasks"].includes(tab)) return;
+    state.targetEditorId = null;
     state.moduleTab = tab;
     notify();
   }
@@ -122,6 +128,7 @@
 
   function setDatasetMode(mode) {
     state.datasetMode = mode;
+    state.targetEditorId = null;
     state.data = window.AcademIQ.createDataset(mode);
     state.replanPreview = null;
     state.explorerExpanded = false; state.explorerModuleId = null; state.explorerTopicId = null; state.explorerSelectedNodeId = null;
@@ -132,6 +139,7 @@
   }
 
   function resetDemo() {
+    state.targetEditorId = null;
     state.data = window.AcademIQ.createDataset(state.datasetMode);
     state.replanPreview = null;
     state.explorerExpanded = false; state.explorerModuleId = null; state.explorerTopicId = null; state.explorerSelectedNodeId = null;
@@ -163,7 +171,8 @@
     var asg = state.data.assessments.find(function (a) {
       return a.id === assessmentId;
     });
-    if (!asg) return null;
+    if (!asg || !getModule(asg.moduleId) || getModule(asg.moduleId).archived || !["Pending","Submitted"].includes(asg.submissionStatus)) return null;
+    var before = asg.submissionStatus;
     if (asg.submissionStatus === "Submitted") {
       asg.submissionStatus = "Pending";
       asg.statusVariant = "review";
@@ -173,19 +182,59 @@
       asg.statusVariant = "confirmed";
       asg.daysNote = "Submitted 2026-12-09";
     }
+    state.targetEditorId=null;
+    recordReview(asg.moduleId,asg.title,"Submission status",before,asg.submissionStatus);
     notify();
     return asg.title + ": submission status set to " + asg.submissionStatus + ".";
   }
 
-  function updateExtractionStatus(extId, newStatus) {
-    var ext = state.data.extractions.find(function (e) {
-      return e.id === extId;
-    });
-    if (!ext) return null;
-    ext.status = newStatus;
-    ext.variant = newStatus === "Confirmed" ? "confirmed" : newStatus === "Rejected" ? "overdue" : "review";
-    notify();
-    return "Extraction candidate marked " + newStatus + ".";
+  function recordReview(moduleId,title,kind,prior,next){
+    state.data.reviewHistory.unshift({moduleId:moduleId,title:title,kind:kind,prior:prior,next:next});
+  }
+  function getModuleSources(moduleId){
+    var d=state.data,ids=new Set();
+    Object.values(d.sources).forEach(function(src){if((src.moduleIds||[]).includes(moduleId))ids.add(src.id);});
+    d.assessments.concat(d.extractions,d.changeSets).filter(function(r){return r.moduleId===moduleId;}).concat(d.curriculum[moduleId]||[]).forEach(function(r){if(r.sourceId&&d.sources[r.sourceId])ids.add(r.sourceId);});
+    return Array.from(ids).map(function(id){return d.sources[id];});
+  }
+  function hasEvidence(e){var src=e&&state.data.sources[e.sourceId];return Boolean(src&&src.anchors&&src.anchors[e.anchorId]);}
+  function canConfirmExtraction(e){
+    var m=e&&getModule(e.moduleId);
+    return Boolean(m&&!m.archived&&e.evidenceState==="Needs Review"&&e.status==="Needs Review"&&hasEvidence(e));
+  }
+  function updateExtractionStatus(extId,newStatus){
+    var e=state.data.extractions.find(function(e){return e.id===extId;}),m=e&&getModule(e.moduleId);
+    if(!m||m.archived||e.status===newStatus)return null;
+    var allowed=(newStatus==="Confirmed"&&canConfirmExtraction(e))||
+      (newStatus==="Rejected"&&["Needs Review","Conflict","Unknown"].includes(e.status))||
+      (newStatus==="Reopen"&&["Confirmed","Rejected"].includes(e.status));
+    if(!allowed)return "Review decision unavailable; original evidence remains unchanged.";
+    var before=e.status;
+    e.status=newStatus==="Reopen"?e.evidenceState:newStatus;
+    e.variant=e.status==="Confirmed"?"confirmed":e.status==="Unknown"?"unknown":e.status==="Rejected"?"overdue":"review";
+    recordReview(e.moduleId,e.field,"Candidate review (not applied)",before,e.status);
+    notify();return "Candidate review recorded. Academic records unchanged.";
+  }
+  function openTargetEditor(id){
+    var a=state.data.assessments.find(function(a){return a.id===id;});
+    if(!a||a.moduleId!==state.selectedModuleId||!getModule(a.moduleId)||getModule(a.moduleId).archived||a.submissionStatus!=="Pending")return;
+    state.targetEditorId=id;notify();
+  }
+  function closeTargetEditor(){state.targetEditorId=null;notify();}
+  function savePersonalTarget(id,date,time){
+    var a=state.data.assessments.find(function(a){return a.id===id;});
+    if(!a||state.targetEditorId!==id||a.moduleId!==state.selectedModuleId||!getModule(a.moduleId)||getModule(a.moduleId).archived||a.submissionStatus!=="Pending")return "Target edit unavailable.";
+    if(typeof date!=="string"||typeof time!=="string"||(!date&&time))return "Choose a date before adding a time.";
+    if(date){
+      if(!/^202[6-7]-\d{2}-\d{2}$/.test(date))return "Use a valid synthetic fixture date in 2026 or 2027.";
+      var parsed=new Date(date+"T00:00:00Z");
+      if(isNaN(parsed.getTime())||parsed.toISOString().slice(0,10)!==date)return "Invalid calendar date.";
+    }
+    if(time&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))return "Invalid time.";
+    var next=date?(time?date+" "+time+" SAST":date+" (Personal date-only)"):"Unset",prior=a.personalTarget;
+    a.personalTarget=next;state.targetEditorId=null;
+    if(prior!==next)recordReview(a.moduleId,a.title,"Personal target",prior,next);
+    notify();return "Personal target saved. Official deadline and study allocations unchanged.";
   }
 
   function triggerMissedSessionReplan(sessionId) {
@@ -248,7 +297,10 @@
     var selected = cs.items.filter(function (item) { return item.decision === "accept"; });
     var supported = selected.every(function (item) {
       if (item.kind === "Conflict") return false;
-      if (item.id === "ci-1") return state.data.assessments.some(function (a) { return a.id === "asg-cs301-a2"; });
+      if (item.id === "ci-1") {
+        var candidate=state.data.extractions.find(function(e){return e.id==="ext-1";});
+        return state.data.assessments.some(function(a){return a.id==="asg-cs301-a2";})&&hasEvidence(candidate)&&["Needs Review","Confirmed"].includes(candidate.status);
+      }
       if (item.id === "ci-3") return Array.isArray(state.data.curriculum["mod-cs301-2026"]);
       if (item.id === "ci-4") return state.data.assessments.some(function (a) { return a.id === "asg-st204-p1"; });
       return false;
@@ -262,7 +314,14 @@
         asg.duePrecision = "Zoned SAST";
         asg.daysNote = "Due in 5 days";
         asg.origin = "Course Outline Rev 2 (Confirmed)";
+        asg.sourceId = "src-cs301-r2";
+        asg.anchorId = "anc-cs301-a2";
         asg.statusVariant = "confirmed";
+        var candidate=state.data.extractions.find(function(e){return e.id==="ext-1";});
+        if(candidate.status!=="Confirmed"){
+          recordReview(candidate.moduleId,candidate.field,"Confirmed revision",candidate.status,"Confirmed");
+          candidate.status="Confirmed";candidate.variant="confirmed";
+        }
       } else if (item.id === "ci-3") {
         var list = state.data.curriculum["mod-cs301-2026"];
         var additions = [
@@ -330,6 +389,11 @@
     toggleSessionComplete: toggleSessionComplete,
     toggleAssessmentSubmitted: toggleAssessmentSubmitted,
     updateExtractionStatus: updateExtractionStatus,
+    canConfirmExtraction: canConfirmExtraction,
+    getModuleSources: getModuleSources,
+    openTargetEditor: openTargetEditor,
+    closeTargetEditor: closeTargetEditor,
+    savePersonalTarget: savePersonalTarget,
     triggerMissedSessionReplan: triggerMissedSessionReplan,
     acceptReplan: acceptReplan,
     cancelReplan: cancelReplan,

@@ -17,3 +17,5 @@ Change Review refinement: unresolved conflicting values cannot be accepted gener
 Browser smoke suite: while the local preview server is running, open `http://127.0.0.1:4174/qa.html` and choose Run suite. Synthetic iframe state resets; appearance preference is restored. Not product acceptance.
 
 Planner preview now derives allocation totals from synthetic sessions and capacity from daily caps, shows overload and late allocations, and lets any eligible block enter a conservative missed-session recovery preview. No automatic slot is fabricated. Optional repeatable source checks: `node design/prototype-next/qa-source.cjs` from repository root; browser smoke tests remain separate.
+
+Modules now includes linked source revisions and a session-only candidate review history. Personal planning targets can be edited or cleared without changing official dates. Synthetic fixture dates only. See EV-0021.

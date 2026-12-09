@@ -26,6 +26,12 @@
         detail: "In-app due/overdue alerts active. Closed-app Windows scheduled notifications require TG02 native verification."
       },
       sources: {
+        "src-cs301-r1": {
+          id: "src-cs301-r1", title: "CS301 Course Outline & Assessment Schedule", moduleIds:["mod-cs301-2026"],
+          kind: "Course Outline (PDF)", revision: "Rev 1 (synthetic prior record)",
+          issuer: "Synthetic Department of Computer Science", hashNote: "Synthetic prior revision; no real file",
+          anchors: {"anc-cs301-a2-prior": {label:"p. 6 · PDF 8",printedPage:"p. 6",pdfIndex:"Page 8 of 14",section:"3.2 Assignment 2",excerpt:"Assignment 2 (Weight: 20%): Due 12 Dec 2026. No submission time stated."}}
+        },
         "src-cs301-r2": {
           id: "src-cs301-r2",
           title: "CS301 Course Outline & Assessment Schedule",
@@ -219,9 +225,9 @@
           submissionStatus: "Pending",
           statusVariant: "review",
           daysNote: "Due in 3 days",
-          sourceId: "src-cs301-r2",
-          anchorId: "anc-cs301-a2",
-          origin: "Course Outline Rev 2"
+          sourceId: "src-cs301-r1",
+          anchorId: "anc-cs301-a2-prior",
+          origin: "Course Outline Rev 1"
         },
         {
           id: "asg-en210-brief",
@@ -235,9 +241,9 @@
           submissionStatus: "Submitted",
           statusVariant: "confirmed",
           daysNote: "Submitted 2026-12-08",
-          sourceId: "src-shared-guide",
-          anchorId: "anc-en210-ch7",
-          origin: "Confirmed"
+          sourceId: null,
+          anchorId: null,
+          origin: "Manual confirmed fixture record (no deadline source linked)"
         },
         {
           id: "asg-ph112-case",
@@ -288,14 +294,15 @@
           origin: "Historical record"
         }
       ],
+      reviewHistory: [],
       extractions: [
         {
           id: "ext-1",
           moduleId: "mod-cs301-2026",
           field: "Assignment 2 Due Date",
           extractedValue: "2026-12-14 17:00 SAST",
-          status: "Confirmed",
-          variant: "confirmed",
+          status: "Needs Review",
+          variant: "review",
           sourceId: "src-cs301-r2",
           anchorId: "anc-cs301-a2"
         },
@@ -625,6 +632,7 @@
   window.AcademIQ.syncAvailability = syncAvailability;
   window.AcademIQ.createDataset = function (mode) {
     var data = mode === "stress" ? buildStressDataset() : buildStandardDataset();
+    data.extractions.forEach(function(e){e.evidenceState=e.status;});
     syncAvailability(data);
     return data;
   };

@@ -38,3 +38,5 @@ Active preview: [design/prototype-next](../design/prototype-next/README.md). Ori
 **EV-0019:** [Build-first triage and automation](evidence/2026-12-09-A4-build-first-triage.md). 20/20 isolated checks passed; integrated browser suite unexecuted. No acceptance or phase change.
 
 **EV-0020:** [Planner and selected-session recovery](evidence/2026-12-09-A4-planner-recovery.md), 33/33 isolated source checks passed; browser extension syntax checked only. No product, foundation, phase or TG acceptance change.
+
+**EV-0021:** [Module workspace and source trust](evidence/2026-12-09-A4-module-review.md). 63/63 isolated source checks passed; browser suite extended, not executed. No acceptance change.

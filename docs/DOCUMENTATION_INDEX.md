@@ -118,3 +118,5 @@
 - [EV-0019 build-first triage and automation](evidence/2026-12-09-A4-build-first-triage.md)
 
 - [EV-0020 planner and selected-session recovery](evidence/2026-12-09-A4-planner-recovery.md)
+
+- [EV-0021 module workspace and source trust](evidence/2026-12-09-A4-module-review.md)

@@ -277,6 +277,12 @@
         showToast(store.toggleSessionComplete(target.getAttribute("data-session-id")));
       } else if (action === "toggle-submitted") {
         showToast(store.toggleAssessmentSubmitted(target.getAttribute("data-assessment-id")));
+      } else if (action === "open-target-editor") {
+        store.openTargetEditor(target.getAttribute("data-assessment-id"));
+        var field=document.querySelector("#personal-target-form input[name=date]");
+        if(field)field.focus();
+      } else if (action === "close-target-editor") {
+        store.closeTargetEditor();
       } else if (action === "extract-status") {
         showToast(store.updateExtractionStatus(target.getAttribute("data-ext-id"), target.getAttribute("data-status")));
       } else if (action === "simulate-missed") {
@@ -324,6 +330,12 @@
       }
     });
 
+    document.addEventListener("submit", function(e){
+      if(e.target.id!=="personal-target-form")return;
+      e.preventDefault();
+      var form=e.target;
+      showToast(store.savePersonalTarget(form.getAttribute("data-assessment-id"),form.elements.date.value,form.elements.time.value));
+    });
     document.addEventListener("change", function(e) {
       if (e.target && e.target.id === "appearance") store.setTheme(e.target.value);
     });
