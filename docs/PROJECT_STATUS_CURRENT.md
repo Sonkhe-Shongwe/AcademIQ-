@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-2026-12-09: A0 documentary discovery and A1 requirements baselines accepted for progression on owner continuation. A2 initial feasibility active. [Live state](../CONTINUATION_STATE.json) owns routing and authority; this scorecard owns earned acceptance.
+2026-12-09: A0 documentary discovery and A1 requirements baselines accepted for progression on owner continuation. A2 feasibility active; A2.2 synthetic probes recorded. [Live state](../CONTINUATION_STATE.json) owns routing and authority; this scorecard owns earned acceptance.
 
 | Check | Scope | Status |
 | --- | --- | --- |
@@ -15,7 +15,11 @@ Foundation: 0/4 formally accepted. Product: 0/12 adopted check families passed; 
 | --- | --- |
 | A0 | Documentary baseline accepted; residual limitations carried forward |
 | A1 | Requirements baseline accepted; technical specifics pending |
-| A2 | In progress; preliminary research and bounded probes recorded |
+| A2 | In progress; A2.1 and A2.2 bounded research checkpoints, A2.3 target-device evidence outstanding |
 | A3–A7 | Not authorized/not started |
 
 [A1 baseline](requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md), [acceptance](ACCEPTANCE_CRITERIA.md), [A2 report](research/A2_INITIAL_FEASIBILITY_2026-12-09.md), [receipt](evidence/2026-12-09-A2-initial-feasibility.md), [roadmap](DEVELOPMENT_ROADMAP.md). Historical [A1 snapshot](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/20b2a71decdd7c52054f0dee26fe5ecc4d7c6335/docs/PROJECT_STATUS_CURRENT.md). No target Windows runtime, native notifications, local model, representative corpus, user testing, naming/licensing clearance or Engineering-OS integration verified. No overall completion percentage.
+
+## A2.2 evidence
+
+[Research-only report](research/A2_2_DOCUMENT_AND_SCHEDULING_PROBES_2026-12-09.md) and [observed results](../research/feasibility/a2_2_observed_results.json). Guarded synthetic extraction 9/10 exact expected records, no false-positive record on this fixture; one narrative date missed. Revision logic 6/6. Both scheduling outputs valid on seven fixtures; greedy suboptimal on two. No product tests or acceptance. [A2.3 plan](research/A2_3_TARGET_DEVICE_EVALUATION_PLAN.md) not executed on target device.

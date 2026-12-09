@@ -65,3 +65,11 @@
 - [Feasibility report and source register](research/A2_INITIAL_FEASIBILITY_2026-12-09.md)
 - [Synthetic research probe](../research/feasibility/a2_synthetic_probe.py)
 - [Observed evidence receipt](evidence/2026-12-09-A2-initial-feasibility.md)
+
+## A2.2 document and scheduling probes
+
+- [Research report](research/A2_2_DOCUMENT_AND_SCHEDULING_PROBES_2026-12-09.md)
+- [Research-only probe](../research/feasibility/a2_2_synthetic_probe.mjs)
+- [Observed results](../research/feasibility/a2_2_observed_results.json)
+- [Target-device evaluation plan](research/A2_3_TARGET_DEVICE_EVALUATION_PLAN.md)
+- [Evidence receipt](evidence/2026-12-09-A2-2-probes.md)

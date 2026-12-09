@@ -24,3 +24,7 @@ Consolidated in the [A0.3 proposal](A0_3_CONSOLIDATED_PRODUCT_PROPOSAL_2026-12-0
 ## A0.3 consolidation
 
 Research deliverables documented and ready for owner review. The proposal separates essential candidates, exploratory features, later considerations and non-goals. It treats academic change management as a core candidate, preserves both source registers and residual limitations. A0 is not formally accepted; A1 scope authorization required. No new external sources or measured tests in this synthesis.
+
+## A2.2 synthetic feasibility
+
+[Probe report](A2_2_DOCUMENT_AND_SCHEDULING_PROBES_2026-12-09.md) compares guarded extraction, revision review and tiny scheduling alternatives. Retain missed narrative date and greedy counterexamples. [A2.3 device plan](A2_3_TARGET_DEVICE_EVALUATION_PLAN.md) unexecuted; actual Windows/native notification/local model evidence outstanding. No external source additions or product acceptance.

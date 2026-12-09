@@ -27,3 +27,7 @@ A0 documentary baseline accepted for progression; prepared 10 domains, 32 functi
 ## 2026-12-09 | A2 initial feasibility
 
 Accepted A1 baseline for progression. Compared platform/notification, document/AI, storage and scheduling options; recorded reproducible research-only synthetic parser, scheduling and SQLite probes. No adopted stack, target-device validation or product acceptance.
+
+## 2026-12-09 | A2.2 bounded feasibility experiments
+
+Executed synthetic structured-extraction, revision and scheduling comparisons; retained narrative extraction miss and two greedy scheduling counterexamples. Published research-only reproduction source, observed JSON and unexecuted A2.3 target-device plan. No stack or product acceptance change.

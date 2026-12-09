@@ -8,12 +8,12 @@
     "github_repository_id": "1489848071"
   },
   "checkpoint": {
-    "operation_id": "AQ-A2-INITIAL-20261209",
-    "parent_sha": "20b2a71decdd7c52054f0dee26fe5ecc4d7c6335",
-    "previous_snapshot_sha": "20b2a71decdd7c52054f0dee26fe5ecc4d7c6335",
+    "operation_id": "AQ-A2-2-PROBES-20261209",
+    "parent_sha": "6a5acd9d9a4510f8c966885314194454f8e5ab15",
+    "previous_snapshot_sha": "6a5acd9d9a4510f8c966885314194454f8e5ab15",
     "state": "RECONCILED",
-    "scope": "A1 baseline accepted for progression; initial A2 documentation and synthetic probes; no product credit",
-    "receipt": "docs/evidence/2026-12-09-A2-initial-feasibility.md"
+    "scope": "A2.2 synthetic logic probes and A2.3 target-device plan; no application or acceptance change",
+    "receipt": "docs/evidence/2026-12-09-A2-2-probes.md"
   },
   "product": {
     "sha": null,
@@ -32,18 +32,18 @@
     }
   },
   "task": {
-    "id": "A2.2",
+    "id": "A2.3",
     "status": "READY",
-    "scope": "Deepen document/AI and scheduling feasibility with synthetic fixtures and independent expected results; prepare native notification and hardware evaluation",
-    "blocker": "No blocking dependency for bounded synthetic research; owner Windows profile, actual native notifications/local model, user evidence, licence/name and Engineering-OS readiness outstanding.",
-    "next_action_kind": "RESEARCH_AND_BOUNDED_PROBES",
-    "next_action": "Build representative synthetic gold-labelled document and schedule fixtures, measure correctness/limitations, compare candidate approaches; prepare target-device notification and local-AI evaluation. No application implementation or architecture adoption.",
+    "scope": "Collect non-identifying target Windows profile and evaluate native reminders, local AI and resource feasibility under bounded A2 authority; prepare remaining desk research",
+    "blocker": "Actual owner-local hardware and runtime evidence not accessible from ChatGPT; no native notification or local-model benchmark until target profile and controlled test route available. Engineering-OS readiness remains separate.",
+    "next_action_kind": "TARGET_DEVICE_EVIDENCE",
+    "next_action": "Obtain read-only owner-local device profile using target-device plan. Investigate supported native notification route and candidate local model/resource constraints; perform only authorized bounded tests and mark unavailable tests unexecuted. Continue independent feasibility research if target evidence blocked. No A3 advance or application implementation.",
     "read": [
+      "docs/research/A2_2_DOCUMENT_AND_SCHEDULING_PROBES_2026-12-09.md",
+      "docs/research/A2_3_TARGET_DEVICE_EVALUATION_PLAN.md",
+      "docs/evidence/2026-12-09-A2-2-probes.md",
       "docs/research/A2_INITIAL_FEASIBILITY_2026-12-09.md",
-      "docs/evidence/2026-12-09-A2-initial-feasibility.md",
-      "docs/requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md",
       "docs/ACCEPTANCE_CRITERIA.md",
-      "docs/MASTER_SPECIFICATION.md",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md",
       "docs/SECURITY_PRIVACY_AND_DATA_CUSTODY.md"
     ]
