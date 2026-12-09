@@ -23,3 +23,7 @@ Foundation 0/4; product 0/12 adopted check families passed. No application code 
 [Architecture](ARCHITECTURE.md), [validation matrix](architecture/VALIDATION_MATRIX.md), [A2 recommendation](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md), [A1](requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md), [acceptance](ACCEPTANCE_CRITERIA.md), [A4 prototype receipt](evidence/2026-12-09-A4-design-prototype.md). [Previous scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/7cc90c167f576047fa99952af157ad1e837021c5/docs/PROJECT_STATUS_CURRENT.md). Target shell/native notifications, representative parser/solver/AI, integrated recovery, resource budgets, user validation, licensing/name and Engineering-OS runtime validation outstanding. No overall completion percentage.
 
 [Migration receipt](evidence/2026-12-09-A4-eos-migration.md). A4 prototype uses synthetic data only (`0/4` foundation, `0/12` product). No production implementation or product tests.
+
+## ChatGPT-led A4 refinement
+
+An independent alternative is in [design/prototype-next](../design/prototype-next/README.md). Original prototype remains intact. See [EV-0016](evidence/2026-12-09-A4-chatgpt-refinement.md). Owner visual review and actual browser validation outstanding; product 0/12, foundation 0/4, TG01-TG08 open.

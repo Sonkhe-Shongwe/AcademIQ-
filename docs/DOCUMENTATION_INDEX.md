@@ -106,3 +106,6 @@
 - [A4 UI/UX specification](design/A4_UI_UX_SPECIFICATION.md)
 - [A4 interactive prototype](../design/prototype/README.md) (synthetic data only)
 - [A4 design prototype receipt](evidence/2026-12-09-A4-design-prototype.md)
+
+- [ChatGPT A4 alternative](../design/prototype-next/README.md)
+- [EV-0016 takeover and refinement](evidence/2026-12-09-A4-chatgpt-refinement.md)
