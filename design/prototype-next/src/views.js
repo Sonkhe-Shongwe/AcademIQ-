@@ -83,7 +83,7 @@
       return (
         '<div class="list-row">' +
           '<div class="list-row-main" style="display:flex;gap:10px;align-items:flex-start;">' +
-            '<button type="button" class="session-check-btn ' + (ses.completed ? 'is-done' : '') + '" data-action="toggle-session" data-session-id="' + esc(ses.id) + '" aria-pressed="' + ses.completed + '" aria-label="Mark ' + esc(ses.title) + ' complete">' +
+            '<button type="button" class="session-check-btn ' + (ses.completed ? 'is-done' : '') + '" data-action="toggle-session" data-session-id="' + esc(ses.id) + '" aria-pressed="' + ses.completed + '" aria-label="' + (ses.completed?'Reopen ':'Mark complete: ') + esc(ses.title) + '"' + (ses.locked?' disabled':'') + '>' +
               (ses.completed ? ui.icon("check") : "") +
             '</button>' +
             '<div class="list-row-main">' +
@@ -318,10 +318,10 @@
             (selectedMod.archived ? ui.statusBadge("unknown", "Archived · Reminders Suppressed") : ui.statusBadge(modSources.length ? "confirmed" : "unknown", modSources.length ? modSources.length+" linked source"+(modSources.length===1?"":"s") : "Manual Only (No Linked Sources)")) +
           '</div>' +
           '<div class="panel-body"><div class="target-actions">'+(!selectedMod.archived?'<button type="button" class="btn btn-sm" data-action="open-setup-editor" data-kind="module" data-id="'+esc(selectedMod.id)+'">Edit module</button><button type="button" class="btn btn-sm" data-action="module-lifecycle" data-id="'+esc(selectedMod.id)+'" data-transition="archive">Archive module</button>':selectedMod.archivedInPreview?'<button type="button" class="btn btn-sm" data-action="module-lifecycle" data-id="'+esc(selectedMod.id)+'" data-transition="restore">Restore module</button>':'')+'</div></div>' +
-          '<div class="tab-strip" role="tablist">' +
-            '<button type="button" role="tab" aria-selected="' + (state.moduleTab === "assessments") + '" class="tab-btn ' + (state.moduleTab === "assessments" ? "is-active" : "") + '" data-action="module-tab" data-tab="assessments">Assessments (' + modAssessments.length + ')</button>' +
-            '<button type="button" role="tab" aria-selected="' + (state.moduleTab === "sources") + '" class="tab-btn ' + (state.moduleTab === "sources" ? "is-active" : "") + '" data-action="module-tab" data-tab="sources">Sources &amp; Extractions (' + modExtractions.length + ')</button>' +
-            '<button type="button" role="tab" aria-selected="' + (state.moduleTab === "tasks") + '" class="tab-btn ' + (state.moduleTab === "tasks" ? "is-active" : "") + '" data-action="module-tab" data-tab="tasks">Tasks (' + modTasks.length + ')</button>' +
+          '<div class="tab-strip" role="group" aria-label="Module section">' +
+            '<button type="button" aria-pressed="' + (state.moduleTab === "assessments") + '" class="tab-btn ' + (state.moduleTab === "assessments" ? "is-active" : "") + '" data-action="module-tab" data-tab="assessments">Assessments (' + modAssessments.length + ')</button>' +
+            '<button type="button" aria-pressed="' + (state.moduleTab === "sources") + '" class="tab-btn ' + (state.moduleTab === "sources" ? "is-active" : "") + '" data-action="module-tab" data-tab="sources">Sources &amp; Extractions (' + modExtractions.length + ')</button>' +
+            '<button type="button" aria-pressed="' + (state.moduleTab === "tasks") + '" class="tab-btn ' + (state.moduleTab === "tasks" ? "is-active" : "") + '" data-action="module-tab" data-tab="tasks">Tasks (' + modTasks.length + ')</button>' +
           '</div>' +
           targetForm +
           workspaceForm +
@@ -494,9 +494,9 @@
               '</div>' +
               (isPending
                 ? '<div class="segmented-control" role="group" aria-label="Decision for ' + esc(item.target) + '">' +
-                    '<button type="button" class="seg-btn ' + (item.decision === "accept" ? "is-active" : "") + '" data-action="change-decision" data-cs-id="' + esc(cs.id) + '" data-item-id="' + esc(item.id) + '" data-decision="accept"' + (item.kind === "Conflict" ? ' disabled title="Resolve the conflicting source values before accepting"' : '') + '>Accept</button>' +
-                    '<button type="button" class="seg-btn ' + (item.decision === "keep_manual" ? "is-active" : "") + '" data-action="change-decision" data-cs-id="' + esc(cs.id) + '" data-item-id="' + esc(item.id) + '" data-decision="keep_manual">Keep Manual</button>' +
-                    '<button type="button" class="seg-btn ' + (item.decision === "reject" ? "is-active" : "") + '" data-action="change-decision" data-cs-id="' + esc(cs.id) + '" data-item-id="' + esc(item.id) + '" data-decision="reject">Reject</button>' +
+                    '<button type="button" class="seg-btn ' + (item.decision === "accept" ? "is-active" : "") + '" data-action="change-decision" data-cs-id="' + esc(cs.id) + '" data-item-id="' + esc(item.id) + '" aria-pressed="' + (item.decision === "accept") + '" data-decision="accept"' + (item.kind === "Conflict" ? ' disabled title="Resolve the conflicting source values before accepting"' : '') + '>Accept</button>' +
+                    '<button type="button" class="seg-btn ' + (item.decision === "keep_manual" ? "is-active" : "") + '" data-action="change-decision" data-cs-id="' + esc(cs.id) + '" data-item-id="' + esc(item.id) + '" aria-pressed="' + (item.decision === "keep_manual") + '" data-decision="keep_manual">Keep Manual</button>' +
+                    '<button type="button" class="seg-btn ' + (item.decision === "reject" ? "is-active" : "") + '" data-action="change-decision" data-cs-id="' + esc(cs.id) + '" data-item-id="' + esc(item.id) + '" aria-pressed="' + (item.decision === "reject") + '" data-decision="reject">Reject</button>' +
                   '</div>'
                 : ui.statusBadge(item.decision === "accept" ? "confirmed" : "unknown", item.decision === "accept" ? "Applied" : item.kind === "Conflict" && item.decision === "keep_manual" ? "Unresolved / Kept Prior" : item.decision === "reject" ? "Rejected" : "Kept Prior")) +
             '</div>' +
@@ -569,8 +569,8 @@
           '</div>' +
         '</div>' +
         '<div class="segmented-control" role="group" aria-label="Explorer display mode">' +
-          '<button type="button" class="seg-btn ' + (state.explorerMode === "outline" ? "is-active" : "") + '" data-action="explorer-mode" data-mode="outline">Accessible Outline</button>' +
-          '<button type="button" class="seg-btn ' + (state.explorerMode === "map" ? "is-active" : "") + '" data-action="explorer-mode" data-mode="map">Spatial Map</button>' +
+          '<button type="button" class="seg-btn ' + (state.explorerMode === "outline" ? "is-active" : "") + '" data-action="explorer-mode" data-mode="outline" aria-pressed="' + (state.explorerMode === "outline") + '">Accessible Outline</button>' +
+          '<button type="button" class="seg-btn ' + (state.explorerMode === "map" ? "is-active" : "") + '" data-action="explorer-mode" data-mode="map" aria-pressed="' + (state.explorerMode === "map") + '">Spatial Map</button>' +
         '</div>' +
       '</div>';
 

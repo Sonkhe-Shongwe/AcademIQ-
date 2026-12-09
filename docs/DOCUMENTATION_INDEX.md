@@ -124,3 +124,5 @@
 - [EV-0022 manual module setup and tasks](evidence/2026-12-09-A4-manual-setup-tasks.md)
 
 - [EV-0023 academic setup and lifecycle](evidence/2026-12-09-A4-academic-lifecycle.md)
+
+- [EV-0024 closure readiness and browser QA handoff](evidence/2026-12-09-A4-closure-readiness.md)

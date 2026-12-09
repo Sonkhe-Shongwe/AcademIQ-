@@ -96,3 +96,11 @@ html[data-theme="dark"]{--bg-canvas:#121b18;--bg-sidebar:#182521;--bg-surface:#1
 
 .target-fields select{font:inherit;min-height:36px;padding:6px 9px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-surface);color:var(--ink-primary);max-width:100%}
 .target-fields label{min-width:0;max-width:100%}.target-fields input{max-width:100%}.list-row-right{flex-wrap:wrap}
+
+/* A4.2 closure: keyboard visibility and narrow workspace containment. */
+.qa-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.workspace-frame,.main-content,.stack,.modules-layout>*,.two-col-grid>*,.calendar-grid,.table-wrap{min-width:0;max-width:100%}
+.sidebar-mod-code,.workspace-periods,.panel-title,.banner-title,.list-row-sub{overflow-wrap:anywhere}
+.palette-item span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:900px){.sidebar:not(.is-open){visibility:hidden;pointer-events:none}.sidebar.is-open{visibility:visible}.sidebar{max-width:calc(100vw - 24px)}}
+@media(max-width:540px){.topbar-left,.topbar-controls,.banner-left,.banner-actions,.panel-header,.list-row-right{min-width:0;max-width:100%}.panel-header,.list-row,.banner{flex-wrap:wrap}.list-row-main,.banner-left{flex-basis:100%}.list-row-right{justify-content:flex-start}.overview-summary-strip{grid-template-columns:1fr}.summary-cell{border-right:0;border-bottom:1px solid var(--border-hairline)}.summary-cell:last-child{border-bottom:0}.target-fields{flex-direction:column}.target-fields label{width:100%}.topbar-controls .segmented-control{flex-wrap:wrap}.tab-strip{flex-wrap:wrap}.data-table{min-width:650px}}

@@ -87,3 +87,7 @@ Manual module creation, task lifecycle, workload and explicit session-task links
 ## 2026-12-09 | A4.2 academic setup and lifecycle
 
 Flexible periods, identity-preserving module edits, manual assessment registration, guarded archive/restore and active workload isolation. See EV-0023.
+
+## 2026-12-09 | A4.2 closure readiness
+
+Keyboard, focus, modal and responsive interaction fixes; consolidated automated browser QA with portable report. See EV-0024. No phase progression inferred.

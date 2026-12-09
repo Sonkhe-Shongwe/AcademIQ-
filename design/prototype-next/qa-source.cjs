@@ -145,6 +145,11 @@ function runChecks(load) {
   check("historical archived module not silently restored",()=>{S.selectModule("mod-ma208-2025");S.changeModuleLifecycle("mod-ma208-2025","restore");return S.getModule("mod-ma208-2025").archived;});
   check("original historical period not silently restored",()=>{S.changePeriodLifecycle("per-s1-2025","restore");return data().periods.find(p=>p.id==="per-s1-2025").status==="archived";});
   check("reset restores original fixture counts",()=>{S.resetDemo();return data().periods.length===initialPeriods&&data().assessments.length===baseAssessments&&data().availability.shortfallHours===2.5;});
+  S.setDatasetMode("standard");S.selectModule("mod-cs301-2026");S.setModuleTab("assessments");
+  check("module section controls expose pressed state",()=>modules().includes('aria-pressed="true" class="tab-btn')&&modules().includes('aria-label="Module section"')&&!modules().includes('role="tablist"'));
+  check("completion button names reflect action",()=>{const before=overview().includes('aria-label="Mark complete: ');S.toggleSessionComplete("ses-1");return before&&overview().includes('aria-label="Reopen ST204');});
+  check("curriculum switch exposes selected mode",()=>{S.setExplorerMode("outline");return A.views.explorer(S.getState()).includes('data-mode="outline" aria-pressed="true"');});
+  check("review decisions expose selected state",()=>A.views.changes(S.getState()).includes('aria-pressed="true" data-decision='));
   return results;
 }
 if(require.main===module){const fs=require("node:fs"),path=require("node:path");const results=runChecks(p=>fs.readFileSync(path.join(__dirname,"src",p+".js"),"utf8"));for(const r of results)console.log((r.pass?"PASS ":"FAIL ")+r.name+(r.error?" "+r.error:""));console.log(results.filter(r=>r.pass).length+"/"+results.length+" passed");process.exitCode=results.some(r=>!r.pass)?1:0;}

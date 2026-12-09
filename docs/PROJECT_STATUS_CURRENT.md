@@ -44,3 +44,5 @@ Active preview: [design/prototype-next](../design/prototype-next/README.md). Ori
 **EV-0022:** [Manual setup and tasks](evidence/2026-12-09-A4-manual-setup-tasks.md). 87/87 source checks, up from 63 (+ 38.1% suite coverage count growth, not product completion). Browser suite unexecuted. No acceptance change.
 
 **EV-0023:** [Academic setup and lifecycle](evidence/2026-12-09-A4-academic-lifecycle.md). 116/116 source checks, prior 87 (+ 33.3% regression-count growth). Browser integration pending. No formal acceptance change.
+
+**EV-0024:** [Closure readiness and browser QA handoff](evidence/2026-12-09-A4-closure-readiness.md). 120/120 source checks passed; browser suite extended and syntax checked; integrated run and owner adoption still pending. No acceptance change.

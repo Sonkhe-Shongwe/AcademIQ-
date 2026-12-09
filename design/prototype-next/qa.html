@@ -1,19 +1,24 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AcademIQ synthetic browser smoke tests</title>
-<style>body{font:15px system-ui;margin:24px;max-width:1000px}iframe{width:100%;height:480px;border:1px solid #999}li{padding:4px}button{padding:8px 16px}</style>
+<style>body{font:15px system-ui;margin:24px;max-width:1500px}iframe{width:1280px;height:800px;border:1px solid #999}li{padding:4px}button{padding:8px 16px}.frame-wrap{max-width:100%;overflow:auto}textarea{width:100%;box-sizing:border-box;min-height:120px;font:13px monospace}</style>
 <h1>AcademIQ browser smoke tests</h1><p>Isolated synthetic preview. No production data or acceptance claims. The demo state resets; appearance preference is restored.</p>
-<button id="run">Run suite</button><p id="summary" role="status">Not run</p><ol id="results"></ol><iframe id="preview" title="Synthetic preview under test"></iframe>
+<button id="run">Run suite</button> <button id="copy" disabled>Copy report</button><p id="summary" role="status">Not run</p><label for="report">Portable test report</label><textarea id="report" readonly></textarea><ol id="results"></ol><div class="frame-wrap"><iframe id="preview" title="Synthetic preview under test"></iframe></div>
 <script>
 "use strict";
 const frame=document.querySelector("#preview"),summary=document.querySelector("#summary"),results=document.querySelector("#results"),run=document.querySelector("#run");
+const report=document.querySelector("#report"),copy=document.querySelector("#copy");
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(report.value);copy.textContent="Copied";}catch(e){report.focus();report.select();copy.textContent="Select and copy report";}};
 run.onclick=async function(){
-  run.disabled=true;results.replaceChildren();summary.textContent="Running";let passed=0,failed=0,oldTheme=null,themeRead=false;
+  run.disabled=true;copy.disabled=true;report.value="";results.replaceChildren();summary.textContent="Running";frame.style.width="1280px";let passed=0,failed=0,oldTheme=null,themeRead=false;
   try{oldTheme=localStorage.getItem("academiq-preview-theme");themeRead=true;}catch(e){}
   const check=(name,fn)=>{const li=document.createElement("li");try{if(!fn())throw Error("Expected condition not met");passed++;li.textContent="PASS: "+name;}catch(e){failed++;li.textContent="FAIL: "+name+" ("+e.message+")";}results.append(li);};
   try{
     await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error("Preview load timeout")),10000);frame.onload=()=>{clearTimeout(timer);resolve();};frame.src="index.html?qa="+Date.now();});
     const w=frame.contentWindow,d=w.document,store=w.AcademIQ.store,main=()=>d.querySelector("#main-content"),click=(s)=>{const e=d.querySelector(s);if(!e)throw Error("Missing control "+s);e.click();};
+    const errors=[];w.addEventListener("error",e=>errors.push(e.message||"Script error"));w.addEventListener("unhandledrejection",e=>errors.push(String(e.reason)));
+    const key=(k,extra={})=>d.dispatchEvent(new w.KeyboardEvent("keydown",{key:k,bubbles:true,...extra}));
+    const settle=()=>new Promise(resolve=>w.requestAnimationFrame(()=>w.requestAnimationFrame(resolve)));
     check("Today remaining count",()=>main().textContent.includes("2 study blocks remaining today"));
     check("Unknown date follow-up",()=>main().textContent.includes("Dates to confirm"));
     check("Submitted excluded",()=>!main().textContent.includes("Technical Memo: Method Critique"));
@@ -26,7 +31,7 @@ run.onclick=async function(){
     check("Personal target form saves without official mutation",()=>{click('[data-action="module-tab"][data-tab="assessments"]');const a=store.getState().data.assessments.find(a=>a.id==="asg-cs301-a2"),due=a.officialDue;click('[data-action="open-target-editor"][data-assessment-id="'+a.id+'"]');const form=d.querySelector("#personal-target-form");form.elements.date.value="2026-12-11";form.elements.time.value="15:00";form.requestSubmit();return a.personalTarget==="2026-12-11 15:00 SAST"&&a.officialDue===due;});
     check("Manual module and task form workflow",()=>{click('#primary-nav [data-view="modules"]');click('[data-action="open-module-editor"]');const form=d.querySelector("#manual-module-form");form.elements.code.value="QA101";form.elements.title.value="Synthetic module";form.requestSubmit();const id=store.getState().selectedModuleId;click('[data-action="open-task-editor"][data-task-id="new"]');const tf=d.querySelector("#task-editor-form");tf.elements.title.value="Synthetic task";tf.elements.hours.value="2";tf.requestSubmit();const t=store.getState().data.tasks.find(t=>t.moduleId===id);const ok=t&&t.state==="Unscheduled"&&t.estHours===2;store.resetDemo();return !!ok;});
     check("Period and manual assessment forms",()=>{click('#primary-nav [data-view="modules"]');click('[data-action="open-setup-editor"][data-kind="period"][data-id="new"]');let form=d.querySelector("#setup-editor-form");form.elements.label.value="QA flexible period";form.requestSubmit();const p=store.getState().data.periods.find(p=>p.label==="QA flexible period");click('[data-action="module-tab"][data-tab="assessments"]');click('[data-action="open-setup-editor"][data-kind="assessment"]');form=d.querySelector("#setup-editor-form");form.elements.title.value="QA assessment";form.elements.kind.value="Exam";form.requestSubmit();const ok=p&&store.getState().data.assessments.some(a=>a.title==="QA assessment"&&a.officialDue==="Unknown");store.resetDemo();return !!ok;});
-    check("Keyboard shortcut navigates",()=>{d.dispatchEvent(new w.KeyboardEvent("keydown",{key:"4",bubbles:true}));return store.getState().view==="changes";});
+    check("Keyboard shortcut navigates",()=>{main().focus();key("4");return store.getState().view==="changes"&&d.activeElement===main();});
     check("Conflict accept disabled",()=>d.querySelector('[data-item-id="ci-2"][data-decision="accept"]').disabled);
     check("Revision adds both objectives and preserves target",()=>{const before=store.getState().data.assessments.find(a=>a.id==="asg-cs301-a2").personalTarget;const cs=store.getState().data.changeSets.find(c=>c.items.some(i=>i.id==="ci-3"));click('[data-action="confirm-changeset"][data-cs-id="'+cs.id+'"]');const a=store.getState().data.assessments.find(a=>a.id==="asg-cs301-a2");return a.officialDue==="2026-12-14 17:00 SAST"&&a.personalTarget===before&&store.getState().data.curriculum["mod-cs301-2026"].filter(n=>n.parentId==="cur-cs-t6").length===2;});
     check("Planner cancellation preserves schedule",()=>{click('#primary-nav [data-view="calendar"]');const before=JSON.stringify(store.getState().data.sessions);click('[data-action="simulate-missed"]');click('[data-action="cancel-replan"]');return JSON.stringify(store.getState().data.sessions)===before;});
@@ -38,8 +43,22 @@ run.onclick=async function(){
     check("Appearance change",()=>{const el=d.querySelector("#appearance");el.value="dark";el.dispatchEvent(new w.Event("change",{bubbles:true}));return d.documentElement.dataset.theme==="dark";});
     check("Stress data all five views",()=>{click('#btn-dataset-stress');return ["overview","modules","calendar","changes","explorer"].every(view=>{click('#primary-nav [data-view="'+view+'"]');return main().children.length>0;});});
     check("Stress allocation totals are truthful",()=>{click('#primary-nav [data-view="calendar"]');return main().textContent.includes("15.5h planned / 12.0h available")&&main().textContent.includes("3.5h above weekly capacity");});
-    check("Command palette opens and closes",()=>{d.dispatchEvent(new w.KeyboardEvent("keydown",{key:"k",ctrlKey:true,bubbles:true}));const dialog=d.querySelector("#palette-dialog");const open=dialog.open;dialog.close();return open&&!dialog.open;});
+    check("Command palette search keyboard navigation",()=>{main().focus();key("k",{ctrlKey:true});const dialog=d.querySelector("#palette-dialog"),input=d.querySelector("#palette-search-input");if(!dialog.open||!input.getAttribute("aria-label"))return false;input.value="Go to Modules";input.dispatchEvent(new w.Event("input",{bubbles:true}));key("Enter");return !dialog.open&&store.getState().view==="modules"&&d.activeElement===main();});
+    check("Provenance modal blocks global navigation and palette",()=>{click('[data-action="module-tab"][data-tab="assessments"]');click('[data-action="open-provenance"]');const dialog=d.querySelector("#provenance-dialog"),view=store.getState().view;key("3");key("k",{ctrlKey:true});const ok=dialog.open&&store.getState().view===view&&!d.querySelector("#palette-dialog").open;dialog.close();return ok;});
+    check("Input digits do not activate navigation",()=>{click('[data-action="open-module-editor"]');const input=d.querySelector("#manual-module-form input[name=code]");input.focus();key("3");const ok=store.getState().view==="modules"&&d.activeElement===input;click('[data-action="cancel-workspace-editor"]');return ok;});
+    check("Active module section exposes pressed state",()=>{click('[data-action="module-tab"][data-tab="sources"]');return d.querySelector('[data-action="module-tab"][data-tab="sources"]').getAttribute("aria-pressed")==="true";});
+    check("Desktop viewport width",()=>w.innerWidth===1280);
+    const views=["overview","modules","calendar","changes","explorer"];
+    for(const view of views){check("Desktop "+view+" fits viewport",()=>{click('#primary-nav [data-view="'+view+'"]');return d.documentElement.scrollWidth<=w.innerWidth+2;});}
+    frame.style.width="390px";await settle();
+    check("Narrow viewport width",()=>w.innerWidth===390);
+    check("Closed mobile navigation is not focusable",()=>{const nav=d.querySelector("#sidebar");return w.getComputedStyle(nav).visibility==="hidden";});
+    check("Mobile navigation opens and Escape restores focus",()=>{click('[data-action="toggle-sidebar"]');const nav=d.querySelector("#sidebar"),btn=d.querySelector(".mobile-nav-btn");const ok=nav.classList.contains("is-open")&&nav.contains(d.activeElement);key("Escape");return ok&&!nav.classList.contains("is-open")&&d.activeElement===btn;});
+    for(const view of views){check("Narrow "+view+" fits viewport",()=>{store.setView(view);return d.documentElement.scrollWidth<=w.innerWidth+2;});}
+    check("No observed script errors during interactions",()=>errors.length===0);
   }catch(e){check("Suite initialization",()=>{throw e;});}
-  finally{frame.src="about:blank";if(themeRead){try{if(oldTheme===null)localStorage.removeItem("academiq-preview-theme");else localStorage.setItem("academiq-preview-theme",oldTheme);}catch(e){}}run.disabled=false;summary.textContent=passed+" passed, "+failed+" failed";}
+  finally{frame.src="about:blank";if(themeRead){try{if(oldTheme===null)localStorage.removeItem("academiq-preview-theme");else localStorage.setItem("academiq-preview-theme",oldTheme);}catch(e){}}run.disabled=false;summary.textContent=passed+" passed, "+failed+" failed";report.value=["AcademIQ browser QA | EV-0024","Browser: "+navigator.userAgent,summary.textContent,...Array.from(results.children,li=>li.textContent)].join("\n");copy.disabled=false;}
+
 };
+if(new URLSearchParams(location.search).get("run")==="1")run.click();
 </script></html>

@@ -23,3 +23,5 @@ Modules now includes linked source revisions and a session-only candidate review
 Manual module creation and task management are available in Modules. Use example values only; tasks and modules reset with the preview. Task changes do not submit assessments or move official dates. See EV-0022.
 
 Flexible periods, module editing, guarded archive/restore, and manual assessments are available in Modules. Inputs use synthetic example values only, and changes reset with the preview. See EV-0023.
+
+A4 closure: run the consolidated browser suite at `http://127.0.0.1:4174/qa.html?run=1` after safely updating the designated clone. Copy the report; all sample data runs in a separate iframe. Checks include keyboard and 1280/390px viewport behavior. Browser evidence and owner adoption are required before requesting A5. See EV-0024.

@@ -80,6 +80,8 @@
     document.getElementById("topbar-title").textContent = VIEW_TITLES[state.view] || "AcademIQ";
     document.getElementById("btn-dataset-standard").classList.toggle("is-active", state.datasetMode === "standard");
     document.getElementById("btn-dataset-stress").classList.toggle("is-active", state.datasetMode === "stress");
+    document.getElementById("btn-dataset-standard").setAttribute("aria-pressed",String(state.datasetMode==="standard"));
+    document.getElementById("btn-dataset-stress").setAttribute("aria-pressed",String(state.datasetMode==="stress"));
 
     document.getElementById("appearance").value = state.themePreference;
   }
@@ -100,10 +102,12 @@
     if(board) board.scrollLeft = oldLeft;
     if(attrs.length) {
       var next = Array.from(document.querySelectorAll("[data-action]")).find(function(el){return attrs.every(function(pair){return el.getAttribute(pair[0])===pair[1];});});
-      if(next) next.focus({preventScroll:true});
+      if(next&&!next.disabled&&next.getClientRects().length) next.focus({preventScroll:true});
+      else if(focused&&!focused.isConnected) focusWorkspace();
     }
   }
 
+  function focusWorkspace(){document.getElementById("main-content").focus({preventScroll:true});}
   function openProvenanceDialog(sourceId, anchorId) {
     var state = window.AcademIQ.store.getState();
     var ui = window.AcademIQ.ui;
@@ -195,6 +199,8 @@
 
     var container = document.getElementById("palette-results");
     if (!container) return;
+    var status=document.getElementById("palette-status");
+    if(status) status.textContent=paletteItems.length?paletteItems.length+" commands. Selected: "+paletteItems[paletteHighlightIndex].label:"No matching commands.";
     if (paletteItems.length === 0) {
       container.innerHTML = '<div style="padding:14px;font-size:0.8125rem;color:var(--ink-muted);">No matching commands.</div>';
       return;
@@ -215,10 +221,10 @@
     body.innerHTML =
       '<div class="palette-input-row">' +
         ui.icon("search") +
-        '<input type="text" class="palette-input" id="palette-search-input" placeholder="Jump to view, module, or action…" autocomplete="off" />' +
+        '<input type="text" class="palette-input" id="palette-search-input" aria-label="Search commands" aria-controls="palette-results" placeholder="Jump to view, module, or action…" autocomplete="off" />' +
         '<kbd>Esc</kbd>' +
       '</div>' +
-      '<div class="palette-results" id="palette-results"></div>';
+      '<div id="palette-status" class="qa-visually-hidden" role="status" aria-live="polite"></div><div class="palette-results" id="palette-results"></div>';
 
     paletteHighlightIndex = 0;
     renderPaletteList("");
@@ -259,10 +265,10 @@
       var action = target.getAttribute("data-action");
       if (action === "nav-view") {
         store.setView(target.getAttribute("data-view"));
-        closeMobileSidebar();
+        closeMobileSidebar();focusWorkspace();
       } else if (action === "select-module") {
         store.selectModule(target.getAttribute("data-module-id"));
-        closeMobileSidebar();
+        closeMobileSidebar();focusWorkspace();
       } else if (action === "module-tab") {
         store.setModuleTab(target.getAttribute("data-tab"));
       } else if (action === "toggle-theme") {
@@ -291,7 +297,7 @@
         store.openTaskEditor(target.getAttribute("data-task-id"));
         var title=document.querySelector("#task-editor-form input[name=title]");if(title)title.focus();
       } else if (action === "cancel-workspace-editor") {
-        store.cancelWorkspaceEditor();
+        store.cancelWorkspaceEditor();focusWorkspace();
       } else if (action === "task-state") {
         showToast(store.changeTaskState(target.getAttribute("data-task-id"),target.getAttribute("data-transition")));
       } else if (action === "open-target-editor") {
@@ -299,7 +305,7 @@
         var field=document.querySelector("#personal-target-form input[name=date]");
         if(field)field.focus();
       } else if (action === "close-target-editor") {
-        store.closeTargetEditor();
+        store.closeTargetEditor();focusWorkspace();
       } else if (action === "extract-status") {
         showToast(store.updateExtractionStatus(target.getAttribute("data-ext-id"), target.getAttribute("data-status")));
       } else if (action === "simulate-missed") {
@@ -339,11 +345,14 @@
         if (paletteItems[idx]) {
           closeDialogs();
           paletteItems[idx].run();
+          closeMobileSidebar();focusWorkspace();
         }
       } else if (action === "toggle-sidebar") {
         var sb = document.getElementById("sidebar");
         var isOpen = sb.classList.toggle("is-open");
         target.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        if(isOpen){var first=sb.querySelector(".nav-item.is-active")||sb.querySelector(".nav-item");if(first)first.focus();}
+        else target.focus();
       }
     });
 
@@ -359,6 +368,7 @@
       }else if(form.id==="manual-module-form")showToast(store.createManualModule(form.elements.code.value,form.elements.title.value,form.elements.period.value));
       else if(form.id==="task-editor-form")showToast(store.saveTask(form.getAttribute("data-task-id"),form.elements.title.value,form.elements.hours.value,form.elements.priority.value,form.elements.assessment.value));
       else showToast(store.savePersonalTarget(form.getAttribute("data-assessment-id"),form.elements.date.value,form.elements.time.value));
+      if(!form.isConnected)focusWorkspace();
     });
     document.addEventListener("change", function(e) {
       if (e.target && e.target.id === "appearance") store.setTheme(e.target.value);
@@ -372,6 +382,9 @@
 
     document.addEventListener("keydown", function (e) {
       var paletteDlg = document.getElementById("palette-dialog");
+      var provenanceDlg=document.getElementById("provenance-dialog");
+      // Native modal focus and Escape must never be bypassed by global commands.
+      if(provenanceDlg&&provenanceDlg.open)return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         if (paletteDlg.open) {
@@ -383,6 +396,7 @@
       }
 
       if (paletteDlg && paletteDlg.open) {
+        if(document.activeElement!==document.getElementById("palette-search-input"))return;
         if (e.key === "ArrowDown") {
           e.preventDefault();
           if (paletteItems.length) {
@@ -400,20 +414,25 @@
           if (paletteItems[paletteHighlightIndex]) {
             paletteDlg.close();
             paletteItems[paletteHighlightIndex].run();
+            closeMobileSidebar();focusWorkspace();
           }
         }
         return;
       }
 
+      var sidebar=document.getElementById("sidebar");
+      if(e.key==="Escape"&&sidebar.classList.contains("is-open")){
+        closeMobileSidebar();document.querySelector(".mobile-nav-btn").focus();return;
+      }
       var activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
-      if (activeTag === "input" || activeTag === "textarea" || activeTag === "select") return;
+      if (activeTag === "input" || activeTag === "textarea" || activeTag === "select" || (document.activeElement&&document.activeElement.isContentEditable)) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
 
       var matched = NAV_ITEMS.find(function (n) { return n.shortcut === e.key; });
       if (matched) {
         e.preventDefault();
         store.setView(matched.id);
-        closeMobileSidebar();
+        closeMobileSidebar();focusWorkspace();
       }
     });
   }
