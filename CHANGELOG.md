@@ -31,3 +31,7 @@ Accepted A1 baseline for progression. Compared platform/notification, document/A
 ## 2026-12-09 | A2.2 bounded feasibility experiments
 
 Executed synthetic structured-extraction, revision and scheduling comparisons; retained narrative extraction miss and two greedy scheduling counterexamples. Published research-only reproduction source, observed JSON and unexecuted A2.3 target-device plan. No stack or product acceptance change.
+
+## 2026-12-09 | A2.3 partial hardware feasibility
+
+Recorded generalized reference device class and candidate local model sizes/resource implications. No raw inventory screenshots or paths published. Runtime, native reminder and model measurements pending.

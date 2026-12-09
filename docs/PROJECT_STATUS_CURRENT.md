@@ -23,3 +23,7 @@ Foundation: 0/4 formally accepted. Product: 0/12 adopted check families passed; 
 ## A2.2 evidence
 
 [Research-only report](research/A2_2_DOCUMENT_AND_SCHEDULING_PROBES_2026-12-09.md) and [observed results](../research/feasibility/a2_2_observed_results.json). Guarded synthetic extraction 9/10 exact expected records, no false-positive record on this fixture; one narrative date missed. Revision logic 6/6. Both scheduling outputs valid on seven fixtures; greedy suboptimal on two. No product tests or acceptance. [A2.3 plan](research/A2_3_TARGET_DEVICE_EVALUATION_PLAN.md) not executed on target device.
+
+## A2.3 partial evidence
+
+[Reference hardware class and candidate AI shortlist](research/A2_3_RESOURCE_PROFILE_AND_AI_SHORTLIST_2026-12-09.md) recorded from owner-supplied read-only inventory, generalized for public custody. Native notifications, actual model performance and existing runtime discovery remain unverified. No acceptance change.

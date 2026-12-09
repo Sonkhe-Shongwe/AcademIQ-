@@ -73,3 +73,8 @@
 - [Observed results](../research/feasibility/a2_2_observed_results.json)
 - [Target-device evaluation plan](research/A2_3_TARGET_DEVICE_EVALUATION_PLAN.md)
 - [Evidence receipt](evidence/2026-12-09-A2-2-probes.md)
+
+## A2.3 resource profile
+
+- [Reference device class and local AI shortlist](research/A2_3_RESOURCE_PROFILE_AND_AI_SHORTLIST_2026-12-09.md)
+- [Profile receipt](evidence/2026-12-09-A2-3-profile.md)

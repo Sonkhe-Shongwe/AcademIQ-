@@ -1,10 +1,10 @@
 # A2.3 | Target-device and notification/AI evaluation plan
 
-Status: proposed runbook, not executed. No installation, download, system configuration change, remote inference, paid service or application development authorized here. Initial Windows-first candidate is not adopted. Target-device evidence cannot be substituted by ChatGPT Linux or JavaScript research results.
+Status: read-only hardware inventory supplied; runtime/notification/model experiments not executed. See [generalized profile and shortlist](A2_3_RESOURCE_PROFILE_AND_AI_SHORTLIST_2026-12-09.md). No installation, download, system configuration change, remote inference, paid service or application development authorized here. Initial Windows-first candidate is not adopted. Target-device evidence cannot be substituted by ChatGPT Linux or JavaScript research results.
 
 ## 1. Read-only owner-local profile
 
-Run in ordinary Windows PowerShell (no administrator required for typical systems), then review/redact output before sharing privately. Do not include host name, serial numbers, user names, full file paths or credentials. Store only non-identifying hardware classes/aggregate measurements in public receipts if cleared. Commands not yet executed on owner machine.
+Run in ordinary Windows PowerShell (no administrator required for typical systems), then review/redact output before sharing privately. Do not include host name, serial numbers, user names, full file paths or credentials. Store only non-identifying hardware classes/aggregate measurements in public receipts if cleared. Hardware inventory command outputs supplied by owner; original outputs retained outside public repository. Runtime inventory and available-memory measurement still pending.
 
 ```powershell
 Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors

@@ -28,3 +28,7 @@ Research deliverables documented and ready for owner review. The proposal separa
 ## A2.2 synthetic feasibility
 
 [Probe report](A2_2_DOCUMENT_AND_SCHEDULING_PROBES_2026-12-09.md) compares guarded extraction, revision review and tiny scheduling alternatives. Retain missed narrative date and greedy counterexamples. [A2.3 device plan](A2_3_TARGET_DEVICE_EVALUATION_PLAN.md) unexecuted; actual Windows/native notification/local model evidence outstanding. No external source additions or product acceptance.
+
+## A2.3 reference device profile
+
+[Generalized hardware class and AI shortlist](A2_3_RESOURCE_PROFILE_AND_AI_SHORTLIST_2026-12-09.md) records owner-supplied inventory and five public source groups. Actual runtime discovery, available RAM, native notification and local inference tests remain unexecuted. No stack decision or acceptance change.
