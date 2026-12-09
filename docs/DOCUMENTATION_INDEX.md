@@ -1,0 +1,31 @@
+# AcademIQ | Documentation index
+
+[AGENTS](../AGENTS.md) → [state](../CONTINUATION_STATE.json) → active task.read. This is discovery, not authority. The master spec owns requirements; phase policy owns scope; roadmap owns proposed sequence; scorecard owns earned acceptance; protocol owns recovery; live state owns routing. Avoid duplicating live status.
+
+- [MASTER_SPECIFICATION.md](MASTER_SPECIFICATION.md)
+- [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md)
+- [PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md)
+- [PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md](PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md)
+- [PROJECT_STATUS_CURRENT.md](PROJECT_STATUS_CURRENT.md)
+- [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md)
+- [ARCHITECTURE.md](ARCHITECTURE.md)
+- [ENGINEERING_DECISIONS_CURRENT.md](ENGINEERING_DECISIONS_CURRENT.md)
+- [SECURITY_PRIVACY_AND_DATA_CUSTODY.md](SECURITY_PRIVACY_AND_DATA_CUSTODY.md)
+- [VALIDATION_STRATEGY.md](VALIDATION_STRATEGY.md)
+- [RISK_REGISTER.md](RISK_REGISTER.md)
+- [research/RESEARCH_REGISTER.md](research/RESEARCH_REGISTER.md)
+- [design/DESIGN_BRIEF.md](design/DESIGN_BRIEF.md)
+- [continuation/PROTOCOL.md](continuation/PROTOCOL.md)
+- [continuation/COLLABORATION.md](continuation/COLLABORATION.md)
+- [continuation/HANDOVER_TEMPLATE.md](continuation/HANDOVER_TEMPLATE.md)
+- [continuation/OPERATION_TEMPLATE.md](continuation/OPERATION_TEMPLATE.md)
+- [SESSION_HANDOFF_CURRENT.md](SESSION_HANDOFF_CURRENT.md)
+- [TAB_MIGRATION_HANDOFF_CURRENT.md](TAB_MIGRATION_HANDOFF_CURRENT.md)
+- [ACTIVE_WORK_JOURNAL.md](ACTIVE_WORK_JOURNAL.md)
+- [evidence/README.md](evidence/README.md)
+- [evidence/2026-12-09-foundation.md](evidence/2026-12-09-foundation.md)
+- [continuation/README.md](continuation/README.md)
+- [continuation/state.schema.json](continuation/state.schema.json)
+- [continuation/validate_state.py](continuation/validate_state.py)
+
+[Changelog](../CHANGELOG.md) records history. Keep references pinned to exact historical revisions when needed.

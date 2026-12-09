@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AcademIQ independent PilotODIN-inspired continuation schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "schema_family",
+    "repository",
+    "checkpoint",
+    "product",
+    "phase",
+    "task",
+    "operation",
+    "authority",
+    "pending_runs",
+    "pending_operations",
+    "unpublished_custody",
+    "context",
+    "remaining_risks",
+    "framework"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "schema_family": {
+      "const": "academiq-pilotodin-continuation"
+    },
+    "repository": {
+      "type": "object",
+      "required": [
+        "name",
+        "branch",
+        "visibility",
+        "github_repository_id"
+      ]
+    },
+    "checkpoint": {
+      "type": "object",
+      "required": [
+        "operation_id",
+        "parent_sha",
+        "previous_snapshot_sha",
+        "state",
+        "scope",
+        "receipt"
+      ]
+    },
+    "product": {
+      "type": "object",
+      "required": [
+        "sha",
+        "scope",
+        "verification"
+      ]
+    },
+    "phase": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "status",
+        "acceptance"
+      ]
+    },
+    "task": {
+      "type": "object",
+      "required": [
+        "id",
+        "status",
+        "scope",
+        "blocker",
+        "next_action_kind",
+        "next_action",
+        "read"
+      ]
+    },
+    "operation": {
+      "type": "object",
+      "required": [
+        "state",
+        "id",
+        "expected_head",
+        "scope",
+        "recovery"
+      ]
+    },
+    "authority": {
+      "type": "object",
+      "required": [
+        "active_scope",
+        "restricted_active",
+        "consumed",
+        "forbidden",
+        "hold"
+      ]
+    },
+    "pending_runs": {
+      "type": "array"
+    },
+    "pending_operations": {
+      "type": "array"
+    },
+    "unpublished_custody": {
+      "type": "object",
+      "required": [
+        "owner_local_state",
+        "known_unpublished_count",
+        "notes"
+      ]
+    },
+    "context": {
+      "type": "object",
+      "required": [
+        "phase_accountability",
+        "protocol",
+        "index",
+        "specification",
+        "roadmap",
+        "scorecard",
+        "decisions",
+        "evidence",
+        "reference"
+      ]
+    },
+    "remaining_risks": {
+      "type": "array"
+    },
+    "framework": {
+      "type": "object",
+      "required": [
+        "name",
+        "reference_version",
+        "integration",
+        "compatibility"
+      ]
+    }
+  }
+}

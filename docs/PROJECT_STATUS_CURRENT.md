@@ -1,0 +1,14 @@
+# AcademIQ | Current status and scorecard
+
+9 December 2026: documentation foundation prepared. [Live state](../CONTINUATION_STATE.json) owns next action and authority. This scorecard owns earned acceptance.
+
+| Check | Scope | Status |
+| --- | --- | --- |
+| F-01 | Repository identity and governance skeleton | Awaiting independent/owner acceptance |
+| F-02 | Startup, recovery and checkpoint contract | Awaiting independent/owner acceptance |
+| F-03 | Privacy and isolation design | Awaiting independent/owner acceptance |
+| F-04 | Continuation validator and migration readiness | Validator authored; runtime verification pending |
+
+Foundation: 0/4 formally accepted. Product source: not started. Product acceptance denominator not yet adopted. A0 proposed; A1–A7 not started. No application test, AI runtime, academic extraction or release credit. No overall completion percentage.
+
+See [foundation receipt](evidence/2026-12-09-foundation.md), [criteria](ACCEPTANCE_CRITERIA.md), [roadmap](DEVELOPMENT_ROADMAP.md).
