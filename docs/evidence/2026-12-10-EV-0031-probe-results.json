@@ -1,0 +1,103 @@
+{
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "pypdf": "5.9.0",
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "sourceSha256": "7148b5890f732a899e76d2e43a37505148586796d2f4ca3068ead010cfa136c7",
+  "pdfSha256": "f93aee3f28e28d78210005e166322c24fd1c445a41b10d050a29c7eb136c6b36",
+  "results": [
+    {
+      "name": "multiple period memberships",
+      "passed": true
+    },
+    {
+      "name": "cross programme membership refused",
+      "passed": true
+    },
+    {
+      "name": "duplicate home refused",
+      "passed": true
+    },
+    {
+      "name": "cross module assessment refused",
+      "passed": true
+    },
+    {
+      "name": "nullable composite bypass refused",
+      "passed": true
+    },
+    {
+      "name": "invalid weight refused",
+      "passed": true
+    },
+    {
+      "name": "transaction rollback",
+      "passed": true
+    },
+    {
+      "name": "atomic revision and receipt",
+      "passed": true
+    },
+    {
+      "name": "same key replay",
+      "passed": true
+    },
+    {
+      "name": "different digest refused",
+      "passed": true
+    },
+    {
+      "name": "stale version refused",
+      "passed": true
+    },
+    {
+      "name": "restart preserves committed revision and history",
+      "passed": true
+    },
+    {
+      "name": "SQLite backup integrity and history",
+      "passed": true
+    },
+    {
+      "name": "1 tasks demand 90: exact capacity and independent occupancy",
+      "passed": true
+    },
+    {
+      "name": "1 tasks demand 120: exact capacity and independent occupancy",
+      "passed": true
+    },
+    {
+      "name": "5 tasks demand 90: exact capacity and independent occupancy",
+      "passed": true
+    },
+    {
+      "name": "5 tasks demand 120: exact capacity and independent occupancy",
+      "passed": true
+    },
+    {
+      "name": "10 tasks demand 90: exact capacity and independent occupancy",
+      "passed": true
+    },
+    {
+      "name": "10 tasks demand 120: exact capacity and independent occupancy",
+      "passed": true
+    },
+    {
+      "name": "PDF exact labeled fields and page anchor",
+      "passed": true
+    },
+    {
+      "name": "narrative text located but not promoted as labeled fact",
+      "passed": true
+    },
+    {
+      "name": "untrusted text remains text",
+      "passed": true
+    }
+  ],
+  "passed": 22,
+  "failed": 0
+}

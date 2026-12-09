@@ -115,3 +115,7 @@ Eight gate decision paths, 37 proposed experiment groups, reference profile/reso
 ## 2026-12-10 | A5 B4 documentary readiness
 
 62 proposed closed request schemas, 33 synthetic fixture scenario groups, acceptance trace and bounded feasibility/readiness route. 22/22 design/shape checks. No product implementation, gate closure or A6 authority. See EV-0030.
+
+## 2026-12-10 | Isolated A2/A5 feasibility experiments
+
+Owner granted bounded synthetic experiments; ADR-022 adopted; optional AI initially disabled. Reduced portable SQLite, allocation and PDF checks 22/22; no full gate closure or production authority. See EV-0031.

@@ -150,3 +150,7 @@
 - [A5 B4 acceptance fixture specifications](implementation/A5_ACCEPTANCE_FIXTURES.json)
 - [A5 B4 readiness review](implementation/A5_READINESS_REVIEW.md)
 - [EV-0030 B4 evidence](evidence/2026-12-10-A5-B4-readiness.md)
+
+- [EV-0031 isolated feasibility grant and portable probes](evidence/2026-12-10-A2-A5-portable-probes.md)
+- [EV-0031 probe results](evidence/2026-12-10-EV-0031-probe-results.json)
+- [EV-0031 exact probe source](../research/probes/ev0031_portable_probe.py)

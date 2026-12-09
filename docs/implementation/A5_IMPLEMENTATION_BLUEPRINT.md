@@ -71,3 +71,7 @@ Current preview visual identity and primary navigation adopted by owner; design 
 ## B4 readiness review
 
 [Request schemas](A5_REQUEST_SCHEMAS.json), [fixture register](A5_ACCEPTANCE_FIXTURES.json), [readiness review](A5_READINESS_REVIEW.md). All documentary workstreams drafted; 62 payload schemas, 33 proposed fixture groups. Formal A5 acceptance and A6 authority pending; gate experiments not executed. EV-0030. Next bounded feasibility authority and evidence, not further routine design.
+
+## Authorized feasibility execution
+
+ADR-022 adopted and ADR-023 grants isolated A2/A5 synthetic probes using existing permitted runtimes. Initial optional AI disabled pending evidence. EV-0031 22/22 reduced portable assertions; all full gate cases remain incomplete. A6 held. Next exact catalog/storage, schedule validator and gold corpus expansion; no further routine blueprint expansion.

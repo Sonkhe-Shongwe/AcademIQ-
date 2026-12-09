@@ -631,5 +631,27 @@
     "All hard invariants retain existing adopted AC scope; thresholds are candidates until measured and reviewed.",
     "No installation, native settings change, reboot, provider call, real document, paid service or production code under present A5 authority.",
     "Group owner-local runs by necessary device-specific evidence; no repeat generic device inventory."
-  ]
+  ],
+  "partialEvidence": [
+    {
+      "ref": "docs/evidence/2026-12-10-A2-A5-portable-probes.md",
+      "caseIds": [
+        "TG05-E01",
+        "TG05-E02",
+        "TG05-E04",
+        "TG04-E01",
+        "TG04-E02",
+        "TG03-E02",
+        "TG03-E04"
+      ],
+      "scope": "Reduced portable assertions only; full case requirements incomplete",
+      "passed": 22,
+      "failed": 0
+    }
+  ],
+  "ownerDisposition": {
+    "authority": "ADR-023 isolated A2/A5 synthetic experiments",
+    "governance": "ADR-022 adopted; runtime optional for connector unless dependency; gate open",
+    "ai": "Disabled initially pending evidence; TG06 open"
+  }
 }

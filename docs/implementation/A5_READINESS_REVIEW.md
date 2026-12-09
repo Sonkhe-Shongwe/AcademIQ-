@@ -37,3 +37,7 @@ A5 planning is draft-complete (4/4), but formal acceptance is blocked by eight u
 ## 4. Release and rollback requirements
 
 Pin source, toolchain, dependency versions, installer hashes, notices/rights and independently accepted AC/F/TG evidence. Clean install/upgrade/remove on agreed target, verified backup and safe restoration, test interruption, preserve user data and reminder identity. Separate approval for release/distribution. Rollback is a recoverable documented prior-good version/store procedure with verified pre-migration snapshot, no destructive downgrade, no force push/history rewrite. Unknown receipt requires reconciliation before retry. Do not claim security certification, encryption, native delivery or platform coverage without evidence. Maintain exact source/evidence and owner-local custody unknown. R0. No further speculative blueprint expansion; next consequential input is bounded feasibility authority and disposition, then actual evidence.
+
+## Owner disposition and execution update
+
+ADR-022 adopted; ADR-023 grants bounded isolated A2/A5 probes, initial optional AI disabled. EV-0031 records 22/22 partial portable results. No gate/production acceptance; evidence route now active. Earlier authorization requests above historical.
