@@ -23,3 +23,5 @@ EV-0010: [A2.3 reference profile](2026-12-09-A2-3-profile.md). Hardware inventor
 EV-0011: [A2.3 memory constraint](2026-12-09-A2-3-memory-constraint.md). Owner-reported planning profile; no new benchmark or product acceptance.
 
 EV-0012: [A2.4 synthesis](2026-12-09-A2-4-consolidation.md). Provisional technical recommendation; runtime feasibility incomplete, no product credit.
+
+EV-0013: [A3 architecture proposal](2026-12-09-A3-architecture.md). Conditional A2 planning baseline and proposed architecture; no product credit.

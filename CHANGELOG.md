@@ -43,3 +43,7 @@ Reuse established low-headroom profile, prioritize lightweight core and bounded 
 ## 2026-12-09 | A2.4 consolidated technical recommendation
 
 Prepared provisional Windows local-first stack, resource targets, process boundaries and eight outstanding validation gate families. No adopted stack, new executable test, product implementation or phase advance; owner review pending.
+
+## 2026-12-09 | A3 architecture proposal
+
+Conditional A2 planning baseline accepted, runtime debt retained. Prepared domain model, scoped application/worker/provider contracts, consistency/recovery, threat model and AC/TG traceability. No code, physical schema, runtime validation, adopted technology versions or acceptance change. A3 owner review pending.

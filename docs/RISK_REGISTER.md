@@ -17,3 +17,7 @@ All risks open; not measured findings. Maintain owner, mitigation, evidence, res
 ## A2.4 residual feasibility risks
 
 R-03 remains open: constrained memory; candidate budgets and worker admission gate unmeasured. R-04 remains open: greedy counterexamples, no production solver benchmark. R-01/R-05: synthetic parser misses and source trust; no held-out corpus or security validation. R-02/R-09: rights, dependency/model licences, no external transfer or release approval. R-06/R-07: framework compatibility and local state unverified. Additional proposed risk R-10: native closed-app reminders unavailable or unreliable on selected shell; mitigate with target-installed schedule/cancel/reconciliation tests, keep visible in-app fallback and do not claim delivery. Additional proposed risk R-11: database/files/native scheduler consistency across interruption; mitigate with durable intents and recovery tests. All remain open. [A2.4 gates](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md#5-runtime-gates-and-validation-handoff).
+
+## A3 proposed controls
+
+[Threat model](architecture/THREAT_MODEL.md) and [consistency/recovery](architecture/CONSISTENCY_AND_RECOVERY.md) refine responses to R-01–R-11; all remain open. Actual worker isolation, native reminder reconciliation, file/database consistency, provider policy and dependency selection need verification. No risk closure or security certification.

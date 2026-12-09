@@ -8,12 +8,12 @@
     "github_repository_id": "1489848071"
   },
   "checkpoint": {
-    "operation_id": "AQ-A2-4-CONSOLIDATION-20261209",
-    "parent_sha": "b947fc27831ffe3ab77e7e82d11d41afc5672020",
-    "previous_snapshot_sha": "b947fc27831ffe3ab77e7e82d11d41afc5672020",
+    "operation_id": "AQ-A3-ARCHITECTURE-20261209",
+    "parent_sha": "38e458b5e9a76f4960ca9c4bf00d59e5dadced40",
+    "previous_snapshot_sha": "38e458b5e9a76f4960ca9c4bf00d59e5dadced40",
     "state": "RECONCILED",
-    "scope": "A2 documentary feasibility recommendation prepared; runtime gates open; owner review and A3 authorization pending",
-    "receipt": "docs/evidence/2026-12-09-A2-4-consolidation.md"
+    "scope": "Conditional A2 planning baseline and A3 architecture proposal; A2 runtime gates open; no product credit",
+    "receipt": "docs/evidence/2026-12-09-A3-architecture.md"
   },
   "product": {
     "sha": null,
@@ -21,8 +21,8 @@
     "verification": []
   },
   "phase": {
-    "id": "A2",
-    "name": "Technical feasibility",
+    "id": "A3",
+    "name": "System architecture",
     "status": "IN_PROGRESS",
     "acceptance": {
       "foundation_passed": 0,
@@ -32,17 +32,20 @@
     }
   },
   "task": {
-    "id": "A2.4-REVIEW",
+    "id": "A3.4-REVIEW",
     "status": "BLOCKED",
-    "scope": "Owner review of provisional technical planning baseline and explicit conditional A3 architecture-design authorization; retain runtime gates",
-    "blocker": "Target native reminders, packaged resource use, held-out extraction/solver/AI, integrated recovery, licensing and EOS readiness outstanding. A2 documentary synthesis ready; no verified feasibility closure or A3 authority.",
+    "scope": "Owner review of A3 logical architecture and explicit A4 design-only authority; keep technical gates open",
+    "blocker": "Architecture proposal not adopted. TG01–08 remain open; native reminder, target resource, recovery, provider and Engineering-OS readiness outstanding. No product implementation.",
     "next_action_kind": "OWNER_SCOPE_CONFIRMATION",
-    "next_action": "Review provisional stack, resource targets and outstanding validation gates. If satisfied authorize A3 architecture design only with conditional planning baseline; retain A2 runtime validation debt and no implementation authority. No unconditional feasibility acceptance.",
+    "next_action": "Review A3 design package and if satisfied adopt provisional logical architecture and authorize A4 UI/UX design only. Retain A2 runtime debt and all acceptance requirements; no application code or installation authority.",
     "read": [
-      "docs/research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md",
-      "docs/evidence/2026-12-09-A2-4-consolidation.md",
       "docs/ARCHITECTURE.md",
-      "docs/MASTER_SPECIFICATION.md",
+      "docs/architecture/DOMAIN_MODEL.md",
+      "docs/architecture/APPLICATION_CONTRACTS.md",
+      "docs/architecture/CONSISTENCY_AND_RECOVERY.md",
+      "docs/architecture/THREAT_MODEL.md",
+      "docs/architecture/VALIDATION_MATRIX.md",
+      "docs/evidence/2026-12-09-A3-architecture.md",
       "docs/ACCEPTANCE_CRITERIA.md",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md",
       "docs/SECURITY_PRIVACY_AND_DATA_CUSTODY.md"
@@ -56,7 +59,7 @@
     "recovery": null
   },
   "authority": {
-    "active_scope": "A2 feasibility research, bounded synthetic research-only probes and public-safe documentary checkpoints; no A3 advance or application implementation",
+    "active_scope": "A3 architecture design and public-safe documentary checkpoints only; no A4 or application implementation; A2 runtime debt remains open",
     "restricted_active": [],
     "consumed": [
       {
@@ -76,6 +79,12 @@
         "scope": "A1 baseline accepted for progression; AC-01–AC-12 check families adopted, detailed thresholds pending",
         "source": "Owner continuation following A1 review recommendation 2026-12-09",
         "status": "CONSUMED"
+      },
+      {
+        "id": "AQ-A2-PLANNING-20261209",
+        "scope": "Conditional A2 documentary baseline accepted for architecture planning only; TG01–08 remain open",
+        "source": "Owner continuation following A2.4 review recommendation 2026-12-09",
+        "status": "CONSUMED"
       }
     ],
     "forbidden": [
@@ -88,7 +97,7 @@
     ],
     "hold": {
       "active": false,
-      "scope": "A2 permitted; A3 onward, product implementation, paid services, global installation and release prohibited absent separate authority"
+      "scope": "A3 permitted; A4 onward, application implementation, paid services, global installation and release prohibited absent separate authority"
     }
   },
   "pending_runs": [],

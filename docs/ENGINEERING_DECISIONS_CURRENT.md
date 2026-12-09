@@ -32,3 +32,9 @@ ADR-014: See [A2 initial feasibility](research/A2_INITIAL_FEASIBILITY_2026-12-09
 ## Proposed technical decision (not adopted)
 
 ADR-015 (PROPOSED, 2026-12-09): Local-first Windows desktop with Tauri/Rust, React/TypeScript/Vite, SQLite and on-demand Python worker; native notification scheduling and bounded constraint optimization require target evidence. Provider-neutral optional AI, no mandatory cloud or persistent model. See [A2.4](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md). Owner review and runtime gates pending; no implementation authority.
+
+## Conditional architecture planning
+
+ADR-016 (owner continuation 2026-12-09): accept A2 documentary recommendation as conditional A3 planning baseline; runtime debt retained, no unconditional feasibility closure or implementation authority. ADR-015 remains provisional as technology selection.
+
+ADR-017 (PROPOSED): single authoritative local core, typed application commands, versioned source/change review, durable native reminder intent, private staged file custody, optional provider/worker ports and independently validated schedule proposals. See [architecture package](ARCHITECTURE.md). Logical model and contracts await owner adoption; physical schema and runtime technology remain conditional. Explorer and natural-language commands remain exploratory.

@@ -85,3 +85,13 @@
 
 - [Technology recommendation and validation gates](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md)
 - [Consolidation receipt](evidence/2026-12-09-A2-4-consolidation.md)
+
+## A3 architecture package
+
+- [Architecture overview](ARCHITECTURE.md)
+- [Domain model](architecture/DOMAIN_MODEL.md)
+- [Application contracts](architecture/APPLICATION_CONTRACTS.md)
+- [Consistency and recovery](architecture/CONSISTENCY_AND_RECOVERY.md)
+- [Threat model](architecture/THREAT_MODEL.md)
+- [Validation matrix](architecture/VALIDATION_MATRIX.md)
+- [Architecture receipt](evidence/2026-12-09-A3-architecture.md)
