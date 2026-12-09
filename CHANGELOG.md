@@ -119,3 +119,7 @@ Eight gate decision paths, 37 proposed experiment groups, reference profile/reso
 ## 2026-12-10 | Isolated A2/A5 feasibility experiments
 
 Owner granted bounded synthetic experiments; ADR-022 adopted; optional AI initially disabled. Reduced portable SQLite, allocation and PDF checks 22/22; no full gate closure or production authority. See EV-0031.
+
+## 2026-12-10 | Full-catalog storage feasibility
+
+Materialized all 40 proposed tables, matched 67 FK definitions and ran selected integrity, abrupt process exit and DB/blob backup checks (63/63). No production migration or full gate closure. EV-0032.

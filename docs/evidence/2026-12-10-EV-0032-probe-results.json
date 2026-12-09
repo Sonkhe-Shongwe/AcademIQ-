@@ -1,0 +1,265 @@
+{
+  "sourceSha256": "9f0655802fbd4f50e1e73e941b39b1633dd7ad63e96e248abe89f6e8e3bdf180",
+  "catalogProjectionSha256": "8dc166c8ebea2a84d3cc5081d33a5f2e9c21be4944ee783d8243af9b9bf366d4",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "system": "Linux"
+  },
+  "results": [
+    {
+      "name": "40 tables materialized",
+      "passed": true
+    },
+    {
+      "name": "FK metadata workspace",
+      "passed": true
+    },
+    {
+      "name": "FK metadata programme",
+      "passed": true
+    },
+    {
+      "name": "FK metadata academic_period",
+      "passed": true
+    },
+    {
+      "name": "FK metadata module_instance",
+      "passed": true
+    },
+    {
+      "name": "FK metadata module_period",
+      "passed": true
+    },
+    {
+      "name": "FK metadata document_blob",
+      "passed": true
+    },
+    {
+      "name": "FK metadata academic_source",
+      "passed": true
+    },
+    {
+      "name": "FK metadata source_association",
+      "passed": true
+    },
+    {
+      "name": "FK metadata source_revision",
+      "passed": true
+    },
+    {
+      "name": "FK metadata source_anchor",
+      "passed": true
+    },
+    {
+      "name": "FK metadata evidence_link",
+      "passed": true
+    },
+    {
+      "name": "FK metadata assessment",
+      "passed": true
+    },
+    {
+      "name": "FK metadata assessment_revision",
+      "passed": true
+    },
+    {
+      "name": "FK metadata assessment_status_event",
+      "passed": true
+    },
+    {
+      "name": "FK metadata personal_target",
+      "passed": true
+    },
+    {
+      "name": "FK metadata curriculum_item",
+      "passed": true
+    },
+    {
+      "name": "FK metadata curriculum_revision",
+      "passed": true
+    },
+    {
+      "name": "FK metadata curriculum_edge",
+      "passed": true
+    },
+    {
+      "name": "FK metadata coverage_event",
+      "passed": true
+    },
+    {
+      "name": "FK metadata task",
+      "passed": true
+    },
+    {
+      "name": "FK metadata task_dependency",
+      "passed": true
+    },
+    {
+      "name": "FK metadata task_event",
+      "passed": true
+    },
+    {
+      "name": "FK metadata availability_rule",
+      "passed": true
+    },
+    {
+      "name": "FK metadata commitment",
+      "passed": true
+    },
+    {
+      "name": "FK metadata plan_revision",
+      "passed": true
+    },
+    {
+      "name": "FK metadata study_session",
+      "passed": true
+    },
+    {
+      "name": "FK metadata session_event",
+      "passed": true
+    },
+    {
+      "name": "FK metadata extraction_job",
+      "passed": true
+    },
+    {
+      "name": "FK metadata fact_candidate",
+      "passed": true
+    },
+    {
+      "name": "FK metadata change_set",
+      "passed": true
+    },
+    {
+      "name": "FK metadata change_item",
+      "passed": true
+    },
+    {
+      "name": "FK metadata change_history",
+      "passed": true
+    },
+    {
+      "name": "FK metadata reminder_rule",
+      "passed": true
+    },
+    {
+      "name": "FK metadata reminder_intent",
+      "passed": true
+    },
+    {
+      "name": "FK metadata reminder_operation",
+      "passed": true
+    },
+    {
+      "name": "FK metadata reminder_observation",
+      "passed": true
+    },
+    {
+      "name": "FK metadata operation_receipt",
+      "passed": true
+    },
+    {
+      "name": "FK metadata domain_event",
+      "passed": true
+    },
+    {
+      "name": "FK metadata custody_operation",
+      "passed": true
+    },
+    {
+      "name": "FK metadata schema_migration",
+      "passed": true
+    },
+    {
+      "name": "67 FK constraints",
+      "passed": true
+    },
+    {
+      "name": "wrong programme membership",
+      "passed": true
+    },
+    {
+      "name": "second home period",
+      "passed": true
+    },
+    {
+      "name": "invalid weight",
+      "passed": true
+    },
+    {
+      "name": "source without evidence",
+      "passed": true
+    },
+    {
+      "name": "immutable revision update",
+      "passed": true
+    },
+    {
+      "name": "immutable revision delete",
+      "passed": true
+    },
+    {
+      "name": "cross module task",
+      "passed": true
+    },
+    {
+      "name": "nullable FK bypass",
+      "passed": true
+    },
+    {
+      "name": "restrict assessment deletion",
+      "passed": true
+    },
+    {
+      "name": "official and personal dates separate",
+      "passed": true
+    },
+    {
+      "name": "process exit before commit",
+      "passed": true
+    },
+    {
+      "name": "process exit after commit",
+      "passed": true
+    },
+    {
+      "name": "staged blob not available",
+      "passed": true
+    },
+    {
+      "name": "promoted blob awaiting reconciliation",
+      "passed": true
+    },
+    {
+      "name": "reconcile promoted blob by hash",
+      "passed": true
+    },
+    {
+      "name": "complete DB/blob bundle verified",
+      "passed": true
+    },
+    {
+      "name": "restored DB integrity and committed IDs",
+      "passed": true
+    },
+    {
+      "name": "corrupt blob restore refused",
+      "passed": true
+    },
+    {
+      "name": "missing blob restore refused",
+      "passed": true
+    },
+    {
+      "name": "original store unchanged after refused restore",
+      "passed": true
+    },
+    {
+      "name": "final FK and integrity checks",
+      "passed": true
+    }
+  ],
+  "passed": 63,
+  "failed": 0
+}

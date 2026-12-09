@@ -58,3 +58,7 @@ Preview/cancel paths cannot alter confirmed facts, official due dates or existin
 | Coverage | direct objectives, multi-parent dedup, archived/revised items and unknown denominator | AC-12 |
 
 These are expected design outcomes, not executed product tests. B3 supplies gate plan and evidence-backed resource/rights disposition; B4 supplies independent fixture detail, concrete command DTOs, per-check verification and acceptance readiness. No code, install, production schema, native probe or paid service authorized by B2. No claim of runtime security or durability.
+
+## Isolated feasibility evidence
+
+EV-0032 materialized the exact catalog projection in SQLite 3.46.1 with selected additional probe-only guards, verified FK metadata and exercised selected negative DML, abrupt process exits and DB/blob backup checks. 63/63 assertions. Production schema, all semantic invariants, full migration/store-switch recovery, native reminders and target adapter remain unverified. [Receipt](../evidence/2026-12-10-A2-A5-full-catalog-recovery.md).

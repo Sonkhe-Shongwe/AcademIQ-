@@ -647,6 +647,18 @@
       "scope": "Reduced portable assertions only; full case requirements incomplete",
       "passed": 22,
       "failed": 0
+    },
+    {
+      "ref": "docs/evidence/2026-12-10-A2-A5-full-catalog-recovery.md",
+      "caseIds": [
+        "TG05-E01",
+        "TG05-E02",
+        "TG05-E03",
+        "TG05-E04"
+      ],
+      "scope": "Full catalog materialized and FK metadata matched; selected DML and isolated subprocess/blob/backup cases, not full target or recovery gate",
+      "passed": 63,
+      "failed": 0
     }
   ],
   "ownerDisposition": {

@@ -154,3 +154,7 @@
 - [EV-0031 isolated feasibility grant and portable probes](evidence/2026-12-10-A2-A5-portable-probes.md)
 - [EV-0031 probe results](evidence/2026-12-10-EV-0031-probe-results.json)
 - [EV-0031 exact probe source](../research/probes/ev0031_portable_probe.py)
+
+- [EV-0032 full catalog and isolated recovery evidence](evidence/2026-12-10-A2-A5-full-catalog-recovery.md)
+- [EV-0032 results](evidence/2026-12-10-EV-0032-probe-results.json)
+- [EV-0032 probe source](../research/probes/ev0032_full_catalog_probe.py)
