@@ -230,87 +230,68 @@
   }
 
   function setChangeItemDecision(changeSetId, itemId, decision) {
-    var cs = state.data.changeSets.find(function (c) {
-      return c.id === changeSetId;
-    });
-    if (!cs) return;
-    var item = cs.items.find(function (i) {
-      return i.id === itemId;
-    });
-    if (!item) return;
+    var cs = state.data.changeSets.find(function (c) { return c.id === changeSetId; });
+    if (!cs || cs.status !== "Pending Review") return;
+    var item = cs.items.find(function (i) { return i.id === itemId; });
+    if (!item || !["accept", "keep_manual", "reject"].includes(decision)) return;
+    if (item.kind === "Conflict" && decision === "accept") return;
     item.decision = decision;
     notify();
   }
 
   function confirmChangeSet(changeSetId) {
-    var cs = state.data.changeSets.find(function (c) {
-      return c.id === changeSetId;
-    });
+    var cs = state.data.changeSets.find(function (c) { return c.id === changeSetId; });
     if (!cs || cs.status !== "Pending Review") return null;
 
-    var acceptedCount = 0;
-    cs.items.forEach(function (item) {
-      if (item.decision === "accept") {
-        acceptedCount++;
-        if (item.id === "ci-1") {
-          var asg = state.data.assessments.find(function (a) {
-            return a.id === "asg-cs301-a2";
-          });
-          if (asg) {
-            asg.officialDue = "2026-12-14 17:00 SAST";
-            asg.duePrecision = "Zoned SAST";
-            asg.daysNote = "Due in 5 days";
-            asg.origin = "Course Outline Rev 2 (Confirmed)";
-            asg.statusVariant = "confirmed";
+    var selected = cs.items.filter(function (item) { return item.decision === "accept"; });
+    var supported = selected.every(function (item) {
+      if (item.kind === "Conflict") return false;
+      if (item.id === "ci-1") return state.data.assessments.some(function (a) { return a.id === "asg-cs301-a2"; });
+      if (item.id === "ci-3") return Array.isArray(state.data.curriculum["mod-cs301-2026"]);
+      if (item.id === "ci-4") return state.data.assessments.some(function (a) { return a.id === "asg-st204-p1"; });
+      return false;
+    });
+    if (!supported) return "Selected change is unresolved or unsupported. Keep the prior record or reject it; nothing was applied.";
+
+    selected.forEach(function (item) {
+      if (item.id === "ci-1") {
+        var asg = state.data.assessments.find(function (a) { return a.id === "asg-cs301-a2"; });
+        asg.officialDue = "2026-12-14 17:00 SAST";
+        asg.duePrecision = "Zoned SAST";
+        asg.daysNote = "Due in 5 days";
+        asg.origin = "Course Outline Rev 2 (Confirmed)";
+        asg.statusVariant = "confirmed";
+      } else if (item.id === "ci-3") {
+        var list = state.data.curriculum["mod-cs301-2026"];
+        var additions = [
+          { id: "cur-cs-t6", kind: "Topic", title: "Topic 6: Randomized Algorithms", parentId: null, keywords: ["Las Vegas", "Monte Carlo"], coverage: null },
+          { id: "cur-cs-o61", kind: "Objective", title: "Analyze expected runtime of Randomized Quicksort", parentId: "cur-cs-t6", keywords: ["Expected Value", "Quicksort"], coverage: "Not Started" },
+          { id: "cur-cs-o62", kind: "Objective", title: "Distinguish Las Vegas and Monte Carlo algorithms", parentId: "cur-cs-t6", keywords: ["Las Vegas", "Monte Carlo"], coverage: "Not Started" }
+        ];
+        additions.forEach(function (node) {
+          if (!list.some(function (n) { return n.id === node.id; })) {
+            node.sourceId = "src-cs301-r2";
+            node.anchorId = "anc-cs301-exam";
+            list.push(node);
           }
-        }
-        if (item.id === "ci-3") {
-          var list = state.data.curriculum["mod-cs301-2026"];
-          if (list && !list.some(function (n) { return n.id === "cur-cs-t6"; })) {
-            list.push(
-              {
-                id: "cur-cs-t6",
-                kind: "Topic",
-                title: "Topic 6: Randomized Algorithms",
-                parentId: null,
-                sourceId: "src-cs301-r2",
-                anchorId: "anc-cs301-exam",
-                keywords: ["Las Vegas", "Monte Carlo"],
-                coverage: null
-              },
-              {
-                id: "cur-cs-o61",
-                kind: "Objective",
-                title: "Analyze expected runtime of Randomized Quicksort",
-                parentId: "cur-cs-t6",
-                sourceId: "src-cs301-r2",
-                anchorId: "anc-cs301-exam",
-                keywords: ["Expected Value", "Quicksort"],
-                coverage: "Not Started"
-              }
-            );
-          }
-        }
-        if (item.id === "ci-4") {
-          var proj = state.data.assessments.find(function (a) {
-            return a.id === "asg-st204-p1";
-          });
-          if (proj) {
-            proj.personalTarget = "2026-12-11 18:00 SAST (Confirmed)";
-          }
-        }
+        });
+      } else if (item.id === "ci-4") {
+        var proj = state.data.assessments.find(function (a) { return a.id === "asg-st204-p1"; });
+        proj.personalTarget = "2026-12-11 18:00 SAST (Confirmed)";
       }
     });
 
     cs.status = "Confirmed";
+    var unresolved = cs.items.filter(function (item) { return item.kind === "Conflict" && item.decision === "keep_manual"; }).length;
+    var summary = "Applied " + selected.length + " of " + cs.items.length + " items; " + unresolved + " unresolved conflicts kept prior; reminder changes are illustrative only; native delivery unverified.";
     state.data.changeHistory.unshift({
       id: "ch-" + (state.data.changeHistory.length + 1),
       appliedAt: "2026-12-09 (Just now)",
       title: cs.title,
-      outcome: "Applied " + acceptedCount + " of " + cs.items.length + " items; prior values preserved in history; reminder update simulated; native delivery unverified."
+      outcome: summary
     });
     notify();
-    return "Change set confirmed (" + acceptedCount + " applied). History preserved.";
+    return "Change review recorded (" + selected.length + " applied, " + unresolved + " unresolved).";
   }
 
   function cycleObjectiveCoverage(moduleId, nodeId) {

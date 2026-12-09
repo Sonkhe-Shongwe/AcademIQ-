@@ -468,11 +468,11 @@
               '</div>' +
               (isPending
                 ? '<div class="segmented-control" role="group" aria-label="Decision for ' + esc(item.target) + '">' +
-                    '<button type="button" class="seg-btn ' + (item.decision === "accept" ? "is-active" : "") + '" data-action="change-decision" data-cs-id="' + esc(cs.id) + '" data-item-id="' + esc(item.id) + '" data-decision="accept">Accept</button>' +
+                    '<button type="button" class="seg-btn ' + (item.decision === "accept" ? "is-active" : "") + '" data-action="change-decision" data-cs-id="' + esc(cs.id) + '" data-item-id="' + esc(item.id) + '" data-decision="accept"' + (item.kind === "Conflict" ? ' disabled title="Resolve the conflicting source values before accepting"' : '') + '>Accept</button>' +
                     '<button type="button" class="seg-btn ' + (item.decision === "keep_manual" ? "is-active" : "") + '" data-action="change-decision" data-cs-id="' + esc(cs.id) + '" data-item-id="' + esc(item.id) + '" data-decision="keep_manual">Keep Manual</button>' +
                     '<button type="button" class="seg-btn ' + (item.decision === "reject" ? "is-active" : "") + '" data-action="change-decision" data-cs-id="' + esc(cs.id) + '" data-item-id="' + esc(item.id) + '" data-decision="reject">Reject</button>' +
                   '</div>'
-                : ui.statusBadge(item.decision === "accept" ? "confirmed" : "unknown", item.decision === "accept" ? "Applied" : "Kept Prior")) +
+                : ui.statusBadge(item.decision === "accept" ? "confirmed" : "unknown", item.decision === "accept" ? "Applied" : item.kind === "Conflict" && item.decision === "keep_manual" ? "Unresolved / Kept Prior" : item.decision === "reject" ? "Rejected" : "Kept Prior")) +
             '</div>' +
             '<div class="diff-grid">' +
               '<div class="diff-box"><div class="diff-box-label">Prior Confirmed Record</div><div>' + esc(item.priorValue) + '</div></div>' +
@@ -519,7 +519,7 @@
       '<div class="stack">' +
         cardsHtml +
         '<section class="panel">' +
-          '<div class="panel-header"><h2 class="panel-title">Immutable Change History</h2><span class="panel-meta">Prior revisions preserved</span></div>' +
+          '<div class="panel-header"><h2 class="panel-title">Preview Change History</h2><span class="panel-meta">Session only; resets on reload</span></div>' +
           '<div class="row-list">' + historyHtml + '</div>' +
         '</section>' +
       '</div>'

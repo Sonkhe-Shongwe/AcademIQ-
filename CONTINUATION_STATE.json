@@ -225,6 +225,11 @@
       "path": "docs/evidence/2026-12-09-governance-reconciliation.md",
       "purpose": "Owner-directed delivery and documentation reconciliation receipt",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-09-A4-change-review-correctness.md",
+      "purpose": "A4.2 change-review correction and isolated browser evidence",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -233,7 +238,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0015 original reported browser QA and EV-0016 28/28 DOM-independent checks retained. Owner screenshot confirms current candidate landing-page rendering locally only. EV-0017 governance audit; no new product/runtime tests. Product 0/12; foundation 0/4; TG01-TG08 open.",
+    "evidenceSummary": "EV-0015 original reported browser QA and EV-0016 28/28 DOM-independent checks retained. Owner screenshot confirms current candidate landing-page rendering locally only. EV-0017 governance audit; no new product/runtime tests. Product 0/12; foundation 0/4; TG01-TG08 open. EV-0018: 10/10 isolated Chromium checks for replacement change-review functions; full candidate integration pending.",
     "unexecutedChecks": [
       "Actual browser interaction/accessibility checks and owner design adoption",
       "Owner-local retirement of Claude branch/files",
@@ -362,6 +367,10 @@
     {
       "path": "docs/evidence/2026-12-09-governance-reconciliation.md",
       "role": "ChatGPT lead, Claude retirement, phase reporting and owner-local custody limitations"
+    },
+    {
+      "path": "docs/evidence/2026-12-09-A4-change-review-correctness.md",
+      "role": "A4.2 isolated change-review correctness verification; no phase closure"
     }
   ],
   "existingGovernance": {
@@ -392,6 +401,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "f573736bfb72ffe2280447306ed78db402938469abc45c59afd30944381a8d65"
+    "canonicalSha256": "c4ec3b741bdbace45b3109d85c287aa6b72c9c946ebdada5683998b7c266f6df"
   }
 }

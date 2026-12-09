@@ -63,3 +63,7 @@ ChatGPT leads; retire unpublished Claude route, retain original Gemini as histor
 ## 2026-12-09 | Portable continuation prompt
 
 Owner-directed alignment with the PilotODIN master continuation format. Canonical prompt is short and stable; project-specific instructions remain in AGENTS, roadmap, phase policy, live state and referenced governance. Removed redundant hardcoded phase authority from AGENTS without changing actual grants. No source, acceptance, state or phase change. Parent: 89819d1f225f4d1ee54c650f9d94fab49e374030.
+
+## 2026-12-09 | A4.2 change-review correctness
+
+Prevent false conflict acceptance and incomplete syllabus additions; clarify session-only history and simulated reminders. Ten isolated Chromium fixture checks passed. Full candidate integration and adoption pending. No production or earned acceptance change. See EV-0018.

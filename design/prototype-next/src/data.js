@@ -368,7 +368,7 @@
           summary: "Uploaded Rev 2 contains 1 revised deadline, 1 newly released exam, 1 weighting conflict, and 1 added curriculum topic.",
           impacts: [
             "Moves Assignment 2 official due from 12 Dec to 14 Dec 17:00 SAST (personal target stays intact unless adjusted).",
-            "Updates reminder intent for CS301 Assignment 2 (supersedes 12 Dec trigger; zero duplicate alerts).",
+            "Illustrates a proposed reminder-intent change for CS301 Assignment 2; native delivery and duplicate prevention are unverified.",
             "Locked Lab Practical on Thu 09:00 and completed sessions remain untouched."
           ],
           items: [
@@ -389,7 +389,7 @@
               priorValue: "Unscheduled / Unknown",
               proposedValue: "18 Jan 2027 09:00 SAST · Weight: 50% (body) vs 45% (summary table)",
               anchorId: "anc-cs301-exam",
-              conflictNote: "Internal document mismatch between Section 5 (50%) and Table 1 (45%). Keep Needs Review or confirm 50%.",
+              conflictNote: "Internal document mismatch between Section 5 (50%) and Table 1 (45%). Keep the prior record or reject the proposal. This preview does not resolve either weighting.",
               decision: "keep_manual"
             },
             {

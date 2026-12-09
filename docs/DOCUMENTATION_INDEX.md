@@ -112,3 +112,5 @@
 
 - [EV-0017 governance reconciliation](evidence/2026-12-09-governance-reconciliation.md)
 - [A/P-series roadmap and reporting](DEVELOPMENT_ROADMAP.md)
+
+- [EV-0018 A4 Change Review correctness](evidence/2026-12-09-A4-change-review-correctness.md)
