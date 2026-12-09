@@ -26,4 +26,8 @@ EV-0012: [A2.4 synthesis](2026-12-09-A2-4-consolidation.md). Provisional technic
 
 EV-0013: [A3 architecture proposal](2026-12-09-A3-architecture.md). Conditional A2 planning baseline and proposed architecture; no product credit.
 
+EV-0014: [Native state migration and A4 authorization](2026-12-09-A4-eos-migration.md). One-time Engineering-OS v2.0.0 migration and A4 authorization; no product credit.
+
+EV-0015: [A4 UI/UX design system and interactive prototype](2026-12-09-A4-design-prototype.md). Isolated synthetic prototype and browser QA verification; A2 gates open, no product credit.
+
 EV-0014: [Native migration and A4 authority](2026-12-09-A4-eos-migration.md). Structural checks only; local runtime pending; no product credit.

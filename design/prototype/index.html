@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>AcademIQ — A4 Interactive Design Prototype (Synthetic Data)</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/app.css">
+  <script defer src="src/data.js"></script>
+  <script defer src="src/components.js"></script>
+  <script defer src="src/state.js"></script>
+  <script defer src="src/views.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to workspace content</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary workspace navigation">
+      <div class="sidebar-header">
+        <div class="brand-lockup">
+          <svg class="brand-mark" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.92" />
+            <rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5" />
+            <rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5" />
+            <rect x="11" y="11" width="7" height="7" rx="1.5" fill="var(--accent)" />
+          </svg>
+          <span class="brand-name">AcademIQ</span>
+        </div>
+        <span class="badge-proto-pill" title="Isolated A4 UI/UX prototype using synthetic academic data">A4 Prototype</span>
+      </div>
+
+      <div class="workspace-meta">
+        <div class="workspace-programme" id="sidebar-programme">BSc Computing &amp; Data Science</div>
+        <div class="workspace-periods" id="sidebar-periods">Semester 1 2026 · Full Year 2026</div>
+      </div>
+
+      <nav class="nav-list" id="primary-nav" aria-label="Primary views"></nav>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-header">Active Modules</div>
+        <div class="sidebar-modules" id="sidebar-modules"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="cmd-trigger" data-action="open-palette">
+          <span class="cmd-trigger-label">
+            <span class="icon-slot" id="icon-search-slot"></span>
+            <span>Command Palette</span>
+          </span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <div class="reminder-honesty" id="sidebar-reminder-status"></div>
+      </div>
+    </aside>
+
+    <div class="workspace-frame">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="btn-icon mobile-nav-btn" data-action="toggle-sidebar" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M2.5 4h11M2.5 8h11M2.5 12h11" />
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <h1 class="view-title" id="topbar-title">Today &amp; Overview</h1>
+            <span class="topbar-subtitle" id="topbar-subtitle">Week 7 · Mon 9 Dec 2026 (SAST)</span>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="segmented-control" role="group" aria-label="Synthetic dataset mode">
+            <button type="button" class="seg-btn" id="btn-dataset-standard" data-action="set-dataset" data-value="standard">Standard Data</button>
+            <button type="button" class="seg-btn" id="btn-dataset-stress" data-action="set-dataset" data-value="stress">Stress Cases</button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-theme-toggle" data-action="toggle-theme" aria-label="Toggle light or dark theme"></button>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="reset-demo">Reset Demo</button>
+        </div>
+      </header>
+
+      <div class="proto-notice-strip" role="note">
+        <span><strong>Synthetic A4 Design Prototype</strong> — Local state only; not production software. A2 runtime gates (TG01–TG08) open; product credit 0/12.</span>
+      </div>
+
+      <main class="main-content" id="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <dialog id="provenance-dialog" class="dialog dialog-provenance" aria-labelledby="provenance-dialog-title">
+    <div class="dialog-shell" id="provenance-dialog-body"></div>
+  </dialog>
+
+  <dialog id="palette-dialog" class="dialog dialog-palette" aria-label="Command palette">
+    <div class="palette-shell" id="palette-dialog-body"></div>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

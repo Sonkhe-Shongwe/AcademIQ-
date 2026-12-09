@@ -102,3 +102,7 @@
 - [Migration receipt](evidence/2026-12-09-A4-eos-migration.md)
 - [Archived legacy state](evidence/history/2026-12-09-pre-eos-continuation.json) (historical only)
 - [A4 design brief](design/DESIGN_BRIEF.md)
+- [A4 design system](design/DESIGN_SYSTEM.md)
+- [A4 UI/UX specification](design/A4_UI_UX_SPECIFICATION.md)
+- [A4 interactive prototype](../design/prototype/README.md) (synthetic data only)
+- [A4 design prototype receipt](evidence/2026-12-09-A4-design-prototype.md)

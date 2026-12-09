@@ -17,9 +17,9 @@ Foundation 0/4; product 0/12 adopted check families passed. No application code 
 | A1 | Requirements baseline accepted |
 | A2 | Conditional planning baseline accepted; runtime gates open |
 | A3 | Provisional logical architecture accepted for design |
-| A4 | Authorized: representative design prototype; not yet built |
+| A4 | Design system and isolated synthetic prototype prepared (`A4.1` implemented); owner review (`A4.2`) pending |
 | A5–A7 | Not authorized/not started |
 
-[Architecture](ARCHITECTURE.md), [validation matrix](architecture/VALIDATION_MATRIX.md), [A2 recommendation](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md), [A1](requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md), [acceptance](ACCEPTANCE_CRITERIA.md), [receipt](evidence/2026-12-09-A3-architecture.md). [Previous scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/38e458b5e9a76f4960ca9c4bf00d59e5dadced40/docs/PROJECT_STATUS_CURRENT.md). Target shell/native notifications, representative parser/solver/AI, integrated recovery, resource budgets, user validation, licensing/name and Engineering-OS readiness outstanding. No overall completion percentage.
+[Architecture](ARCHITECTURE.md), [validation matrix](architecture/VALIDATION_MATRIX.md), [A2 recommendation](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md), [A1](requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md), [acceptance](ACCEPTANCE_CRITERIA.md), [A4 prototype receipt](evidence/2026-12-09-A4-design-prototype.md). [Previous scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/7cc90c167f576047fa99952af157ad1e837021c5/docs/PROJECT_STATUS_CURRENT.md). Target shell/native notifications, representative parser/solver/AI, integrated recovery, resource budgets, user validation, licensing/name and Engineering-OS runtime validation outstanding. No overall completion percentage.
 
-[Migration receipt](evidence/2026-12-09-A4-eos-migration.md). Native schema checkpoint only; local activation pending. Foundation 0/4, product 0/12. No production implementation or product tests.
+[Migration receipt](evidence/2026-12-09-A4-eos-migration.md). A4 prototype uses synthetic data only (`0/4` foundation, `0/12` product). No production implementation or product tests.

@@ -48,6 +48,10 @@ Prepared provisional Windows local-first stack, resource targets, process bounda
 
 Conditional A2 planning baseline accepted, runtime debt retained. Prepared domain model, scoped application/worker/provider contracts, consistency/recovery, threat model and AC/TG traceability. No code, physical schema, runtime validation, adopted technology versions or acceptance change. A3 owner review pending.
 
+## 2026-12-09 | Native Engineering-OS migration and A4 design prototype
+
+Synchronized owner-authorized Engineering-OS v2.0.0 continuation state (`7cc90c167f576047fa99952af157ad1e837021c5`) and verified local integrity and hooked writes. Authored A4 design system ("Calm Academic Precision"), UI/UX specification, and offline-ready synthetic interactive prototype (`design/prototype/`) covering all 5 views, source provenance `<dialog>`, `Ctrl+K` command palette, light/dark themes, and worst-case stress toggle; browser-verified with zero console/network errors. A2 gates (`TG01–TG08`) open; product acceptance `0/12`, foundation `0/4`. Owner review pending.
+
 ## 2026-12-09 | Native continuation migration and A4
 
 Owner-authorized native v2.0.0 migration; archived original state, preserved A0-A7 and AC-01-12, A4 design/prototypes only. Local hook validation pending; no production or global changes.
