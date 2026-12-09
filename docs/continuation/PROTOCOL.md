@@ -24,7 +24,7 @@ Preserve original requirements, R0, privacy, rights, project isolation, history 
 
 Independently verify outcomes, synchronize canonical records and publish interruption-safe checkpoints within granted scope.
 
-Report earned acceptance and source progress separately, exact evidence, limitations, blockers and next action. Preserve holds where authorization is absent.
+Report A-series phase and active package, P-series status when adopted, earned acceptance and source progress separately, exact executed checks, limitations, blockers, R0 and next action. ChatGPT leads; do not depend on Antigravity or revive retired alternatives. Preserve holds where authorization is absent.
 ```
 
 ## Startup and reconciliation
@@ -45,4 +45,4 @@ Preserve closed decisions, grants and evidence at reachable exact commit/blob re
 
 ## Engineering-OS compatibility
 
-AcademIQ uses native Engineering-OS v2.0.0 as its sole live state. [Migration mapping](MIGRATION_2026-12-09.md). Historical legacy manifest is evidence only; consumed grants cannot be replayed. Native local hook verification pending. No eos-init, hook disablement, automatic global changes or real-time AI communication authorized.
+AcademIQ uses native Engineering-OS v2.0.0 as its sole live state. [Migration mapping](MIGRATION_2026-12-09.md). Historical legacy manifest is evidence only; consumed grants cannot be replayed. Native runtime integration evidence is retained separately; ChatGPT connector delivery does not require an Antigravity session or global installation. TG07 remains open for its applicable integration evidence and dependency reassessment, not a blanket hold on authorized A4 work. No eos-init, hook disablement, automatic global changes or real-time AI communication authorized.

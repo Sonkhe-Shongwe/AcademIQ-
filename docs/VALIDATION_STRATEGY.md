@@ -9,3 +9,7 @@ Future: synthetic module packs with known source references and deliberately amb
 ## A3 architecture traceability
 
 [Validation matrix](architecture/VALIDATION_MATRIX.md) maps existing AC-01–12 to proposed boundaries, failure cases and TG01–08. No new acceptance IDs or tests executed. Mandatory runtime evidence must be reconciled before implementation readiness. Architecture review is distinct from independent product acceptance.
+
+## ChatGPT-led verification
+
+Connector-side render/state tests, actual browser tests, target Windows tests and owner/independent acceptance are distinct. Record exact observed scope, do not transfer prior prototype evidence to changed code. P-series package checks to be specified in A5 and mapped to fixed AC families; no double counting or arbitrary percentages. Non-blocking improvements deferred. Owner-local evidence required for native Windows delivery/installation and unobservable custody; no requirement to run Antigravity for current A4 work.

@@ -30,6 +30,7 @@ EV-0014: [Native state migration and A4 authorization](2026-12-09-A4-eos-migrati
 
 EV-0015: [A4 UI/UX design system and interactive prototype](2026-12-09-A4-design-prototype.md). Isolated synthetic prototype and browser QA verification; A2 gates open, no product credit.
 
-EV-0014: [Native migration and A4 authority](2026-12-09-A4-eos-migration.md). Structural checks only; local runtime pending; no product credit.
 
 EV-0016: [ChatGPT takeover and A4 refinement](2026-12-09-A4-chatgpt-refinement.md). Actual DOM-independent checks; browser/owner review pending, no product credit.
+
+EV-0017: [Governance reconciliation](2026-12-09-governance-reconciliation.md). ChatGPT lead, Claude retired, A/P reporting, landing-page screenshot only; no product acceptance or owner-local retirement verification.

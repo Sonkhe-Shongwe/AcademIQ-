@@ -79,4 +79,8 @@ See [initial feasibility report](research/A2_INITIAL_FEASIBILITY_2026-12-09.md).
 
 ## A3 architecture proposal
 
-[Architecture package](ARCHITECTURE.md) defines candidate domain model, application contracts, change/recovery workflows, threat model and validation traceability. A2 conditional baseline accepted for architecture planning only; TG01–08 still open. A3 adoption and A4 authority pending. Requirements and AC-01–12 denominator unchanged.
+[Architecture package](ARCHITECTURE.md) defines candidate domain model, application contracts, change/recovery workflows, threat model and validation traceability. A2 conditional baseline accepted for architecture planning only; TG01–08 still open. A3 logical architecture provisionally adopted for design and A4 design/prototypes authorized (ADR-018); A2 runtime gates remain open. Requirements and AC-01–12 denominator unchanged.
+
+## Current execution direction
+
+ADR-020: ChatGPT leads delivery, current A4 design candidate `design/prototype-next/`, Claude alternative retired. This changes execution ownership only, not product requirements, acceptance families, technical gate status or production authority. See [scorecard](PROJECT_STATUS_CURRENT.md) and [roadmap](DEVELOPMENT_ROADMAP.md).

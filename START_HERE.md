@@ -1,11 +1,11 @@
 # AcademIQ | Start here
 
-Repository: Sonkhe-Shongwe/AcademIQ-; branch: main.
+Repository: Sonkhe-Shongwe/AcademIQ-; authoritative branch: main.
 
-1. Verify actual local and remote HEAD, origin, branch and dirty/unpublished custody.
-2. Read [AGENTS](AGENTS.md), [native live state](CONTINUATION_STATE.json) and [phase policy](docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md).
-3. Run `python docs/continuation/validate_state.py --startup`; use native Engineering-OS integrity and continue after reconciliation. Do not run eos-init or disable hooks.
-4. Follow [protocol](docs/continuation/PROTOCOL.md); recover requirements, architecture, design brief and relevant evidence.
-5. Advance A4 only: representative interactive prototype with synthetic data, browser verification and review. [Scorecard](docs/PROJECT_STATUS_CURRENT.md) owns earned acceptance.
+1. Verify live remote HEAD and repository identity. Read [AGENTS](AGENTS.md) and [native continuation state](CONTINUATION_STATE.json) at the exact revision.
+2. Reconcile active scope, interrupted operations, blockers, local/unpublished custody and applicable requirements. Unknown owner-local state must remain unknown. Do not replay historical grants.
+3. Validate native state schema, canonical digest and references using `python docs/continuation/validate_state.py --startup` or equivalent read-only connector checks. Engineering-OS runtime is optional for ChatGPT-led work; preserve installed hooks/configuration and native schema. Do not run eos-init.
+4. Use [phase policy](docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md), [protocol](docs/continuation/PROTOCOL.md), [roadmap](docs/DEVELOPMENT_ROADMAP.md), [scorecard](docs/PROJECT_STATUS_CURRENT.md) and relevant referenced evidence.
+5. Execute the highest-priority authorized package. At present A4.2: refine and validate [current design candidate](design/prototype-next/README.md); preserve original baseline and retire Claude alternative. Publish only coherent public-safe checkpoints. No A5 or production implementation until applicable authority.
 
-Owner authorized migration and A4 design only; A2 runtime gates open. No production implementation, A5 onward or global changes. [Migration receipt](docs/evidence/2026-12-09-A4-eos-migration.md).
+ChatGPT is lead developer. Antigravity/Claude is not a required development route. Owner-local work is limited to necessary synchronization, runtime checks and decisions. [Governance reconciliation](docs/evidence/2026-12-09-governance-reconciliation.md).

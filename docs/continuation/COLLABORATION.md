@@ -1,7 +1,7 @@
-# AcademIQ | Collaboration
+# AcademIQ | Collaboration and custody
 
-ChatGPT researches, plans and independently audits; Antigravity implements and verifies locally after runtime readiness. GitHub is the published shared checkpoint only.
+ChatGPT is the lead developer and maintains the published source, design, architecture, tests and continuation records. The owner retains product/phase decisions and performs necessary owner-local Windows execution, synchronization and visual review. Antigravity and Claude are not required; their earlier evidence remains historical. Do not resume, merge or publish Claude's local alternative. Preserve any unpublished files outside active work until owner-local retirement is verified.
 
-Implementer reconciles and executes authorized work; verifies and publishes exact checkpoint with structured handover. Auditor retrieves exact revision, independently reviews evidence, records findings through separately authorized write/PR. Implementer validates identity, source revision, authority and packet before authorized remediation; reverify and publish linked resolution.
+GitHub is the shared published checkpoint, not access to the owner's machine or real-time agent messaging. Verify HEAD and scope before working, use expected-parent non-force commits, and read back published results. Distinguish implementer self-tests, independently repeated tests, owner screenshots and formal acceptance. If another implementer is later authorized, use [handover template](HANDOVER_TEMPLATE.md), immutable packets and separate linked acknowledgement; validate identity, revision, authority, evidence and disclosure. A digest proves integrity, not identity or approval.
 
-Use [handover template](HANDOVER_TEMPLATE.md) until Engineering-OS integration proven. Original packet immutable; separate linked acknowledgement. A digest is integrity, not sender authentication or authorization. Metadata-only descendants need explicit lineage and source comparison. Reject stale/foreign inputs, self-granted scope and secrets. No claim of synchronous AI-to-AI messaging.
+Engineering-OS native continuation format remains canonical. Its runtime may assist future sessions but is not a delivery prerequisite for the ChatGPT connector route. No global changes, unrelated repository modification or automatic phase advance.

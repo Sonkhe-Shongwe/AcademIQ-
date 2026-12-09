@@ -6,3 +6,5 @@
 - Check exact scope, current source, evidence and blockers before advancing a phase. Independent or owner acceptance is separate from implementation.
 - Owner holds supersede older grants; expired, uncertain or consumed grants cannot be replayed. Routine admitted work within granted scope needs no new per-step approval.
 - Preserve original requirements and evidence. Use [state](../CONTINUATION_STATE.json), [criteria](ACCEPTANCE_CRITERIA.md), [scorecard](PROJECT_STATUS_CURRENT.md).
+
+- Owner requested ChatGPT takeover and retirement of Claude's alternative (2026-12-09). A4.2 remains active. No design adoption, A5/production authority or gate closure inferred. P0-P10 is a proposed A5 breakdown only; use earned package checks after adoption. TG07 remains open; native schema compatibility is preserved and Antigravity execution is not required for current ChatGPT-led work. Formal reassessment of integration dependency belongs in A5.

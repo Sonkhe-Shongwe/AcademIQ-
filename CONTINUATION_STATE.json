@@ -34,7 +34,7 @@
       "phase": "A4",
       "title": "Design review and refinement",
       "prerequisites": [
-        "Review ChatGPT design alternative in actual browser; preserve original and any unpublished local work"
+        "Review current ChatGPT design candidate in actual browser; do not revive retired alternatives; preserve owner-local custody"
       ],
       "authorizationRequired": false
     },
@@ -65,7 +65,7 @@
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
     "decisionRegisterRef": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-    "latestAdr": "ADR-019"
+    "latestAdr": "ADR-020"
   },
   "phases": [
     {
@@ -203,7 +203,7 @@
     },
     {
       "path": "design/prototype/README.md",
-      "purpose": "Isolated synthetic A4 interactive design prototype",
+      "purpose": "Historical original synthetic prototype; reported browser verification; comparison only",
       "status": "verified"
     },
     {
@@ -213,12 +213,17 @@
     },
     {
       "path": "design/prototype-next/README.md",
-      "purpose": "Independent ChatGPT A4 design alternative; owner visual review pending",
+      "purpose": "Single active ChatGPT A4 design candidate; owner visual adoption pending",
       "status": "implemented"
     },
     {
       "path": "docs/evidence/2026-12-09-A4-chatgpt-refinement.md",
       "purpose": "Takeover and candidate render/state checks",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-09-governance-reconciliation.md",
+      "purpose": "Owner-directed delivery and documentation reconciliation receipt",
       "status": "implemented"
     }
   ],
@@ -228,9 +233,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "A4 original browser evidence EV-0015 retained. ChatGPT alternative DOM-independent render/state checks 28/28 passed; actual browser/Windows checks pending. Product 0/12, foundation 0/4; TG01-TG08 open.",
+    "evidenceSummary": "EV-0015 original reported browser QA and EV-0016 28/28 DOM-independent checks retained. Owner screenshot confirms current candidate landing-page rendering locally only. EV-0017 governance audit; no new product/runtime tests. Product 0/12; foundation 0/4; TG01-TG08 open.",
     "unexecutedChecks": [
-      "Actual browser and owner visual review of ChatGPT refinement",
+      "Actual browser interaction/accessibility checks and owner design adoption",
+      "Owner-local retirement of Claude branch/files",
       "TG01-TG08",
       "AC-01-AC-12"
     ],
@@ -255,14 +261,14 @@
     {
       "id": "AQ-EOS-RUNTIME",
       "severity": "medium",
-      "summary": "Local native hook/lifecycle execution not yet verified; patched specialist runtime reprobe deferred.",
-      "mitigation": "Verify on synchronized checkout; use working fallback; no non-blocking framework remediation."
+      "summary": "Native schema retained; project-local runtime evidence incomplete. Antigravity no longer required for ChatGPT connector delivery.",
+      "mitigation": "Keep existing hooks/configuration; reconcile applicable TG07 dependency during A5; do not delay authorized A4 for optional tooling."
     },
     {
       "id": "AQ-CUSTODY",
       "severity": "medium",
-      "summary": "Owner-local Antigravity/Claude unpublished work not visible. Only main was published at takeover.",
-      "mitigation": "Preserve any local changes; no reset. Alternative stored separately to reduce conflict."
+      "summary": "Owner showed local unpublished Claude alternative; user directed retirement. Connector cannot remove or verify local files/branch.",
+      "mitigation": "Exclude from active development; owner may move to local archive outside repo and retire branch safely. No merge, publication or destructive reset."
     }
   ],
   "blockers": [
@@ -302,7 +308,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "70c399753f0106044668743dcdf8b896f130d3b6",
+      "remoteHeadSha": "ab2b2e7ae6654d4c9dd8c755e03136449095b05e",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -311,7 +317,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "ChatGPT leads AcademIQ delivery through GitHub; no dependency on Antigravity quota. Review isolated design/prototype-next/index.html against preserved design/prototype. Perform actual browser and owner visual review, then reconcile A4 adoption and next-phase authority. No production or A5 advance yet.",
+  "nextAuthorizedAction": "ChatGPT leads A4.2. Refine and verify the current design candidate at design/prototype-next; obtain owner visual adoption before A5. Claude alternative retired; no merge, publication or continuation of its unpublished work. Engineering-OS runtime optional for connector delivery; TG07 remains open for applicable evidence/dependency reassessment. No A5 or production authority.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -352,6 +358,10 @@
     {
       "path": "docs/evidence/2026-12-09-A4-chatgpt-refinement.md",
       "role": "ChatGPT assumes lead delivery; original prototype preserved; local Antigravity custody unknown"
+    },
+    {
+      "path": "docs/evidence/2026-12-09-governance-reconciliation.md",
+      "role": "ChatGPT lead, Claude retirement, phase reporting and owner-local custody limitations"
     }
   ],
   "existingGovernance": {
@@ -382,6 +392,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "ea0748c6846e62679c9d3e01dbe6165a20d2fc52a79143dadafd842048b6007b"
+    "canonicalSha256": "f573736bfb72ffe2280447306ed78db402938469abc45c59afd30944381a8d65"
   }
 }

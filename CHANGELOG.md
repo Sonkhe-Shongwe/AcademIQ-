@@ -55,3 +55,7 @@ Synchronized owner-authorized Engineering-OS v2.0.0 continuation state (`7cc90c1
 ## 2026-12-09 | Native continuation migration and A4
 
 Owner-authorized native v2.0.0 migration; archived original state, preserved A0-A7 and AC-01-12, A4 design/prototypes only. Local hook validation pending; no production or global changes.
+
+## 2026-12-09 | Governance reconciliation
+
+ChatGPT leads; retire unpublished Claude route, retain original Gemini as historical reference and ChatGPT candidate as current A4.2 design. Synchronize startup, authority, reporting and documentation; P0-P10 proposed, AC/F counts unchanged. No production or new phase authorization.

@@ -1,6 +1,6 @@
 # AcademIQ | Documentation index
 
-[AGENTS](../AGENTS.md) → [state](../CONTINUATION_STATE.json) → active task.read. This is discovery, not authority. The master spec owns requirements; phase policy owns scope; roadmap owns proposed sequence; scorecard owns earned acceptance; protocol owns recovery; live state owns routing. Avoid duplicating live status.
+[AGENTS](../AGENTS.md) → [state](../CONTINUATION_STATE.json) → currentPhase / activePackage / authorization / nextAuthorizedAction and referenced specifications. This is discovery, not authority. The master spec owns requirements; phase policy owns scope; roadmap owns proposed sequence; scorecard owns earned acceptance; protocol owns recovery; live state owns routing. Avoid duplicating live status.
 
 - [MASTER_SPECIFICATION.md](MASTER_SPECIFICATION.md)
 - [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md)
@@ -104,8 +104,11 @@
 - [A4 design brief](design/DESIGN_BRIEF.md)
 - [A4 design system](design/DESIGN_SYSTEM.md)
 - [A4 UI/UX specification](design/A4_UI_UX_SPECIFICATION.md)
-- [A4 interactive prototype](../design/prototype/README.md) (synthetic data only)
+- [Original A4 prototype](../design/prototype/README.md) (historical comparison only)
 - [A4 design prototype receipt](evidence/2026-12-09-A4-design-prototype.md)
 
-- [ChatGPT A4 alternative](../design/prototype-next/README.md)
+- [Current ChatGPT A4 design candidate](../design/prototype-next/README.md)
 - [EV-0016 takeover and refinement](evidence/2026-12-09-A4-chatgpt-refinement.md)
+
+- [EV-0017 governance reconciliation](evidence/2026-12-09-governance-reconciliation.md)
+- [A/P-series roadmap and reporting](DEVELOPMENT_ROADMAP.md)

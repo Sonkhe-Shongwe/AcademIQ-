@@ -1,14 +1,36 @@
-# AcademIQ | Proposed roadmap
+# AcademIQ | Development roadmap
 
-| Phase | Outcome | Proposed exit condition |
+The A-series governs lifecycle authority; P-series is the proposed delivery breakdown within A6/A7, not an additional acceptance denominator. Engineering-OS E-series is a separate repository and is not part of AcademIQ's earned product score.
+
+| Phase | Outcome | Exit condition |
 | --- | --- | --- |
-| A0 | Research and discovery | Evidence-backed problems, comparator analysis, opportunities and prioritized scope |
-| A1 | Requirements | Adopted specification, journeys, non-goals and acceptance checks |
-| A2 | Feasibility | Measured document extraction, scheduling, AI/cost/privacy options |
-| A3 | Architecture | Adopted models, boundaries, integration contracts and threat model |
-| A4 | Design | Validated interaction journeys, accessible design system and prototype |
-| A5 | Implementation blueprint | Dependency-ordered packages, fixed criteria, verification and recovery plan |
-| A6 | Application development | Working vertical slices with Engineering-OS after readiness |
-| A7 | Integrated acceptance | Independent end-to-end, usability, security and recovery evidence; separate release approval |
+| A0 | Research and discovery | Documentary baseline accepted |
+| A1 | Requirements | Adopted requirements and acceptance families |
+| A2 | Technical feasibility | Applicable TG01-TG08 evidence and explicit decisions; conditional planning baseline only so far |
+| A3 | Architecture | Provisional logical model accepted for design; runtime and physical design remain conditional |
+| A4 | Design | Interactive prototype, visual and interaction review, design adoption |
+| A5 | Implementation blueprint | Fixed package/check definitions, dependencies, technical thresholds and verification plan |
+| A6 | Application development | Working vertical slices with real data and measured verification |
+| A7 | Integrated acceptance | End-to-end usability, security, recovery and release readiness; separate release authority |
 
-Sequence useful vertical slices: registration, source-grounded extraction, capacity-aware scheduling, progress, adaptive replanning. Avoid optional AI delaying a functional deterministic core. This roadmap is not authorization. A-series belongs only to AcademIQ; E-series belongs to Engineering-OS.
+## Proposed P-series delivery sequence (not yet authorized)
+
+| Phase | Objective | Principal acceptance trace |
+| --- | --- | --- |
+| P0 | Application foundation, desktop shell, database | AC-05/06/07/08 |
+| P1 | Programmes, periods, modules and workspace | AC-01/05/07 |
+| P2 | Tasks, assessments and daily overview | AC-07/09 |
+| P3 | Calendar, capacity-aware scheduling and replanning | AC-03/04/09 |
+| P4 | Reminder intents, reconciliation and native delivery | AC-09/10/11 |
+| P5 | Document ingestion, extraction and source review | AC-02/06/08 |
+| P6 | Academic changes, revisions and reconciliation | AC-04/05/11 |
+| P7 | Curriculum coverage and optional Explorer | AC-12; EX-01 exploratory |
+| P8 | Optional AI-assisted organization with manual fallback | AC-02/06/08; EX-02 exploratory |
+| P9 | Integration, performance, security and recovery | Applicable AC-01 through AC-12 |
+| P10 | Packaging, installation and release readiness | AC-06/07/08/10; TG08 |
+
+All P-series phases are not started; package/check denominators and detailed dependencies will be fixed in A5, not invented now. P10 may span A7; release is separate. Map shared checks without double counting product credit. Optional AI and Explorer do not enlarge the 12-family denominator without explicit owner decision.
+
+## Reporting discipline
+
+Each meaningful checkpoint reports active A/P phase and package, source progress, earned phase/package checks against adopted denominators, AC and foundation counts, exact executed/passed/failed/unexecuted checks, evidence revision, blockers, costs and next authorized action. A phase count is not software completion. No credit for design mockups, plans, code presence or unexecuted tests. Prioritize deterministic core, targeted feasibility and product value. Use ChatGPT-led delivery; avoid dependency on Antigravity availability.

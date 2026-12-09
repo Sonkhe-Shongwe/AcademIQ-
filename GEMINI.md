@@ -1,3 +1,3 @@
-# AcademIQ | Antigravity entry
+# AcademIQ | Optional Antigravity entry
 
-Read [AGENTS](AGENTS.md) and [START_HERE](START_HERE.md). Verify workspace identity and native state integrity. One-time migration authorized; project-local activation pending. This file grants no additional authority, installation or production implementation.
+ChatGPT is lead developer; Antigravity and Claude are inactive unless the owner later reactivates them. Read [AGENTS](AGENTS.md), [START_HERE](START_HERE.md) and native state before any authorized work. Never resume a retired alternative or old grant. No global installation, additional authority or production implementation granted.
