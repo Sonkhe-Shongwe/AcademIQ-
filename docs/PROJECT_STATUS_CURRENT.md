@@ -10,10 +10,10 @@
 | A3 | Provisional logical architecture accepted for design |
 | A4.1 | Original synthetic design prototype verified in reported browser suite |
 | A4.2 | Current ChatGPT design candidate accepted by owner; A4 closed |
-| A5 | Implementation blueprint in progress; B1/B2 drafts and structural checks complete |
+| A5 | Implementation blueprint in progress; B1/B2/B3 drafts and structural checks complete |
 | A6-A7 | Not started; separate authority required |
 
-Planning milestones: 4/8 phases accepted or provisionally accepted (A0/A1/A3/A4; 50%, +12.5 pp). This is a phase count, not application completion. A4 closed on owner adoption; both packages verified or accepted, only current candidate adopted. A5 verified packages 0/1; B1/B2 drafts 2/4 documentary workstreams, not accepted. P0-P10 [proposed matrix](implementation/A5_DELIVERY_MATRIX.json), 33 proposed checks, none executed; adoption pending.
+Planning milestones: 4/8 phases accepted or provisionally accepted (A0/A1/A3/A4; 50%, +12.5 pp). This is a phase count, not application completion. A4 closed on owner adoption; both packages verified or accepted, only current candidate adopted. A5 verified packages 0/1; B1/B2/B3 drafts 3/4 documentary workstreams, not accepted. P0-P10 [proposed matrix](implementation/A5_DELIVERY_MATRIX.json), 33 proposed checks, none executed; adoption pending.
 
 | Check | Scope | Status |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Planning milestones: 4/8 phases accepted or provisionally accepted (A0/A1/A3/A4;
 
 Active preview: [design/prototype-next](../design/prototype-next/README.md). Original Gemini baseline preserved at [design/prototype](../design/prototype/README.md); not an active alternative. No published Claude branch at takeover; user-directed retirement excludes all unpublished Claude work from active development. Owner-local files and branch are outside connector custody. Do not merge or resume them.
 
-[A2 gates](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md#5-runtime-gates-and-validation-handoff), [acceptance register](ACCEPTANCE_CRITERIA.md), [architecture](ARCHITECTURE.md), [EV-0017](evidence/2026-12-09-governance-reconciliation.md). TG07's delivery dependency must be reassessed during A5; no automatic gate closure or change to mandatory AC checks. R0 additional expenditure recorded for this governance batch. Next authorized action: A5 B3 technical gate decision plan, target profiles, thresholds and rights/cost verification; B4 acceptance fixtures thereafter. No further routine prototype expansion or production advancement.
+[A2 gates](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md#5-runtime-gates-and-validation-handoff), [acceptance register](ACCEPTANCE_CRITERIA.md), [architecture](ARCHITECTURE.md), [EV-0017](evidence/2026-12-09-governance-reconciliation.md). TG07's delivery dependency reassessed in proposed ADR-022; owner disposition and applicable evidence pending. No automatic gate closure or change to mandatory AC checks. R0 additional expenditure recorded for this governance batch. Next authorized action: A5 B4 independent acceptance fixtures, concrete command DTOs, gate disposition and implementation readiness review. No further routine prototype expansion or production advancement.
 
 **EV-0018:** [Change Review correctness refinement](evidence/2026-12-09-A4-change-review-correctness.md), 10/10 isolated Chromium fixture checks; full candidate browser/visual approval pending. No A/P phase, product, foundation or TG acceptance change.
 
@@ -55,3 +55,5 @@ Active preview: [design/prototype-next](../design/prototype-next/README.md). Ori
 **EV-0027:** [A4 adoption and A5 initiation](evidence/2026-12-09-A5-adoption-and-blueprint-start.md). Owner explicit acceptance and A5-only grant. 9/9 matrix/authority checks passed; 33 proposed delivery checks, none executed. Product, foundation and TG acceptance unchanged.
 
 **EV-0028:** [B2 physical data and scoped contracts](evidence/2026-12-09-A5-B2-data-contracts.md). 22/22 structural checks; 40 candidate tables, 62 proposed commands. Blueprint drafts 2/4 (50%, +25 pp); no formal or runtime acceptance change.
+
+**EV-0029:** [B3 feasibility and resource plan](evidence/2026-12-10-A5-B3-gate-plan.md). 17/17 structural/arithmetic checks; 37 planned experiment groups, unexecuted. Blueprint drafts 3/4 (75%, +25 pp); no gate, product or formal package acceptance change.

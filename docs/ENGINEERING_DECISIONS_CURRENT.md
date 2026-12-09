@@ -52,3 +52,7 @@ ADR-020 (owner direction, 2026-12-09): ChatGPT assumes lead delivery; retire Cla
 ## A4 acceptance and A5 authority
 
 ADR-021 (owner approval, 2026-12-09): adopt verified ChatGPT candidate `design/prototype-next/` at 3c093c3 as design baseline; close A4 and authorize autonomous A5 implementation blueprint within existing constraints. Preserve historical ADR-019 and original prototype, no new product scope or adoption of provisional runtime stack, EX-01/02, technical thresholds or changed denominators. A6, release and restricted operations require separate authority. [EV-0027](evidence/2026-12-09-A5-adoption-and-blueprint-start.md).
+
+## A5 governance integration disposition (proposed)
+
+ADR-022 (PROPOSED, 2026-12-10): Require native continuation schema, canonical integrity, preserved evidence, expected-HEAD publication and recovery/isolation behavior. Treat external Engineering-OS/Antigravity execution runtime as optional for connector delivery unless actual chosen work requires it. Preserve local hooks/configuration and original migration evidence; do not assume local runtime or custody verification. Explicit owner adoption and applicable evidence required before changing prerequisite or closing TG07/F-04. No scope, denominator or production authority change. [B3 plan](implementation/A5_FEASIBILITY_AND_RESOURCE_PLAN.md#5-tg07-disposition-proposal-adr-022-proposed), [EV-0029](evidence/2026-12-10-A5-B3-gate-plan.md).

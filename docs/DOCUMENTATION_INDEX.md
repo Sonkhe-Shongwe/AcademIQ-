@@ -141,3 +141,7 @@
 - [A5 B2 physical model catalog](implementation/A5_PHYSICAL_MODEL.json)
 - [A5 B2 command inventory](implementation/A5_COMMAND_CONTRACTS.json)
 - [EV-0028 B2 design evidence](evidence/2026-12-09-A5-B2-data-contracts.md)
+
+- [A5 B3 feasibility and resource plan](implementation/A5_FEASIBILITY_AND_RESOURCE_PLAN.md)
+- [A5 B3 technical gate plan](implementation/A5_TECHNICAL_GATE_PLAN.json)
+- [EV-0029 B3 planning evidence](evidence/2026-12-10-A5-B3-gate-plan.md)

@@ -1,0 +1,635 @@
+{
+  "version": "0.1",
+  "status": "draft_not_adopted",
+  "date": "2026-12-10",
+  "basis": "f1c0ecdb19094fc4781a0d1e54bc64d88c7a4d7c",
+  "profile": {
+    "id": "REF-WIN-8",
+    "status": "reference_not_supported_minimum",
+    "basis": "A2.3 generalized owner-reported inventory and headroom; not fresh measurement",
+    "os": "64-bit Windows 11",
+    "cpu": "11th-generation mobile Intel Core i5 class, 4 cores / 8 logical processors",
+    "ramClassGB": 8,
+    "graphics": "Integrated shared-memory graphics",
+    "reportedAvailableMemoryGB": [
+      1,
+      2
+    ],
+    "benchmarkModes": [
+      "ordinary concurrent session",
+      "idle comparison",
+      "constrained headroom: deny heavy work rather than force paging"
+    ],
+    "higherProfile": "Optional comparison only if available; record actual configuration; not a release claim"
+  },
+  "budgets": {
+    "unit": "MB decimal (1 MB = 1000000 bytes); preserve raw bytes",
+    "status": "A2 proposed targets, not measured or adopted",
+    "normalOpen": {
+      "lowerPlanningReference": 150,
+      "upperTarget": 350
+    },
+    "specialistAdditional": {
+      "exclusiveUpperTarget": 500
+    },
+    "backgroundHelper": {
+      "exclusiveUpperTarget": 100
+    },
+    "reserve": {
+      "minimumHeuristic": 500
+    },
+    "maxHeavyJobs": 1,
+    "ai": "No always-resident model or compulsory download; measured incremental demand required"
+  },
+  "dependencies": [
+    {
+      "layer": "Desktop shell",
+      "candidate": "Tauri 2 + WebView2",
+      "fallback": ".NET native candidate",
+      "gates": [
+        "TG01",
+        "TG02",
+        "TG08"
+      ],
+      "exactVersion": null,
+      "sourceDigest": null,
+      "licenceEvidence": null,
+      "decision": "conditional"
+    },
+    {
+      "layer": "Presentation",
+      "candidate": "React + TypeScript + Vite",
+      "fallback": "Accessible lightweight UI within chosen shell",
+      "gates": [
+        "TG01",
+        "TG08"
+      ],
+      "exactVersion": null,
+      "sourceDigest": null,
+      "licenceEvidence": null,
+      "decision": "conditional"
+    },
+    {
+      "layer": "Core",
+      "candidate": "Rust",
+      "fallback": "Native core if shell decision changes",
+      "gates": [
+        "TG01",
+        "TG05",
+        "TG08"
+      ],
+      "exactVersion": null,
+      "sourceDigest": null,
+      "licenceEvidence": null,
+      "decision": "conditional"
+    },
+    {
+      "layer": "Database",
+      "candidate": "SQLite with Rust binding to evaluate",
+      "fallback": "Alternative binding if evidence requires",
+      "gates": [
+        "TG05",
+        "TG08"
+      ],
+      "exactVersion": null,
+      "sourceDigest": null,
+      "licenceEvidence": null,
+      "decision": "conditional"
+    },
+    {
+      "layer": "Document worker",
+      "candidate": "On-demand Python, pypdf, pdfplumber",
+      "fallback": "Manual review/supported formats; OCR optional",
+      "gates": [
+        "TG03",
+        "TG05",
+        "TG08"
+      ],
+      "exactVersion": null,
+      "sourceDigest": null,
+      "licenceEvidence": null,
+      "decision": "conditional"
+    },
+    {
+      "layer": "Scheduler",
+      "candidate": "Deterministic baseline; OR-Tools CP-SAT optional",
+      "fallback": "Baseline without optimizer",
+      "gates": [
+        "TG04",
+        "TG08"
+      ],
+      "exactVersion": null,
+      "sourceDigest": null,
+      "licenceEvidence": null,
+      "decision": "conditional"
+    },
+    {
+      "layer": "Reminder",
+      "candidate": "Native Windows adapter; exact API unselected",
+      "fallback": "Alternative native route; in-app fallback not equivalent",
+      "gates": [
+        "TG01",
+        "TG02",
+        "TG08"
+      ],
+      "exactVersion": null,
+      "sourceDigest": null,
+      "licenceEvidence": null,
+      "decision": "conditional"
+    },
+    {
+      "layer": "Optional intelligence",
+      "candidate": "Provider-neutral; Qwen3 0.6B shortlist only",
+      "fallback": "Disabled; manual/rule path",
+      "gates": [
+        "TG06",
+        "TG08"
+      ],
+      "exactVersion": null,
+      "sourceDigest": null,
+      "licenceEvidence": null,
+      "decision": "conditional"
+    },
+    {
+      "layer": "Governance",
+      "candidate": "Native Engineering-OS 2.0.0 state schema; framework 0.6.3 historical pin",
+      "fallback": "Connector-equivalent checks; runtime applicability pending",
+      "gates": [
+        "TG07",
+        "TG08"
+      ],
+      "exactVersion": null,
+      "sourceDigest": null,
+      "licenceEvidence": null,
+      "decision": "conditional"
+    }
+  ],
+  "gates": [
+    {
+      "id": "TG01",
+      "name": "Desktop shell and installation",
+      "status": "open",
+      "route": "authorized Windows target; isolated packaged candidate",
+      "ac": [
+        "AC-07",
+        "AC-08"
+      ],
+      "depends": [],
+      "hard": [
+        "No mandatory network/login",
+        "Clean install/upgrade/uninstall and user data preserved where applicable",
+        "Core keyboard journey usable; no unauthorized capability"
+      ],
+      "metrics": [
+        "cold/warm launch p50/p95",
+        "process-tree private bytes and working set",
+        "available memory minimum",
+        "interaction latency and exit cleanup"
+      ],
+      "cases": [
+        {
+          "id": "TG01-E01",
+          "description": "Inventory existing compiler/runtime and verified exact dependencies without installing",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG01-E02",
+          "description": "Package and launch minimal isolated shell; offline launch/exit and accessibility journey",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG01-E03",
+          "description": "Clean install/upgrade/remove in controlled target; check existing data and native app identity",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG01-E04",
+          "description": "Profile idle, repeated interactions and worker overlap under constrained normal-session memory",
+          "status": "unexecuted",
+          "evidence": null
+        }
+      ],
+      "fallback": "Compare native .NET alternative against identical evidence; no shell lock-in before pass.",
+      "decision": null
+    },
+    {
+      "id": "TG02",
+      "name": "Native scheduled reminders",
+      "status": "open",
+      "route": "authorized installed Windows target; actual platform observations",
+      "ac": [
+        "AC-09",
+        "AC-10",
+        "AC-11"
+      ],
+      "depends": [
+        "TG01"
+      ],
+      "hard": [
+        "Registration is not observed delivery",
+        "No obsolete replacement registration while cancellation unresolved unless proven safe replacement",
+        "No fabricated success, blind retry or powered-off delivery guarantee"
+      ],
+      "metrics": [
+        "scheduled vs observed timestamps",
+        "duplicate/stale counts",
+        "operation attempts and unknowns",
+        "background incremental private bytes"
+      ],
+      "cases": [
+        {
+          "id": "TG02-E01",
+          "description": "Schedule and cancel by stable identity; observe ordinary due trigger with app running",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG02-E02",
+          "description": "Repeat with app fully closed and offline; verify actual observation",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG02-E03",
+          "description": "Revision, completion, withdrawal, snooze and cancel before due; no obsolete duplicates in defined controlled cases",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG02-E04",
+          "description": "Permission denied, quiet hours and absent native query; explicit unknown/fallback",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG02-E05",
+          "description": "Sleep/resume and missed-trigger catch-up; reboot only on explicit applicable approval",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG02-E06",
+          "description": "Inject lost native response and retry/reconcile; generation change during pending operation",
+          "status": "unexecuted",
+          "evidence": null
+        }
+      ],
+      "fallback": "Evaluate alternate native adapter/shell; in-app fallback remains truthful but does not satisfy closed-app obligations; owner scope decision if mandatory route impossible.",
+      "decision": null
+    },
+    {
+      "id": "TG03",
+      "name": "Document ingestion and extraction",
+      "status": "open",
+      "route": "isolated synthetic corpus runner; target packaging/resource follow-up",
+      "ac": [
+        "AC-02",
+        "AC-06",
+        "AC-08"
+      ],
+      "depends": [],
+      "hard": [
+        "Zero fabricated confirmed facts or invented anchors in specified corpus",
+        "Conflicts/unknowns/missing facts remain explicit",
+        "Malformed/untrusted input cannot execute commands or cross authorized scope"
+      ],
+      "metrics": [
+        "field-level exact TP/FP/FN and precision/recall by fact type",
+        "anchor exact-match",
+        "review correction time",
+        "wall time and peak incremental private bytes"
+      ],
+      "cases": [
+        {
+          "id": "TG03-E01",
+          "description": "Freeze permitted held-out gold corpus before tuning; narrative, table, multi-layout and revised facts",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG03-E02",
+          "description": "Compare deterministic text/table extraction to existing A2 results on separate corpus",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG03-E03",
+          "description": "Stress large, image-only, malformed, ambiguous and adversarial content; bounded timeout/cancel",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG03-E04",
+          "description": "Validate source revision, page index vs printed label and module authorization; failed import preserves prior facts",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG03-E05",
+          "description": "Target worker packaging, process cleanup and resource admission",
+          "status": "unexecuted",
+          "evidence": null
+        }
+      ],
+      "fallback": "Retain supported text/table and manual review; unsupported scans explicit; OCR or model only after separate evidence, never substitute fabricated facts.",
+      "decision": null
+    },
+    {
+      "id": "TG04",
+      "name": "Scheduling and independent validation",
+      "status": "open",
+      "route": "synthetic portable runner plus target benchmark",
+      "ac": [
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09"
+      ],
+      "depends": [],
+      "hard": [
+        "Zero hard-constraint violations in specified fixtures",
+        "Official dates, completed/locked work immutable during replan",
+        "Unknown/timeout not mislabeled infeasible; explicit unscheduled work"
+      ],
+      "metrics": [
+        "valid candidate rate",
+        "priority-weighted allocated minutes and shortfall",
+        "disruption relative to baseline",
+        "wall time and peak incremental private bytes"
+      ],
+      "cases": [
+        {
+          "id": "TG04-E01",
+          "description": "Independent validator for half-open intervals, availability, deadline precision, dependencies and cycles",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG04-E02",
+          "description": "Feasible and impossible workloads across 1/5/10 modules, split/contiguous work, buffers and locks",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG04-E03",
+          "description": "Compare deterministic baseline with bounded optional solver; identical fixture/input and objective",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG04-E04",
+          "description": "Stale/cancel/repeat apply, missed sessions and changed availability preserve protected facts",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG04-E05",
+          "description": "Timeout, cancellation and DST gap/fold; report best independently valid candidate or unknown",
+          "status": "unexecuted",
+          "evidence": null
+        }
+      ],
+      "fallback": "Use deterministic validated baseline if optimizer cost/resource fails; unresolved workload visible; no relaxation of hard constraints.",
+      "decision": null
+    },
+    {
+      "id": "TG05",
+      "name": "Storage, isolation and recovery",
+      "status": "open",
+      "route": "isolated temporary synthetic SQLite/filesystem prototype; target adapter follow-up",
+      "ac": [
+        "AC-01",
+        "AC-05",
+        "AC-06",
+        "AC-11",
+        "AC-12"
+      ],
+      "depends": [],
+      "hard": [
+        "All specified recoveries preserve complete prior or committed state",
+        "No wrong-module or unauthorized source association",
+        "No lost confirmed records or receipt replay side effects"
+      ],
+      "metrics": [
+        "recovery and migration wall time",
+        "snapshot/manifest hash match",
+        "FK/integrity check results",
+        "disk bytes and temporary peak"
+      ],
+      "cases": [
+        {
+          "id": "TG05-E01",
+          "description": "Enforce composite keys, nullable guards, versions, immutable revisions and idempotency",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG05-E02",
+          "description": "Inject rollback/interruption before and after DB commit and file promotion",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG05-E03",
+          "description": "Verify private staged blob import, duplicate key and orphan quarantine",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG05-E04",
+          "description": "Backup and restore complete DB+blob manifest; malformed archive, missing file and newer schema refused",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG05-E05",
+          "description": "Interrupt migration/restore switch; choose verified old/new store and reconcile reminder generations",
+          "status": "unexecuted",
+          "evidence": null
+        }
+      ],
+      "fallback": "Revise schema/adapter and recovery protocol; no production persistence claim until tested.",
+      "decision": null
+    },
+    {
+      "id": "TG06",
+      "name": "Optional AI provider",
+      "status": "open",
+      "route": "portable synthetic benchmark only if exact runtime/model, rights and admission approved",
+      "ac": [
+        "AC-02",
+        "AC-06",
+        "AC-08"
+      ],
+      "depends": [
+        "TG03"
+      ],
+      "hard": [
+        "No direct confirmed mutation or arbitrary tool execution",
+        "No hidden remote/paid fallback; explicit consent and rights for any transfer",
+        "Manual/rule baseline remains usable"
+      ],
+      "metrics": [
+        "exact field and anchor quality",
+        "review effort relative to baseline",
+        "memory, latency, context and token use",
+        "actual and projected additional cost"
+      ],
+      "cases": [
+        {
+          "id": "TG06-E01",
+          "description": "Document manual/rule path with provider absent or unavailable",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG06-E02",
+          "description": "If admitted, pin exact model/runtime digest and licence; assess measured headroom before load",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG06-E03",
+          "description": "Compare held-out extraction/proposal results to baseline; reject forged/missing evidence",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG06-E04",
+          "description": "Cancellation, refusal, timeout and prompt-injection fixtures; no unauthorized transfer",
+          "status": "unexecuted",
+          "evidence": null
+        }
+      ],
+      "fallback": "Recommend provider disabled initially on constrained device unless evidence justifies it. Document optional deferral; gate remains open until disposition accepted.",
+      "decision": null
+    },
+    {
+      "id": "TG07",
+      "name": "Engineering-OS compatibility and recovery",
+      "status": "open",
+      "route": "connector checks now; authorized local validator/hook evidence if integration requires it",
+      "ac": [],
+      "depends": [],
+      "hard": [
+        "One native live state, valid canonical digest and references",
+        "No force/history rewrite, unrelated repository changes or hook disablement",
+        "No consumed authority replay; interrupted operation reconciled before continuation"
+      ],
+      "metrics": [
+        "schema/reference validation",
+        "expected-HEAD non-force/readback",
+        "recovery drill result",
+        "local runtime/hook availability if applicable"
+      ],
+      "cases": [
+        {
+          "id": "TG07-E01",
+          "description": "Validate exact native schema, canonical digest and preserved references at pinned revision",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG07-E02",
+          "description": "Verify single live authority and expected-parent checkpoint readback; inspect interrupted operation and holds",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG07-E03",
+          "description": "Design isolated stale-HEAD/unknown-result recovery drill without mutating main",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG07-E04",
+          "description": "Reconcile owner-local custody and actual hook/runtime behavior only where necessary for selected delivery route",
+          "status": "unexecuted",
+          "evidence": null
+        }
+      ],
+      "fallback": "Propose connector-native governance compatibility as required and external runtime as optional for this route; preserve hooks/config; explicit owner disposition before treating TG07 as resolved.",
+      "decision": null
+    },
+    {
+      "id": "TG08",
+      "name": "Dependency licensing, rights and R0",
+      "status": "open",
+      "route": "documentary version/rights inventory and package audit before commitment; release audit later",
+      "ac": [
+        "AC-06",
+        "AC-08"
+      ],
+      "depends": [],
+      "hard": [
+        "Exact dependency/model/runtime/installer versions and obligations recorded",
+        "No unauthorized redistribution or private transfer",
+        "R0 additional cost with no paid fallback"
+      ],
+      "metrics": [
+        "direct/transitive inventory completeness",
+        "licence obligations and unresolved entries",
+        "download/installer/storage size",
+        "actual and projected additional expenditure"
+      ],
+      "cases": [
+        {
+          "id": "TG08-E01",
+          "description": "Pin direct and transitive versions, lockfile hashes, package origins and reproducible toolchain",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG08-E02",
+          "description": "Review exact licence texts, notices, redistribution conditions and model/runtime rights",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG08-E03",
+          "description": "Verify synthetic fixture rights, product name/branding and installer/distribution conditions",
+          "status": "unexecuted",
+          "evidence": null
+        },
+        {
+          "id": "TG08-E04",
+          "description": "Review offline core and optional service quota/cost limits; deny unknown or paid paths",
+          "status": "unexecuted",
+          "evidence": null
+        }
+      ],
+      "fallback": "Replace unclear or incompatible dependencies; defer optional model/provider; no distribution while required rights unresolved.",
+      "decision": null
+    }
+  ],
+  "evidenceReceiptFields": [
+    "experimentId",
+    "candidateSourceRevision",
+    "toolchainVersions",
+    "fixtureDigest",
+    "environmentClass",
+    "commandOrProcedure",
+    "expectedResult",
+    "observedResult",
+    "status",
+    "rawMetricsUnits",
+    "limitations",
+    "evidenceReference"
+  ],
+  "receiptStatuses": [
+    "passed",
+    "failed",
+    "unexecuted",
+    "blocked",
+    "deferred"
+  ],
+  "principles": [
+    "No gate earns credit from plans or isolated unrelated tests.",
+    "All hard invariants retain existing adopted AC scope; thresholds are candidates until measured and reviewed.",
+    "No installation, native settings change, reboot, provider call, real document, paid service or production code under present A5 authority.",
+    "Group owner-local runs by necessary device-specific evidence; no repeat generic device inventory."
+  ]
+}

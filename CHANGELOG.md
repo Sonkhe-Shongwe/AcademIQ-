@@ -107,3 +107,7 @@ Owner adopted verified design and granted A5-only authority. Proposed P0-P10 dep
 ## 2026-12-09 | A5 B2 physical data and contracts
 
 Documentary physical model, scoped command inventory, temporal values, transactional revisions and durable recovery. 22/22 design-structure checks; no executable migration or runtime acceptance. See EV-0028.
+
+## 2026-12-10 | A5 B3 technical gate planning
+
+Eight gate decision paths, 37 proposed experiment groups, reference profile/resource budget, rights and cost ledger, TG07 proposed disposition. 17/17 plan checks; no runtime evidence or gate closure. See EV-0029.
