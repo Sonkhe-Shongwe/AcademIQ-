@@ -1,11 +1,9 @@
-# P0 | Current target verification handoff
+# P0 | Installed batch complete; closure adjudication
 
-[EV-0108](../evidence/2026-12-10-EV-0108-recovery-pass-measurement-retry.md): installed startup and recovery marker passed at short fixture; incomplete measurement. P0 8/9, formal 0/3. Same installed candidate retained; prior two attempts must not be replayed.
+[EV-0109](../evidence/2026-12-10-EV-0109-installed-batch-pass.md): owner-reported P0_INSTALLED_BATCH_PASSED. Existing installed root removed; retained DBs and prior evidence unchanged. AQ-P0-M09-009 reconciled, installer authority consumed. Do not run accept_p0_installed.py again, reinstall, rebuild, repeat tests or disconnect the network.
 
-## One guarded measurement retry (Administrator PowerShell)
+## Next action: read-only receipt review
 
-Sync online. Run `python research/probes/p0_native/accept_p0_installed.py`. Runner validates both original attempts, existing installed payload/uninstaller and previous closed recovery DBs, uses fresh short ia-002 and acceptance-003. Disconnect only at the explicit prompt. In EACH launch wait for the TERMINAL prompt "Now use Tab/Enter or Space to run the checks." Alt+Tab to view terminal if covered. Only then return to app, confirm visible keyboard focus, activate via keyboard, wait for PASS, Alt+F4. Repeat second launch. Confirm observations truthfully. Reconnect when OFFLINE_JOURNEYS_COMPLETE appears. Guarded removal and data retention checks follow. Expected P0_INSTALLED_BATCH_PASSED. Preserve evidence on failure; no blind retry, reinstall or rebuild.
+Existing .academiq-local/p0-native/installer-candidates/compile-001/acceptance-003/summary.json and measurement.json contain the successful run. In Administrator PowerShell, read existing summary and measurement metrics only; no new application execution. Preserve raw files locally and share public-safe synthetic observations only. Adjudicate original FX-01/02/03 using existing regression and installed evidence; retain applicable TG01/05/07/08 obligations. No general long-path, ordinary-user, representative specialist load, real upgrade or full gate claim. Proposed 5 cold/20 warm not a new mandatory count. Request explicit owner disposition only where original required residual prevents closure. P0 8/9 pending formal adjudication, 0/3 and 0/33; R0. P1 not authorized by this receipt alone.
 
-## Fixed finishing line
-
-Original FX-01/02/03 and applicable TG01/05/07/08; reuse prior regression/recovery. Approved idle private <=350 MB, specialist increment <500 MB, reserve >=500 MB, one heavy job; latency descriptive. Two sequential elevated installed journeys do not prove ordinary-user compatibility, full cold/warm statistics, real upgrade, general long-path support or representative specialist workload. No P1 deferral, A7, release or private transfer. R0.
+[Scorecard](../PROJECT_STATUS_CURRENT.md) · [resource plan](A5_FEASIBILITY_AND_RESOURCE_PLAN.md).

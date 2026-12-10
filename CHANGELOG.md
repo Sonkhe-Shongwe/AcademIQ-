@@ -355,3 +355,7 @@ EV-0107: installed candidate 001 exited install 0, exact payload and uninstaller
 ## 2026-12-10 | EV-0108 installed recovery marker and measurement retry
 
 EV-0108: installed short-root attempt 002 reached bridge, native recovery PASS epoch 1->2/version 4, worker reaped and late exit marker; measurement incomplete (keyboard prompt missing, close deferred, exact exit/overlap missing). Preserve both attempts; one guarded fresh measurement retry, no reinstall. P0 8/9, formal 0/3 and 0/33.
+
+## 2026-12-10 | EV-0109 installed batch pass
+
+EV-0109: owner screenshot reports P0_INSTALLED_BATCH_PASSED, guarded uninstall exit 0, installed root removed, retained DBs and historical evidence unchanged. AQ-P0-M09-009 reconciled reported pass; no replay. Exact full receipt/measurement and applicable closure disposition pending. P0 8/9; formal 0/3 and 0/33 pending adjudication.

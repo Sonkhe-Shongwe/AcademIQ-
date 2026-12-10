@@ -1124,6 +1124,11 @@
       "path": "docs/evidence/2026-12-10-EV-0108-recovery-pass-measurement-retry.md",
       "purpose": "Installed recovery marker and incomplete measurement reconciliation; bounded retry",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0109-installed-batch-pass.md",
+      "purpose": "Owner-reported installed batch pass, safe removal and closure trace",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1132,9 +1137,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0108: installed short-root attempt 002 reached bridge, native recovery PASS epoch 1->2/version 4, worker reaped and late exit marker; measurement incomplete (keyboard prompt missing, close deferred, exact exit/overlap missing). Preserve both attempts; one guarded fresh measurement retry, no reinstall. P0 8/9, formal 0/3 and 0/33.",
+    "evidenceSummary": "EV-0109: owner screenshot reports P0_INSTALLED_BATCH_PASSED, guarded uninstall exit 0, installed root removed, retained DBs and historical evidence unchanged. AQ-P0-M09-009 reconciled reported pass; no replay. Exact full receipt/measurement and applicable closure disposition pending. P0 8/9; formal 0/3 and 0/33 pending adjudication.",
     "unexecutedChecks": [
-      "Reconcile both installed attempts and measure one fresh two-journey batch; FX-01/02/03 and applicable TG01/05/07/08 adjudication outstanding. Ordinary-user compatibility unverified.",
+      "Adjudicate original FX-01/02/03 from completed installed batch and previous evidence; read existing acceptance-003 summary/measurement, no further execution; distinguish applicable TG01/05/07/08 residuals from future product obligations.",
       "Current checkpoint local validator, applicable runtime/hooks/custody (parent validator owner-reported valid)",
       "All 33 full delivery checks (P0 partial source evidence)",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1210,7 +1215,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "fdfe5437df9f1530235eddd946ca6be8b9b01d2d",
+      "remoteHeadSha": "e356bf482dd112c293c403e9419f62a960cb9c87",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1219,7 +1224,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0108 / AQ-P0-M09-009 PREPARED: Administrator PowerShell, sync online, run python research/probes/p0_native/accept_p0_installed.py. Preserve both prior attempts, verify prior recovery DBs and exact existing install, fresh ia-002/acceptance-003. Disconnect only at prompt; wait for TERMINAL measurement prompt before keyboard activation in each launch; PASS then Alt+F4. Reconnect after offline journeys. No reinstall/rebuild. P0 8/9, formal 0/33, R0.",
+  "nextAuthorizedAction": "EV-0109: AQ-P0-M09-009 RECONCILED owner-reported pass; installer execution/removal consumed. Read-only inspect existing acceptance-003 summary.json and measurement.json (public-safe synthetic metrics, no raw paths/log transfer), adjudicate original FX-01/02/03 and applicable TG prerequisites; obtain explicit disposition if any required residual prevents P0 closure. No reinstall, rerun, rebuild, offline disconnection or new native execution. Administrator PowerShell only. P0 8/9, formal 0/33 pending adjudication, R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1628,6 +1633,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0108-recovery-pass-measurement-retry.md",
       "role": "EV-0108 successful short-root native journey marker, missing measurement evidence and preserved retry"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0109-installed-batch-pass.md",
+      "role": "EV-0109 consumed installed acceptance execution; preserve results, final adjudication only"
     }
   ],
   "existingGovernance": {
@@ -1658,6 +1667,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "0f41f93509ee1bf782d1485cd3904c474862ff70c987a964766377b7bc461d40"
+    "canonicalSha256": "1ef701e0cd6c5662aa416750bd62fd7fee4be12847b57703fa5ba97554b84702"
   }
 }

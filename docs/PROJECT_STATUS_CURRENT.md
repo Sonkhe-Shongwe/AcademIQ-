@@ -1,14 +1,14 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-10: EV-0108: installed short-root attempt 002 reached bridge, native recovery PASS epoch 1->2/version 4, worker reaped and late exit marker; measurement incomplete (keyboard prompt missing, close deferred, exact exit/overlap missing). Preserve both attempts; one guarded fresh measurement retry, no reinstall. P0 8/9, formal 0/3 and 0/33. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
+Updated 2026-12-10: EV-0109: owner screenshot reports P0_INSTALLED_BATCH_PASSED, guarded uninstall exit 0, installed root removed, retained DBs and historical evidence unchanged. AQ-P0-M09-009 reconciled reported pass; no replay. Exact full receipt/measurement and applicable closure disposition pending. P0 8/9; formal 0/3 and 0/33 pending adjudication. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
 
 ## Product development dashboard (primary)
 
-Active P0-M09: native regression 116/116, real restart 1/1, elevated integrated pilot 2/2, local package 001 reported pass. Snapshot, NSIS archive and installer compilation reported verified; owner authorization and resource limits adopted; applicable installed acceptance remains. See [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue) and [handoff](implementation/P0_TARGET_VERIFICATION_HANDOFF.md).
+Active P0-M09: native regression 116/116, real restart 1/1, elevated integrated pilot 2/2, local package 001 reported pass. Snapshot, NSIS archive and installer compilation reported verified; owner authorization and resource limits adopted; installed batch reported passed; final receipt adjudication remains. See [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue) and [handoff](implementation/P0_TARGET_VERIFICATION_HANDOFF.md).
 
 | Package | Deliverable | Implemented milestones | Verified milestones | Formal checks | Closure |
 | --- | --- | ---: | ---: | ---: | --- |
-| P0 | Desktop foundation and database | 8/9 (88.9%) | 8/9 (88.9%) | 0/3 | In progress; M09 integrated pilot verified, final acceptance outstanding |
+| P0 | Desktop foundation and database | 8/9 (88.9%) | 8/9 (88.9%) | 0/3 | In progress; M09 installed batch reported passed; formal adjudication outstanding |
 | P1 | Academic workspace | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P2 | Tasks, assessments and overview | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P3 | Calendar and replanning | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
@@ -35,7 +35,7 @@ Packages formally closed: 0/11. Original delivery checks earned: 0/33. No overal
 | A6 | In progress; P0 portable and phased native implementation |
 | A7 | Not started; separate authorization |
 
-| Metric | Prior EV-0099 | Current EV-0108 |
+| Metric | Prior EV-0099 | Current EV-0109 |
 | --- | ---: | ---: |
 | Accepted planning milestones | 5/8 (62.5%) | 5/8 (62.5%) |
 | P-series packages started | 1/11 (9.1%) | 1/11 (9.1%) |
@@ -55,7 +55,7 @@ Owner-requested equal-weight indicator: evidence in 10/11 areas (90.9% P0; uncha
 
 Fixed reporting baseline established EV-0074 at owner's request to show movement within P0. Nine equal-count milestones, not equal effort. A milestone is source-implemented only when its entire stated bounded objective has authored source; it is verified only when that objective's required evidence passes. Verified is a subset of implemented. Partial/failing evidence is recorded without awarding a verified milestone. Historical and current states below are based on exact existing receipts, not new execution.
 
-| ID | Bounded objective | Formal trace | EV-0099 | EV-0108 | Evidence / remaining proof |
+| ID | Bounded objective | Formal trace | EV-0099 | EV-0109 | Evidence / remaining proof |
 | --- | --- | --- | --- | --- | --- |
 | P0-M01 | Synthetic database schema, migrations, transaction and abrupt-exit recovery | C02 | Verified | Verified | EV-0063, EV-0067; both child exits |
 | P0-M02 | Windows private-path/ACL guards | C03 | Verified | Verified | EV-0069; 10/10 path tests |
@@ -65,9 +65,9 @@ Fixed reporting baseline established EV-0074 at owner's request to show movement
 | P0-M06 | Isolated restore staging | C02/C03 | Verified | Verified | EV-0075; 10/10 incl. interrupted readiness |
 | P0-M07 | Sealed selection and live restore activation | C02/C03 | Verified | Verified | EV-0076 sealed selection; EV-0077 writable activation incl. both abrupt exits, old backup and epochs; EV-0082 exact worker cancellation/reap and activation after zero/empty job |
 | P0-M08 | Bounded background worker lifecycle | C03 | Verified | Verified | [EV-0092](evidence/2026-12-10-EV-0092-worker-milestone-closure.md): fixture 026 116/116 plus actual restart 1/1, exact prior log/executable receipts matched; bounded synthetic scope |
-| P0-M09 | Integrated target performance and applicable P0 acceptance | C01/C02/C03 | Partial | Partial | EV-0099 candidate 001 reported pass; EV-0101 snapshot verified (reported); EV-0102 NSIS archive verified (reported); EV-0103 compile passed (reported); ADR-027 approved; installed acceptance pending |
+| P0-M09 | Integrated target performance and applicable P0 acceptance | C01/C02/C03 | Partial | Partial | EV-0099 candidate 001 reported pass; EV-0101 snapshot verified (reported); EV-0102 NSIS archive verified (reported); EV-0103 compile passed (reported); ADR-027 approved; EV-0109 installed batch reported passed; closure adjudication pending |
 
-| Supplementary metric | EV-0099 prior | EV-0108 current | Change |
+| Supplementary metric | EV-0099 prior | EV-0109 current | Change |
 | --- | ---: | ---: | ---: |
 | Native source milestones implemented | 8/9 (88.9%) | 8/9 (88.9%) | 0 pp |
 | Native milestones verified | 8/9 (88.9%) | 8/9 (88.9%) | 0 pp |
@@ -86,7 +86,8 @@ EV-0077: M07 writable activation sub-slice passed 10/10. Both milestone numerato
 | Native Windows real restart | 1/1 (100%; 0.25s) | EV-0092 same fixture, prior log and executable receipts match |
 | M09 integrated desktop pilot | 2/2 (100%; previous 0/2 measured, run 001 retained) | EV-0097 26/26 conditions, 3/3 DB checks, 67 samples; no formal acceptance |
 | Local package | Candidate 001 reported pass, 5,223,850 bytes | EV-0099; 252 dependencies, WebView2 present, no detected compiler |
-| Installer compilation | Owner-reported pass, 4,862,286 bytes, exit 0 | [EV-0103](evidence/2026-12-10-EV-0103-installer-compiled-owner-review.md); not executed |
+| Installer compilation | Owner-reported pass, 4,862,286 bytes, exit 0 | [EV-0103](evidence/2026-12-10-EV-0103-installer-compiled-owner-review.md); executed and removed under EV-0109 |
+| Installed acceptance batch | Owner-reported PASS; 2/2 measured journeys (26/26 by runner); removal and retained DB checks passed | [EV-0109](evidence/2026-12-10-EV-0109-installed-batch-pass.md); exact metrics/closure review pending |
 | NSIS archive | Owner-reported verified, 2 compiler entries and 5 licence files | [EV-0102](evidence/2026-12-10-EV-0102-nsis-verified-compile-prepared.md); compilation reported passed |
 | Evidence snapshot | 57 files, 13,785,406 bytes; owner-reported pass | [EV-0101](evidence/2026-12-10-EV-0101-snapshot-pass-nsis-preflight.md); same-disk backup only |
 | Mocked native frontend | 6/6 | EV-0063 |
@@ -107,6 +108,6 @@ Do not sum suites or count repeated runs as new assertions. Historical source ch
 
 ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. ADR-027 permits exact synthetic installer execution and removal; no irreversible stack selection, other installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 closure first. R0 additional expenditure.
 
-Next: [EV-0108 guarded measurement retry](implementation/P0_TARGET_VERIFICATION_HANDOFF.md). Existing installation retained.
+Next: [EV-0109 read-only closure adjudication](implementation/P0_TARGET_VERIFICATION_HANDOFF.md). Do not replay installation or tests.
 
 Historical failures and superseded instructions remain in the [evidence register](evidence/README.md), [changelog](../CHANGELOG.md) and [pre-audit scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/308303a0bb613c6ea98afe2bcf8d702baa2a2618/docs/PROJECT_STATUS_CURRENT.md). Local unpublished work unknown; retired Claude alternative excluded. No historical evidence deleted.
