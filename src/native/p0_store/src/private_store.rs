@@ -348,3 +348,7 @@ mod tests {
         assert!(!p.exists());
     }
 }
+
+// Trusted native synthetic staged-file custody.
+#[path = "file_custody.rs"]
+pub mod file_custody;

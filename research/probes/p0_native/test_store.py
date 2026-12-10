@@ -37,34 +37,34 @@ def main():
     if subprocess.check_output(['git', 'status', '--porcelain'], cwd=repo).strip():
         raise ValueError('Primary clone not clean')
     # Stage only the known transition from the previous tested source.
-    names = ('Cargo.toml', 'src/lib.rs', 'src/transaction.rs', 'src/upgrade.rs', 'src/private_path.rs', 'src/private_store.rs', 'migrations/001.sql', 'migrations/002.sql')
+    names = ('Cargo.toml', 'src/lib.rs', 'src/transaction.rs', 'src/upgrade.rs', 'src/private_path.rs', 'src/private_store.rs', 'src/file_custody.rs', 'migrations/001.sql', 'migrations/002.sql')
     canonical = {name: subprocess.check_output(['git', 'show', 'HEAD:src/native/p0_store/' + name], cwd=repo) for name in names}
-    previous = {
-        'src/private_path.rs': subprocess.check_output(['git', 'cat-file', 'blob', '9bb3b1925f19b727908f4140a7539e0941e59e2d'], cwd=repo),
-        'src/private_store.rs': subprocess.check_output(['git', 'cat-file', 'blob', '7fbb4f6b5e429651cf181020fda6421cfeb9ddb7'], cwd=repo),
-    }
+    previous = {'src/private_store.rs': subprocess.check_output(['git', 'cat-file', 'blob', 'b40d60b74833c90eaaa630cc71deb85f66bcabb9'], cwd=repo)}
     for name, data in canonical.items():
         target = store / name
         if target.exists():
             prior = target.read_bytes()
             if prior != data and prior != previous.get(name):
                 raise ValueError('Staged source differs: ' + name)
-        else:
+        elif name != 'src/file_custody.rs':
             raise ValueError('Staged source missing: ' + name)
-    for directory, allowed in (('src', {'lib.rs', 'transaction.rs', 'upgrade.rs', 'private_path.rs', 'private_store.rs'}), ('migrations', {'001.sql', '002.sql'})):
+    for directory, allowed in (('src', {'lib.rs', 'transaction.rs', 'upgrade.rs', 'private_path.rs', 'private_store.rs', 'file_custody.rs'}), ('migrations', {'001.sql', '002.sql'})):
         if not {p.relative_to(store / directory).as_posix() for p in (store / directory).rglob('*') if p.is_file()} <= allowed:
             raise ValueError('Unexpected source inventory before staging')
-    for name in ('src/private_path.rs', 'src/private_store.rs'):
+    for name in ('src/private_store.rs', 'src/file_custody.rs'):
         target = store / name
         if not target.exists() or target.read_bytes() != canonical[name]:
             stage = target.with_name(target.name + '.next')
             with stage.open('xb') as f:
                 f.write(canonical[name])
-            stage.replace(target)  # only exact verified predecessor bytes may be replaced
+            if name == 'src/file_custody.rs':
+                stage.rename(target)  # Windows refuses an existing destination
+            else:
+                stage.replace(target)  # only exact verified predecessor bytes may be replaced
     for name, data in canonical.items():
         if (store / name).read_bytes() != data:
             raise ValueError('Staged source verification failed: ' + name)
-    for directory, names in (('src', {'lib.rs', 'transaction.rs', 'upgrade.rs', 'private_path.rs', 'private_store.rs'}), ('migrations', {'001.sql', '002.sql'})):
+    for directory, names in (('src', {'lib.rs', 'transaction.rs', 'upgrade.rs', 'private_path.rs', 'private_store.rs', 'file_custody.rs'}), ('migrations', {'001.sql', '002.sql'})):
         if {p.relative_to(store / directory).as_posix() for p in (store / directory).rglob('*') if p.is_file()} != names:
             raise ValueError('Unexpected source inventory')
     with zipfile.ZipFile(review) as z:
@@ -80,6 +80,7 @@ def main():
         raise ValueError('Pinned installed Rust toolchain missing')
     env = os.environ.copy()
     env.pop('ACADEMIQ_CRASH_CHILD', None)
+    env.pop('ACADEMIQ_CUSTODY_CHILD', None)
     for name in ('LIBSQLITE3_FLAGS', 'SQLITE_MAX_COLUMN', 'SQLITE_MAX_EXPR_DEPTH', 'SQLITE_MAX_VARIABLE_NUMBER', 'LIBSQLITE3_SYS_BUNDLING'):
         env.pop(name, None)
     env.update(CARGO_HOME=str(cache), CARGO_TARGET_DIR=str(probe / 'target'), CARGO_NET_OFFLINE='true', LIBSQLITE3_SYS_USE_PKG_CONFIG='0')
@@ -112,7 +113,7 @@ def main():
         raise ValueError('Integrated artifact changed during test')
     result = log.read_text(encoding='utf-8')
     print('Test log:', log)
-    if code != 0 or not re.search(r'test result: ok\. 50 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out', result):
+    if code != 0 or not re.search(r'test result: ok\. 60 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out', result):
         raise SystemExit('Native store tests incomplete or failed; preserve log')
     for marker in ('ABRUPT_EXIT_VERIFIED point=4 child_code=73 prior=(1, 0, 0)', 'ABRUPT_EXIT_VERIFIED point=5 child_code=74 prior=(2, 1, 1)'):
         if marker not in result:
@@ -123,9 +124,12 @@ def main():
     for marker in ('PRIVATE_SQLITE_REPLAY_VERIFIED', 'PRIVATE_SQLITE_SIDECARS_VERIFIED', 'PRIVATE_SQLITE_PREMUTATION_REJECTED', 'PRIVATE_OWNER_SCOPE_VERIFIED'):
         if marker not in result:
             raise SystemExit('Missing private SQLite evidence; preserve log')
+    for marker in ('PRIVATE_PROMOTION_REPLAY_VERIFIED', 'PRIVATE_PROMOTION_CONFLICT_REJECTED', 'PRIVATE_PROMOTION_ABRUPT_VERIFIED point=1 child_code=75', 'PRIVATE_PROMOTION_ABRUPT_VERIFIED point=2 child_code=76'):
+        if marker not in result:
+            raise SystemExit('Missing promotion evidence; preserve log')
     with log.open('a', encoding='utf-8') as out:
-        out.write('NATIVE_STORE_TESTS_PASSED 50/50\n')
-    print('NATIVE_STORE_TESTS_PASSED 50/50')
+        out.write('NATIVE_STORE_TESTS_PASSED 60/60\n')
+    print('NATIVE_STORE_TESTS_PASSED 60/60')
 
 
 if __name__ == '__main__':

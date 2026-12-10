@@ -894,6 +894,16 @@
       "path": "docs/evidence/2026-12-10-EV-0070-sqlite-owner-correction.md",
       "purpose": "EV-0070 source-matched partial Windows test evidence and targeted same-user default-owner correction",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0071-sqlite-pass-native-promotion.md",
+      "purpose": "EV-0071 source-matched 50/50 native test evidence and native staged-file promotion preparation",
+      "status": "verified"
+    },
+    {
+      "path": "src/native/p0_store/src/file_custody.rs",
+      "purpose": "Trusted synthetic Windows staged file promotion/reconciliation and ten tests; target execution pending",
+      "status": "proposed"
     }
   ],
   "verification": {
@@ -902,7 +912,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0070: 43/50 Windows native tests passed; all 40 prior regressions, three new rejection cases; seven private SQLite creation ACL_OWNER failures. Log records exact tested HEAD 9e323ee and 8/8 source hashes independently matched. Compile 2.43s, tests 1.54s. Likely elevated token default owner differs from user; exact failing file/API vs mismatch unconfirmed. Scoped same-user duplicate default-owner correction and categorical diagnostics authored, not executed. Prior A4 120/120 source, owner-reported 44/44 browser; A5 70/70; A2/A5 194/194; portable 206/206; mocked frontend 6/6; integrated desktop 2/2; selected dependency identities 252/252. No formal acceptance. Current validator/local custody and target gates outstanding; see scorecard.",
+    "evidenceSummary": "EV-0071: Windows native 50/50, 10/10 private SQLite; seven prior ACL_OWNER failures resolved. Default owner Administrators, scoped duplicate and restoration, real WAL/SHM and replay verified. Compile 4.08s, tests 1.42s; all eight source hashes independently matched 52e0687; final runner marker present. Ten staged-file promotion/reconciliation tests authored (two child exits), unexecuted. Prior A4 120/120 source, owner-reported 44/44 browser; A5 70/70; A2/A5 194/194; portable 206/206; mocked frontend 6/6; integrated desktop 2/2; selected dependency identities 252/252. No formal acceptance. Current validator stdout/local custody and full target gates outstanding; see scorecard.",
     "unexecutedChecks": [
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
@@ -978,7 +988,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "9e323eea3013f32947416e4a8607a2e33fca8a0e",
+      "remoteHeadSha": "52e0687f8d6eaf9a24ce69e771e670852795720e",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -987,7 +997,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "P0 ADR-026: execute corrected 50-test Windows native private SQLite suite. EV-0070 43/50, all 40 prior and three new rejection cases; seven ACL_OWNER failures, 8/8 source hashes matched. Scoped same-user duplicate default-owner correction preserves strict ACL policy; no OS/process token or existing-file ownership changes. Guarded sync, validator, test_store.py; upload new numbered log even on failure. Expect prior markers and PRIVATE_OWNER_SCOPE_VERIFIED. Preserve locks/cache/executables/fixtures/logs; no downloads, integrated rebuild or settings changes. If failure persists, use member/API/owner diagnostics before further correction. Dependent file promotion and restore held until pass; no P1/A7.",
+  "nextAuthorizedAction": "P0 ADR-026: execute 60-test native Windows staged-file promotion suite. EV-0071 verified 50/50, 8/8 source hashes and final runner marker; ten new tests including actual child exit after issue and after move unexecuted. Guarded sync, native validator, test_store.py; upload new numbered log including failure and relevant child log if interrupted case fails. Expect prior markers plus PRIVATE_PROMOTION_REPLAY_VERIFIED, PRIVATE_PROMOTION_CONFLICT_REJECTED and PRIVATE_PROMOTION_ABRUPT_VERIFIED points 1/2 codes 75/76. Preserve prior fixtures/logs, reviewed locks/cache/executables; no downloads, OS changes, integrated rebuild, real data or destructive ambiguous recovery. Then native backup/restore activation, bounded workers, integrated resources and applicable acceptance. No P1/A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1244,6 +1254,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0070-sqlite-owner-correction.md",
       "role": "EV-0070 seven ACL_OWNER failures; scoped duplicate-token correction pending target execution"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0071-sqlite-pass-native-promotion.md",
+      "role": "EV-0071 private SQLite full pass, promotion and restart reconciliation tests prepared"
     }
   ],
   "existingGovernance": {
@@ -1274,6 +1288,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "24ed8e60ddb605b919c2fb361b88f9b0827fa9989afede28213c563404a0479a"
+    "canonicalSha256": "95406bda18e2e266b77358e8ec28fcf27375d54b4e4b763cb114a65a12bbb834"
   }
 }
