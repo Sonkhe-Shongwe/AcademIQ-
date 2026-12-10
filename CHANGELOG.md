@@ -157,3 +157,7 @@ Five P0 tables, checksum-ledger migrations, pre-upgrade snapshot, atomic scoped 
 ## 2026-12-10 | EV-0040 P0 storage hardening
 
 Migration-derived schema validation, private POSIX directory and SQLite file/sidecar checks, private verified backup and competing-writer safety. 20/20 new assertions, 26/26 SQLite regression; 97 distinct verified P0 source assertions overall, no full acceptance credit. [Evidence](docs/evidence/2026-12-10-A6-P0-storage-guards.md).
+
+## 2026-12-10 | EV-0041 P0 response validation and integration
+
+Closed success DTO, post-write scoped version validation, rollback on invalid result, historical receipt validation. Real adopted request projection to SQLite with synthetic workspace handler, 29/29 new and 77/77 regression assertions; 126 distinct verified P0 source assertions overall. No full acceptance credit. [Evidence](docs/evidence/2026-12-10-A6-P0-response-integration.md).

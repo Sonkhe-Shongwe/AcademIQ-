@@ -44,6 +44,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0038 | [Repository documentation audit](2026-12-10-EV-0038-documentation-audit.md) | — |
 | EV-0039 | [P0 durable SQLite adapter 26/26; boundary regression 51/51](2026-12-10-A6-P0-sqlite-store.md) | [JSON](2026-12-10-EV-0039-sqlite-results.json) · [adapter](../../src/portable/core/sqlite_store.cjs) · [tests](../../tests/portable/sqlite_store.test.cjs) |
 | EV-0040 | [P0 storage guards 20/20; SQLite regression 26/26](2026-12-10-A6-P0-storage-guards.md) | [JSON](2026-12-10-EV-0040-storage-guards-results.json) |
+| EV-0041 | [P0 response integration 29/29; 77/77 regressions](2026-12-10-A6-P0-response-integration.md) | [JSON](2026-12-10-EV-0041-response-integration-results.json) |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

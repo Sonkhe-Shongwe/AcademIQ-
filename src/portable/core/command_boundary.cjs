@@ -77,6 +77,34 @@ function createBoundary(contract){
     return freeze(cmd);
   },canonical,mode:name=>ops.get(name)?.mode});
 }
+// Closed P0 success DTO. No warning or external-operation producer is admitted
+// yet; require empty arrays until their typed contracts are implemented.
+function checkedResult(value,cmd,affected,tx){
+  const reject=()=>fail("IO_FAILURE");
+  const id=k=>typeof k==="string"&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(k)&&!forbidden.has(k);
+  function fields(v,max){
+    if(!obj(v)||![Object.prototype,null].includes(Object.getPrototypeOf(v)))reject();
+    const keys=Reflect.ownKeys(v);if(keys.length>max)reject();
+    const out=Object.create(null);
+    for(const k of keys){const d=Object.getOwnPropertyDescriptor(v,k);if(typeof k!=="string"||forbidden.has(k)||!d.enumerable||!own(d,"value"))reject();out[k]=d.value;}
+    return out;
+  }
+  function array(v,max){
+    if(!Array.isArray(v)||Object.getPrototypeOf(v)!==Array.prototype||v.length>max||Reflect.ownKeys(v).length!==v.length+1)reject();
+    const a=[];for(let i=0;i<v.length;i++){const d=Object.getOwnPropertyDescriptor(v,String(i));if(!d||!d.enumerable||!own(d,"value"))reject();a.push(d.value);}return a;
+  }
+  const o=fields(value,5),required=["commandId","recordIds","resultVersions","warnings","pendingExternalOperations"];
+  if(required.some(k=>!own(o,k))||o.commandId!==cmd.commandId||!id(o.commandId))reject();
+  const ids=array(o.recordIds,1000),versions=fields(o.resultVersions,1000);
+  if(ids.some(k=>!id(k))||new Set(ids).size!==ids.length)reject();
+  const expected=new Set([...affected,...ids]);
+  if(Object.keys(versions).length!==expected.size)reject();
+  for(const k of expected){const n=versions[k];if(!id(k)||!own(versions,k)||!Number.isSafeInteger(n)||n<1||n>2147483647||(tx&&tx.getVersion(k)!==n))reject();}
+  const warnings=array(o.warnings,0),pendingExternalOperations=array(o.pendingExternalOperations,0);
+  const result={commandId:o.commandId,recordIds:ids,resultVersions:Object.fromEntries(Object.entries(versions)),warnings,pendingExternalOperations};
+  if(utf8Size(JSON.stringify(result))>65536)fail("RESOURCE_LIMIT");
+  return freeze(result);
+}
 // Trusted synchronous port: transaction(workspaceId, callback) MUST atomically
 // commit or roll back effects and receipt together; all tx access workspace scoped.
 // Only registered mutation handlers; staged/preview/external operations separate.
@@ -88,15 +116,13 @@ function createDispatcher({boundary,store,digest,handlers}){
     if(!h||boundary.mode(cmd.operation)!=="mutation"||typeof h.affected!=="function"||typeof h.apply!=="function")fail("PERMISSION_DENIED");
     const d=digest(boundary.canonical(cmd));if(typeof d!=="string"||!/^[a-f0-9]{64}$/.test(d))throw new Error("Invalid digest port");
     return store.transaction(cmd.workspaceId,tx=>{
-      const prior=tx.readReceipt(cmd.commandId);if(prior){if(prior.digest!==d)fail("IDEMPOTENCY_MISMATCH");return freeze(JSON.parse(JSON.stringify(prior.result)));}
+      const prior=tx.readReceipt(cmd.commandId);if(prior){if(prior.digest!==d)fail("IDEMPOTENCY_MISMATCH");return checkedResult(prior.result,cmd,Object.keys(cmd.expectedVersions),null);}
       const affected=h.affected(tx,cmd);
       if(!Array.isArray(affected)||affected.some(k=>typeof k!=="string")||new Set(affected).size!==affected.length)throw new Error("Invalid handler version scope");
       if(JSON.stringify(Object.keys(cmd.expectedVersions).sort())!==JSON.stringify(affected.slice().sort()))fail("STALE_VERSION");
       for(const k of affected)if(tx.getVersion(k)!==cmd.expectedVersions[k])fail("STALE_VERSION");
       const result=h.apply(tx,cmd);
-      if(!obj(result)||typeof result.then==="function")throw new Error("Invalid synchronous handler result");
-      // Detailed result DTO enforcement remains an adapter/handler obligation.
-      const stored=freeze(JSON.parse(JSON.stringify(result)));
+      const stored=checkedResult(result,cmd,affected,tx);
       tx.writeReceipt(cmd.commandId,{digest:d,result:stored,operation:cmd.operation});return stored;
     });
   }});

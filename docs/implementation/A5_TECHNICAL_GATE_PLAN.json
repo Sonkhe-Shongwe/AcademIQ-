@@ -732,6 +732,16 @@
       "scope": "Schema drift, POSIX metadata/path guards, verified private v1 backup and competing writer; no full case closure",
       "passed": 20,
       "failed": 0
+    },
+    {
+      "ref": "docs/evidence/2026-12-10-A6-P0-response-integration.md",
+      "caseIds": [
+        "TG05-E01",
+        "TG05-E02"
+      ],
+      "scope": "Closed success DTO, scoped version and receipt validation, rollback of invalid result, representative real request/SQLite integration; no full case closure",
+      "passed": 29,
+      "failed": 0
     }
   ],
   "ownerDisposition": {

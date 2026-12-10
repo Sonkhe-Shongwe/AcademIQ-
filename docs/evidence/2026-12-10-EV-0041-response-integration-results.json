@@ -1,0 +1,155 @@
+{
+  "evidence": "EV-0041",
+  "expectedParent": "b51b2b1d94db8bfede66fc2e4d86f8592db8a5b9",
+  "runtime": "v22.16.0",
+  "sqlite": "3.49.1",
+  "platform": "linux",
+  "command": "node tests/portable/response_integration.test.cjs",
+  "sourceHashes": {
+    "command_boundary": "f3a706c86ed3f0bb5c7cd05c74520d79da41c7b1d1b8500200996f4cef568622",
+    "response_integration_test": "c498b62cb3fbfd3d2dfbd793f5a16cc9663a6796904a77734803e61e8cf883d5",
+    "sqlite_store_test": "64631090b7fe011e7050e4c81e47df8b3d5ea8cb4ab76c5246a4c1582ae7305b"
+  },
+  "requestSchemaBlob": "174369efb65a1a9f9f7856ca37ed7d25c44272aa",
+  "canonicalProjectionSha256": "11e76fb1b65a1cc5eb525263fd3d54a3859343ce92df4d265f1c6278bc276a97",
+  "results": [
+    {
+      "name": "actual request boundary commits workspace event and closed receipt",
+      "passed": true
+    },
+    {
+      "name": "actual schema rejects unknown payload field before handler",
+      "passed": true
+    },
+    {
+      "name": "actual schema rejects missing required field before handler",
+      "passed": true
+    },
+    {
+      "name": "actual boundary denies wrong workspace before handler",
+      "passed": true
+    },
+    {
+      "name": "actual boundary denies disabled operation before handler",
+      "passed": true
+    },
+    {
+      "name": "actual parser rejects duplicate key before handler",
+      "passed": true
+    },
+    {
+      "name": "stale and incomplete versions never mutate",
+      "passed": true
+    },
+    {
+      "name": "restart replay returns identical historical result without handler",
+      "passed": true
+    },
+    {
+      "name": "changed canonical payload with same key rejected",
+      "passed": true
+    },
+    {
+      "name": "unknown response property rolls back",
+      "passed": true
+    },
+    {
+      "name": "missing response property rolls back",
+      "passed": true
+    },
+    {
+      "name": "wrong command ID rolls back",
+      "passed": true
+    },
+    {
+      "name": "duplicate result IDs roll back",
+      "passed": true
+    },
+    {
+      "name": "foreign result ID rolls back",
+      "passed": true
+    },
+    {
+      "name": "missing affected result version rolls back",
+      "passed": true
+    },
+    {
+      "name": "extra result version rolls back",
+      "passed": true
+    },
+    {
+      "name": "incorrect persisted version rolls back",
+      "passed": true
+    },
+    {
+      "name": "noninteger version rolls back",
+      "passed": true
+    },
+    {
+      "name": "nonempty warning rejected until typed producer exists",
+      "passed": true
+    },
+    {
+      "name": "nonempty external operations rejected until admitted",
+      "passed": true
+    },
+    {
+      "name": "sparse result array rolls back",
+      "passed": true
+    },
+    {
+      "name": "accessor response rejected without invoking getter",
+      "passed": true
+    },
+    {
+      "name": "symbol response property rolls back",
+      "passed": true
+    },
+    {
+      "name": "async handler result rolls back",
+      "passed": true
+    },
+    {
+      "name": "nonobject response rolls back",
+      "passed": true
+    },
+    {
+      "name": "oversized result array rolls back",
+      "passed": true
+    },
+    {
+      "name": "same failed command key remains available for valid retry",
+      "passed": true
+    },
+    {
+      "name": "historical replay after later commit does not compare current version",
+      "passed": true
+    },
+    {
+      "name": "malformed stored receipt fails closed without mutation or replay",
+      "passed": true
+    }
+  ],
+  "passed": 29,
+  "failed": 0,
+  "regressions": [
+    {
+      "suite": "sqlite_store.test.cjs",
+      "runtime": "Node/SQLite Linux",
+      "passed": 26,
+      "failed": 0,
+      "scope": "Updated synthetic coordinator fixture to closed success DTO; exact full boundary module present."
+    },
+    {
+      "suite": "command_boundary.test.cjs",
+      "runtime": "connector V8; exact pinned complete 62-operation schema; SHA-256",
+      "passed": 51,
+      "failed": 0
+    }
+  ],
+  "priorStorageGuards": {
+    "passed": 20,
+    "failed": 0,
+    "scope": "EV-0040; unchanged store/guards, not rerun."
+  }
+}
