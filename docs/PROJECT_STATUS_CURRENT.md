@@ -59,3 +59,5 @@ Do not sum these into acceptance percentages. Repeated execution is not addition
 EV-0049: owner-local structural validator exposed four unsupported artifact status values. Corrected to proposed without changing schema or validator; connector-equivalent full validation passed. Native rerun and dependency preparation remain next. No formal acceptance credit.
 
 EV-0050: owner-reported native validator passed; 405 packages resolved, then inline Python quoting failed before crate fetch. Standalone lock checker 6/6 synthetic checks, explicit resume prepared. Prior evidence and acceptance percentages unchanged; actual audit and build pending.
+
+EV-0051: owner dependency preparation passed; independent uploaded lock/audit/license bundle reconciliation 246/246 selected records and 157/157 distinct text hashes. All 246 license metadata entries present; 5 standalone text exceptions, 35 build targets pending narrow review. Exporter synthetic 4/4. No Windows compile or formal acceptance; 90.9% P0 source-area and 8.3% A6 proxy unchanged. Next: existing-cache build-review export, review, then locked offline compile.
