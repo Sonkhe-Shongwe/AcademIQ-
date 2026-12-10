@@ -307,3 +307,7 @@ EV-0095: owner screenshot reports M09_BUILD_PASSED BUILD=2 SELECTED=252, cached 
 ## 2026-12-10 | EV-0096 M09 exit capture correction
 
 EV-0096 AQ-P0-M09-003 RECONCILED partial: elevated run 001 journey 1 application PASS epoch 1->2 version 4, worker active 2->0 exit 81, bridge observed 2047ms, journey start 14467ms, app EXIT_MS=21859; zero remaining observed processes. Measurement exitCode missing; journeyPassed false, second journey not reached. Documented Start-Process redirected-output exit-code capture issue is consistent with source. AQ-P0-M09-004 PREPARED measurement-only correction retaining exact process handle, bounded exit wait, non-null real exit code and named pass predicates. Reuse build 002, fresh numbered fixture, preserve 001; no rebuild/retest/restart. P0 8/9 implemented/verified, formal 0/33.
+
+## 2026-12-10 | EV-0097 M09 integrated pilot pass
+
+EV-0097 AQ-P0-M09-004 RECONCILED PASS: elevated integrated pilot build 002/run 002, 2/2 journeys, 26/26 named conditions, 3/3 independent runner DB checks, 67 resource samples, both exit codes 0 and zero remaining observed processes; measurement raw hash matches receipt. Bridge 2092/1023ms; maximum idle private 163094528 bytes, maximum overlap private 171692032 bytes, minimum available 1533255680 bytes. Within preliminary planning envelopes, not final budget/installed acceptance. M09 partial; 8/9 (88.9%) implemented and verified, formal 0/33. Next bounded installed-candidate and final acceptance preparation; no repeat pilot.
