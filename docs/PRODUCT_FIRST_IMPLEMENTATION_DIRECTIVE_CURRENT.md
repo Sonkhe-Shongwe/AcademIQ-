@@ -15,3 +15,5 @@ Owner direction EV-0078 (2026-12-10): explicit resumption received; prior discus
 Owner direction EV-0081 (2026-12-10): following diagnostic pause and independent console-host reproduction, owner approved narrow detached-process/readback correction and target verification only. Retry discipline and all existing acceptance/authority unchanged.
 
 Owner direction EV-0083 (2026-12-10): continue M08 following verified EV-0082. Existing ADR-026 synthetic P0 authority, retry discipline and acceptance restrictions unchanged.
+
+Owner direction EV-0089 (2026-12-10): after fixture 024 check-and-stop, owner explicitly resumed and approved larger milestone-first implementation/verification batches, preserving all existing ADR-026 scope, R0 and formal acceptance boundaries. Avoid unnecessary incremental owner executions. This is not separate reboot, installation or A7 authority.

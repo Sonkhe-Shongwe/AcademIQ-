@@ -1,6 +1,6 @@
 //! Bounded Windows x64 synthetic worker lifecycle under ADR-026.
-//! No renderer launch API, document access, production worker, or restart
-//! reconciliation claim. Job assignment at process creation avoids the
+//! No renderer launch API, document access or production worker. Recovery
+//! is bounded to trusted same-host synthetic records. Job assignment avoids the
 //! suspended-but-unassigned crash window. No handle inheritance.
 use super::*;
 use std::{ffi::c_void, mem::{size_of,zeroed}, os::windows::{ffi::OsStrExt,io::{AsRawHandle,FromRawHandle,OwnedHandle}},ptr::{null,null_mut},time::Instant};
@@ -9,7 +9,9 @@ type Ptr=*mut c_void;
 const MARKER:&str="worker-unsettled.rec";
 const REAPED:&str="worker-reaped.rec";
 const PREPARED:&str="worker-prepared.rec";
-const MARKER_PREFIX:&[u8]=b"synthetic-worker-v2:";
+const MARKER_PREFIX:&[u8]=b"synthetic-worker-v3:";
+const LEGACY_PREFIX:&[u8]=b"synthetic-worker-v2:";
+const RECORD_MAX:usize=128;
 const MEMORY:usize=128*1024*1024;
 const RESERVE:u64=500_000_000;
 const MAX_PROCESSES:u32=2;
@@ -43,6 +45,9 @@ unsafe extern "system" {
     fn QueryInformationJobObject(job:Ptr,class:u32,info:Ptr,len:u32,returned:*mut u32)->i32;
     fn TerminateJobObject(job:Ptr,code:u32)->i32;
     fn GlobalMemoryStatusEx(status:*mut MemoryStatus)->i32;
+    fn GetTickCount64()->u64;
+    fn QueryPerformanceCounter(value:*mut i64)->i32;
+    fn QueryPerformanceFrequency(value:*mut i64)->i32;
     fn InitializeProcThreadAttributeList(list:Ptr,count:u32,flags:u32,size:*mut usize)->i32;
     fn UpdateProcThreadAttribute(list:Ptr,flags:u32,attribute:usize,value:Ptr,size:usize,previous:Ptr,returned:*mut usize)->i32;
     fn DeleteProcThreadAttributeList(list:Ptr);
@@ -61,20 +66,60 @@ unsafe extern "system" {
 unsafe extern "system" {
     fn BCryptGenRandom(algorithm:Ptr,buffer:*mut u8,len:u32,flags:u32)->i32;
 }
+// Documented boot-relative counters. Both include sleep/hibernate. QPC is
+// monotonic within a boot (cross-thread +/- one tick ordering ambiguity).
+// A strict backward difference in BOTH counters, with unchanged frequency,
+// is positive reset evidence on the same trusted, non-restored physical host.
+// This is deliberately sufficient, not necessary: ambiguity stays blocked.
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]
+struct BootSample {uptime:u64,ticks:u64,freq:u64}
+fn boot_sample()->StoreResult<BootSample>{
+    let (mut ticks,mut freq)=(0i64,0i64);
+    let uptime=unsafe{GetTickCount64()};
+    if unsafe{QueryPerformanceCounter(&mut ticks)}==0||
+        unsafe{QueryPerformanceFrequency(&mut freq)}==0||ticks<=0||freq<=0{
+        return guard("WORKER_BOOT_SAMPLE");
+    }
+    Ok(BootSample{uptime,ticks:ticks as u64,freq:freq as u64})
+}
+fn reset_proven(old:BootSample,now:BootSample)->bool{
+    old.freq>0&&old.freq==now.freq&&
+        now.uptime.checked_add(1000).is_some_and(|v|v<old.uptime)&&
+        now.ticks.checked_add(now.freq).is_some_and(|v|v<old.ticks)
+}
+fn lower_hex(v:&[u8],len:usize)->bool {
+    v.len()==len&&v.iter().all(|b|b.is_ascii_digit()||(b'a'..=b'f').contains(b))
+}
+fn encode_marker(nonce:[u8;16],boot:BootSample)->Vec<u8>{
+    let mut bytes=MARKER_PREFIX.to_vec();
+    for b in nonce {bytes.extend(format!("{b:02x}").bytes());}
+    bytes.extend(format!(":{:016x}:{:016x}:{:016x}\n",boot.uptime,boot.ticks,boot.freq).bytes());
+    bytes
+}
 fn new_marker()->StoreResult<Vec<u8>> {
     let mut nonce=[0u8;16];
     // System-preferred Windows CSPRNG; no additional package or external service.
     if unsafe{BCryptGenRandom(null_mut(),nonce.as_mut_ptr(),16,2)}!=0 {
         return guard("WORKER_NONCE");
     }
-    let mut bytes=MARKER_PREFIX.to_vec();
-    for b in nonce {bytes.extend(format!("{b:02x}").bytes());}
-    bytes.push(b'\n');
-    Ok(bytes)
+    Ok(encode_marker(nonce,boot_sample()?))
+}
+fn marker_boot(bytes:&[u8])->Option<BootSample>{
+    let body=bytes.strip_prefix(MARKER_PREFIX)?.strip_suffix(b"\n")?;
+    let mut parts=body.split(|b|*b==b':');
+    if !lower_hex(parts.next()?,32){return None;}
+    fn field(v:&[u8])->Option<u64>{
+        if !lower_hex(v,16){return None;}
+        u64::from_str_radix(std::str::from_utf8(v).ok()?,16).ok()
+    }
+    let boot=BootSample{uptime:field(parts.next()?)?,ticks:field(parts.next()?)?,freq:field(parts.next()?)?};
+    if parts.next().is_some()||boot.ticks==0||boot.freq==0||
+        boot.ticks>i64::MAX as u64||boot.freq>i64::MAX as u64{return None;}
+    Some(boot)
 }
 fn valid_marker(bytes:&[u8])->bool {
-    bytes.strip_prefix(MARKER_PREFIX).and_then(|v|v.strip_suffix(b"\n"))
-        .is_some_and(|v|v.len()==32&&v.iter().all(|b|b.is_ascii_digit()||(b'a'..=b'f').contains(b)))
+    marker_boot(bytes).is_some()||bytes.strip_prefix(LEGACY_PREFIX).and_then(|v|v.strip_suffix(b"\n"))
+        .is_some_and(|v|lower_hex(v,32))
 }
 fn owned(h:Ptr)->StoreResult<OwnedHandle> {
     if h.is_null()||h as isize == -1 {return guard("WORKER_HANDLE");}
@@ -185,7 +230,7 @@ impl Job {
 
 pub(super) fn ensure_idle(root:&PrivateRoot)->StoreResult<()> {
     let _scope=OwnerScope::enter()?;
-    if read_optional(root,MARKER,64)?.is_some()||read_optional(root,REAPED,64)?.is_some()||read_optional(root,PREPARED,64)?.is_some(){
+    if read_optional(root,MARKER,RECORD_MAX)?.is_some()||read_optional(root,REAPED,RECORD_MAX)?.is_some()||read_optional(root,PREPARED,RECORD_MAX)?.is_some(){
         return guard("WORKER_RECONCILE_REQUIRED");
     }
     Ok(())
@@ -195,14 +240,34 @@ pub(super) fn ensure_idle(root:&PrivateRoot)->StoreResult<()> {
 // A new launch cannot occur while either record remains. The exact nonce
 // ties a durable reaping receipt to the single admitted operation.
 pub(super) fn reconcile_reaped(root:&PrivateRoot,_lease:&SelectionJournal<'_>)->StoreResult<()> {
+    // This scope is released before settlement enters its own. The exclusive
+    // journal lease remains held. No process enumeration/termination is used.
+    record_reset_receipt(root)?;
     settle_reaped(root)
+}
+fn record_reset_receipt(root:&PrivateRoot)->StoreResult<()>{
+    let _scope=OwnerScope::enter()?;
+    if read_optional(root,PREPARED,RECORD_MAX)?.is_some()||
+        read_optional(root,REAPED,RECORD_MAX)?.is_some(){return Ok(());}
+    if let Some(marker)=read_optional(root,MARKER,RECORD_MAX)? {
+        if let Some(old)=marker_boot(&marker){
+            let now=boot_sample()?;
+            if reset_proven(old,now){
+                // Same trusted host; kernel lifetime ended after admission.
+                // Commit matching receipt before the ordinary settlement path.
+                write_new(root,REAPED,&marker)?;
+                if required(root,REAPED,RECORD_MAX)?!=marker{return guard("WORKER_RECEIPT_MISMATCH");}
+            }
+        }
+    }
+    Ok(())
 }
 fn settle_reaped(root:&PrivateRoot)->StoreResult<()> {
     {
         let _scope=OwnerScope::enter()?;
-        let marker=read_optional(root,MARKER,64)?;
-        let proof=read_optional(root,REAPED,64)?;
-        let prepared=read_optional(root,PREPARED,64)?;
+        let marker=read_optional(root,MARKER,RECORD_MAX)?;
+        let proof=read_optional(root,REAPED,RECORD_MAX)?;
+        let prepared=read_optional(root,PREPARED,RECORD_MAX)?;
         if let Some(p)=prepared {
             // The launch barrier is removed only after the exact unsettled
             // marker is durable, and before any CreateProcess call. While
@@ -274,13 +339,13 @@ impl Worker {
         }
         if self.job.quiescent()?.is_none(){return guard("WORKER_STILL_ACTIVE");}
         let _scope=OwnerScope::enter()?;
-        if read_optional(&self.root,PREPARED,64)?.is_some(){return guard("WORKER_PREPARATION_MISMATCH");}
-        if !valid_marker(&self.marker)||required(&self.root,MARKER,64)?!=self.marker {
+        if read_optional(&self.root,PREPARED,RECORD_MAX)?.is_some(){return guard("WORKER_PREPARATION_MISMATCH");}
+        if !valid_marker(&self.marker)||required(&self.root,MARKER,RECORD_MAX)?!=self.marker {
             return guard("WORKER_MARKER");
         }
         // Exclusive creation and sync_all via guarded custody helper.
         write_new(&self.root,REAPED,&self.marker)?;
-        if required(&self.root,REAPED,64)?!=self.marker{return guard("WORKER_RECEIPT_MISMATCH");}
+        if required(&self.root,REAPED,RECORD_MAX)?!=self.marker{return guard("WORKER_RECEIPT_MISMATCH");}
         Ok(())
     }
     fn clear(&mut self)->StoreResult<()> {
@@ -323,7 +388,7 @@ impl Drop for Worker {
 }
 
 // The first native slice admits only exact synthetic test payloads. A real
-// worker executable/IPC adapter and restart reconciliation are later work.
+// worker executable/IPC adapter and production integration are later work.
 #[cfg(test)]
 pub(super) enum Fixture {Exit,Tree,Sleep,Cap,Memory}
 #[cfg(test)]
@@ -357,18 +422,18 @@ fn launch_with_deadline(controller:&ActiveController<'_>,epoch:u32,fixture:Fixtu
 #[cfg(test)]
 fn prepare_launch(root:&PrivateRoot,marker:&[u8],point:u8)->StoreResult<()> {
     let _scope=OwnerScope::enter()?;
-    if !valid_marker(marker)||read_optional(root,PREPARED,64)?.is_some()||
-        read_optional(root,MARKER,64)?.is_some()||read_optional(root,REAPED,64)?.is_some(){
+    if !valid_marker(marker)||read_optional(root,PREPARED,RECORD_MAX)?.is_some()||
+        read_optional(root,MARKER,RECORD_MAX)?.is_some()||read_optional(root,REAPED,RECORD_MAX)?.is_some(){
         return guard("WORKER_RECONCILE_REQUIRED");
     }
     write_new(root,PREPARED,marker)?;
-    if required(root,PREPARED,64)?!=marker{return guard("WORKER_PREPARATION_MISMATCH");}
+    if required(root,PREPARED,RECORD_MAX)?!=marker{return guard("WORKER_PREPARATION_MISMATCH");}
     if point==1{std::process::exit(103);}
     write_new(root,MARKER,marker)?;
-    if required(root,MARKER,64)?!=marker{return guard("WORKER_MARKER");}
+    if required(root,MARKER,RECORD_MAX)?!=marker{return guard("WORKER_MARKER");}
     if point==2{std::process::exit(104);}
     io(fs::remove_file(root.path.join(PREPARED)))?;
-    if read_optional(root,PREPARED,64)?.is_some(){return guard("WORKER_PREPARATION_MISMATCH");}
+    if read_optional(root,PREPARED,RECORD_MAX)?.is_some(){return guard("WORKER_PREPARATION_MISMATCH");}
     // This scope drops on return, before process creation.
     Ok(())
 }
@@ -785,7 +850,89 @@ mod tests {
         assert_eq!(validate_generation(&r,"two").unwrap(),b);
         assert!(!r.path.join("activation").join("active-two").exists());
         assert_eq!(fs::read(&marker).unwrap(),before);
+        assert!(!reset_proven(marker_boot(&before).unwrap(),boot_sample().unwrap()));
+        {
+            use std::io::Write as _;
+            let mut snapshot=fs::OpenOptions::new().write(true).create_new(true)
+                .open(crash_path("worker-crash-original-marker.rec")).unwrap();
+            snapshot.write_all(&before).unwrap();snapshot.sync_all().unwrap();
+        }
+        println!("NATIVE_WORKER_BOOT_WITNESS_CAPTURED");
         println!("NATIVE_WORKER_CRASH_RESTART_BLOCKED_AND_PRESERVED");
+    }
+    #[test] fn boot_reset_policy_and_record_recovery(){
+        let old=BootSample{uptime:100_000,ticks:100_000_000,freq:1_000_000};
+        let earlier=BootSample{uptime:1_000,ticks:1_000_000,freq:old.freq};
+        assert!(reset_proven(old,earlier));
+        assert!(!reset_proven(old,old));
+        assert!(!reset_proven(old,BootSample{ticks:old.ticks,..earlier}));
+        assert!(!reset_proven(old,BootSample{uptime:old.uptime,..earlier}));
+        assert!(!reset_proven(old,BootSample{freq:2_000_000,..earlier}));
+        assert!(!reset_proven(old,BootSample{uptime:old.uptime-1000,ticks:old.ticks-old.freq,..old}));
+        assert!(!reset_proven(old,BootSample{uptime:u64::MAX,ticks:u64::MAX,..old}));
+        let valid=encode_marker([3u8;16],old);
+        assert_eq!(marker_boot(&valid),Some(old));
+        assert!(valid.len()<=RECORD_MAX);
+        assert!(marker_boot(&valid[..valid.len()-1]).is_none());
+        assert!(marker_boot(b"synthetic-worker-v2:00000000000000000000000000000000\n").is_none());
+        let sample=boot_sample().unwrap();
+        let later=boot_sample().unwrap();
+        assert!(!reset_proven(sample,later));
+        // Synthetic record only, no live process: exercise the real recovery
+        // path with artificial prior counters. This does NOT prove a real reboot.
+        let (r,a,b)=setup("worker-reset-policy");
+        let (mut c,one)=first(&r,&a);
+        c.rename(1,"edit",2,"Reset preserved edit",3).unwrap();
+        let fake_old=BootSample{uptime:later.uptime.checked_add(3_600_000).unwrap(),
+            ticks:later.ticks.checked_add(later.freq.checked_mul(3600).unwrap()).unwrap(),freq:later.freq};
+        let marker=encode_marker([7u8;16],fake_old);
+        {let _scope=OwnerScope::enter().unwrap();write_new(&c.root,MARKER,&marker).unwrap();}
+        drop(c);
+        let mut c=ActiveController::open(&r,false).unwrap();
+        assert_eq!(c.current().unwrap(),Some(one.clone()));
+        assert_eq!(c.workspace(1).unwrap(),("Reset preserved edit".to_owned(),3));
+        ensure_idle(&c.root).unwrap();
+        assert_eq!(validate_generation(&r,"one").unwrap(),a);
+        assert_eq!(validate_generation(&r,"two").unwrap(),b);
+        let mut w=launch(&c,1,Fixture::Exit).unwrap();
+        assert_ne!(w.marker,marker);
+        assert_eq!(w.wait(Duration::from_secs(5)).unwrap(),Outcome::Exited(82));
+        assert_eq!(c.activate("two",Some(&one),&b,true).unwrap().epoch,2);
+        c.close().unwrap();
+        println!("NATIVE_WORKER_BOOT_RESET_POLICY_VERIFIED synthetic_only=true");
+    }
+    #[test]
+    #[ignore="separate owner-authorized real Windows restart verification only"]
+    fn post_restart_recovers_live_crash(){
+        // Only the exact preceding successful crash fixture selected by the
+        // guarded runner. Never accepts a claimed reboot or mocked clock.
+        let r=PrivateRoot::open(&crash_path("activation-root-worker-crash")).unwrap();
+        let marker=r.path.join("activation").join(MARKER);
+        let original=fs::read(crash_path("worker-crash-original-marker.rec")).unwrap();
+        assert_eq!(fs::read(&marker).unwrap(),original);
+        let old=marker_boot(&original).unwrap();
+        let now=boot_sample().unwrap();
+        assert!(reset_proven(old,now),"No positive kernel-reset evidence; fixture unchanged, do not clear records");
+        assert!(!r.path.join("activation").join(REAPED).exists());
+        assert!(!r.path.join("activation").join(PREPARED).exists());
+        let a=validate_generation(&r,"one").unwrap();
+        let b=validate_generation(&r,"two").unwrap();
+        let one={let journal=SelectionJournal::open(&r,false).unwrap();journal.current().unwrap().unwrap()};
+        assert_eq!(one.epoch,1);
+        assert_eq!(one.generation,"one");
+        assert_eq!(one.manifest_sha256,a.manifest_sha256);
+        let mut c=ActiveController::open(&r,false).unwrap();
+        assert_eq!(c.current().unwrap(),Some(one.clone()));
+        assert_eq!(c.workspace(1).unwrap(),("Crash preserved live edit".to_owned(),3));
+        ensure_idle(&c.root).unwrap();
+        assert_eq!(validate_generation(&r,"one").unwrap(),a);
+        assert_eq!(validate_generation(&r,"two").unwrap(),b);
+        let mut w=launch(&c,1,Fixture::Exit).unwrap();
+        assert_ne!(w.marker,original);
+        assert_eq!(w.wait(Duration::from_secs(5)).unwrap(),Outcome::Exited(82));
+        assert_eq!(c.activate("two",Some(&one),&b,true).unwrap().epoch,2);
+        c.close().unwrap();
+        println!("NATIVE_WORKER_POST_RESTART_RECOVERY_VERIFIED");
     }
     #[test] fn abrupt_settlement_restarts_from_exact_receipt(){
         const ENV:&str="ACADEMIQ_WORKER_SETTLEMENT_CHILD";

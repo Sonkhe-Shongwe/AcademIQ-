@@ -273,3 +273,7 @@ EV-0087: fixture 022 failed 106 passed, 7 failed, six child-only ignored; 14/14 
 ## 2026-12-10 | EV-0088 settlement pass and prelaunch recovery
 
 EV-0088: fixture 023 passed 113/113, zero failed, six child-only ignored; 14/14 hashes match expected pins, changed worker independently rehashed. All 19 required markers and final marker; build 4.24s, run 20.67s; seven regressions resolved, settlement points 1/2 passed, mismatch rejected, watchdog 2028ms. AQ-P0-WORKER-009 RECONCILED; AQ-P0-WORKER-010 PREPARED prelaunch barrier and two tests; expect 115 passes, six ignored; target unexecuted. P0 7/9 (77.8%), M08 partial; no formal credit.
+
+## 2026-12-10 | EV-0089 prelaunch pass and final bounded recovery
+
+EV-0089: fixture 024 passed 115/115, zero failed, six child-only ignored; all 14 source hashes independently matched at live 39eaacf; all 24 required worker markers and final marker. Build 3.20s, run 21.48s; both prelaunch crash points and all three contradictory-record rejections passed. AQ-P0-WORKER-010 RECONCILED; owner resumed with milestone-first batches. AQ-P0-WORKER-011 PREPARED final bounded recovery route: nonce-bound positive kernel-reset proof, same-boot fail-closed, policy/record and separate real restart proof. Standard 116 passes, seven ignored expected; post-restart 1/1 separately authorized, both unexecuted. M08 full bounded source implementation prepared, 8/9 (88.9%) implemented, 7/9 (77.8%) verified; no formal credit.

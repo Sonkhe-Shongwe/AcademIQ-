@@ -1014,6 +1014,11 @@
       "path": "docs/evidence/2026-12-10-EV-0088-settlement-pass-admission-recovery.md",
       "purpose": "EV-0088 fixture 023 113/113; seven regressions resolved; prelaunch recovery prepared",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0089-prelaunch-pass-final-worker-recovery.md",
+      "purpose": "EV-0089 fixture 024 115/115 independently hashed; final bounded M08 recovery source implemented, target unverified",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1022,9 +1027,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0088: fixture 023 passed 113/113, zero failed, six child-only ignored; 14/14 hashes match expected pins, changed worker independently rehashed. All 19 required markers and final marker; build 4.24s, run 20.67s; seven regressions resolved, settlement points 1/2 passed, mismatch rejected, watchdog 2028ms. AQ-P0-WORKER-009 RECONCILED; AQ-P0-WORKER-010 PREPARED prelaunch barrier and two tests; expect 115 passes, six ignored; target unexecuted. P0 7/9 (77.8%), M08 partial; no formal credit. Portable 206/206, desktop 2/2, selected dependencies 252/252 retained; formal 0/33.",
+    "evidenceSummary": "EV-0089: fixture 024 passed 115/115, zero failed, six child-only ignored; all 14 source hashes independently matched at live 39eaacf; all 24 required worker markers and final marker. Build 3.20s, run 21.48s; both prelaunch crash points and all three contradictory-record rejections passed. AQ-P0-WORKER-010 RECONCILED; owner resumed with milestone-first batches. AQ-P0-WORKER-011 PREPARED final bounded recovery route: nonce-bound positive kernel-reset proof, same-boot fail-closed, policy/record and separate real restart proof. Standard 116 passes, seven ignored expected; post-restart 1/1 separately authorized, both unexecuted. M08 full bounded source implementation prepared, 8/9 (88.9%) implemented, 7/9 (77.8%) verified; no formal credit. Portable 206/206, desktop 2/2, selected dependencies 252/252 retained; formal 0/33.",
     "unexecutedChecks": [
-      "AQ-P0-WORKER-010: prelaunch barrier recovery and contradiction tests, 115-test batch; post-barrier pre-proof crash and integrated target remain",
+      "AQ-P0-WORKER-011: final standard 116-test batch and separately owner-authorized real kernel restart verification 1/1; M08 adjudication and M09 integrated target remain",
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1100,7 +1105,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "d677118bd49acf46995a76bdad403dbfcd5c0494",
+      "remoteHeadSha": "39eaacfc9265c5a0496ce034d9387d3cefe6642d",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1109,7 +1114,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0088 AQ-P0-WORKER-009 RECONCILED PASS 113/113, 14/14 hashes, fixture 023, seven regressions resolved. AQ-P0-WORKER-010 PREPARED prelaunch barrier and two tests. Guard primary clean main and exact HEAD, fast-forward only, validator and tracked offline runner. Expect 115 passed zero failed six ignored, 14 hashes, all 24 required worker markers, final 115/115. Preserve 022/023 and numbered fixture/main and crash/settlement/preparation child logs; diagnose first failure. Post-barrier pre-proof crash remains fail-closed; no arbitrary launch-crash or power-loss claim. M09 remains. P0 7/9 formal 0/33; ADR-026 R0 restrictions unchanged; no P1 deferral/A7. Local unpublished work unknown.",
+  "nextAuthorizedAction": "EV-0089 AQ-P0-WORKER-010 RECONCILED 115/115, all 14 source hashes independently matched fixture 024. Owner resumed milestone-first. AQ-P0-WORKER-011 PREPARED final positive reset recovery at bounded synthetic scope; guard exact clean main, validator and offline runner. Expect 116 passed zero failed seven ignored, 14 hashes, 26 required markers, final 116/116. Preserve original crash marker snapshot and numbered logs. Real restart proof requires separate explicit owner authority; after normal full restart run python research/probes/p0_native/test_store.py --post-restart <actual successful fixture number> at exact same HEAD, expect 1/1. No automatic reboot; no proof means fail closed. No same-boot arbitrary recovery, production IPC or power-loss claim. M08 8/9 implemented, 7/9 verified pending both checks; M09 remains. Formal 0/33, ADR-026 R0 restrictions unchanged, no P1 deferral/A7. Local unpublished work unknown.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1438,6 +1443,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0088-settlement-pass-admission-recovery.md",
       "role": "EV-0088 corrected settlement proof; prelaunch barrier recovery prepared"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0089-prelaunch-pass-final-worker-recovery.md",
+      "role": "EV-0089 owner resumed milestone-first; prelaunch pass and positive reset recovery route prepared"
     }
   ],
   "existingGovernance": {
@@ -1468,6 +1477,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "a630559624c06b1b155dec93f0cc455c0e375f6cfbe923fa8b62c1b6a1443564"
+    "canonicalSha256": "1c664c199cc6b8c5ff45921e4ba4241678334787b0e98588b20c352d044081a7"
   }
 }
