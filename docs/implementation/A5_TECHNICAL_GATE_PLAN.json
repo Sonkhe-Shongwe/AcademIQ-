@@ -803,6 +803,16 @@
       "scope": "Windows native schema/ledger/foreign-key guards; no full migration recovery or transaction verification",
       "passed": 10,
       "failed": 0
+    },
+    {
+      "ref": "docs/evidence/2026-12-10-EV-0062-native-transaction-pass-and-migration.md",
+      "caseIds": [
+        "TG05-E01",
+        "TG05-E02"
+      ],
+      "scope": "Windows native synthetic transactions, ordinary rollback and disk reopen; 9 new tests, 10 regressions; not full crash/recovery verification",
+      "passed": 9,
+      "failed": 0
     }
   ],
   "ownerDisposition": {

@@ -32,21 +32,21 @@ def main():
     if subprocess.check_output(['git', 'status', '--porcelain'], cwd=repo).strip():
         raise ValueError('Primary clone not clean')
     # Stage only the known transition from the previous tested source.
-    names = ('Cargo.toml', 'src/lib.rs', 'src/transaction.rs', 'migrations/001.sql', 'migrations/002.sql')
+    names = ('Cargo.toml', 'src/lib.rs', 'src/transaction.rs', 'src/upgrade.rs', 'migrations/001.sql', 'migrations/002.sql')
     canonical = {name: subprocess.check_output(['git', 'show', 'HEAD:src/native/p0_store/' + name], cwd=repo) for name in names}
-    previous = subprocess.check_output(['git', 'cat-file', 'blob', '706f287d4e1254785856584f6788ab1a6f5f9959'], cwd=repo)
+    previous = subprocess.check_output(['git', 'cat-file', 'blob', '616b10a8c860bdff51651a1fb4351fb3ea32d8b4'], cwd=repo)
     for name, data in canonical.items():
         target = store / name
         if target.exists():
             prior = target.read_bytes()
             if prior != data and not (name == 'src/lib.rs' and prior == previous):
                 raise ValueError('Staged source differs: ' + name)
-        elif name != 'src/transaction.rs':
+        elif name != 'src/upgrade.rs':
             raise ValueError('Staged source missing: ' + name)
-    for directory, allowed in (('src', {'lib.rs', 'transaction.rs'}), ('migrations', {'001.sql', '002.sql'})):
+    for directory, allowed in (('src', {'lib.rs', 'transaction.rs', 'upgrade.rs'}), ('migrations', {'001.sql', '002.sql'})):
         if not {p.relative_to(store / directory).as_posix() for p in (store / directory).rglob('*') if p.is_file()} <= allowed:
             raise ValueError('Unexpected source inventory before staging')
-    for name in ('src/lib.rs', 'src/transaction.rs'):
+    for name in ('src/lib.rs', 'src/upgrade.rs'):
         target = store / name
         if not target.exists() or target.read_bytes() != canonical[name]:
             stage = target.with_name(target.name + '.next')
@@ -56,7 +56,7 @@ def main():
     for name, data in canonical.items():
         if (store / name).read_bytes() != data:
             raise ValueError('Staged source verification failed: ' + name)
-    for directory, names in (('src', {'lib.rs', 'transaction.rs'}), ('migrations', {'001.sql', '002.sql'})):
+    for directory, names in (('src', {'lib.rs', 'transaction.rs', 'upgrade.rs'}), ('migrations', {'001.sql', '002.sql'})):
         if {p.relative_to(store / directory).as_posix() for p in (store / directory).rglob('*') if p.is_file()} != names:
             raise ValueError('Unexpected source inventory')
     with zipfile.ZipFile(review) as z:
@@ -96,9 +96,9 @@ def main():
         raise ValueError('Preserved artifact changed during test')
     result = log.read_text(encoding='utf-8')
     print('Test log:', log)
-    if code != 0 or not re.search(r'test result: ok\. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out', result):
+    if code != 0 or not re.search(r'test result: ok\. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out', result):
         raise SystemExit('Native store tests incomplete or failed; preserve log')
-    print('NATIVE_STORE_TESTS_PASSED 19/19')
+    print('NATIVE_STORE_TESTS_PASSED 28/28')
 
 
 if __name__ == '__main__':

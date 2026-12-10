@@ -139,6 +139,15 @@
           "scope": "Uploaded Windows native schema test log; ten tests on synthetic in-memory schema, not full acceptance; new transactions unexecuted",
           "passed": 10,
           "failed": 0
+        },
+        {
+          "ref": "docs/evidence/2026-12-10-EV-0062-native-transaction-pass-and-migration.md",
+          "checks": [
+            "P0-C02"
+          ],
+          "scope": "Uploaded Windows native transaction log; 9 new tests plus 10 regressions; backup upgrade unexecuted; not full acceptance",
+          "passed": 9,
+          "failed": 0
         }
       ]
     },

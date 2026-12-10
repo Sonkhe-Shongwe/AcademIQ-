@@ -165,3 +165,6 @@ mod tests {
 
 // Trusted synthetic transaction slice; not a renderer command.
 pub mod transaction;
+
+// Synthetic v1 migration with verified pre-upgrade snapshot.
+pub mod upgrade;
