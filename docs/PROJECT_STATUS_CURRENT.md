@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-10: EV-0073 native private backup verified; isolated restore staging source prepared. [Live state](../CONTINUATION_STATE.json) owns routing and authority, [decisions](ENGINEERING_DECISIONS_CURRENT.md) own grants, [evidence register](evidence/README.md) owns chronology. This scorecard owns earned acceptance.
+Updated 2026-12-10: EV-0074 reporting refinement; latest engineering result EV-0073 (native private backup verified; isolated restore staging source prepared). [Live state](../CONTINUATION_STATE.json) owns routing and authority, [decisions](ENGINEERING_DECISIONS_CURRENT.md) own grants, [evidence register](evidence/README.md) owns chronology. This scorecard owns earned acceptance.
 
 ## Lifecycle and delivery
 
@@ -15,7 +15,7 @@ Updated 2026-12-10: EV-0073 native private backup verified; isolated restore sta
 | A6 | In progress; P0 portable and phased native implementation |
 | A7 | Not started; separate authorization |
 
-| Metric | Prior EV-0072 | Current EV-0073 |
+| Metric | Prior EV-0073 | Current EV-0074 |
 | --- | ---: | ---: |
 | Accepted planning milestones | 5/8 (62.5%) | 5/8 (62.5%) |
 | P-series packages started | 1/11 (9.1%) | 1/11 (9.1%) |
@@ -30,6 +30,29 @@ All acceptance changes 0 percentage points; 37 full technical experiment groups 
 ## Indicative source coverage (not earned acceptance)
 
 Owner-requested equal-weight indicator: evidence in 10/11 areas (90.9% P0; unchanged since EV-0044; EV-0043 9/11 or 81.8%). Areas: command boundary, coordinator, SQLite persistence, migrations, durable receipts, integrity, response integration, file custody, backup, restore staging/selection, native desktop/resource verification. Some are representative or partial, not completed. Equal-package proxy 10/121 (8.3% A6; unchanged since EV-0044; EV-0043 9/121 or 7.4%). P1–P10 not started. Neither proxy is actual software/effort completion or a new formal denominator.
+
+## Active P0 native engineering milestones (supplementary, not acceptance)
+
+Fixed reporting baseline established EV-0074 at owner's request to show movement within P0. Nine equal-count milestones, not equal effort. A milestone is source-implemented only when its entire stated bounded objective has authored source; it is verified only when that objective's required evidence passes. Verified is a subset of implemented. Partial/failing evidence is recorded without awarding a verified milestone. Historical and current states below are based on exact existing receipts, not new execution.
+
+| ID | Bounded objective | Formal trace | EV-0072 | EV-0073/74 | Evidence / remaining proof |
+| --- | --- | --- | --- | --- | --- |
+| P0-M01 | Synthetic database schema, migrations, transaction and abrupt-exit recovery | C02 | Verified | Verified | EV-0063, EV-0067; both child exits |
+| P0-M02 | Windows private-path/ACL guards | C03 | Verified | Verified | EV-0069; 10/10 path tests |
+| P0-M03 | Actual synthetic private SQLite custody | C02/C03 | Verified | Verified | EV-0071; 10/10 integration, WAL/SHM |
+| P0-M04 | Native file promotion and restart reconciliation | C02/C03 | Verified | Verified | EV-0072; 10/10 incl. both child exits |
+| P0-M05 | Native private backup | C02/C03 | Implemented | Verified | EV-0073; 10/10 incl. interrupted completion |
+| P0-M06 | Isolated restore staging | C02/C03 | Outstanding | Implemented | EV-0073; source authored, 0/10 executed |
+| P0-M07 | Sealed selection and live restore activation | C02/C03 | Outstanding | Outstanding | Native selection, epoch switching, quiescence and restart reconciliation |
+| P0-M08 | Bounded background worker lifecycle | C03 | Outstanding | Outstanding | Native process tree, cancellation, cleanup and reap |
+| P0-M09 | Integrated target performance and applicable P0 acceptance | C01/C02/C03 | Outstanding | Outstanding | Actual integrated storage, offline/keyboard/accessibility, non-elevated operation, resource budgets, remaining applicable gate/closure obligations |
+
+| Supplementary metric | EV-0072 reconstructed | EV-0073 reconstructed | EV-0074 current |
+| --- | ---: | ---: | ---: |
+| Native source milestones implemented | 5/9 (55.6%) | 6/9 (66.7%) | 6/9 (66.7%) |
+| Native milestones verified | 4/9 (44.4%) | 5/9 (55.6%) | 5/9 (55.6%) |
+
+EV-0072 -> EV-0073: both +1/9 (+11.1 percentage points calculated before rounding). EV-0073 -> EV-0074: unchanged; documentation only. Preserve failed cases in evidence and report regression if verified conditions cease to hold. No milestone credit from partial or unexecuted proof; no formal credit from milestone completion alone. P0-M09 may contain existing partial evidence; it is not yet implemented or verified. P1-P10 not started; define package-specific reporting milestones before each authorized implementation, trace to adopted checks, do not pre-score or expand scope. Do not average these native-only milestones into overall A6/P-series completion. The original broad evidence coverage proxy remains historical/comparative, not a completion estimate. [Reporting receipt](evidence/2026-12-10-EV-0074-milestone-reporting.md).
 
 ## Verified evidence
 

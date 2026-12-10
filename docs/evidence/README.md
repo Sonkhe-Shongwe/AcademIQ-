@@ -77,6 +77,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0071 | [Private SQLite full pass and native file promotion preparation](2026-12-10-EV-0071-sqlite-pass-native-promotion.md) | 50/50; 8/8 source hashes; final runner marker; ten new promotion tests unexecuted |
 | EV-0072 | [Native promotion pass and private backup preparation](2026-12-10-EV-0072-native-promotion-pass-backup.md) | 60/60; 9/9 source hashes; both promotion child exits; ten new backup tests unexecuted |
 | EV-0073 | [Native backup pass and isolated restore staging](2026-12-10-EV-0073-native-backup-pass-restore-staging.md) | 70/70; 10/10 source hashes; interrupted backup verified; ten restore tests unexecuted |
+| EV-0074 | [Milestone reporting refinement](2026-12-10-EV-0074-milestone-reporting.md) | Reporting only; P0 native 6/9 implemented, 5/9 verified; no new runtime credit |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

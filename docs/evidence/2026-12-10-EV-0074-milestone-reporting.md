@@ -1,0 +1,11 @@
+# EV-0074 | Native milestone progress reporting refinement
+
+Date 2026-12-10. Expected parent 21f4c5c7d4ec1748887006116b914f7d4dbfe9a8. Owner requested more meaningful P-series percentage movement and continued after proposed separate implementation, verification and formal acceptance tracking. Reporting-only refinement, not new scope or acceptance criteria.
+
+The old 10/11 P0 broad source-area evidence coverage (90.9%) and 10/121 A6 proxy (8.3%) saturate while portable areas are strengthened by native implementation. Retain them explicitly as coverage proxies, not completion. Introduce nine fixed equal-count native P0 engineering milestones in [scorecard](../PROJECT_STATUS_CURRENT.md), derived from existing bounded objectives and mapped to adopted P0-C01/C02/C03. [Roadmap](../DEVELOPMENT_ROADMAP.md) governs prospective per-package trackers. No weighting by effort, no overall extrapolation, no formal denominator change. P1-P10 unstarted; define their trackers only before authorized implementation.
+
+Reconstructed EV-0072: 5/9 implemented, 4/9 verified. EV-0073: 6/9 implemented, 5/9 verified (both +1/9, +11.1 percentage points unrounded), because private backup passed and isolated restore staging source was authored. EV-0074 same counts; no new tests or runtime credit. Partial evidence remains visible, including early integrated desktop; integrated target milestone remains outstanding. Source milestones verified are subsets of implemented; future regressions and failed tests reported. All previous evidence retained. The milestone baseline is not an estimate of software completion or time remaining.
+
+Formal P0 0/3, delivery 0/33, AC 0/12, F 0/4, TG 0/8; lifecycle 5/8 and P-series started 1/11 unchanged. Native 70/70 latest executed suite; next ten isolated restore tests unexecuted. Native source, tests, manifests, adoption, gates and authority unchanged. No local execution or custody claim. R0.
+
+Connector-equivalent pinned schema/digest/identity/phase/ref checks passed (246 ref occurrences; 166 unique paths). Native validator not executed here. Next unchanged: guarded sync, native validator, 80-test runner and new log; [handoff](../implementation/P0_TARGET_VERIFICATION_HANDOFF.md). No repetitive rerun of prior standalone probes or scope expansion.

@@ -924,6 +924,11 @@
       "path": "src/native/p0_store/src/restore_staging.rs",
       "purpose": "Trusted synthetic Windows isolated restore generation, exact inventory verification and ten tests; target execution pending",
       "status": "proposed"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0074-milestone-reporting.md",
+      "purpose": "EV-0074 supplementary native milestone reporting baseline; no new runtime or formal acceptance",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -932,7 +937,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0073: Windows native 70/70, ten private backup tests passed including actual child exit before completion marker (77); snapshot and unresolved custody markers present. Compile 3.77s, tests 2.12s; ten source hashes independently matched ad925b2; final runner marker present. Ten isolated restore staging tests authored, unexecuted, including child exit before readiness. Prior A4 120/120 source, owner-reported 44/44 browser; A5 70/70; A2/A5 194/194; portable 206/206; mocked frontend 6/6; integrated desktop 2/2; dependency identities 252/252. No formal acceptance. Current validator stdout/local custody and full target gates outstanding; see scorecard.",
+    "evidenceSummary": "EV-0074 reporting only: P0 native milestone baseline 6/9 implemented, 5/9 verified, reconstructed EV-0072 5/9 and 4/9. No new runtime credit. EV-0073: Windows native 70/70, ten private backup cases passed incl. child exit 77; compile 3.77s, tests 2.12s; 10/10 source hashes match and final marker present. Ten isolated restore staging cases authored/unexecuted. Prior A4 120/120 source, owner-reported 44/44 browser; A5 70/70; A2/A5 194/194; portable 206/206; mocked frontend 6/6; integrated desktop 2/2; dependency identities 252/252. Formal acceptance, current local validator/custody and target gates outstanding. See scorecard.",
     "unexecutedChecks": [
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
@@ -1008,7 +1013,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "ad925b22d40b1109d14f726643bffbd47563fa20",
+      "remoteHeadSha": "21f4c5c7d4ec1748887006116b914f7d4dbfe9a8",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1286,6 +1291,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0073-native-backup-pass-restore-staging.md",
       "role": "EV-0073 private backup full pass, isolated restore staging tests prepared"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0074-milestone-reporting.md",
+      "role": "EV-0074 reporting refinement; 80-test native isolated restore action unchanged"
     }
   ],
   "existingGovernance": {
@@ -1316,6 +1325,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "0cea19f5d3b935b7e66760ed4ea74f6f840ebf64634fbc51885947bc3d7de815"
+    "canonicalSha256": "5096bc0b734483db6123065743bde3bcf2ed1113f91ec054ff63aeec8bc038f6"
   }
 }

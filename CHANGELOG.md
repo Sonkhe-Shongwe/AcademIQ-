@@ -213,3 +213,7 @@ Owner-uploaded Windows log independently inspected: 30/30 tests, both abrupt exi
 ## 2026-12-10 | EV-0073 native backup verified, restore staging prepared
 
 70/70 native tests passed, ten source hashes matched, final marker present. Ten private backup tests including interrupted completion verified. Ten isolated restore staging tests authored, including interruption before readiness. No live activation, new dependency/schema or formal acceptance. Target execution pending.
+
+## 2026-12-10 | EV-0074 milestone reporting refinement
+
+Added fixed supplementary P0 native milestone reporting: 6/9 implemented, 5/9 verified based on EV-0073. Retained all formal and historical coverage denominators. No source change, new execution or earned acceptance; pending 80-test isolated restore suite unchanged.
