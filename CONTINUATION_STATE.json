@@ -969,6 +969,11 @@
       "path": "docs/evidence/2026-12-10-EV-0079-worker-tree-partial-pass.md",
       "purpose": "Verified partial native worker result and prepared causal correction",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0080-worker-accounting-diagnostic.md",
+      "purpose": "Verified repeated partial worker result, documented accounting defect and second prepared correction",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -977,9 +982,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0079: fixture 014 at 52276c7 compiled 6.54s; 105/106 passed, 1 failed, 3 ignored, run 19.95s, 14/14 hashes matched, no final marker. 5/6 new worker tests; descendant active-count assertion failed after root exit 83. First targeted fixture correction PREPARED, not executed. EV-0077 100/100 retained. P0 implemented/verified 6/9, M07/M08 partial; formal 0/33. Prior portable 206/206, desktop 2/2, dependency identities 252/252 retained.",
+    "evidenceSummary": "EV-0080: fixture 015 at c14dc9d compiled 3.13s; repeated 105/106 passed, 1 failed, 4 ignored, run 21.18s, 14/14 hashes matched, no final marker. Five of six worker tests; root 83, counts (4,2,0), invalid expected limit-terminated count. Second causal correction PREPARED, not executed. EV-0077 100/100 retained. P0 6/9 implemented/verified, M07/M08 partial; formal 0/33. Prior portable 206/206, desktop 2/2, dependency identities 252/252 retained.",
     "unexecutedChecks": [
-      "AQ-P0-WORKER-002: first causal corrected 106-test batch, four child-only ignored, seven worker markers/14 source hashes; actual crash/recovery, enforced resource limits and production adapter outstanding",
+      "AQ-P0-WORKER-003: second causal corrected 106-test batch, four child-only ignored, eight worker markers/14 source hashes; crash/recovery, enforced limits, integrated target outstanding",
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1055,7 +1060,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "52276c79468a13f719ac507e0984fb2e96ef0729",
+      "remoteHeadSha": "c14dc9d29e9642bda6869de1cf5082fd35abcfc6",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1064,7 +1069,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0079: AQ-P0-WORKER-001 reconciled partial 105/106, 14/14 source hashes. AQ-P0-WORKER-002 PREPARED first causal fixture correction. Guard primary clone clean main and exact remote HEAD, fast-forward only; run validator then tracked offline test_store.py. Expect 106 passed, zero failed, four ignored child-only fixtures, 14 source hashes and seven worker markers including readiness, all prior markers. Preserve fixture 014 and logs. On failure diagnose root code/counts; no blind retry. M07/M08 partial, no milestone/acceptance change. After reconciliation finish worker crash/recovery, limits and integrated target/non-elevated evidence, then P0 closure. ADR-026 R0 restrictions unchanged, no P1 deferral or A7. Local unpublished work unknown.",
+  "nextAuthorizedAction": "EV-0080: AQ-P0-WORKER-002 reconciled repeated 105/106, 14/14 hashes; root exit 83 counts (4,2,0), incorrect test interpretation of limit terminations. AQ-P0-WORKER-003 PREPARED second causal correction. Guard clean primary main and exact remote HEAD, fast-forward only, validator then tracked offline test_store.py. Expect 106 passed, zero failed, four ignored child-only fixtures, 14 source hashes, eight worker markers including descendant exit code 81, all prior markers. Preserve fixtures 014/015 and logs. If unchanged issue recurs park affected route and diagnose separately per product-first retry bound; no blind third retry. M07/M08 partial, P0 6/9, formal 0/33. After reconciliation finish worker crash/recovery, enforced limits and integrated target/non-elevated evidence, P0 closure. ADR-026 R0 restrictions unchanged; no P1 deferral/A7. Local unpublished work unknown.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1357,6 +1362,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0079-worker-tree-partial-pass.md",
       "role": "EV-0079 105/106 target, 14/14 source hashes; descendant failure and first targeted correction"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0080-worker-accounting-diagnostic.md",
+      "role": "EV-0080 repeated 105/106, 14/14 hashes, accounting diagnostic and second causal correction"
     }
   ],
   "existingGovernance": {
@@ -1387,6 +1396,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "0ed27004b05e407f5333511527eb3c5936f35446e8723f4e13b379525ef18e4a"
+    "canonicalSha256": "6ef6a9a2483aae89e5e6821f89a794330817206d6420f33e5e1c7ee546cb2fb1"
   }
 }

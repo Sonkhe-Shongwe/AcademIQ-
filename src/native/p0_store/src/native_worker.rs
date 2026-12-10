@@ -42,6 +42,8 @@ unsafe extern "system" {
     fn WaitForSingleObject(handle:Ptr,ms:u32)->u32;
     fn GetExitCodeProcess(handle:Ptr,code:*mut u32)->i32;
     #[cfg(test)] fn IsProcessInJob(process:Ptr,job:Ptr,result:*mut i32)->i32;
+    #[cfg(test)] fn OpenProcess(access:u32,inherit:i32,pid:u32)->Ptr;
+    #[cfg(test)] fn GetProcessId(process:Ptr)->u32;
     #[cfg(test)] fn TerminateProcess(process:Ptr,code:u32)->i32;
 }
 fn owned(h:Ptr)->StoreResult<OwnedHandle> {
@@ -307,6 +309,16 @@ mod tests {
         assert_eq!(w.job.active().unwrap(),0);c.close().unwrap();
         println!("NATIVE_WORKER_EXIT_VERIFIED");
     }
+    #[repr(C)]
+    struct TestPidList {assigned:u32,count:u32,pids:[usize;8]}
+    // Exact PID membership, not inferred from cumulative job counters.
+    fn job_pids(job:&Job)->Vec<usize>{
+        let mut list:TestPidList=unsafe{zeroed()};
+        assert_ne!(unsafe{QueryInformationJobObject(job.job.as_raw_handle(),3,(&mut list as *mut TestPidList).cast(),size_of::<TestPidList>() as u32,null_mut())},0,"job PID query failed");
+        assert_eq!(list.assigned,list.count,"incomplete job PID list");
+        assert!(list.count as usize<=list.pids.len(),"job PID list overflow");
+        list.pids[..list.count as usize].to_vec()
+    }
     #[test] fn descendant_blocks_activation_until_reaped(){
         let (r,a,b)=setup("worker-tree");let (mut c,one)=first(&r,&a);
         let mut w=launch(&c,1,Fixture::Tree).unwrap();
@@ -315,24 +327,40 @@ mod tests {
             assert!(start.elapsed()<Duration::from_secs(5));std::thread::sleep(POLL);
         }
         let root_code=w.job.root_exit().unwrap();
-        let mut last=None;
-        loop {
-            let accounting=w.job.accounting().unwrap();
-            let counts=(accounting.total,accounting.active,accounting.terminated);
-            if last!=Some(counts) {
-                println!("NATIVE_WORKER_TREE_DIAGNOSTIC root={root_code:?} total={} active={} terminated={}",counts.0,counts.1,counts.2);
-                last=Some(counts);
-            }
-            assert_eq!(root_code,Some(83),"root fixture: 84 create, 85 membership, 86 early exit, 87 readiness timeout");
-            if counts==(2,1,1) {break;}
-            assert!(start.elapsed()<Duration::from_secs(5),"unexpected job accounting: {counts:?}");
-            std::thread::sleep(POLL);
-        }
-        assert!(fs::read_to_string(ready_path()).unwrap().parse::<u32>().is_ok_and(|pid|pid!=0));
+        let accounting=w.job.accounting().unwrap();
+        println!("NATIVE_WORKER_TREE_DIAGNOSTIC root={root_code:?} total={} active={} limit_terminated={}",accounting.total,accounting.active,accounting.terminated);
+        assert_eq!(root_code,Some(83),"root fixture: 84 create, 85 membership, 86 early exit, 87 readiness timeout");
+        let pid:u32=fs::read_to_string(ready_path()).unwrap().parse().unwrap();
+        assert_ne!(pid,0);
+        assert_ne!(pid,unsafe{GetProcessId(w.job.process.as_raw_handle())});
+        // Read-only/synchronization access; never terminate a PID opened this way.
+        let descendant=owned(unsafe{OpenProcess(0x00101000,0,pid)}).unwrap();
+        let mut member=0;
+        assert_ne!(unsafe{IsProcessInJob(descendant.as_raw_handle(),w.job.job.as_raw_handle(),&mut member)},0);
+        assert_ne!(member,0,"ready descendant is outside the exact supervisor job");
+        assert_eq!(unsafe{WaitForSingleObject(descendant.as_raw_handle(),0)},258,"ready descendant already exited");
+        let pids=job_pids(&w.job);
+        println!("NATIVE_WORKER_TREE_MEMBERS assigned={} exact_descendant=true",pids.len());
+        assert!(pids.contains(&(pid as usize)));
+        assert!((1..=MAX_PROCESSES).contains(&accounting.active),"unexpected active association count");
+        assert!(pids.len()<=MAX_PROCESSES as usize,"job PID population exceeds active limit");
         println!("NATIVE_WORKER_TREE_READY_VERIFIED");
         assert!(matches!(c.activate("two",Some(&one),&b,true),Err(StoreError::Guard("ACTIVATION_BUSY"))));
-        assert_eq!(w.cancel().unwrap(),Outcome::Cancelled);
+        // Independently wait on the known descendant's process handle and release
+        // it as soon as signaled so observer references cannot stall job drain.
+        let watch=std::thread::spawn(move || -> StoreResult<u32> {
+            if unsafe{WaitForSingleObject(descendant.as_raw_handle(),5000)}!=0 {return guard("DESCENDANT_EXIT_WAIT");}
+            let mut code=0;
+            if unsafe{GetExitCodeProcess(descendant.as_raw_handle(),&mut code)}==0 {return guard("DESCENDANT_EXIT_CODE");}
+            Ok(code)
+        });
+        let outcome=w.cancel();
+        let descendant_code=watch.join().unwrap().unwrap();
+        assert_eq!(descendant_code,CANCEL_CODE,"descendant did not exit via job cancellation");
+        assert_eq!(outcome.unwrap(),Outcome::Cancelled);
         assert_eq!(w.job.active().unwrap(),0);
+        assert!(job_pids(&w.job).is_empty());
+        println!("NATIVE_WORKER_DESCENDANT_EXIT_VERIFIED code={descendant_code}");
         assert_eq!(c.activate("two",Some(&one),&b,true).unwrap().epoch,2);c.close().unwrap();
         println!("NATIVE_WORKER_TREE_QUIESCENCE_VERIFIED");
     }

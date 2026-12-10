@@ -237,3 +237,7 @@ First synthetic Job Object worker source, durable unsettled marker, six target t
 ## 2026-12-10 | EV-0079 worker tree partial result
 
 105/106 target tests passed, 14/14 source hashes; one descendant observation failure retained. Test-only readiness/membership/accounting correction and guarded offline runner prepared, not executed. No milestone or acceptance change.
+
+## 2026-12-10 | EV-0080 worker accounting diagnostic
+
+Repeated 105/106 target pass, 14/14 hashes. Corrected test accounting assumption using documented Windows semantics and prepared direct descendant identity/membership/exit evidence. Second causal correction unexecuted; existing retry bound and all acceptance requirements retained.

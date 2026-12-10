@@ -1,10 +1,10 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-10: EV-0079 native worker partial result 105/106; 14/14 source hashes verified; targeted descendant fixture correction prepared, unexecuted. [Live state](../CONTINUATION_STATE.json) owns routing and authority, [decisions](ENGINEERING_DECISIONS_CURRENT.md) own grants, [evidence register](evidence/README.md) owns chronology. This scorecard owns earned acceptance.
+Updated 2026-12-10: EV-0080 fixture 015 repeated 105/106; 14/14 source hashes verified; accounting assertion defect identified, second causal correction prepared, unexecuted. [Live state](../CONTINUATION_STATE.json) owns routing and authority, [decisions](ENGINEERING_DECISIONS_CURRENT.md) own grants, [evidence register](evidence/README.md) owns chronology. This scorecard owns earned acceptance.
 
 ## Product development dashboard (primary)
 
-Active P0-M07. Latest verified target 100/100 native tests, 13/13 source hashes matched. Native milestone progress 6/9 implemented and 6/9 verified; activation sub-slice passed but actual worker quiescence remains. Worker batch 105/106, 5/6 new tests; descendant quiescence failed. First causal correction prepared, execution pending. The [fixed milestone catalogue](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue) defines all package deliverables and closure evidence. P-series is the primary reporting view; lifecycle and technical obligations below remain governing.
+Active P0-M07. Latest verified target 100/100 native tests, 13/13 source hashes matched. Native milestone progress 6/9 implemented and 6/9 verified; activation sub-slice passed but actual worker quiescence remains. Worker batches 014/015 both 105/106, 5/6 new; descendant quiescence failed. Second causal correction prepared, execution pending. The [fixed milestone catalogue](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue) defines all package deliverables and closure evidence. P-series is the primary reporting view; lifecycle and technical obligations below remain governing.
 
 | Package | Deliverable | Implemented milestones | Verified milestones | Formal checks | Closure |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -35,7 +35,7 @@ Packages formally closed: 0/11. Original delivery checks earned: 0/33. No overal
 | A6 | In progress; P0 portable and phased native implementation |
 | A7 | Not started; separate authorization |
 
-| Metric | Prior EV-0078 | Current EV-0079 |
+| Metric | Prior EV-0079 | Current EV-0080 |
 | --- | ---: | ---: |
 | Accepted planning milestones | 5/8 (62.5%) | 5/8 (62.5%) |
 | P-series packages started | 1/11 (9.1%) | 1/11 (9.1%) |
@@ -55,7 +55,7 @@ Owner-requested equal-weight indicator: evidence in 10/11 areas (90.9% P0; uncha
 
 Fixed reporting baseline established EV-0074 at owner's request to show movement within P0. Nine equal-count milestones, not equal effort. A milestone is source-implemented only when its entire stated bounded objective has authored source; it is verified only when that objective's required evidence passes. Verified is a subset of implemented. Partial/failing evidence is recorded without awarding a verified milestone. Historical and current states below are based on exact existing receipts, not new execution.
 
-| ID | Bounded objective | Formal trace | EV-0078 | EV-0079 | Evidence / remaining proof |
+| ID | Bounded objective | Formal trace | EV-0079 | EV-0080 | Evidence / remaining proof |
 | --- | --- | --- | --- | --- | --- |
 | P0-M01 | Synthetic database schema, migrations, transaction and abrupt-exit recovery | C02 | Verified | Verified | EV-0063, EV-0067; both child exits |
 | P0-M02 | Windows private-path/ACL guards | C03 | Verified | Verified | EV-0069; 10/10 path tests |
@@ -63,11 +63,11 @@ Fixed reporting baseline established EV-0074 at owner's request to show movement
 | P0-M04 | Native file promotion and restart reconciliation | C02/C03 | Verified | Verified | EV-0072; 10/10 incl. both child exits |
 | P0-M05 | Native private backup | C02/C03 | Verified | Verified | EV-0073; 10/10 incl. interrupted completion |
 | P0-M06 | Isolated restore staging | C02/C03 | Verified | Verified | EV-0075; 10/10 incl. interrupted readiness |
-| P0-M07 | Sealed selection and live restore activation | C02/C03 | Partial | Partial | Sealed selection 10/10 EV-0076; writable activation 10/10 EV-0077 including old-store backup, epochs, cooperative work permits and both child exits. EV-0079 descendant quiescence failed; targeted correction prepared, restart recovery remains outstanding |
-| P0-M08 | Bounded background worker lifecycle | C03 | Partial | Partial | EV-0079 5/6 new; descendant quiescence failure, first correction unexecuted; actual abrupt exit/recovery and resource enforcement pending |
+| P0-M07 | Sealed selection and live restore activation | C02/C03 | Partial | Partial | Sealed selection 10/10 EV-0076; writable activation 10/10 EV-0077 including old-store backup, epochs, cooperative work permits and both child exits. EV-0080 repeated descendant failure; second causal correction prepared, restart recovery outstanding |
+| P0-M08 | Bounded background worker lifecycle | C03 | Partial | Partial | EV-0080 5/6 new; repeated descendant failure, second correction unexecuted; actual abrupt exit/recovery and resource enforcement pending |
 | P0-M09 | Integrated target performance and applicable P0 acceptance | C01/C02/C03 | Outstanding | Outstanding | Actual integrated storage, offline/keyboard/accessibility, non-elevated operation, resource budgets, remaining applicable gate/closure obligations |
 
-| Supplementary metric | EV-0078 prior | EV-0079 current | Change |
+| Supplementary metric | EV-0079 prior | EV-0080 current | Change |
 | --- | ---: | ---: | ---: |
 | Native source milestones implemented | 6/9 (66.7%) | 6/9 (66.7%) | 0 pp |
 | Native milestones verified | 6/9 (66.7%) | 6/9 (66.7%) | 0 pp |
@@ -101,10 +101,12 @@ Do not sum suites or count repeated runs as new assertions. Historical source ch
 
 ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. No irreversible stack selection, installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 closure first. R0 additional expenditure.
 
-Next: [EV-0079 guarded corrected 106-test Windows worker batch](implementation/P0_TARGET_VERIFICATION_HANDOFF.md), then complete actual worker/restart evidence, integrated resources/non-elevated behavior and applicable full checks. No repeat of verified 100-test suite solely for documentation changes. No full native custody or power-loss claim. TG01/TG02 installed target and closed-app reminders, TG03 corpus/worker isolation, TG04 timezone/DST and scheduling, TG05 storage/restore, TG06 integrated manual fallback, TG07 applicable local custody/hooks/validation, TG08 complete production rights remain open. [Gate consolidation](implementation/A5_GATE_CONSOLIDATION.md) and [risk register](RISK_REGISTER.md) detail residuals.
+Next: [EV-0080 guarded second causal corrected Windows batch](implementation/P0_TARGET_VERIFICATION_HANDOFF.md), then complete actual worker/restart evidence, integrated resources/non-elevated behavior and applicable full checks. No repeat of verified 100-test suite solely for documentation changes. No full native custody or power-loss claim. TG01/TG02 installed target and closed-app reminders, TG03 corpus/worker isolation, TG04 timezone/DST and scheduling, TG05 storage/restore, TG06 integrated manual fallback, TG07 applicable local custody/hooks/validation, TG08 complete production rights remain open. [Gate consolidation](implementation/A5_GATE_CONSOLIDATION.md) and [risk register](RISK_REGISTER.md) detail residuals.
 
 No local cleanliness or unpublished-work claim; retired Claude alternative excluded. Prior chronological scorecard: [EV-0065 pre-audit version](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/4165b018f0e8f6c3bfc4f0bb47815a0fd71987b0/docs/PROJECT_STATUS_CURRENT.md). [EV-0066 audit receipt](evidence/2026-12-10-EV-0066-documentation-audit.md). [EV-0068 failure and correction](evidence/2026-12-10-EV-0068-private-path-inheritance-correction.md) retained. [EV-0069 pass](evidence/2026-12-10-EV-0069-private-path-pass-sqlite-custody.md) retained. [EV-0070 partial pass](evidence/2026-12-10-EV-0070-sqlite-owner-correction.md) retained. [EV-0071 pass](evidence/2026-12-10-EV-0071-sqlite-pass-native-promotion.md) retained. [EV-0072 pass](evidence/2026-12-10-EV-0072-native-promotion-pass-backup.md) retained. [EV-0073 pass](evidence/2026-12-10-EV-0073-native-backup-pass-restore-staging.md) retained. [EV-0075 pass](evidence/2026-12-10-EV-0075-restore-pass-selection.md) retained. [EV-0076 pass](evidence/2026-12-10-EV-0076-selection-pass-activation.md) retained. Prior [EV-0077 receipt](evidence/2026-12-10-EV-0077-phase-closure-roadmap.md). 90 -> 100 passing tests (+11.11%); 13/13 source hashes match. No full acceptance.
 
 EV-0078: six new tests prepared, 106 expected passes and three child-only ignored payloads; none executed. Native 100/100 historical result unchanged. No milestone or acceptance change (0 pp). [Receipt](evidence/2026-12-10-EV-0078-native-worker-lifecycle-prepared.md).
 
 EV-0079: 105/106 target assertions passed (99.06%; 5/6 new, all 100 previous regressions); 14/14 hashes matched; no final success marker. Compile 6.54s, run 19.95s. Targeted correction prepared, not executed. No milestone or formal credit. [Receipt](evidence/2026-12-10-EV-0079-worker-tree-partial-pass.md).
+
+EV-0080: fixture 015 105/106 (99.06%; five new, all 100 regressions), 14/14 hashes, no final marker. Root 83, aggregate (4,2,0); previous assertion misread limit-termination count. Second causal correction checks specific descendant membership and actual process-handle exit. Compile 3.13s, run 21.18s. No new earned credit. [Receipt](evidence/2026-12-10-EV-0080-worker-accounting-diagnostic.md).
