@@ -1,0 +1,62 @@
+{
+  "evidence": "EV-0059",
+  "expectedParent": "ea7933c1b980bcbd46543692ffd22db94b7e39df",
+  "sourcePins": {
+    "src/native/p0_store/Cargo.toml": "a0087efbc8e3339af519ceadb7f6a23dbdaa1f43",
+    "src/native/p0_store/migrations/001.sql": "e7e47feb340fdacca7f58aed07a0b38f8df92999",
+    "src/native/p0_store/migrations/002.sql": "b251abbf16037c05c639e1cd852fbfba5188c588",
+    "src/native/p0_store/src/lib.rs": "706f287d4e1254785856584f6788ab1a6f5f9959",
+    "research/probes/p0_native/prepare_store.py": "c927431fae391323e7f1392491ccaec06c332073"
+  },
+  "migrationSha256": [
+    "49775a8e6f245d19d6bb1d2ceb72bfe6200356a9535b5f296e9fe118965c09e1",
+    "331b1017fbaf95275031b5a12b76f196f5884a9b7fe630a00d196c56ddac4338"
+  ],
+  "sqlProjection": {
+    "runtime": "Linux Python sqlite3 3.46.1",
+    "passed": 13,
+    "failed": 0,
+    "checks": [
+      "schema version",
+      "five strict tables",
+      "two explicit indexes",
+      "ledger exact",
+      "version bound",
+      "workspace foreign key",
+      "invalid JSON rejected",
+      "digest length enforced",
+      "deferred receipt/event commit",
+      "deferred FK failure rolls back",
+      "rollback preserves version",
+      "integrity",
+      "DDL rollback"
+    ],
+    "scope": "Exact copied portable migration SQL; separate regression/projection evidence, not Rust execution"
+  },
+  "prepareUtility": {
+    "runtime": "Linux Python 3.13.5",
+    "passed": 5,
+    "failed": 0,
+    "checks": [
+      "valid lock and archive review",
+      "no overwrite",
+      "reject altered archive",
+      "reject foreign origin",
+      "reject wrong direct pin"
+    ],
+    "sourceSha256": "a83a34856587e0bb7040db46252c4d36a1b623f84ce6fb91ac5fc4c921ae3a0f"
+  },
+  "rust": {
+    "testsAuthored": 10,
+    "executed": 0,
+    "compiled": false
+  },
+  "candidate": {
+    "rusqlite": "0.43.0",
+    "libsqlite3Sys": "0.40.0",
+    "upstreamSqlite": "3.54.1",
+    "sha2": "0.11.3",
+    "upstreamCommit": "43326c07c018323d9c0ed0b7cd68c35f5b9a3c28"
+  },
+  "additionalCostZAR": 0
+}

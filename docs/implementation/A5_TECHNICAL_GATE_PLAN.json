@@ -783,6 +783,16 @@
       "scope": "Linux core startup/exit samples and scoped startup recovery, fixed leaf-process probes only; target resource and full cases remain open",
       "passed": 15,
       "failed": 0
+    },
+    {
+      "ref": "docs/evidence/2026-12-10-EV-0059-native-store-start.md",
+      "caseIds": [
+        "TG05-E01",
+        "TG05-E02"
+      ],
+      "scope": "Exact native migration SQL projection on Linux; Rust and Windows target pending",
+      "passed": 13,
+      "failed": 0
     }
   ],
   "ownerDisposition": {

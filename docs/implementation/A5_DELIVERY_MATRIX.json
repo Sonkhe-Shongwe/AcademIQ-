@@ -121,6 +121,15 @@
           "scope": "15 portable startup/readiness assertions plus 191 regressions; fixed synthetic leaf-process and Linux core measurements, not target acceptance",
           "passed": 15,
           "failed": 0
+        },
+        {
+          "ref": "docs/evidence/2026-12-10-EV-0059-native-store-start.md",
+          "checks": [
+            "P0-C02"
+          ],
+          "scope": "Exact native migration SQL projection on Linux Python SQLite, not Rust execution or target acceptance; separate from prior portable suite",
+          "passed": 13,
+          "failed": 0
         }
       ]
     },

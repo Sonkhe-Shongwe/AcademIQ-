@@ -1,0 +1,7 @@
+# Native P0 store foundation
+
+Trusted core-only first Rust slice under ADR-026. It imports byte-identical portable migration SQL and ledger digests, initializes an empty synthetic database atomically, verifies current schema, ledger and integrity, rejects unknown versions/drift, and enforces foreign keys. It deliberately refuses v1 upgrade until verified backup is implemented. No file-opening interface, Windows ACL, renderer binding, durable command adapter, restore activation or P1 domain tables yet.
+
+Exact candidates: rusqlite 0.43.0 with bundled SQLite, libsqlite3-sys 0.40.0 (SQLite 3.54.1 declared upstream), SHA-256 via sha2 0.11.3 already present in the prior native lock. Default optional rusqlite features disabled. Exact registry artifacts and selected transitive rights/build scripts must be reconciled before first compile. Existing Tauri executable, lock, cache and evidence are preserved. Local preparation uses the stable .academiq-local/p0-native/store subdirectory and existing parent Cargo cache; no second active project or TEMP workspace. Ten Rust tests authored, not yet executed. SQL projection checks are separate evidence, not Rust verification.
+
+Run tracked research/probes/p0_native/prepare_store.py from verified primary clone to stage exact source and prepare dependency review only. Then review store-dependency-review.zip before offline locked compilation. Do not run against real data.
