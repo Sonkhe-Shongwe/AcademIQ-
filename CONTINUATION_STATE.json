@@ -1064,6 +1064,11 @@
       "path": "docs/evidence/2026-12-10-EV-0098-p0-package-preparation.md",
       "purpose": "EV-0098 guarded exact build package-only preparation and installer/tool inventory",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0099-package-pass-evidence-vault.md",
+      "purpose": "EV-0099 owner package pass screenshot and local evidence preservation preparation",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1072,9 +1077,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0098 AQ-P0-M09-005 PREPARED local package and installer preflight. Reuse exact build 002 and reconciled run 002; add guarded package-only mode, private ZIP/manifest with all 252 selected dependency pins, read-only compiler/WebView2 inventory, offline installer template and descriptive benchmark reviewer. No rebuild, pilot repeat, download or installer execution. Candidate compiler/rights and owner installer authority/threshold review pending. P0 8/9 implemented/verified, formal 0/33; R0.",
+    "evidenceSummary": "EV-0099 AQ-P0-M09-005 RECONCILED owner-reported PASS: candidate 001, 5223850 bytes, 252 selected dependencies, WebView2 158.0.4370.61, no detected compiler; no install/redistribution/threshold approval. Deleted logs restored from recovery ZIP and Recycle Bin; original regression verified. Local evidence snapshot utility prepared before further packaging; separate off-device/private transfer authority needed. P0 8/9 implemented/verified, formal 0/33.",
     "unexecutedChecks": [
-      "AQ-P0-M09-005 local package/preflight, native installer tool rights/compile and separate owner execution authorization, reviewed resource/installed/offline/ordinary-user and formal P0 adjudication",
+      "Verify local evidence snapshot; reviewed project-scoped installer tool and compile, explicit installer execution authorization, reviewed resource and applicable P0 acceptance",
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1150,7 +1155,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "07bbcfaa4b2c5e694e3197456fed90e10d32949e",
+      "remoteHeadSha": "ab8b64615f50ed4a66806dc7adb127b94f9daeb5",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1159,7 +1164,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0098 AQ-P0-M09-005 PREPARED exact build 002 and pilot 002 local package-only prep; guard clean main exact HEAD fast-forward and validator; python research/probes/p0_native/integrate_m09.py --prepare-package 2 in Administrator PowerShell. Expected P0_LOCAL_PACKAGE_PREPARED CANDIDATE=<n> SELECTED=252; upload sanitized numbered summary.json only, retain private ZIP/full inventory. No rebuild, repeat pilot, download, application launch, installer execution or restart. Reconcile actual tool identity/rights and existing WebView2, then guarded installer compilation and explicit owner authorization before install. Review candidate resource thresholds 350MB idle, <500MB specialist extra, 500MB reserve, one heavy job; ordinary-user target separate. M09 partial, P0 8/9 implemented/verified, formal 0/33, ADR-026 R0 restrictions unchanged; local unpublished unknown.",
+  "nextAuthorizedAction": "EV-0099 AQ-P0-M09-005 RECONCILED owner-reported package candidate 001 PASS, 252 selected deps, WebView2 detected, no compiler found. Preserve recovered evidence: exact clean main, validate state, Administrator PowerShell python research/probes/p0_native/preserve_evidence.py with all build/test processes closed. Expect P0_EVIDENCE_SNAPSHOT_VERIFIED; upload sanitized snapshot and candidate summary only. No repeat build/pilot/package. Local same-disk snapshot not off-device; private transfer needs authority. Then review exact project-scoped NSIS standalone ZIP provenance/integrity/rights before acquisition/compile; explicit installer execution and threshold review remain. P0 8/9 implemented/verified, formal 0/33, no P1 deferral, A7, release or additional cost.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1528,6 +1533,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0098-p0-package-preparation.md",
       "role": "EV-0098 AQ-P0-M09-005 prepared final acceptance package preflight"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0099-package-pass-evidence-vault.md",
+      "role": "EV-0099 package pass and evidence custody correction"
     }
   ],
   "existingGovernance": {
@@ -1558,6 +1567,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "99baf3ba21a0b89d699c72ca87d5b83187cfff7dee91536f0c8799a698a23afc"
+    "canonicalSha256": "1871e7677141a088d15581e361dc003fdecf1390a7d4809e4469292a732a6db7"
   }
 }
