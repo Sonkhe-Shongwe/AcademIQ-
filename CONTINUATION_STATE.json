@@ -667,7 +667,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "Current: A4 adopted 120/120 source and owner-reported 44/44 browser (EV-0026/27); A5 adopted 4/4 drafts, 70/70 structural checks (EV-0027..30,37); 194/194 isolated feasibility assertions (EV-0031..36); P0 source 51/51, identical published rerun (EV-0037). EV-0038 documentation audit reconciles authority, navigation and evidence; no additional source or acceptance credit. Native validator execution pending; connector equivalent checks only. Historical detail in docs/evidence/README.md and preserved receipts. EV-0039: 26/26 new portable SQLite assertions, 51/51 original boundary regression after harness correction; 77/77 source assertion instances, full acceptance unchanged. EV-0040: 20/20 new portable storage guards; 26/26 SQLite regression. 97 distinct verified P0 source assertions; full gates unchanged. EV-0041: 29/29 new response integration, 77/77 regressions; 126 distinct verified P0 source assertions; full gates unchanged. EV-0042: 22/22 new private file custody assertions; 148 cumulative verified P0 source assertions, prior suites not rerun; full gates unchanged. EV-0043: 22/22 new private backup assertions and 148/148 regressions; 170 distinct verified P0 source assertions; full gates unchanged. EV-0044: 21/21 new restore staging/selection and 170/170 regressions; 191 distinct verified P0 source assertions; full gates unchanged. EV-0045: 15/15 new startup/readiness and 191/191 regressions; 206 distinct verified P0 source assertions; full gates unchanged; target handoff prepared. EV-0046: owner-reported partial target inventory, no new tests or acceptance; local HEAD and exact toolchain pending. EV-0047: owner exact toolchain/HEAD, independent reported ancestor comparison and candidate top-level rights preflight; no new tests or acceptance. EV-0048: ADR-025 isolated Tauri feasibility authorized; 6/6 Python audit and 5/5 mock/config pre-build checks; no Rust/Windows compile or formal credit; 206 portable unchanged.",
+    "evidenceSummary": "Current: A4 adopted 120/120 source and owner-reported 44/44 browser (EV-0026/27); A5 adopted 4/4 drafts, 70/70 structural checks (EV-0027..30,37); 194/194 isolated feasibility assertions (EV-0031..36); P0 source 51/51, identical published rerun (EV-0037). EV-0038 documentation audit reconciles authority, navigation and evidence; no additional source or acceptance credit. Native validator execution pending; connector equivalent checks only. Historical detail in docs/evidence/README.md and preserved receipts. EV-0039: 26/26 new portable SQLite assertions, 51/51 original boundary regression after harness correction; 77/77 source assertion instances, full acceptance unchanged. EV-0040: 20/20 new portable storage guards; 26/26 SQLite regression. 97 distinct verified P0 source assertions; full gates unchanged. EV-0041: 29/29 new response integration, 77/77 regressions; 126 distinct verified P0 source assertions; full gates unchanged. EV-0042: 22/22 new private file custody assertions; 148 cumulative verified P0 source assertions, prior suites not rerun; full gates unchanged. EV-0043: 22/22 new private backup assertions and 148/148 regressions; 170 distinct verified P0 source assertions; full gates unchanged. EV-0044: 21/21 new restore staging/selection and 170/170 regressions; 191 distinct verified P0 source assertions; full gates unchanged. EV-0045: 15/15 new startup/readiness and 191/191 regressions; 206 distinct verified P0 source assertions; full gates unchanged; target handoff prepared. EV-0046: owner-reported partial target inventory, no new tests or acceptance; local HEAD and exact toolchain pending. EV-0047: owner exact toolchain/HEAD, independent reported ancestor comparison and candidate top-level rights preflight; no new tests or acceptance. EV-0048: ADR-025 isolated Tauri feasibility authorized; 6/6 Python audit and 5/5 mock/config pre-build checks; no Rust/Windows compile or formal credit; 206 portable unchanged. Owner-local terminal preference recorded; preparation script elevation-only refusal removed. Static diff checked; Windows execution pending. No new acceptance credit.",
     "unexecutedChecks": [
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
@@ -743,7 +743,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "fe56d4e75bc3e5d7bb2aba24950c89e2f53e81a0",
+      "remoteHeadSha": "99b30c3653d0fc90cfbac858afdd967447b17bc3",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -752,7 +752,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "P0 native feasibility under ADR-025: owner-local non-elevated guarded primary-clone fast-forward (last owner HEAD 3c093c3; recheck current branch/cleanliness/ancestry) and structural validator. Archive exact reviewed research/probes/p0_native into a fresh isolated temp workspace, execute prepare.ps1 for project-scoped official registry dependency resolution/fetch and read-only audit only. Return Cargo.lock, audit.json and license-texts.zip; keep metadata.json local. Review exact selected dependency hashes, license texts, build scripts and rights before locked offline native compilation. No repeated approval for admitted probe work; no final platform choice, global install, production data, deployment, release or A7. P0 dependency retained.",
+  "nextAuthorizedAction": "P0 native feasibility under ADR-025: owner-local guarded (Administrator PowerShell accepted) primary-clone fast-forward (last owner HEAD 3c093c3; recheck current branch/cleanliness/ancestry) and structural validator. Archive exact reviewed research/probes/p0_native into a fresh isolated temp workspace, execute prepare.ps1 for project-scoped official registry dependency resolution/fetch and read-only audit only. Return Cargo.lock, audit.json and license-texts.zip; keep metadata.json local. Review exact selected dependency hashes, license texts, build scripts and rights before locked offline native compilation. No repeated approval for admitted probe work; no final platform choice, global install, production data, deployment, release or A7. P0 dependency retained.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -951,6 +951,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "ed5ea99925ac2bd2af9fc560930252e37a2a095dadcb992e52be9ca9d49e5d9d"
+    "canonicalSha256": "b9904119b9c615fbc7ecc2266a7a3d29d46ccf7f310ebc61c8202e3e0c698113"
   }
 }

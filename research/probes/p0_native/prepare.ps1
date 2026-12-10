@@ -1,8 +1,5 @@
-# Execute only in the dedicated extracted probe directory, as a normal user.
+# Execute only in the dedicated extracted probe directory. Owner uses Administrator PowerShell.
 $ErrorActionPreference = 'Stop'
-$identity = [Security.Principal.WindowsIdentity]::GetCurrent()
-$principal = [Security.Principal.WindowsPrincipal]::new($identity)
-if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'Use non-elevated PowerShell.' }
 if (Test-Path (Join-Path $PSScriptRoot 'Cargo.lock')) { throw 'Existing probe lock; preserve prior run and reconcile before retry.' }
 $toolchain = '1.99.1-x86_64-pc-windows-msvc'
 $installed = @(rustup toolchain list)

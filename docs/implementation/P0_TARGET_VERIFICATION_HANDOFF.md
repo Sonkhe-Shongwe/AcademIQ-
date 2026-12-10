@@ -54,4 +54,4 @@ Owner reported exact versions, MSVC toolchain and local HEAD; remote comparison 
 
 ## ADR-025 authorized probe (EV-0048)
 
-Owner granted isolated native Tauri feasibility and verified R0 project-scoped downloads. Source staged under [research/probes/p0_native](../../research/probes/p0_native/README.md); actual Windows sync/prepare/build still unobserved. Next owner-local guarded fast-forward, existing validator, archive exact probe source into fresh isolated temp directory and run non-elevated prepare.ps1. Return lock and audit/license evidence before compile. All original acceptance checks retained.
+Owner granted isolated native Tauri feasibility and verified R0 project-scoped downloads. Source staged under [research/probes/p0_native](../../research/probes/p0_native/README.md); actual Windows sync/prepare/build still unobserved. Next owner-local guarded fast-forward, existing validator, archive exact probe source into fresh isolated temp directory and run prepare.ps1 from the owner's usual Administrator PowerShell. Return lock and audit/license evidence before compile. All original acceptance checks retained.
