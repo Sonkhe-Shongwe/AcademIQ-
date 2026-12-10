@@ -9,7 +9,7 @@ Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live
 - [Phase and closure policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) — authorization and acceptance boundaries
 - [Engineering decisions](ENGINEERING_DECISIONS_CURRENT.md) — decision/grant history
 - [Product-first directive](PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md) — automation, cadence and owner involvement
-- [Roadmap](DEVELOPMENT_ROADMAP.md), [scorecard](PROJECT_STATUS_CURRENT.md) and [acceptance criteria](ACCEPTANCE_CRITERIA.md) — sequence, earned counts, criteria
+- [P-series progress dashboard](PROJECT_STATUS_CURRENT.md), [fixed milestone catalogue and closure roadmap](DEVELOPMENT_ROADMAP.md), [acceptance criteria](ACCEPTANCE_CRITERIA.md) — primary development view, fixed deliverables and original acceptance
 - [Privacy and custody](SECURITY_PRIVACY_AND_DATA_CUSTODY.md), [validation strategy](VALIDATION_STRATEGY.md), [risk register](RISK_REGISTER.md)
 - [Current P0 execution handoff](implementation/P0_TARGET_VERIFICATION_HANDOFF.md), [permanent workspace policy](implementation/LOCAL_WORKSPACE_CURRENT.md) — operational guide
 - [Native store](../src/native/p0_store/README.md), [integrated desktop](../src/native/p0_desktop/README.md), [portable core](../src/portable/README.md) — source contracts and evidence

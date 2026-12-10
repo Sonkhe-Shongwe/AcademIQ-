@@ -33,6 +33,139 @@ P0 in progress; remaining packages not started. Owner adopted A5 [blueprint](imp
 
 ## Reporting discipline
 
-Each meaningful checkpoint reports active A-series phase and package, adopted P-series phase/package status (or proposed/not started), source implementation progress, earned phase/package checks against adopted denominators, AC-01–AC-12 product and F-01–F-04 foundation counts, applicable TG01–TG08 gate status, exact executed/passed/failed/unexecuted checks with evidence and environment, limitations, blockers, deferred technical debt, additional expenditure, verified GitHub checkpoint and next authorized action. A phase count is not software completion. No credit for design mockups, plans, code presence or unexecuted tests. Prioritize deterministic core, targeted feasibility and product value. Use ChatGPT-led delivery; avoid dependency on Antigravity availability. Compare prior/current measured counts and percentages, report unchanged figures, distinguish percentage-point acceptance change from relative regression-count growth. Keep chronological entries in evidence/changelog; consolidate current scorecard and routing in place. Metadata-only changes earn no runtime credit.
+Owner direction EV-0077: P-series is the primary everyday development and closure language. A-series, AC/F/TG, authorization and Engineering-OS remain intact as governing controls; they are not competing everyday progress scales. Preserve the working product-first engineering strategy: autonomous bounded batches, automated verification, minimal owner intervention, R0, exact evidence and coherent checkpoints. No new requirements, acceptance check IDs, technical gates or scope grants.
 
-For each active P-series package, maintain a fixed, evidence-traceable internal engineering milestone list in the scorecard. Report implemented and verified counts separately (verified is included in implemented), with prior/current values and percentage-point movement calculated from unrounded fractions. Milestone states are outstanding, partial, implemented, verified; partial contributes to neither completed numerator. Failures remain visible; regressions revoke verified status when the relevant proof no longer holds. Do not alter baselines midstream for cosmetic percentage gains; any needed reporting-only refinement must retain prior baseline, rationale and comparability. Define future package lists before their authorized implementation, not as speculative work. Equal-count milestones are not effort estimates or acceptance denominators. Do not aggregate incomparable package milestone percentages into overall A6/P-series completion; retain formal 33-check score and historical broad coverage proxy separately. Current P0 nine-item native tracker is in the scorecard (EV-0074). This reporting method grants no additional scope, authority or acceptance.
+At each meaningful checkpoint lead with active P-series package, milestone ID, concrete deliverable/result, prior/current implemented and verified fractions and percentage-point changes, and evidence links. Show all packages' closure status in the scorecard. Report actual executed/passed/failed/unexecuted tests and environment separately; use safe screenshots or reproducible working demonstrations where relevant to the milestone, not arbitrary screenshot or manual-review quotas. For infrastructure, executable assertions and observed recovery evidence are appropriate. Always identify blockers, limitations, unresolved thresholds/authority, R0 and verified GitHub HEAD; retain full AC/F/TG and lifecycle counts in the governance section of the scorecard rather than repeating unrelated detail in ordinary owner-facing reports. No new product credit for documentation, mockups, code presence or unexecuted tests.
+
+Milestones are fixed equal-count reporting units, not equivalent effort, time estimates or formal acceptance checks. States: outstanding, partial, implemented, verified. Implemented means the complete stated deliverable has source and applicable integration; verified means its stated proof passes at an exact revision, and is a subset of implemented. Partial earns neither completed numerator. Report implemented/total and verified/total, changes from unrounded fractions, tests separately. Keep failures/blocked/deferred visible, revoke affected credit on regression. Do not average incomparable package milestone percentages into an overall application-completion estimate. Overall report: packages formally closed / 11 and original checks earned / 33, with P8 conditional disposition explicitly outstanding. Retain historical broad source proxies only for comparison.
+
+### Closure procedure (unchanged formal acceptance)
+
+1. Before implementation use fixed milestones below (P0 retains EV-0074 nine-item baseline), the adopted matrix, original fixture specifications, applicable gate prerequisites, and actual authority. Resolve meaningful ambiguities/thresholds before the affected evaluation; no inventing passing thresholds. Do not manufacture tasks or expand scope for cosmetic progress.
+2. Develop and verify each bounded milestone; maintain current status and evidence links in the scorecard, not duplicate trackers. Record exact source revision, fixture/digest, command/procedure, environment, expected vs observed, metrics, failure/limitations and evidence ref. Historical receipts remain immutable. Screenshots demonstrate rendering, not correctness or acceptance.
+3. At package closure reconcile all milestone evidence against the original three check IDs and applicable fixtures, dependencies and TG/AC/F obligations; independent or owner acceptance as required by existing policy. Record closure decision, remaining limitations, exact revision and evidence. A reporting milestone at 100% does not automatically earn any formal check. P0-M09 records applicable formal closure proof after independent adjudication, not a circular prerequisite for adjudication. Outstanding required evidence or authority blocks closure; do not silently defer it or create substitute passes. P8 mutually conditional C02/C03 require explicit owner scoring disposition before formal closure; no new denominator or automatic pass here. P9/P10 and any installer/irreversible commitment/A7/release remain subject to separate applicable authority.
+4. Announce package closure with its delivered capability, verification and original check counts, blockers and next authorized package. Move forward only when existing dependencies and grants permit. No extra routine owner sign-offs or test repetition introduced by this reporting layer; the current owner pause remains until explicit resumption.
+5. Baseline changes require recorded rationale, prior baseline retained and owner approval where scope/acceptance changes; no silent moving goalposts. New technical facts may expose existing obligations, not automatically add milestones. Stop at decisive evidence; put non-blocking improvements into backlog under existing product-first policy.
+
+## Fixed development milestone catalogue
+
+EV-0077 establishes the P-series reporting catalogue at the owner's request. Original [matrix](implementation/A5_DELIVERY_MATRIX.json) and [fixture register](implementation/A5_ACCEPTANCE_FIXTURES.json) remain authoritative for all 33 checks and their expected results; milestones organize delivery but do not replace or weaken any check. See [scorecard](PROJECT_STATUS_CURRENT.md) for current counts and exact evidence. Future package rows are planning only, not permission to start or a claim of implementation. Existing empirical thresholds remain pending where applicable.
+
+### P0: Desktop foundation and database (9 milestones)
+
+Retain the exact EV-0074 P0-M01 through P0-M09 objectives and traces in the scorecard. Original formal checks P0-C01/FX-01 (installed shell/offline launch, narrow boundary, keyboard), P0-C02/FX-02 (migrations, FK/transactions, interruption and state consistency), P0-C03/FX-03 (private storage, actual bounded process tree and measured resource budget). Applicable TG01/05/07/08 and original AC trace retained. M01–M06 verified at bounded synthetic scope; M07 selection and writable activation verified as sub-slices, actual worker quiescence remains; M08 actual process lifecycle outstanding; M09 integrated target, reviewed resource thresholds and applicable acceptance outstanding. No P1 deferral. Installer execution remains a specific approval boundary; if it is required for P0-C01, stop and request applicable authorization at that point, not now. See [P0 handoff](implementation/P0_TARGET_VERIFICATION_HANDOFF.md). No new P0 milestones or denominator change.
+
+### P1: Academic workspace (5 milestones)
+
+Dependencies: P0. Applicable gates: TG05. AC: AC-01, AC-05, AC-07. Formal closure: P1-C01, P1-C02, P1-C03; see original fixture specifications. Status: not started in current scorecard; this is a fixed reporting baseline, not new execution authority.
+
+| Milestone | Deliverable | Existing check / fixture trace | Completion evidence required |
+| --- | --- | --- | --- |
+| P1-M01 | Programme and period management | P1-C01 / FX-04 | Create, read, update and archive programmes/periods manually; overlapping periods and stable identities; no login, document or AI dependency. |
+| P1-M02 | Module management and membership | P1-C01 / FX-04 | Create/edit modules, repeated codes and distinct IDs, one home and multiple period memberships; rename preserves identity. |
+| P1-M03 | Workspace navigation and source association | P1-C02 / FX-05 | Demonstrate 1/5/10-module workspaces, scoped source links, duplicate scoped import isolation; unauthorized association rejected. |
+| P1-M04 | Archive, restore and historical continuity | P1-C03 / FX-06 | Archive/restore preserves IDs and history; active work/reminders suppressed or reviewed safely; restart retains expected data. |
+| P1-M05 | Integrated academic workspace | P1-C01 / FX-04; P1-C02 / FX-05; P1-C03 / FX-06 | Actual keyboard-accessible manual setup-to-workspace journey with visible focus, persistence, isolation and all applicable FX-04–06 expectations. |
+
+### P2: Tasks, assessments and overview (5 milestones)
+
+Dependencies: P1. Applicable gates: TG05. AC: AC-07, AC-09. Formal closure: P2-C01, P2-C02, P2-C03; see original fixture specifications. Status: not started in current scorecard; this is a fixed reporting baseline, not new execution authority.
+
+| Milestone | Deliverable | Existing check / fixture trace | Completion evidence required |
+| --- | --- | --- | --- |
+| P2-M01 | Assessment management | P2-C01 / FX-07 | Create/edit assessments and status; withdrawal retained in history; optional weight and unknown fields remain honest. |
+| P2-M02 | Official dates and personal targets | P2-C01 / FX-07 | Typed date-only/zoned due dates and separate targets; UTC normalization per fixture; status independent and official dates unchanged by personal edits. |
+| P2-M03 | Task and subtask management | P2-C02 / FX-08 | Task create/edit, valid split totals, priorities, postpone, archive/restore; estimates and actuals separate; invalid split rejected atomically. |
+| P2-M04 | Dependencies and completion history | P2-C02 / FX-08 | Reject cycles and invalid dependency changes; completion/history and repeat operations do not duplicate effects. |
+| P2-M05 | Daily overview and persistence | P2-C03 / FX-09 | Demonstrate triage, unknown-date follow-up, completed exclusion, correct ordering/labels, keyboard journey across restart and independent assessment state. |
+
+### P3: Calendar and replanning (5 milestones)
+
+Dependencies: P2. Applicable gates: TG04. AC: AC-03, AC-04, AC-09. Formal closure: P3-C01, P3-C02, P3-C03; see original fixture specifications. Status: not started in current scorecard; this is a fixed reporting baseline, not new execution authority.
+
+| Milestone | Deliverable | Existing check / fixture trace | Completion evidence required |
+| --- | --- | --- | --- |
+| P3-M01 | Availability and scheduling inputs | P3-C01 / FX-10 | Represent available slots, deadlines/zones, dependencies and locked work; candidate interval inputs obey existing contracts. |
+| P3-M02 | Independent hard-constraint validator | P3-C01 / FX-10 | Reject all specified overlaps, availability/cycle/deadline/zone/lock violations; touching half-open intervals valid; no confirmed plan mutation. |
+| P3-M03 | Feasible and impossible workload allocation | P3-C02 / FX-11 | Independent validator finds zero hard violations; feasible 90-minute case, impossible shortfall at least 30, explicit remaining work and bounded timeout UNKNOWN. |
+| P3-M04 | Preview, apply and replan | P3-C03 / FX-12 | Preview/cancel leaves confirmed state unchanged; protect completed/locked work and official dates; reject stale apply and preserve repeat safety. |
+| P3-M05 | Integrated calendar journey | P3-C01 / FX-10; P3-C02 / FX-11; P3-C03 / FX-12 | Demonstrate schedule creation, impossible capacity and replanning in actual interface; preserve persistence and applicable TG04 evidence. |
+
+### P4: Reminder intent and native delivery (5 milestones)
+
+Dependencies: P3. Applicable gates: TG02, TG05. AC: AC-09, AC-10, AC-11. Formal closure: P4-C01, P4-C02, P4-C03; see original fixture specifications. Status: not started in current scorecard; this is a fixed reporting baseline, not new execution authority.
+
+| Milestone | Deliverable | Existing check / fixture trace | Completion evidence required |
+| --- | --- | --- | --- |
+| P4-M01 | Durable reminder intents and revisions | P4-C01 / FX-13 | Persistent intent/outbox, schedule/cancel receipts survive restart, generation identity and no double apply. |
+| P4-M02 | Reconciliation and uncertain outcomes | P4-C01 / FX-13 | Unknown cancel prevents blind new-generation registration; durable retry and actual observations distinguished. |
+| P4-M03 | Native reminder delivery | P4-C02 / FX-14 | When authorized, installed target closed-app/offline/denied/sleep/resume/retry evidence, actual delivery measured separately from registration; reviewed targets required. |
+| P4-M04 | In-app fallback and obsolete-alert prevention | P4-C03 / FX-15 | Changed dates, completion and withdrawal reconcile obsolete intents; no duplicate alerts; upcoming/overdue correct and unsupported delivery not claimed. |
+| P4-M05 | Integrated reminder journey | P4-C01 / FX-13; P4-C02 / FX-14; P4-C03 / FX-15 | Actual reminder management and fallback demo with restart, native observations, keyboard-operable controls and all applicable checks. |
+
+### P5: Documents and evidence review (5 milestones)
+
+Dependencies: P1, P2. Applicable gates: TG03, TG05, TG08. AC: AC-02, AC-06, AC-08. Formal closure: P5-C01, P5-C02, P5-C03; see original fixture specifications. Status: not started in current scorecard; this is a fixed reporting baseline, not new execution authority.
+
+| Milestone | Deliverable | Existing check / fixture trace | Completion evidence required |
+| --- | --- | --- | --- |
+| P5-M01 | Private document import and custody | P5-C01 / FX-16 | Supported staged import, blob dedup and distinct scoped revision/anchor identity; bad inputs rejected/quarantined; no dangling source references. |
+| P5-M02 | Extraction and source anchors | P5-C02 / FX-17 | Extract supported facts into reviewable candidates with correct revision/anchor; missing and ambiguous cases flagged, not fabricated. |
+| P5-M03 | Independent held-out corpus evaluation | P5-C02 / FX-17 | Frozen permitted synthetic gold values/anchors; measure TP/FP/FN, review time and reviewed empirical thresholds; confirmed facts preserved. |
+| P5-M04 | Bounded document worker and manual fallback | P5-C03 / FX-18 | Cancel, terminate and reap; reject malformed/forged/cross-scope output and path attacks; manual fallback; no private path leakage. |
+| P5-M05 | Integrated source review journey | P5-C01 / FX-16; P5-C02 / FX-17; P5-C03 / FX-18 | Demonstrate import, review, reject/correct and recover in actual interface; verified custody and approved corpus evidence. |
+
+### P6: Academic updates and revisions (5 milestones)
+
+Dependencies: P3, P4, P5. Applicable gates: TG04, TG05, TG02. AC: AC-04, AC-05, AC-11. Formal closure: P6-C01, P6-C02, P6-C03; see original fixture specifications. Status: not started in current scorecard; this is a fixed reporting baseline, not new execution authority.
+
+| Milestone | Deliverable | Existing check / fixture trace | Completion evidence required |
+| --- | --- | --- | --- |
+| P6-M01 | Source-linked change detection and diff | P6-C01 / FX-19 | Typed old/proposed values and provenance for later facts; conflict/unknown explicit; generic conflict accept blocked. |
+| P6-M02 | Review and rejection | P6-C01 / FX-19 | Preview, accept/reject/correct flow; rejection/unknown preserves authoritative facts. |
+| P6-M03 | Atomic revision and protected-work update | P6-C02 / FX-20 | One versioned atomic revision/event; preserve targets and locked/completed work; stale/replay safe; correction creates new revision. |
+| P6-M04 | Recoverable reminder reconciliation | P6-C03 / FX-21 | Crash/restart and uncertain intent recovery; no blind reschedule; native observation separate; committed facts/history intact. |
+| P6-M05 | Integrated academic update journey | P6-C01 / FX-19; P6-C02 / FX-20; P6-C03 / FX-21 | Demonstrate later deadline, exam, topic and conflicting/withdrawn assessment scenarios; preserve history, plan and reminder consistency. |
+
+### P7: Curriculum coverage (4 milestones)
+
+Dependencies: P1, P5, P6. Applicable gates: TG05. AC: AC-12. Formal closure: P7-C01, P7-C02, P7-C03; see original fixture specifications. Status: not started in current scorecard; this is a fixed reporting baseline, not new execution authority.
+
+| Milestone | Deliverable | Existing check / fixture trace | Completion evidence required |
+| --- | --- | --- | --- |
+| P7-M01 | Objective structure and identity | P7-C01 / FX-22 | Direct and hierarchical objectives, shared edges counted once, correct source links, unknown scope explicit and cross-module containment rejected. |
+| P7-M02 | Coverage records and revisions | P7-C02 / FX-23 | Coverage changes retain stable IDs and prior events; current applicability explicit; no fabricated mastery/grade. |
+| P7-M03 | Accessible curriculum outline | P7-C03 / FX-24 | Core outline usable with keyboard, distinct stable identity and clear unknowns; optional spatial projection is separate EX-01 only. |
+| P7-M04 | Integrated coverage journey | P7-C01 / FX-22; P7-C02 / FX-23; P7-C03 / FX-24 | Demonstrate direct objectives with no textbook, shared edges and revisions; preserve history, accessible list and source trace. |
+
+### P8: Optional AI organization (3 milestones)
+
+Dependencies: P5, P6. Applicable gates: TG06, TG08. AC: AC-02, AC-06, AC-08. Formal closure: P8-C01, P8-C02, P8-C03; see original fixture specifications. Status: not started in current scorecard; this is a fixed reporting baseline, not new execution authority.
+
+| Milestone | Deliverable | Existing check / fixture trace | Completion evidence required |
+| --- | --- | --- | --- |
+| P8-M01 | Provider-independent manual/rule route | P8-C01 / FX-25 | Actual manual/rule workflow works; provider failure preserves confirmed facts; no hidden paid fallback or remote transfer. |
+| P8-M02 | Explicit optional-provider disposition and applicable implementation | P8-C02 / FX-26; P8-C03 / FX-27 | Owner records admitted or disabled route and formal scoring interpretation; admitted route is scoped candidate-only with consent/rights/R0 and holdout utility/headroom; disabled route refuses invocation and verifies fallback. Nonapplicable check stays deferred/unexecuted, never automatic pass. |
+| P8-M03 | Integrated organization and fallback demonstration | P8-C01 / FX-25; P8-C02 / FX-26; P8-C03 / FX-27 | Demonstrate mandatory manual path and explicitly approved optional disposition; only authorized provider evidence; EX-02 remains exploratory. |
+
+### P9: Integrated quality and recovery (4 milestones)
+
+Dependencies: P0, P1, P2, P3, P4, P5, P6, P7, P8. Applicable gates: TG01, TG02, TG03, TG04, TG05, TG06, TG07, TG08. AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12. Formal closure: P9-C01, P9-C02, P9-C03; see original fixture specifications. Status: not started in current scorecard; this is a fixed reporting baseline, not new execution authority.
+
+| Milestone | Deliverable | Existing check / fixture trace | Completion evidence required |
+| --- | --- | --- | --- |
+| P9-M01 | Independent integrated product journeys | P9-C01 / FX-28 | End-to-end fixtures independently adjudicate all 12 mandatory AC families, no inherited preview credit or double counting. |
+| P9-M02 | Integrated recovery and migration | P9-C02 / FX-29 | Actual backup/restore, migration and interruption cases; old/new complete store only; correct IDs/hashes and corrupt/unknown schema refused. |
+| P9-M03 | Integrated privacy, accessibility and failure handling | P9-C02 / FX-29 | Actual security/privacy, keyboard/accessibility and fallback evidence; residuals explicit; preserve records on failure. |
+| P9-M04 | Target performance and R0 verification | P9-C03 / FX-30 | Cold/warm/idle and relevant worker-overlap measurements, process scope/raw units/samples/failures and R0 audit; compare owner-reviewed targets, no unmeasured pass. |
+
+### P10: Packaging and release readiness (4 milestones)
+
+Dependencies: P9. Applicable gates: TG01, TG02, TG08. AC: AC-06, AC-07, AC-08, AC-10. Formal closure: P10-C01, P10-C02, P10-C03; see original fixture specifications. Status: not started in current scorecard; this is a fixed reporting baseline, not new execution authority.
+
+| Milestone | Deliverable | Existing check / fixture trace | Completion evidence required |
+| --- | --- | --- | --- |
+| P10-M01 | Dependency, rights and reproducible packaging | P10-C01 / FX-31 | Exact pinned locks, rights/notices/branding, reproducible authorized installer and integrity evidence; no unresolved applicable rights issue. |
+| P10-M02 | Install, upgrade, remove and preserve user data | P10-C02 / FX-32 | Only under explicit applicable authorization: clean install/uninstall/upgrade, migration, rollback and data retention according to policy. |
+| P10-M03 | Installed reminder identity and recovery | P10-C02 / FX-32 | Actual native registration/identity observations across supported lifecycle, no stale duplicate or false delivery. |
+| P10-M04 | Release-readiness review and handoff | P10-C03 / FX-33 | Document checklist, rollback, support and independent readiness decision; unresolved obligations block readiness; no actual distribution without grant. |
