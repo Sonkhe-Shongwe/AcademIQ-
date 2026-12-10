@@ -100,6 +100,8 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 
 | EV-0089 | [Prelaunch pass and final bounded recovery](2026-12-10-EV-0089-prelaunch-pass-final-worker-recovery.md) | 115/115, 14/14 independently matched; 8/9 implemented, 7/9 verified; final standard and actual restart proof pending |
 
+| EV-0090 | [Final worker batch partial failure](2026-12-10-EV-0090-worker-final-batch-partial-failure.md) | 114/116, two failed, 14/14 hashes; reset policy passed; memory guard and child exit mismatch, diagnostic hold |
+
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
 Previous scorecard and index snapshots remain reachable at [pre-audit revision](https://github.com/Sonkhe-Shongwe/AcademIQ-/tree/d58f0cae4d9cbe62360088577426def7a6b4aaf7).
