@@ -295,3 +295,7 @@ EV-0092: AQ-P0-WORKER-012 RECONCILED PASS fixture 026: 116/116, zero failed, sev
 ## 2026-12-10 | EV-0093 integrated desktop source
 
 EV-0093 AQ-P0-M09-001 PREPARED: integrated private desktop synthetic source, shared bounded worker launch and fixed two-process payload, fixed typed IPC, exact staged-source transition, unchanged reviewed lock/dependencies, regression and build runner plus two non-elevated measured journeys. Source authored; target compilation/execution and integrated resource review/installed acceptance pending. P0 8/9 (88.9%) implemented and verified historically; M09 partial, formal 0/33.
+
+## 2026-12-10 | EV-0094 M09 regression and staging diagnosis
+
+EV-0094 AQ-P0-M09-001 RECONCILED partial: fixture 027 native regression PASS 116/116, zero failed, seven ignored, build 3.18s, run 27.63s, 14/14 source pins and 26/26 worker markers matched. Desktop staging STOPPED at README.md before compile. Exact fixture 027 receipt reuse and non-build README exclusion prepared AQ-P0-M09-002; no Rust/desktop/lock changes or repeat regression. M09 partial, 8/9 implemented and verified, formal 0/33.

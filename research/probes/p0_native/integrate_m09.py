@@ -87,7 +87,9 @@ def selected_records(metadata, integrated, store):
     return selected
 
 
-def main(run_only=None):
+def main(run_only=None, resume_build=None):
+    if (run_only is None) == (resume_build is None) or (resume_build is not None and resume_build != 27):
+        raise ValueError('Choose --resume-build 27 or --run-only BUILD; do not repeat regression')
     repo = Path(__file__).resolve().parents[3]
     probe = repo / '.academiq-local/p0-native'
     store = probe / 'store'
@@ -111,37 +113,43 @@ def main(run_only=None):
     if digest(prior) != 'ac50536e7b20b5e3054e367c5e7ec314e35fb8dd1a2f602ed2d58389e9b6629a':
         raise ValueError('M08 prior log differs')
     retained = probe / 'evidence-binaries/fixture-026-test.exe'
-    if run_only is None:
-        # Same Windows physical-availability metric as the worker guard.
-        import ctypes
-        class MemoryStatus(ctypes.Structure):
-            _fields_ = [('length',ctypes.c_uint32),('load',ctypes.c_uint32)] + [(name,ctypes.c_uint64) for name in ('totalPhys','availablePhys','totalPage','availablePage','totalVirtual','availableVirtual','extendedVirtual')]
-        mem=MemoryStatus();mem.length=ctypes.sizeof(mem)
-        if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(mem)):
-            raise ValueError('Available memory query failed')
-        print(f'M09_REGRESSION_PREFLIGHT_AVAILABLE_BYTES {mem.availablePhys}',flush=True)
-        if mem.availablePhys < 634217728:
-            raise ValueError('Insufficient memory for native regression; do not run')
-        retained.parent.mkdir(exist_ok=True)
-        if not retained.exists():
-            tested = test_store.tested_exe(prior.read_text(encoding='utf-8'), probe)
-            if digest(tested) != 'd790ab5bc4fc7a6c11d3202991f9170748de36dd60fea6d0a6d7792ce0b435c4':
-                raise ValueError('M08 test executable differs')
-            with tested.open('rb') as src, retained.open('xb') as dest:
-                shutil.copyfileobj(src, dest)
-        if digest(retained) != 'd790ab5bc4fc7a6c11d3202991f9170748de36dd60fea6d0a6d7792ce0b435c4':
-            raise ValueError('Retained M08 test executable differs')
-        test_store.main()
     if digest(retained) != 'd790ab5bc4fc7a6c11d3202991f9170748de36dd60fea6d0a6d7792ce0b435c4':
         raise ValueError('Retained M08 test executable differs')
+    # Resume the independently reconciled fixture 027. No new regression or
+    # boot recovery invocation. Both original logs and test binaries stay local.
+    regression = {
+        'fixture': 27,
+        'sourceHead': 'e356c31d4ca4b0790b43bd884c7c58fae65ebe34',
+        'logSha256': 'b2ea2bc7f555a7b10e233e5480f60aa28ee0d05d0f47931810333bdf12c63f2e',
+        'executableSha256': '572f3512d12b81345d1ae83fbae7928e369e21efb4689af85af8ac978ead18ae'
+    }
+    regression_log = probe / 'logs/native-store-test-027.log'
+    if digest(regression_log) != regression['logSha256'] or not (store / 'fixtures/transaction-027').is_dir():
+        raise ValueError('Verified fixture 027 evidence differs or missing')
+    result = regression_log.read_text(encoding='utf-8')
+    if result.splitlines()[0] != f"SOURCE_HEAD {regression['sourceHead']} FIXTURE 027" or not result.rstrip().endswith('NATIVE_STORE_TESTS_PASSED 116/116'):
+        raise ValueError('Verified regression receipt incomplete')
+    if f"NATIVE_STORE_TEST_EXE_SHA256 {regression['executableSha256']}" not in result.splitlines():
+        raise ValueError('Regression executable receipt differs')
+    test_exe = test_store.tested_exe(result, probe)
+    retained_027 = probe / 'evidence-binaries/fixture-027-test.exe'
+    if digest(test_exe) != regression['executableSha256']:
+        raise ValueError('Exact fixture 027 test executable differs')
+    if resume_build is not None and not retained_027.exists():
+        with test_exe.open('rb') as src, retained_027.open('xb') as dest:
+            shutil.copyfileobj(src, dest)
+    if digest(retained_027) != regression['executableSha256']:
+        raise ValueError('Retained fixture 027 executable differs')
     store_names = ('Cargo.toml', 'src/lib.rs', 'src/transaction.rs', 'src/upgrade.rs', 'src/private_path.rs', 'src/private_store.rs', 'src/file_custody.rs', 'src/private_backup.rs', 'src/restore_staging.rs', 'src/restore_selection.rs', 'src/restore_activation.rs', 'src/native_worker.rs', 'migrations/001.sql', 'migrations/002.sql')
     for name in store_names:
-        if (store / name).read_bytes() != tracked('src/native/p0_store/' + name):
+        data = tracked('src/native/p0_store/' + name)
+        if (store / name).read_bytes() != data or f'SOURCE_SHA256 {name} {hashlib.sha256(data).hexdigest()}' not in result.splitlines():
             raise ValueError('Tested store source differs: ' + name)
+    print('M09_REGRESSION_RECEIPT_VERIFIED FIXTURE=027 116/116', flush=True)
     for folder, names in (('src', {name.removeprefix('src/') for name in store_names if name.startswith('src/')}), ('migrations', {'001.sql','002.sql'})):
         if {p.relative_to(store / folder).as_posix() for p in (store / folder).rglob('*') if p.is_file()} != names:
             raise ValueError('Unexpected store source inventory')
-    names = ('Cargo.toml','build.rs','tauri.conf.json','capabilities/probe-main.json','frontend/index.html','frontend/probe.js','src/main.rs','README.md')
+    names = ('Cargo.toml','build.rs','tauri.conf.json','capabilities/probe-main.json','frontend/index.html','frontend/probe.js','src/main.rs')
     assets = ('icons/icon.ico','frontend/style.css')
     sources = {name: tracked('src/native/p0_desktop/' + name) for name in names}
     sources.update({name: tracked('research/probes/p0_native/' + name) for name in assets})
@@ -151,6 +159,8 @@ def main(run_only=None):
         raise ValueError('Canonical path anchor differs')
     sources['Cargo.toml'] = sources['Cargo.toml'].replace(anchor,b'path = "../store"')
     integrated.mkdir(exist_ok=True)
+    # README.md is historical local documentation, not a compiled input or
+    # renderer asset. Preserve it byte-for-byte; never stage or overwrite it.
     # Only exact prior desktop bytes may be replaced; no arbitrary local edits.
     previous = {name: subprocess.check_output(['git','show','98dcefa38af2a956e86193816dc041b0741a14f1:src/native/p0_desktop/'+name],cwd=repo) for name in names}
     previous['Cargo.toml'] = previous['Cargo.toml'].replace(anchor,b'path = "../store"')
@@ -216,6 +226,10 @@ def main(run_only=None):
     exe = target / TARGET / 'debug/academiq-p0-m09.exe'
     old_integrated = target / TARGET / 'debug/academiq-p0-integrated.exe'
     def prior_integrated():
+        if digest(regression_log) != regression['logSha256'] or digest(retained_027) != regression['executableSha256'] or digest(test_exe) != regression['executableSha256']:
+            raise ValueError('Fixture 027 evidence changed')
+        if digest(retained) != 'd790ab5bc4fc7a6c11d3202991f9170748de36dd60fea6d0a6d7792ce0b435c4':
+            raise ValueError('Fixture 026 retained executable changed')
         if digest(old_integrated) != '53b2174840f34d779095ea6ccf30326bc591d67728faf0dd176b457fb5fdb46e':
             raise ValueError('Prior desktop executable differs')
         preserve()
@@ -232,7 +246,7 @@ def main(run_only=None):
                     print(line,end='',flush=True);log.write(line)
                 if run.wait()!=0: raise ValueError('M09 build failed; preserve log')
         prior_integrated()
-        report={'sourceHead':head,'sourcePins':pins,'lockSha256':lock_sha,'selectedRegistryPackages':len(selected),'executableSha256':digest(exe),'buildLogSha256':digest(buildlog),'buildNumber':n}
+        report={'sourceHead':head,'regression':regression,'sourcePins':pins,'lockSha256':lock_sha,'selectedRegistryPackages':len(selected),'executableSha256':digest(exe),'buildLogSha256':digest(buildlog),'buildNumber':n}
         with (logs / f'm09-build-{n:03}.json').open('x',encoding='utf-8') as f: json.dump(report,f,indent=2)
         print(f'M09_BUILD_PASSED BUILD={n} SELECTED={len(selected)}')
         print(f'Run in standard non-elevated PowerShell: python research/probes/p0_native/integrate_m09.py --run-only {n}')
@@ -240,7 +254,7 @@ def main(run_only=None):
     n=run_only
     if not 1<=n<=999999: raise ValueError('Invalid build number')
     report=json.loads((logs / f'm09-build-{n:03}.json').read_text(encoding='utf-8'))
-    if report['sourceHead']!=head or report['sourcePins']!=pins or report['lockSha256']!=lock_sha or report['executableSha256']!=digest(exe) or report['buildLogSha256']!=digest(logs / f'm09-build-{n:03}.log'):
+    if report['sourceHead']!=head or report.get('regression')!=regression or report['sourcePins']!=pins or report['lockSha256']!=lock_sha or report['executableSha256']!=digest(exe) or report['buildLogSha256']!=digest(logs / f'm09-build-{n:03}.log'):
         raise ValueError('M09 build receipt mismatch')
     # Verify non-elevated token before launching, not just shell name.
     import ctypes
@@ -274,5 +288,8 @@ def main(run_only=None):
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--run-only',type=int,metavar='BUILD')
-    main(parser.parse_args().run_only)
+    mode=parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--resume-build',type=int,metavar='FIXTURE')
+    mode.add_argument('--run-only',type=int,metavar='BUILD')
+    args=parser.parse_args()
+    main(args.run_only,args.resume_build)

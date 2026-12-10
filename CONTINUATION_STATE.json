@@ -1039,6 +1039,11 @@
       "path": "docs/evidence/2026-12-10-EV-0093-integrated-desktop-source.md",
       "purpose": "EV-0093 M09 desktop integration source and guarded verification prepared",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0094-m09-regression-pass-staging-resume.md",
+      "purpose": "EV-0094 fixture 027 native regression verified, desktop staging refusal and guarded resume",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1047,9 +1052,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0093 AQ-P0-M09-001 PREPARED: integrated private desktop synthetic source, shared bounded worker launch and fixed two-process payload, fixed typed IPC, exact staged-source transition, unchanged reviewed lock/dependencies, regression and build runner plus two non-elevated measured journeys. Source authored; target compilation/execution and integrated resource review/installed acceptance pending. P0 8/9 (88.9%) implemented and verified historically; M09 partial, formal 0/33.",
+    "evidenceSummary": "EV-0094 AQ-P0-M09-001 RECONCILED partial: fixture 027 native regression PASS 116/116, zero failed, seven ignored, build 3.18s, run 27.63s, 14/14 source pins and 26/26 worker markers matched. Desktop staging STOPPED at README.md before compile. Exact fixture 027 receipt reuse and non-build README exclusion prepared AQ-P0-M09-002; no Rust/desktop/lock changes or repeat regression. M09 partial, 8/9 implemented and verified, formal 0/33.",
     "unexecutedChecks": [
-      "AQ-P0-M09-001: full native regression, locked offline M09 build and two non-elevated measured integrated journeys; full resource/installed/applicable acceptance pending",
+      "AQ-P0-M09-002: exact fixture 027 receipt reuse and locked offline desktop build, two non-elevated measured journeys, full resource/installed/applicable acceptance",
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1125,7 +1130,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "98dcefa38af2a956e86193816dc041b0741a14f1",
+      "remoteHeadSha": "e356c31d4ca4b0790b43bd884c7c58fae65ebe34",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1134,7 +1139,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0093 AQ-P0-M09-001 PREPARED integrated desktop synthetic source and runner. Guard clean main and exact HEAD, validate state; python research/probes/p0_native/integrate_m09.py in existing Admin PowerShell, expect 116/116 regression and M09_BUILD_PASSED BUILD=<n>. Preserve prior binaries/logs, diagnose any failure. On pass run python research/probes/p0_native/integrate_m09.py --run-only <n> in standard non-elevated PowerShell at same HEAD; two keyboard measured journeys, expected M09_INTEGRATED_JOURNEYS_PASSED 2/2; upload numbered logs/receipts. No repeat 026 restart, no new deps, installation, deployment, release, A7 or P1 deferral. M09 partial, 8/9 implemented/verified historical; formal 0/33, R0, local unpublished unknown.",
+  "nextAuthorizedAction": "EV-0094 AQ-P0-M09-001 RECONCILED partial: 027 native regression 116/116 (14/14 source pins, 26/26 markers), desktop staging stopped before compile at historical README.md. AQ-P0-M09-002 PREPARED guarded runner-only resume. Clean main, exact HEAD fast-forward, validate state; python research/probes/p0_native/integrate_m09.py --resume-build 27 in Admin PowerShell. Verify original raw log, executable receipt, 14 native pins; retain exact binaries, preserve historical README unmodified, exact executable source/asset guards and locks. Expected M09_REGRESSION_RECEIPT_VERIFIED FIXTURE=027 116/116 and M09_BUILD_PASSED BUILD=<n>. No repeat regression, no restart, no blind retry. After build pass, --run-only <n> in ordinary PowerShell same HEAD, upload evidence. M09 partial, P0 8/9 implemented/verified, formal 0/33. ADR-026 R0, no P1 deferral, A7 or installation/release. Local unpublished unknown.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1483,6 +1488,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0093-integrated-desktop-source.md",
       "role": "EV-0093 integrated private desktop source and target handoff"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0094-m09-regression-pass-staging-resume.md",
+      "role": "EV-0094 AQ-P0-M09-001 partial outcome, exact receipt reuse, AQ-P0-M09-002 prepared"
     }
   ],
   "existingGovernance": {
@@ -1513,6 +1522,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "98006816e6b6396cd9438396d094bea9a68b5e7b3ab6d9d0b1e2bca81448e962"
+    "canonicalSha256": "608aa12b4fc87313cfc3a8204d35de6e38b71fad7e791b958026349e57ac457b"
   }
 }
