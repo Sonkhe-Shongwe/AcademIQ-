@@ -904,6 +904,16 @@
       "path": "src/native/p0_store/src/file_custody.rs",
       "purpose": "Trusted synthetic Windows staged file promotion/reconciliation and ten tests; target execution pending",
       "status": "proposed"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0072-native-promotion-pass-backup.md",
+      "purpose": "EV-0072 source-matched 60/60 native test evidence and private backup preparation",
+      "status": "verified"
+    },
+    {
+      "path": "src/native/p0_store/src/private_backup.rs",
+      "purpose": "Trusted synthetic Windows backup bundle, verified snapshot inventory and ten tests; target execution pending",
+      "status": "proposed"
     }
   ],
   "verification": {
@@ -912,7 +922,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0071: Windows native 50/50, 10/10 private SQLite; seven prior ACL_OWNER failures resolved. Default owner Administrators, scoped duplicate and restoration, real WAL/SHM and replay verified. Compile 4.08s, tests 1.42s; all eight source hashes independently matched 52e0687; final runner marker present. Ten staged-file promotion/reconciliation tests authored (two child exits), unexecuted. Prior A4 120/120 source, owner-reported 44/44 browser; A5 70/70; A2/A5 194/194; portable 206/206; mocked frontend 6/6; integrated desktop 2/2; selected dependency identities 252/252. No formal acceptance. Current validator stdout/local custody and full target gates outstanding; see scorecard.",
+    "evidenceSummary": "EV-0072: Windows native 60/60, all ten file custody cases passed including real child exits after issue and move, conflict/replay markers present. Compile 3.41s, tests 1.63s; nine source hashes independently matched 6912e2f; final runner marker present. Ten private backup tests authored (one child exit before completion marker), unexecuted. Prior A4 120/120 source, owner-reported 44/44 browser; A5 70/70; A2/A5 194/194; portable 206/206; mocked frontend 6/6; integrated desktop 2/2; dependency identities 252/252. No formal acceptance. Current validator stdout/local custody and full target gates outstanding; see scorecard.",
     "unexecutedChecks": [
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
@@ -988,7 +998,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "52e0687f8d6eaf9a24ce69e771e670852795720e",
+      "remoteHeadSha": "6912e2f2f321e4f42244525cdafd0765860dd6ed",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -997,7 +1007,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "P0 ADR-026: execute 60-test native Windows staged-file promotion suite. EV-0071 verified 50/50, 8/8 source hashes and final runner marker; ten new tests including actual child exit after issue and after move unexecuted. Guarded sync, native validator, test_store.py; upload new numbered log including failure and relevant child log if interrupted case fails. Expect prior markers plus PRIVATE_PROMOTION_REPLAY_VERIFIED, PRIVATE_PROMOTION_CONFLICT_REJECTED and PRIVATE_PROMOTION_ABRUPT_VERIFIED points 1/2 codes 75/76. Preserve prior fixtures/logs, reviewed locks/cache/executables; no downloads, OS changes, integrated rebuild, real data or destructive ambiguous recovery. Then native backup/restore activation, bounded workers, integrated resources and applicable acceptance. No P1/A7.",
+  "nextAuthorizedAction": "P0 ADR-026: execute 70-test native Windows private backup suite. EV-0072 verified 60/60, 9/9 source hashes and final runner marker; ten new tests including actual child exit before completion marker unexecuted. Guarded sync, native validator, test_store.py; upload new numbered log including failure and backup-child.log if child case fails. Expect prior markers plus PRIVATE_BACKUP_SNAPSHOT_VERIFIED, PRIVATE_BACKUP_UNRESOLVED_REJECTED, PRIVATE_BACKUP_ABRUPT_VERIFIED child_code=77. Preserve prior fixtures/logs, reviewed locks/cache/executables; no downloads, OS changes, integrated rebuild, real data or destructive handling. Then native restore staging/activation, bounded workers, integrated resources and applicable acceptance. No P1/A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1258,6 +1268,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0071-sqlite-pass-native-promotion.md",
       "role": "EV-0071 private SQLite full pass, promotion and restart reconciliation tests prepared"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0072-native-promotion-pass-backup.md",
+      "role": "EV-0072 native file promotion full pass, private backup tests prepared"
     }
   ],
   "existingGovernance": {
@@ -1288,6 +1302,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "95406bda18e2e266b77358e8ec28fcf27375d54b4e4b763cb114a65a12bbb834"
+    "canonicalSha256": "e2f6f9d803206a96b5f6a255b27b1b924759e3e771b9a3e9e1c0e6616536df68"
   }
 }

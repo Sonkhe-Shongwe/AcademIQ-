@@ -205,3 +205,7 @@ Owner-uploaded Windows log independently inspected: 30/30 tests, both abrupt exi
 ## 2026-12-10 | EV-0071 private SQLite verified, staged promotion prepared
 
 50/50 native tests passed, all eight source hashes matched and final runner marker present. Elevated default-owner correction, actual WAL/SHM and replay verified. Ten native staged-file custody tests prepared (including two child-process exits); no schema/dependency or acceptance change. Target execution pending.
+
+## 2026-12-10 | EV-0072 native file promotion verified, backup prepared
+
+60/60 native tests passed, nine source hashes matched, final marker present. Both actual promotion child exits reconciled; ten private backup tests authored including interrupted completion. No new schema/dependency or formal acceptance. Target execution pending.

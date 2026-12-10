@@ -383,3 +383,7 @@ mod tests {
         assert!(c.stages.path.join("alias").exists());drop(c);s.close().unwrap();
     }
 }
+
+// Trusted synthetic backup bundle adapter.
+#[path = "private_backup.rs"]
+pub mod private_backup;
