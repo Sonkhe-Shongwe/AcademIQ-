@@ -1,6 +1,6 @@
 # A5 | Technical gate consolidation and residuals
 
-EV-0077: A5 adopted under ADR-024; ADR-026 admits phased native P0 implementation and synthetic integration. All eight gates remain open; no full case-group credit. Summary only, not an additional approval or test plan. Original [technical gate plan](A5_TECHNICAL_GATE_PLAN.json), [resource plan](A5_FEASIBILITY_AND_RESOURCE_PLAN.md), [delivery matrix](A5_DELIVERY_MATRIX.json) retain checks and prerequisites.
+EV-0078: worker lifecycle source/tests prepared, no new gate credit. A5 adopted under ADR-024; ADR-026 admits phased native P0 implementation and synthetic integration. All eight gates remain open; no full case-group credit. Summary only, not an additional approval or test plan. Original [technical gate plan](A5_TECHNICAL_GATE_PLAN.json), [resource plan](A5_FEASIBILITY_AND_RESOURCE_PLAN.md), [delivery matrix](A5_DELIVERY_MATRIX.json) retain checks and prerequisites.
 
 | Gate | Current bounded evidence | Decisive residual |
 | --- | --- | --- |

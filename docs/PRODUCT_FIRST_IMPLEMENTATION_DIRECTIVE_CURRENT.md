@@ -9,3 +9,5 @@ Owner direction, 2026-12-09: prioritize substantive building over manual screen-
 Owner reporting direction, 2026-12-09: each continuation checkpoint compares prior/current measured counts and percentages; distinguish percentage-point acceptance change from relative regression-count growth, report unchanged values, and never infer total software completion or package percentages without adopted denominators.
 
 Owner direction EV-0077 (2026-12-10): preserve the existing engineering strategy and use the P-series as the transparent, sequential owner-facing delivery roadmap. Fixed package milestones, tangible proof, explicit closure and evidence-linked scorecard govern reporting under [roadmap](DEVELOPMENT_ROADMAP.md#reporting-discipline). A-series remains lifecycle authority; no changed gates, original acceptance denominators, prerequisites, implementation authority or R0. No development resumes until the owner explicitly lifts the discussion/audit pause.
+
+Owner direction EV-0078 (2026-12-10): explicit resumption received; prior discussion/audit pause lifted. Continue existing ADR-026 P0 scope and closure-first order, no additional authority or acceptance change.

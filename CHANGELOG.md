@@ -229,3 +229,7 @@ Added fixed supplementary P0 native milestone reporting: 6/9 implemented, 5/9 ve
 ## 2026-12-10 | EV-0077 activation pass and P-series closure roadmap audit
 
 100/100 native tests verified (13/13 source hashes). P0-M07 remains partial; 6/9 implemented and verified unchanged. Owner-approved reporting refinement defines 54 equal-count milestones across eleven packages, retaining all 33 original formal checks and 33 fixture identities. No aggregate software completion percentage or new scope/authority. Engineering strategy unchanged. Documentation-only checkpoint, development paused; no new test batch or source modification.
+
+## 2026-12-10 | EV-0078 owner resumption and native worker lifecycle
+
+First synthetic Job Object worker source, durable unsettled marker, six target tests and guarded offline runner prepared. Native execution pending; historical 100/100 unchanged, no milestone or acceptance credit. ADR-026 scope unchanged.

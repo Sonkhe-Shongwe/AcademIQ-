@@ -1,8 +1,11 @@
 //! Synthetic writable restore activation. The sealed generation stays immutable.
-//! All operations use this single cooperative controller; real worker integration
-//! and native reminder reconciliation are separate. No power-loss guarantee.
+//! Cooperative controller with synthetic native worker lifetime/marker boundary.
+//! Production worker/restart reconciliation and native reminders remain separate.
+//! No power-loss guarantee.
 use super::*;
 use std::{cell::Cell,rc::Rc};
+#[path = "native_worker.rs"]
+mod native_worker;
 const BINDING:&str="activation.rec";
 const WORK_MAX:usize=16;
 
@@ -99,11 +102,13 @@ impl<'a> ActiveController<'a> {
             let rows=journal.history()?;
             (root,backups,rows)
         };
+        native_worker::ensure_idle(&root)?;
         let selected=journal.current()?;
         let active=match rows.last(){Some(r)=>Some(open_active(&root,r)?),None=>None};
         Ok(Self{active,selected,journal,root,backups,work:Rc::new(Cell::new(0))})
     }
     fn check_current(&self)->StoreResult<()> {
+        if self.work.get()==0 {native_worker::ensure_idle(&self.root)?;}
         if self.journal.current()?!=self.selected||self.active.is_some()!=self.selected.is_some() {
             return guard("ACTIVATION_REOPEN_REQUIRED");
         }
@@ -140,6 +145,7 @@ impl<'a> ActiveController<'a> {
         if !confirmed||!id_ok(op)||!id_ok(&target.generation)||!digest_ok(&target.manifest_sha256) {return guard("SELECTION_CONFIRMATION");}
         self.check_current()?;
         if self.work.get()!=0 {return guard("ACTIVATION_BUSY");}
+        native_worker::ensure_idle(&self.root)?;
         let rows={let _scope=OwnerScope::enter()?;self.journal.history()?};
         if rows.iter().any(|r|r.op==op) {
             // Journal validates exact replay, including prior and target.
@@ -174,6 +180,7 @@ impl<'a> ActiveController<'a> {
     }
     pub fn close(mut self)->StoreResult<()> {
         if self.work.get()!=0 {return guard("ACTIVATION_BUSY");}
+        native_worker::ensure_idle(&self.root)?;
         if let Some(s)=self.active.take(){s.close()?;}
         Ok(())
     }
@@ -185,7 +192,7 @@ mod tests {
     use std::process::{Command,Stdio};
     use std::time::Instant;
     fn path(name:&str)->PathBuf {PathBuf::from(std::env::var_os("ACADEMIQ_FIXTURE_ROOT").expect("tracked runner")).join(name)}
-    fn setup(name:&str)->(PrivateRoot,RestoreReceipt,RestoreReceipt) {
+    pub(super) fn setup(name:&str)->(PrivateRoot,RestoreReceipt,RestoreReceipt) {
         let mut s=PrivateStore::create_new(&path(&format!("activation-live-{name}")),0).unwrap();
         let b=PrivateRoot::create_new(&path(&format!("activation-backups-{name}"))).unwrap();
         let r=PrivateRoot::create_new(&path(&format!("activation-root-{name}"))).unwrap();
@@ -203,7 +210,7 @@ mod tests {
         let z=stage_restore(&b.path.join("backup-two"),&r,"two").unwrap();
         (r,a,z)
     }
-    fn first<'a>(r:&'a PrivateRoot,a:&RestoreReceipt)->(ActiveController<'a>,Selection) {
+    pub(super) fn first<'a>(r:&'a PrivateRoot,a:&RestoreReceipt)->(ActiveController<'a>,Selection) {
         let mut c=ActiveController::open(r,true).unwrap();
         let one=c.activate("one",None,a,true).unwrap();(c,one)
     }

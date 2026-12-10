@@ -1,0 +1,294 @@
+//! Bounded Windows x64 synthetic worker lifecycle under ADR-026.
+//! No renderer launch API, document access, production worker, or restart
+//! reconciliation claim. Job assignment at process creation avoids the
+//! suspended-but-unassigned crash window. No handle inheritance.
+use super::*;
+use std::{ffi::c_void, mem::{size_of,zeroed}, os::windows::{ffi::OsStrExt,io::{AsRawHandle,FromRawHandle,OwnedHandle}},ptr::{null,null_mut},time::Instant};
+
+type Ptr=*mut c_void;
+const MARKER:&str="worker-unsettled.rec";
+const MEMORY:usize=128*1024*1024;
+const RESERVE:u64=500_000_000;
+const MAX_PROCESSES:u32=2;
+const CANCEL_CODE:u32=81;
+const CLEANUP:Duration=Duration::from_secs(5);
+const POLL:Duration=Duration::from_millis(20);
+
+#[repr(C)]
+struct BasicLimit {process_time:i64,job_time:i64,flags:u32,min_ws:usize,max_ws:usize,active_limit:u32,affinity:usize,priority:u32,scheduling:u32}
+#[repr(C)]
+struct ExtendedLimit {basic:BasicLimit,io:[u64;6],process_memory:usize,job_memory:usize,peak_process:usize,peak_job:usize}
+#[repr(C)]
+struct Accounting {user:i64,kernel:i64,period_user:i64,period_kernel:i64,faults:u32,total:u32,active:u32,terminated:u32}
+#[repr(C)]
+struct MemoryStatus {length:u32,load:u32,total_phys:u64,available_phys:u64,total_page:u64,available_page:u64,total_virtual:u64,available_virtual:u64,extended_virtual:u64}
+#[repr(C)]
+struct Startup {cb:u32,reserved:*mut u16,desktop:*mut u16,title:*mut u16,geometry:[u32;8],show:u16,reserved_len:u16,reserved2:*mut u8,stdin:Ptr,stdout:Ptr,stderr:Ptr}
+#[repr(C)]
+struct StartupEx {startup:Startup,attributes:Ptr}
+#[repr(C)]
+struct ProcessInfo {process:Ptr,thread:Ptr,pid:u32,tid:u32}
+#[link(name="kernel32")]
+unsafe extern "system" {
+    fn CreateJobObjectW(attrs:Ptr,name:*const u16)->Ptr;
+    fn SetInformationJobObject(job:Ptr,class:u32,info:Ptr,len:u32)->i32;
+    fn QueryInformationJobObject(job:Ptr,class:u32,info:Ptr,len:u32,returned:*mut u32)->i32;
+    fn TerminateJobObject(job:Ptr,code:u32)->i32;
+    fn GlobalMemoryStatusEx(status:*mut MemoryStatus)->i32;
+    fn InitializeProcThreadAttributeList(list:Ptr,count:u32,flags:u32,size:*mut usize)->i32;
+    fn UpdateProcThreadAttribute(list:Ptr,flags:u32,attribute:usize,value:Ptr,size:usize,previous:Ptr,returned:*mut usize)->i32;
+    fn DeleteProcThreadAttributeList(list:Ptr);
+    fn CreateProcessW(app:*const u16,cmd:*mut u16,pa:Ptr,ta:Ptr,inherit:i32,flags:u32,env:Ptr,cwd:*const u16,start:*mut Startup,info:*mut ProcessInfo)->i32;
+    fn WaitForSingleObject(handle:Ptr,ms:u32)->u32;
+    fn GetExitCodeProcess(handle:Ptr,code:*mut u32)->i32;
+}
+fn owned(h:Ptr)->StoreResult<OwnedHandle> {
+    if h.is_null()||h as isize == -1 {return guard("WORKER_HANDLE");}
+    Ok(unsafe{OwnedHandle::from_raw_handle(h)})
+}
+fn available()->StoreResult<u64> {
+    let mut m:MemoryStatus=unsafe{zeroed()};
+    m.length=size_of::<MemoryStatus>() as u32;
+    if unsafe{GlobalMemoryStatusEx(&mut m)}==0 {return guard("WORKER_MEMORY_QUERY");}
+    Ok(m.available_phys)
+}
+fn admit(bytes:u64)->StoreResult<()> {
+    if bytes<RESERVE+MEMORY as u64 {return guard("WORKER_MEMORY_LIMIT");} Ok(())
+}
+struct Attributes {storage:Vec<usize>}
+impl Attributes {
+    fn new()->StoreResult<Self>{
+        let mut size=0usize;
+        unsafe{InitializeProcThreadAttributeList(null_mut(),1,0,&mut size);}
+        if size==0||size>65536 {return guard("WORKER_ATTRIBUTE_SIZE");}
+        let mut storage=vec![0usize;size.div_ceil(size_of::<usize>())];
+        if unsafe{InitializeProcThreadAttributeList(storage.as_mut_ptr().cast(),1,0,&mut size)}==0 {
+            return guard("WORKER_ATTRIBUTE_INIT");
+        }
+        Ok(Self{storage})
+    }
+    fn ptr(&mut self)->Ptr {self.storage.as_mut_ptr().cast()}
+}
+impl Drop for Attributes {fn drop(&mut self){unsafe{DeleteProcThreadAttributeList(self.ptr());}}}
+
+struct Job {job:OwnedHandle,process:OwnedHandle}
+impl Job {
+    // Internal only: callers supply the current test executable and a fixed
+    // allowlisted payload name. No arbitrary executable or shell interface.
+    fn launch(exe:&Path,case:&str)->StoreResult<Self> {
+        let job=owned(unsafe{CreateJobObjectW(null_mut(),null())})?;
+        let mut limit:ExtendedLimit=unsafe{zeroed()};
+        // ACTIVE_PROCESS | JOB_MEMORY | KILL_ON_JOB_CLOSE; no breakaway.
+        limit.basic.flags=0x8|0x200|0x2000;
+        limit.basic.active_limit=MAX_PROCESSES;
+        limit.job_memory=MEMORY;
+        if unsafe{SetInformationJobObject(job.as_raw_handle(),9,(&mut limit as *mut ExtendedLimit).cast(),size_of::<ExtendedLimit>() as u32)}==0 {
+            return guard("WORKER_JOB_LIMIT");
+        }
+        let mut attrs=Attributes::new()?;
+        let mut job_handle=job.as_raw_handle();
+        // PROC_THREAD_ATTRIBUTE_JOB_LIST (Windows 10+).
+        if unsafe{UpdateProcThreadAttribute(attrs.ptr(),0,0x0002000d,(&mut job_handle as *mut Ptr).cast(),size_of::<Ptr>(),null_mut(),null_mut())}==0 {
+            return guard("WORKER_JOB_ATTRIBUTE");
+        }
+        let app=wide(exe)?;
+        let mut cmd=vec![34u16];
+        cmd.extend(exe.as_os_str().encode_wide());
+        cmd.extend(format!("\" --ignored --exact {case} --nocapture").encode_utf16());
+        cmd.push(0);
+        let mut si:StartupEx=unsafe{zeroed()};
+        si.startup.cb=size_of::<StartupEx>() as u32;
+        si.attributes=attrs.ptr();
+        let mut pi:ProcessInfo=unsafe{zeroed()};
+        // Job list is applied by the OS at creation. No inherited handles.
+        if unsafe{CreateProcessW(app.as_ptr(),cmd.as_mut_ptr(),null_mut(),null_mut(),0,0x00080000|0x08000000,null_mut(),null(),&mut si.startup,&mut pi)}==0 {
+            return guard("WORKER_CREATE");
+        }
+        let process=owned(pi.process)?;
+        let _thread=owned(pi.thread)?;
+        Ok(Self{job,process})
+    }
+    fn active(&self)->StoreResult<u32>{
+        let mut a:Accounting=unsafe{zeroed()};
+        if unsafe{QueryInformationJobObject(self.job.as_raw_handle(),1,(&mut a as *mut Accounting).cast(),size_of::<Accounting>() as u32,null_mut())}==0 {
+            return guard("WORKER_ACCOUNTING");
+        } Ok(a.active)
+    }
+    fn root_exit(&self)->StoreResult<Option<u32>> {
+        match unsafe{WaitForSingleObject(self.process.as_raw_handle(),0)} {
+            258=>Ok(None),
+            0=>{let mut code=0;if unsafe{GetExitCodeProcess(self.process.as_raw_handle(),&mut code)}==0 {return guard("WORKER_EXIT");}Ok(Some(code))}
+            _=>guard("WORKER_WAIT"),
+        }
+    }
+    fn quiescent(&self)->StoreResult<Option<u32>> {
+        if self.active()?!=0 {return Ok(None);}
+        self.root_exit()
+    }
+    fn stop(&self)->StoreResult<u32>{
+        if let Some(code)=self.quiescent()? {return Ok(code);}
+        if unsafe{TerminateJobObject(self.job.as_raw_handle(),CANCEL_CODE)}==0 {return guard("WORKER_TERMINATE");}
+        let start=Instant::now();
+        loop {
+            if let Some(code)=self.quiescent()? {return Ok(code);}
+            if start.elapsed()>=CLEANUP {return guard("WORKER_REAP_TIMEOUT");}
+            std::thread::sleep(POLL);
+        }
+    }
+}
+
+pub(super) fn ensure_idle(root:&PrivateRoot)->StoreResult<()> {
+    let _scope=OwnerScope::enter()?;
+    if read_optional(root,MARKER,64)?.is_some(){return guard("WORKER_RECONCILE_REQUIRED");}
+    Ok(())
+}
+#[derive(Debug,PartialEq,Eq)]
+pub(super) enum Outcome {Exited(u32),Cancelled,TimedOut}
+pub(super) struct Worker {job:Job,root:PrivateRoot,permit:Option<WorkPermit>}
+impl Worker {
+    fn clear(&mut self)->StoreResult<()> {
+        if self.job.quiescent()?.is_none(){return guard("WORKER_STILL_ACTIVE");}
+        {
+            let _scope=OwnerScope::enter()?;
+            if required(&self.root,MARKER,64)?!=b"synthetic-worker-v1\n" {return guard("WORKER_MARKER");}
+            io(fs::remove_file(self.root.path.join(MARKER)))?;
+        }
+        ensure_idle(&self.root)?;
+        self.permit.take();
+        Ok(())
+    }
+    pub(super) fn wait(&mut self,timeout:Duration)->StoreResult<Outcome> {
+        if self.permit.is_none()||timeout>Duration::from_secs(30){return guard("WORKER_WAIT_LIMIT");}
+        let start=Instant::now();
+        loop {
+            if let Some(code)=self.job.quiescent()? {self.clear()?;return Ok(Outcome::Exited(code));}
+            if start.elapsed()>=timeout {self.job.stop()?;self.clear()?;return Ok(Outcome::TimedOut);}
+            std::thread::sleep(POLL);
+        }
+    }
+    pub(super) fn cancel(&mut self)->StoreResult<Outcome> {
+        if self.permit.is_none(){return guard("WORKER_SETTLED");}
+        if let Some(code)=self.job.quiescent()? {self.clear()?;return Ok(Outcome::Exited(code));}
+        self.job.stop()?;self.clear()?;Ok(Outcome::Cancelled)
+    }
+}
+impl Drop for Worker {
+    fn drop(&mut self){
+        if self.permit.is_some() && self.job.stop().is_ok(){let _=self.clear();}
+        // On failure leave the durable marker. Closing the last job handle
+        // kills associated processes; no restart may assume that is reaped.
+    }
+}
+
+// The first native slice admits only exact synthetic test payloads. A real
+// worker executable/IPC adapter and restart reconciliation are later work.
+#[cfg(test)]
+pub(super) enum Fixture {Exit,Tree,Sleep}
+#[cfg(test)]
+pub(super) fn launch(controller:&ActiveController<'_>,epoch:u32,fixture:Fixture)->StoreResult<Worker> {
+    let permit=controller.begin_work(epoch)?;
+    ensure_idle(&controller.root)?;
+    admit(available()?)?;
+    let root={let _scope=OwnerScope::enter()?;PrivateRoot::open(&controller.root.path)?};
+    let exe=io(std::env::current_exe())?;
+    let case=payload_name(match fixture {
+        Fixture::Exit=>"payload_exit", Fixture::Tree=>"payload_tree", Fixture::Sleep=>"payload_sleep",
+    });
+    {
+        let _scope=OwnerScope::enter()?;
+        write_new(&root,MARKER,b"synthetic-worker-v1\n")?;
+    }
+    // Marker precedes launch. Any uncertain failure remains blocked.
+    let job=Job::launch(&exe,&case)?;
+    Ok(Worker{job,root,permit:Some(permit)})
+}
+
+#[cfg(test)]
+fn payload_name(name:&str)->String {
+    // libtest names omit the leading crate name included by module_path!().
+    format!("{}::{name}",module_path!().split_once("::").expect("nested module").1)
+}
+#[cfg(test)]
+#[test]
+#[ignore="subprocess payload only"]
+fn payload_exit() {std::process::exit(82);}
+#[cfg(test)]
+#[test]
+#[ignore="subprocess payload only"]
+fn payload_sleep(){std::thread::sleep(Duration::from_secs(10));}
+#[cfg(test)]
+#[test]
+#[ignore="subprocess payload only"]
+fn payload_tree(){
+    let _child=std::process::Command::new(std::env::current_exe().unwrap())
+        .args(["--ignored","--exact",&payload_name("payload_sleep"),"--nocapture"])
+        .stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null())
+        .spawn().unwrap();
+    // Root exits while a real descendant is still in the job.
+    std::process::exit(83);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use super::super::tests::{setup,first};
+    #[test] fn admission_arithmetic(){
+        assert!(admit(RESERVE+MEMORY as u64-1).is_err());
+        assert!(admit(RESERVE+MEMORY as u64).is_ok());
+        assert_eq!(size_of::<BasicLimit>(),64);
+        assert_eq!(size_of::<ExtendedLimit>(),144);
+        assert_eq!(size_of::<Startup>(),104);
+        assert_eq!(size_of::<StartupEx>(),112);
+        assert_eq!(size_of::<Accounting>(),48);
+        println!("NATIVE_WORKER_ADMISSION_VERIFIED");
+    }
+    #[test] fn completed_root_reaped(){
+        let (r,a,_)=setup("worker-exit");let (c,_)=first(&r,&a);
+        let mut w=launch(&c,1,Fixture::Exit).unwrap();
+        assert_eq!(w.wait(Duration::from_secs(5)).unwrap(),Outcome::Exited(82));
+        assert_eq!(w.job.active().unwrap(),0);c.close().unwrap();
+        println!("NATIVE_WORKER_EXIT_VERIFIED");
+    }
+    #[test] fn descendant_blocks_activation_until_reaped(){
+        let (r,a,b)=setup("worker-tree");let (mut c,one)=first(&r,&a);
+        let mut w=launch(&c,1,Fixture::Tree).unwrap();
+        let start=Instant::now();
+        while w.job.root_exit().unwrap().is_none(){
+            assert!(start.elapsed()<Duration::from_secs(5));std::thread::sleep(POLL);
+        }
+        assert_eq!(w.job.root_exit().unwrap(),Some(83));
+        while w.job.active().unwrap()!=1 {
+            assert!(start.elapsed()<Duration::from_secs(5));std::thread::sleep(POLL);
+        }
+        assert!(matches!(c.activate("two",Some(&one),&b,true),Err(StoreError::Guard("ACTIVATION_BUSY"))));
+        assert_eq!(w.cancel().unwrap(),Outcome::Cancelled);
+        assert_eq!(w.job.active().unwrap(),0);
+        assert_eq!(c.activate("two",Some(&one),&b,true).unwrap().epoch,2);c.close().unwrap();
+        println!("NATIVE_WORKER_TREE_QUIESCENCE_VERIFIED");
+    }
+    #[test] fn timeout_and_stale_epoch(){
+        let (r,a,_)=setup("worker-timeout");let (c,_)=first(&r,&a);
+        assert!(matches!(launch(&c,2,Fixture::Sleep),Err(StoreError::Guard("STALE_STORE_EPOCH"))));
+        let mut w=launch(&c,1,Fixture::Sleep).unwrap();
+        assert!(launch(&c,1,Fixture::Sleep).is_err());
+        assert_eq!(w.wait(Duration::from_millis(100)).unwrap(),Outcome::TimedOut);
+        assert_eq!(w.job.active().unwrap(),0);c.close().unwrap();
+        println!("NATIVE_WORKER_TIMEOUT_VERIFIED");
+    }
+    #[test] fn drop_reaps_and_releases(){
+        let (r,a,b)=setup("worker-drop");let (mut c,one)=first(&r,&a);
+        drop(launch(&c,1,Fixture::Sleep).unwrap());
+        ensure_idle(&c.root).unwrap();
+        assert_eq!(c.activate("two",Some(&one),&b,true).unwrap().epoch,2);c.close().unwrap();
+        println!("NATIVE_WORKER_DROP_VERIFIED");
+    }
+    #[test] fn uncertain_restart_blocks_without_guess(){
+        let (r,a,b)=setup("worker-marker");let (mut c,one)=first(&r,&a);
+        {let _scope=OwnerScope::enter().unwrap();write_new(&c.root,MARKER,b"synthetic-worker-v1\n").unwrap();}
+        assert!(matches!(c.activate("two",Some(&one),&b,true),Err(StoreError::Guard("WORKER_RECONCILE_REQUIRED"))));
+        drop(c);
+        assert!(matches!(ActiveController::open(&r,false),Err(StoreError::Guard("WORKER_RECONCILE_REQUIRED"))));
+        assert!(r.path.join("activation").join(MARKER).is_file());
+        println!("NATIVE_WORKER_UNCERTAIN_RESTART_BLOCKED");
+    }
+}

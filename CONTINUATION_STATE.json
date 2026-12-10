@@ -954,6 +954,16 @@
       "path": "docs/evidence/2026-12-10-EV-0077-phase-closure-roadmap.md",
       "purpose": "EV-0077 verified native activation result and owner-directed phase closure reporting audit",
       "status": "verified"
+    },
+    {
+      "path": "src/native/p0_store/src/native_worker.rs",
+      "purpose": "Synthetic Windows Job Object worker lifecycle first slice, target execution pending",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0078-native-worker-lifecycle-prepared.md",
+      "purpose": "Owner resumption and prepared target operation",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -962,8 +972,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0077: Windows native 100/100, ten activation cases passed incl. child exits 79/80; 13/13 source hashes match 58df431; final runner marker. Compile 5.44s, tests 5.08s. P0 6/9 implemented and verified, M07 partial (actual worker quiescence outstanding). P-series reporting catalogue fixed; 0/33 formal delivery checks; no new source/acceptance. Prior portable 206/206, desktop integration 2/2, mocked frontend 6/6, dependency identities 252/252; prior A4/A5/A2 evidence retained. Current local validator/custody and gates outstanding. Owner pause retained.",
+    "evidenceSummary": "EV-0078: owner resumed; native worker Job Object/marker source and six tests prepared, expected 106 passes and three child-only ignored; target execution pending. EV-0077 100/100 incl. activation, 13/13 hashes at 58df431 retained; P0 implemented/verified 6/9, M07/M08 partial; formal 0/33. Prior portable 206/206, desktop 2/2, dependency identities 252/252 retained. No new acceptance.",
     "unexecutedChecks": [
+      "AQ-P0-WORKER-001: guarded native target 106-test regression, six worker tests and 14 source hashes; actual crash/recovery, enforced resource limits and production adapter still outstanding",
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -971,7 +982,8 @@
       "Broader accessibility, supported-target runtime and rights verification"
     ],
     "approvedVerificationCommands": [
-      "python docs/continuation/validate_state.py"
+      "python docs/continuation/validate_state.py",
+      "python research/probes/p0_native/test_store.py"
     ],
     "checkedCriteria": [],
     "sourceRevision": {
@@ -1038,7 +1050,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "58df4318f94428c1bed41a55cfa4386936a90b70",
+      "remoteHeadSha": "92b1555d49ec45ed7ec36929097e1ce99d4ad4ce",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1047,7 +1059,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "OWNER HOLD: development paused pending explicit owner resumption. EV-0077 reporting audit complete; 100/100 native activation tests verified, 13/13 source hashes match 58df431, all markers. No rerun solely for documentation changes. P0 native 6/9 implemented/verified; M07 partial. When owner resumes: ADR-026 bounded actual Windows worker lifecycle (process tree, cancellation, cleanup/reap and limits), bind actual workers to activation quiescence; then integrated target performance/non-elevated and original P0-C01/02/03 closure. Prepare exact new test batch before owner-local run; preserve prior fixtures, locks/cache/executables and unpublished work. R0; no installation, production data, P1 deferral or A7 without applicable authority. P-series roadmap and scorecard govern owner-facing reporting; original authority/acceptance unchanged.",
+  "nextAuthorizedAction": "EV-0078: owner explicitly resumed; AQ-P0-WORKER-001 PREPARED, not issued. Guard primary-clone clean main and expected remote HEAD, fast-forward only; run native validator then tracked offline test_store.py. Expect 106 passed, 0 failed, 3 ignored child-only fixtures; 14 source hashes and six new worker markers plus prior markers. Preserve all evidence; reconcile actual result before next source batch. M07/M08 partial, no new milestone/acceptance. Complete worker crash/recovery, enforced limits and integrated target/non-elevated evidence, then original P0 closure. ADR-026 R0 restrictions unchanged, no P1 deferral or A7. Local unpublished work unknown.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1332,6 +1344,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0077-phase-closure-roadmap.md",
       "role": "EV-0077 100/100 verified, P-series closure catalogue and development pause"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0078-native-worker-lifecycle-prepared.md",
+      "role": "EV-0078 owner resumption; first synthetic worker batch prepared, no target execution or acceptance"
     }
   ],
   "existingGovernance": {
@@ -1362,6 +1378,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "e0e5c364e65ec16992280c0200b7a6c3cc7556d9a2a44c81ad82f4a773f901f8"
+    "canonicalSha256": "f7f546f61f83c434e69f458c2c6d506137dbbd499e554589d6bd81320cb785fa"
   }
 }
