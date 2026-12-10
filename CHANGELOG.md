@@ -351,3 +351,7 @@ EV-0106: pre-install offline guard refused a retained IPv4 default route on owne
 ## 2026-12-10 | EV-0107 installed startup diagnosis
 
 EV-0107: installed candidate 001 exited install 0, exact payload and uninstaller identified; offline route check passed. Installed launch failed 101 / CUSTODY_EXCLUSIVE_CREATE before bridge. Deep fixture path is leading cause; short-root resume prepared with read-only evidence gate. P0 8/9, formal 0/3 and 0/33.
+
+## 2026-12-10 | EV-0108 installed recovery marker and measurement retry
+
+EV-0108: installed short-root attempt 002 reached bridge, native recovery PASS epoch 1->2/version 4, worker reaped and late exit marker; measurement incomplete (keyboard prompt missing, close deferred, exact exit/overlap missing). Preserve both attempts; one guarded fresh measurement retry, no reinstall. P0 8/9, formal 0/3 and 0/33.

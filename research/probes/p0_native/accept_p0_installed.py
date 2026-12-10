@@ -137,7 +137,7 @@ def main():
     # Resume only the exact already-issued install. Never reinstall.
     if candidate.name!='compile-001' or not installed.is_dir():
         raise ValueError('Exact existing installation required')
-    if {p.name for p in candidate.glob('acceptance-*')}!={'acceptance-001'}:
+    if {p.name for p in candidate.glob('acceptance-*')}!={'acceptance-001','acceptance-002'}:
         raise ValueError('Unexpected prior acceptance inventory; reconcile before execution')
     prior=candidate/'acceptance-001'
     prior_files=[prior/n for n in ('summary.json','journal.jsonl','measurement.json',
@@ -195,9 +195,50 @@ def main():
     # Same permanent primary-clone workspace, shorter working directory
     # from the successful integrated pilot; no relocation of existing data.
     launch_root=probe/'integrated';plain(launch_root)
-    fixture=launch_root/'fixtures'/'ia-001'
+    # Reconcile the interrupted measured journey before any further launch.
+    second=candidate/'acceptance-002'
+    second_files=[second/n for n in ('summary.json','journal.jsonl','measurement.json',
+        'measurement-1.stdout.log','measurement-1.stderr.log')]
+    for p in second_files:
+        plain(p)
+    second_hashes={p.name:digest(p) for p in second_files}
+    second_receipt=json.loads(second_files[0].read_text(encoding='utf-8'))
+    second_steps=second_receipt['steps']
+    reused=second_steps.get('priorInstallReused',{})
+    if (second_receipt.get('sourceHead')!='fdfe5437df9f1530235eddd946ca6be8b9b01d2d'
+        or second_receipt.get('installerSha256')!=INSTALLER
+        or second_receipt.get('status')!='PARTIAL_OR_FAILED'
+        or second_receipt.get('failureType')!='CalledProcessError'
+        or second_receipt.get('elevated') is not True
+        or reused.get('priorEvidenceSha256')!=old_hashes
+        or reused.get('installedIdentity')!=expected_identity
+        or reused.get('priorOfflineInstallExitCode')!=0
+        or set(second_steps)!={'priorInstallReused','pathDiagnosis'}
+        or second_receipt.get('defaultRoutesBefore',{}).get('connectedOrUnknownDefaultRoutes')!=0):
+        raise ValueError('Second attempt receipt differs; preserve, no retry')
+    prior2=json.loads(second_files[2].read_text(encoding='utf-8-sig'))['runs']
+    raw2=second_files[3].read_text(encoding='utf-8-sig')
+    markers=('DESKTOP_ELEVATED=1','DESKTOP_START_EPOCH=1','DESKTOP_BRIDGE_READY',
+        'DESKTOP_JOURNEY_BEGIN','DESKTOP_CLOSE_DEFERRED',
+        'DESKTOP_WORKER_OVERLAP_END active=0 root_exit=81',
+        'DESKTOP_PRIVATE_JOURNEY_PASS start_epoch=1 end_epoch=2 version=4',
+        'WINDOW_CLOSE_REQUESTED','EXIT_MS=')
+    expected_failed={'exitCodeZero','noRemainingObservedProcesses','keyboardPrompt',
+        'windowClose','exitMarker','overlapSample'}
+    if (len(prior2)!=1 or prior2[0].get('journeyPassed') is not False
+        or prior2[0].get('exitCode') is not None
+        or set(prior2[0].get('failedChecks',[]))!=expected_failed
+        or not all(m in raw2 for m in markers)
+        or 'DESKTOP_DENIED_SENTINEL_EXECUTED' in raw2
+        or second_files[4].stat().st_size!=0):
+        raise ValueError('Second attempt measurement differs; preserve, no retry')
+    completed_fixture=launch_root/'fixtures'/'ia-001'
+    plain(completed_fixture)
+    completed_dbs=dbs(completed_fixture)
+    print('PREVIOUS_RECOVERY_DATA_VERIFIED; measuring missing conditions in fresh fixture',flush=True)
+    fixture=launch_root/'fixtures'/'ia-002'
     plain(fixture.parent)
-    work=candidate/'acceptance-002'
+    work=candidate/'acceptance-003'
     if fixture.exists() or work.exists():
         raise ValueError('Resume fixture already exists; reconcile before retry')
     longest=fixture/'private/generations/activation/preserved/backup-two'/('b-'+blob)
@@ -209,6 +250,11 @@ def main():
     print('EXISTING_INSTALL_VERIFIED; path units '+str(units(missing))+' -> '+str(units(longest))+' (new deepest blob budget)',flush=True)
     # Offline observation is required for the application journeys only.
     # Keep the network connected for sync and preflight, then disconnect once.
+    print('\nIMPORTANT: In BOTH launches, do NOT press the application button yet.\n'
+          'Wait for the TERMINAL to say: Now use Tab/Enter or Space to run the checks.\n'
+          'The app may cover the terminal; Alt+Tab to read it. Only then return to the app,\n'
+          'verify visible focus, activate via keyboard, wait for PASS and close with Alt+F4.\n'
+          'Do not close the app during work. The second launch uses the same instructions.\n',flush=True)
     confirm('Disconnect Wi-Fi/Ethernet/VPN now for the two offline application journeys; confirm synthetic data only')
     offline_selfcheck()
     before=offline()
@@ -228,6 +274,8 @@ def main():
         record('priorInstallReused',{'priorReceiptSha256':old_hashes['summary.json'],
             'priorEvidenceSha256':old_hashes,'installedIdentity':expected_identity,
             'priorOfflineInstallExitCode':0})
+        record('priorAttempt002',{'evidenceSha256':second_hashes,'closedDatabases':completed_dbs,
+            'nativeJourneyMarker':True,'measurementComplete':False})
         record('pathDiagnosis',dict(evidence,newDeepestBlobBudget=units(longest),
             cause='strongly corroborated, native Windows error number unavailable'))
         prefix=work/'measurement'
@@ -269,7 +317,9 @@ def main():
         if before_remove!=after_remove:
             raise ValueError('Retained fixture changed after uninstall')
         record('retainedDatabasesUnchanged',True)
-        record('priorEvidenceUnchanged',all(digest(p)==old_hashes[p.name] for p in prior_files))
+        record('priorEvidenceUnchanged',all(digest(p)==old_hashes[p.name] for p in prior_files)
+            and all(digest(p)==second_hashes[p.name] for p in second_files)
+            and dbs(completed_fixture)==completed_dbs)
         if not receipt['steps']['priorEvidenceUnchanged']:
             raise ValueError('Historical evidence changed')
         verify(installer,INSTALLER);verify(compile_log,LOG)
