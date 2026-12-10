@@ -139,3 +139,7 @@ Isolated bounded allocator, separately written interval/accounting validator and
 ## 2026-12-10 | Governance recovery and dependency readiness
 
 8 connector equivalent and 8 actual isolated Git recovery assertions; 10 observed dependency versions and licence manifest hashes. Gate residuals and proposed phased implementation route; no gate closure or A6 grant. EV-0036.
+
+## 2026-12-10 | Phased A6 authorized; first production slice
+
+A5 adopted; P0 portable bounded command boundary and transaction coordinator implemented. 51/51 source assertions. No durable store, native commitment or full acceptance. EV-0037.

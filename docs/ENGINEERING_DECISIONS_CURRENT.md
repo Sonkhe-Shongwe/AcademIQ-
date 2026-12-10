@@ -60,3 +60,7 @@ ADR-022 (PROPOSED, 2026-12-10): Require native continuation schema, canonical in
 ## Feasibility authority and governance adoption
 
 ADR-022 adopted by explicit owner decision 2026-12-10. Native continuation and safeguards mandatory; external execution runtime optional for connector delivery except actual dependency. Local custody/hooks not attested; TG07/F-04 remain open until applicable evidence and disposition. ADR-023 (owner grant, 2026-12-10): bounded autonomous isolated A2/A5 synthetic feasibility probes with existing permitted runtimes; optional AI disabled initially pending evidence. R0 and all existing restrictions preserved; no A6, installation, private transfer, settings/reboot, release or deployment authority. See [EV-0031](evidence/2026-12-10-A2-A5-portable-probes.md).
+
+## A5 adoption and phased portable production
+
+ADR-024 (owner decision, 2026-12-10): adopt A5 blueprint and authorize phased A6 production of independently testable portable components. Preserve all applicable technical prerequisites, 12 AC / 4 F / 8 TG and original 33 delivery check IDs, Engineering-OS governance and R0. Optional AI stays disabled initially. No irreversible native stack choice, installation, paid service, private transfer, deployment, release or A7 grant. P0 dependency-free JavaScript command boundary/coordinator executable portable implementation/reference; no final runtime choice. Full verification, conditional P8 disposition and empirical thresholds separate. [EV-0037](evidence/2026-12-10-A6-P0-command-boundary.md).

@@ -176,3 +176,9 @@
 - [EV-0036 results](evidence/2026-12-10-EV-0036-probe-results.json)
 - [EV-0036 exact probe](../research/probes/ev0036_governance_probe.py)
 - [A5 consolidated gate residuals](implementation/A5_GATE_CONSOLIDATION.md)
+
+## A6 phased portable implementation
+
+- [Portable core](../src/portable/README.md)
+- [EV-0037 A5 adoption and P0 evidence](evidence/2026-12-10-A6-P0-command-boundary.md)
+- [EV-0037 source tests](evidence/2026-12-10-EV-0037-core-results.json)

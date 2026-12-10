@@ -75,3 +75,7 @@ Current preview visual identity and primary navigation adopted by owner; design 
 ## Authorized feasibility execution
 
 ADR-022 adopted and ADR-023 grants isolated A2/A5 synthetic probes using existing permitted runtimes. Initial optional AI disabled pending evidence. EV-0031 22/22 reduced portable assertions; all full gate cases remain incomplete. A6 held. Next exact catalog/storage, schedule validator and gold corpus expansion; no further routine blueprint expansion.
+
+## Adoption (ADR-024)
+
+Owner adopted A5 blueprint and authorized phased portable A6. Original 33 check IDs retained; gate prerequisites and thresholds unresolved; native commitments and A7 held. Earlier proposed/pending status historical. P0 underway; no full delivery check credit. [EV-0037](../evidence/2026-12-10-A6-P0-command-boundary.md).

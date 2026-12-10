@@ -24,3 +24,5 @@ Existing Linux runner has Git, Node and Python, but cargo/rustc/dotnet/pwsh/powe
 ## Shortest path to meaningful implementation
 
 Recommend a **phased A6 authorization** after review of A5: bounded portable domain/core/data slices first, no irreversible shell or native adapter commitment, maintain gate prerequisites and all 12 AC / 4 F / 8 TG / 33 proposed check identities. This is a proposal only, not authority. Alternative: finish all applicable isolated gate evidence before A6, requiring Windows owner-local access and possibly separately authorized toolchain setup. Neither path permits production now. Do not treat all 178 prior assertions or current governance checks as product acceptance; no overall product percentage. Ask owner once for consequential decision at boundary. If no new grant, use existing A2/A5 authority only for remaining decisive portable tests and evidence reconciliation.
+
+ADR-024 adopted phased A6 route on 2026-12-10; earlier proposal historical. P0 portable components admitted, native commitments and A7 held; all applicable TG obligations remain. EV-0037.

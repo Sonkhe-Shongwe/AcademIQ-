@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-2026-12-09. ChatGPT leads delivery. [Native live state](../CONTINUATION_STATE.json) owns routing and authority. Verified synthetic design checkpoint: [3c093c3](https://github.com/Sonkhe-Shongwe/AcademIQ-/commit/3c093c3cd7904f81f8635a12707c1c1c35ed3882). Owner-reported integrated browser suite 44/44; owner design adoption recorded; A5 active. Historical receipts below.
+2026-12-09. ChatGPT leads delivery. [Native live state](../CONTINUATION_STATE.json) owns routing and authority. Verified synthetic design checkpoint: [3c093c3](https://github.com/Sonkhe-Shongwe/AcademIQ-/commit/3c093c3cd7904f81f8635a12707c1c1c35ed3882). Owner-reported integrated browser suite 44/44; owner design adoption recorded; A5 adopted and phased A6 active. Historical receipts below.
 
 | Phase | Status |
 | --- | --- |
@@ -10,10 +10,11 @@
 | A3 | Provisional logical architecture accepted for design |
 | A4.1 | Original synthetic design prototype verified in reported browser suite |
 | A4.2 | Current ChatGPT design candidate accepted by owner; A4 closed |
-| A5 | Implementation blueprint in progress; B1-B4 drafts and structural checks complete; formal acceptance and feasibility pending |
-| A6-A7 | Not started; separate authority required |
+| A5 | Owner adopted implementation blueprint; accepted, gate debt retained |
+| A6 | Phased portable implementation active; P0 in progress |
+| A7 | Not started; separate authority required |
 
-Planning milestones: 4/8 phases accepted or provisionally accepted (A0/A1/A3/A4; 50%, +12.5 pp). This is a phase count, not application completion. A4 closed on owner adoption; both packages verified or accepted, only current candidate adopted. A5 verified packages 0/1; B1-B4 drafts 4/4 documentary workstreams, not accepted. P0-P10 [proposed matrix](implementation/A5_DELIVERY_MATRIX.json), 33 proposed checks, none executed; adoption pending.
+Planning milestones: 5/8 phases accepted or provisionally accepted (A0/A1/A3/A4/A5; 62.5%, +12.5 pp). Phase count, not application completion. A5 accepted package 1/1; P0-P10 [adopted phased matrix](implementation/A5_DELIVERY_MATRIX.json), P0 in progress (1/11 started); 0/33 full delivery checks earned. Conditional P8 scoring disposition pending. All eight technical gates open.
 
 | Check | Scope | Status |
 | --- | --- | --- |
@@ -22,7 +23,7 @@ Planning milestones: 4/8 phases accepted or provisionally accepted (A0/A1/A3/A4;
 | F-03 | Privacy and isolation design | Formal acceptance pending |
 | F-04 | Continuation validator and migration readiness | Local/runtime evidence and formal acceptance pending |
 
-**Foundation 0/4; product 0/12.** AC-01 through AC-12 remain adopted; EX-01/02 excluded. No production source or product acceptance tests. No overall product completion estimate.
+**Foundation 0/4; product 0/12.** AC-01 through AC-12 remain adopted; EX-01/02 excluded. Portable production source begun; no integrated product acceptance tests. No overall product completion estimate.
 
 | Evidence | Outcome |
 | --- | --- |
@@ -71,3 +72,5 @@ Active preview: [design/prototype-next](../design/prototype-next/README.md). Ori
 **EV-0035:** [Actual PDF/table and worker feasibility](evidence/2026-12-10-A2-A5-pdf-worker-feasibility.md). 14/14 isolated assertions, three gold raw rows matched, actual image-only/malformed/limit and synthetic timeout/cancellation cases. Cumulative 178/178 instances. Partial TG03; 0/8 gates closed. Next TG07/TG08 and bounded native route. R0.
 
 **EV-0036:** [Governance recovery and dependency readiness](evidence/2026-12-10-A2-A5-governance-rights-readiness.md). 16/16 isolated/equivalent assertions; 194/194 cumulative instances. Ten observed dependency versions; exact production versions/rights outstanding. [Gate consolidation](implementation/A5_GATE_CONSOLIDATION.md) proposes phased A6 only; all gates remain open. R0.
+
+**EV-0037:** [A5 adoption and P0 source](evidence/2026-12-10-A6-P0-command-boundary.md). ADR-024 phased A6; 51/51 source tests, no durable adapter or full check credit. Historical feasibility 194/194 separate. A5 accepted; planning 5/8 (62.5%); P0 started, 0/33 earned, all gates/product/foundation unchanged. Next real SQLite adapter. R0.

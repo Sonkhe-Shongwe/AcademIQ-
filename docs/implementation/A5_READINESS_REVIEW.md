@@ -49,3 +49,5 @@ EV-0034: frozen original same-author page-text corpus, 32/32 assertions; actual 
 EV-0035: actual synthetic PDF/table and worker probe 14/14; raw rows, shared table bbox, synthetic child lifecycle only. No production/security/target acceptance. Next applicable governance/rights and bounded Windows readiness; preserve remaining gate obligations.
 
 EV-0036: 16/16 governance/recovery assertions; observed Linux dependency inventory; [gate consolidation](A5_GATE_CONSOLIDATION.md) recommends a bounded phased A6 route for owner decision. Native Windows/rights and formal acceptance remain open.
+
+EV-0037: owner adopts A5 and authorizes phased portable A6 (ADR-024). Initial P0 source tests 51/51; native/platform rights and empirical evidence retained. No full package or gate closure.

@@ -16,40 +16,40 @@
     "repositoryScope": "Institution-independent academic organizer; A4 design and isolated synthetic prototypes only; no production implementation."
   },
   "currentPhase": {
-    "id": "A5",
-    "name": "Implementation blueprint",
+    "id": "A6",
+    "name": "Application development",
     "status": "in_progress"
   },
   "activePackage": {
-    "id": "A5",
-    "title": "Implementation blueprint",
+    "id": "A6",
+    "title": "Working vertical slices",
     "status": "in_progress"
   },
   "authorization": {
     "authorizedPhases": [
       "A2",
-      "A5"
+      "A6"
     ],
     "nextAuthorizedPackage": {
-      "id": "A5",
-      "phase": "A5",
-      "title": "Implementation blueprint",
+      "id": "A6",
+      "phase": "A6",
+      "title": "Working vertical slices (phased portable implementation)",
       "prerequisites": [
-        "A4 accepted; A5 documentary drafts complete; A2/A5 isolated non-product synthetic feasibility probes using existing permitted runtimes authorized",
-        "R0, no production code, installation, private transfer, paid service, deployment, settings changes or reboot; necessary owner-local authority separate"
+        "A5 adopted; independently testable portable slices only; applicable TG prerequisites retained",
+        "P0 first; no irreversible native/runtime commitments, installation, deployment, release, paid services or private transfer; A7 separate"
       ],
       "authorizationRequired": false
     },
     "approvalRequiredFor": [
-      "A6 or later phase",
-      "production application implementation",
+      "A7 or later phase",
+      "production work beyond phased portable A6 grant; irreversible native platform commitments",
       "scope or acceptance denominator change",
       "private document/data transfer or publication",
       "paid services",
       "global installation or unrelated repository changes",
       "destructive operations, force push or history rewrite",
       "deployment or release",
-      "public disclosure beyond approved public-safe A5 checkpoints"
+      "public disclosure beyond approved public-safe A6 checkpoints"
     ]
   },
   "requirementsAndAcceptance": {
@@ -78,7 +78,7 @@
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
     "decisionRegisterRef": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-    "latestAdr": "ADR-023"
+    "latestAdr": "ADR-024"
   },
   "phases": [
     {
@@ -149,24 +149,24 @@
     {
       "id": "A5",
       "name": "Implementation blueprint",
-      "status": "in_progress",
+      "status": "accepted",
       "packages": [
         {
           "id": "A5",
           "title": "Implementation blueprint",
-          "status": "in_progress"
+          "status": "accepted"
         }
       ]
     },
     {
       "id": "A6",
       "name": "Application development",
-      "status": "not_started",
+      "status": "in_progress",
       "packages": [
         {
           "id": "A6",
           "title": "Working vertical slices",
-          "status": "not_started"
+          "status": "in_progress"
         }
       ]
     },
@@ -453,6 +453,31 @@
       "path": "docs/implementation/A5_GATE_CONSOLIDATION.md",
       "purpose": "Consolidated gate residuals and proposed phased route",
       "status": "proposed"
+    },
+    {
+      "path": "src/portable/core/command_boundary.cjs",
+      "purpose": "Portable P0 production command boundary and transaction coordinator",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/command_boundary.test.cjs",
+      "purpose": "Executable portable core source tests",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/README.md",
+      "purpose": "Portable core integration and limitations",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0037-core-results.json",
+      "purpose": "Actual P0 source assertion result",
+      "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-A6-P0-command-boundary.md",
+      "purpose": "A5 adoption, phased A6 authority and P0 implementation evidence",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -461,7 +486,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0015 original reported browser QA and EV-0016 28/28 DOM-independent checks retained. Owner screenshot confirms current candidate landing-page rendering locally only. EV-0017 governance audit; no new product/runtime tests. Product 0/12; foundation 0/4; TG01-TG08 open. EV-0018: 10/10 isolated Chromium checks for replacement change-review functions; full candidate integration pending. EV-0019 20/20 isolated triage checks; EV-0020 33/33 isolated planner checks; integrated browser pending. EV-0021 63/63 source checks; integrated browser pending. EV-0022 87/87 source checks; integrated browser pending. EV-0023 116/116 source checks; integrated browser pending. EV-0024 120/120 source checks; browser suite prepared, actual integrated run pending. EV-0025 owner EV-0024 report 43/44 (97.7%), narrow calendar failure; isolated Chromium correction 3/3 viewport assertions and 120/120 source checks. Full corrected browser rerun pending. EV-0026 owner EV-0025 report 44/44 (100%) after screenshot of local 3c093c3, scoped A4.2 verification passed; 120/120 remote source checks. Owner adoption and A5 grant pending. EV-0027 A4 accepted by owner, A5-only grant; B1 proposed matrix 9/9 structural checks, no runtime credit. EV-0028 B2 22/22 documentary structural checks; 2/4 drafts, runtime unexecuted. EV-0029 B3 17/17 plan-structure/arithmetic checks; 3/4 drafted, all gate experiments unexecuted. EV-0030 B4 22/22 design/shape checks; 4/4 documentary drafts; no runtime credit. EV-0031 owner authorized A2/A5 isolated probes, adopted ADR-022, initial optional AI disabled. Linux 22/22 reduced portable assertions passed; no full gate closure. EV-0032 63/63 isolated full-catalog and recovery assertions (42 materialization/metadata, 21 other checks); 85 cumulative assertion instances, no full gate closure. EV-0033 47/47 isolated schedule/validator assertions; 132 cumulative assertion instances; no gate closure. EV-0034 32/32 synthetic page-text assertions, 164/164 cumulative instances; no full gate closure. EV-0035 actual synthetic PDF/table and worker 14/14 assertions; 178 cumulative instances; no full gate closure. EV-0036 8 connector equivalent governance checks and 8 actual isolated Git CAS checks; 194 cumulative assertion instances; 10 installed package versions inventoried, no gate closure.",
+    "evidenceSummary": "EV-0015 original reported browser QA and EV-0016 28/28 DOM-independent checks retained. Owner screenshot confirms current candidate landing-page rendering locally only. EV-0017 governance audit; no new product/runtime tests. Product 0/12; foundation 0/4; TG01-TG08 open. EV-0018: 10/10 isolated Chromium checks for replacement change-review functions; full candidate integration pending. EV-0019 20/20 isolated triage checks; EV-0020 33/33 isolated planner checks; integrated browser pending. EV-0021 63/63 source checks; integrated browser pending. EV-0022 87/87 source checks; integrated browser pending. EV-0023 116/116 source checks; integrated browser pending. EV-0024 120/120 source checks; browser suite prepared, actual integrated run pending. EV-0025 owner EV-0024 report 43/44 (97.7%), narrow calendar failure; isolated Chromium correction 3/3 viewport assertions and 120/120 source checks. Full corrected browser rerun pending. EV-0026 owner EV-0025 report 44/44 (100%) after screenshot of local 3c093c3, scoped A4.2 verification passed; 120/120 remote source checks. Owner adoption and A5 grant pending. EV-0027 A4 accepted by owner, A5-only grant; B1 proposed matrix 9/9 structural checks, no runtime credit. EV-0028 B2 22/22 documentary structural checks; 2/4 drafts, runtime unexecuted. EV-0029 B3 17/17 plan-structure/arithmetic checks; 3/4 drafted, all gate experiments unexecuted. EV-0030 B4 22/22 design/shape checks; 4/4 documentary drafts; no runtime credit. EV-0031 owner authorized A2/A5 isolated probes, adopted ADR-022, initial optional AI disabled. Linux 22/22 reduced portable assertions passed; no full gate closure. EV-0032 63/63 isolated full-catalog and recovery assertions (42 materialization/metadata, 21 other checks); 85 cumulative assertion instances, no full gate closure. EV-0033 47/47 isolated schedule/validator assertions; 132 cumulative assertion instances; no gate closure. EV-0034 32/32 synthetic page-text assertions, 164/164 cumulative instances; no full gate closure. EV-0035 actual synthetic PDF/table and worker 14/14 assertions; 178 cumulative instances; no full gate closure. EV-0036 8 connector equivalent governance checks and 8 actual isolated Git CAS checks; 194 cumulative assertion instances; 10 installed package versions inventoried, no gate closure. EV-0037 owner adopts A5 and authorizes phased portable A6; P0 boundary/coordinator source 51/51 assertions; no full delivery check or gate closure.",
     "unexecutedChecks": [
       "Broader accessibility conformance and target-runtime verification",
       "Owner-local retirement of Claude branch/files",
@@ -502,15 +527,15 @@
   "blockers": [
     {
       "id": "AQ-TG",
-      "summary": "TG01-TG08 outstanding and no production authority",
+      "summary": "TG01-TG08 outstanding; only independently testable portable slices admitted under phased A6",
       "severity": "high",
-      "blockingTarget": "A6 production implementation"
+      "blockingTarget": "Applicable native, dependency, integration and acceptance commitments"
     },
     {
-      "id": "AQ-A6-HOLD",
-      "summary": "A5 blueprint only; A5 adoption and separate A6 production authority required",
+      "id": "AQ-A7-HOLD",
+      "summary": "A7 integrated acceptance and release require separate authority; native commitments remain held",
       "severity": "high",
-      "blockingTarget": "A6 onward"
+      "blockingTarget": "A7 and restricted platform work"
     }
   ],
   "interruptedOperation": null,
@@ -536,7 +561,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "e751e6773b744a8fd163256dd0ae065772fb76c3",
+      "remoteHeadSha": "48f424c82004e96a83dc9894e94da35f70df487a",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -545,7 +570,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "A5 draft complete; EV-0036 gate consolidation. Seek explicit owner decision for phased A6 bounded portable implementation with retained native/rights gates and A5 adoption, or continue isolated feasibility and batch necessary Windows runtime/custody evidence. No A6 grant yet; R0 and all holds remain.",
+  "nextAuthorizedAction": "A6 P0: implement real versioned SQLite persistence/transaction adapter with scoped durable receipts and migration/rollback/restart checks, after applicable exact dependency rights preflight. Continue portable slices only when relevant prerequisites met; preserve TG01-TG08 and A7/native/release holds. No routine owner action.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -666,6 +691,10 @@
     {
       "path": "docs/evidence/2026-12-10-A2-A5-governance-rights-readiness.md",
       "role": "EV-0036 connector equivalent and actual local Git recovery evidence; no gate closure"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-A6-P0-command-boundary.md",
+      "role": "EV-0037 explicit A5 adoption and phased A6 grant plus portable source evidence"
     }
   ],
   "existingGovernance": {
@@ -696,6 +725,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "d04f16bf9221e65672d534737d11a7cabafdfe12b2e4c8e38e418a2a3c81f099"
+    "canonicalSha256": "a96342d538efd51227fe791ce67f800cb395386c5e4942d20982722d36977a44"
   }
 }

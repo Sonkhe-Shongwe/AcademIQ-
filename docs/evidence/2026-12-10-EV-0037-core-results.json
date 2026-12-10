@@ -1,0 +1,214 @@
+{
+  "environment": "Connector ECMAScript isolate; exact module and suite executed via new Function; Node CLI wrapper not executed",
+  "sourceSha256": "c39442fd81b0e2591aace5c5f9b8d105d90d77b61e2a9f0147d32c091190bf7c",
+  "testSha256": "f764f0f6a69a682f1b0863ff3598ea7ba8d7220ed5e0c549df7428897d5aec4f",
+  "requestSchemaBlob": "174369efb65a1a9f9f7856ca37ed7d25c44272aa",
+  "results": [
+    {
+      "name": "62 trusted schemas compiled",
+      "passed": true
+    },
+    {
+      "name": "valid frozen date-only command",
+      "passed": true
+    },
+    {
+      "name": "unknown operation",
+      "passed": true
+    },
+    {
+      "name": "internal operation",
+      "passed": true
+    },
+    {
+      "name": "unenabled operation",
+      "passed": true
+    },
+    {
+      "name": "wrong workspace",
+      "passed": true
+    },
+    {
+      "name": "unsupported protocol",
+      "passed": true
+    },
+    {
+      "name": "extra envelope field",
+      "passed": true
+    },
+    {
+      "name": "extra payload field",
+      "passed": true
+    },
+    {
+      "name": "extra nested UTC",
+      "passed": true
+    },
+    {
+      "name": "negative version",
+      "passed": true
+    },
+    {
+      "name": "fractional version",
+      "passed": true
+    },
+    {
+      "name": "rounded fractional integer refused",
+      "passed": true
+    },
+    {
+      "name": "exponent spelling refused",
+      "passed": true
+    },
+    {
+      "name": "unsafe integer",
+      "passed": true
+    },
+    {
+      "name": "duplicate decoded key",
+      "passed": true
+    },
+    {
+      "name": "escaped duplicate key",
+      "passed": true
+    },
+    {
+      "name": "nested duplicate",
+      "passed": true
+    },
+    {
+      "name": "prototype property",
+      "passed": true
+    },
+    {
+      "name": "escaped prototype",
+      "passed": true
+    },
+    {
+      "name": "trailing JSON",
+      "passed": true
+    },
+    {
+      "name": "trailing comma",
+      "passed": true
+    },
+    {
+      "name": "invalid escape",
+      "passed": true
+    },
+    {
+      "name": "unpaired surrogate",
+      "passed": true
+    },
+    {
+      "name": "non-string request",
+      "passed": true
+    },
+    {
+      "name": "UTF8 byte cap",
+      "passed": true
+    },
+    {
+      "name": "depth cap",
+      "passed": true
+    },
+    {
+      "name": "null root",
+      "passed": true
+    },
+    {
+      "name": "opaque file token shape",
+      "passed": true
+    },
+    {
+      "name": "raw path refused",
+      "passed": true
+    },
+    {
+      "name": "restore confirmation required",
+      "passed": true
+    },
+    {
+      "name": "mixed reminder target",
+      "passed": true
+    },
+    {
+      "name": "out-of-range weight",
+      "passed": true
+    },
+    {
+      "name": "canonical key order",
+      "passed": true
+    },
+    {
+      "name": "canonical Unicode",
+      "passed": true
+    },
+    {
+      "name": "missing affected version",
+      "passed": true
+    },
+    {
+      "name": "unexpected version key",
+      "passed": true
+    },
+    {
+      "name": "wrong current version",
+      "passed": true
+    },
+    {
+      "name": "no mutation on stale cases",
+      "passed": true
+    },
+    {
+      "name": "first command and receipt applied",
+      "passed": true
+    },
+    {
+      "name": "same key replay before stale check",
+      "passed": true
+    },
+    {
+      "name": "reordered payload replays",
+      "passed": true
+    },
+    {
+      "name": "same key changed payload",
+      "passed": true
+    },
+    {
+      "name": "new key stale request",
+      "passed": true
+    },
+    {
+      "name": "staged operation denied even if registered",
+      "passed": true
+    },
+    {
+      "name": "no business handler denied",
+      "passed": true
+    },
+    {
+      "name": "other workspace unchanged",
+      "passed": true
+    },
+    {
+      "name": "receipt result frozen",
+      "passed": true
+    },
+    {
+      "name": "test port rollback",
+      "passed": true
+    },
+    {
+      "name": "unsupported schema fails closed",
+      "passed": true
+    },
+    {
+      "name": "trusted schema snapshot immutable",
+      "passed": true
+    }
+  ],
+  "passed": 51,
+  "failed": 0
+}

@@ -13,7 +13,7 @@ The A-series governs lifecycle authority; P-series is the proposed delivery brea
 | A6 | Application development | Working vertical slices with real data and measured verification |
 | A7 | Integrated acceptance | End-to-end usability, security, recovery and release readiness; separate release authority |
 
-## Proposed P-series delivery sequence (not yet authorized)
+## Adopted P-series delivery sequence (phased A6 authority)
 
 | Phase | Objective | Principal acceptance trace |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ The A-series governs lifecycle authority; P-series is the proposed delivery brea
 | P9 | Integration, performance, security and recovery | Applicable AC-01 through AC-12 |
 | P10 | Packaging, installation and release readiness | AC-06/07/08/10; TG08 |
 
-All P-series phases are not started. A5 working [blueprint](implementation/A5_IMPLEMENTATION_BLUEPRINT.md) and [delivery matrix](implementation/A5_DELIVERY_MATRIX.json) propose 33 check IDs and dependencies; formal adoption and exact thresholds remain pending. No A6 authorization. P10 may span A7; release is separate. Map shared checks without double counting product credit. Optional AI and Explorer do not enlarge the 12-family denominator without explicit owner decision.
+P0 in progress; remaining packages not started. Owner adopted A5 [blueprint](implementation/A5_IMPLEMENTATION_BLUEPRINT.md) and [delivery matrix](implementation/A5_DELIVERY_MATRIX.json) with 33 check identities under ADR-024 phased portable A6 grant. Exact empirical thresholds, conditional check disposition and applicable gate prerequisites remain outstanding. No native or A7 authority. P10 may span A7; release is separate. Map shared checks without double counting product credit. Optional AI and Explorer do not enlarge the 12-family denominator without explicit owner decision.
 
 ## Reporting discipline
 

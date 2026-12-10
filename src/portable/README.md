@@ -1,0 +1,9 @@
+# AcademIQ portable application core
+
+ADR-024: owner-adopted A5 blueprint and phased A6 authority. P0 initial implementation. This dependency-free JavaScript slice implements a bounded command boundary and synchronous transaction coordination. It does not select Node as the production runtime, replace the conditional Rust core, or provide an installed desktop. The module can be reused as a portable implementation and executable contract reference if porting is required.
+
+Run with existing Node: `node tests/portable/command_boundary.test.cjs`. No package install, network, database or shell access in module. Tests use adopted request schema and synthetic transaction test double. Only trusted core configuration enables operations; only registered mutation handlers execute. No business handlers registered for production yet.
+
+Wire policy: UTF-8 byte/depth limits; strict integer lexical numbers only (no fractional/exponent spelling, avoids rounding ambiguity); reject duplicate decoded keys, prototype keys and invalid Unicode; closed schema; workspace and operation scope; frozen payload; deterministic ASCII canonical JSON. Calendar/zone validation, source trust, record ownership, exact affected versions and impact digests remain core handler duties. Wire shape is not semantic authorization. Transaction coordinator checks receipt/digest before versions, checks exact affected set, applies via scoped synchronous port and writes receipt in same transaction. Adapter MUST implement atomic rollback/commit and durable receipts; test double is not durable SQLite. Preview/staged/external routes not admitted by dispatcher. Detailed response DTO and result bounds pending. No security or persistence claim beyond tests.
+
+Next P0: real versioned SQLite persistence adapter and migrations after exact dependency/rights preflight, including rollback, restart and receipt checks. Keep native choices conditional. P0-C01/C02/C03 full acceptance unexecuted.

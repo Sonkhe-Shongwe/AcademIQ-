@@ -1,6 +1,6 @@
 {
   "version": "0.1",
-  "status": "proposed_for_A5_review",
+  "status": "adopted_phased_A6",
   "basis": "f6cf4550e0b30e145c3cf799b0588e00017de245",
   "scope": "A6/A7 delivery checklist proposal only; does not change adopted AC/F/TG denominators or authorize implementation",
   "packages": [
@@ -40,7 +40,19 @@
           "evidence": null
         }
       ],
-      "status": "not_started"
+      "status": "in_progress",
+      "sourceEvidence": [
+        {
+          "ref": "docs/evidence/2026-12-10-A6-P0-command-boundary.md",
+          "checks": [
+            "P0-C01",
+            "P0-C02"
+          ],
+          "scope": "Portable source tests only; no installed shell or durable adapter",
+          "passed": 51,
+          "failed": 0
+        }
+      ]
     },
     {
       "id": "P1",
@@ -438,5 +450,10 @@
       ],
       "status": "not_started"
     }
-  ]
+  ],
+  "adoption": {
+    "decision": "ADR-024",
+    "date": "2026-12-10",
+    "scope": "Blueprint and original 33 check identities adopted. Applicable gate prerequisites retained. Conditional P8 scoring interpretation pending explicit disposition; no automatic passes or denominator changes."
+  }
 }
