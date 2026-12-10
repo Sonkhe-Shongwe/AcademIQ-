@@ -1027,7 +1027,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0089: fixture 024 passed 115/115, zero failed, six child-only ignored; all 14 source hashes independently matched at live 39eaacf; all 24 required worker markers and final marker. Build 3.20s, run 21.48s; both prelaunch crash points and all three contradictory-record rejections passed. AQ-P0-WORKER-010 RECONCILED; owner resumed with milestone-first batches. AQ-P0-WORKER-011 PREPARED final bounded recovery route: nonce-bound positive kernel-reset proof, same-boot fail-closed, policy/record and separate real restart proof. Standard 116 passes, seven ignored expected; post-restart 1/1 separately authorized, both unexecuted. M08 full bounded source implementation prepared, 8/9 (88.9%) implemented, 7/9 (77.8%) verified; no formal credit. Portable 206/206, desktop 2/2, selected dependencies 252/252 retained; formal 0/33.",
+    "evidenceSummary": "EV-0089: fixture 024 passed 115/115, zero failed, six child-only ignored; all 14 source hashes independently matched at live 39eaacf; all 24 required worker markers and final marker. Build 3.20s, run 21.48s; both prelaunch crash points and all three contradictory-record rejections passed. AQ-P0-WORKER-010 RECONCILED; owner resumed with milestone-first batches. AQ-P0-WORKER-011 PREPARED final bounded recovery route: nonce-bound positive kernel-reset proof, same-boot fail-closed, policy/record and separate real restart proof. Standard 116 passes, seven ignored expected; post-restart 1/1 separately authorized, both unexecuted; exact corrected runner Python compile/parser passed. M08 full bounded source implementation prepared, 8/9 (88.9%) implemented, 7/9 (77.8%) verified; no formal credit. Portable 206/206, desktop 2/2, selected dependencies 252/252 retained; formal 0/33.",
     "unexecutedChecks": [
       "AQ-P0-WORKER-011: final standard 116-test batch and separately owner-authorized real kernel restart verification 1/1; M08 adjudication and M09 integrated target remain",
       "Native validator execution and applicable owner-local runtime/hooks/custody",
@@ -1105,7 +1105,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "39eaacfc9265c5a0496ce034d9387d3cefe6642d",
+      "remoteHeadSha": "f33c96ddaca2b0ec7dc6a60dfc484115977f6f3e",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1114,7 +1114,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0089 AQ-P0-WORKER-010 RECONCILED 115/115, all 14 source hashes independently matched fixture 024. Owner resumed milestone-first. AQ-P0-WORKER-011 PREPARED final positive reset recovery at bounded synthetic scope; guard exact clean main, validator and offline runner. Expect 116 passed zero failed seven ignored, 14 hashes, 26 required markers, final 116/116. Preserve original crash marker snapshot and numbered logs. Real restart proof requires separate explicit owner authority; after normal full restart run python research/probes/p0_native/test_store.py --post-restart <actual successful fixture number> at exact same HEAD, expect 1/1. No automatic reboot; no proof means fail closed. No same-boot arbitrary recovery, production IPC or power-loss claim. M08 8/9 implemented, 7/9 verified pending both checks; M09 remains. Formal 0/33, ADR-026 R0 restrictions unchanged, no P1 deferral/A7. Local unpublished work unknown.",
+  "nextAuthorizedAction": "EV-0089 AQ-P0-WORKER-010 RECONCILED 115/115, all 14 source hashes independently matched fixture 024. Owner resumed milestone-first. AQ-P0-WORKER-011 PREPARED final positive reset recovery at bounded synthetic scope; guard exact clean main, validator and corrected offline runner (initial f33c96d runner superseded before owner execution; exact corrected Python compile/parser passed). Expect 116 passed zero failed seven ignored, 14 hashes, 26 required markers, final 116/116. Preserve original crash marker snapshot and numbered logs. Real restart proof requires separate explicit owner authority; after normal full restart run python research/probes/p0_native/test_store.py --post-restart <actual successful fixture number> at exact same HEAD, expect 1/1. No automatic reboot; no proof means fail closed. No same-boot arbitrary recovery, production IPC or power-loss claim. M08 8/9 implemented, 7/9 verified pending both checks; M09 remains. Formal 0/33, ADR-026 R0 restrictions unchanged, no P1 deferral/A7. Local unpublished work unknown.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1477,6 +1477,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "1c664c199cc6b8c5ff45921e4ba4241678334787b0e98588b20c352d044081a7"
+    "canonicalSha256": "f6095276b9f10589c5f2adb7976d150a94dfe6666f3a05a5f2cae99cfb4db241"
   }
 }

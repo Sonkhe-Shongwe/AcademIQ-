@@ -2,6 +2,8 @@
 
 EV-0089: AQ-P0-WORKER-010 RECONCILED PASS; AQ-P0-WORKER-011 PREPARED. EV-0089: fixture 024 passed 115/115, zero failed, six child-only ignored; all 14 source hashes independently matched at live 39eaacf; all 24 required worker markers and final marker. Build 3.20s, run 21.48s; both prelaunch crash points and all three contradictory-record rejections passed. AQ-P0-WORKER-010 RECONCILED; owner resumed with milestone-first batches. AQ-P0-WORKER-011 PREPARED final bounded recovery route: nonce-bound positive kernel-reset proof, same-boot fail-closed, policy/record and separate real restart proof. Standard 116 passes, seven ignored expected; post-restart 1/1 separately authorized, both unexecuted. M08 full bounded source implementation prepared, 8/9 (88.9%) implemented, 7/9 (77.8%) verified; no formal credit. ADR-026 restrictions unchanged.
 
+Use only the corrected runner at the verified current main HEAD; initial f33c96d runner is superseded before any owner execution. Exact runner Python compile/parser verified; native target remains unexecuted.
+
 ## Next owner-local action
 
 From existing primary clone and Administrator PowerShell guard clean main, fetch origin main, verify expected published HEAD from continuation report, require ancestor and fast-forward only, verify exact local HEAD; stop on mismatch. Run:
