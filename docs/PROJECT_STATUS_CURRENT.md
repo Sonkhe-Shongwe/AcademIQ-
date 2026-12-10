@@ -1,10 +1,10 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-10: EV-0097 AQ-P0-M09-004 RECONCILED PASS: elevated integrated pilot build 002/run 002, 2/2 journeys, 26/26 named conditions, 3/3 independent runner DB checks, 67 resource samples, both exit codes 0 and zero remaining observed processes; measurement raw hash matches receipt. Bridge 2092/1023ms; maximum idle private 163094528 bytes, maximum overlap private 171692032 bytes, minimum available 1533255680 bytes. Within preliminary planning envelopes, not final budget/installed acceptance. M09 partial; 8/9 (88.9%) implemented and verified, formal 0/33. Next bounded installed-candidate and final acceptance preparation; no repeat pilot. [Live state](../CONTINUATION_STATE.json) owns routing and authority; this scorecard owns earned acceptance.
+Updated 2026-12-10: EV-0098 AQ-P0-M09-005 PREPARED local package and installer preflight. Reuse exact build 002 and reconciled run 002; add guarded package-only mode, private ZIP/manifest with all 252 selected dependency pins, read-only compiler/WebView2 inventory, offline installer template and descriptive benchmark reviewer. No rebuild, pilot repeat, download or installer execution. Candidate compiler/rights and owner installer authority/threshold review pending. P0 8/9 implemented/verified, formal 0/33; R0. [Live state](../CONTINUATION_STATE.json) owns routing and authority; this scorecard owns earned acceptance.
 
 ## Product development dashboard (primary)
 
-Active P0-M09. M08 verified at bounded synthetic scope (fixture 026 116/116 plus real restart 1/1); fixture 027 regression 116/116 retained. M09 actual integrated desktop build 002 and elevated run 002 passed 2/2, 26/26 conditions, 3/3 DB checks, 67 samples within preliminary planning envelopes. Remaining installed-target, reviewed resource and applicable acceptance obligations. Native milestone progress 8/9 implemented and 8/9 verified. The [fixed milestone catalogue](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue) defines all package deliverables and closure evidence. P-series is the primary reporting view; lifecycle and technical obligations below remain governing.
+Active P0-M09. M08 verified at bounded synthetic scope (fixture 026 116/116 plus real restart 1/1); fixture 027 regression 116/116 retained. M09 actual integrated desktop build 002 and elevated run 002 passed 2/2, 26/26 conditions, 3/3 DB checks, 67 samples within preliminary planning envelopes. Local package-only and installer inventory preparation ready; remaining installed-target, reviewed resource and applicable acceptance obligations. Native milestone progress 8/9 implemented and 8/9 verified. The [fixed milestone catalogue](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue) defines all package deliverables and closure evidence. P-series is the primary reporting view; lifecycle and technical obligations below remain governing.
 
 | Package | Deliverable | Implemented milestones | Verified milestones | Formal checks | Closure |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -35,7 +35,7 @@ Packages formally closed: 0/11. Original delivery checks earned: 0/33. No overal
 | A6 | In progress; P0 portable and phased native implementation |
 | A7 | Not started; separate authorization |
 
-| Metric | Prior EV-0096 | Current EV-0097 |
+| Metric | Prior EV-0097 | Current EV-0098 |
 | --- | ---: | ---: |
 | Accepted planning milestones | 5/8 (62.5%) | 5/8 (62.5%) |
 | P-series packages started | 1/11 (9.1%) | 1/11 (9.1%) |
@@ -55,7 +55,7 @@ Owner-requested equal-weight indicator: evidence in 10/11 areas (90.9% P0; uncha
 
 Fixed reporting baseline established EV-0074 at owner's request to show movement within P0. Nine equal-count milestones, not equal effort. A milestone is source-implemented only when its entire stated bounded objective has authored source; it is verified only when that objective's required evidence passes. Verified is a subset of implemented. Partial/failing evidence is recorded without awarding a verified milestone. Historical and current states below are based on exact existing receipts, not new execution.
 
-| ID | Bounded objective | Formal trace | EV-0096 | EV-0097 | Evidence / remaining proof |
+| ID | Bounded objective | Formal trace | EV-0097 | EV-0098 | Evidence / remaining proof |
 | --- | --- | --- | --- | --- | --- |
 | P0-M01 | Synthetic database schema, migrations, transaction and abrupt-exit recovery | C02 | Verified | Verified | EV-0063, EV-0067; both child exits |
 | P0-M02 | Windows private-path/ACL guards | C03 | Verified | Verified | EV-0069; 10/10 path tests |
@@ -65,9 +65,9 @@ Fixed reporting baseline established EV-0074 at owner's request to show movement
 | P0-M06 | Isolated restore staging | C02/C03 | Verified | Verified | EV-0075; 10/10 incl. interrupted readiness |
 | P0-M07 | Sealed selection and live restore activation | C02/C03 | Verified | Verified | EV-0076 sealed selection; EV-0077 writable activation incl. both abrupt exits, old backup and epochs; EV-0082 exact worker cancellation/reap and activation after zero/empty job |
 | P0-M08 | Bounded background worker lifecycle | C03 | Implemented (verification pending) | Verified | [EV-0092](evidence/2026-12-10-EV-0092-worker-milestone-closure.md): fixture 026 116/116 plus actual restart 1/1, exact prior log/executable receipts matched; bounded synthetic scope |
-| P0-M09 | Integrated target performance and applicable P0 acceptance | C01/C02/C03 | Partial | Partial | [EV-0097](evidence/2026-12-10-EV-0097-m09-integrated-pilot-pass.md): 2/2 elevated journeys, 26/26 conditions, 3/3 DB checks, 67 resource samples; final budget review and installed/applicable acceptance pending |
+| P0-M09 | Integrated target performance and applicable P0 acceptance | C01/C02/C03 | Partial | Partial | EV-0097 passing pilot; EV-0098 guarded local package and installer preflight prepared; installed and final resource/acceptance pending |
 
-| Supplementary metric | EV-0096 prior | EV-0097 current | Change |
+| Supplementary metric | EV-0097 prior | EV-0098 current | Change |
 | --- | ---: | ---: | ---: |
 | Native source milestones implemented | 8/9 (88.9%) | 8/9 (88.9%) | 0 pp |
 | Native milestones verified | 8/9 (88.9%) | 8/9 (88.9%) | 0 pp |
@@ -103,7 +103,7 @@ Do not sum suites or count repeated runs as new assertions. Historical source ch
 
 ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. No irreversible stack selection, installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 closure first. R0 additional expenditure.
 
-Next: [EV-0097 final P0 acceptance preparation](implementation/P0_TARGET_VERIFICATION_HANDOFF.md); prepare packaged candidate and bounded benchmark procedure; owner review thresholds and separate authority at installer execution boundary. No repeat pilot.
+Next: [EV-0098 package preparation](implementation/P0_TARGET_VERIFICATION_HANDOFF.md); exact build 002 private package and installer inventory only, then reconcile tool rights and explicit installer execution authority. No repeat pilot.
 
 No local cleanliness or unpublished-work claim; retired Claude alternative excluded. Prior chronological scorecard: [EV-0065 pre-audit version](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/4165b018f0e8f6c3bfc4f0bb47815a0fd71987b0/docs/PROJECT_STATUS_CURRENT.md). [EV-0066 audit receipt](evidence/2026-12-10-EV-0066-documentation-audit.md). [EV-0068 failure and correction](evidence/2026-12-10-EV-0068-private-path-inheritance-correction.md) retained. [EV-0069 pass](evidence/2026-12-10-EV-0069-private-path-pass-sqlite-custody.md) retained. [EV-0070 partial pass](evidence/2026-12-10-EV-0070-sqlite-owner-correction.md) retained. [EV-0071 pass](evidence/2026-12-10-EV-0071-sqlite-pass-native-promotion.md) retained. [EV-0072 pass](evidence/2026-12-10-EV-0072-native-promotion-pass-backup.md) retained. [EV-0073 pass](evidence/2026-12-10-EV-0073-native-backup-pass-restore-staging.md) retained. [EV-0075 pass](evidence/2026-12-10-EV-0075-restore-pass-selection.md) retained. [EV-0076 pass](evidence/2026-12-10-EV-0076-selection-pass-activation.md) retained. Prior [EV-0077 receipt](evidence/2026-12-10-EV-0077-phase-closure-roadmap.md). 90 -> 100 passing tests (+11.11%); 13/13 source hashes match. No full acceptance.
 

@@ -311,3 +311,7 @@ EV-0096 AQ-P0-M09-003 RECONCILED partial: elevated run 001 journey 1 application
 ## 2026-12-10 | EV-0097 M09 integrated pilot pass
 
 EV-0097 AQ-P0-M09-004 RECONCILED PASS: elevated integrated pilot build 002/run 002, 2/2 journeys, 26/26 named conditions, 3/3 independent runner DB checks, 67 resource samples, both exit codes 0 and zero remaining observed processes; measurement raw hash matches receipt. Bridge 2092/1023ms; maximum idle private 163094528 bytes, maximum overlap private 171692032 bytes, minimum available 1533255680 bytes. Within preliminary planning envelopes, not final budget/installed acceptance. M09 partial; 8/9 (88.9%) implemented and verified, formal 0/33. Next bounded installed-candidate and final acceptance preparation; no repeat pilot.
+
+## 2026-12-10 | EV-0098 P0 package preparation
+
+EV-0098 AQ-P0-M09-005 PREPARED local package and installer preflight. Reuse exact build 002 and reconciled run 002; add guarded package-only mode, private ZIP/manifest with all 252 selected dependency pins, read-only compiler/WebView2 inventory, offline installer template and descriptive benchmark reviewer. No rebuild, pilot repeat, download or installer execution. Candidate compiler/rights and owner installer authority/threshold review pending. P0 8/9 implemented/verified, formal 0/33; R0.

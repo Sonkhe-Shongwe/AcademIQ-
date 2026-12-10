@@ -87,7 +87,11 @@ def selected_records(metadata, integrated, store):
     return selected
 
 
-def main(run_only=None, resume_build=None):
+def main(run_only=None, resume_build=None, prepare_package=None):
+    if prepare_package is not None:
+        if run_only is not None or resume_build is not None or prepare_package != 2:
+            raise ValueError('Only verified build 002 is eligible for packaging')
+        run_only = prepare_package
     if (run_only is None) == (resume_build is None) or (resume_build is not None and resume_build != 27):
         raise ValueError('Choose --resume-build 27 or --run-only BUILD; do not repeat regression')
     repo = Path(__file__).resolve().parents[3]
@@ -261,6 +265,13 @@ def main(run_only=None, resume_build=None):
         raise ValueError('Unexpected build revision')
     if report.get('regression')!=regression or report['sourcePins']!=pins or report['lockSha256']!=lock_sha or report['executableSha256']!=digest(exe) or report['buildLogSha256']!=digest(logs / f'm09-build-{n:03}.log'):
         raise ValueError('M09 build receipt mismatch')
+    if prepare_package is not None:
+        if len(selected)!=252 or report.get('selectedRegistryPackages')!=252 or report.get('buildNumber')!=2:
+            raise ValueError('Exact reviewed build 002 required')
+        from prepare_p0_package import prepare
+        prepare(repo, probe, exe, report, head, selected, current)
+        prior_integrated()
+        return
     # The owner uses Administrator PowerShell. Record the actual context;
     # an elevated pilot is not evidence of ordinary-user acceptance.
     import ctypes
@@ -299,5 +310,6 @@ if __name__ == '__main__':
     mode=parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--resume-build',type=int,metavar='FIXTURE')
     mode.add_argument('--run-only',type=int,metavar='BUILD')
+    mode.add_argument('--prepare-package',type=int,metavar='BUILD',help='prepare local-only package and installer inventory; never install')
     args=parser.parse_args()
-    main(args.run_only,args.resume_build)
+    main(args.run_only,args.resume_build,args.prepare_package)
