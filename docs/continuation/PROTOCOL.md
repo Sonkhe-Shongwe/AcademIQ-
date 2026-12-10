@@ -49,6 +49,10 @@ Confirm expected parent and scope; review local/remote changes, disclosure and e
 
 Preserve closed decisions, grants and evidence at reachable exact commit/blob refs, optionally JSON pointers. Never restore historical permission as live. Keep active/uncertain work and risks in state; retrieve history on demand. Check links, state, acceptance, authority and source evidence at meaningful checkpoints; no fabricated documentation-health or product scores. Keep state evidenceSummary short: current measured counts, exact receipt pointers and unresolved evidence only. Keep scorecard as a consolidated snapshot, not an append-only log; update rows in place. Append chronology to evidence register/changelog, not live routing documents. Mark superseded instructions historical, preserve prior exact revisions, and use a single actionable handoff. Documentation-only audits change no adopted requirements, gates, source or earned credit.
 
+## Raw evidence custody
+
+Record artifact identity, scope, digest and custody at meaningful checkpoints. Distinguish available, backed up, missing and recovered files. Follow [workspace policy](../implementation/LOCAL_WORKSPACE_CURRENT.md) before cleanup or migration. GitHub receipts are not raw backups; prior chat uploads are not guaranteed accessible. Recover exact bytes or report missing evidence. Private transfer requires separate authority. No automatic/off-device backup claim until verified.
+
 ## Engineering-OS compatibility
 
 AcademIQ uses native Engineering-OS v2.0.0 as its sole live state. [Migration mapping](MIGRATION_2026-12-09.md). Historical legacy manifest is evidence only; consumed grants cannot be replayed. Native runtime integration evidence is retained separately; ChatGPT connector delivery does not require an Antigravity session or global installation. TG07 remains open for applicable integration evidence; ADR-022 makes external execution runtime optional unless actually required. Do not impose a blanket hold on otherwise authorized phased portable work. No eos-init, hook disablement, automatic global changes or real-time AI communication authorized.

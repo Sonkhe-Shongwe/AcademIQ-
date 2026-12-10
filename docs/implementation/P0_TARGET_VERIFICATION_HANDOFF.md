@@ -1,9 +1,22 @@
 # P0 | Current target verification handoff
 
-EV-0099 AQ-P0-M09-005 RECONCILED owner-reported PASS: candidate 001, 5223850 bytes, 252 selected dependencies, WebView2 158.0.4370.61, no detected compiler; no install/redistribution/threshold approval. Deleted logs restored from recovery ZIP and Recycle Bin; original regression verified. Local evidence snapshot utility prepared before further packaging; separate off-device/private transfer authority needed. P0 8/9 implemented/verified, formal 0/33.
+[EV-0099](../evidence/2026-12-10-EV-0099-package-pass-evidence-vault.md): package 001 reported pass; no detected installer compiler. P0 8/9 implemented and verified, formal 0/3. EV-0100 audit changes no execution status.
 
 ## Next owner-local action
-Use Administrator PowerShell; exact clean main, fast-forward only and validate state. With all AcademIQ verification/build processes closed, run `python research/probes/p0_native/preserve_evidence.py`. Expected P0_EVIDENCE_SNAPSHOT_VERIFIED. Retain numbered .academiq-local/evidence-vault archive and summary; do not delete source logs or fixtures. Upload sanitized snapshot summary and candidate 001 summary only. No rebuild, package repeat, installation, restart or transfer of raw private artifacts.
 
-## Remaining decisive checks
-Review exact standalone NSIS tool archive provenance, hash and licensing before scoped acquisition/compile; separate installer execution authority. Candidate resource thresholds 350 MB idle private, <500 MB specialist extra, 500 MB reserve, one heavy job pending owner review. Installed offline, keyboard/focus, custody, worker, final resource protocol and FX-01/02/03/TG obligations remain. Administrator PowerShell standard; ordinary-user acceptance separate. No P1 deferral, A7 or release. R0. See [EV-0099](../evidence/2026-12-10-EV-0099-package-pass-evidence-vault.md).
+Administrator PowerShell, clean main, exact verified HEAD, fast-forward only. Close all build/test processes, then:
+
+```powershell
+python docs/continuation/validate_state.py
+if ($LASTEXITCODE -ne 0) { throw "State validation failed" }
+python research/probes/p0_native/preserve_evidence.py
+if ($LASTEXITCODE -ne 0) { throw "Snapshot failed; preserve output" }
+```
+
+Expected P0_EVIDENCE_SNAPSHOT_VERIFIED. Retain archive and summary under .academiq-local/evidence-vault; upload sanitized snapshot and package 001 summaries only. No repeat tests/pilot/package, rebuild, install or restart.
+
+## Remaining work
+
+Review scoped NSIS provenance/integrity/rights before acquisition or compile; separate installer execution authority. Review proposed idle private 350 MB, specialist increment under 500 MB, reserve 500 MB, one heavy job; latency descriptive. Installed offline/keyboard/focus, command boundary, custody, worker drain, resource protocol and original FX-01/02/03 with applicable TG01/05/07/08. Ordinary-user evidence separate. No P1 deferral, A7, release or private transfer. R0.
+
+[Workspace policy](LOCAL_WORKSPACE_CURRENT.md) · [Resource plan](A5_FEASIBILITY_AND_RESOURCE_PLAN.md) · [Scorecard](../PROJECT_STATUS_CURRENT.md).

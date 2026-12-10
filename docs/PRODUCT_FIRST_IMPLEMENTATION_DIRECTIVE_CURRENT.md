@@ -8,12 +8,4 @@ Owner direction, 2026-12-09: prioritize substantive building over manual screen-
 
 Owner reporting direction, 2026-12-09: each continuation checkpoint compares prior/current measured counts and percentages; distinguish percentage-point acceptance change from relative regression-count growth, report unchanged values, and never infer total software completion or package percentages without adopted denominators.
 
-Owner direction EV-0077 (2026-12-10): preserve the existing engineering strategy and use the P-series as the transparent, sequential owner-facing delivery roadmap. Fixed package milestones, tangible proof, explicit closure and evidence-linked scorecard govern reporting under [roadmap](DEVELOPMENT_ROADMAP.md#reporting-discipline). A-series remains lifecycle authority; no changed gates, original acceptance denominators, prerequisites, implementation authority or R0. No development resumes until the owner explicitly lifts the discussion/audit pause.
-
-Owner direction EV-0078 (2026-12-10): explicit resumption received; prior discussion/audit pause lifted. Continue existing ADR-026 P0 scope and closure-first order, no additional authority or acceptance change.
-
-Owner direction EV-0081 (2026-12-10): following diagnostic pause and independent console-host reproduction, owner approved narrow detached-process/readback correction and target verification only. Retry discipline and all existing acceptance/authority unchanged.
-
-Owner direction EV-0083 (2026-12-10): continue M08 following verified EV-0082. Existing ADR-026 synthetic P0 authority, retry discipline and acceptance restrictions unchanged.
-
-Owner direction EV-0089 (2026-12-10): after fixture 024 check-and-stop, owner explicitly resumed and approved larger milestone-first implementation/verification batches, preserving all existing ADR-026 scope, R0 and formal acceptance boundaries. Avoid unnecessary incremental owner executions. This is not separate reboot, installation or A7 authority.
+Current owner direction: sequential P-series roadmap, fixed milestones and original denominators; A-series lifecycle authority. EV-0077 pause lifted in EV-0078; EV-0089 larger milestone-first batches authorized within ADR-026. EV-0081 diagnostic and EV-0083 continuation are consumed history. Administrator PowerShell standard; actual elevation recorded, ordinary-user evidence separate. Consolidate owner-local actions, preserve evidence per [workspace policy](implementation/LOCAL_WORKSPACE_CURRENT.md). No additional acceptance, scope or private transfer authority. [Prior directive](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/308303a0bb613c6ea98afe2bcf8d702baa2a2618/docs/PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md) preserves exact decisions.

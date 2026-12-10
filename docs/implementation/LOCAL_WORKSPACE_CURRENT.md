@@ -9,7 +9,7 @@ Owner decision 2026-12-10: one primary clone and one stable, repository-containe
 | .academiq-local/ | Git-ignored owner-local execution and evidence root |
 | .academiq-local/p0-native/ | Permanent isolated native P0 probe snapshot, exact lock, audit and review ZIPs |
 | .academiq-local/p0-native/.cargo-home/ | Existing project-scoped dependency cache |
-| .academiq-local/p0-native/target/ | Future build output |
+| .academiq-local/p0-native/target/ | Build output; preserve exact tested binaries |
 | .academiq-local/p0-native/profile/ | Future synthetic WebView profile |
 
 Use paths relative to the verified primary clone. New execution areas must be named deterministically within .academiq-local, not generated under TEMP. Source edits happen in the tracked tree, then are deliberately synchronized into the local execution snapshot with evidence of revision and hashes; do not independently edit two authoritative copies. New logs/results should be under the relevant local execution area with stable paths and named checkpoint records; preserve historical evidence. Do not commit local artifacts or raw metadata. .gitignore is not encryption or protection against deliberate force-add; no force-add.
@@ -23,3 +23,7 @@ metadata.json is retained unchanged as historical evidence and contains former a
 ADR-026 / EV-0059: `.academiq-local/p0-native/store/` is the native store crate's deterministic execution subdirectory, not a second active environment. Reuse parent `.cargo-home/` and `target/`; preserve original Tauri probe source, lock, executable and evidence. Stage tracked `src/native/p0_store/` source exactly; maintain store-specific lock and `store-dependency-review.zip` locally. No new external TEMP workspace.
 
 EV-0063: `.academiq-local/p0-native/integrated/` is the deterministic execution subdirectory for the combined desktop candidate; reuse parent target/cache and existing store. Independent combined lock, numbered fixtures/profile, logs under parent logs; original probe executable and both reviewed lockfiles preserved. Canonical desktop manifest points at ../p0_store; runner changes only local execution path to ../store. No external temporary workspace.
+
+## Raw evidence preservation
+
+EV-0099 recovered deleted logs. Retain original numbered logs, fixtures, package and executable receipts. Close active builds/tests and verify backup before cleanup or migration. Recover missing files only from exact verified copies; never overwrite differing unknown files. The [snapshot utility](../../research/probes/p0_native/preserve_evidence.py) preserves scoped logs, selected binaries and package under .academiq-local/evidence-vault. See [current handoff](P0_TARGET_VERIFICATION_HANDOFF.md). Local snapshot is prepared, not executed; does not cover full fixtures, automatic per-test backup or disk loss. Raw evidence remains private, outside public Git. Remote transfer requires explicit authority.

@@ -87,38 +87,24 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0081 | [Console-host root cause and narrow correction](2026-12-10-EV-0081-console-host-root-cause.md) | Third partial; independent diagnosis; target correction unexecuted |
 | EV-0082 | [Detached worker pass and activation milestone](2026-12-10-EV-0082-detached-worker-pass.md) | 106/106, 14/14 hashes; M07 verified, M08 partial; P0 7/9 |
 | EV-0083 | [Real supervisor-death proof prepared](2026-12-10-EV-0083-worker-crash-proof-prepared.md) | One new crash test; expected 107/107, target unexecuted; no credit |
-
 | EV-0084 | [Actual crash pass and limit proof preparation](2026-12-10-EV-0084-worker-crash-pass-limit-proof.md) | 107/107, 14/14 hashes; two new cap tests prepared, unexecuted |
-
 | EV-0085 | [Limit pass and deadline preparation](2026-12-10-EV-0085-worker-limits-pass-deadline.md) | 109/109, 14/14 hashes; watchdog and two tests prepared, unexecuted |
-
 | EV-0086 | [Deadline pass and settlement recovery preparation](2026-12-10-EV-0086-worker-deadline-pass-settlement.md) | 111/111, 14/14 hashes; receipt recovery and two tests prepared, unexecuted |
-
 | EV-0087 | [Settlement scope regression and correction](2026-12-10-EV-0087-settlement-scope-regression-fix.md) | 106/113, 7 failed, 14/14 hashes; one shared nested-token defect, correction unexecuted |
-
 | EV-0088 | [Settlement pass and admission recovery](2026-12-10-EV-0088-settlement-pass-admission-recovery.md) | 113/113, 14/14 hashes; seven regressions resolved; prelaunch recovery prepared, unexecuted |
-
 | EV-0089 | [Prelaunch pass and final bounded recovery](2026-12-10-EV-0089-prelaunch-pass-final-worker-recovery.md) | 115/115, 14/14 independently matched; 8/9 implemented, 7/9 verified; final standard and actual restart proof pending |
-
 | EV-0090 | [Final worker batch partial failure](2026-12-10-EV-0090-worker-final-batch-partial-failure.md) | 114/116, two failed, 14/14 hashes; reset policy passed; memory guard and child exit mismatch, diagnostic hold |
-
 | EV-0091 | [Both worker admission denials diagnosed](2026-12-10-EV-0091-worker-memory-diagnosis.md) | Child screenshot confirms shared cause; unchanged-source controlled regression prepared |
-
 | EV-0092 | [M08 verification closure and M09 handoff](2026-12-10-EV-0092-worker-milestone-closure.md) | 116/116 + actual restart 1/1; 8/9 verified, no formal acceptance |
-
 | EV-0093 | [M09 integrated private desktop source](2026-12-10-EV-0093-integrated-desktop-source.md) | Source and guarded verification prepared, target unexecuted, no new milestone credit |
-
 | EV-0094 | [M09 regression pass and staging resume](2026-12-10-EV-0094-m09-regression-pass-staging-resume.md) | Fixture 027 116/116; README staging refusal; guarded build-only resume |
-
 | EV-0095 | [Administrator runtime pilot](2026-12-10-EV-0095-admin-runtime-pilot.md) | Build 002 reported successful; existing binary reuse; elevated pilot prepared |
-
 | EV-0096 | [M09 exit observation correction](2026-12-10-EV-0096-m09-process-exit-capture.md) | First application journey marker passed; null exit code prevented measured pass; exact handle correction prepared |
-
 | EV-0097 | [M09 integrated pilot pass](2026-12-10-EV-0097-m09-integrated-pilot-pass.md) | 2/2 journeys, 26/26 conditions, 3/3 DB checks, 67 samples; installed and formal acceptance pending |
-
 | EV-0098 | [P0 package preparation](2026-12-10-EV-0098-p0-package-preparation.md) | Exact build reuse, local package and read-only tool inventory prepared; no installer execution |
-
 | EV-0099 | [Local package pass and evidence preservation](2026-12-10-EV-0099-package-pass-evidence-vault.md) | Candidate 001 pass reported; no compiler detected; local evidence snapshot prepared |
+
+| EV-0100 | [Documentation audit](2026-12-10-EV-0100-documentation-audit.md) | Current records consolidated; no product or authority change |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
