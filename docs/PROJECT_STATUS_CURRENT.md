@@ -1,10 +1,10 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-10: EV-0113 reconciled P1-M02; 30/30 new, 33/33 M01 and 26/26 P0 store regression. P1 2/5 (40%) implemented and verified. P0 9/9, 3/3; 3/33 overall. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
+Updated 2026-12-10: EV-0114 partial P1-M03 source/navigation; 17/17 new, 89/89 regression. P1 remains 2/5 (40%) implemented and verified. P0 9/9, 3/3; 3/33 overall. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
 
 ## Product development dashboard (primary)
 
-P0-M09 closed at bounded delivery scope; P1-M01/M02 verified, next P1-M03 workspace navigation and source association (portable ADR-024). See [closure evidence](evidence/2026-12-10-EV-0110-p0-bounded-closure.md) and [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
+P0-M09 closed at bounded delivery scope; P1-M01/M02 verified, P1-M03 partial workspace navigation and source association (portable ADR-024). See [closure evidence](evidence/2026-12-10-EV-0110-p0-bounded-closure.md) and [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
 
 | Package | Deliverable | Implemented milestones | Verified milestones | Formal checks | Closure |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -28,11 +28,11 @@ Packages formally closed: 1/11. Original delivery checks earned: 3/33 (9.1%). No
 | --- | --- | --- |
 | P1-M01 | Verified | [EV-0112](evidence/2026-12-10-EV-0112-p1-programme-period-portable.md): 33/33 portable plus 26/26 P0 store regressions; programme/period CRUD and scoped archive, overlap, stable identity |
 | P1-M02 | Verified | [EV-0113](evidence/2026-12-10-EV-0113-p1-module-membership-portable.md): 30/30 new, year and repeated modules, membership and archive guards |
-| P1-M03 | Outstanding | Scoped navigation and source association |
+| P1-M03 | Partial | [EV-0114](evidence/2026-12-10-EV-0114-p1-workspace-source-slice.md): 17/17 source/navigation, 1/5/10 modules, shared logical sources; scoped import revision/fact isolation outstanding |
 | P1-M04 | Outstanding | Restore and historical continuity |
 | P1-M05 | Outstanding | Integrated manual workspace and keyboard journey |
 
-Prior EV-0112: 1/5; current EV-0113: 2/5 (+20 pp each). FX-04 portable predicates passed, package adjudication outstanding; no formal check earned. No native P1, full TG05 or A7 acceptance.
+Prior EV-0113: 2/5; current EV-0114: 2/5 (0 pp). FX-04 portable predicates passed, package adjudication outstanding; no formal check earned. No native P1, full TG05 or A7 acceptance.
 
 ## Lifecycle and delivery (governance)
 
@@ -47,7 +47,7 @@ Prior EV-0112: 1/5; current EV-0113: 2/5 (+20 pp each). FX-04 portable predicate
 | A6 | In progress; bounded P0 accepted, P1-M01/M02 portable verified |
 | A7 | Not started; separate authorization |
 
-| Metric | Prior EV-0112 | Current EV-0113 |
+| Metric | Prior EV-0113 | Current EV-0114 |
 | --- | ---: | ---: |
 | Accepted planning milestones | 5/8 (62.5%) | 5/8 (62.5%) |
 | P-series packages started | 2/11 (18.2%) | 2/11 (18.2%) |
@@ -57,7 +57,7 @@ Prior EV-0112: 1/5; current EV-0113: 2/5 (+20 pp each). FX-04 portable predicate
 | Foundation F-01–04 | 0/4 | 0/4 |
 | Technical gates TG01–08 | 0/8 | 0/8 |
 
-EV-0110 closure earned +100 pp P0 and +9.1 pp overall delivery (historical); EV-0111 through EV-0113 change no formal counts. AC/F/TG and planning unchanged. 37 full technical experiment groups incomplete. [Adopted delivery matrix](implementation/A5_DELIVERY_MATRIX.json) and [acceptance criteria](ACCEPTANCE_CRITERIA.md) retain original identities, conditional P8 disposition, EX-01/02 exploratory, F-01 identity/governance, F-02 startup/recovery/checkpoint, F-03 privacy/isolation, F-04 validator/migration readiness.
+EV-0110 closure earned +100 pp P0 and +9.1 pp overall delivery (historical); EV-0111 through EV-0114 change no formal counts. AC/F/TG and planning unchanged. 37 full technical experiment groups incomplete. [Adopted delivery matrix](implementation/A5_DELIVERY_MATRIX.json) and [acceptance criteria](ACCEPTANCE_CRITERIA.md) retain original identities, conditional P8 disposition, EX-01/02 exploratory, F-01 identity/governance, F-02 startup/recovery/checkpoint, F-03 privacy/isolation, F-04 validator/migration readiness.
 
 ## Historical indicative source coverage (not earned acceptance)
 
@@ -121,6 +121,6 @@ Do not sum suites or count repeated runs as new assertions. Historical source ch
 
 ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. ADR-027 exact synthetic installer execution/removal completed and consumed; no irreversible stack selection, other installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 bounded closure achieved; next portable P1 only, applicable TG05 retained. R0 additional expenditure.
 
-Next: P1-M03 workspace navigation and source association, portable ADR-024; FX-05 scoped duplicate import evidence, no actual P5 ingestion yet. No P0 replay or further installer execution.
+Next: complete partial P1-M03, portable ADR-024; scoped duplicate import revision and distinct module fact isolation evidence, preserve P5 staged ingestion. No P0 replay or further installer execution.
 
 Historical failures and superseded instructions remain in the [evidence register](evidence/README.md), [changelog](../CHANGELOG.md) and [pre-audit scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/308303a0bb613c6ea98afe2bcf8d702baa2a2618/docs/PROJECT_STATUS_CURRENT.md). Local unpublished work unknown; retired Claude alternative excluded. No historical evidence deleted.

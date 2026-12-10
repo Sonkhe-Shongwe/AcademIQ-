@@ -1149,6 +1149,11 @@
       "path": "docs/evidence/2026-12-10-EV-0113-p1-module-membership-portable.md",
       "purpose": "P1-M02 module and membership portable verification, 30/30 new, 33/33 M01 and 26/26 P0 regressions",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0114-p1-workspace-source-slice.md",
+      "purpose": "P1-M03 partial logical source associations and workspace projections: 17/17 new, 89/89 regression; duplicate import revisions outstanding",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1157,10 +1162,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0113: recovered exact M02 staged tree; 30/30 new, M01 33/33 and P0 store 26/26 passed on Linux Node/SQLite. P1 2/5 (40%) implemented and verified; FX-04 portable predicates passed, formal closure pending. P0 3/3, overall 3/33 unchanged.",
+    "evidenceSummary": "EV-0114: M03 partial portable logical source/navigation slice 17/17 new; M01 33/33, M02 30/30 and P0 store 26/26 regression passed. P1 2/5 (40%) unchanged; duplicate scoped import revision and fact isolation evidence outstanding. P0 3/3, overall 3/33 unchanged.",
     "unexecutedChecks": [
-      "P1-C01/02/03 remain unearned; M03 workspace navigation and source association next. FX-05/06, P1 restore, full TG05 and integrated keyboard journey remain.",
-      "Current owner-local revision/hooks/custody and native validator not independently verified; connector-equivalent structural checks EV-0113.",
+      "P1-C01/02/03 remain unearned; finish M03 scoped import revision and module fact isolation evidence without bypassing staged custody/P5 boundaries. FX-06, P1 restore, full TG05 and integrated keyboard journey remain.",
+      "Current owner-local revision/hooks/custody and native validator not independently verified; connector-equivalent structural checks EV-0114.",
       "Remaining 30 original delivery checks; P0 three bounded checks accepted EV-0110",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1170,7 +1175,8 @@
       "python docs/continuation/validate_state.py",
       "node tests/portable/academic_records.test.cjs",
       "node tests/portable/sqlite_store.test.cjs",
-      "node tests/portable/module_records.test.cjs"
+      "node tests/portable/module_records.test.cjs",
+      "node tests/portable/source_records.test.cjs"
     ],
     "checkedCriteria": [
       "P0-C01",
@@ -1212,8 +1218,8 @@
     {
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
-      "summary": "P1-M01/M02 verified in isolated Linux portable SQLite only; v4 module relationships implemented, source/reminder impacts and P1 restore/renderer integration remain open. P0 native v2 unchanged.",
-      "mitigation": "Complete M03-M05 and applicable TG05; use explicit portable academic store only in synthetic tests. Never migrate owner/native P0 data or infer formal FX-04/AC/F/TG acceptance."
+      "summary": "P1-M01/M02 and partial M03 verified in isolated Linux portable SQLite only; v5 logical source links/navigation implemented; import revision and fact isolation, reminders, P1 restore/renderer integration open. P0 native v2 unchanged.",
+      "mitigation": "Complete M03-M05 and applicable TG05; use explicit portable academic store only in synthetic tests. Preserve P5 staged import/custody boundary. Never migrate owner/native P0 data or infer formal FX/AC/F/TG acceptance."
     }
   ],
   "blockers": [
@@ -1253,7 +1259,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "55e2fb452711bac9df2807bdf3e75e90db952522",
+      "remoteHeadSha": "4d50c429a9c3f8c4d14ebb1e2ab5ef212bed8bdd",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1262,7 +1268,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0113 M02 portable verified, P1 2/5 (40%), 30/30 new, 33/33 M01 and 26/26 P0 regressions. Next P1-M03 under ADR-024: implement scoped workspace navigation and logical source association, test FX-05 1/5/10-module and scoped duplicate import isolation; no native, production data, release or A7 authority. Preserve staged import/custody boundaries and P5 actual ingestion scope; R0. No owner-local action.",
+  "nextAuthorizedAction": "EV-0114 M03 partial: 17/17 source/navigation checks and 89/89 regression. P1 2/5 (40%). Continue M03 under ADR-024: implement/verify trusted scoped import revision identity and distinct module facts for FX-05 while preserving staged import/file custody and P5 ingestion authority. Do not credit duplicate association as duplicate document import. No native, production data, release or A7 authority; R0. No owner-local action.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1691,6 +1697,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0113-p1-module-membership-portable.md",
       "role": "EV-0113 reconciled staged M02, year modules and FX-04 portable behavior; M03 next"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0114-p1-workspace-source-slice.md",
+      "role": "EV-0114 partial M03; source links and navigation verified, scoped import revision evidence outstanding"
     }
   ],
   "existingGovernance": {
@@ -1721,6 +1731,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "582523617c2a28030071370c59600c85d10f6fc5ca6fffd32a5af6c43ad05c0f"
+    "canonicalSha256": "26458a65432cada87b93bc94bf2ea87ae5bad94b3cba615b694d7ac8e6acc4c2"
   }
 }

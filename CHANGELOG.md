@@ -375,3 +375,7 @@ Programme/period CRUD, stable IDs, overlapping dates, scoped reviewed archive an
 ## 2026-12-10 | EV-0113 P1-M02 reconciliation
 
 Recovered staged exact source; verified 30/30 module, 33/33 M01 and 26/26 P0. P1 2/5 (40%), formal 3/33 unchanged. Year modules, repeat codes and same-programme memberships supported. M03 next, R0.
+
+## 2026-12-10 | EV-0114 partial P1-M03
+
+Logical sources and scoped module navigation verified 17/17, 89/89 regression. M03 partial, import revision/fact isolation outstanding. P1 2/5 (40%), formal 3/33 unchanged, R0.
