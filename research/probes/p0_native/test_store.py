@@ -39,7 +39,7 @@ def main():
     # Stage only the known transition from the previous tested source.
     names = ('Cargo.toml', 'src/lib.rs', 'src/transaction.rs', 'src/upgrade.rs', 'src/private_path.rs', 'src/private_store.rs', 'src/file_custody.rs', 'src/private_backup.rs', 'src/restore_staging.rs', 'src/restore_selection.rs', 'src/restore_activation.rs', 'src/native_worker.rs', 'migrations/001.sql', 'migrations/002.sql')
     canonical = {name: subprocess.check_output(['git', 'show', 'HEAD:src/native/p0_store/' + name], cwd=repo) for name in names}
-    previous = {'src/native_worker.rs': subprocess.check_output(['git', 'cat-file', 'blob', '78c24ef910c6bf2740b5a6d08d1c5cdeff4ab380'], cwd=repo), 'src/restore_activation.rs': subprocess.check_output(['git', 'cat-file', 'blob', '3bfc61aad2ef1dbbb14c710f9f3974de7f9f2d82'], cwd=repo), 'src/restore_selection.rs': subprocess.check_output(['git', 'cat-file', 'blob', '1bb392417d8599caa949196e974f45a91a418b3d'], cwd=repo)}
+    previous = {'src/native_worker.rs': subprocess.check_output(['git', 'cat-file', 'blob', '99e0cacca3a220ba8c6ee50dbcec6cd8ae1d8f32'], cwd=repo), 'src/restore_activation.rs': subprocess.check_output(['git', 'cat-file', 'blob', '7920ab9ca371c3fd383a189b647c53ef105a157b'], cwd=repo), 'src/restore_selection.rs': subprocess.check_output(['git', 'cat-file', 'blob', '1bb392417d8599caa949196e974f45a91a418b3d'], cwd=repo)}
     for name, data in canonical.items():
         target = store / name
         if target.exists():
@@ -83,6 +83,7 @@ def main():
     env.pop('ACADEMIQ_SELECTION_CHILD', None)
     env.pop('ACADEMIQ_ACTIVATION_CHILD', None)
     env.pop('ACADEMIQ_WORKER_CRASH_CHILD', None)
+    env.pop('ACADEMIQ_WORKER_SETTLEMENT_CHILD', None)
     for name in ('LIBSQLITE3_FLAGS', 'SQLITE_MAX_COLUMN', 'SQLITE_MAX_EXPR_DEPTH', 'SQLITE_MAX_VARIABLE_NUMBER', 'LIBSQLITE3_SYS_BUNDLING'):
         env.pop(name, None)
     env.update(CARGO_HOME=str(cache), CARGO_TARGET_DIR=str(probe / 'target'), CARGO_NET_OFFLINE='true', LIBSQLITE3_SYS_USE_PKG_CONFIG='0')
@@ -115,7 +116,7 @@ def main():
         raise ValueError('Integrated artifact changed during test')
     result = log.read_text(encoding='utf-8')
     print('Test log:', log)
-    if code != 0 or not re.search(r'test result: ok\. 111 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out', result):
+    if code != 0 or not re.search(r'test result: ok\. 113 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out', result):
         raise SystemExit('Native store tests incomplete or failed; preserve log')
     for marker in ('ABRUPT_EXIT_VERIFIED point=4 child_code=73 prior=(1, 0, 0)', 'ABRUPT_EXIT_VERIFIED point=5 child_code=74 prior=(2, 1, 1)'):
         if marker not in result:
@@ -141,12 +142,12 @@ def main():
     for marker in ('PRIVATE_ACTIVATION_SWITCH_VERIFIED', 'PRIVATE_ACTIVATION_EPOCH_REJECTED', 'PRIVATE_ACTIVATION_QUIESCENCE_VERIFIED', 'PRIVATE_ACTIVATION_ABRUPT_VERIFIED point=1 child_code=79', 'PRIVATE_ACTIVATION_ABRUPT_VERIFIED point=2 child_code=80'):
         if marker not in result:
             raise SystemExit('Missing activation evidence; preserve log')
-    for marker in ('NATIVE_WORKER_ADMISSION_VERIFIED', 'NATIVE_WORKER_LIMIT_READBACK_VERIFIED flags=0x2208 cap=2 memory=134217728', 'NATIVE_WORKER_EXIT_VERIFIED', 'NATIVE_WORKER_TREE_READY_VERIFIED', 'NATIVE_WORKER_DESCENDANT_EXIT_VERIFIED code=81', 'NATIVE_WORKER_TREE_QUIESCENCE_VERIFIED', 'NATIVE_WORKER_TIMEOUT_VERIFIED', 'NATIVE_WORKER_DROP_VERIFIED', 'NATIVE_WORKER_UNCERTAIN_RESTART_BLOCKED', 'NATIVE_WORKER_CRASH_LIVE_DESCENDANT_VERIFIED', 'NATIVE_WORKER_CRASH_REAP_VERIFIED supervisor=88 descendant_exit=', 'NATIVE_WORKER_CRASH_RESTART_BLOCKED_AND_PRESERVED', 'NATIVE_WORKER_PROCESS_CAP_ENFORCED cap=2 error=1816', 'NATIVE_WORKER_MEMORY_CAP_ENFORCED limit=134217728 requested=135266304 error=', 'NATIVE_WORKER_UNATTENDED_DEADLINE_VERIFIED', 'NATIVE_WORKER_INVALID_DEADLINE_REJECTED'):
+    for marker in ('NATIVE_WORKER_ADMISSION_VERIFIED', 'NATIVE_WORKER_LIMIT_READBACK_VERIFIED flags=0x2208 cap=2 memory=134217728', 'NATIVE_WORKER_EXIT_VERIFIED', 'NATIVE_WORKER_TREE_READY_VERIFIED', 'NATIVE_WORKER_DESCENDANT_EXIT_VERIFIED code=81', 'NATIVE_WORKER_TREE_QUIESCENCE_VERIFIED', 'NATIVE_WORKER_TIMEOUT_VERIFIED', 'NATIVE_WORKER_DROP_VERIFIED', 'NATIVE_WORKER_UNCERTAIN_RESTART_BLOCKED', 'NATIVE_WORKER_CRASH_LIVE_DESCENDANT_VERIFIED', 'NATIVE_WORKER_CRASH_REAP_VERIFIED supervisor=88 descendant_exit=', 'NATIVE_WORKER_CRASH_RESTART_BLOCKED_AND_PRESERVED', 'NATIVE_WORKER_PROCESS_CAP_ENFORCED cap=2 error=1816', 'NATIVE_WORKER_MEMORY_CAP_ENFORCED limit=134217728 requested=135266304 error=', 'NATIVE_WORKER_UNATTENDED_DEADLINE_VERIFIED', 'NATIVE_WORKER_INVALID_DEADLINE_REJECTED', 'NATIVE_WORKER_SETTLEMENT_RESTART_VERIFIED point=1', 'NATIVE_WORKER_SETTLEMENT_RESTART_VERIFIED point=2', 'NATIVE_WORKER_MISMATCHED_RECEIPT_REJECTED'):
         if marker not in result:
             raise SystemExit('Missing native worker evidence; preserve log')
     with log.open('a', encoding='utf-8') as out:
-        out.write('NATIVE_STORE_TESTS_PASSED 111/111\n')
-    print('NATIVE_STORE_TESTS_PASSED 111/111')
+        out.write('NATIVE_STORE_TESTS_PASSED 113/113\n')
+    print('NATIVE_STORE_TESTS_PASSED 113/113')
 
 
 if __name__ == '__main__':

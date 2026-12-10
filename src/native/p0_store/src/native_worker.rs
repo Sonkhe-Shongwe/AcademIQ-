@@ -7,6 +7,8 @@ use std::{ffi::c_void, mem::{size_of,zeroed}, os::windows::{ffi::OsStrExt,io::{A
 
 type Ptr=*mut c_void;
 const MARKER:&str="worker-unsettled.rec";
+const REAPED:&str="worker-reaped.rec";
+const MARKER_PREFIX:&[u8]=b"synthetic-worker-v2:";
 const MEMORY:usize=128*1024*1024;
 const RESERVE:u64=500_000_000;
 const MAX_PROCESSES:u32=2;
@@ -53,6 +55,25 @@ unsafe extern "system" {
     #[cfg(test)] #[link_name="GetLastError"] fn worker_last_error()->u32;
     #[cfg(test)] #[link_name="VirtualAlloc"] fn worker_alloc(address:Ptr,size:usize,kind:u32,protect:u32)->Ptr;
     #[cfg(test)] #[link_name="VirtualFree"] fn worker_free(address:Ptr,size:usize,kind:u32)->i32;
+}
+#[link(name="bcrypt")]
+unsafe extern "system" {
+    fn BCryptGenRandom(algorithm:Ptr,buffer:*mut u8,len:u32,flags:u32)->i32;
+}
+fn new_marker()->StoreResult<Vec<u8>> {
+    let mut nonce=[0u8;16];
+    // System-preferred Windows CSPRNG; no additional package or external service.
+    if unsafe{BCryptGenRandom(null_mut(),nonce.as_mut_ptr(),16,2)}!=0 {
+        return guard("WORKER_NONCE");
+    }
+    let mut bytes=MARKER_PREFIX.to_vec();
+    for b in nonce {bytes.extend(format!("{b:02x}").bytes());}
+    bytes.push(b'\n');
+    Ok(bytes)
+}
+fn valid_marker(bytes:&[u8])->bool {
+    bytes.strip_prefix(MARKER_PREFIX).and_then(|v|v.strip_suffix(b"\n"))
+        .is_some_and(|v|v.len()==32&&v.iter().all(|b|b.is_ascii_digit()||(b'a'..=b'f').contains(b)))
 }
 fn owned(h:Ptr)->StoreResult<OwnedHandle> {
     if h.is_null()||h as isize == -1 {return guard("WORKER_HANDLE");}
@@ -163,8 +184,37 @@ impl Job {
 
 pub(super) fn ensure_idle(root:&PrivateRoot)->StoreResult<()> {
     let _scope=OwnerScope::enter()?;
-    if read_optional(root,MARKER,64)?.is_some(){return guard("WORKER_RECONCILE_REQUIRED");}
+    if read_optional(root,MARKER,64)?.is_some()||read_optional(root,REAPED,64)?.is_some(){
+        return guard("WORKER_RECONCILE_REQUIRED");
+    }
     Ok(())
+}
+// Called only with the exclusive selection journal lease already held,
+// or the current worker permit retaining that lease. No PID/job-name guess.
+// A new launch cannot occur while either record remains. The exact nonce
+// ties a durable reaping receipt to the single admitted operation.
+pub(super) fn reconcile_reaped(root:&PrivateRoot,_lease:&SelectionJournal<'_>)->StoreResult<()> {
+    settle_reaped(root)
+}
+fn settle_reaped(root:&PrivateRoot)->StoreResult<()> {
+    let _scope=OwnerScope::enter()?;
+    let marker=read_optional(root,MARKER,64)?;
+    let proof=read_optional(root,REAPED,64)?;
+    match (marker,proof){
+        (None,None)=>Ok(()),
+        (Some(_),None)=>guard("WORKER_RECONCILE_REQUIRED"),
+        (Some(m),Some(p)) if valid_marker(&m)&&m==p=>{
+            io(fs::remove_file(root.path.join(MARKER)))?;
+            io(fs::remove_file(root.path.join(REAPED)))?;
+            ensure_idle(root)
+        }
+        (None,Some(p)) if valid_marker(&p)=>{
+            // Interrupted after marker removal, before receipt removal.
+            io(fs::remove_file(root.path.join(REAPED)))?;
+            ensure_idle(root)
+        }
+        _=>guard("WORKER_RECEIPT_MISMATCH"),
+    }
 }
 #[derive(Debug,PartialEq,Eq)]
 pub(super) enum Outcome {Exited(u32),Cancelled,TimedOut}
@@ -196,7 +246,7 @@ impl Watchdog {
 }
 pub(super) struct Worker {
     job:std::sync::Arc<Job>,root:PrivateRoot,permit:Option<WorkPermit>,
-    watchdog:Option<Watchdog>,watchdog_failed:bool,
+    watchdog:Option<Watchdog>,watchdog_failed:bool,marker:Vec<u8>,
 }
 impl Worker {
     fn finish_watchdog(&mut self)->StoreResult<bool>{
@@ -205,15 +255,23 @@ impl Worker {
             match w.finish(){Ok(timed_out)=>Ok(timed_out),Err(e)=>{self.watchdog_failed=true;Err(e)}}
         }else{Ok(false)}
     }
-    fn clear(&mut self)->StoreResult<()> {
-        if self.watchdog.is_some()||self.watchdog_failed{return guard("WORKER_WATCHDOG_UNSETTLED");}
-        if self.job.quiescent()?.is_none(){return guard("WORKER_STILL_ACTIVE");}
-        {
-            let _scope=OwnerScope::enter()?;
-            if required(&self.root,MARKER,64)?!=b"synthetic-worker-v1\n" {return guard("WORKER_MARKER");}
-            io(fs::remove_file(self.root.path.join(MARKER)))?;
+    fn record_reaped(&self)->StoreResult<()> {
+        if self.permit.is_none()||self.watchdog.is_some()||self.watchdog_failed{
+            return guard("WORKER_WATCHDOG_UNSETTLED");
         }
-        ensure_idle(&self.root)?;
+        if self.job.quiescent()?.is_none(){return guard("WORKER_STILL_ACTIVE");}
+        let _scope=OwnerScope::enter()?;
+        if !valid_marker(&self.marker)||required(&self.root,MARKER,64)?!=self.marker {
+            return guard("WORKER_MARKER");
+        }
+        // Exclusive creation and sync_all via guarded custody helper.
+        write_new(&self.root,REAPED,&self.marker)?;
+        if required(&self.root,REAPED,64)?!=self.marker{return guard("WORKER_RECEIPT_MISMATCH");}
+        Ok(())
+    }
+    fn clear(&mut self)->StoreResult<()> {
+        self.record_reaped()?;
+        settle_reaped(&self.root)?;
         self.permit.take();
         Ok(())
     }
@@ -270,15 +328,16 @@ fn launch_with_deadline(controller:&ActiveController<'_>,epoch:u32,fixture:Fixtu
         Fixture::Exit=>"payload_exit", Fixture::Tree=>"payload_tree", Fixture::Sleep=>"payload_sleep",
         Fixture::Cap=>"payload_cap", Fixture::Memory=>"payload_memory",
     });
+    let marker=new_marker()?;
     {
         let _scope=OwnerScope::enter()?;
-        write_new(&root,MARKER,b"synthetic-worker-v1\n")?;
+        write_new(&root,MARKER,&marker)?;
     }
     // Marker precedes launch. Any uncertain failure remains blocked.
     let expires=Instant::now()+deadline;
     let job=std::sync::Arc::new(Job::launch(&exe,&case)?);
     let watchdog=Watchdog::start(job.clone(),expires)?;
-    Ok(Worker{job,root,permit:Some(permit),watchdog:Some(watchdog),watchdog_failed:false})
+    Ok(Worker{job,root,permit:Some(permit),watchdog:Some(watchdog),watchdog_failed:false,marker})
 }
 
 #[cfg(test)]
@@ -679,7 +738,9 @@ mod tests {
         drop(descendant);
         println!("NATIVE_WORKER_CRASH_REAP_VERIFIED supervisor=88 descendant_exit={code}");
         let marker=r.path.join("activation").join(MARKER);
-        assert_eq!(fs::read(&marker).unwrap(),b"synthetic-worker-v1\n");
+        let before=fs::read(&marker).unwrap();
+        assert!(valid_marker(&before));
+        assert!(!r.path.join("activation").join(REAPED).exists());
         assert!(matches!(ActiveController::open(&r,false),Err(StoreError::Guard("WORKER_RECONCILE_REQUIRED"))));
         // Test-only logical data check while holding the guarded journal lease.
         // No production recovery bypass, marker clearing or replay is allowed.
@@ -691,8 +752,78 @@ mod tests {
         assert_eq!(validate_generation(&r,"one").unwrap(),a);
         assert_eq!(validate_generation(&r,"two").unwrap(),b);
         assert!(!r.path.join("activation").join("active-two").exists());
-        assert_eq!(fs::read(&marker).unwrap(),b"synthetic-worker-v1\n");
+        assert_eq!(fs::read(&marker).unwrap(),before);
         println!("NATIVE_WORKER_CRASH_RESTART_BLOCKED_AND_PRESERVED");
+    }
+    #[test] fn abrupt_settlement_restarts_from_exact_receipt(){
+        const ENV:&str="ACADEMIQ_WORKER_SETTLEMENT_CHILD";
+        if let Ok(point)=std::env::var(ENV){
+            let r=PrivateRoot::open(&crash_path(&format!("activation-root-worker-settle-{point}"))).unwrap();
+            let c=ActiveController::open(&r,false).unwrap();
+            let mut w=launch(&c,1,Fixture::Sleep).unwrap();
+            w.finish_watchdog().unwrap();
+            assert_eq!(w.job.stop().unwrap(),CANCEL_CODE);
+            assert_eq!(w.job.active().unwrap(),0);
+            assert!(job_pids(&w.job).is_empty());
+            w.record_reaped().unwrap();
+            if point=="2" {
+                let _scope=OwnerScope::enter().unwrap();
+                io(fs::remove_file(w.root.path.join(MARKER))).unwrap();
+            }
+            // Actual exit without Rust Drop, after the durable receipt.
+            std::process::exit(if point=="1"{101}else{102});
+        }
+        for point in ["1","2"] {
+            let (r,a,b)=setup(&format!("worker-settle-{point}"));
+            let one={let (mut c,one)=first(&r,&a);
+                c.rename(1,"edit",2,"Settlement preserved edit",3).unwrap();
+                c.close().unwrap();one};
+            let log=fs::OpenOptions::new().write(true).create_new(true)
+                .open(crash_path(&format!("worker-settlement-{point}.log"))).unwrap();
+            let err=log.try_clone().unwrap();
+            let mut child=SupervisorChild(std::process::Command::new(std::env::current_exe().unwrap())
+                .args(["--exact",&format!("{}::abrupt_settlement_restarts_from_exact_receipt",module_path!().split_once("::").unwrap().1),"--nocapture"])
+                .env(ENV,point).stdin(std::process::Stdio::null())
+                .stdout(std::process::Stdio::from(log)).stderr(std::process::Stdio::from(err)).spawn().unwrap());
+            let start=Instant::now();
+            let code=loop{
+                if let Some(status)=child.0.try_wait().unwrap(){break status.code();}
+                assert!(start.elapsed()<Duration::from_secs(15),"settlement child deadline");
+                std::thread::sleep(POLL);
+            };
+            assert_eq!(code,Some(if point=="1"{101}else{102}));
+            let root=r.path.join("activation");
+            let proof=fs::read(root.join(REAPED)).unwrap();
+            assert!(valid_marker(&proof));
+            if point=="1"{assert_eq!(fs::read(root.join(MARKER)).unwrap(),proof);}
+            else{assert!(!root.join(MARKER).exists());}
+            let mut c=ActiveController::open(&r,false).unwrap();
+            assert_eq!(c.current().unwrap(),Some(one.clone()));
+            assert_eq!(c.workspace(1).unwrap(),("Settlement preserved edit".to_owned(),3));
+            ensure_idle(&c.root).unwrap();
+            assert_eq!(validate_generation(&r,"one").unwrap(),a);
+            assert_eq!(validate_generation(&r,"two").unwrap(),b);
+            let mut next=launch(&c,1,Fixture::Exit).unwrap();
+            assert_ne!(next.marker,proof);
+            assert_eq!(next.wait(Duration::from_secs(5)).unwrap(),Outcome::Exited(82));
+            assert_eq!(c.activate("two",Some(&one),&b,true).unwrap().epoch,2);
+            c.close().unwrap();
+            println!("NATIVE_WORKER_SETTLEMENT_RESTART_VERIFIED point={point}");
+        }
+    }
+    #[test] fn mismatched_reaping_receipt_blocks_restart(){
+        let (r,a,_)=setup("worker-receipt-mismatch");
+        let (c,_)=first(&r,&a);
+        let marker=new_marker().unwrap();
+        let mut stale=marker.clone();
+        let i=MARKER_PREFIX.len();stale[i]=if stale[i]==b'a'{b'b'}else{b'a'};
+        {let _scope=OwnerScope::enter().unwrap();write_new(&c.root,MARKER,&marker).unwrap();
+            write_new(&c.root,REAPED,&stale).unwrap();}
+        drop(c);
+        assert!(matches!(ActiveController::open(&r,false),Err(StoreError::Guard("WORKER_RECEIPT_MISMATCH"))));
+        assert_eq!(fs::read(r.path.join("activation").join(MARKER)).unwrap(),marker);
+        assert_eq!(fs::read(r.path.join("activation").join(REAPED)).unwrap(),stale);
+        println!("NATIVE_WORKER_MISMATCHED_RECEIPT_REJECTED");
     }
     #[test] fn uncertain_restart_blocks_without_guess(){
         let (r,a,b)=setup("worker-marker");let (mut c,one)=first(&r,&a);

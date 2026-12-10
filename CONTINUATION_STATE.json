@@ -999,6 +999,11 @@
       "path": "docs/evidence/2026-12-10-EV-0085-worker-limits-pass-deadline.md",
       "purpose": "EV-0085 fixture 020 109/109 and matched source hashes; unattended deadline prepared",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0086-worker-deadline-pass-settlement.md",
+      "purpose": "EV-0086 fixture 021 111/111 and matched source pins; settlement recovery prepared",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1007,9 +1012,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0085: fixture 020 passed 109/109, six child-only ignored, 14/14 hashes matched (13 unchanged from verified fixture 019; changed worker independently hashed), 14 worker markers and final marker. Build 2.59s, run 15.13s; cap denial 1816, oversized commit denial 1455. AQ-P0-WORKER-007 prepared unattended watchdog and two tests; expect 111 passes, six ignored; target unexecuted. P0 7/9 (77.8%), M08 partial; no formal credit. Portable 206/206, desktop 2/2, selected dependencies 252/252 retained; formal 0/33.",
+    "evidenceSummary": "EV-0086: fixture 021 passed 111/111, six child-only ignored, 14/14 source hashes matched pinned expectations; changed worker independently hashed, 13 unchanged. All 16 required worker markers and final marker; build 3.87s, run 18.44s, unattended 2026ms exit 81, invalid deadline rejected. AQ-P0-WORKER-008 prepared nonce-bound reaped receipt recovery and two tests; expect 113 passes, six ignored; target unexecuted. P0 7/9 (77.8%), M08 partial, no formal credit. Portable 206/206, desktop 2/2, selected dependencies 252/252 retained; formal 0/33.",
     "unexecutedChecks": [
-      "AQ-P0-WORKER-007: unattended deadline and invalid deadline tests, 111-test batch; safe restart reconciliation and integrated target remain",
+      "AQ-P0-WORKER-008: durable reaping receipt settlement/restart and mismatch tests, 113-test batch; pre-proof crash reconciliation and integrated target remain",
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1085,7 +1090,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "eec4d0c6d67a84c1ef185c048c3638333c2d0eaf",
+      "remoteHeadSha": "2dcc5442a4be28859d176799f7c8c47899ce690e",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1094,7 +1099,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0085 AQ-P0-WORKER-006 RECONCILED 109/109, 14/14 hashes, fixture 020. AQ-P0-WORKER-007 PREPARED watchdog and two tests. Guard primary clean main and exact HEAD, fast-forward only, validator and tracked offline runner. Expect 111 passed zero failed six ignored, 14 hashes, all 14 prior worker markers and two new deadline markers, final 111/111. Preserve numbered fixture/log including child log; diagnose first failure. Safe restart reconciliation remains fail-closed; no automatic marker clearing or arbitrary launch-crash recovery claim. M09 remains. P0 7/9 formal 0/33; ADR-026 R0 restrictions unchanged; no P1 deferral/A7. Local unpublished work unknown.",
+  "nextAuthorizedAction": "EV-0086 AQ-P0-WORKER-007 RECONCILED 111/111, 14/14 hashes, fixture 021. AQ-P0-WORKER-008 PREPARED nonce-bound settlement recovery and two tests. Guard primary clean main and exact HEAD, fast-forward only, validator and tracked offline runner. Expect 113 passed zero failed six ignored, 14 hashes, 16 prior required worker markers and three new markers, final 113/113. Preserve numbered fixture/main and crash/settlement child logs; diagnose first failure. Pre-proof crash remains fail-closed; no arbitrary launch-crash or power-loss claim. M09 remains. P0 7/9 formal 0/33; ADR-026 R0 restrictions unchanged; no P1 deferral/A7. Local unpublished work unknown.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1411,6 +1416,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0085-worker-limits-pass-deadline.md",
       "role": "EV-0085 reconciled actual cap tests; watchdog prepared, no formal acceptance"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0086-worker-deadline-pass-settlement.md",
+      "role": "EV-0086 reconciled watchdog; nonce-bound durable reaping receipt recovery prepared, no formal acceptance"
     }
   ],
   "existingGovernance": {
@@ -1441,6 +1450,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "6d6f9693c4340e29f4ef430fc626be6e2e3167042925d4b6a7d345bf7dce8a81"
+    "canonicalSha256": "fc308d05fb98f13d99c08cd22b2d26cdee084d0a040f8efc2ba7a03bd481e262"
   }
 }

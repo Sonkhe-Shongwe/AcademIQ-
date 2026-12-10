@@ -261,3 +261,7 @@ EV-0084: fixture 019 passed 107/107, four child-only ignored, 14/14 source hashe
 ## 2026-12-10 | EV-0085 limit pass and unattended deadline
 
 EV-0085: fixture 020 passed 109/109, six child-only ignored, 14/14 hashes matched (13 unchanged from verified fixture 019; changed worker independently hashed), 14 worker markers and final marker. Build 2.59s, run 15.13s; cap denial 1816, oversized commit denial 1455. AQ-P0-WORKER-007 prepared unattended watchdog and two tests; expect 111 passes, six ignored; target unexecuted. P0 7/9 (77.8%), M08 partial; no formal credit.
+
+## 2026-12-10 | EV-0086 deadline pass and settlement recovery
+
+EV-0086: fixture 021 passed 111/111, six child-only ignored, 14/14 source hashes matched pinned expectations; changed worker independently hashed, 13 unchanged. All 16 required worker markers and final marker; build 3.87s, run 18.44s, unattended 2026ms exit 81, invalid deadline rejected. AQ-P0-WORKER-008 prepared nonce-bound reaped receipt recovery and two tests; expect 113 passes, six ignored; target unexecuted. P0 7/9 (77.8%), M08 partial, no formal credit.

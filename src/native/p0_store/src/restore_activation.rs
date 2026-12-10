@@ -102,6 +102,7 @@ impl<'a> ActiveController<'a> {
             let rows=journal.history()?;
             (root,backups,rows)
         };
+        native_worker::reconcile_reaped(&root,&journal)?;
         native_worker::ensure_idle(&root)?;
         let selected=journal.current()?;
         let active=match rows.last(){Some(r)=>Some(open_active(&root,r)?),None=>None};
