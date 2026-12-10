@@ -238,7 +238,10 @@ fn payload_exit() {std::process::exit(82);}
 fn payload_sleep(){std::thread::sleep(Duration::from_secs(10));}
 #[cfg(test)]
 fn ready_path()->PathBuf {
-    PathBuf::from(std::env::var_os("ACADEMIQ_FIXTURE_ROOT").expect("tracked runner")).join("worker-tree-ready.rec")
+    let name=if std::env::var_os("ACADEMIQ_WORKER_CRASH_CHILD").is_some() {
+        "worker-crash-tree-ready.rec"
+    }else{"worker-tree-ready.rec"};
+    PathBuf::from(std::env::var_os("ACADEMIQ_FIXTURE_ROOT").expect("tracked runner")).join(name)
 }
 #[cfg(test)]
 #[test]
@@ -250,6 +253,10 @@ fn payload_descendant(){
     ready.sync_all().unwrap();
     drop(ready);
     // Bounded even if the test harness itself fails. No user work or files.
+    if std::env::var_os("ACADEMIQ_WORKER_CRASH_CHILD").is_some() {
+        std::thread::sleep(Duration::from_secs(30));
+        std::process::exit(90); // distinguish natural completion from job close
+    }
     std::thread::sleep(Duration::from_secs(15));
 }
 #[cfg(test)]
@@ -397,6 +404,110 @@ mod tests {
         ensure_idle(&c.root).unwrap();
         assert_eq!(c.activate("two",Some(&one),&b,true).unwrap().epoch,2);c.close().unwrap();
         println!("NATIVE_WORKER_DROP_VERIFIED");
+    }
+    // Parent only kills its own explicitly spawned synthetic supervisor using
+    // the creation handle. The observed worker is never terminated by PID.
+    struct SupervisorChild(std::process::Child);
+    impl Drop for SupervisorChild {
+        fn drop(&mut self) {
+            if matches!(self.0.try_wait(),Ok(None)) {
+                let _=self.0.kill();
+                let _=self.0.wait();
+            }
+        }
+    }
+    fn crash_path(name:&str)->PathBuf {
+        PathBuf::from(std::env::var_os("ACADEMIQ_FIXTURE_ROOT").expect("tracked runner")).join(name)
+    }
+    #[test] fn abrupt_supervisor_death_blocks_restart(){
+        let ready=crash_path("worker-crash-supervisor-ready.rec");
+        if std::env::var_os("ACADEMIQ_WORKER_CRASH_CHILD").is_some() {
+            let r=PrivateRoot::open(&crash_path("activation-root-worker-crash")).unwrap();
+            let c=ActiveController::open(&r,false).unwrap();
+            let mut w=launch(&c,1,Fixture::Tree).unwrap();
+            let start=Instant::now();
+            while w.job.root_exit().unwrap().is_none() {
+                assert!(start.elapsed()<Duration::from_secs(5));std::thread::sleep(POLL);
+            }
+            assert_eq!(w.job.root_exit().unwrap(),Some(83));
+            let pid:u32=fs::read_to_string(ready_path()).unwrap().parse().unwrap();
+            let h=owned(unsafe{OpenProcess(0x00101000,0,pid)}).unwrap();
+            let mut member=0;
+            assert_ne!(unsafe{IsProcessInJob(h.as_raw_handle(),w.job.job.as_raw_handle(),&mut member)},0);
+            assert_ne!(member,0);
+            assert_eq!(unsafe{WaitForSingleObject(h.as_raw_handle(),0)},258);
+            assert_eq!(w.job.accounting().unwrap().total,2);
+            assert!(job_pids(&w.job).contains(&(pid as usize)));
+            // Release this observer handle, but retain the unique job handle.
+            drop(h);
+            {
+                use std::io::Write as _;
+                let mut f=fs::OpenOptions::new().write(true).create_new(true).open(&ready).unwrap();
+                write!(f,"{pid}").unwrap();f.sync_all().unwrap();
+            }
+            // Parent terminates us during this interval. Fallback is bounded
+            // and has a different code; never mistake a graceful exit for crash.
+            std::thread::sleep(Duration::from_secs(25));
+            w.cancel().unwrap();
+            c.close().unwrap();
+            std::process::exit(89);
+        }
+        let (r,a,b)=setup("worker-crash");
+        let one={
+            let (mut c,one)=first(&r,&a);
+            c.rename(1,"edit",2,"Crash preserved live edit",3).unwrap();
+            c.close().unwrap();one
+        };
+        let log=fs::OpenOptions::new().write(true).create_new(true).open(crash_path("worker-crash-supervisor.log")).unwrap();
+        let err=log.try_clone().unwrap();
+        let mut child=SupervisorChild(std::process::Command::new(std::env::current_exe().unwrap())
+            .args(["--exact",&format!("{}::abrupt_supervisor_death_blocks_restart",module_path!().split_once("::").unwrap().1),"--nocapture"])
+            .env("ACADEMIQ_WORKER_CRASH_CHILD","1")
+            .stdin(std::process::Stdio::null()).stdout(std::process::Stdio::from(log)).stderr(std::process::Stdio::from(err)).spawn().unwrap());
+        let start=Instant::now();
+        let pid:u32=loop {
+            assert!(child.0.try_wait().unwrap().is_none(),"supervisor exited before readiness; inspect child log");
+            if let Ok(s)=fs::read_to_string(&ready) {
+                if let Ok(pid)=s.parse::<u32>() {
+                    // Compare against the independently completed worker record.
+                    if fs::read_to_string(crash_path("worker-crash-tree-ready.rec")).is_ok_and(|v|v==s) {break pid;}
+                }
+            }
+            assert!(start.elapsed()<Duration::from_secs(15),"supervisor readiness deadline; inspect child log");
+            std::thread::sleep(POLL);
+        };
+        assert_ne!(pid,0);assert_ne!(pid,child.0.id());
+        let descendant=owned(unsafe{OpenProcess(0x00101000,0,pid)}).unwrap();
+        assert_eq!(unsafe{WaitForSingleObject(descendant.as_raw_handle(),0)},258);
+        assert!(child.0.try_wait().unwrap().is_none());
+        println!("NATIVE_WORKER_CRASH_LIVE_DESCENDANT_VERIFIED");
+        // Abrupt Windows termination bypasses Rust Drop. Only the creation
+        // handle of this exact synthetic supervisor may be terminated.
+        assert_ne!(unsafe{TerminateProcess(child.0.as_raw_handle(),88)},0);
+        assert_eq!(unsafe{WaitForSingleObject(child.0.as_raw_handle(),5000)},0);
+        assert_eq!(child.0.wait().unwrap().code(),Some(88));
+        assert_eq!(unsafe{WaitForSingleObject(descendant.as_raw_handle(),5000)},0,"descendant not terminated after supervisor death");
+        // Kill-on-close exit code is OS-defined; do not assume CANCEL_CODE.
+        let mut code=0;
+        assert_ne!(unsafe{GetExitCodeProcess(descendant.as_raw_handle(),&mut code)},0);
+        assert_ne!(code,90,"descendant completed naturally rather than job close");
+        drop(descendant);
+        println!("NATIVE_WORKER_CRASH_REAP_VERIFIED supervisor=88 descendant_exit={code}");
+        let marker=r.path.join("activation").join(MARKER);
+        assert_eq!(fs::read(&marker).unwrap(),b"synthetic-worker-v1\n");
+        assert!(matches!(ActiveController::open(&r,false),Err(StoreError::Guard("WORKER_RECONCILE_REQUIRED"))));
+        // Test-only logical data check while holding the guarded journal lease.
+        // No production recovery bypass, marker clearing or replay is allowed.
+        let journal=SelectionJournal::open(&r,false).unwrap();
+        assert_eq!(journal.current().unwrap(),Some(one));
+        let active=PrivateStore::open_existing(&r.path.join("activation").join("active-one")).unwrap();
+        assert_eq!(active.db.query_row("SELECT name FROM workspace",[],|row|row.get::<_,String>(0)).unwrap(),"Crash preserved live edit");
+        active.close().unwrap();drop(journal);
+        assert_eq!(validate_generation(&r,"one").unwrap(),a);
+        assert_eq!(validate_generation(&r,"two").unwrap(),b);
+        assert!(!r.path.join("activation").join("active-two").exists());
+        assert_eq!(fs::read(&marker).unwrap(),b"synthetic-worker-v1\n");
+        println!("NATIVE_WORKER_CRASH_RESTART_BLOCKED_AND_PRESERVED");
     }
     #[test] fn uncertain_restart_blocks_without_guess(){
         let (r,a,b)=setup("worker-marker");let (mut c,one)=first(&r,&a);

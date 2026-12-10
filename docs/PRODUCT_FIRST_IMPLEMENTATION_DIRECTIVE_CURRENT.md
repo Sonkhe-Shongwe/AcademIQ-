@@ -13,3 +13,5 @@ Owner direction EV-0077 (2026-12-10): preserve the existing engineering strategy
 Owner direction EV-0078 (2026-12-10): explicit resumption received; prior discussion/audit pause lifted. Continue existing ADR-026 P0 scope and closure-first order, no additional authority or acceptance change.
 
 Owner direction EV-0081 (2026-12-10): following diagnostic pause and independent console-host reproduction, owner approved narrow detached-process/readback correction and target verification only. Retry discipline and all existing acceptance/authority unchanged.
+
+Owner direction EV-0083 (2026-12-10): continue M08 following verified EV-0082. Existing ADR-026 synthetic P0 authority, retry discipline and acceptance restrictions unchanged.

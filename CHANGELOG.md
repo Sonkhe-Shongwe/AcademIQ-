@@ -249,3 +249,7 @@ EV-0081: third 105/106 partial result preserved. Independent D5 confirms console
 ## 2026-12-10 | EV-0082 detached worker pass
 
 EV-0082: fixture 018 exact corrected revision, 106/106, four child-only ignored, 14/14 hashes matched, nine worker markers and final marker. Build 4.31s, run 23.16s; total 2 active 1, exact descendant exit 81 and zero/empty drain before activation. M07 earned at synthetic scope; M08 partial; 7/9 implemented/verified (77.8%), +11.1 pp. Formal acceptance unchanged.
+
+## 2026-12-10 | EV-0083 real supervisor-death proof
+
+EV-0083: owner continued M08; real abrupt-supervisor-death and fail-closed restart/preservation test prepared, unexecuted. Expected 107 passes, four child-only ignored, 14 hashes and three new crash markers. Prior 106/106 retained; P0 7/9 (77.8%), M08 partial, no new credit.
