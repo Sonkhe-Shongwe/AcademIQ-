@@ -1024,6 +1024,11 @@
       "path": "docs/evidence/2026-12-10-EV-0090-worker-final-batch-partial-failure.md",
       "purpose": "EV-0090 fixture 025 114/116 failed; exact diagnostic evidence and read-only handoff",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0091-worker-memory-diagnosis.md",
+      "purpose": "EV-0091 both fixture 025 admission denials diagnosed; controlled unchanged-source rerun prepared",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1032,9 +1037,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0090: AQ-P0-WORKER-011 standard fixture 025 RECONCILED FAILED, 114/116 passed, two failed, seven ignored, build 7.51s, run 29.66s. 14/14 source hashes matched (worker independently hashed, other 13 unchanged from 024). Synthetic reset policy and actual supervisor-death witness passed. Prelaunch recovery reached fresh launch denied WORKER_MEMORY_LIMIT; settlement point 1 passed, point 2 exit 101 vs 102, child cause unknown. Last full pass 024 115/115. Preserve 025; obtain worker-settlement-2.log and current memory snapshot. No blind retry or reboot. 8/9 bounded source implemented provisionally, 7/9 verified; M08 verification blocked, formal 0/33.",
+    "evidenceSummary": "EV-0091: owner screenshot of fixture 025 settlement-point-2 child log confirms WORKER_MEMORY_LIMIT at native_worker.rs:942:51. Both failures are admission denials; exit 101 was a test panic. Current CIM available physical memory 2394.98 MB vs 634.22 MB required; not historical telemetry or future guarantee. No native or runner changes, no weakened guard. AQ-P0-WORKER-012 PREPARED one fresh controlled 116-test regression after memory preflight, preserving 025. Real restart separately authorized only after full pass. 8/9 implemented provisional, 7/9 verified; formal 0/33.",
     "unexecutedChecks": [
-      "M08: inspect fixture 025 settlement point 2 child log, diagnose admission and child exit; new full regression and separately authorized real restart proof pending",
+      "AQ-P0-WORKER-012: fresh controlled unchanged-source 116-test full regression, then separately authorized actual restart proof and M08 adjudication",
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1110,7 +1115,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "13d0a3c95ea37135d18ccbf4d6ef93b96bbe7115",
+      "remoteHeadSha": "9c170b4fa38052b5dbd6e4e96aee3db3e8930a19",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1119,7 +1124,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0090 AQ-P0-WORKER-011 standard fixture 025 RECONCILED FAILED 114/116, 14/14 hashes. Diagnostic hold: obtain existing worker-settlement-2.log and current memory snapshot via read-only handoff, no blind retry until cause reconciled. Fresh launch denied WORKER_MEMORY_LIMIT after prelaunch point 1 recovery; settlement point 2 exit 101 vs 102 unknown. New reset policy passed synthetic-only. Keep 025, no reboot or post-restart against failed fixture. Then causal correction or controlled fresh full suite, separately authorized real restart proof only after full pass. 8/9 bounded source implemented provisional, 7/9 verified; M09 outstanding, formal 0/33, ADR-026 R0 restrictions unchanged. Local unpublished work unknown.",
+  "nextAuthorizedAction": "EV-0091 both fixture 025 failures confirmed WORKER_MEMORY_LIMIT from parent log and child screenshot. AQ-P0-WORKER-012 PREPARED one fresh unchanged-source regression at exact clean main with memory preflight (634217728 bytes minimum; current screenshot 2394.98 MB). No weakening or system changes. Preserve failed 025; expect 116 passed zero failed seven ignored, 14 hashes, 26 markers, exact test executable digest and final 116/116. Stop and diagnose on any failure. No real restart until full pass and separate owner authority; same tested HEAD and actual successful fixture required. M08 8/9 implemented provisional, 7/9 verified; M09 remains, formal 0/33, ADR-026 R0 restrictions unchanged. Local unpublished work unknown.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1456,6 +1461,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0090-worker-final-batch-partial-failure.md",
       "role": "EV-0090 standard worker batch reconciled failed, child diagnostic evidence required"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0091-worker-memory-diagnosis.md",
+      "role": "EV-0091 child log screenshot resolved diagnostic hold; memory guard preserved"
     }
   ],
   "existingGovernance": {
@@ -1486,6 +1495,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "234e1a944e79b192a27fdd2c42c6e06c1b8e5cdb0f7096fceca3f8aa8080f601"
+    "canonicalSha256": "9742e16f2c25978cb11b8e6ba32d0032211ee2eb9681b8952517ab1f3984e910"
   }
 }

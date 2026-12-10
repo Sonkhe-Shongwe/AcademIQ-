@@ -283,3 +283,7 @@ EV-0089 runner-only pre-execution correction: exact corrected Python compiled an
 ## 2026-12-10 | EV-0090 partial final worker verification
 
 EV-0090: AQ-P0-WORKER-011 standard fixture 025 RECONCILED FAILED, 114/116 passed, two failed, seven ignored, build 7.51s, run 29.66s. 14/14 source hashes matched (worker independently hashed, other 13 unchanged from 024). Synthetic reset policy and actual supervisor-death witness passed. Prelaunch recovery reached fresh launch denied WORKER_MEMORY_LIMIT; settlement point 1 passed, point 2 exit 101 vs 102, child cause unknown. Last full pass 024 115/115. Preserve 025; obtain worker-settlement-2.log and current memory snapshot. No blind retry or reboot. 8/9 bounded source implemented provisionally, 7/9 verified; M08 verification blocked, formal 0/33.
+
+## 2026-12-10 | EV-0091 worker memory diagnosis
+
+EV-0091: owner screenshot of fixture 025 settlement-point-2 child log confirms WORKER_MEMORY_LIMIT at native_worker.rs:942:51. Both failures are admission denials; exit 101 was a test panic. Current CIM available physical memory 2394.98 MB vs 634.22 MB required; not historical telemetry or future guarantee. No native or runner changes, no weakened guard. AQ-P0-WORKER-012 PREPARED one fresh controlled 116-test regression after memory preflight, preserving 025. Real restart separately authorized only after full pass. 8/9 implemented provisional, 7/9 verified; formal 0/33.
