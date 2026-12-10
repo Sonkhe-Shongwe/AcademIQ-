@@ -143,3 +143,5 @@ Isolated bounded allocator, separately written interval/accounting validator and
 ## 2026-12-10 | Phased A6 authorized; first production slice
 
 A5 adopted; P0 portable bounded command boundary and transaction coordinator implemented. 51/51 source assertions. No durable store, native commitment or full acceptance. EV-0037.
+
+ADR-024 readback reconciliation: exact published core and test hashes matched EV-0037; 51/51 rerun identical. Corrected stale current authority descriptions without changing code, grants, criteria or progress.

@@ -2,7 +2,7 @@
   "version": "0.1",
   "status": "adopted_phased_A6",
   "basis": "f6cf4550e0b30e145c3cf799b0588e00017de245",
-  "scope": "A6/A7 delivery checklist proposal only; does not change adopted AC/F/TG denominators or authorize implementation",
+  "scope": "Adopted P-series delivery check baseline within phased A6/A7; no change to AC/F/TG denominators, gate prerequisites, restricted platform or release authority. Conditional P8 disposition pending.",
   "packages": [
     {
       "id": "P0",

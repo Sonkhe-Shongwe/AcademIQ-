@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-2026-12-09. ChatGPT leads delivery. [Native live state](../CONTINUATION_STATE.json) owns routing and authority. Verified synthetic design checkpoint: [3c093c3](https://github.com/Sonkhe-Shongwe/AcademIQ-/commit/3c093c3cd7904f81f8635a12707c1c1c35ed3882). Owner-reported integrated browser suite 44/44; owner design adoption recorded; A5 adopted and phased A6 active. Historical receipts below.
+2026-12-10. ChatGPT leads delivery. [Native live state](../CONTINUATION_STATE.json) owns routing and authority. Verified synthetic design checkpoint: [3c093c3](https://github.com/Sonkhe-Shongwe/AcademIQ-/commit/3c093c3cd7904f81f8635a12707c1c1c35ed3882). Owner-reported integrated browser suite 44/44; owner design adoption recorded; A5 adopted and phased A6 active. Historical receipts below.
 
 | Phase | Status |
 | --- | --- |
@@ -33,7 +33,7 @@ Planning milestones: 5/8 phases accepted or provisionally accepted (A0/A1/A3/A4/
 
 Active preview: [design/prototype-next](../design/prototype-next/README.md). Original Gemini baseline preserved at [design/prototype](../design/prototype/README.md); not an active alternative. No published Claude branch at takeover; user-directed retirement excludes all unpublished Claude work from active development. Owner-local files and branch are outside connector custody. Do not merge or resume them.
 
-[A2 gates](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md#5-runtime-gates-and-validation-handoff), [acceptance register](ACCEPTANCE_CRITERIA.md), [architecture](ARCHITECTURE.md), [EV-0017](evidence/2026-12-09-governance-reconciliation.md). ADR-022 adopted; applicable TG07 evidence remains pending; external runtime optional for connector delivery. No automatic gate closure or change to mandatory AC checks. R0 additional expenditure recorded for this governance batch. Next action: authorized A2/A5 isolated feasibility probes, full catalog/storage, scheduler and corpus expansion; no A6 or routine prototype expansion. No further routine prototype expansion or production advancement.
+[A2 gates](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md#5-runtime-gates-and-validation-handoff), [acceptance register](ACCEPTANCE_CRITERIA.md), [architecture](ARCHITECTURE.md), [EV-0017](evidence/2026-12-09-governance-reconciliation.md). ADR-022 adopted; applicable TG07 evidence remains pending; external runtime optional for connector delivery. No automatic gate closure or change to mandatory AC checks. R0 additional expenditure recorded for this governance batch. Next action: phased A6 P0 durable SQLite adapter and migration/rollback/restart verification after applicable rights preflight. A2 residual experiments remain authorized; no routine prototype expansion, native commitment or release.
 
 **EV-0018:** [Change Review correctness refinement](evidence/2026-12-09-A4-change-review-correctness.md), 10/10 isolated Chromium fixture checks; full candidate browser/visual approval pending. No A/P phase, product, foundation or TG acceptance change.
 

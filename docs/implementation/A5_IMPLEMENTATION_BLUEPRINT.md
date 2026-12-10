@@ -1,6 +1,6 @@
 # A5 | Implementation blueprint (working baseline v0.1)
 
-Status: in progress. Owner accepted A4 and authorized autonomous A5 planning on 2026-12-09. This is not A6 authority. Adopted design source: [3c093c3](https://github.com/Sonkhe-Shongwe/AcademIQ-/commit/3c093c3cd7904f81f8635a12707c1c1c35ed3882), verified owner report 44/44, source 120/120, [EV-0026](../evidence/2026-12-09-A4-corrected-browser-verification.md). No new production tests or runtime gates closed. Original prototype remains historical; do not revive retired alternatives.
+Status: accepted by owner under ADR-024 (2026-12-10); phased portable A6 authorized subject to applicable prerequisites. Historical draft sections below are retained as planning evidence, not live authority. A4 was accepted on 2026-12-09. Adopted design source: [3c093c3](https://github.com/Sonkhe-Shongwe/AcademIQ-/commit/3c093c3cd7904f81f8635a12707c1c1c35ed3882), verified owner report 44/44, source 120/120, [EV-0026](../evidence/2026-12-09-A4-corrected-browser-verification.md). No new production tests or runtime gates closed. Original prototype remains historical; do not revive retired alternatives.
 
 ## 1. Outcomes and architecture boundary
 
@@ -19,7 +19,7 @@ The existing native A5 package stays singular. These four workstreams are docume
 | B3 | Runtime gate decision/experiment plan, supported profiles, thresholds, exact dependency/rights/cost verification plan | Drafted and structurally checked; [plan](A5_FEASIBILITY_AND_RESOURCE_PLAN.md) |
 | B4 | Independent synthetic fixture expectations, test topology, acceptance trace, release/rollback and A6 readiness review | Drafted and structurally checked; [review](A5_READINESS_REVIEW.md) |
 
-Do not turn documents written into earned product progress. B1-B4 drafted 4/4 documentary workstreams, zero formally accepted A5 package credit. Other workstreams require actual completion, review and evidence. A5 closure requires a coherent blueprint, applicable gate disposition and explicit owner review of the baseline; A6 requires separate grant.
+Do not turn documents written into earned product progress. B1-B4 drafted 4/4 documentary workstreams; A5 package accepted by owner under ADR-024 (1/1). Other workstreams require actual completion, review and evidence. A5 closure requires a coherent blueprint, applicable gate disposition and explicit owner review of the baseline; A6 requires separate grant.
 
 ## 3. Proposed P-series matrix
 

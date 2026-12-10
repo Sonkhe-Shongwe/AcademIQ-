@@ -1,5 +1,7 @@
 # A5 | Gate consolidation and production readiness
 
+**Current disposition:** phased portable A6 adopted under ADR-024. Pre-grant recommendation below is historical, residual gate obligations remain live.
+
 Date 2026-12-10. ADR-022/023 controlling. Existing A5 scope only. [EV-0036](../evidence/2026-12-10-A2-A5-governance-rights-readiness.md). No product or formal gate acceptance. No redundant generic hardware inventory.
 
 | Gate | Evidence now | Decisive residual |
