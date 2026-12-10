@@ -82,3 +82,5 @@ EV-0059 / ADR-026: exact portable migration SQL projected into [native Rust stor
 EV-0061: native schema tests 10/10 passed on Windows. Trusted synthetic rename transaction source prepared for 9 new tests; no new dependency, no adopted renderer operation, no full durable recovery claim. Backup-protected v1 upgrade and private file custody remain pending. [Evidence](../evidence/2026-12-10-EV-0061-native-store-tests-and-transactions.md).
 
 EV-0062: native schema and transaction tests 19/19 passed on Windows; synthetic backup-protected migration prepared, nine tests pending. SQL behavior checked separately in DELETE and WAL modes. No full native recovery or renderer acceptance. [Evidence](../evidence/2026-12-10-EV-0062-native-transaction-pass-and-migration.md).
+
+EV-0063: native synthetic backup-protected migrations verified on Windows (nine new tests, 19 regressions). Fixed synthetic desktop integration source prepared; actual GUI persistence, abrupt interruption, ACL, live restore and resource verification pending. [Evidence](../evidence/2026-12-10-EV-0063-native-migration-pass-desktop-integration.md).

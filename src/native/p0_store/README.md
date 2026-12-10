@@ -11,3 +11,5 @@ EV-0060: exact Windows dependency review reconciled. Run tracked `research/probe
 EV-0061: Windows schema tests passed 10/10. Added fixed-scope synthetic transaction module, receipt replay and version CAS, atomic event/receipt, rollback injection and disk reopen tests. Nine new tests pending. Updated runner stages known source transition and creates a numbered fixture inside permanent workspace. No new dependency graph, v1 upgrade, Windows ACL or desktop integration yet.
 
 EV-0062: Windows schema+transaction suite passed 19/19. Added synthetic-only backup-protected v1->v2 upgrade, unique retained snapshot, equality/integrity checks, transactional rollback and competing writer guard. Nine new tests pending; unchanged dependencies. General prepare_schema still refuses v1; actual Windows ACL, production migration and live restore activation remain pending.
+
+EV-0063: full synthetic schema/transaction/migration suite 28/28 passed on Windows. Integrated desktop candidate now consumes this exact store. No production recovery or private-storage acceptance yet.

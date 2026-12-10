@@ -813,6 +813,25 @@
       "scope": "Windows native synthetic transactions, ordinary rollback and disk reopen; 9 new tests, 10 regressions; not full crash/recovery verification",
       "passed": 9,
       "failed": 0
+    },
+    {
+      "ref": "docs/evidence/2026-12-10-EV-0063-native-migration-pass-desktop-integration.md",
+      "caseIds": [
+        "TG05-E02",
+        "TG05-E05"
+      ],
+      "scope": "9 new Windows synthetic backup upgrade tests; ordinary rollback and writer contention, not full crash recovery",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "ref": "docs/evidence/2026-12-10-EV-0063-native-migration-pass-desktop-integration.md",
+      "caseIds": [
+        "TG01-E02"
+      ],
+      "scope": "6 mocked integrated frontend checks, not actual native target",
+      "passed": 6,
+      "failed": 0
     }
   ],
   "ownerDisposition": {

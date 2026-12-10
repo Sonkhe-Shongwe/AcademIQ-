@@ -66,6 +66,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0060 | [Native store dependency review and test readiness](2026-12-10-EV-0060-native-store-review.md) | 20 records / 102 hashes; Rust tests pending |
 | EV-0061 | [First native store tests and transactions](2026-12-10-EV-0061-native-store-tests-and-transactions.md) | 10/10 native schema tests; 9 new tests pending |
 | EV-0062 | [Native transaction pass and backup-protected migration](2026-12-10-EV-0062-native-transaction-pass-and-migration.md) | 19/19 native tests; nine upgrade tests pending |
+| EV-0063 | [Native migration pass and integrated desktop preparation](2026-12-10-EV-0063-native-migration-pass-desktop-integration.md) | 28/28 native tests; 6/6 mocked frontend; integrated Windows run pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

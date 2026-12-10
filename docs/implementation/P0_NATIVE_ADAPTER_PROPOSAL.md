@@ -18,3 +18,5 @@ Owner authorizes phased native P0 source implementation, isolated Windows integr
 References: [portable core](../../src/portable/README.md), [physical/recovery design](A5_DATA_AND_RECOVERY.md), [delivery matrix](A5_DELIVERY_MATRIX.json), [technical gate plan](A5_TECHNICAL_GATE_PLAN.json), [workspace](LOCAL_WORKSPACE_CURRENT.md), [lifetime evidence](../evidence/2026-12-10-EV-0058-native-lifetime-result.md). R0. Exact native SQLite candidate and initial implementation now recorded in EV-0059; further dependencies require exact rights checks.
 
 EV-0059: [native store](../../src/native/p0_store/README.md) prepared, original migration text/hash preserved; 13 SQL-level projection checks and 5 preparation utility checks. Ten Rust tests unexecuted; actual new lock/audit and compile pending.
+
+EV-0063: native store suite 28/28 verified; first fixed synthetic desktop bridge source prepared, six mocked frontend checks. Run combined offline locked build and two-launch persistence journey next. Actual abrupt interruption and native private storage/recovery/worker remain pending.

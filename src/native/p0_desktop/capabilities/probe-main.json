@@ -1,0 +1,11 @@
+{
+  "identifier": "probe-main",
+  "description": "Synthetic integrated probe; fixed status and transaction only",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "allow-probe-status",
+    "allow-probe-database"
+  ]
+}

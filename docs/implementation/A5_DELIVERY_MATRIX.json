@@ -148,6 +148,24 @@
           "scope": "Uploaded Windows native transaction log; 9 new tests plus 10 regressions; backup upgrade unexecuted; not full acceptance",
           "passed": 9,
           "failed": 0
+        },
+        {
+          "ref": "docs/evidence/2026-12-10-EV-0063-native-migration-pass-desktop-integration.md",
+          "checks": [
+            "P0-C02"
+          ],
+          "scope": "Uploaded Windows native migration log; 9 new synthetic upgrade tests plus 19 regressions, not full target acceptance",
+          "passed": 9,
+          "failed": 0
+        },
+        {
+          "ref": "docs/evidence/2026-12-10-EV-0063-native-migration-pass-desktop-integration.md",
+          "checks": [
+            "P0-C01"
+          ],
+          "scope": "6 mocked frontend command-order, denial and error scenarios; not real native IPC",
+          "passed": 6,
+          "failed": 0
         }
       ]
     },
