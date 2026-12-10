@@ -253,3 +253,7 @@ EV-0082: fixture 018 exact corrected revision, 106/106, four child-only ignored,
 ## 2026-12-10 | EV-0083 real supervisor-death proof
 
 EV-0083: owner continued M08; real abrupt-supervisor-death and fail-closed restart/preservation test prepared, unexecuted. Expected 107 passes, four child-only ignored, 14 hashes and three new crash markers. Prior 106/106 retained; P0 7/9 (77.8%), M08 partial, no new credit.
+
+## 2026-12-10 | EV-0084 crash pass and actual limit proof
+
+EV-0084: fixture 019 passed 107/107, four child-only ignored, 14/14 source hashes independently matched, all required markers; supervisor exit 88, descendant exit 0, restart blocked and logical data preserved. Build 4.13s, run 14.23s. AQ-P0-WORKER-006 prepared: two actual process/commit-cap tests, expect 109 passes, six ignored; target unexecuted. P0 7/9 (77.8%), M08 partial; no formal credit.

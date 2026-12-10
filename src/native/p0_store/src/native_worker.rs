@@ -49,6 +49,9 @@ unsafe extern "system" {
     #[cfg(test)] fn OpenProcess(access:u32,inherit:i32,pid:u32)->Ptr;
     #[cfg(test)] fn GetProcessId(process:Ptr)->u32;
     #[cfg(test)] fn TerminateProcess(process:Ptr,code:u32)->i32;
+    #[cfg(test)] #[link_name="GetLastError"] fn worker_last_error()->u32;
+    #[cfg(test)] #[link_name="VirtualAlloc"] fn worker_alloc(address:Ptr,size:usize,kind:u32,protect:u32)->Ptr;
+    #[cfg(test)] #[link_name="VirtualFree"] fn worker_free(address:Ptr,size:usize,kind:u32)->i32;
 }
 fn owned(h:Ptr)->StoreResult<OwnedHandle> {
     if h.is_null()||h as isize == -1 {return guard("WORKER_HANDLE");}
@@ -203,7 +206,7 @@ impl Drop for Worker {
 // The first native slice admits only exact synthetic test payloads. A real
 // worker executable/IPC adapter and restart reconciliation are later work.
 #[cfg(test)]
-pub(super) enum Fixture {Exit,Tree,Sleep}
+pub(super) enum Fixture {Exit,Tree,Sleep,Cap,Memory}
 #[cfg(test)]
 pub(super) fn launch(controller:&ActiveController<'_>,epoch:u32,fixture:Fixture)->StoreResult<Worker> {
     let permit=controller.begin_work(epoch)?;
@@ -213,6 +216,7 @@ pub(super) fn launch(controller:&ActiveController<'_>,epoch:u32,fixture:Fixture)
     let exe=io(std::env::current_exe())?;
     let case=payload_name(match fixture {
         Fixture::Exit=>"payload_exit", Fixture::Tree=>"payload_tree", Fixture::Sleep=>"payload_sleep",
+        Fixture::Cap=>"payload_cap", Fixture::Memory=>"payload_memory",
     });
     {
         let _scope=OwnerScope::enter()?;
@@ -310,6 +314,79 @@ fn payload_tree(){
     std::process::exit(83);
 }
 
+// Exact synthetic test executable only. No inherited handles, shell or
+// breakaway. The first child occupies the second job slot.
+#[cfg(test)]
+fn spawn_cap_child()->Result<OwnedHandle,u32>{
+    let exe=std::env::current_exe().unwrap();
+    let app=wide(&exe).unwrap();
+    let mut cmd=vec![34u16];
+    cmd.extend(exe.as_os_str().encode_wide());
+    cmd.extend(format!("\" --ignored --exact {} --nocapture",payload_name("payload_sleep")).encode_utf16());
+    cmd.push(0);
+    let mut si:Startup=unsafe{zeroed()};
+    si.cb=size_of::<Startup>() as u32;
+    let mut pi:ProcessInfo=unsafe{zeroed()};
+    if unsafe{CreateProcessW(app.as_ptr(),cmd.as_mut_ptr(),null_mut(),null_mut(),0,DETACHED_PROCESS,null_mut(),null(),&mut si,&mut pi)}==0 {
+        return Err(unsafe{worker_last_error()});
+    }
+    let h=owned(pi.process).unwrap();
+    let _thread=owned(pi.thread).unwrap();
+    Ok(h)
+}
+#[cfg(test)]
+#[test]
+#[ignore="subprocess payload only"]
+fn payload_cap(){
+    let first=spawn_cap_child().unwrap();
+    if unsafe{WaitForSingleObject(first.as_raw_handle(),0)}!=258 {
+        abort_fixture_child(&first,92);
+    }
+    match spawn_cap_child(){
+        Ok(second)=>{
+            // Unexpected admission: clean up only our own created child handles.
+            unsafe{
+                let _=TerminateProcess(second.as_raw_handle(),98);
+                let _=WaitForSingleObject(second.as_raw_handle(),2000);
+            }
+            abort_fixture_child(&first,98);
+        }
+        Err(1816)=>{},
+        Err(_)=>abort_fixture_child(&first,92),
+    }
+    if unsafe{WaitForSingleObject(first.as_raw_handle(),0)}!=258 {
+        abort_fixture_child(&first,92);
+    }
+    // Confirm the first child was live and remains alive after denial.
+    // Release it using its exact creation handle before returning success.
+    if unsafe{TerminateProcess(first.as_raw_handle(),81)}==0 ||
+        unsafe{WaitForSingleObject(first.as_raw_handle(),2000)}!=0 {
+        abort_fixture_child(&first,92);
+    }
+    std::process::exit(91);
+}
+#[cfg(test)]
+#[test]
+#[ignore="subprocess payload only"]
+fn payload_memory(){
+    // Commit a small positive control; then request more committed memory
+    // than the entire job limit. Do not touch or fill the large allocation.
+    const COMMIT_RESERVE:u32=0x3000;
+    const PAGE_READWRITE:u32=4;
+    const RELEASE:u32=0x8000;
+    let small=unsafe{worker_alloc(null_mut(),1024*1024,COMMIT_RESERVE,PAGE_READWRITE)};
+    if small.is_null() || unsafe{worker_free(small,0,RELEASE)}==0 {
+        std::process::exit(92);
+    }
+    let large=unsafe{worker_alloc(null_mut(),MEMORY+1024*1024,COMMIT_RESERVE,PAGE_READWRITE)};
+    if !large.is_null(){
+        let _=unsafe{worker_free(large,0,RELEASE)};
+        std::process::exit(97);
+    }
+    let err=unsafe{worker_last_error()};
+    std::process::exit(match err{8=>93,1455=>94,1816=>95,_=>96});
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -388,6 +465,31 @@ mod tests {
         println!("NATIVE_WORKER_DESCENDANT_EXIT_VERIFIED code={descendant_code}");
         assert_eq!(c.activate("two",Some(&one),&b,true).unwrap().epoch,2);c.close().unwrap();
         println!("NATIVE_WORKER_TREE_QUIESCENCE_VERIFIED");
+    }
+    #[test] fn process_limit_enforced(){
+        let (r,a,_)=setup("worker-cap");let (c,_)=first(&r,&a);
+        let mut w=launch(&c,1,Fixture::Cap).unwrap();
+        Job::verify_limits(&w.job.job).unwrap();
+        assert_eq!(w.wait(Duration::from_secs(10)).unwrap(),Outcome::Exited(91),
+            "cap fixture: 91 third process denied with 1816; 92 other failure; 98 unexpected admission");
+        assert_eq!(w.job.active().unwrap(),0);
+        assert!(job_pids(&w.job).is_empty());
+        c.close().unwrap();
+        println!("NATIVE_WORKER_PROCESS_CAP_ENFORCED cap=2 error=1816");
+    }
+    #[test] fn committed_memory_limit_enforced(){
+        let (r,a,_)=setup("worker-memory");let (c,_)=first(&r,&a);
+        let mut w=launch(&c,1,Fixture::Memory).unwrap();
+        Job::verify_limits(&w.job.job).unwrap();
+        let outcome=w.wait(Duration::from_secs(10)).unwrap();
+        let err=match outcome{
+            Outcome::Exited(93)=>8,Outcome::Exited(94)=>1455,Outcome::Exited(95)=>1816,
+            other=>panic!("memory fixture unexpected result: {other:?} (92 small control failed; 96 unexpected error; 97 over-limit allocation succeeded)"),
+        };
+        assert_eq!(w.job.active().unwrap(),0);
+        assert!(job_pids(&w.job).is_empty());
+        c.close().unwrap();
+        println!("NATIVE_WORKER_MEMORY_CAP_ENFORCED limit={MEMORY} requested={} error={err}",MEMORY+1024*1024);
     }
     #[test] fn timeout_and_stale_epoch(){
         let (r,a,_)=setup("worker-timeout");let (c,_)=first(&r,&a);

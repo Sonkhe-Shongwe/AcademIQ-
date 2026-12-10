@@ -989,6 +989,11 @@
       "path": "docs/evidence/2026-12-10-EV-0083-worker-crash-proof-prepared.md",
       "purpose": "Prepared actual synthetic supervisor-death and fail-closed restart proof",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0084-worker-crash-pass-limit-proof.md",
+      "purpose": "EV-0084 fixture 019 107/107 and independently matched source hashes; limit proof prepared",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -997,9 +1002,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0083: owner continued M08; real abrupt-supervisor-death and fail-closed restart/preservation test prepared, unexecuted. Expected 107 passes, four child-only ignored, 14 hashes and three new crash markers. Prior 106/106 retained; P0 7/9 (77.8%), M08 partial, no new credit. EV-0082 106/106, 14/14, M07 verified; portable 206/206, desktop 2/2, selected dependencies 252/252 retained; formal 0/33.",
+    "evidenceSummary": "EV-0084: fixture 019 passed 107/107, four child-only ignored, 14/14 source hashes independently matched, all required markers; supervisor exit 88, descendant exit 0, restart blocked and logical data preserved. Build 4.13s, run 14.23s. AQ-P0-WORKER-006 prepared: two actual process/commit-cap tests, expect 109 passes, six ignored; target unexecuted. P0 7/9 (77.8%), M08 partial; no formal credit. Portable 206/206, desktop 2/2, selected dependencies 252/252 retained; formal 0/33.",
     "unexecutedChecks": [
-      "AQ-P0-WORKER-005: real abrupt supervisor death and fail-closed restart/preservation 107-test batch; safe recovery, enforced Rust limits, unattended deadline and integrated target remain",
+      "AQ-P0-WORKER-006: two actual process/commit cap tests, 109-test batch; safe restart reconciliation, unattended deadline and integrated target remain",
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1075,7 +1080,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "2cf402d57505e9c18b86e7b6331cedf37467a8b6",
+      "remoteHeadSha": "550e058ae99ced01cc4184adccac5033e7622678",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1084,7 +1089,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0083: owner continued M08; AQ-P0-WORKER-005 PREPARED real supervisor-death/fail-closed restart proof. Guard primary clean main and exact HEAD, fast-forward only, validator and tracked offline runner. Expect 107 passed zero failed four ignored, 14 hashes, all nine prior worker markers and three new crash markers, final 107/107. Preserve numbered fixture, main and child log. Reconcile actual result before further recovery work; diagnose first failure, no blind retry. No automatic marker clearing, arbitrary launch-crash recovery or enforced limit/deadline claim yet. Prior 106/106 verified, M07 verified, M08 partial P0 7/9 formal 0/33. ADR-026 R0 restrictions unchanged; no P1 deferral/A7. Local unpublished work unknown.",
+  "nextAuthorizedAction": "EV-0084 AQ-P0-WORKER-005 RECONCILED 107/107, 14/14 hashes, fixture 019. AQ-P0-WORKER-006 PREPARED actual process/committed-memory cap tests. Guard primary clean main and exact HEAD, fast-forward only, validator and tracked offline runner. Expect 109 passed zero failed six ignored, 14 hashes, all 12 prior worker markers and two new cap markers, final 109/109. Preserve numbered fixture/log including child log; diagnose first failure. Safe restart reconciliation remains fail-closed; no automatic marker clearing or arbitrary launch-crash recovery claim. Unattended deadline and M09 remain. P0 7/9 formal 0/33; ADR-026 R0 restrictions unchanged; no P1 deferral/A7. Local unpublished work unknown.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1393,6 +1398,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0083-worker-crash-proof-prepared.md",
       "role": "EV-0083 real supervisor-death test prepared, target pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0084-worker-crash-pass-limit-proof.md",
+      "role": "EV-0084 reconciled real supervisor death; actual cap tests prepared, no formal acceptance"
     }
   ],
   "existingGovernance": {
@@ -1423,6 +1432,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "6820c76f513e3c157ccb1e6b2c8a4364d6f53056034b8140e71bfac864a6d9dd"
+    "canonicalSha256": "017e4667580f60373b4f56b43ac2715da7352e6996075d98fe17d29ec091fd38"
   }
 }

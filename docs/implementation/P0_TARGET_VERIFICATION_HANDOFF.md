@@ -1,6 +1,6 @@
 # P0 | Current target verification handoff
 
-EV-0083: AQ-P0-WORKER-005 PREPARED. EV-0083: owner continued M08; real abrupt-supervisor-death and fail-closed restart/preservation test prepared, unexecuted. Expected 107 passes, four child-only ignored, 14 hashes and three new crash markers. Prior 106/106 retained; P0 7/9 (77.8%), M08 partial, no new credit. ADR-026 restrictions unchanged.
+EV-0084: AQ-P0-WORKER-005 RECONCILED; AQ-P0-WORKER-006 PREPARED. EV-0084: fixture 019 passed 107/107, four child-only ignored, 14/14 source hashes independently matched, all required markers; supervisor exit 88, descendant exit 0, restart blocked and logical data preserved. Build 4.13s, run 14.23s. AQ-P0-WORKER-006 prepared: two actual process/commit-cap tests, expect 109 passes, six ignored; target unexecuted. P0 7/9 (77.8%), M08 partial; no formal credit. ADR-026 restrictions unchanged.
 
 ## Next owner-local action
 
@@ -13,18 +13,18 @@ python research/probes/p0_native/test_store.py
 if ($LASTEXITCODE -ne 0) { throw 'Native test batch failed; preserve log' }
 ```
 
-Expected 107 passed, zero failed, four ignored, 14 source hashes, all prior markers plus NATIVE_WORKER_CRASH_LIVE_DESCENDANT_VERIFIED, NATIVE_WORKER_CRASH_REAP_VERIFIED supervisor=88 descendant_exit=, NATIVE_WORKER_CRASH_RESTART_BLOCKED_AND_PRESERVED, final NATIVE_STORE_TESTS_PASSED 107/107. Preserve main log and separate worker-crash-supervisor.log in new numbered fixture even on failure. Only synthetic processes and fixtures, offline, no dependency/installation or production data. Existing 106/106 remains verified at 7f75db7; new regression justified by changed test source.
+Expected 109 passed, zero failed, six child-only ignored, 14 source hashes, all 12 prior worker markers plus NATIVE_WORKER_PROCESS_CAP_ENFORCED cap=2 error=1816 and NATIVE_WORKER_MEMORY_CAP_ENFORCED limit=134217728 requested=135266304 error=, final NATIVE_STORE_TESTS_PASSED 109/109. Preserve numbered main log and separate crash supervisor log. Exact fixture 019 predecessor staged; no downloads, real data or installation. If failure, preserve and diagnose before retry.
 
-This test terminates a confirmed live synthetic supervisor, checks descendant exit and restart block, and verifies logical data/selection preservation. It does not automatically clear markers or establish arbitrary launch-crash recovery. After reconciliation assess safe recovery design, actual enforced limits and unattended deadline, then M09.
+Two new synthetic tests verify denial of a third detached process and a committed-memory request above the configured job cap with a small positive control, then zero/empty job and marker release. No new runtime changes; memory request does not touch pages. Prior 107/107 verified at 550e058. Do not clear unsettled markers based on PID, name absence, elapsed time or supervisor exit. Safe restart reconciliation and unattended deadline remain outstanding.
 
 ## Remaining decisive checks
 
 | Adopted check | Existing bounded evidence | Residual |
 | --- | --- | --- |
 | P0-C01 | Portable boundary/startup; native shell/bridge, two launches, replay, offline keyboard owner report | Supported target non-elevated behavior, installation/upgrade/removal only when authorized, integrated accessibility/lifecycle |
-| P0-C02 | Portable migrations, receipt/rollback, custody/backup/sealed restore selection; native 106/106 incl. writable activation, sealed selection, isolated restore, backup, file promotion and abrupt exits, persisted integration | Desktop integration and worker restart reconciliation; native reminder reconciliation not claimed |
-| P0-C03 | POSIX private paths and bounded leaf-process probes; synthetic Windows ACL/reparse verified, preliminary Windows resource samples | Desktop-integrated custody/non-elevated ACL, actual worker crash/recovery and enforced limits, integrated cold/warm/idle and worker-overlap resources |
+| P0-C02 | Portable migrations, receipt/rollback, custody/backup/sealed restore selection; native 107/107 incl. writable activation, sealed selection, isolated restore, backup, file promotion and abrupt exits, persisted integration | Desktop integration and worker restart reconciliation; native reminder reconciliation not claimed |
+| P0-C03 | POSIX private paths and bounded leaf-process probes; synthetic Windows ACL/reparse verified, preliminary Windows resource samples | Desktop-integrated custody/non-elevated ACL, actual worker crash passed, safe restart recovery and enforced limits, integrated cold/warm/idle and worker-overlap resources |
 
-After EV-0083 evidence reconciliation, complete M08 and integrated performance in bounded batches. Do not rerun prior probes absent causal need. Formal P0 0/3. See [scorecard](../PROJECT_STATUS_CURRENT.md), [gate plan](A5_TECHNICAL_GATE_PLAN.json), [resource plan](A5_FEASIBILITY_AND_RESOURCE_PLAN.md).
+After EV-0084 limit evidence reconciliation, complete M08 and integrated performance in bounded batches. Do not rerun prior probes absent causal need. Formal P0 0/3. See [scorecard](../PROJECT_STATUS_CURRENT.md), [gate plan](A5_TECHNICAL_GATE_PLAN.json), [resource plan](A5_FEASIBILITY_AND_RESOURCE_PLAN.md).
 
 Historical inventory, ADR-025 preparation and TEMP instructions superseded; see [EV-0065 pre-audit version](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/4165b018f0e8f6c3bfc4f0bb47815a0fd71987b0/docs/implementation/P0_TARGET_VERIFICATION_HANDOFF.md) and immutable EV-0046–0065 in [evidence register](../evidence/README.md).
