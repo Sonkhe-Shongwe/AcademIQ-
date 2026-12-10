@@ -343,3 +343,7 @@ EV-0104: owner grants scoped synthetic installer execution/offline observation/i
 ## 2026-12-10 | EV-0105 Administrator-only workflow
 
 EV-0105: owner mandates Administrator PowerShell for all owner-local development, installation and testing; EV-0104 ordinary-user guard refused before any installation. Corrected same batch to require and record elevation. No application failure or acceptance change. P0 8/9; formal 0/3 and 0/33. R0. No rebuild, new installer, or repeated completed test.
+
+## 2026-12-10 | EV-0106 offline preflight correction
+
+EV-0106: pre-install offline guard refused a retained IPv4 default route on owner-reported disconnected Wi-Fi; no install issued. Read-only route/interface/adapter classifier correction prepared with 9 synthetic checks. Administrator workflow, exact installer, criteria and R0 unchanged; P0 8/9, formal 0/3 and 0/33.

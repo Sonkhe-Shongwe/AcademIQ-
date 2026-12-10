@@ -1109,6 +1109,11 @@
       "path": "docs/evidence/2026-12-10-EV-0105-administrator-only-workflow.md",
       "purpose": "Owner administrator-only workflow clarification and pre-installation refusal reconciliation",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0106-offline-route-reconciliation.md",
+      "purpose": "Pre-install offline route refusal, causal diagnosis and narrowly corrected runner",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1117,7 +1122,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0105: owner mandates Administrator PowerShell for all owner-local development, installation and testing; EV-0104 ordinary-user guard refused before any installation. Corrected same batch to require and record elevation. No application failure or acceptance change. P0 8/9; formal 0/3 and 0/33.",
+    "evidenceSummary": "EV-0106: pre-install offline guard refused a retained IPv4 default route on owner-reported disconnected Wi-Fi; no install issued. Read-only route/interface/adapter classifier correction prepared with 9 synthetic checks. Administrator workflow, exact installer, criteria and R0 unchanged; P0 8/9, formal 0/3 and 0/33.",
     "unexecutedChecks": [
       "Execute bounded elevated installed acceptance under ADR-027; adjudicate original FX-01/02/03 and applicable TG01/05/07/08. Ordinary-user behavior unverified; no owner-local non-admin session requested.",
       "Current checkpoint local validator, applicable runtime/hooks/custody (parent validator owner-reported valid)",
@@ -1195,7 +1200,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "8e8862c6a59a742c1d69efbbde62fd84952036db",
+      "remoteHeadSha": "844e0150e663c4128fe4f461654485022c6fea2f",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1204,7 +1209,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0105 / AQ-P0-M09-007 PREPARED after pre-installation elevation refusal: Administrator PowerShell only; sync clean main online, manually disconnect Wi-Fi/Ethernet/VPN, python research/probes/p0_native/accept_p0_installed.py. Same exact installer and safeguards; two elevated keyboard journeys, resource/DB/cleanup evidence, guarded removal; reconnect, preserve summary/logs. No replay of completed work. Ordinary-user compatibility unverified. P0 8/9 formal 0/33 R0.",
+  "nextAuthorizedAction": "EV-0106 / AQ-P0-M09-007 PREPARED: same elevated installed batch, corrected read-only offline route classifier. Sync clean main online, manually disconnect Wi-Fi/Ethernet/VPN, run python research/probes/p0_native/accept_p0_installed.py. Require no connected/unknown default routes and owner confirmation, no network changes. Preserve logs/summary; no repeat completed tests. P0 8/9 formal 0/33 R0; ordinary-user compatibility unverified.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1601,6 +1606,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0105-administrator-only-workflow.md",
       "role": "EV-0105 owner explicitly mandates all local commands in Administrator PowerShell; runner correction and residual evidence boundary"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0106-offline-route-reconciliation.md",
+      "role": "EV-0106 retained default route on disconnected Wi-Fi; offline classifier correction and retained evidence boundary"
     }
   ],
   "existingGovernance": {
@@ -1631,6 +1640,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "0d884ba27d94363f2c661975313f61adbfe1949a5d7c96cf5f25ee535dd8306e"
+    "canonicalSha256": "9b1bd2bd2370cb1a8dd3fff4c87ad8babd285f7469bd787ff7c1d0c47fd6617d"
   }
 }

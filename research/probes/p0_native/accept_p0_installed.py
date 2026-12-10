@@ -23,11 +23,66 @@ def ps(code):
     return subprocess.check_output(['powershell.exe','-NoProfile','-NonInteractive','-Command',
         "$ErrorActionPreference='Stop'; "+code], text=True).strip()
 
+def classify_default_routes(snapshot):
+    """Read-only classification; missing or ambiguous interface identities fail closed."""
+    counts = {'totalDefaultRoutes': 0, 'disconnectedDefaultRoutes': 0,
+              'connectedOrUnknownDefaultRoutes': 0}
+    for route in snapshot['routes']:
+        counts['totalDefaultRoutes'] += 1
+        interfaces = [i for i in snapshot['interfaces']
+                      if i['index'] == route['index'] and i['family'] == route['family']]
+        adapters = [a for a in snapshot['adapters'] if a['index'] == route['index']]
+        # A default route retained on a positively disconnected adapter has
+        # no operational link through that adapter. IP state may be retained
+        # too; a unique matching IP interface is still required. For interfaces
+        # without an adapter record, require an explicit disconnected IP state.
+        disconnected = len(interfaces) == 1 and (
+            (len(adapters) == 1 and adapters[0]['status'] == 'Disconnected')
+            or (not adapters and interfaces[0]['state'] == 'Disconnected'))
+        key = 'disconnectedDefaultRoutes' if disconnected else 'connectedOrUnknownDefaultRoutes'
+        counts[key] += 1
+    return counts
+
+def offline_selfcheck():
+    route = {'index': 4, 'family': 'IPv4'}
+    interface = {'index': 4, 'family': 'IPv4', 'state': 'Connected'}
+    adapter = {'index': 4, 'status': 'Disconnected'}
+    def result(routes, interfaces, adapters):
+        return classify_default_routes({'routes': routes, 'interfaces': interfaces, 'adapters': adapters})
+    cases = [
+        (result([], [], []), 0, 0),
+        (result([route], [interface], [adapter]), 1, 0),
+        (result([route], [interface], [dict(adapter, status='Up')]), 0, 1),
+        (result([route], [], [adapter]), 0, 1),
+        (result([route], [interface], [adapter, adapter]), 0, 1),
+        (result([route], [interface], []), 0, 1),
+        (result([route], [dict(interface, state='Disconnected')], []), 1, 0),
+        (result([route], [dict(interface, family='IPv6')], [adapter]), 0, 1),
+        (result([route], [dict(interface, state='Disconnected')], [dict(adapter, status='Up')]), 0, 1),
+    ]
+    if any((r['disconnectedDefaultRoutes'], r['connectedOrUnknownDefaultRoutes']) != (d, b)
+           for r, d, b in cases):
+        raise ValueError('Offline classifier self-check failed')
+    print('OFFLINE_CLASSIFIER_SELF_CHECK 9/9', flush=True)
+
 def offline():
-    count = int(ps("@(Get-NetRoute -PolicyStore ActiveStore | Where-Object {$_.DestinationPrefix -in @('0.0.0.0/0','::/0')}).Count"))
-    if count != 0:
-        raise ValueError('Active default route remains; disconnect manually; no settings changed')
-    return count
+    # Query actual route/interface/adapter state, no external network probe or
+    # route/adapter mutation. Do not expose adapter names, IPs or gateways.
+    snapshot = json.loads(ps("""
+        $routes = @(Get-NetRoute -PolicyStore ActiveStore |
+          Where-Object {$_.DestinationPrefix -in @('0.0.0.0/0','::/0')} |
+          ForEach-Object {@{index=[int]$_.InterfaceIndex;family=[string]$_.AddressFamily}})
+        $interfaces = @(Get-NetIPInterface -PolicyStore ActiveStore |
+          ForEach-Object {@{index=[int]$_.InterfaceIndex;family=[string]$_.AddressFamily;state=[string]$_.ConnectionState}})
+        $adapters = @(Get-NetAdapter -IncludeHidden |
+          ForEach-Object {@{index=[int]$_.ifIndex;status=[string]$_.Status}})
+        @{routes=$routes;interfaces=$interfaces;adapters=$adapters} | ConvertTo-Json -Depth 5 -Compress
+    """))
+    counts = classify_default_routes(snapshot)
+    print('OFFLINE_ROUTE_OBSERVATION '+json.dumps(counts, sort_keys=True), flush=True)
+    if counts['connectedOrUnknownDefaultRoutes']:
+        raise ValueError('Connected or unknown default route remains; no settings changed')
+    return counts
 
 def confirm(question):
     if input(question+' [YES/NO]: ').strip() != 'YES':
@@ -86,6 +141,7 @@ def main():
     if int(ps("@(Get-Process -Name 'academiq-p0-m09' -ErrorAction SilentlyContinue).Count"))!=0:
         raise ValueError('Existing application process')
     confirm('Confirm Wi-Fi/Ethernet and VPN are disconnected manually and no real data is in scope')
+    offline_selfcheck()
     before=offline()
     work=candidate/'acceptance-001';work.mkdir()
     fixture=work/'fixtures'/'installed-001';fixture.mkdir(parents=True);(fixture/'profile').mkdir()
