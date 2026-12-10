@@ -1,6 +1,6 @@
 # AcademIQ | Permanent owner-local workspace
 
-Owner decision 2026-12-10: one primary clone and one stable, repository-contained local execution area. Administrator PowerShell remains standard. This supersedes earlier temporary-workspace instructions for continuing owner-local operations, not historical evidence or ADR-025 authority. Source and sanitized evidence are tracked; local artifacts and private data are not.
+Owner decision 2026-12-10: one primary clone and one stable, repository-contained local execution area. Administrator PowerShell is mandatory for every owner-local command, including installation and acceptance; no terminal switching. This supersedes earlier temporary-workspace instructions for continuing owner-local operations, not historical evidence or ADR-025 authority. Source and sanitized evidence are tracked; local artifacts and private data are not.
 
 | Path (relative to primary clone) | Purpose |
 | --- | --- |

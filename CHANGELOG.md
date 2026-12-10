@@ -339,3 +339,7 @@ EV-0103: owner screenshot reports P0_INSTALLER_COMPILED, exit 0, 4862286 bytes; 
 ## 2026-12-10 | EV-0104 installed acceptance grant
 
 EV-0104: owner grants scoped synthetic installer execution/offline observation/identity-guarded removal and adopts P0 resource thresholds. One ordinary-user installed batch prepared; target execution pending. Prior compile and regression evidence retained. P0 8/9, formal 0/3 and 0/33. AQ-P0-M09-007 PREPARED. No release or additional cost. Preserve original criteria and evidence; one consolidated batch.
+
+## 2026-12-10 | EV-0105 Administrator-only workflow
+
+EV-0105: owner mandates Administrator PowerShell for all owner-local development, installation and testing; EV-0104 ordinary-user guard refused before any installation. Corrected same batch to require and record elevation. No application failure or acceptance change. P0 8/9; formal 0/3 and 0/33. R0. No rebuild, new installer, or repeated completed test.

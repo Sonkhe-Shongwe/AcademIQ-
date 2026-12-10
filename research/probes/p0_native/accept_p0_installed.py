@@ -1,4 +1,4 @@
-"""ADR-027: one bounded offline, ordinary-user synthetic installed acceptance batch."""
+"""ADR-027: one bounded offline, elevated synthetic installed acceptance batch."""
 import ctypes
 import hashlib
 import json
@@ -50,8 +50,8 @@ def dbs(fixture):
     return rows
 
 def main():
-    if sys.platform!='win32' or ctypes.windll.shell32.IsUserAnAdmin():
-        raise ValueError('This specific acceptance batch requires ordinary-user PowerShell')
+    if sys.platform!='win32' or not ctypes.windll.shell32.IsUserAnAdmin():
+        raise ValueError('Administrator PowerShell required by owner workflow')
     repo=Path(__file__).resolve().parents[3]
     head=git(repo,'rev-parse','HEAD')
     if git(repo,'branch','--show-current')!='main' or git(repo,'status','--porcelain') or head!=git(repo,'rev-parse','origin/main'):
@@ -92,7 +92,7 @@ def main():
     temp=work/'installer-temp';temp.mkdir()
     env=os.environ.copy();env['TEMP']=env['TMP']=str(temp)
     receipt={'sourceHead':head,'compileSourceHead':COMPILE_HEAD,'installerSha256':INSTALLER,
-        'compileSummarySha256':digest(summary_path),'compileLogSha256':LOG,'ordinaryUser':True,
+        'compileSummarySha256':digest(summary_path),'compileLogSha256':LOG,'ordinaryUser':False,'elevated':True,
         'ownerOfflineConfirmed':True,'defaultRoutesBefore':before,'status':'ISSUED','steps':{}}
     def record(step, value):
         receipt['steps'][step]=value
@@ -116,14 +116,14 @@ def main():
         measurement=repo/'research/probes/p0_native/measure_m09.ps1'
         subprocess.run(['powershell.exe','-NoProfile','-File',str(measurement),
             '-Executable',str(exe),'-ExpectedSha256',PAYLOAD,'-Fixture',str(fixture),
-            '-OutputPrefix',str(prefix),'-WorkingDirectory',str(work),'-ExpectedElevation','0'],check=True)
+            '-OutputPrefix',str(prefix),'-WorkingDirectory',str(work),'-ExpectedElevation','1'],check=True)
         raw=Path(str(prefix)+'.json')
         runs=json.loads(raw.read_text(encoding='utf-8-sig'))['runs']
-        if len(runs)!=2 or any(r.get('expectedElevation')!=0 or len(r.get('checks',{}))!=13 or not all(v is True for v in r['checks'].values()) for r in runs):
+        if len(runs)!=2 or any(r.get('expectedElevation')!=1 or len(r.get('checks',{}))!=13 or not all(v is True for v in r['checks'].values()) for r in runs):
             raise ValueError('Incomplete installed journeys')
         metrics=[evaluate(r) for r in runs]
         record('journeys',{'measurementsSha256':digest(raw),'checksPassed':26,
-            'metrics':metrics,'scope':'two sequential ordinary-user installed synthetic journeys; not cold/warm population or real specialist load'})
+            'metrics':metrics,'scope':'two sequential elevated installed synthetic journeys; not cold/warm population or real specialist load'})
         if not all(r['withinCandidateEnvelope'] for r in metrics):
             raise ValueError('Measured resource envelope failed')
         confirm('Both journeys: visible keyboard focus, keyboard only activation and exit, no network reconnection, PASS displayed?')

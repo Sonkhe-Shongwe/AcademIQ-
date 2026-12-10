@@ -114,6 +114,8 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 
 | EV-0104 | [Installed acceptance grant and consolidated batch](2026-12-10-EV-0104-installed-acceptance-grant.md) | ADR-027 approved, exact batch prepared; no execution or credit |
 
+| EV-0105 | [Administrator-only workflow](2026-12-10-EV-0105-administrator-only-workflow.md) | Pre-install refusal, same batch corrected, no product regression or credit |
+
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
 Previous scorecard and index snapshots remain reachable at [pre-audit revision](https://github.com/Sonkhe-Shongwe/AcademIQ-/tree/d58f0cae4d9cbe62360088577426def7a6b4aaf7).
