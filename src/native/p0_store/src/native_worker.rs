@@ -17,6 +17,7 @@ const EXTENDED_STARTUPINFO_PRESENT:u32=0x00080000;
 const CANCEL_CODE:u32=81;
 const CLEANUP:Duration=Duration::from_secs(5);
 const POLL:Duration=Duration::from_millis(20);
+const MAX_DEADLINE:Duration=Duration::from_secs(30);
 
 #[repr(C)]
 struct BasicLimit {process_time:i64,job_time:i64,flags:u32,min_ws:usize,max_ws:usize,active_limit:u32,affinity:usize,priority:u32,scheduling:u32}
@@ -167,9 +168,45 @@ pub(super) fn ensure_idle(root:&PrivateRoot)->StoreResult<()> {
 }
 #[derive(Debug,PartialEq,Eq)]
 pub(super) enum Outcome {Exited(u32),Cancelled,TimedOut}
-pub(super) struct Worker {job:Job,root:PrivateRoot,permit:Option<WorkPermit>}
+// The watchdog owns only an in-process Arc of the same Job/handles, not a
+// separately opened/inherited job or a store lease. It can stop the process
+// tree independently of caller polling. Marker mutation remains on owner thread.
+struct Watchdog {
+    stop:std::sync::mpsc::Sender<()>,
+    thread:std::thread::JoinHandle<Result<bool,&'static str>>,
+}
+impl Watchdog {
+    fn start(job:std::sync::Arc<Job>,expires:Instant)->StoreResult<Self>{
+        let (stop,rx)=std::sync::mpsc::channel();
+        let thread=std::thread::Builder::new().name("academiq-worker-deadline".into()).spawn(move ||{
+            if rx.recv_timeout(expires.saturating_duration_since(Instant::now())).is_ok(){return Ok(false);}
+            // Channel disconnect also fails closed. No SQL, marker or permit access.
+            match job.quiescent(){
+                Ok(Some(_))=>Ok(false),
+                Ok(None)=>job.stop().map(|_|true).map_err(|_|"WORKER_WATCHDOG_REAP"),
+                Err(_)=>Err("WORKER_WATCHDOG_QUERY"),
+            }
+        }).map_err(|_|StoreError::Guard("WORKER_WATCHDOG_START"))?;
+        Ok(Self{stop,thread})
+    }
+    fn finish(self)->StoreResult<bool>{
+        let _=self.stop.send(());
+        self.thread.join().map_err(|_|StoreError::Guard("WORKER_WATCHDOG_PANIC"))?.map_err(StoreError::Guard)
+    }
+}
+pub(super) struct Worker {
+    job:std::sync::Arc<Job>,root:PrivateRoot,permit:Option<WorkPermit>,
+    watchdog:Option<Watchdog>,watchdog_failed:bool,
+}
 impl Worker {
+    fn finish_watchdog(&mut self)->StoreResult<bool>{
+        if self.watchdog_failed{return guard("WORKER_WATCHDOG_FAILED");}
+        if let Some(w)=self.watchdog.take(){
+            match w.finish(){Ok(timed_out)=>Ok(timed_out),Err(e)=>{self.watchdog_failed=true;Err(e)}}
+        }else{Ok(false)}
+    }
     fn clear(&mut self)->StoreResult<()> {
+        if self.watchdog.is_some()||self.watchdog_failed{return guard("WORKER_WATCHDOG_UNSETTLED");}
         if self.job.quiescent()?.is_none(){return guard("WORKER_STILL_ACTIVE");}
         {
             let _scope=OwnerScope::enter()?;
@@ -184,20 +221,30 @@ impl Worker {
         if self.permit.is_none()||timeout>Duration::from_secs(30){return guard("WORKER_WAIT_LIMIT");}
         let start=Instant::now();
         loop {
-            if let Some(code)=self.job.quiescent()? {self.clear()?;return Ok(Outcome::Exited(code));}
-            if start.elapsed()>=timeout {self.job.stop()?;self.clear()?;return Ok(Outcome::TimedOut);}
+            if let Some(code)=self.job.quiescent()? {
+                let expired=self.finish_watchdog()?;
+                self.clear()?;
+                return Ok(if expired{Outcome::TimedOut}else{Outcome::Exited(code)});
+            }
+            if start.elapsed()>=timeout {
+                self.finish_watchdog()?;
+                self.job.stop()?;self.clear()?;return Ok(Outcome::TimedOut);
+            }
             std::thread::sleep(POLL);
         }
     }
     pub(super) fn cancel(&mut self)->StoreResult<Outcome> {
         if self.permit.is_none(){return guard("WORKER_SETTLED");}
-        if let Some(code)=self.job.quiescent()? {self.clear()?;return Ok(Outcome::Exited(code));}
+        let expired=self.finish_watchdog()?;
+        if let Some(code)=self.job.quiescent()? {
+            self.clear()?;return Ok(if expired{Outcome::TimedOut}else{Outcome::Exited(code)});
+        }
         self.job.stop()?;self.clear()?;Ok(Outcome::Cancelled)
     }
 }
 impl Drop for Worker {
     fn drop(&mut self){
-        if self.permit.is_some() && self.job.stop().is_ok(){let _=self.clear();}
+        if self.permit.is_some() && self.finish_watchdog().is_ok() && self.job.stop().is_ok(){let _=self.clear();}
         // On failure leave the durable marker. Closing the last job handle
         // kills associated processes; no restart may assume that is reaped.
     }
@@ -209,6 +256,11 @@ impl Drop for Worker {
 pub(super) enum Fixture {Exit,Tree,Sleep,Cap,Memory}
 #[cfg(test)]
 pub(super) fn launch(controller:&ActiveController<'_>,epoch:u32,fixture:Fixture)->StoreResult<Worker> {
+    launch_with_deadline(controller,epoch,fixture,MAX_DEADLINE)
+}
+#[cfg(test)]
+fn launch_with_deadline(controller:&ActiveController<'_>,epoch:u32,fixture:Fixture,deadline:Duration)->StoreResult<Worker>{
+    if deadline.is_zero()||deadline>MAX_DEADLINE{return guard("WORKER_DEADLINE_LIMIT");}
     let permit=controller.begin_work(epoch)?;
     ensure_idle(&controller.root)?;
     admit(available()?)?;
@@ -223,8 +275,10 @@ pub(super) fn launch(controller:&ActiveController<'_>,epoch:u32,fixture:Fixture)
         write_new(&root,MARKER,b"synthetic-worker-v1\n")?;
     }
     // Marker precedes launch. Any uncertain failure remains blocked.
-    let job=Job::launch(&exe,&case)?;
-    Ok(Worker{job,root,permit:Some(permit)})
+    let expires=Instant::now()+deadline;
+    let job=std::sync::Arc::new(Job::launch(&exe,&case)?);
+    let watchdog=Watchdog::start(job.clone(),expires)?;
+    Ok(Worker{job,root,permit:Some(permit),watchdog:Some(watchdog),watchdog_failed:false})
 }
 
 #[cfg(test)]
@@ -490,6 +544,35 @@ mod tests {
         assert!(job_pids(&w.job).is_empty());
         c.close().unwrap();
         println!("NATIVE_WORKER_MEMORY_CAP_ENFORCED limit={MEMORY} requested={} error={err}",MEMORY+1024*1024);
+    }
+    #[test] fn unattended_deadline_reaps_before_caller_settlement(){
+        let (r,a,b)=setup("worker-deadline");let (mut c,one)=first(&r,&a);
+        let started=Instant::now();
+        let mut w=launch_with_deadline(&c,1,Fixture::Sleep,Duration::from_secs(2)).unwrap();
+        assert_eq!(unsafe{WaitForSingleObject(w.job.process.as_raw_handle(),0)},258);
+        // Do not call wait/cancel/drop or any worker polling API to cause termination.
+        assert_eq!(unsafe{WaitForSingleObject(w.job.process.as_raw_handle(),7000)},0);
+        let elapsed=started.elapsed();
+        assert_eq!(w.job.root_exit().unwrap(),Some(CANCEL_CODE));
+        assert!(elapsed<Duration::from_secs(9),"unattended deadline exceeded observation budget");
+        assert!(r.path.join("activation").join(MARKER).is_file(),"watchdog must not clear durable marker");
+        assert!(matches!(c.activate("two",Some(&one),&b,true),Err(StoreError::Guard("ACTIVATION_BUSY"))));
+        assert_eq!(w.wait(Duration::from_secs(5)).unwrap(),Outcome::TimedOut);
+        assert_eq!(w.job.active().unwrap(),0);
+        assert!(job_pids(&w.job).is_empty());
+        ensure_idle(&c.root).unwrap();
+        assert_eq!(c.activate("two",Some(&one),&b,true).unwrap().epoch,2);
+        c.close().unwrap();
+        println!("NATIVE_WORKER_UNATTENDED_DEADLINE_VERIFIED elapsed_ms={} code=81",elapsed.as_millis());
+    }
+    #[test] fn rejects_invalid_deadline_before_marker(){
+        let (r,a,_)=setup("worker-invalid-deadline");let (c,_)=first(&r,&a);
+        for deadline in [Duration::ZERO,MAX_DEADLINE+Duration::from_millis(1)] {
+            assert!(matches!(launch_with_deadline(&c,1,Fixture::Sleep,deadline),Err(StoreError::Guard("WORKER_DEADLINE_LIMIT"))));
+            ensure_idle(&c.root).unwrap();
+        }
+        c.close().unwrap();
+        println!("NATIVE_WORKER_INVALID_DEADLINE_REJECTED");
     }
     #[test] fn timeout_and_stale_epoch(){
         let (r,a,_)=setup("worker-timeout");let (c,_)=first(&r,&a);
