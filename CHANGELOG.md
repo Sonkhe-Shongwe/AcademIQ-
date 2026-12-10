@@ -241,3 +241,7 @@ First synthetic Job Object worker source, durable unsettled marker, six target t
 ## 2026-12-10 | EV-0080 worker accounting diagnostic
 
 Repeated 105/106 target pass, 14/14 hashes. Corrected test accounting assumption using documented Windows semantics and prepared direct descendant identity/membership/exit evidence. Second causal correction unexecuted; existing retry bound and all acceptance requirements retained.
+
+## 2026-12-10 | EV-0081 console-host diagnosis
+
+EV-0081: third 105/106 partial result preserved. Independent D5 confirms console-host mechanism: four running members with no-window vs two detached, third detached worker rejected 1816, all jobs drained. Owner approved narrow detached/readback correction; actual Rust execution pending. No earned credit.

@@ -39,7 +39,7 @@ def main():
     # Stage only the known transition from the previous tested source.
     names = ('Cargo.toml', 'src/lib.rs', 'src/transaction.rs', 'src/upgrade.rs', 'src/private_path.rs', 'src/private_store.rs', 'src/file_custody.rs', 'src/private_backup.rs', 'src/restore_staging.rs', 'src/restore_selection.rs', 'src/restore_activation.rs', 'src/native_worker.rs', 'migrations/001.sql', 'migrations/002.sql')
     canonical = {name: subprocess.check_output(['git', 'show', 'HEAD:src/native/p0_store/' + name], cwd=repo) for name in names}
-    previous = {'src/native_worker.rs': subprocess.check_output(['git', 'cat-file', 'blob', 'fa46edeaa93d4b0e717f43b7211662872ef29482'], cwd=repo), 'src/restore_activation.rs': subprocess.check_output(['git', 'cat-file', 'blob', '3bfc61aad2ef1dbbb14c710f9f3974de7f9f2d82'], cwd=repo), 'src/restore_selection.rs': subprocess.check_output(['git', 'cat-file', 'blob', '1bb392417d8599caa949196e974f45a91a418b3d'], cwd=repo)}
+    previous = {'src/native_worker.rs': subprocess.check_output(['git', 'cat-file', 'blob', 'f3a82fe5dc92d88b917e1358207f2cdaeff74737'], cwd=repo), 'src/restore_activation.rs': subprocess.check_output(['git', 'cat-file', 'blob', '3bfc61aad2ef1dbbb14c710f9f3974de7f9f2d82'], cwd=repo), 'src/restore_selection.rs': subprocess.check_output(['git', 'cat-file', 'blob', '1bb392417d8599caa949196e974f45a91a418b3d'], cwd=repo)}
     for name, data in canonical.items():
         target = store / name
         if target.exists():
@@ -140,7 +140,7 @@ def main():
     for marker in ('PRIVATE_ACTIVATION_SWITCH_VERIFIED', 'PRIVATE_ACTIVATION_EPOCH_REJECTED', 'PRIVATE_ACTIVATION_QUIESCENCE_VERIFIED', 'PRIVATE_ACTIVATION_ABRUPT_VERIFIED point=1 child_code=79', 'PRIVATE_ACTIVATION_ABRUPT_VERIFIED point=2 child_code=80'):
         if marker not in result:
             raise SystemExit('Missing activation evidence; preserve log')
-    for marker in ('NATIVE_WORKER_ADMISSION_VERIFIED', 'NATIVE_WORKER_EXIT_VERIFIED', 'NATIVE_WORKER_TREE_READY_VERIFIED', 'NATIVE_WORKER_DESCENDANT_EXIT_VERIFIED code=81', 'NATIVE_WORKER_TREE_QUIESCENCE_VERIFIED', 'NATIVE_WORKER_TIMEOUT_VERIFIED', 'NATIVE_WORKER_DROP_VERIFIED', 'NATIVE_WORKER_UNCERTAIN_RESTART_BLOCKED'):
+    for marker in ('NATIVE_WORKER_ADMISSION_VERIFIED', 'NATIVE_WORKER_LIMIT_READBACK_VERIFIED flags=0x2208 cap=2 memory=134217728', 'NATIVE_WORKER_EXIT_VERIFIED', 'NATIVE_WORKER_TREE_READY_VERIFIED', 'NATIVE_WORKER_DESCENDANT_EXIT_VERIFIED code=81', 'NATIVE_WORKER_TREE_QUIESCENCE_VERIFIED', 'NATIVE_WORKER_TIMEOUT_VERIFIED', 'NATIVE_WORKER_DROP_VERIFIED', 'NATIVE_WORKER_UNCERTAIN_RESTART_BLOCKED'):
         if marker not in result:
             raise SystemExit('Missing native worker evidence; preserve log')
     with log.open('a', encoding='utf-8') as out:

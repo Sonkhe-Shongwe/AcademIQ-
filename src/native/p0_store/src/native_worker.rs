@@ -10,6 +10,10 @@ const MARKER:&str="worker-unsettled.rec";
 const MEMORY:usize=128*1024*1024;
 const RESERVE:u64=500_000_000;
 const MAX_PROCESSES:u32=2;
+const JOB_LIMIT_FLAGS:u32=0x8|0x200|0x2000;
+// D5 console-host reproduction: no hidden console allocation for either launch.
+const DETACHED_PROCESS:u32=0x00000008;
+const EXTENDED_STARTUPINFO_PRESENT:u32=0x00080000;
 const CANCEL_CODE:u32=81;
 const CLEANUP:Duration=Duration::from_secs(5);
 const POLL:Duration=Duration::from_millis(20);
@@ -83,12 +87,13 @@ impl Job {
         let job=owned(unsafe{CreateJobObjectW(null_mut(),null())})?;
         let mut limit:ExtendedLimit=unsafe{zeroed()};
         // ACTIVE_PROCESS | JOB_MEMORY | KILL_ON_JOB_CLOSE; no breakaway.
-        limit.basic.flags=0x8|0x200|0x2000;
+        limit.basic.flags=JOB_LIMIT_FLAGS;
         limit.basic.active_limit=MAX_PROCESSES;
         limit.job_memory=MEMORY;
         if unsafe{SetInformationJobObject(job.as_raw_handle(),9,(&mut limit as *mut ExtendedLimit).cast(),size_of::<ExtendedLimit>() as u32)}==0 {
             return guard("WORKER_JOB_LIMIT");
         }
+        Self::verify_limits(&job)?;
         let mut attrs=Attributes::new()?;
         let mut job_handle=job.as_raw_handle();
         // PROC_THREAD_ATTRIBUTE_JOB_LIST (Windows 10+).
@@ -105,12 +110,22 @@ impl Job {
         si.attributes=attrs.ptr();
         let mut pi:ProcessInfo=unsafe{zeroed()};
         // Job list is applied by the OS at creation. No inherited handles.
-        if unsafe{CreateProcessW(app.as_ptr(),cmd.as_mut_ptr(),null_mut(),null_mut(),0,0x00080000|0x08000000,null_mut(),null(),&mut si.startup,&mut pi)}==0 {
+        if unsafe{CreateProcessW(app.as_ptr(),cmd.as_mut_ptr(),null_mut(),null_mut(),0,EXTENDED_STARTUPINFO_PRESENT|DETACHED_PROCESS,null_mut(),null(),&mut si.startup,&mut pi)}==0 {
             return guard("WORKER_CREATE");
         }
         let process=owned(pi.process)?;
         let _thread=owned(pi.thread)?;
         Ok(Self{job,process})
+    }
+    fn verify_limits(job:&OwnedHandle)->StoreResult<()> {
+        let mut effective:ExtendedLimit=unsafe{zeroed()};
+        if unsafe{QueryInformationJobObject(job.as_raw_handle(),9,(&mut effective as *mut ExtendedLimit).cast(),size_of::<ExtendedLimit>() as u32,null_mut())}==0 {
+            return guard("WORKER_LIMIT_READBACK");
+        }
+        if effective.basic.flags!=JOB_LIMIT_FLAGS || effective.basic.active_limit!=MAX_PROCESSES || effective.job_memory!=MEMORY {
+            return guard("WORKER_LIMIT_MISMATCH");
+        }
+        Ok(())
     }
     fn accounting(&self)->StoreResult<Accounting>{
         let mut a:Accounting=unsafe{zeroed()};
@@ -264,7 +279,7 @@ fn payload_tree(){
     let mut si:Startup=unsafe{zeroed()};
     si.cb=size_of::<Startup>() as u32;
     let mut pi:ProcessInfo=unsafe{zeroed()};
-    if unsafe{CreateProcessW(app.as_ptr(),cmd.as_mut_ptr(),null_mut(),null_mut(),0,0x08000000,null_mut(),null(),&mut si,&mut pi)}==0 {
+    if unsafe{CreateProcessW(app.as_ptr(),cmd.as_mut_ptr(),null_mut(),null_mut(),0,DETACHED_PROCESS,null_mut(),null(),&mut si,&mut pi)}==0 {
         std::process::exit(84);
     }
     let child=owned(pi.process).unwrap();
@@ -305,6 +320,8 @@ mod tests {
     #[test] fn completed_root_reaped(){
         let (r,a,_)=setup("worker-exit");let (c,_)=first(&r,&a);
         let mut w=launch(&c,1,Fixture::Exit).unwrap();
+        Job::verify_limits(&w.job.job).unwrap();
+        println!("NATIVE_WORKER_LIMIT_READBACK_VERIFIED flags=0x2208 cap=2 memory=134217728");
         assert_eq!(w.wait(Duration::from_secs(5)).unwrap(),Outcome::Exited(82));
         assert_eq!(w.job.active().unwrap(),0);c.close().unwrap();
         println!("NATIVE_WORKER_EXIT_VERIFIED");
@@ -342,6 +359,7 @@ mod tests {
         let pids=job_pids(&w.job);
         println!("NATIVE_WORKER_TREE_MEMBERS assigned={} exact_descendant=true",pids.len());
         assert!(pids.contains(&(pid as usize)));
+        assert_eq!(accounting.total,2,"unexpected extra lifetime job associations in detached fixture");
         assert!((1..=MAX_PROCESSES).contains(&accounting.active),"unexpected active association count");
         assert!(pids.len()<=MAX_PROCESSES as usize,"job PID population exceeds active limit");
         println!("NATIVE_WORKER_TREE_READY_VERIFIED");
