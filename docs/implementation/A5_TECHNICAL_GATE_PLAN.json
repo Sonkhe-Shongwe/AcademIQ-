@@ -24,7 +24,7 @@
   },
   "budgets": {
     "unit": "MB decimal (1 MB = 1000000 bytes); preserve raw bytes",
-    "status": "A2 proposed targets, not measured or adopted",
+    "status": "ADR-027 adopts P0 upper idle private 350 MB, specialist additional <500 MB, minimum available reserve 500 MB, one heavy job; decimal MB. Lower planning reference and helper target remain proposed; EV-0110 sampled synthetic envelope passed, not actual specialist peak.",
     "normalOpen": {
       "lowerPlanningReference": 150,
       "upperTarget": 350
@@ -845,8 +845,8 @@
     }
   ],
   "ownerDisposition": {
-    "authority": "ADR-023 isolated A2/A5 synthetic experiments",
-    "governance": "ADR-022 adopted; runtime optional for connector unless dependency; gate open",
+    "authority": "ADR-023 historical A2/A5 probes; ADR-024 phased portable A6 active; bounded native P0 ADR-026/027 completed EV-0110, exact installer grant consumed. P1 portable next; no new native/release grant.",
+    "governance": "ADR-022 adopted; external runtime optional for connector unless dependency; TG07 and current local custody/hooks open",
     "ai": "Disabled initially pending evidence; TG06 open"
   }
 }

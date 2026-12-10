@@ -1,6 +1,6 @@
 # AcademIQ | Documentation index
 
-Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live state](../CONTINUATION_STATE.json) at verified HEAD. This index is navigation, not independent authority. Current scope: phased A6 under ADR-024/026, P0 closure first. Use live state if status changes. Dated research and evidence are historical.
+Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live state](../CONTINUATION_STATE.json) at verified HEAD. This index is navigation, not independent authority. Current scope: P0 bounded closure accepted; P1 portable under ADR-024 is next. Use live state if status changes. Dated research and evidence are historical.
 
 ## Current authority, product and delivery
 
@@ -11,7 +11,7 @@ Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live
 - [Product-first directive](PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md) — automation, cadence and owner involvement
 - [P-series progress dashboard](PROJECT_STATUS_CURRENT.md), [fixed milestone catalogue and closure roadmap](DEVELOPMENT_ROADMAP.md), [acceptance criteria](ACCEPTANCE_CRITERIA.md) — primary development view, fixed deliverables and original acceptance
 - [Privacy and custody](SECURITY_PRIVACY_AND_DATA_CUSTODY.md), [validation strategy](VALIDATION_STRATEGY.md), [risk register](RISK_REGISTER.md)
-- [Current P0 execution handoff](implementation/P0_TARGET_VERIFICATION_HANDOFF.md), [permanent workspace policy](implementation/LOCAL_WORKSPACE_CURRENT.md) — operational guide and evidence recovery
+- [Closed P0 evidence and handoff](implementation/P0_TARGET_VERIFICATION_HANDOFF.md), [permanent workspace policy](implementation/LOCAL_WORKSPACE_CURRENT.md) — closure evidence, next-work routing and evidence recovery
 - [Native store](../src/native/p0_store/README.md), [integrated desktop](../src/native/p0_desktop/README.md), [portable core](../src/portable/README.md) — source contracts and evidence
 - [Native adapter design](implementation/P0_NATIVE_ADAPTER_PROPOSAL.md), [historical feasibility probe](implementation/P0_NATIVE_PROBE_PLAN.md)
 

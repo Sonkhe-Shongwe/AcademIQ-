@@ -1,6 +1,6 @@
 # P0 | Adopted phased native adapter design
 
-Status: adopted under ADR-026, 2026-12-10. Existing ADR-024/025 and all acceptance obligations preserved. Evidence EV-0054 through EV-0058 supports Tauri/Rust/WebView2 as preferred reversible engineering route for P0. No final production stack selection or installation grant.
+Status: adopted under ADR-026, 2026-12-10. Existing ADR-024/025 and all acceptance obligations preserved. Evidence EV-0054 through EV-0058 supports Tauri/Rust/WebView2 as preferred reversible engineering route for P0. Bounded implementation completed EV-0110; later ADR-027 exact synthetic install/removal consumed. No final production stack selection or further installation grant. Implementation order below is historical design, not the active execution queue.
 
 ## Recorded bounded authority (ADR-026)
 

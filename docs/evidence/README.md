@@ -103,28 +103,18 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0097 | [M09 integrated pilot pass](2026-12-10-EV-0097-m09-integrated-pilot-pass.md) | 2/2 journeys, 26/26 conditions, 3/3 DB checks, 67 samples; installed and formal acceptance pending |
 | EV-0098 | [P0 package preparation](2026-12-10-EV-0098-p0-package-preparation.md) | Exact build reuse, local package and read-only tool inventory prepared; no installer execution |
 | EV-0099 | [Local package pass and evidence preservation](2026-12-10-EV-0099-package-pass-evidence-vault.md) | Candidate 001 pass reported; no compiler detected; local evidence snapshot prepared |
-
 | EV-0100 | [Documentation audit](2026-12-10-EV-0100-documentation-audit.md) | Current records consolidated; no product or authority change |
-
 | EV-0101 | [Evidence snapshot pass and NSIS preflight](2026-12-10-EV-0101-snapshot-pass-nsis-preflight.md) | Owner-reported snapshot 001 verified; exact NSIS archive pin, acquisition pending |
-
 | EV-0102 | [NSIS archive verified; compile prepared](2026-12-10-EV-0102-nsis-verified-compile-prepared.md) | Owner-reported verified retry, failed original retained, compile-only runner pending |
-
 | EV-0103 | [Installer compiled; owner review](2026-12-10-EV-0103-installer-compiled-owner-review.md) | Owner-reported exit 0, pinned installer and log; execution/threshold hold |
-
 | EV-0104 | [Installed acceptance grant and consolidated batch](2026-12-10-EV-0104-installed-acceptance-grant.md) | ADR-027 approved, exact batch prepared; no execution or credit |
-
 | EV-0105 | [Administrator-only workflow](2026-12-10-EV-0105-administrator-only-workflow.md) | Pre-install refusal, same batch corrected, no product regression or credit |
-
 | EV-0106 | [Offline route reconciliation](2026-12-10-EV-0106-offline-route-reconciliation.md) | Retained route on disconnected Wi-Fi; pre-install classifier correction pending target execution |
-
 | EV-0107 | [Installed startup path diagnosis](2026-12-10-EV-0107-installed-startup-path-diagnosis.md) | Install passed, startup 101, guarded short-root resume prepared |
-
 | EV-0108 | [Installed recovery pass; measured retry](2026-12-10-EV-0108-recovery-pass-measurement-retry.md) | Native marker passed; measurement incomplete, prior attempts preserved |
-
 | EV-0109 | [Installed batch passed](2026-12-10-EV-0109-installed-batch-pass.md) | Owner-reported successful bounded batch and removal; closure review only |
-
 | EV-0110 | [P0 bounded closure](2026-12-10-EV-0110-p0-bounded-closure.md) | 26/26 installed; metrics reconciled; 9/9, 3/3; P1 portable next |
+| EV-0111 | [P0 final consolidation and health](2026-12-10-EV-0111-p0-final-consolidation.md) | Documentation-only, 9/9 and 3/3 unchanged; P1 portable next |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

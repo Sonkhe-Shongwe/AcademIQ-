@@ -1,6 +1,6 @@
 # A5 B3 | Feasibility, resource and decision plan (draft v0.1)
 
-**Current disposition (EV-0038):** Owner adopted the A5 blueprint under ADR-024. The design candidates and experiment plan below are retained as specifications, not verified migrations, final runtime choices or passed gates. Current evidence and remaining obligations live in [gate consolidation](A5_GATE_CONSOLIDATION.md), [scorecard](../PROJECT_STATUS_CURRENT.md) and [portable source](../../src/portable/README.md).
+**Current disposition (EV-0111):** A5 adopted ADR-024; bounded P0 accepted EV-0110. ADR-027 adopted decimal limits: idle private <=350 MB, additional specialist private <500 MB, available reserve >=500 MB, one heavy job at a time; latency descriptive. Both installed synthetic journeys met the sampled envelope. The 150 MB lower planning reference, helper target and 5 cold/20 warm proposed sample protocol are not newly adopted limits; actual specialist workloads remain unverified. [Gate consolidation](A5_GATE_CONSOLIDATION.md), [scorecard](../PROJECT_STATUS_CURRENT.md), [closure evidence](../evidence/2026-12-10-EV-0110-p0-bounded-closure.md) own current evidence. The remaining plan is preserved; no full gate or final runtime selection.
 
 Date 2026-12-10. Parent f1c0ecdb19094fc4781a0d1e54bc64d88c7a4d7c. [A2 recommendation](../research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md), [reference profile](../research/A2_3_RESOURCE_PROFILE_AND_AI_SHORTLIST_2026-12-09.md), [target evaluation plan](../research/A2_3_TARGET_DEVICE_EVALUATION_PLAN.md), [A3 validation matrix](../architecture/VALIDATION_MATRIX.md), [B2 data and recovery](A5_DATA_AND_RECOVERY.md), [acceptance register](../ACCEPTANCE_CRITERIA.md). All eight existing technical gates remain open; this is an experiment plan, not a runtime receipt or final stack approval. No external claims about latest package versions; pin only when a candidate is evaluated using authoritative exact-version documentation.
 
@@ -19,7 +19,7 @@ First establish evidence for the minimum usable local desktop and native reminde
 | TG07 Engineering-OS compatibility and recovery | connector checks now; authorized local validator/hook evidence if integration requires it | 4 | Open |
 | TG08 Dependency licensing, rights and R0 | documentary version/rights inventory and package audit before commitment; release audit later | 4 | Open |
 
-[Machine-readable gate plan](A5_TECHNICAL_GATE_PLAN.json) contains 37 planned experiment groups, stable IDs, hard invariants, metrics, dependencies and fallback decisions. They are subcases of existing gates, not 37 new gates or adopted P-series checks. All unexecuted.
+[Machine-readable gate plan](A5_TECHNICAL_GATE_PLAN.json) contains 37 planned experiment groups, stable IDs, hard invariants, metrics, dependencies and fallback decisions. They are subcases of existing gates, not 37 new gates or adopted P-series checks. All 37 full experiment groups remain incomplete; partial evidence is recorded separately.
 
 ## 2. Reference profile and resource measurement
 
@@ -30,7 +30,7 @@ Reuse generalized REF-WIN-8: Windows 11 x64, mobile 11th-generation i5 class, fo
 | Normal open app | 150–350 MB attributable incremental private memory |
 | Specialist job | less than 500 MB extra above open app |
 | Background helper, if needed | less than 100 MB incremental private memory; prefer OS-owned scheduling |
-| Available system memory reserve | 500 MB provisional admission/stop heuristic |
+| Available system memory reserve | 500 MB adopted P0 minimum; admission arithmetic remains proposed |
 | Heavy specialist jobs | one at a time initially |
 | Local AI | no fixed allowance or persistent resident model; admit only measured demand, rights and value |
 

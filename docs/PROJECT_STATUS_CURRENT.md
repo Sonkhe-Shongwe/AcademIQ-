@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-10: EV-0110: P0 bounded delivery accepted, 9/9 implemented and verified, 3/3 original checks earned (3/33 overall). Owner-reported installed 26/26, both exit 0, zero observed remaining processes, approved sampled resource envelope passed. All broader AC/F/TG and release obligations retained; P1 portable next under ADR-024. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
+Updated 2026-12-10: EV-0111 final P0 consolidation; EV-0110 closure unchanged (9/9 implemented and verified, 3/3 P0, 3/33 overall). P1-M01 portable next. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
 
 ## Product development dashboard (primary)
 
@@ -32,7 +32,7 @@ Packages formally closed: 1/11. Original delivery checks earned: 3/33 (9.1%). No
 | A3 | Provisionally accepted logical architecture for design |
 | A4 | Accepted current design; A4.1 historical comparison verified; A4.2 accepted |
 | A5 | Owner-adopted blueprint, accepted 1/1; runtime debt retained |
-| A6 | In progress; P0 portable and phased native implementation |
+| A6 | In progress; bounded P0 accepted, portable P1 next |
 | A7 | Not started; separate authorization |
 
 | Metric | Prior EV-0099 | Current EV-0110 |
@@ -45,7 +45,7 @@ Packages formally closed: 1/11. Original delivery checks earned: 3/33 (9.1%). No
 | Foundation F-01–04 | 0/4 | 0/4 |
 | Technical gates TG01–08 | 0/8 | 0/8 |
 
-P0 +100 pp; overall delivery +9.1 pp; AC/F/TG and planning unchanged. 37 full technical experiment groups incomplete. [Adopted delivery matrix](implementation/A5_DELIVERY_MATRIX.json) and [acceptance criteria](ACCEPTANCE_CRITERIA.md) retain original identities, conditional P8 disposition, EX-01/02 exploratory, F-01 identity/governance, F-02 startup/recovery/checkpoint, F-03 privacy/isolation, F-04 validator/migration readiness.
+EV-0110 closure earned +100 pp P0 and +9.1 pp overall delivery; EV-0111 consolidation changes no counts. AC/F/TG and planning unchanged. 37 full technical experiment groups incomplete. [Adopted delivery matrix](implementation/A5_DELIVERY_MATRIX.json) and [acceptance criteria](ACCEPTANCE_CRITERIA.md) retain original identities, conditional P8 disposition, EX-01/02 exploratory, F-01 identity/governance, F-02 startup/recovery/checkpoint, F-03 privacy/isolation, F-04 validator/migration readiness.
 
 ## Historical indicative source coverage (not earned acceptance)
 
@@ -102,11 +102,11 @@ EV-0077: M07 writable activation sub-slice passed 10/10. Both milestone numerato
 | Native sealed selection tests | 10/10 passed | EV-0076; both actual child exits before/after commit (79/80), epoch/replay and lease |
 | Native writable activation tests | 10/10 passed | EV-0077; old/new writable switch, retained backup, epoch/permit checks and both actual child exits; historical cooperative proof; later worker evidence EV-0092 |
 
-Do not sum suites or count repeated runs as new assertions. Historical source checkpoint 29d627e and governance correction d58f0ca; see evidence for exact pins and failed/partial results. Early native lifetime and resource measurements remain inconclusive for full integrated target acceptance. Native validator passed at an earlier owner-local revision (EV-0050), current owner-local revision/hooks/custody remain unverified.
+Do not sum suites or count repeated runs as new assertions. Historical source checkpoint 29d627e and governance correction d58f0ca; see evidence for exact pins and failed/partial results. Early partial native measurements remain historical; EV-0110 passed the bounded installed envelope, not full production TG01 acceptance. Native validator passed at an earlier owner-local revision (EV-0050), current owner-local revision/hooks/custody remain unverified.
 
 ## Constraints and decisive next work
 
-ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. ADR-027 permits exact synthetic installer execution and removal; no irreversible stack selection, other installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 bounded closure achieved; next portable P1 only, applicable TG05 retained. R0 additional expenditure.
+ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. ADR-027 exact synthetic installer execution/removal completed and consumed; no irreversible stack selection, other installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 bounded closure achieved; next portable P1 only, applicable TG05 retained. R0 additional expenditure.
 
 Next: P1-M01, portable programme and period management under ADR-024. Read adopted contracts, catalogue and FX-04; implement and independently verify in one meaningful batch. No P0 replay or further installer execution.
 

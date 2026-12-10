@@ -35,7 +35,7 @@ Independently verify remote HEAD, repository identity and branch. Read AGENTS an
 
 ### Context budget and source precedence
 
-At startup load governance, pinned state, current scorecard, phase policy and delivery directive. Resolve reference paths structurally without reading every historical artifact. Retrieve applicable decision clauses, contracts, latest evidence and test instructions on demand; expand only for conflict, dependency or decisive failure. A dated receipt is evidence at its revision, not a task queue. For P0, the [target handoff](../implementation/P0_TARGET_VERIFICATION_HANDOFF.md) is the execution guide, not a new grant. Avoid asking the owner to repeat verified evidence or run an already completed probe. A documentation-only descendant does not invalidate unchanged source evidence; compare trees and run structural checks, not redundant runtime tests.
+At startup load governance, pinned state, current scorecard, phase policy and delivery directive. Resolve reference paths structurally without reading every historical artifact. Retrieve applicable decision clauses, contracts, latest evidence and test instructions on demand; expand only for conflict, dependency or decisive failure. A dated receipt is evidence at its revision, not a task queue. The [P0 handoff](../implementation/P0_TARGET_VERIFICATION_HANDOFF.md) is now a closed-package evidence reference; live state controls P1 routing. Never replay a consumed P0 operation. Avoid asking the owner to repeat verified evidence or run an already completed probe. A documentation-only descendant does not invalidate unchanged source evidence; compare trees and run structural checks, not redundant runtime tests.
 
 ## Operation lifecycle
 

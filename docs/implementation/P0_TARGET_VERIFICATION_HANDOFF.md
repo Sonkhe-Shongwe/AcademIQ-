@@ -5,3 +5,5 @@
 Remaining ordinary-user compatibility, long-path support, full cold/warm statistics, real specialist workloads, version upgrade and full rights/production gate obligations retained, not waived. All full TG/AC/F remain open. No release, production data or irreversible native commitment.
 
 Next: P1-M01 portable programme/period management under ADR-024, with applicable TG05 and original FX-04. P1 0/5 before implementation. Administrator PowerShell only for any future owner-local actions. [Roadmap](../DEVELOPMENT_ROADMAP.md) · [Scorecard](../PROJECT_STATUS_CURRENT.md).
+
+Final consolidation EV-0111: this is a closed-package reference, not an executable handoff. Earlier P0 instructions and attempts remain in the evidence register and pinned history. Use [live state](../../CONTINUATION_STATE.json) for active routing. No owner-local action required.

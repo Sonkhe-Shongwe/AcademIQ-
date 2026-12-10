@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (portable and phased native P0)",
+      "title": "Working vertical slices (P1 portable; bounded P0 closed)",
       "prerequisites": [
         "A5 adopted; independently testable portable slices under ADR-024 and phased native P0 implementation/synthetic integration under ADR-026; applicable TG prerequisites retained",
         "P0 bounded delivery accepted EV-0110; ADR-027 exact installer execution/removal consumed. P1 portable only under ADR-024; no irreversible native commitment, further installer execution, production data, deployment, release, paid services, global installation or private transfer; A7 separate.",
@@ -1134,6 +1134,11 @@
       "path": "docs/evidence/2026-12-10-EV-0110-p0-bounded-closure.md",
       "purpose": "P0 closure adjudication against original three bounded checks, exact observed metrics and residuals",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0111-p0-final-consolidation.md",
+      "purpose": "Final P0 documentation and repository structural health consolidation; closure evidence unchanged",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1142,18 +1147,17 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0110: P0 bounded delivery accepted, 9/9 implemented and verified, 3/3 original checks earned (3/33 overall). Owner-reported installed 26/26, both exit 0, zero observed remaining processes, approved sampled resource envelope passed. All broader AC/F/TG and release obligations retained; P1 portable next under ADR-024.",
+    "evidenceSummary": "EV-0111 final P0 documentation/health consolidation; EV-0110 closure unchanged: 9/9 milestones, 3/3 P0, 3/33 overall, installed 26/26 reported. P1-M01 portable next. ADR-027 consumed; no new execution or credit.",
     "unexecutedChecks": [
       "P1-C01/02/03 and remaining package checks; begin P1-M01 independently testable portable programme/period slice; applicable TG05 prerequisites and actual domain isolation retained.",
-      "Current checkpoint local validator, applicable runtime/hooks/custody (parent validator owner-reported valid)",
+      "Current owner-local revision/hooks/custody and native validator not independently verified; connector-equivalent checks performed at EV-0111, no product credit.",
       "Remaining 30 original delivery checks; P0 three bounded checks accepted EV-0110",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
       "Broader accessibility, supported-target runtime and rights verification"
     ],
     "approvedVerificationCommands": [
-      "python docs/continuation/validate_state.py",
-      "python research/probes/p0_native/test_store.py"
+      "python docs/continuation/validate_state.py"
     ],
     "checkedCriteria": [
       "P0-C01",
@@ -1230,7 +1234,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "f8b131784d94668d2ab094281192cc51b6915838",
+      "remoteHeadSha": "fdef67e3b53b7b661d864e74e2179a773d683849",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1239,7 +1243,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0110 P0 closed at bounded synthetic delivery scope (9/9, 3/3). Next P1-M01: under ADR-024 read adopted programme/period contracts, data catalogue and P1 FX-04, implement and independently verify portable programme/period CRUD, overlap, stable identity and archive semantics in a meaningful batch. P1 0/5 before implementation; no new native or installer authority; applicable TG05 domain safeguards retained. No owner-local test replay. R0.",
+  "nextAuthorizedAction": "EV-0111 P0 final consolidation complete; no P0 execution queued. Start P1-M01 under ADR-024: read adopted programme/period contracts, physical catalogue and FX-04, implement portable programme/period CRUD, overlapping periods, stable identity and archive semantics; independently verify actual behavior in a meaningful batch. P1 0/5, P0 9/9 and 3/3, overall 3/33; TG05 domain constraints retained. No further installer, new native, production-data, release or A7 authority. Administrator PowerShell only for authorized local work. No owner-local action now. R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1656,6 +1660,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0110-p0-bounded-closure.md",
       "role": "EV-0110 P0 bounded acceptance and P1 portable routing, no scope or denominator change"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0111-p0-final-consolidation.md",
+      "role": "EV-0111 final closed-package audit and P1 routing; no new product evidence or authority"
     }
   ],
   "existingGovernance": {
@@ -1686,6 +1694,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "fa86bb3ab68d857a238049627282fa3830aec088f9033128ea72dd13d1ace0d1"
+    "canonicalSha256": "cc7e627db91c8289b0dc0310da31c850fe1c0491fc0a32709ae9238883eba4e7"
   }
 }
