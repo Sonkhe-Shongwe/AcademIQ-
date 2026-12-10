@@ -22,9 +22,9 @@ function snapshot(file,w){const db=new DatabaseSync(file,{readOnly:true});try{
  }finally{db.close();}}
 function manifest(b,r,w){if(!id(r.id)||r.workspace_id!==w||r.kind!=='FILE_PROMOTION'||r.private_manifest_key!==r.id||!digest(r.manifest_digest)||hash(b)!==r.manifest_digest)fail('BACKUP_CUSTODY');
  const m=JSON.parse(b);if(m.version!==1||m.workspaceId!==w||m.operationId!==r.id||!digest(m.sha256)||!Number.isSafeInteger(m.byteLength)||m.byteLength<1||m.byteLength>MAX||!json({version:1,workspaceId:w,operationId:r.id,sha256:m.sha256,byteLength:m.byteLength}).equals(b))fail('BACKUP_CUSTODY');return m;}
-function inventory(dir,w,source){
+function inventory(dir,w,source,copy=true){
  const db=read(path.join(dir,'snapshot.sqlite'),DB_MAX),{version,rows}=snapshot(path.join(dir,'snapshot.sqlite'),w),entries=[],seen=new Set();let total=db.length;
- function add(name,b){if(seen.has(name))return;total+=b.length;if(total>TOTAL)fail('BACKUP_LIMIT');seen.add(name);if(source)writeNew(path.join(dir,name),b);entries.push({name,sha256:hash(b),byteLength:b.length});}
+ function add(name,b){if(seen.has(name))return;total+=b.length;if(total>TOTAL)fail('BACKUP_LIMIT');seen.add(name);if(source&&copy)writeNew(path.join(dir,name),b);entries.push({name,sha256:hash(b),byteLength:b.length});}
  function get(name,folder,original,max){return read(source?path.join(source,folder,original):path.join(dir,name),max);}
  const expected={manifests:[],stages:[],blobs:new Set()};
  for(const r of rows){if(!['PREPARED','RECONCILED'].includes(r.state)||r.attempt!==(r.state==='PREPARED'?0:1))fail('UNRESOLVED_CUSTODY');
@@ -50,4 +50,4 @@ function createBackup(store,custodyRoot,backupRoot,w,k){root(custodyRoot);root(b
   const verified=inventory(dir,w,null);if(!b.equals(json(verified)))fail('BACKUP_MANIFEST');exact(names(dir),['snapshot.sqlite','manifest.json',...m.files.map(x=>x.name)]);
   writeNew(path.join(dir,'complete.json'),json({version:1,manifestSha256:hash(b)}));return validateBackup(dir,w);});
 }
-module.exports={createBackup,validateBackup};
+module.exports={createBackup,validateBackup,backupIO:Object.freeze({inventory,root,names,exact})};

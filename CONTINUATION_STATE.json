@@ -578,6 +578,26 @@
       "path": "docs/evidence/2026-12-10-A6-P0-private-backup.md",
       "purpose": "P0 backup verification evidence and limits",
       "status": "verified"
+    },
+    {
+      "path": "src/portable/core/restore_staging.cjs",
+      "purpose": "Portable private restore staging and sealed-generation selection",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/restore_staging.test.cjs",
+      "purpose": "21 actual SQLite/filesystem restore assertions",
+      "status": "tested"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0044-restore-staging-results.json",
+      "purpose": "EV-0044 observed test results and exact source pins",
+      "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-A6-P0-restore-staging.md",
+      "purpose": "P0 restore staging evidence and limitations",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -586,7 +606,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "Current: A4 adopted 120/120 source and owner-reported 44/44 browser (EV-0026/27); A5 adopted 4/4 drafts, 70/70 structural checks (EV-0027..30,37); 194/194 isolated feasibility assertions (EV-0031..36); P0 source 51/51, identical published rerun (EV-0037). EV-0038 documentation audit reconciles authority, navigation and evidence; no additional source or acceptance credit. Native validator execution pending; connector equivalent checks only. Historical detail in docs/evidence/README.md and preserved receipts. EV-0039: 26/26 new portable SQLite assertions, 51/51 original boundary regression after harness correction; 77/77 source assertion instances, full acceptance unchanged. EV-0040: 20/20 new portable storage guards; 26/26 SQLite regression. 97 distinct verified P0 source assertions; full gates unchanged. EV-0041: 29/29 new response integration, 77/77 regressions; 126 distinct verified P0 source assertions; full gates unchanged. EV-0042: 22/22 new private file custody assertions; 148 cumulative verified P0 source assertions, prior suites not rerun; full gates unchanged. EV-0043: 22/22 new private backup assertions and 148/148 regressions; 170 distinct verified P0 source assertions; full gates unchanged.",
+    "evidenceSummary": "Current: A4 adopted 120/120 source and owner-reported 44/44 browser (EV-0026/27); A5 adopted 4/4 drafts, 70/70 structural checks (EV-0027..30,37); 194/194 isolated feasibility assertions (EV-0031..36); P0 source 51/51, identical published rerun (EV-0037). EV-0038 documentation audit reconciles authority, navigation and evidence; no additional source or acceptance credit. Native validator execution pending; connector equivalent checks only. Historical detail in docs/evidence/README.md and preserved receipts. EV-0039: 26/26 new portable SQLite assertions, 51/51 original boundary regression after harness correction; 77/77 source assertion instances, full acceptance unchanged. EV-0040: 20/20 new portable storage guards; 26/26 SQLite regression. 97 distinct verified P0 source assertions; full gates unchanged. EV-0041: 29/29 new response integration, 77/77 regressions; 126 distinct verified P0 source assertions; full gates unchanged. EV-0042: 22/22 new private file custody assertions; 148 cumulative verified P0 source assertions, prior suites not rerun; full gates unchanged. EV-0043: 22/22 new private backup assertions and 148/148 regressions; 170 distinct verified P0 source assertions; full gates unchanged. EV-0044: 21/21 new restore staging/selection and 170/170 regressions; 191 distinct verified P0 source assertions; full gates unchanged.",
     "unexecutedChecks": [
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
@@ -662,7 +682,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "cb52d257d0f398301689081b22ed5874d65d9630",
+      "remoteHeadSha": "5f35588287f10f0148dc04aab0dd00454c0ddb6e",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -671,7 +691,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "A6 P0: implement isolated restore staging from verified bundles, verify reconstructed DB and file custody, and exercise interruption-safe store-selection/recovery on synthetic stores without replacing owner data. Preserve explicit replacement confirmation, native/A7/release holds and applicable TG05/TG08 prerequisites. No routine owner action.",
+  "nextAuthorizedAction": "A6 P0: perform a bounded portable foundation integration and startup/worker-resource readiness batch, identify remaining concrete gaps for P0-C01/C02/C03 and applicable TG01/TG05/TG07/TG08, then prepare a consolidated target-verification and authority handoff rather than extend P0 indefinitely. Restore live activation, store epochs, native ACL and reminder reconciliation remain unverified. No owner data replacement, install, native commitment, A7 or release without authority.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -820,6 +840,10 @@
     {
       "path": "docs/evidence/2026-12-10-A6-P0-private-backup.md",
       "role": "EV-0043 22/22 new private backup assertions and 148/148 regression; no formal acceptance"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-A6-P0-restore-staging.md",
+      "role": "EV-0044 21/21 new restore assertions and 170/170 regression; no formal acceptance"
     }
   ],
   "existingGovernance": {
@@ -850,6 +874,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "8238d0010afd8d205cd989b78187cdbd64a7615be37c7052fa9527859c91a0dd"
+    "canonicalSha256": "e8d86e76e3b5ba0ce829d9a62cc3545806c8662830a418ab74996a789c34f819"
   }
 }

@@ -169,3 +169,7 @@ Private bounded staging and manifest, scoped durable intent, no-overwrite conten
 ## 2026-12-10 | EV-0043 P0 verified private backup
 
 Synchronous SQLite snapshot lease, exact custody inventory and independently verified private backup manifest/completion marker; pending staged bytes retained, unknown/incomplete rejected. 22/22 new and 148/148 regression assertions, 170 distinct verified source assertions. No full acceptance credit. [Evidence](docs/evidence/2026-12-10-A6-P0-private-backup.md).
+
+## 2026-12-10 | EV-0044 P0 restore staging and selection
+
+Separate private generation reconstruction and exact inventory validation, ready marker, append-only external selection journal with explicit confirmation, real interrupted-process tests before/after selection. 21/21 new and 170/170 regressions; 191 verified distinct assertions. No live activation or full acceptance credit. [Evidence](docs/evidence/2026-12-10-A6-P0-restore-staging.md).

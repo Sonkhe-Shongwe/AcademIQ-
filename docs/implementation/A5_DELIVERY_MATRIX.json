@@ -100,6 +100,16 @@
           "scope": "22 portable DB/file backup and integrity assertions plus 148 regressions; no restore or target acceptance",
           "passed": 22,
           "failed": 0
+        },
+        {
+          "ref": "docs/evidence/2026-12-10-A6-P0-restore-staging.md",
+          "checks": [
+            "P0-C02",
+            "P0-C03"
+          ],
+          "scope": "21 portable isolated restore/sealed-generation selection assertions, plus 170 regressions; not live activation or full target acceptance",
+          "passed": 21,
+          "failed": 0
         }
       ]
     },

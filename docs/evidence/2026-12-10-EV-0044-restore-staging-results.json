@@ -1,0 +1,144 @@
+{
+  "evidence": "EV-0044",
+  "expectedParent": "5f35588287f10f0148dc04aab0dd00454c0ddb6e",
+  "runtime": "v22.16.0",
+  "sqlite": "3.49.1",
+  "platform": "linux",
+  "command": "node tests/portable/restore_staging.test.cjs",
+  "sourceHashes": {
+    "private_backup": "5f5abc12f0b7b358bfd1cdaaf2419ccc24a6f855249250da3a1ceeeaa180aa90",
+    "restore_staging": "1c906f741923d95e97b9bc162badd9f85c98105432fc4819a66c19a697d2980a",
+    "restore_staging_test": "feff7f08959bda6231afb450ccd312d22b7223d27e2b42789371257b646bb215"
+  },
+  "results": [
+    {
+      "name": "verified bundle reconstructs separate DB and custody directories",
+      "passed": true
+    },
+    {
+      "name": "restored DB retains prepared and reconciled states",
+      "passed": true
+    },
+    {
+      "name": "second generation independently verified and differs",
+      "passed": true
+    },
+    {
+      "name": "existing generation never overwritten",
+      "passed": true
+    },
+    {
+      "name": "wrong workspace and unsafe generation refused",
+      "passed": true
+    },
+    {
+      "name": "same or nested backup and restore roots refused",
+      "passed": true
+    },
+    {
+      "name": "incomplete backup rejected before generation creation",
+      "passed": true
+    },
+    {
+      "name": "tampered restored blob fails validation",
+      "passed": true
+    },
+    {
+      "name": "unexpected restored custody file rejected",
+      "passed": true
+    },
+    {
+      "name": "symlinked restored directory rejected",
+      "passed": true
+    },
+    {
+      "name": "actual interruption before restore ready marker leaves unselectable generation",
+      "passed": true
+    },
+    {
+      "name": "no selection without explicit confirmation",
+      "passed": true
+    },
+    {
+      "name": "initial selection uses verified generation and durable commit",
+      "passed": true
+    },
+    {
+      "name": "wrong target digest and stale prior rejected",
+      "passed": true
+    },
+    {
+      "name": "actual crash before journal rename preserves prior selection",
+      "passed": true
+    },
+    {
+      "name": "changed pending intent cannot be replayed with a different generation",
+      "passed": true
+    },
+    {
+      "name": "actual crash after journal rename selects complete new generation",
+      "passed": true
+    },
+    {
+      "name": "same committed operation replay does not append duplicate",
+      "passed": true
+    },
+    {
+      "name": "corrupt selected generation fails closed without silently selecting old",
+      "passed": true
+    },
+    {
+      "name": "journal gap fails closed",
+      "passed": true
+    },
+    {
+      "name": "original live data and backup bytes remain unchanged",
+      "passed": true
+    }
+  ],
+  "passed": 21,
+  "failed": 0,
+  "regressions": [
+    {
+      "suite": "sqlite_store.test.cjs",
+      "blob": "682284d1dcdd4991766279972173f60a2f010d50",
+      "passed": 26,
+      "failed": 0
+    },
+    {
+      "suite": "storage_guards.test.cjs",
+      "blob": "3b5bb53547e00f908b4625644f0ec59fdfe9084d",
+      "passed": 20,
+      "failed": 0
+    },
+    {
+      "suite": "response_integration.test.cjs",
+      "blob": "8df93639e7bad6f0aff59036854f244a1b882938",
+      "passed": 29,
+      "failed": 0,
+      "scope": "Local exact adopted CreateProgramme projection canonical SHA-256 11e76fb1b65a1cc5eb525263fd3d54a3859343ce92df4d265f1c6278bc276a97"
+    },
+    {
+      "suite": "file_custody.test.cjs",
+      "blob": "de0a2ab9cd20580e45bac0da9fcda72e2f036a9c",
+      "passed": 22,
+      "failed": 0
+    },
+    {
+      "suite": "private_backup.test.cjs",
+      "blob": "85df571e1f59e6f3f7483b468c9f69bd08be286d",
+      "passed": 22,
+      "failed": 0
+    },
+    {
+      "suite": "command_boundary.test.cjs",
+      "blob": "c777abaaa6203eca905562962fce5306a4f5cce2",
+      "passed": 51,
+      "failed": 0,
+      "scope": "Connector V8, exact complete 62-operation schema, actual SHA-256",
+      "schemaBlob": "174369efb65a1a9f9f7856ca37ed7d25c44272aa"
+    }
+  ],
+  "totalPassed": 191,
+  "totalFailed": 0
+}

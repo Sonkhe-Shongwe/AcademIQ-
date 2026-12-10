@@ -762,6 +762,16 @@
       "scope": "Verified snapshot/manifest/file inventory and completion marker interruption; restore switch and target tests outstanding",
       "passed": 22,
       "failed": 0
+    },
+    {
+      "ref": "docs/evidence/2026-12-10-A6-P0-restore-staging.md",
+      "caseIds": [
+        "TG05-E04",
+        "TG05-E05"
+      ],
+      "scope": "Isolated directory restore, exact inventory and sealed generation selection before/after interruption; active store, archive, reminder and target cases open",
+      "passed": 21,
+      "failed": 0
     }
   ],
   "ownerDisposition": {
