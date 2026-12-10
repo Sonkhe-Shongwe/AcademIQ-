@@ -664,6 +664,21 @@
       "path": "docs/evidence/2026-12-10-EV-0049-state-schema-correction.md",
       "purpose": "Owner-reported native validator failure and verified connector-side correction",
       "status": "verified"
+    },
+    {
+      "path": "research/probes/p0_native/check_lock.py",
+      "purpose": "Standalone pre-fetch lock validation; six synthetic tests",
+      "status": "tested"
+    },
+    {
+      "path": "research/probes/p0_native/test_check_lock.py",
+      "purpose": "Six executed standalone lock checks",
+      "status": "tested"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0050-native-lock-resume.md",
+      "purpose": "Owner-reported native validation and lock resolution; quoting failure and correction",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -672,7 +687,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "Current: A4 adopted 120/120 source and owner-reported 44/44 browser (EV-0026/27); A5 adopted 4/4 drafts, 70/70 structural checks (EV-0027..30,37); 194/194 isolated feasibility assertions (EV-0031..36); P0 source 51/51, identical published rerun (EV-0037). EV-0038 documentation audit reconciles authority, navigation and evidence; no additional source or acceptance credit. Native validator execution pending; connector equivalent checks only. Historical detail in docs/evidence/README.md and preserved receipts. EV-0039: 26/26 new portable SQLite assertions, 51/51 original boundary regression after harness correction; 77/77 source assertion instances, full acceptance unchanged. EV-0040: 20/20 new portable storage guards; 26/26 SQLite regression. 97 distinct verified P0 source assertions; full gates unchanged. EV-0041: 29/29 new response integration, 77/77 regressions; 126 distinct verified P0 source assertions; full gates unchanged. EV-0042: 22/22 new private file custody assertions; 148 cumulative verified P0 source assertions, prior suites not rerun; full gates unchanged. EV-0043: 22/22 new private backup assertions and 148/148 regressions; 170 distinct verified P0 source assertions; full gates unchanged. EV-0044: 21/21 new restore staging/selection and 170/170 regressions; 191 distinct verified P0 source assertions; full gates unchanged. EV-0045: 15/15 new startup/readiness and 191/191 regressions; 206 distinct verified P0 source assertions; full gates unchanged; target handoff prepared. EV-0046: owner-reported partial target inventory, no new tests or acceptance; local HEAD and exact toolchain pending. EV-0047: owner exact toolchain/HEAD, independent reported ancestor comparison and candidate top-level rights preflight; no new tests or acceptance. EV-0048: ADR-025 isolated Tauri feasibility authorized; 6/6 Python audit and 5/5 mock/config pre-build checks; no Rust/Windows compile or formal credit; 206 portable unchanged. Owner-local terminal preference recorded; preparation script elevation-only refusal removed. Static diff checked; Windows execution pending. No new acceptance credit. EV-0049: owner-local validator rejected four unsupported drafted artifact statuses; corrected to proposed. Full pinned schema, canonical digest, identity, phase/package and tree reference checks performed by connector equivalent. Native validator rerun pending; no product acceptance credit.",
+    "evidenceSummary": "Current: A4 adopted 120/120 source and owner-reported 44/44 browser (EV-0026/27); A5 adopted 4/4 drafts, 70/70 structural checks (EV-0027..30,37); 194/194 isolated feasibility assertions (EV-0031..36); P0 source 51/51, identical published rerun (EV-0037). EV-0038 documentation audit reconciles authority, navigation and evidence; no additional source or acceptance credit. Native validator execution pending; connector equivalent checks only. Historical detail in docs/evidence/README.md and preserved receipts. EV-0039: 26/26 new portable SQLite assertions, 51/51 original boundary regression after harness correction; 77/77 source assertion instances, full acceptance unchanged. EV-0040: 20/20 new portable storage guards; 26/26 SQLite regression. 97 distinct verified P0 source assertions; full gates unchanged. EV-0041: 29/29 new response integration, 77/77 regressions; 126 distinct verified P0 source assertions; full gates unchanged. EV-0042: 22/22 new private file custody assertions; 148 cumulative verified P0 source assertions, prior suites not rerun; full gates unchanged. EV-0043: 22/22 new private backup assertions and 148/148 regressions; 170 distinct verified P0 source assertions; full gates unchanged. EV-0044: 21/21 new restore staging/selection and 170/170 regressions; 191 distinct verified P0 source assertions; full gates unchanged. EV-0045: 15/15 new startup/readiness and 191/191 regressions; 206 distinct verified P0 source assertions; full gates unchanged; target handoff prepared. EV-0046: owner-reported partial target inventory, no new tests or acceptance; local HEAD and exact toolchain pending. EV-0047: owner exact toolchain/HEAD, independent reported ancestor comparison and candidate top-level rights preflight; no new tests or acceptance. EV-0048: ADR-025 isolated Tauri feasibility authorized; 6/6 Python audit and 5/5 mock/config pre-build checks; no Rust/Windows compile or formal credit; 206 portable unchanged. Owner-local terminal preference recorded; preparation script elevation-only refusal removed. Static diff checked; Windows execution pending. No new acceptance credit. EV-0049: owner-local validator rejected four unsupported drafted artifact statuses; corrected to proposed. Full pinned schema, canonical digest, identity, phase/package and tree reference checks performed by connector equivalent. Native validator rerun pending; no product acceptance credit. EV-0050: owner-reported native validator passed at e47e239; 405 packages resolved before inline Python quoting failure. 6/6 standalone lock tests; Windows resume not executed.",
     "unexecutedChecks": [
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
@@ -748,7 +763,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "7e0583206011a0445f2f87d49e8eafbd0adaab15",
+      "remoteHeadSha": "e47e239274e35b04b82a872722d987009ef6a717",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -757,7 +772,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "P0 native feasibility under ADR-025: owner-local guarded (Administrator PowerShell accepted) primary-clone fast-forward (last owner HEAD 3c093c3; recheck current branch/cleanliness/ancestry) and structural validator. Archive exact reviewed research/probes/p0_native into a fresh isolated temp workspace, execute prepare.ps1 for project-scoped official registry dependency resolution/fetch and read-only audit only. Return Cargo.lock, audit.json and license-texts.zip; keep metadata.json local. Review exact selected dependency hashes, license texts, build scripts and rights before locked offline native compilation. No repeated approval for admitted probe work; no final platform choice, global install, production data, deployment, release or A7. P0 dependency retained.",
+  "nextAuthorizedAction": "P0 native probe under ADR-025: owner reported successful fast-forward and native structural validator at e47e239, Rust/Cargo 1.99.1 and lock resolution of 405 packages; inline Python check failed before fetch due Windows PowerShell quote removal. Guarded sync to corrected checkpoint and run repository prepare.ps1 -ResumeRoot on exact existing isolated probe with Cargo.lock and cache. Do not resolve a new lock. Return Cargo.lock, audit.json, license-texts.zip; keep metadata local. Review rights and build scripts before locked offline compile. No global install, production data, deployment, final stack decision or release.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -930,6 +945,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0049-state-schema-correction.md",
       "role": "EV-0049 native structural validator rejected four drafted status values; corrected without schema change"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0050-native-lock-resume.md",
+      "role": "EV-0050 native validator passed at parent, lock resolution reported, quote failure corrected; no formal credit"
     }
   ],
   "existingGovernance": {
@@ -960,6 +979,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "310e98014774bef317cf261da0ffef969d74567c9fa1e990d4cf959c89f77baf"
+    "canonicalSha256": "0872b541128413403e5d489fc7c796bf25b75df07d7523cc8b4c26b090b38b6d"
   }
 }

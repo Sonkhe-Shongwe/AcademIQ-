@@ -57,3 +57,5 @@ Do not sum these into acceptance percentages. Repeated execution is not addition
 [Gate consolidation](implementation/A5_GATE_CONSOLIDATION.md) · [Risk register](RISK_REGISTER.md) · [Full evidence register](evidence/README.md).
 
 EV-0049: owner-local structural validator exposed four unsupported artifact status values. Corrected to proposed without changing schema or validator; connector-equivalent full validation passed. Native rerun and dependency preparation remain next. No formal acceptance credit.
+
+EV-0050: owner-reported native validator passed; 405 packages resolved, then inline Python quoting failed before crate fetch. Standalone lock checker 6/6 synthetic checks, explicit resume prepared. Prior evidence and acceptance percentages unchanged; actual audit and build pending.
