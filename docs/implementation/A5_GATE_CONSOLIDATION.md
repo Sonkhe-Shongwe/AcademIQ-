@@ -30,3 +30,5 @@ Recommend a **phased A6 authorization** after review of A5: bounded portable dom
 ADR-024 adopted phased A6 route on 2026-12-10; earlier proposal historical. P0 portable components admitted, native commitments and A7 held; all applicable TG obligations remain. EV-0037.
 
 EV-0039: existing Node 22.16.0 and built-in experimental SQLite 3.49.1 used for portable P0 adapter, 26/26 selected real DB tests; top-level installed Node license inspected, hashes and limitations recorded. TG05/TG08 residuals remain open; no final runtime selection, new package or runtime distribution. [Evidence](../evidence/2026-12-10-A6-P0-sqlite-store.md).
+
+EV-0045: portable P0 startup integration and consolidated [target handoff](P0_TARGET_VERIFICATION_HANDOFF.md), 206/206 source assertions across eight suites. No native or gate acceptance. Single read-only owner-local inventory is the next decisive prerequisite, not another generic diagnostic.

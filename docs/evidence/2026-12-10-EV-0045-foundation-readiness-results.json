@@ -1,0 +1,147 @@
+{
+  "evidence": "EV-0045",
+  "expectedParent": "2c73572708c2501aded984a0fe8e62c22c48368d",
+  "runtime": "v22.16.0",
+  "sqlite": "3.49.1",
+  "platform": "linux",
+  "command": "node tests/portable/foundation_readiness.test.cjs",
+  "sourceHashes": {
+    "foundation_runtime": "1ed7df0decf2fc88e8766410a21b7767e298cb1184e9c81e4746816a2e2914bb",
+    "foundation_readiness_test": "5d4a0d61609bf639d0306d8c35b766b5d26d58afe8b94cfa672f5c5c732506c8"
+  },
+  "metrics": [
+    {
+      "elapsedMs": 152.17,
+      "rssBytes": 31182848
+    },
+    {
+      "elapsedMs": 106.1,
+      "rssBytes": 31047680
+    },
+    {
+      "elapsedMs": 86.36,
+      "rssBytes": 31047680
+    },
+    {
+      "elapsedMs": 94.37,
+      "rssBytes": 31178752
+    },
+    {
+      "elapsedMs": 91.41,
+      "rssBytes": 31313920
+    }
+  ],
+  "metricScope": "Fresh Node child process spawn to exit, includes fixed 25ms observation delay; RSS sampled once, not peak/private bytes, GUI launch or full process tree.",
+  "results": [
+    {
+      "name": "explicit creation initializes private foundation",
+      "passed": true
+    },
+    {
+      "name": "creation cannot overwrite existing store",
+      "passed": true
+    },
+    {
+      "name": "missing store fails without creating files",
+      "passed": true
+    },
+    {
+      "name": "invalid zone refuses creation without partial initialization",
+      "passed": true
+    },
+    {
+      "name": "shared root rejected",
+      "passed": true
+    },
+    {
+      "name": "alias root rejected",
+      "passed": true
+    },
+    {
+      "name": "missing custody directory does not silently regenerate",
+      "passed": true
+    },
+    {
+      "name": "startup reconciles prepared operation and returns safe counts",
+      "passed": true
+    },
+    {
+      "name": "startup replay does not issue duplicate operation",
+      "passed": true
+    },
+    {
+      "name": "startup reports orphan without deleting or exposing name",
+      "passed": true
+    },
+    {
+      "name": "startup reports corrupt operation without exposing data or marking ready",
+      "passed": true
+    },
+    {
+      "name": "close invalidates runtime and allows reopen",
+      "passed": true
+    },
+    {
+      "name": "fresh-process startup and clean exit measured in five synthetic trials",
+      "passed": true
+    },
+    {
+      "name": "fixed leaf subprocess timeout terminates and reaps direct child",
+      "passed": true
+    },
+    {
+      "name": "fixed leaf subprocess excessive output fails bounded capture",
+      "passed": true
+    }
+  ],
+  "passed": 15,
+  "failed": 0,
+  "regressions": [
+    {
+      "suite": "sqlite_store.test.cjs",
+      "passed": 26,
+      "failed": 0
+    },
+    {
+      "suite": "storage_guards.test.cjs",
+      "passed": 20,
+      "failed": 0
+    },
+    {
+      "suite": "response_integration.test.cjs",
+      "passed": 29,
+      "failed": 0,
+      "scope": "Local exact adopted CreateProgramme projection canonical SHA-256 11e76fb1b65a1cc5eb525263fd3d54a3859343ce92df4d265f1c6278bc276a97"
+    },
+    {
+      "suite": "file_custody.test.cjs",
+      "passed": 22,
+      "failed": 0
+    },
+    {
+      "suite": "private_backup.test.cjs",
+      "passed": 22,
+      "failed": 0
+    },
+    {
+      "suite": "restore_staging.test.cjs",
+      "passed": 21,
+      "failed": 0
+    },
+    {
+      "suite": "command_boundary.test.cjs",
+      "passed": 51,
+      "failed": 0,
+      "scope": "Connector V8 exact complete 62-operation schema; actual SHA-256",
+      "schemaBlob": "174369efb65a1a9f9f7856ca37ed7d25c44272aa"
+    }
+  ],
+  "totalPassed": 206,
+  "totalFailed": 0,
+  "transferReconciliation": {
+    "rejectedUnreferencedBlob": "b0e4929cdfec0dceae397e8d35d43b64aaad2c37",
+    "cause": "alias test create/open transcription mismatch",
+    "correctedBlob": "ba0950335f5953a103b1b90442d52136a58dc630",
+    "status": "corrected before commit"
+  }
+}

@@ -772,6 +772,17 @@
       "scope": "Isolated directory restore, exact inventory and sealed generation selection before/after interruption; active store, archive, reminder and target cases open",
       "passed": 21,
       "failed": 0
+    },
+    {
+      "ref": "docs/evidence/2026-12-10-A6-P0-foundation-readiness.md",
+      "caseIds": [
+        "TG01-E04",
+        "TG05-E02",
+        "TG05-E03"
+      ],
+      "scope": "Linux core startup/exit samples and scoped startup recovery, fixed leaf-process probes only; target resource and full cases remain open",
+      "passed": 15,
+      "failed": 0
     }
   ],
   "ownerDisposition": {

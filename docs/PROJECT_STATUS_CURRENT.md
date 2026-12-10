@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-10 (EV-0044). [Native live state](../CONTINUATION_STATE.json) owns routing and authority; [decisions](ENGINEERING_DECISIONS_CURRENT.md) record grants; [evidence register](evidence/README.md) owns dated observations. This scorecard owns earned acceptance. Current grant ADR-024: phased, independently testable portable A6; A2 residual feasibility continues. No irreversible native commitment, installation, deployment, release, private transfer or A7 authority. R0 additional expenditure.
+Updated 2026-12-10 (EV-0045). [Native live state](../CONTINUATION_STATE.json) owns routing and authority; [decisions](ENGINEERING_DECISIONS_CURRENT.md) record grants; [evidence register](evidence/README.md) owns dated observations. This scorecard owns earned acceptance. Current grant ADR-024: phased, independently testable portable A6; A2 residual feasibility continues. No irreversible native commitment, installation, deployment, release, private transfer or A7 authority. R0 additional expenditure.
 
 ## Lifecycle status
 
@@ -32,7 +32,7 @@ Accepted planning milestones: **5/8 (62.5%)**. A5 documentary workstreams 4/4; a
 
 ## Owner-facing percentage display (indicative, not earned acceptance)
 
-At the owner's request for percentage reporting, retain the previous chat's illustrative equal-weight tracking: command boundary, coordinator, SQLite persistence, migrations, durable receipts, integrity, response integration, file custody, backup, restore staging/selection, native desktop/resource verification. Evidence exists in 10/11 tracked areas (90.9%, previously 9/11 or 81.8%); some areas are representative/partial, not completed. Equal-package source-coverage proxy: 10/121 (8.3%, previously 9/121 or 7.4%); P1-P10 not started. Lifecycle milestone count is 5/8 (62.5%). These are separate display indicators, not actual software/effort completion, not a new formal denominator and not substitute for P0 0/3, delivery 0/33 or AC/F/TG acceptance. No acceptance scope or denominator changed. Next report should distinguish percentage points from relative test-count growth.
+At the owner's request for percentage reporting, retain the previous chat's illustrative equal-weight tracking: command boundary, coordinator, SQLite persistence, migrations, durable receipts, integrity, response integration, file custody, backup, restore staging/selection, native desktop/resource verification. Evidence exists in 10/11 tracked areas (90.9%, unchanged from EV-0044; EV-0043 9/11 or 81.8%); some areas are representative/partial, not completed. Equal-package source-coverage proxy: 10/121 (8.3%, unchanged from EV-0044; EV-0043 9/121 or 7.4%); P1-P10 not started. Lifecycle milestone count is 5/8 (62.5%). These are separate display indicators, not actual software/effort completion, not a new formal denominator and not substitute for P0 0/3, delivery 0/33 or AC/F/TG acceptance. No acceptance scope or denominator changed. Next report should distinguish percentage points from relative test-count growth.
 
 ## Verified evidence and source
 
@@ -41,8 +41,8 @@ At the owner's request for percentage reporting, retain the previous chat's illu
 | A4 adopted preview | 120/120 source; owner-reported 44/44 browser | Exact candidate [3c093c3](https://github.com/Sonkhe-Shongwe/AcademIQ-/commit/3c093c3cd7904f81f8635a12707c1c1c35ed3882); [EV-0026](evidence/2026-12-09-A4-corrected-browser-verification.md), [EV-0027](evidence/2026-12-09-A5-adoption-and-blueprint-start.md); not production |
 | A5 blueprint assertions | 70/70 | B1–B4 documentary checks only |
 | A2/A5 feasibility assertions | 194/194 | EV-0031–0036; partial portable evidence, not full gates |
-| A6 P0 source assertions | 191/191 | 170 prior + 21 restore assertions; [EV-0044](evidence/2026-12-10-A6-P0-restore-staging.md); all seven suites rerun |
-| A6 P0 implementation | Command boundary, SQLite, custody, backups and restore staging | [Portable core](../src/portable/README.md); verified backup and isolated restore generation selection; live activation and native runtime pending |
+| A6 P0 source assertions | 206/206 | 191 prior + 15 startup/readiness assertions; [EV-0045](evidence/2026-12-10-A6-P0-foundation-readiness.md); eight suites rerun |
+| A6 P0 implementation | Portable startup, command boundary, SQLite, custody, backup and restore staging | [Portable core](../src/portable/README.md); trusted POSIX startup and recovery status, sealed generation selection; live activation and native runtime pending |
 
 Do not sum these into acceptance percentages. Repeated execution is not additional unique test credit. Source test scope includes all 62 schema definitions compiled, strict request guards and test-double transaction semantics. Source checkpoint [29d627e](https://github.com/Sonkhe-Shongwe/AcademIQ-/commit/29d627ec26b9bbb44d28fde3beaaf435009639b6); governance correction [d58f0ca](https://github.com/Sonkhe-Shongwe/AcademIQ-/commit/d58f0cae4d9cbe62360088577426def7a6b4aaf7). Documentation audit adds no source-test or product credit. Historical progression and failures remain in the [evidence register](evidence/README.md), [changelog](../CHANGELOG.md) and [pre-audit scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/d58f0cae4d9cbe62360088577426def7a6b4aaf7/docs/PROJECT_STATUS_CURRENT.md).
 
@@ -52,6 +52,6 @@ Do not sum these into acceptance percentages. Repeated execution is not addition
 - TG03/TG04/TG05: broader corpus/isolation, timezone/DST and scheduling integration, portable adapter/migration source now tested; full semantic, target and file-custody recovery still required.
 - TG06: optional AI initially disabled; manual route and explicit disposition remain. TG07: ADR-022 adopted, equivalent connector checks and isolated Git recovery available; native validator/local applicable hooks/custody unverified. TG08: exact production dependency and redistribution/branding rights unresolved.
 - Actual owner-local custody remains unknown; original Gemini preview historical only, Claude alternative excluded, no local deletion/merge implied. No native or product acceptance inferred.
-- Next: **A6 P0 bounded portable integration and startup/worker-resource readiness; consolidated target-verification handoff.** Live activation/epoch reconciliation and applicable TG01/TG05/TG07/TG08 remain open. No owner data replacement or native commitments. Live state is authoritative if this summary later lags.
+- Next: **P0 closure boundary: [single owner-local read-only target preflight and authority handoff](implementation/P0_TARGET_VERIFICATION_HANDOFF.md)**. No owner data replacement, installation or native commitment. Explicit dependency disposition required if native closure is deferred to permit independent P1 portable work. Avoid repeated portable expansion absent concrete gap. Live state is authoritative if this summary later lags.
 
 [Gate consolidation](implementation/A5_GATE_CONSOLIDATION.md) · [Risk register](RISK_REGISTER.md) · [Full evidence register](evidence/README.md).
