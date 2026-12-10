@@ -5,6 +5,7 @@ const {CommandError}=require('./command_boundary.cjs');
 const {moduleMigration,moduleOperations,modulePort}=require('./module_records.cjs');
 const {sourceMigration,sourceOperations,sourcePort}=require('./source_records.cjs');
 const {revisionMigration,revisionPort}=require('./revision_records.cjs');
+const {lifecyclePort}=require('./academic_lifecycle.cjs');
 const fail=code=>{throw new CommandError(code);};
 const migration=`CREATE TABLE programme(id TEXT PRIMARY KEY,workspace_id TEXT NOT NULL REFERENCES workspace(id) ON DELETE RESTRICT,label TEXT NOT NULL CHECK(length(trim(label)) BETWEEN 1 AND 160),institution TEXT,qualification TEXT,archived INTEGER NOT NULL CHECK(archived IN (0,1)),version INTEGER NOT NULL CHECK(version BETWEEN 1 AND 2147483647),UNIQUE(id,workspace_id)) STRICT;
 CREATE TABLE academic_period(id TEXT PRIMARY KEY,workspace_id TEXT NOT NULL,programme_id TEXT NOT NULL,label TEXT NOT NULL CHECK(length(trim(label)) BETWEEN 1 AND 160),start_date TEXT,end_date TEXT,zone TEXT,archived INTEGER NOT NULL CHECK(archived IN (0,1)),version INTEGER NOT NULL CHECK(version BETWEEN 1 AND 2147483647),UNIQUE(id,programme_id,workspace_id),FOREIGN KEY(programme_id,workspace_id) REFERENCES programme(id,workspace_id) ON DELETE RESTRICT,CHECK(start_date IS NULL OR end_date IS NULL OR start_date<=end_date)) STRICT;
@@ -27,10 +28,11 @@ function academicPort(db,w,guard,record){
  const modules=modulePort({db,w,guard,programme,period,active,nextId,dates,label,record,read});
  const sources=sourcePort({db,w,guard,read,nextId,active,programme,period,modules,record});
  const revisions=revisionPort({db,w,guard,record,sources,modules,dates});
- return Object.freeze({programme,period,impact,revisionAffected:revisions.affected,registerRevision:revisions.register,revisionsForSource:revisions.revisions,candidatesForModule:revisions.candidates,source:sources.source,sourcesForModule:sources.sourcesForModule,moduleOverview:sources.overview,sourceAffected:sources.affected,module:modules.module,memberships:modules.memberships,moduleImpact:modules.impact,modulesForPeriod:modules.modulesForPeriod,moduleAffected:modules.affected,
+ const lifecycle=lifecyclePort({db,w,guard,read,programme,period,modules,record});
+ return Object.freeze({programme,period,impact,restoreAffected:lifecycle.affected,moduleActivity:lifecycle.activity,academicHistory:lifecycle.history,revisionAffected:revisions.affected,registerRevision:revisions.register,revisionsForSource:revisions.revisions,candidatesForModule:revisions.candidates,source:sources.source,sourcesForModule:sources.sourcesForModule,moduleOverview:sources.overview,sourceAffected:sources.affected,module:modules.module,memberships:modules.memberships,moduleImpact:modules.impact,modulesForPeriod:modules.modulesForPeriod,moduleAffected:modules.affected,
   getVersion(k){return programme(k)?.version??period(k)?.version??modules.module(k)?.version??sources.source(k)?.version;},
   list(type,after='',limit=50){guard();if(!['programme','academic_period','module_instance'].includes(type)||typeof after!=='string'||!Number.isInteger(limit)||limit<1||limit>100)fail('INVALID_INPUT');return db.prepare(`SELECT * FROM ${type} WHERE workspace_id=? AND id>? ORDER BY id LIMIT ?`).all(w,after,limit);},
-  apply(cmd){guard();const p=cmd.payload,op=cmd.operation;if(moduleOperations.includes(op))return modules.apply(cmd);if(sourceOperations.includes(op))return sources.apply(cmd);let k,table,expected,before=null;
+  apply(cmd){guard();const p=cmd.payload,op=cmd.operation;if(op==='RestoreAcademicRecord')return lifecycle.restore(cmd);if(moduleOperations.includes(op))return modules.apply(cmd);if(sourceOperations.includes(op))return sources.apply(cmd);let k,table,expected,before=null;
    if(op==='CreateProgramme'){label(p);k=nextId();table='programme';db.prepare('INSERT INTO programme VALUES(?,?,?,?,?,0,1)').run(k,w,p.label,p.institution,p.qualification);}
    else if(op==='CreatePeriod'){label(p);dates(p);active(programme(p.programmeId));k=nextId();table='academic_period';db.prepare('INSERT INTO academic_period VALUES(?,?,?,?,?,?,?,0,1)').run(k,w,p.programmeId,p.label,p.startDate,p.endDate,p.zone);}
    else {table=op.endsWith('Programme')?'programme':'academic_period';k=table==='programme'?p.programmeId:p.periodId;const r=active(read(table,k));before=r;expected=cmd.expectedVersions[k];if(r.version!==expected||expected===2147483647)fail('STALE_VERSION');if(table==='academic_period')active(programme(r.programme_id));let changed;
@@ -43,9 +45,9 @@ function academicPort(db,w,guard,record){
   }
  });
 }
-const operations=['CreateProgramme','EditProgramme','ArchiveProgramme','CreatePeriod','EditPeriod','ArchivePeriod',...moduleOperations,...sourceOperations];
+const operations=['CreateProgramme','EditProgramme','ArchiveProgramme','CreatePeriod','EditPeriod','ArchivePeriod',...moduleOperations,...sourceOperations,'RestoreAcademicRecord'];
 function handlers(){return Object.fromEntries(operations.map(op=>[op,{
- affected(tx,cmd){const p=cmd.payload,a=tx.academic;if(moduleOperations.includes(op))return a.moduleAffected(cmd);if(sourceOperations.includes(op))return a.sourceAffected(cmd);const ids=[cmd.workspaceId];if(op==='CreatePeriod'){if(!a.programme(p.programmeId))fail('PERMISSION_DENIED');ids.push(p.programmeId);}else if(op!=='CreateProgramme'){const r=op.endsWith('Programme')?a.programme(p.programmeId):a.period(p.periodId);if(!r)fail('PERMISSION_DENIED');ids.push(r.id);if(r.programme_id)ids.push(r.programme_id);}return ids;},
+ affected(tx,cmd){const p=cmd.payload,a=tx.academic;if(op==='RestoreAcademicRecord')return a.restoreAffected(cmd);if(moduleOperations.includes(op))return a.moduleAffected(cmd);if(sourceOperations.includes(op))return a.sourceAffected(cmd);const ids=[cmd.workspaceId];if(op==='CreatePeriod'){if(!a.programme(p.programmeId))fail('PERMISSION_DENIED');ids.push(p.programmeId);}else if(op!=='CreateProgramme'){const r=op.endsWith('Programme')?a.programme(p.programmeId):a.period(p.periodId);if(!r)fail('PERMISSION_DENIED');ids.push(r.id);if(r.programme_id)ids.push(r.programme_id);}return ids;},
  apply(tx,cmd){const k=tx.academic.apply(cmd);const ids=[...new Set([...Object.keys(cmd.expectedVersions),k])];return {commandId:cmd.commandId,recordIds:[k],resultVersions:Object.fromEntries(ids.map(id=>[id,tx.getVersion(id)])),warnings:[],pendingExternalOperations:[]};}
 }]));}
 module.exports={migration,moduleMigration,sourceMigration,revisionMigration,academicPort,handlers,operations};

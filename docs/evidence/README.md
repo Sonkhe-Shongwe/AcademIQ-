@@ -119,6 +119,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0113 | [P1-M02 module membership](2026-12-10-EV-0113-p1-module-membership-portable.md) | Reconciled staged tree; 30/30 new and 59/59 regression; P1 2/5, formal unchanged |
 | EV-0114 | [P1-M03 partial workspace/source slice](2026-12-10-EV-0114-p1-workspace-source-slice.md) | 17/17 new, 89/89 regression; no milestone or formal increment |
 | EV-0115 | [P1-M03 scoped revision identity and isolation](2026-12-10-EV-0115-p1-scoped-revision-identity.md) | 19/19 new, 106/106 regression; P1 3/5 (60%), formal unchanged |
+| EV-0116 | [P1-M04 partial academic lifecycle](2026-12-10-EV-0116-p1-academic-lifecycle-slice.md) | 17/17 new, 125/125 regression; restore/history verified, work/reminder lifecycle outstanding, no milestone increment |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

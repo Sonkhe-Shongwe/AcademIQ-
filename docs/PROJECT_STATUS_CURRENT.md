@@ -1,10 +1,10 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-10: EV-0115 P1-M03 bounded portable verified; 19/19 new, 106/106 regression. P1 3/5 (60%) implemented and verified. P0 9/9, 3/3; 3/33 overall. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
+Updated 2026-12-10: EV-0116 partial P1-M04 restore/history verified; 17/17 new, 125/125 regression. P1 remains 3/5 (60%) implemented and verified. P0 9/9, 3/3; 3/33 overall. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
 
 ## Product development dashboard (primary)
 
-P0-M09 closed at bounded delivery scope; P1-M01/M02/M03 verified, next P1-M04 archive, restore and historical continuity (portable ADR-024). See [closure evidence](evidence/2026-12-10-EV-0110-p0-bounded-closure.md) and [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
+P0-M09 closed at bounded delivery scope; P1-M01/M02/M03 verified, P1-M04 partial archive, restore and historical continuity (portable ADR-024). See [closure evidence](evidence/2026-12-10-EV-0110-p0-bounded-closure.md) and [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
 
 | Package | Deliverable | Implemented milestones | Verified milestones | Formal checks | Closure |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -29,10 +29,10 @@ Packages formally closed: 1/11. Original delivery checks earned: 3/33 (9.1%). No
 | P1-M01 | Verified | [EV-0112](evidence/2026-12-10-EV-0112-p1-programme-period-portable.md): 33/33 portable plus 26/26 P0 store regressions; programme/period CRUD and scoped archive, overlap, stable identity |
 | P1-M02 | Verified | [EV-0113](evidence/2026-12-10-EV-0113-p1-module-membership-portable.md): 30/30 new, year and repeated modules, membership and archive guards |
 | P1-M03 | Verified | [EV-0114](evidence/2026-12-10-EV-0114-p1-workspace-source-slice.md), [EV-0115](evidence/2026-12-10-EV-0115-p1-scoped-revision-identity.md): 17/17 navigation/source links, 19/19 scoped revision and fixture candidate isolation; P5 import/extraction remains open |
-| P1-M04 | Outstanding | Restore and historical continuity |
+| P1-M04 | Partial | [EV-0116](evidence/2026-12-10-EV-0116-p1-academic-lifecycle-slice.md): 17/17 restore/history and activity policy; actual completed-work and pending-reminder suppression/review outstanding |
 | P1-M05 | Outstanding | Integrated manual workspace and keyboard journey |
 
-Prior EV-0114: 2/5; current EV-0115: 3/5 (+20 pp each). FX-04/05 bounded portable predicates passed, package adjudication outstanding; no formal check earned. No native P1, full TG05 or A7 acceptance.
+Prior EV-0115: 3/5; current EV-0116: 3/5 (0 pp). FX-04/05 bounded portable predicates passed, package adjudication outstanding; no formal check earned. No native P1, full TG05 or A7 acceptance.
 
 ## Lifecycle and delivery (governance)
 
@@ -47,7 +47,7 @@ Prior EV-0114: 2/5; current EV-0115: 3/5 (+20 pp each). FX-04/05 bounded portabl
 | A6 | In progress; bounded P0 accepted, P1-M01/M02/M03 portable verified |
 | A7 | Not started; separate authorization |
 
-| Metric | Prior EV-0114 | Current EV-0115 |
+| Metric | Prior EV-0115 | Current EV-0116 |
 | --- | ---: | ---: |
 | Accepted planning milestones | 5/8 (62.5%) | 5/8 (62.5%) |
 | P-series packages started | 2/11 (18.2%) | 2/11 (18.2%) |
@@ -57,7 +57,7 @@ Prior EV-0114: 2/5; current EV-0115: 3/5 (+20 pp each). FX-04/05 bounded portabl
 | Foundation F-01–04 | 0/4 | 0/4 |
 | Technical gates TG01–08 | 0/8 | 0/8 |
 
-EV-0110 closure earned +100 pp P0 and +9.1 pp overall delivery (historical); EV-0111 through EV-0115 change no formal counts. AC/F/TG and planning unchanged. 37 full technical experiment groups incomplete. [Adopted delivery matrix](implementation/A5_DELIVERY_MATRIX.json) and [acceptance criteria](ACCEPTANCE_CRITERIA.md) retain original identities, conditional P8 disposition, EX-01/02 exploratory, F-01 identity/governance, F-02 startup/recovery/checkpoint, F-03 privacy/isolation, F-04 validator/migration readiness.
+EV-0110 closure earned +100 pp P0 and +9.1 pp overall delivery (historical); EV-0111 through EV-0116 change no formal counts. AC/F/TG and planning unchanged. 37 full technical experiment groups incomplete. [Adopted delivery matrix](implementation/A5_DELIVERY_MATRIX.json) and [acceptance criteria](ACCEPTANCE_CRITERIA.md) retain original identities, conditional P8 disposition, EX-01/02 exploratory, F-01 identity/governance, F-02 startup/recovery/checkpoint, F-03 privacy/isolation, F-04 validator/migration readiness.
 
 ## Historical indicative source coverage (not earned acceptance)
 
@@ -121,6 +121,6 @@ Do not sum suites or count repeated runs as new assertions. Historical source ch
 
 ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. ADR-027 exact synthetic installer execution/removal completed and consumed; no irreversible stack selection, other installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 bounded closure achieved; next portable P1 only, applicable TG05 retained. R0 additional expenditure.
 
-Next: P1-M04 archive, restore and historical continuity under portable ADR-024. Preserve identity, memberships, source/revision history and applicable work/reminder obligations; FX-06 full proof and P5 ingestion retained. No P0 replay or further installer execution.
+Next: complete partial P1-M04 within portable ADR-024, actual completed-work and pending-reminder lifecycle suppression/review. Implement only necessary adopted dependencies; no P2/P4 credit or simulated native delivery. FX-06 full proof and P5 ingestion retained. No P0 replay or further installer execution.
 
 Historical failures and superseded instructions remain in the [evidence register](evidence/README.md), [changelog](../CHANGELOG.md) and [pre-audit scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/308303a0bb613c6ea98afe2bcf8d702baa2a2618/docs/PROJECT_STATUS_CURRENT.md). Local unpublished work unknown; retired Claude alternative excluded. No historical evidence deleted.

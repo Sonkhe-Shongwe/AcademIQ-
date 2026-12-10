@@ -383,3 +383,7 @@ Logical sources and scoped module navigation verified 17/17, 89/89 regression. M
 ## 2026-12-10 | EV-0115 P1-M03 scoped revision completion
 
 Trusted scoped registration after actual private custody, duplicate revision identity, shared blob and distinct synthetic module candidate isolation verified 19/19; 106/106 regression. P1 3/5 (60%), +20 pp; formal 3/33 unchanged. P5 renderer import/extraction and broader recovery retained; M04 next, R0.
+
+## 2026-12-10 | EV-0116 partial P1-M04
+
+RestoreAcademicRecord and scoped archive/history continuity verified 17/17, 125/125 regression. Module activity policy is not task/reminder suppression evidence. M04 partial, P1 3/5 (60%), formal 3/33 unchanged. No schema migration or native operations; R0.
