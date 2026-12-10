@@ -399,3 +399,7 @@ Real synthetic loopback workspace and actual command/SQLite form integration ver
 ## 2026-12-11 | EV-0119 expanded P1-M05 controls
 
 Programme/period/module edits and lifecycle, scoped revision/candidate display, task/reminder history/review and bounded page controls: 42/42 HTTP (23 new), 158/158 regression. First expanded test receipt expectation corrected for legitimate duplicate reuse; final 200/200. Actual browser proof outstanding; no milestone/formal increment, P1 4/5 (80%), formal 3/33. R0.
+
+## 2026-12-11 | EV-0120 P1 browser route diagnostic
+
+Nine retained source/test pins matched; existing managed-browser restriction remains. No retry or bypass, no new runtime tests. P1 4/5, formal 3/33 unchanged; read-only existing WSL preflight requested, no installation or native authority. R0.
