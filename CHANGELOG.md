@@ -331,3 +331,7 @@ EV-0101: owner screenshot reports snapshot 001 verified (57 files, 13785406 byte
 ## 2026-12-10 | EV-0102 NSIS archive verified and compile prepared
 
 EV-0102: owner screenshot reports NSIS 3.13 archive verified; exact full compiler and five license-file hashes recorded. Initial failed download preserved. Compile-only runner prepared, Windows execution pending. P0 8/9 implemented/verified, formal 0/3 and 0/33. AQ-P0-M09-006 PREPARED; no installer execution, redistribution or threshold adoption. R0.
+
+## 2026-12-10 | EV-0103 installer compiled
+
+EV-0103: owner screenshot reports P0_INSTALLER_COMPILED, exit 0, 4862286 bytes; compile receipt hashes preserved. Installer execution and resource threshold owner review outstanding. P0 8/9 implemented/verified, formal 0/3 and 0/33. AQ-P0-M09-006 RECONCILED owner-reported pass. No installer execution, redistribution or threshold adoption. R0.

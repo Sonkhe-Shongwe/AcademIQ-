@@ -1089,6 +1089,11 @@
       "path": "research/probes/p0_native/compile_p0_installer.py",
       "purpose": "Guarded local installer compilation runner; target execution pending",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0103-installer-compiled-owner-review.md",
+      "purpose": "EV-0103 owner-reported compilation pass and outstanding owner decisions",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1097,9 +1102,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0102: owner screenshot reports NSIS 3.13 archive verified; exact full compiler and five license-file hashes recorded. Initial failed download preserved. Compile-only runner prepared, Windows execution pending. P0 8/9 implemented/verified, formal 0/3 and 0/33.",
+    "evidenceSummary": "EV-0103: owner screenshot reports P0_INSTALLER_COMPILED, exit 0, 4862286 bytes; compile receipt hashes preserved. Installer execution and resource threshold owner review outstanding. P0 8/9 implemented/verified, formal 0/3 and 0/33.",
     "unexecutedChecks": [
-      "Execute pinned local compile-only runner; explicit installer execution authorization, reviewed resource and applicable P0 acceptance",
+      "Owner authorization for scoped synthetic installer execution and reviewed resource thresholds; reconcile full compile summary and hashes; applicable installed P0 acceptance",
       "Current checkpoint local validator, applicable runtime/hooks/custody (parent validator owner-reported valid)",
       "All 33 full delivery checks (P0 partial source evidence)",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1175,7 +1180,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "347a0fd76f5de49808b99aac6513bdd50c6754f5",
+      "remoteHeadSha": "da3d6d405f288941033900ec65ae3e0ec85804b9",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1184,7 +1189,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0102 / AQ-P0-M09-006 PREPARED: clean main, exact HEAD, run python research/probes/p0_native/compile_p0_installer.py. Expect P0_INSTALLER_COMPILED and sanitized summary. Preserve prior files; no installer/application launch, package rebuild, repeat pilot or global changes. Installer execution and resource threshold review separate. P0 8/9, formal 0/33, ADR-026 R0.",
+  "nextAuthorizedAction": "EV-0103 / AQ-P0-M09-006 RECONCILED owner-reported compile pass. Stop at owner hold: request explicit scoped synthetic installer execution/removal and offline testing authority, plus review provisional 350 MB open private, <500 MB additional specialist, 500 MB available reserve, one heavy job. Preserve compile log/summary and exact installer; no replay. After grant prepare guarded installed FX-01/03 and adjudicate FX-02 and applicable TG01/05/07/08; ordinary-user evidence separate. P0 8/9, formal 0/33, ADR-026 R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1569,6 +1574,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0102-nsis-verified-compile-prepared.md",
       "role": "EV-0102 original download failure and corrected archive inventory; compile-only action prepared"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0103-installer-compiled-owner-review.md",
+      "role": "EV-0103 compile pass receipt; installation and threshold review hold retained"
     }
   ],
   "existingGovernance": {
@@ -1599,6 +1608,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "1d743acacd099beb5902ec218c69d9897582e651fa84df6cd043c97f077d5043"
+    "canonicalSha256": "316368f9952a8b200afaa015f691cb2ea94881352d4b7b27bba88f99f0cd119f"
   }
 }
