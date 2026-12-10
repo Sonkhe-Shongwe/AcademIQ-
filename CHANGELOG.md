@@ -387,3 +387,7 @@ Trusted scoped registration after actual private custody, duplicate revision ide
 ## 2026-12-10 | EV-0116 partial P1-M04
 
 RestoreAcademicRecord and scoped archive/history continuity verified 17/17, 125/125 regression. Module activity policy is not task/reminder suppression evidence. M04 partial, P1 3/5 (60%), formal 3/33 unchanged. No schema migration or native operations; R0.
+
+## 2026-12-11 | EV-0117 P1-M04 work lifecycle verification
+
+Academic v7 persisted task completion/history, archive suppression and desired reminder cancellation, explicit review after restoration: 16/16 new, 142/142 regression. P1 4/5 (80%), +20 pp, formal 3/33 unchanged. Narrow dependency slice only; no native notification or P2/P4 credit. M05 next, R0.

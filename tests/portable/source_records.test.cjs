@@ -16,7 +16,7 @@ const reject=(c,code,context=ctx)=>assert.throws(()=>execute(c,context),{code});
 const make=(op,p,keys=[])=>execute(cmd(op,p,keys)).recordIds[0];
 const snapshot=()=>{const db=new DatabaseSync(file,{readOnly:true});try{return ['workspace','module_instance','academic_source','source_association','domain_event','operation_receipt'].map(t=>db.prepare('SELECT * FROM '+t+' ORDER BY 1,2').all());}finally{db.close();}};
 try{
- store=openAcademicStore(file);store.initialize(w,'Synthetic','UTC');assert.equal(academicMigrations.length,6);
+ store=openAcademicStore(file);store.initialize(w,'Synthetic','UTC');assert.equal(academicMigrations.length,7);
  const q=make('CreateProgramme',{label:'Q1',institution:null,qualification:null});const fixtures=[];
  for(const n of [1,5,10]){const p=make('CreatePeriod',{programmeId:q,label:'Period '+n,startDate:null,endDate:null,zone:null},[q]),ids=[];for(let i=0;i<n;i++)ids.push(make('RegisterModule',{programmeId:q,homePeriodId:p,additionalPeriodIds:[],code:'CS101',label:'Module '+i,creditsMilli:null,startDate:null,endDate:null,scopeKnown:false},[q,p]));fixtures.push({p,ids});test(n+' module workspace exact count',()=>{assert.deepEqual(read(a=>a.modulesForPeriod(p)).map(x=>x.id).sort(),ids.slice().sort());for(const id of ids)assert.equal(read(a=>a.moduleOverview(id)).module.id,id);});}
  const {p,ids:[m1,m2,m3]}=fixtures[1],details={title:'Synthetic shared source',kind:'DOCUMENT',issuer:null};let s1,s2,first,receipt;
