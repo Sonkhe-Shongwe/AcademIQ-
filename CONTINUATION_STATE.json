@@ -914,6 +914,16 @@
       "path": "src/native/p0_store/src/private_backup.rs",
       "purpose": "Trusted synthetic Windows backup bundle, verified snapshot inventory and ten tests; target execution pending",
       "status": "proposed"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0073-native-backup-pass-restore-staging.md",
+      "purpose": "EV-0073 source-matched 70/70 native test evidence and isolated restore staging preparation",
+      "status": "verified"
+    },
+    {
+      "path": "src/native/p0_store/src/restore_staging.rs",
+      "purpose": "Trusted synthetic Windows isolated restore generation, exact inventory verification and ten tests; target execution pending",
+      "status": "proposed"
     }
   ],
   "verification": {
@@ -922,7 +932,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0072: Windows native 60/60, all ten file custody cases passed including real child exits after issue and move, conflict/replay markers present. Compile 3.41s, tests 1.63s; nine source hashes independently matched 6912e2f; final runner marker present. Ten private backup tests authored (one child exit before completion marker), unexecuted. Prior A4 120/120 source, owner-reported 44/44 browser; A5 70/70; A2/A5 194/194; portable 206/206; mocked frontend 6/6; integrated desktop 2/2; dependency identities 252/252. No formal acceptance. Current validator stdout/local custody and full target gates outstanding; see scorecard.",
+    "evidenceSummary": "EV-0073: Windows native 70/70, ten private backup tests passed including actual child exit before completion marker (77); snapshot and unresolved custody markers present. Compile 3.77s, tests 2.12s; ten source hashes independently matched ad925b2; final runner marker present. Ten isolated restore staging tests authored, unexecuted, including child exit before readiness. Prior A4 120/120 source, owner-reported 44/44 browser; A5 70/70; A2/A5 194/194; portable 206/206; mocked frontend 6/6; integrated desktop 2/2; dependency identities 252/252. No formal acceptance. Current validator stdout/local custody and full target gates outstanding; see scorecard.",
     "unexecutedChecks": [
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
@@ -998,7 +1008,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "6912e2f2f321e4f42244525cdafd0765860dd6ed",
+      "remoteHeadSha": "ad925b22d40b1109d14f726643bffbd47563fa20",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1007,7 +1017,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "P0 ADR-026: execute 70-test native Windows private backup suite. EV-0072 verified 60/60, 9/9 source hashes and final runner marker; ten new tests including actual child exit before completion marker unexecuted. Guarded sync, native validator, test_store.py; upload new numbered log including failure and backup-child.log if child case fails. Expect prior markers plus PRIVATE_BACKUP_SNAPSHOT_VERIFIED, PRIVATE_BACKUP_UNRESOLVED_REJECTED, PRIVATE_BACKUP_ABRUPT_VERIFIED child_code=77. Preserve prior fixtures/logs, reviewed locks/cache/executables; no downloads, OS changes, integrated rebuild, real data or destructive handling. Then native restore staging/activation, bounded workers, integrated resources and applicable acceptance. No P1/A7.",
+  "nextAuthorizedAction": "P0 ADR-026: execute 80-test native Windows isolated restore suite. EV-0073 verified 70/70, 10/10 source hashes and final runner marker; ten new tests including actual child exit before ready marker unexecuted. Guarded sync, native validator, test_store.py; upload new numbered log including failures and restore-child.log if child case fails. Expect prior markers plus PRIVATE_RESTORE_GENERATION_VERIFIED, PRIVATE_RESTORE_INCOMPLETE_REJECTED, PRIVATE_RESTORE_ABRUPT_VERIFIED child_code=78. Preserve prior fixtures/logs, reviewed locks/cache/executables; no downloads, OS changes, integrated rebuild, real data or destructive handling. Then native sealed selection/live restore activation, bounded workers, integrated resources and applicable acceptance. No P1/A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1272,6 +1282,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0072-native-promotion-pass-backup.md",
       "role": "EV-0072 native file promotion full pass, private backup tests prepared"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0073-native-backup-pass-restore-staging.md",
+      "role": "EV-0073 private backup full pass, isolated restore staging tests prepared"
     }
   ],
   "existingGovernance": {
@@ -1302,6 +1316,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "e2f6f9d803206a96b5f6a255b27b1b924759e3e771b9a3e9e1c0e6616536df68"
+    "canonicalSha256": "0cea19f5d3b935b7e66760ed4ea74f6f840ebf64634fbc51885947bc3d7de815"
   }
 }

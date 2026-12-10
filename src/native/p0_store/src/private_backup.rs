@@ -85,6 +85,9 @@ fn add(entries:&mut Entries,total:&mut usize,dir:&PrivateRoot,name:&str,bytes:&[
     entries.insert(name.to_owned(),value); Ok(())
 }
 fn inventory(dir:&PrivateRoot,source:Option<&Source<'_>>)->StoreResult<(String,Entries)> {
+    inventory_mode(dir,source,source.is_some())
+}
+fn inventory_mode(dir:&PrivateRoot,source:Option<&Source<'_>>,copy:bool)->StoreResult<(String,Entries)> {
     let before=required(dir,SNAP,DB_MAX)?;
     let db=snapshot(dir)?;
     let mut entries=Entries::new();let mut total=before.len();
@@ -100,14 +103,14 @@ fn inventory(dir:&PrivateRoot,source:Option<&Source<'_>>)->StoreResult<(String,E
         let b=if let Some(s)=source {required(s.manifests,&original,1024)?}else{required(dir,&name,1024)?};
         if hash(&b)!=digest {return guard("BACKUP_MANIFEST_HASH");}
         let m=Manifest::parse(&k,&b)?;
-        manifests.insert(original);add(&mut entries,&mut total,dir,&name,&b,source.is_some())?;
+        manifests.insert(original);add(&mut entries,&mut total,dir,&name,&b,copy)?;
         let (original,name,folder)=if state=="PREPARED" {
             let o=FileCustody::stage(&k);stages.insert(o.clone());(o,format!("s-{k}.stage"),source.map(|s|s.stages))
         }else{
             let o=FileCustody::blob(&m);blobs.insert(o.clone());(o,format!("b-{}.blob",m.sha),source.map(|s|s.blobs))
         };
         let bytes=if let Some(folder)=folder {required(folder,&original,MAX)?}else{required(dir,&name,MAX)?};
-        m.verify(&bytes)?;add(&mut entries,&mut total,dir,&name,&bytes,source.is_some())?;
+        m.verify(&bytes)?;add(&mut entries,&mut total,dir,&name,&bytes,copy)?;
     }
     drop(rows);drop(stmt);db.close().map_err(|(_,e)|StoreError::Sql(e))?;
     if let Some(s)=source {exact(s.stages,&stages)?;exact(s.manifests,&manifests)?;exact(s.blobs,&blobs)?;}
@@ -282,3 +285,7 @@ mod tests {
         s.close().unwrap();println!("PRIVATE_BACKUP_ABRUPT_VERIFIED child_code=77");
     }
 }
+
+// Isolated, sealed synthetic restore generations; no live activation.
+#[path = "restore_staging.rs"]
+pub mod restore_staging;
