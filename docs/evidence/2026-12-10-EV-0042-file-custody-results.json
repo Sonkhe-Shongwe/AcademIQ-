@@ -1,0 +1,110 @@
+{
+  "evidence": "EV-0042",
+  "expectedParent": "14e7ded30ebd5c2ba17050702ed79d32fb5ce920",
+  "runtime": "v22.16.0",
+  "sqlite": "3.49.1",
+  "platform": "linux",
+  "command": "node tests/portable/file_custody.test.cjs",
+  "sourceHashes": {
+    "sqlite_store": "71c4094c97de001b472b0905994e213270cf83b4128fa3e5f3478789b9e71260",
+    "file_custody": "a1617489ef814dc69ef172cb90e66334d4a094745e4eb0d674fb0cb4cfde66c1",
+    "file_custody_test": "6bbb23c4fbca2a301b0c79d3cf63ec2925672446d7be2b458900baca62c8820a"
+  },
+  "parentStoreBlob": "4290716c0d6f6ddde5df271d4d869391902daa10",
+  "storageGuardsBlob": "3e8a19a4c78e7b10c8c435b07a6f4a239d4dd6e0",
+  "results": [
+    {
+      "name": "prepare persists scoped intent and private staged bytes",
+      "passed": true
+    },
+    {
+      "name": "wrong workspace rejected before directory creation",
+      "passed": true
+    },
+    {
+      "name": "reject unsafe operation ID and wrong expected digest",
+      "passed": true
+    },
+    {
+      "name": "empty and oversized inputs rejected before writes",
+      "passed": true
+    },
+    {
+      "name": "same prepared operation replay is idempotent and mismatch refused",
+      "passed": true
+    },
+    {
+      "name": "restart promotes verified staged object and records one attempt",
+      "passed": true
+    },
+    {
+      "name": "completed replay does not repeat promotion",
+      "passed": true
+    },
+    {
+      "name": "same bytes deduplicated while keeping separate receipts",
+      "passed": true
+    },
+    {
+      "name": "corrupt stage becomes UNKNOWN and is retained",
+      "passed": true
+    },
+    {
+      "name": "tampered manifest becomes UNKNOWN with stage preserved",
+      "passed": true
+    },
+    {
+      "name": "missing staged input is not inferred successful from existing blob",
+      "passed": true
+    },
+    {
+      "name": "unregistered stage is reported and not overwritten",
+      "passed": true
+    },
+    {
+      "name": "destination conflict retained without overwrite",
+      "passed": true
+    },
+    {
+      "name": "destination symlink not followed or overwritten",
+      "passed": true
+    },
+    {
+      "name": "abrupt exit after link reconciles exact two-name inode",
+      "passed": true
+    },
+    {
+      "name": "issued receipt with missing destination retries only after observation",
+      "passed": true
+    },
+    {
+      "name": "issued receipt after promotion and stage cleanup reconciles without repeat",
+      "passed": true
+    },
+    {
+      "name": "completed blob tampering detected on prepare replay",
+      "passed": true
+    },
+    {
+      "name": "unknown state terminal and no arbitrary transition",
+      "passed": true
+    },
+    {
+      "name": "private root rejects shared mode and symlink",
+      "passed": true
+    },
+    {
+      "name": "recovery scans prepared rows and preserves unknowns and orphans",
+      "passed": true
+    },
+    {
+      "name": "custody-only writes do not alter workspace version or domain receipts",
+      "passed": true
+    }
+  ],
+  "passed": 22,
+  "failed": 0,
+  "priorSuites": {
+    "scope": "126 historical verified assertions; not rerun on this revision; full regression required at subsequent integration checkpoint."
+  }
+}

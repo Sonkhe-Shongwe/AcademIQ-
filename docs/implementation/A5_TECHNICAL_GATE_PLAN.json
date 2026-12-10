@@ -742,6 +742,17 @@
       "scope": "Closed success DTO, scoped version and receipt validation, rollback of invalid result, representative real request/SQLite integration; no full case closure",
       "passed": 29,
       "failed": 0
+    },
+    {
+      "ref": "docs/evidence/2026-12-10-A6-P0-file-custody.md",
+      "caseIds": [
+        "TG05-E01",
+        "TG05-E02",
+        "TG05-E03"
+      ],
+      "scope": "Private staged bytes and manifest, scoped custody intent, no-overwrite promotion, interruption reconciliation and orphan reporting; no full case closure",
+      "passed": 22,
+      "failed": 0
     }
   ],
   "ownerDisposition": {

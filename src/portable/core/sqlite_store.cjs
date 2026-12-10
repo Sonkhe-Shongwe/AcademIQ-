@@ -49,6 +49,11 @@ function openStore(file){
    const guard=()=>{if(!live)fail('TRANSACTION_CLOSED');};
    try{db.exec('BEGIN IMMEDIATE');started=true;if(!workspace(w))fail('UNKNOWN_WORKSPACE');
     const tx=Object.freeze({
+     // Internal custody port; only core-owned opaque IDs and manifest hashes.
+     readCustody(k){guard();if(!id(k))fail('INVALID_CUSTODY');return db.prepare('SELECT * FROM custody_operation WHERE workspace_id=? AND id=?').get(w,k)||null;},
+     listCustody(){guard();return db.prepare("SELECT * FROM custody_operation WHERE workspace_id=? AND kind='FILE_PROMOTION' ORDER BY id LIMIT 1001").all(w);},
+     prepareCustody(k,d){guard();if(!id(k)||typeof d!=='string'||!/^[a-f0-9]{64}$/.test(d))fail('INVALID_CUSTODY');db.prepare("INSERT INTO custody_operation VALUES(?,?,'FILE_PROMOTION','PREPARED',?,?,0)").run(k,w,k,d);},
+     advanceCustody(k,from,to){guard();if(!id(k)||!['PREPARED:ISSUED','PREPARED:UNKNOWN','ISSUED:RECONCILED','ISSUED:UNKNOWN','RECONCILED:UNKNOWN'].includes(from+':'+to))fail('INVALID_CUSTODY_TRANSITION');if(db.prepare("UPDATE custody_operation SET state=?,attempt=attempt+? WHERE workspace_id=? AND id=? AND kind='FILE_PROMOTION' AND state=?").run(to,to==='ISSUED'?1:0,w,k,from).changes!==1)fail('CUSTODY_CONFLICT');},
      getVersion(k){guard();return k===w?workspace(w).version:undefined;},
      readReceipt(k){guard();if(!id(k))fail('INVALID_COMMAND');const r=db.prepare('SELECT request_digest,result_json FROM operation_receipt WHERE workspace_id=? AND command_id=?').get(w,k);return r?{digest:r.request_digest,result:JSON.parse(r.result_json)}:null;},
      writeReceipt(k,r){guard();if(receipt||!id(k)||!id(r?.operation)||typeof r.digest!=='string'||!/^[a-f0-9]{64}$/.test(r.digest))fail('INVALID_RECEIPT');db.prepare('INSERT INTO operation_receipt VALUES(?,?,?,?,?,?)').run(w,k,r.operation,r.digest,boundedJson(r.result),Date.now());receipt=k;},

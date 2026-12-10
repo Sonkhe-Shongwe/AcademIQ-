@@ -161,3 +161,7 @@ Migration-derived schema validation, private POSIX directory and SQLite file/sid
 ## 2026-12-10 | EV-0041 P0 response validation and integration
 
 Closed success DTO, post-write scoped version validation, rollback on invalid result, historical receipt validation. Real adopted request projection to SQLite with synthetic workspace handler, 29/29 new and 77/77 regression assertions; 126 distinct verified P0 source assertions overall. No full acceptance credit. [Evidence](docs/evidence/2026-12-10-A6-P0-response-integration.md).
+
+## 2026-12-10 | EV-0042 P0 private file custody
+
+Private bounded staging and manifest, scoped durable intent, no-overwrite content-addressed promotion, restart reconciliation, UNKNOWN and orphan retention. 22/22 new assertions; 148 cumulative source assertions, earlier suites not rerun. No full acceptance credit. [Evidence](docs/evidence/2026-12-10-A6-P0-file-custody.md).

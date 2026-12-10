@@ -80,6 +80,16 @@
           "scope": "29 portable representative real-boundary/SQLite response integration assertions, 77 regressions; synthetic workspace-only handler, no full acceptance",
           "passed": 29,
           "failed": 0
+        },
+        {
+          "ref": "docs/evidence/2026-12-10-A6-P0-file-custody.md",
+          "checks": [
+            "P0-C02",
+            "P0-C03"
+          ],
+          "scope": "22 portable private POSIX file custody and interruption assertions, single writer; no full acceptance",
+          "passed": 22,
+          "failed": 0
         }
       ]
     },

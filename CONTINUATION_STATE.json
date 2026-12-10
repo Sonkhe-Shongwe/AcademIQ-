@@ -538,6 +538,26 @@
       "path": "docs/evidence/2026-12-10-A6-P0-response-integration.md",
       "purpose": "P0 response integration evidence and limits",
       "status": "verified"
+    },
+    {
+      "path": "src/portable/core/file_custody.cjs",
+      "purpose": "Trusted portable private staging and promotion/reconciliation",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/file_custody.test.cjs",
+      "purpose": "22 actual SQLite/filesystem custody assertions",
+      "status": "tested"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0042-file-custody-results.json",
+      "purpose": "EV-0042 observed results and source pins",
+      "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-A6-P0-file-custody.md",
+      "purpose": "P0 private file custody evidence and limitations",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -546,7 +566,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "Current: A4 adopted 120/120 source and owner-reported 44/44 browser (EV-0026/27); A5 adopted 4/4 drafts, 70/70 structural checks (EV-0027..30,37); 194/194 isolated feasibility assertions (EV-0031..36); P0 source 51/51, identical published rerun (EV-0037). EV-0038 documentation audit reconciles authority, navigation and evidence; no additional source or acceptance credit. Native validator execution pending; connector equivalent checks only. Historical detail in docs/evidence/README.md and preserved receipts. EV-0039: 26/26 new portable SQLite assertions, 51/51 original boundary regression after harness correction; 77/77 source assertion instances, full acceptance unchanged. EV-0040: 20/20 new portable storage guards; 26/26 SQLite regression. 97 distinct verified P0 source assertions; full gates unchanged. EV-0041: 29/29 new response integration, 77/77 regressions; 126 distinct verified P0 source assertions; full gates unchanged.",
+    "evidenceSummary": "Current: A4 adopted 120/120 source and owner-reported 44/44 browser (EV-0026/27); A5 adopted 4/4 drafts, 70/70 structural checks (EV-0027..30,37); 194/194 isolated feasibility assertions (EV-0031..36); P0 source 51/51, identical published rerun (EV-0037). EV-0038 documentation audit reconciles authority, navigation and evidence; no additional source or acceptance credit. Native validator execution pending; connector equivalent checks only. Historical detail in docs/evidence/README.md and preserved receipts. EV-0039: 26/26 new portable SQLite assertions, 51/51 original boundary regression after harness correction; 77/77 source assertion instances, full acceptance unchanged. EV-0040: 20/20 new portable storage guards; 26/26 SQLite regression. 97 distinct verified P0 source assertions; full gates unchanged. EV-0041: 29/29 new response integration, 77/77 regressions; 126 distinct verified P0 source assertions; full gates unchanged. EV-0042: 22/22 new private file custody assertions; 148 cumulative verified P0 source assertions, prior suites not rerun; full gates unchanged.",
     "unexecutedChecks": [
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
@@ -622,7 +642,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "b51b2b1d94db8bfede66fc2e4d86f8592db8a5b9",
+      "remoteHeadSha": "14e7ded30ebd5c2ba17050702ed79d32fb5ce920",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -631,7 +651,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "A6 P0: implement durable private file-custody intent, staged hash/length verification, safe promotion and interruption/restart reconciliation, followed by verified DB+file backup manifests. Retain target ACL, native/A7/release holds, and applicable TG05/TG08 prerequisites; no routine owner action.",
+  "nextAuthorizedAction": "A6 P0: implement verified private DB+file backup manifests and validation against a consistent SQLite snapshot under the single-writer custody lease; preserve pending/unknown operations and test missing, tampered and interrupted backup cases. Rerun prior SQLite/guard/response suites against current custody port at the next integration checkpoint. Retain TG05/TG08, native/A7/release holds; no routine owner action.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -772,6 +792,10 @@
     {
       "path": "docs/evidence/2026-12-10-A6-P0-response-integration.md",
       "role": "EV-0041 29/29 new response integration assertions and 77/77 regression; no formal acceptance"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-A6-P0-file-custody.md",
+      "role": "EV-0042 22/22 new file custody assertions; historical prior tests not rerun; no formal acceptance"
     }
   ],
   "existingGovernance": {
@@ -802,6 +826,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "be9bcb5e7d34b9604fdb9192994a2bf818e0b7c0b133de19f5968bd18a60b099"
+    "canonicalSha256": "be1a0ad3fa239b1b38fe4dd33d67317e513789cc61f6327c4f2617ee73dbb235"
   }
 }
