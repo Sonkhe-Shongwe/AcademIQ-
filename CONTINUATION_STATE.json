@@ -1009,6 +1009,11 @@
       "path": "docs/evidence/2026-12-10-EV-0087-settlement-scope-regression-fix.md",
       "purpose": "EV-0087 fixture 022 failed 106/113; exact scope regression diagnosed and narrow correction prepared",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0088-settlement-pass-admission-recovery.md",
+      "purpose": "EV-0088 fixture 023 113/113; seven regressions resolved; prelaunch recovery prepared",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1017,9 +1022,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0087: fixture 022 failed 106 passed, 7 failed, six child-only ignored; 14/14 hashes match expected pins, both changed sources independently rehashed. Build 3.90s, run 18.51s. All seven errors EXISTING_THREAD_TOKEN, traced to nested OwnerScope in settle_reaped -> ensure_idle. AQ-P0-WORKER-008 reconciled FAILED; AQ-P0-WORKER-009 prepared narrow lexical-scope correction and unchanged 113-test rerun. Latest full pass remains fixture 021 111/111, current source verification pending; P0 7/9 historical verified, M08 partial, no new formal credit. Portable 206/206, desktop 2/2, selected dependencies 252/252 retained; formal 0/33.",
+    "evidenceSummary": "EV-0088: fixture 023 passed 113/113, zero failed, six child-only ignored; 14/14 hashes match expected pins, changed worker independently rehashed. All 19 required markers and final marker; build 4.24s, run 20.67s; seven regressions resolved, settlement points 1/2 passed, mismatch rejected, watchdog 2028ms. AQ-P0-WORKER-009 RECONCILED; AQ-P0-WORKER-010 PREPARED prelaunch barrier and two tests; expect 115 passes, six ignored; target unexecuted. P0 7/9 (77.8%), M08 partial; no formal credit. Portable 206/206, desktop 2/2, selected dependencies 252/252 retained; formal 0/33.",
     "unexecutedChecks": [
-      "AQ-P0-WORKER-009: corrected 113-test batch; seven fixture 022 failures must clear; pre-proof crash reconciliation and integrated target remain",
+      "AQ-P0-WORKER-010: prelaunch barrier recovery and contradiction tests, 115-test batch; post-barrier pre-proof crash and integrated target remain",
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1095,7 +1100,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "40747ef8f8d66a210627b795871588f43008375c",
+      "remoteHeadSha": "d677118bd49acf46995a76bdad403dbfcd5c0494",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1104,7 +1109,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0087 AQ-P0-WORKER-008 RECONCILED FAILED 106/113, seven EXISTING_THREAD_TOKEN failures, 14/14 hashes fixture 022. AQ-P0-WORKER-009 PREPARED narrow OwnerScope lexical correction; guard unchanged. Guard primary clean main and exact HEAD, fast-forward only, validator and tracked offline runner. Expect 113 passed zero failed six ignored, 14 hashes, all 19 required worker markers, final 113/113. Preserve 022 and numbered fixture/main and crash/settlement child logs; diagnose first failure. Pre-proof crash remains fail-closed; no arbitrary launch-crash or power-loss claim. M09 remains. P0 7/9 historical verified, formal 0/33; ADR-026 R0 restrictions unchanged; no P1 deferral/A7. Local unpublished work unknown.",
+  "nextAuthorizedAction": "EV-0088 AQ-P0-WORKER-009 RECONCILED PASS 113/113, 14/14 hashes, fixture 023, seven regressions resolved. AQ-P0-WORKER-010 PREPARED prelaunch barrier and two tests. Guard primary clean main and exact HEAD, fast-forward only, validator and tracked offline runner. Expect 115 passed zero failed six ignored, 14 hashes, all 24 required worker markers, final 115/115. Preserve 022/023 and numbered fixture/main and crash/settlement/preparation child logs; diagnose first failure. Post-barrier pre-proof crash remains fail-closed; no arbitrary launch-crash or power-loss claim. M09 remains. P0 7/9 formal 0/33; ADR-026 R0 restrictions unchanged; no P1 deferral/A7. Local unpublished work unknown.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1429,6 +1434,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0087-settlement-scope-regression-fix.md",
       "role": "EV-0087 failed batch reconciled; nested impersonation correction prepared; no formal acceptance"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0088-settlement-pass-admission-recovery.md",
+      "role": "EV-0088 corrected settlement proof; prelaunch barrier recovery prepared"
     }
   ],
   "existingGovernance": {
@@ -1459,6 +1468,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "e65d49bf784e80f71a86ab6a031e5da2b89343a9a2e691cfef8bc302db8378a0"
+    "canonicalSha256": "a630559624c06b1b155dec93f0cc455c0e375f6cfbe923fa8b62c1b6a1443564"
   }
 }

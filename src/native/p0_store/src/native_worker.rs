@@ -8,6 +8,7 @@ use std::{ffi::c_void, mem::{size_of,zeroed}, os::windows::{ffi::OsStrExt,io::{A
 type Ptr=*mut c_void;
 const MARKER:&str="worker-unsettled.rec";
 const REAPED:&str="worker-reaped.rec";
+const PREPARED:&str="worker-prepared.rec";
 const MARKER_PREFIX:&[u8]=b"synthetic-worker-v2:";
 const MEMORY:usize=128*1024*1024;
 const RESERVE:u64=500_000_000;
@@ -184,7 +185,7 @@ impl Job {
 
 pub(super) fn ensure_idle(root:&PrivateRoot)->StoreResult<()> {
     let _scope=OwnerScope::enter()?;
-    if read_optional(root,MARKER,64)?.is_some()||read_optional(root,REAPED,64)?.is_some(){
+    if read_optional(root,MARKER,64)?.is_some()||read_optional(root,REAPED,64)?.is_some()||read_optional(root,PREPARED,64)?.is_some(){
         return guard("WORKER_RECONCILE_REQUIRED");
     }
     Ok(())
@@ -201,7 +202,17 @@ fn settle_reaped(root:&PrivateRoot)->StoreResult<()> {
         let _scope=OwnerScope::enter()?;
         let marker=read_optional(root,MARKER,64)?;
         let proof=read_optional(root,REAPED,64)?;
-        match (marker,proof){
+        let prepared=read_optional(root,PREPARED,64)?;
+        if let Some(p)=prepared {
+            // The launch barrier is removed only after the exact unsettled
+            // marker is durable, and before any CreateProcess call. While
+            // the barrier exists, no launch could have been admitted.
+            if proof.is_some()||!valid_marker(&p)||marker.as_ref().is_some_and(|m|m!=&p){
+                return guard("WORKER_PREPARATION_MISMATCH");
+            }
+            if marker.is_some(){io(fs::remove_file(root.path.join(MARKER)))?;}
+            io(fs::remove_file(root.path.join(PREPARED)))?;
+        }else{match (marker,proof){
             (None,None)=>return Ok(()),
             (Some(_),None)=>return guard("WORKER_RECONCILE_REQUIRED"),
             (Some(m),Some(p)) if valid_marker(&m)&&m==p=>{
@@ -213,7 +224,7 @@ fn settle_reaped(root:&PrivateRoot)->StoreResult<()> {
                 io(fs::remove_file(root.path.join(REAPED)))?;
             }
             _=>return guard("WORKER_RECEIPT_MISMATCH"),
-        }
+        }}
     } // Revert impersonation before ensure_idle enters its own OwnerScope.
     // The same exclusive journal lease/worker permit remains held throughout.
     ensure_idle(root)
@@ -263,6 +274,7 @@ impl Worker {
         }
         if self.job.quiescent()?.is_none(){return guard("WORKER_STILL_ACTIVE");}
         let _scope=OwnerScope::enter()?;
+        if read_optional(&self.root,PREPARED,64)?.is_some(){return guard("WORKER_PREPARATION_MISMATCH");}
         if !valid_marker(&self.marker)||required(&self.root,MARKER,64)?!=self.marker {
             return guard("WORKER_MARKER");
         }
@@ -331,17 +343,35 @@ fn launch_with_deadline(controller:&ActiveController<'_>,epoch:u32,fixture:Fixtu
         Fixture::Cap=>"payload_cap", Fixture::Memory=>"payload_memory",
     });
     let marker=new_marker()?;
-    {
-        let _scope=OwnerScope::enter()?;
-        write_new(&root,MARKER,&marker)?;
-    }
-    // Marker precedes launch. Any uncertain failure remains blocked.
+    prepare_launch(&root,&marker,0)?;
+    // Only after the barrier was removed and verified absent may creation
+    // occur. A marker without a barrier or proof is still uncertain.
     let expires=Instant::now()+deadline;
     let job=std::sync::Arc::new(Job::launch(&exe,&case)?);
     let watchdog=Watchdog::start(job.clone(),expires)?;
     Ok(Worker{job,root,permit:Some(permit),watchdog:Some(watchdog),watchdog_failed:false,marker})
 }
 
+// Test-only launch boundary shared by actual synthetic launch and the
+// abrupt-interruption harness. No production caller-supplied crash point.
+#[cfg(test)]
+fn prepare_launch(root:&PrivateRoot,marker:&[u8],point:u8)->StoreResult<()> {
+    let _scope=OwnerScope::enter()?;
+    if !valid_marker(marker)||read_optional(root,PREPARED,64)?.is_some()||
+        read_optional(root,MARKER,64)?.is_some()||read_optional(root,REAPED,64)?.is_some(){
+        return guard("WORKER_RECONCILE_REQUIRED");
+    }
+    write_new(root,PREPARED,marker)?;
+    if required(root,PREPARED,64)?!=marker{return guard("WORKER_PREPARATION_MISMATCH");}
+    if point==1{std::process::exit(103);}
+    write_new(root,MARKER,marker)?;
+    if required(root,MARKER,64)?!=marker{return guard("WORKER_MARKER");}
+    if point==2{std::process::exit(104);}
+    io(fs::remove_file(root.path.join(PREPARED)))?;
+    if read_optional(root,PREPARED,64)?.is_some(){return guard("WORKER_PREPARATION_MISMATCH");}
+    // This scope drops on return, before process creation.
+    Ok(())
+}
 #[cfg(test)]
 fn payload_name(name:&str)->String {
     // libtest names omit the leading crate name included by module_path!().
@@ -811,6 +841,77 @@ mod tests {
             assert_eq!(c.activate("two",Some(&one),&b,true).unwrap().epoch,2);
             c.close().unwrap();
             println!("NATIVE_WORKER_SETTLEMENT_RESTART_VERIFIED point={point}");
+        }
+    }
+    #[test] fn abrupt_prelaunch_restarts_from_barrier(){
+        const ENV:&str="ACADEMIQ_WORKER_PREPARE_CHILD";
+        if let Ok(point)=std::env::var(ENV){
+            let r=PrivateRoot::open(&crash_path(&format!("activation-root-worker-prepare-{point}"))).unwrap();
+            let c=ActiveController::open(&r,false).unwrap();
+            let _permit=c.begin_work(1).unwrap();
+            ensure_idle(&c.root).unwrap();
+            prepare_launch(&c.root,&new_marker().unwrap(),point.parse::<u8>().unwrap()).unwrap();
+            panic!("expected abrupt exit before process creation");
+        }
+        for point in ["1","2"] {
+            let (r,a,b)=setup(&format!("worker-prepare-{point}"));
+            let one={let (mut c,one)=first(&r,&a);
+                c.rename(1,"edit",2,"Admission preserved edit",3).unwrap();
+                c.close().unwrap();one};
+            let log=fs::OpenOptions::new().write(true).create_new(true)
+                .open(crash_path(&format!("worker-preparation-{point}.log"))).unwrap();
+            let err=log.try_clone().unwrap();
+            let mut child=SupervisorChild(std::process::Command::new(std::env::current_exe().unwrap())
+                .args(["--exact",&format!("{}::abrupt_prelaunch_restarts_from_barrier",module_path!().split_once("::").unwrap().1),"--nocapture"])
+                .env(ENV,point).stdin(std::process::Stdio::null())
+                .stdout(std::process::Stdio::from(log)).stderr(std::process::Stdio::from(err)).spawn().unwrap());
+            let start=Instant::now();
+            let code=loop{
+                if let Some(status)=child.0.try_wait().unwrap(){break status.code();}
+                assert!(start.elapsed()<Duration::from_secs(15),"preparation child deadline");
+                std::thread::sleep(POLL);
+            };
+            assert_eq!(code,Some(if point=="1"{103}else{104}));
+            let root=r.path.join("activation");
+            let prep=fs::read(root.join(PREPARED)).unwrap();
+            assert!(valid_marker(&prep));
+            assert!(!root.join(REAPED).exists());
+            if point=="1"{assert!(!root.join(MARKER).exists());}
+            else{assert_eq!(fs::read(root.join(MARKER)).unwrap(),prep);}
+            let mut c=ActiveController::open(&r,false).unwrap();
+            assert_eq!(c.current().unwrap(),Some(one.clone()));
+            assert_eq!(c.workspace(1).unwrap(),("Admission preserved edit".to_owned(),3));
+            ensure_idle(&c.root).unwrap();
+            assert_eq!(validate_generation(&r,"one").unwrap(),a);
+            assert_eq!(validate_generation(&r,"two").unwrap(),b);
+            let mut next=launch(&c,1,Fixture::Exit).unwrap();
+            assert_ne!(next.marker,prep);
+            assert_eq!(next.wait(Duration::from_secs(5)).unwrap(),Outcome::Exited(82));
+            assert_eq!(c.activate("two",Some(&one),&b,true).unwrap().epoch,2);
+            c.close().unwrap();
+            println!("NATIVE_WORKER_PRELAUNCH_RESTART_VERIFIED point={point}");
+        }
+    }
+    #[test] fn contradictory_preparation_blocks_restart(){
+        for case in ["mismatch","proof","malformed"] {
+            let (r,a,_)=setup(&format!("worker-preparation-{case}"));
+            let (c,_)=first(&r,&a);
+            let marker=new_marker().unwrap();
+            let mut prep=marker.clone();
+            if case=="mismatch"{let i=MARKER_PREFIX.len();prep[i]=if prep[i]==b'a'{b'b'}else{b'a'};}
+            if case=="malformed"{prep.pop();}
+            {let _scope=OwnerScope::enter().unwrap();
+                write_new(&c.root,PREPARED,&prep).unwrap();
+                write_new(&c.root,MARKER,&marker).unwrap();
+                if case=="proof"{write_new(&c.root,REAPED,&marker).unwrap();}
+            }
+            drop(c);
+            assert!(matches!(ActiveController::open(&r,false),Err(StoreError::Guard("WORKER_PREPARATION_MISMATCH"))));
+            let root=r.path.join("activation");
+            assert_eq!(fs::read(root.join(PREPARED)).unwrap(),prep);
+            assert_eq!(fs::read(root.join(MARKER)).unwrap(),marker);
+            if case=="proof"{assert_eq!(fs::read(root.join(REAPED)).unwrap(),marker);}
+            println!("NATIVE_WORKER_PREPARATION_CONTRADICTION_REJECTED case={case}");
         }
     }
     #[test] fn mismatched_reaping_receipt_blocks_restart(){
