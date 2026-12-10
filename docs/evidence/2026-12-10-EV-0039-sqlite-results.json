@@ -1,0 +1,137 @@
+{
+  "evidence": "EV-0039",
+  "expectedParent": "25fb453ed2942b68a0347d26b39d333a5944ce0b",
+  "runtime": "v22.16.0",
+  "sqlite": "3.49.1",
+  "sqliteSourceId": "2025-02-18 13:38:58 873d4e274b4988d260ba8354a9718324a1c26187a4ab4c1cc0227c03d0f10e70",
+  "environment": "Linux isolated existing Node; disposable synthetic database",
+  "command": "node tests/portable/sqlite_store.test.cjs",
+  "adapterSha256": "5e81a9509cf7f8c1cceb7a1fcf230910746673e47e72c2060793c7f090d05479",
+  "testSha256": "a06e96c4e23b3cafde811ce0902c906bca66fe8c4cd93bde7fc0e53460a15a76",
+  "coordinatorFunctionSha256": "d97cd367d3b88f437a7cf9cf0c27a8e1a7cd7c362b1def1bbd81a83523335af4",
+  "updatedCoreSha256": "f6f83fda993fbbae24db3682202eb8d335bef71838b4d19d4a7c909ce4c8173f",
+  "results": [
+    {
+      "name": "fresh migrations and five catalog tables",
+      "passed": true
+    },
+    {
+      "name": "trusted bootstrap and one workspace",
+      "passed": true
+    },
+    {
+      "name": "invalid timezone refused",
+      "passed": true
+    },
+    {
+      "name": "unknown scope refused",
+      "passed": true
+    },
+    {
+      "name": "workspace-only version lookup",
+      "passed": true
+    },
+    {
+      "name": "atomic domain effect event and receipt",
+      "passed": true
+    },
+    {
+      "name": "scoped receipt read",
+      "passed": true
+    },
+    {
+      "name": "stale version rolls back",
+      "passed": true
+    },
+    {
+      "name": "duplicate receipt rolls back",
+      "passed": true
+    },
+    {
+      "name": "injected failure after all writes rolls back",
+      "passed": true
+    },
+    {
+      "name": "missing receipt and event rejected",
+      "passed": true
+    },
+    {
+      "name": "mismatched event rejected",
+      "passed": true
+    },
+    {
+      "name": "oversized result refused",
+      "passed": true
+    },
+    {
+      "name": "nested and async transactions refused",
+      "passed": true
+    },
+    {
+      "name": "expired transaction capability refused",
+      "passed": true
+    },
+    {
+      "name": "foreign-key enforcement",
+      "passed": true
+    },
+    {
+      "name": "restart persists receipt and version",
+      "passed": true
+    },
+    {
+      "name": "abrupt process exit before commit preserves prior state",
+      "passed": true
+    },
+    {
+      "name": "second committed event has monotonic sequence",
+      "passed": true
+    },
+    {
+      "name": "abrupt process exit after commit retains complete state",
+      "passed": true
+    },
+    {
+      "name": "actual coordinator with synthetic boundary: replay and mismatch survive restart",
+      "passed": true
+    },
+    {
+      "name": "unknown newer schema refused",
+      "passed": true
+    },
+    {
+      "name": "unrecognized unversioned schema refused",
+      "passed": true
+    },
+    {
+      "name": "v1 upgrade keeps prior records and verified backup",
+      "passed": true
+    },
+    {
+      "name": "migration failure rolls back DDL and ledger",
+      "passed": true
+    },
+    {
+      "name": "tampered ledger rejected",
+      "passed": true
+    }
+  ],
+  "passed": 26,
+  "failed": 0,
+  "previousRun": {
+    "passed": 24,
+    "failed": 0,
+    "scope": "Initial narrower adapter suite; superseded, not additive"
+  },
+  "boundaryRegression": {
+    "runtime": "connector V8 with exact pinned schema and source, SHA-256 implementation verified against abc and native state digest",
+    "passed": 51,
+    "failed": 0,
+    "firstAttempt": {
+      "passed": 50,
+      "failed": 1,
+      "cause": "Constant digest test-port stub caused mismatch assertion to fail; corrected test harness to actual SHA-256, not a source failure"
+    }
+  },
+  "scope": "P0 source evidence only; full P0-C02 and TG05/TG08 remain open"
+}

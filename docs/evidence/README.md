@@ -42,6 +42,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0036 | [Governance and rights 16/16](2026-12-10-A2-A5-governance-rights-readiness.md) | [JSON](2026-12-10-EV-0036-probe-results.json) · [probe](../../research/probes/ev0036_governance_probe.py) |
 | EV-0037 | [A5 adoption; P0 source tests 51/51](2026-12-10-A6-P0-command-boundary.md) | [JSON](2026-12-10-EV-0037-core-results.json) · [core](../../src/portable/core/command_boundary.cjs) · [tests](../../tests/portable/command_boundary.test.cjs) |
 | EV-0038 | [Repository documentation audit](2026-12-10-EV-0038-documentation-audit.md) | — |
+| EV-0039 | [P0 durable SQLite adapter 26/26; boundary regression 51/51](2026-12-10-A6-P0-sqlite-store.md) | [JSON](2026-12-10-EV-0039-sqlite-results.json) · [adapter](../../src/portable/core/sqlite_store.cjs) · [tests](../../tests/portable/sqlite_store.test.cjs) |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

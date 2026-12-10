@@ -1,0 +1,62 @@
+"use strict";
+// Portable, trusted-core-only SQLite adapter; no renderer path or SQL API.
+const {DatabaseSync}=require('node:sqlite');
+const {createHash}=require('node:crypto');
+const fs=require('node:fs');
+const path=require('node:path');
+const hash=s=>createHash('sha256').update(s).digest('hex');
+const id=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(s);
+const integer=n=>Number.isSafeInteger(n)&&n>=1&&n<=2147483647;
+const fail=s=>{throw new Error(s);};
+const migrations=Object.freeze([
+`CREATE TABLE schema_migration(version INTEGER PRIMARY KEY CHECK(version>0),checksum TEXT NOT NULL,applied_at_ms INTEGER NOT NULL) STRICT;
+CREATE TABLE workspace(id TEXT PRIMARY KEY,name TEXT NOT NULL,zone TEXT NOT NULL,version INTEGER NOT NULL CHECK(version BETWEEN 1 AND 2147483647)) STRICT;
+CREATE TABLE operation_receipt(workspace_id TEXT NOT NULL REFERENCES workspace(id) ON DELETE RESTRICT,command_id TEXT NOT NULL,operation TEXT NOT NULL,request_digest TEXT NOT NULL CHECK(length(request_digest)=64),result_json TEXT NOT NULL CHECK(json_valid(result_json)),committed_at_ms INTEGER NOT NULL,PRIMARY KEY(workspace_id,command_id)) STRICT;
+CREATE TABLE domain_event(workspace_id TEXT NOT NULL,seq INTEGER NOT NULL CHECK(seq>0),command_id TEXT NOT NULL,event_kind TEXT NOT NULL,entity_id TEXT NOT NULL,version INTEGER NOT NULL CHECK(version>0),recorded_at_ms INTEGER NOT NULL,payload_json TEXT NOT NULL CHECK(json_valid(payload_json)),PRIMARY KEY(workspace_id,seq),FOREIGN KEY(workspace_id,command_id) REFERENCES operation_receipt(workspace_id,command_id) ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED) STRICT;
+CREATE TABLE custody_operation(id TEXT PRIMARY KEY,workspace_id TEXT NOT NULL REFERENCES workspace(id) ON DELETE RESTRICT,kind TEXT NOT NULL,state TEXT NOT NULL,private_manifest_key TEXT NOT NULL,manifest_digest TEXT NOT NULL,attempt INTEGER NOT NULL CHECK(attempt>=0)) STRICT;`,
+`CREATE INDEX domain_event_command ON domain_event(workspace_id,command_id);
+CREATE INDEX custody_workspace ON custody_operation(workspace_id);`
+]);
+const version=db=>db.prepare('PRAGMA user_version').get().user_version;
+function check(db){if(db.prepare('PRAGMA integrity_check').get().integrity_check!=='ok'||db.prepare('PRAGMA foreign_key_check').all().length)fail('DATABASE_INTEGRITY');}
+function ledger(db,v){const rows=db.prepare('SELECT version,checksum FROM schema_migration ORDER BY version').all();if(rows.length!==v||rows.some((r,i)=>r.version!==i+1||r.checksum!==hash(migrations[i])))fail('MIGRATION_LEDGER');}
+function migrate(db,file){
+ const start=version(db);if(start<0||start>migrations.length)fail('UNKNOWN_SCHEMA');
+ check(db);if(start)ledger(db,start);else if(db.prepare("SELECT name FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%'").all().length)fail('UNKNOWN_SCHEMA');
+ if(start>0&&start<migrations.length){
+  const dir=fs.mkdtempSync(path.join(path.dirname(file),'.migration-'));const backup=path.join(dir,'snapshot.sqlite');
+  db.prepare('VACUUM INTO ?').run(backup);const b=new DatabaseSync(backup,{readOnly:true});try{check(b);if(version(b)!==start)fail('BACKUP_VERSION');ledger(b,start);}finally{b.close();}
+ }
+ for(let i=start;i<migrations.length;i++){
+  db.exec('BEGIN IMMEDIATE');try{if(version(db)!==i)fail('MIGRATION_CONFLICT');db.exec(migrations[i]);db.prepare('INSERT INTO schema_migration VALUES(?,?,?)').run(i+1,hash(migrations[i]),Date.now());db.exec('PRAGMA user_version='+String(i+1));check(db);ledger(db,i+1);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}
+ }
+}
+function boundedJson(v){if(!v||typeof v!=='object'||Array.isArray(v))fail('INVALID_RESULT');const s=JSON.stringify(v);if(typeof s!=='string'||Buffer.byteLength(s)>65536)fail('RESULT_LIMIT');return s;}
+function openStore(file){
+ if(typeof file!=='string'||!path.isAbsolute(file))fail('TRUSTED_PATH_REQUIRED');
+ if(fs.existsSync(file)){if(!fs.lstatSync(file).isFile())fail('TRUSTED_PATH_REQUIRED');}else fs.closeSync(fs.openSync(file,'wx',0o600));
+ const db=new DatabaseSync(file);let busy=false,closed=false;
+ try{db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=1000;');migrate(db,file);db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;');}catch(e){db.close();throw e;}
+ const available=()=>{if(closed||busy)fail('STORE_UNAVAILABLE');};
+ const workspace=w=>db.prepare('SELECT id,name,zone,version FROM workspace WHERE id=?').get(w);
+ function validateWorkspace(w,name,zone){if(!id(w)||typeof name!=='string'||!name.trim()||name.length>200||typeof zone!=='string'||zone.length>100)fail('INVALID_WORKSPACE');try{new Intl.DateTimeFormat('en',{timeZone:zone});}catch{fail('INVALID_ZONE');}}
+ return Object.freeze({
+  // Trusted startup only; single active workspace. Never exposed as renderer command.
+  initialize(w,name,zone){available();validateWorkspace(w,name,zone);db.exec('BEGIN IMMEDIATE');try{if(db.prepare('SELECT count(*) n FROM workspace').get().n)fail('WORKSPACE_EXISTS');db.prepare('INSERT INTO workspace VALUES(?,?,?,1)').run(w,name,zone);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}},
+  transaction(w,callback){available();if(!id(w)||typeof callback!=='function')fail('INVALID_SCOPE');busy=true;let live=true,started=false,changed=false,receipt=null,eventCommand=null;
+   const guard=()=>{if(!live)fail('TRANSACTION_CLOSED');};
+   try{db.exec('BEGIN IMMEDIATE');started=true;if(!workspace(w))fail('UNKNOWN_WORKSPACE');
+    const tx=Object.freeze({
+     getVersion(k){guard();return k===w?workspace(w).version:undefined;},
+     readReceipt(k){guard();if(!id(k))fail('INVALID_COMMAND');const r=db.prepare('SELECT request_digest,result_json FROM operation_receipt WHERE workspace_id=? AND command_id=?').get(w,k);return r?{digest:r.request_digest,result:JSON.parse(r.result_json)}:null;},
+     writeReceipt(k,r){guard();if(receipt||!id(k)||!id(r?.operation)||typeof r.digest!=='string'||!/^[a-f0-9]{64}$/.test(r.digest))fail('INVALID_RECEIPT');db.prepare('INSERT INTO operation_receipt VALUES(?,?,?,?,?,?)').run(w,k,r.operation,r.digest,boundedJson(r.result),Date.now());receipt=k;},
+     updateWorkspace(expected,name,zone){guard();validateWorkspace(w,name,zone);if(changed||!integer(expected)||expected===2147483647)fail('INVALID_VERSION');if(db.prepare('UPDATE workspace SET name=?,zone=?,version=version+1 WHERE id=? AND version=?').run(name,zone,w,expected).changes!==1)fail('STALE_VERSION');changed=true;},
+     appendEvent(k,kind,payload){guard();if(!changed||!id(k)||!id(kind)||eventCommand)fail('INVALID_EVENT');db.prepare('INSERT INTO domain_event SELECT ?,COALESCE(MAX(seq),0)+1,?,?,?,?,?,? FROM domain_event WHERE workspace_id=?').run(w,k,kind,w,workspace(w).version,Date.now(),boundedJson(payload),w);eventCommand=k;}
+    });
+    const out=callback(tx);if(out&&typeof out.then==='function')fail('ASYNC_TRANSACTION');if(changed&&(!receipt||eventCommand!==receipt))fail('MISSING_ATOMIC_RECEIPT_EVENT');db.exec('COMMIT');started=false;return out;
+   }catch(e){if(started)db.exec('ROLLBACK');throw e;}finally{live=false;busy=false;}
+  },
+  close(){available();db.close();closed=true;}
+ });
+}
+module.exports={openStore,migrations};

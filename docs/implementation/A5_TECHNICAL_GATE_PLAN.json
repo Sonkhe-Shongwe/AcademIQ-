@@ -708,6 +708,19 @@
       "scope": "8 connector equivalent checks and 8 isolated actual Git CAS checks; installed Linux licence metadata inventory only; no native validator or owner-local runtime proof",
       "passed": 16,
       "failed": 0
+    },
+    {
+      "ref": "docs/evidence/2026-12-10-A6-P0-sqlite-store.md",
+      "caseIds": [
+        "TG05-E01",
+        "TG05-E02",
+        "TG05-E05",
+        "TG08-E01",
+        "TG08-E02"
+      ],
+      "scope": "P0 five-table portable SQLite adapter, selected migration/rollback/restart and existing-runtime rights preflight only; no full case closure",
+      "passed": 26,
+      "failed": 0
     }
   ],
   "ownerDisposition": {

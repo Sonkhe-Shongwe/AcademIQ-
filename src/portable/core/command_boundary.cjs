@@ -97,7 +97,7 @@ function createDispatcher({boundary,store,digest,handlers}){
       if(!obj(result)||typeof result.then==="function")throw new Error("Invalid synchronous handler result");
       // Detailed result DTO enforcement remains an adapter/handler obligation.
       const stored=freeze(JSON.parse(JSON.stringify(result)));
-      tx.writeReceipt(cmd.commandId,{digest:d,result:stored});return stored;
+      tx.writeReceipt(cmd.commandId,{digest:d,result:stored,operation:cmd.operation});return stored;
     });
   }});
 }

@@ -64,3 +64,5 @@ These are expected design outcomes, not executed product tests. B3 supplies gate
 ## Isolated feasibility evidence
 
 EV-0032 materialized the exact catalog projection in SQLite 3.46.1 with selected additional probe-only guards, verified FK metadata and exercised selected negative DML, abrupt process exits and DB/blob backup checks. 63/63 assertions. Production schema, all semantic invariants, full migration/store-switch recovery, native reminders and target adapter remain unverified. [Receipt](../evidence/2026-12-10-A2-A5-full-catalog-recovery.md).
+
+EV-0039: five P0 tables and two migrations now implemented in the portable SQLite adapter; selected rollback/restart/receipt/upgrade tests 26/26. Full physical catalog, custody/file workflows, cross-package migrations, schema drift, target adapter and restore-switch recovery remain incomplete. [Evidence](../evidence/2026-12-10-A6-P0-sqlite-store.md).

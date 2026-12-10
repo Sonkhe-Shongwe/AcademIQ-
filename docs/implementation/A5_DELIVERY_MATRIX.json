@@ -51,6 +51,15 @@
           "scope": "Portable source tests only; no installed shell or durable adapter",
           "passed": 51,
           "failed": 0
+        },
+        {
+          "ref": "docs/evidence/2026-12-10-A6-P0-sqlite-store.md",
+          "checks": [
+            "P0-C02"
+          ],
+          "scope": "Portable SQLite 26 assertions; no full target or integrated acceptance; 51 prior boundary assertions rerun separately",
+          "passed": 26,
+          "failed": 0
         }
       ]
     },
