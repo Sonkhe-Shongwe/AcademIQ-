@@ -47,3 +47,5 @@ EV-0033: isolated TG04 candidate/validator 47/47 assertions; fixed minute horizo
 EV-0034: frozen original same-author page-text corpus, 32/32 assertions; actual PDF/table worker evidence next. No blinded benchmark or production acceptance.
 
 EV-0035: actual synthetic PDF/table and worker probe 14/14; raw rows, shared table bbox, synthetic child lifecycle only. No production/security/target acceptance. Next applicable governance/rights and bounded Windows readiness; preserve remaining gate obligations.
+
+EV-0036: 16/16 governance/recovery assertions; observed Linux dependency inventory; [gate consolidation](A5_GATE_CONSOLIDATION.md) recommends a bounded phased A6 route for owner decision. Native Windows/rights and formal acceptance remain open.

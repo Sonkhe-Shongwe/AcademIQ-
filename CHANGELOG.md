@@ -135,3 +135,7 @@ Isolated bounded allocator, separately written interval/accounting validator and
 ## 2026-12-10 | Actual synthetic PDF and worker feasibility
 
 14/14 assertions, actual ruled table/text extraction, image-only and malformed/limit rejection, isolated stalled/cancelled worker reaping. EV-0035; no production or full gate closure.
+
+## 2026-12-10 | Governance recovery and dependency readiness
+
+8 connector equivalent and 8 actual isolated Git recovery assertions; 10 observed dependency versions and licence manifest hashes. Gate residuals and proposed phased implementation route; no gate closure or A6 grant. EV-0036.

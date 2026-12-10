@@ -1,0 +1,153 @@
+{
+  "sourceSha256": "02e4bf37bd9860e8e773e958ace3db5590386b868ed85ce4c44f3efad54c7aa5",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "git": "git version 2.47.3",
+    "system": "Linux"
+  },
+  "results": [
+    {
+      "name": "expected initial parent verified",
+      "passed": true
+    },
+    {
+      "name": "compare-and-swap update and parent verified",
+      "passed": true
+    },
+    {
+      "name": "stale expected parent refused",
+      "passed": true
+    },
+    {
+      "name": "stale attempt leaves live ref unchanged",
+      "passed": true
+    },
+    {
+      "name": "lost response reconciles to committed candidate",
+      "passed": true
+    },
+    {
+      "name": "repeat stale write refused",
+      "passed": true
+    },
+    {
+      "name": "competing commit not published",
+      "passed": true
+    },
+    {
+      "name": "only synthetic ref exists",
+      "passed": true
+    }
+  ],
+  "passed": 8,
+  "failed": 0,
+  "packages": [
+    {
+      "name": "pypdf",
+      "version": "5.9.0",
+      "license": "BSD-3-Clause",
+      "licenseFiles": 1,
+      "licenseManifestSha256": "710b97a63e058706922d9fe9afd023dc244f68e8b74fe4c115c1b9259198e4cd"
+    },
+    {
+      "name": "pdfplumber",
+      "version": "0.11.9",
+      "license": "",
+      "licenseFiles": 1,
+      "licenseManifestSha256": "8d3f64c7881cb0722f7753b6a0ae631f817c8d0a6ca36845c736ce81d8bc4d34"
+    },
+    {
+      "name": "pdfminer.six",
+      "version": "20251230",
+      "license": "MIT",
+      "licenseFiles": 1,
+      "licenseManifestSha256": "c3f5957225f8ba1f8d81e7f25e749f23518e9770c965792776b73f61e9d5e00e"
+    },
+    {
+      "name": "pypdfium2",
+      "version": "5.8.0",
+      "license": "BSD-3-Clause, Apache-2.0, dependency licenses",
+      "licenseFiles": 19,
+      "licenseManifestSha256": "d4d2a922dd824882c918509f06bfa77ddb9a4cecc7f4b2480de20cd37e083bc6"
+    },
+    {
+      "name": "Pillow",
+      "version": "12.3.0",
+      "license": "MIT-CMU",
+      "licenseFiles": 1,
+      "licenseManifestSha256": "30945a8d7851ef2230c28a19562927abede2d662e26c1b87f35ac63833e70a40"
+    },
+    {
+      "name": "reportlab",
+      "version": "4.4.9",
+      "license": "BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab Inc.",
+      "licenseFiles": 1,
+      "licenseManifestSha256": "e84e95af9eb7c73050cf424c4d22efcbbdb0e9f66a79ca9901ee73821978e329"
+    },
+    {
+      "name": "cryptography",
+      "version": "46.0.4",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "licenseFiles": 3,
+      "licenseManifestSha256": "46deebcc789297bf22db619bf6ecd5e1e0e470d939c9dd89f70b89939e7c7e6e"
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.4.7",
+      "license": "MIT",
+      "licenseFiles": 1,
+      "licenseManifestSha256": "34efe65e9fa1a9db9b2d198f071ca5a575d37e0c3ab5946d632128a75746b9f9"
+    },
+    {
+      "name": "cffi",
+      "version": "2.0.0",
+      "license": "MIT",
+      "licenseFiles": 2,
+      "licenseManifestSha256": "6fb0a41f77c82b3b64a6554293b9b63bc69d4e50bd4dcf2288d93ddd42cdd8c0"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.0",
+      "license": "BSD-3-Clause",
+      "licenseFiles": 1,
+      "licenseManifestSha256": "75e42f1708f646701cacd37525f56a38bf48960d4a128b3d7e8224c9dcbbd49c"
+    }
+  ],
+  "connectorChecks": [
+    {
+      "name": "Exact pinned schema/digest/identity/reference/phase equivalent validation",
+      "passed": true
+    },
+    {
+      "name": "Live repository identity verified",
+      "passed": true
+    },
+    {
+      "name": "Authority and operation reconciled",
+      "passed": true
+    },
+    {
+      "name": "Digest tampering rejected",
+      "passed": true
+    },
+    {
+      "name": "Missing reference rejected",
+      "passed": true
+    },
+    {
+      "name": "Wrong phase/package rejected",
+      "passed": true
+    },
+    {
+      "name": "Unverified source cannot become passing evidence",
+      "passed": true
+    },
+    {
+      "name": "Schema rejects extra live authority field",
+      "passed": true
+    }
+  ],
+  "pinnedSchemaBlob": "843c5d9c90e2afefe32264d3cfe3eeee7511779c",
+  "pinnedValidatorBlob": "35ea0e25934d3292a7ec13767d843e7ddf248016"
+}

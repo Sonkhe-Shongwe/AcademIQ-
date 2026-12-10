@@ -695,6 +695,19 @@
       "scope": "Actual generated binary PDF/table and isolated child process cases; raw rows and partial anchors only; no target runtime or security/rights closure",
       "passed": 14,
       "failed": 0
+    },
+    {
+      "ref": "docs/evidence/2026-12-10-A2-A5-governance-rights-readiness.md",
+      "caseIds": [
+        "TG07-E01",
+        "TG07-E02",
+        "TG07-E03",
+        "TG08-E01",
+        "TG08-E02"
+      ],
+      "scope": "8 connector equivalent checks and 8 isolated actual Git CAS checks; installed Linux licence metadata inventory only; no native validator or owner-local runtime proof",
+      "passed": 16,
+      "failed": 0
     }
   ],
   "ownerDisposition": {

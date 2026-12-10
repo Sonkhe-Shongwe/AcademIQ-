@@ -69,3 +69,5 @@ Active preview: [design/prototype-next](../design/prototype-next/README.md). Ori
 **EV-0034:** [Synthetic extraction corpus](evidence/2026-12-10-A2-A5-extraction-corpus.md). 32/32 assertions; 27 TP, 0 FP, 0 FN on 27 same-author gold candidates. Cumulative 164/164 instances. Partial TG03; actual PDF/table worker and target outstanding. No gate/product acceptance. R0.
 
 **EV-0035:** [Actual PDF/table and worker feasibility](evidence/2026-12-10-A2-A5-pdf-worker-feasibility.md). 14/14 isolated assertions, three gold raw rows matched, actual image-only/malformed/limit and synthetic timeout/cancellation cases. Cumulative 178/178 instances. Partial TG03; 0/8 gates closed. Next TG07/TG08 and bounded native route. R0.
+
+**EV-0036:** [Governance recovery and dependency readiness](evidence/2026-12-10-A2-A5-governance-rights-readiness.md). 16/16 isolated/equivalent assertions; 194/194 cumulative instances. Ten observed dependency versions; exact production versions/rights outstanding. [Gate consolidation](implementation/A5_GATE_CONSOLIDATION.md) proposes phased A6 only; all gates remain open. R0.

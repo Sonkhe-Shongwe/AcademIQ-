@@ -171,3 +171,8 @@
 - [EV-0035 PDF and worker evidence](evidence/2026-12-10-A2-A5-pdf-worker-feasibility.md)
 - [EV-0035 actual result](evidence/2026-12-10-EV-0035-probe-results.json)
 - [EV-0035 executed probe](../research/probes/ev0035_pdf_probe.py)
+
+- [EV-0036 governance and rights evidence](evidence/2026-12-10-A2-A5-governance-rights-readiness.md)
+- [EV-0036 results](evidence/2026-12-10-EV-0036-probe-results.json)
+- [EV-0036 exact probe](../research/probes/ev0036_governance_probe.py)
+- [A5 consolidated gate residuals](implementation/A5_GATE_CONSOLIDATION.md)
