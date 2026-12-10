@@ -35,7 +35,7 @@
       "phase": "A6",
       "title": "Working vertical slices (portable plus bounded native P0 feasibility)",
       "prerequisites": [
-        "A5 adopted; independently testable portable slices only; applicable TG prerequisites retained",
+        "A5 adopted; independently testable portable slices under ADR-024 plus bounded isolated native P0 feasibility under ADR-025; applicable TG prerequisites retained",
         "P0 first; no irreversible native/runtime commitments, installation, deployment, release, paid services or private transfer; A7 separate",
         "ADR-025 isolated Tauri P0 feasibility and necessary verified R0 project-scoped dependency downloads only; exact rights audit before offline build; no final stack choice or production data, global install, deployment or release"
       ],
@@ -691,7 +691,7 @@
       "id": "AQ-A2-DEBT",
       "severity": "high",
       "summary": "TG01-TG08 runtime and rights gates outstanding; A2 conditional only.",
-      "mitigation": "Retain gates; only phased portable A6 source work with applicable prerequisites is admitted. No irreversible native commitment or integration/release acceptance without applicable evidence and authority."
+      "mitigation": "Retain gates; phased portable A6 source work and bounded isolated native P0 feasibility under ADR-025 admitted with applicable prerequisites. No irreversible native commitment or integration/release acceptance without applicable evidence and authority."
     },
     {
       "id": "AQ-EOS-RUNTIME",
@@ -709,7 +709,7 @@
   "blockers": [
     {
       "id": "AQ-TG",
-      "summary": "TG01-TG08 outstanding; only independently testable portable slices admitted under phased A6",
+      "summary": "TG01-TG08 outstanding; portable A6 and bounded isolated native P0 feasibility only; production-native commitments and acceptance blocked pending applicable evidence and authority",
       "severity": "high",
       "blockingTarget": "Applicable native, dependency, integration and acceptance commitments"
     },
@@ -743,7 +743,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "048e97d268840817bff78796fd549ca6c14fa361",
+      "remoteHeadSha": "fe56d4e75bc3e5d7bb2aba24950c89e2f53e81a0",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -951,6 +951,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "ede8d9ccc3381e33571de72df9abdc0d48793f4d919c4029dd558fc75a649bff"
+    "canonicalSha256": "ed5ea99925ac2bd2af9fc560930252e37a2a095dadcb992e52be9ca9d49e5d9d"
   }
 }

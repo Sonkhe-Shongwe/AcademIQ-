@@ -177,3 +177,7 @@ Separate private generation reconstruction and exact inventory validation, ready
 ## 2026-12-10 | EV-0045 P0 startup integration and handoff
 
 Trusted private POSIX startup and recovery status, safe creation/open and close, Linux fresh-process samples and fixed leaf-process probes. 15/15 new and 191/191 regressions; 206 distinct verified assertions. Target-verification handoff; no full acceptance credit. [Evidence](docs/evidence/2026-12-10-A6-P0-foundation-readiness.md).
+
+## 2026-12-10 | EV-0048 / ADR-025 native feasibility preparation
+
+Owner granted isolated native Tauri feasibility and verified R0 project-scoped downloads. Exact-pin isolated scaffold and dependency audit prepared; 6/6 synthetic audit and 5/5 mocked bridge/config checks. No compilation or formal credit. [Evidence](docs/evidence/2026-12-10-EV-0048-native-probe-preparation.md).
