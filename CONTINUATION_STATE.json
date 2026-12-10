@@ -1169,6 +1169,11 @@
       "path": "docs/evidence/2026-12-11-EV-0117-p1-work-lifecycle.md",
       "purpose": "P1-M04 remaining real persisted task/reminder lifecycle; 16/16 new and 142/142 regression; bounded portable milestone verified",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0118-p1-workspace-http-slice.md",
+      "purpose": "Partial P1-M05 real portable workspace HTTP/form/store slice: 19/19, 158/158 regression; Chromium policy blocked before keyboard checks",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1177,10 +1182,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0117: remaining P1-M04 actual task/reminder archive suppression, completion/history, explicit reminder review and restart verified 16/16; 142/142 regression. P1 4/5 (80%) implemented and verified at bounded portable scope. P0 3/3, overall 3/33 unchanged.",
+    "evidenceSummary": "EV-0118: actual portable HTTP/form/store workspace integration 19/19; 158/158 affected core regression. Chromium ERR_BLOCKED_BY_ADMINISTRATOR before first page load, zero browser assertions passed; M05 partial. P1 remains 4/5 (80%), formal 3/33 unchanged.",
     "unexecutedChecks": [
-      "P1-C01/02/03 remain unearned; M05 actual keyboard-accessible manual setup-to-workspace journey with visible focus, persistence and isolation under ADR-024. Full FX-04/05/06 predicates and package adjudication, full P1 backup/restore, P5 staged import/extraction, full TG05 remain. P2/P4 complete tasks/reminder functionality, native delivery and acceptance unearned.",
-      "Current owner-local revision/hooks/custody and native validator not independently verified; connector-equivalent structural checks EV-0117.",
+      "P1-C01/02/03 remain unearned; complete M05 remaining integrated controls and actual keyboard/visible focus/responsive browser evidence in permitted environment; Chromium policy refused loopback at EV-0118, no circumvention. FX-04/05/06 full journey and package adjudication, full P1 backup/restore, P5 staged import/extraction, full TG05 remain. P2/P4 full functionality and native delivery unearned.",
+      "Current owner-local revision/hooks/custody and native validator not independently verified; connector-equivalent structural checks EV-0118.",
       "Remaining 30 original delivery checks; P0 three bounded checks accepted EV-0110",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1194,7 +1199,9 @@
       "node tests/portable/source_records.test.cjs",
       "node tests/portable/revision_records.test.cjs",
       "node tests/portable/academic_lifecycle.test.cjs",
-      "node tests/portable/work_lifecycle.test.cjs"
+      "node tests/portable/work_lifecycle.test.cjs",
+      "python tests/portable/workspace_http.py",
+      "python tests/portable/workspace_browser.py"
     ],
     "checkedCriteria": [
       "P0-C01",
@@ -1236,8 +1243,8 @@
     {
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
-      "summary": "P1-M01/M02/M03/M04 verified in isolated Linux portable SQLite only. Academic v7 adds strictly bounded task/reminder lifecycle dependencies; actual persisted completed-work history, pending suppression and explicit reminder review. Desired state only; native_ref prohibited. Task support limited to module-owned unlinked manual tasks, unknown/date-only targets; task follow-up intent only; max 200 tasks and 200 rules per archive impact (fail closed); future P2/P4 schema expansion and outbox/native work remain. No renderer import, extraction writer, full P1 backup/restore, registered-blob availability reconciliation or UI integration. P0 native v2 unchanged.",
-      "mitigation": "Complete M05 and applicable TG05, preserve all P2/P4/P5 obligations and rights boundaries. Expand restricted dependency schema with reviewed additive/rebuild migration under proper scope. Do not equate desired cancellation or scheduling with native action. Use explicit portable academic store only in synthetic tests; no owner/native data migration or formal FX/AC/F/TG acceptance inferred."
+      "summary": "P1-M01/M02/M03/M04 verified in isolated Linux portable SQLite only. Academic v7 adds strictly bounded task/reminder lifecycle dependencies; actual persisted completed-work history, pending suppression and explicit reminder review. Desired state only; native_ref prohibited. Task support limited to module-owned unlinked manual tasks, unknown/date-only targets; task follow-up intent only; max 200 tasks and 200 rules per archive impact (fail closed); future P2/P4 schema expansion and outbox/native work remain. No renderer import, extraction writer, full P1 backup/restore, registered-blob availability reconciliation or UI integration. P0 native v2 unchanged. Partial M05 adds synthetic-only loopback HTTP workspace with real core dispatch; 19/19 HTTP evidence. Not authenticated against other local processes; no production use. Browser navigation blocked by administrator policy; keyboard, focus, responsive rendering and complete controls unverified.",
+      "mitigation": "Complete M05 controls and applicable TG05; use permitted browser route only, never bypass policy. Preserve all P2/P4/P5 obligations, rights boundaries, full backup/restore and native restrictions. No owner/native data migration or formal FX/AC/F/TG acceptance inferred."
     }
   ],
   "blockers": [
@@ -1277,7 +1284,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "23e1d13c339a54a827d8c2bda5df6676a50ccac3",
+      "remoteHeadSha": "4d153af5f5a74aee8cc78ca08926e84517986dd1",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1286,7 +1293,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0117 P1-M04 bounded portable verified: 16/16 new, 142/142 regression. P1 4/5 (80%), +20 pp; formal 3/33 unchanged. Next P1-M05 under ADR-024: implement an actual accessible manual academic workspace journey connected to the real portable store and command/query boundaries, not the A4 synthetic prototype. Demonstrate keyboard focus and navigation, persistent setup, repeated/year module scope, logical source/revision isolation and archive/restore work/reminder behavior with synthetic data, independently execute FX-04/05/06 applicable journey checks. Review applicable TG05 obligations and remaining package closure predicates without changing denominator. Use existing verified R0 tooling or record blocker; no native production commitment, additional installation, owner data, release or A7 authority. No owner-local action pending.",
+  "nextAuthorizedAction": "EV-0118 P1-M05 partial: real loopback HTML form-to-command/store integration 19/19; 158/158 regression. P1 4/5 (80%) unchanged. Complete missing programme/period edit and lifecycle, module membership edit, module metadata, scoped revision/candidate and task/reminder history/review controls and accurate bounded/paged projection. Verify integrated FX-04/05/06 journey. Chromium policy ERR_BLOCKED_BY_ADMINISTRATOR prevented first loopback navigation; do not bypass or repeatedly retry unchanged policy. Use permitted browser environment only; if necessary consolidate indispensable owner-local browser evidence after source completion and applicable authority, administrator PowerShell only. Preserve R0, synthetic-only private store, no production/local data migration, native, release, A7 or deployment authority. No owner action yet.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1731,6 +1738,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0117-p1-work-lifecycle.md",
       "role": "EV-0117 bounded M04 verified; M05 integrated portable workspace next; no native delivery or P2/P4 milestone credit"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0118-p1-workspace-http-slice.md",
+      "role": "EV-0118 partial M05, 4/5 unchanged; actual browser journey blocked by environment, not passed"
     }
   ],
   "existingGovernance": {
@@ -1761,6 +1772,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "79f0bff9ec1e349c7f63d99e68c33c701ccde994f5c7849f5853a37601992604"
+    "canonicalSha256": "0e165aff8bf99f5c4a93066a6d436e1fafeb9d721393cbebb8a7adf0613deab4"
   }
 }

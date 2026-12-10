@@ -391,3 +391,7 @@ RestoreAcademicRecord and scoped archive/history continuity verified 17/17, 125/
 ## 2026-12-11 | EV-0117 P1-M04 work lifecycle verification
 
 Academic v7 persisted task completion/history, archive suppression and desired reminder cancellation, explicit review after restoration: 16/16 new, 142/142 regression. P1 4/5 (80%), +20 pp, formal 3/33 unchanged. Narrow dependency slice only; no native notification or P2/P4 credit. M05 next, R0.
+
+## 2026-12-11 | EV-0118 partial P1-M05
+
+Real synthetic loopback workspace and actual command/SQLite form integration verified 19/19, 158/158 regression. Chromium policy blocked before first page; zero browser assertions passed. M05 partial, P1 4/5 (80%), formal 3/33 unchanged. Remaining controls and permitted browser evidence required. R0.
