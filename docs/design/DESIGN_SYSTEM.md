@@ -1,5 +1,7 @@
 # AcademIQ | A4 Design System ("Calm Academic Precision")
 
+**Current disposition (EV-0038):** This A4 design document is historical design input. ADR-021 adopted the verified ChatGPT preview at [design/prototype-next](../../design/prototype-next/README.md), not every provisional technology or exploratory feature described below. ADR-024 authorizes phased portable A6. Preserve the original design record and use the adopted preview and [A5 blueprint](../implementation/A5_IMPLEMENTATION_BLUEPRINT.md) for implementation. Native gates remain open.
+
 Status: **PROPOSED A4 Design System** (2026-12-09). Governs the isolated A4 interactive prototype (`design/prototype/`) and defines the token and component blueprint for future A5/A6 implementation. Does **not** adopt final production runtime dependencies or close A2 technical gates (`TG01–TG08`).
 
 ## 1. Product Personality and Visual Identity

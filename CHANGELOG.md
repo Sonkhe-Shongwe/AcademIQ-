@@ -145,3 +145,7 @@ Isolated bounded allocator, separately written interval/accounting validator and
 A5 adopted; P0 portable bounded command boundary and transaction coordinator implemented. 51/51 source assertions. No durable store, native commitment or full acceptance. EV-0037.
 
 ADR-024 readback reconciliation: exact published core and test hashes matched EV-0037; 51/51 rerun identical. Corrected stale current authority descriptions without changing code, grants, criteria or progress.
+
+## 2026-12-10 | EV-0038 full documentation audit
+
+Reviewed 93 Markdown and 18 JSON files at pinned parent; 435 relative link occurrences, no missing path targets. Reconciled current A6 authority, shortened index/scorecard/state summary, completed evidence register, retained all historical receipts and source. No change to criteria, implementation or earned progress. [Receipt](docs/evidence/2026-12-10-EV-0038-documentation-audit.md).

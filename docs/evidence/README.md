@@ -1,36 +1,48 @@
 # AcademIQ | Evidence register
 
-EV-0001: [foundation preparation receipt](2026-12-09-foundation.md), repository governance scope only. Future receipts record exact source/run/command/environment, expectations, actual results, counts, failure and limitations. Preserve immutable history; no copyrighted or personal data. No product tests or formal acceptance receipts yet.
+Immutable dated receipts describe scope and observations **at their recorded revision**, not live authority or current acceptance. Use [live state](../../CONTINUATION_STATE.json), [scorecard](../PROJECT_STATUS_CURRENT.md) and [decision register](../ENGINEERING_DECISIONS_CURRENT.md) for current status. Preserve failures, exact pins, environment, limitations and rights; no private material. Counts are assertion instances, not software completion.
 
-EV-0002: [A0 initial discovery](2026-12-09-A0-initial-discovery.md). Public-source research only; no product or formal acceptance credit.
+| ID | Receipt | Raw results / source |
+| --- | --- | --- |
+| EV-0001 | [Foundation preparation](2026-12-09-foundation.md) | — |
+| EV-0002 | [Initial discovery](2026-12-09-A0-initial-discovery.md) | — |
+| EV-0003 | [Owner product direction](2026-12-09-A0-product-direction.md) | — |
+| EV-0004 | [Narrative alignment](2026-12-09-A0-narrative-alignment.md) | — |
+| EV-0005 | [Workflow research](2026-12-09-A0-2-workflows.md) | — |
+| EV-0006 | [Discovery consolidation](2026-12-09-A0-3-consolidation.md) | — |
+| EV-0007 | [Requirements proposal](2026-12-09-A1-requirements.md) | — |
+| EV-0008 | [Initial feasibility](2026-12-09-A2-initial-feasibility.md) | [probe](../../research/feasibility/a2_synthetic_probe.py) |
+| EV-0009 | [Synthetic research probes](2026-12-09-A2-2-probes.md) | [JSON](../../research/feasibility/a2_2_observed_results.json) · [probe](../../research/feasibility/a2_2_synthetic_probe.mjs) |
+| EV-0010 | [Reference device profile](2026-12-09-A2-3-profile.md) | — |
+| EV-0011 | [Working-memory refinement](2026-12-09-A2-3-memory-constraint.md) | — |
+| EV-0012 | [Conditional technical recommendation](2026-12-09-A2-4-consolidation.md) | — |
+| EV-0013 | [Logical architecture](2026-12-09-A3-architecture.md) | — |
+| EV-0014 | [Native state migration and A4 grant](2026-12-09-A4-eos-migration.md) | [historical state](history/2026-12-09-pre-eos-continuation.json) |
+| EV-0015 | [Original prototype verification](2026-12-09-A4-design-prototype.md) | — |
+| EV-0016 | [ChatGPT design takeover](2026-12-09-A4-chatgpt-refinement.md) | — |
+| EV-0017 | [Governance and Claude retirement](2026-12-09-governance-reconciliation.md) | — |
+| EV-0018 | [Change review correctness](2026-12-09-A4-change-review-correctness.md) | — |
+| EV-0019 | [Build-first triage](2026-12-09-A4-build-first-triage.md) | — |
+| EV-0020 | [Planner recovery](2026-12-09-A4-planner-recovery.md) | — |
+| EV-0021 | [Module and source trust](2026-12-09-A4-module-review.md) | — |
+| EV-0022 | [Manual setup and tasks](2026-12-09-A4-manual-setup-tasks.md) | — |
+| EV-0023 | [Academic lifecycle](2026-12-09-A4-academic-lifecycle.md) | — |
+| EV-0024 | [120/120 source verification](2026-12-09-A4-closure-readiness.md) | — |
+| EV-0025 | [43/44 browser result and correction](2026-12-09-A4-narrow-calendar-fix.md) | — |
+| EV-0026 | [44/44 corrected browser result](2026-12-09-A4-corrected-browser-verification.md) | — |
+| EV-0027 | [A4 adoption and B1 start](2026-12-09-A5-adoption-and-blueprint-start.md) | — |
+| EV-0028 | [B2 catalog and contracts](2026-12-09-A5-B2-data-contracts.md) | — |
+| EV-0029 | [B3 gate plan](2026-12-10-A5-B3-gate-plan.md) | — |
+| EV-0030 | [B4 readiness](2026-12-10-A5-B4-readiness.md) | — |
+| EV-0031 | [Portable feasibility 22/22](2026-12-10-A2-A5-portable-probes.md) | [JSON](2026-12-10-EV-0031-probe-results.json) · [probe](../../research/probes/ev0031_portable_probe.py) |
+| EV-0032 | [Full catalog/recovery 63/63](2026-12-10-A2-A5-full-catalog-recovery.md) | [JSON](2026-12-10-EV-0032-probe-results.json) · [probe](../../research/probes/ev0032_full_catalog_probe.py) |
+| EV-0033 | [Scheduling feasibility 47/47](2026-12-10-A2-A5-schedule-validation.md) | [JSON](2026-12-10-EV-0033-probe-results.json) · [probe](../../research/probes/ev0033_schedule_probe.cjs) |
+| EV-0034 | [Page-text corpus 32/32](2026-12-10-A2-A5-extraction-corpus.md) | [JSON](2026-12-10-EV-0034-probe-results.json) · [probe](../../research/probes/ev0034_extraction_probe.cjs) · [gold corpus](../../research/probes/ev0034_gold_corpus.json) |
+| EV-0035 | [PDF/worker feasibility 14/14](2026-12-10-A2-A5-pdf-worker-feasibility.md) | [JSON](2026-12-10-EV-0035-probe-results.json) · [probe](../../research/probes/ev0035_pdf_probe.py) |
+| EV-0036 | [Governance and rights 16/16](2026-12-10-A2-A5-governance-rights-readiness.md) | [JSON](2026-12-10-EV-0036-probe-results.json) · [probe](../../research/probes/ev0036_governance_probe.py) |
+| EV-0037 | [A5 adoption; P0 source tests 51/51](2026-12-10-A6-P0-command-boundary.md) | [JSON](2026-12-10-EV-0037-core-results.json) · [core](../../src/portable/core/command_boundary.cjs) · [tests](../../tests/portable/command_boundary.test.cjs) |
+| EV-0038 | [Repository documentation audit](2026-12-10-EV-0038-documentation-audit.md) | — |
 
-EV-0003: [A0 product direction](2026-12-09-A0-product-direction.md). Scope refinement only.
+A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
-EV-0004: [A0 narrative alignment](2026-12-09-A0-narrative-alignment.md). AI clarification and canonical outline; no product credit.
-
-EV-0005: [A0.2 workflow research](2026-12-09-A0-2-workflows.md). Documentary research only.
-
-EV-0006: [A0.3 consolidated product proposal](2026-12-09-A0-3-consolidation.md). Documentary synthesis only; owner review pending.
-
-EV-0007: [A1 requirements proposal](2026-12-09-A1-requirements.md). A0 documentary baseline accepted; A1 proposal pending adoption. No product acceptance credit.
-
-EV-0008: [A2 initial feasibility](2026-12-09-A2-initial-feasibility.md). Public documentation and bounded synthetic primitive probes; no product acceptance.
-
-EV-0009: [A2.2 synthetic probes](2026-12-09-A2-2-probes.md). Actual JavaScript research execution and observed limitations; no product acceptance.
-
-EV-0010: [A2.3 reference profile](2026-12-09-A2-3-profile.md). Hardware inventory interpreted; target runtime tests pending; no product acceptance.
-
-EV-0011: [A2.3 memory constraint](2026-12-09-A2-3-memory-constraint.md). Owner-reported planning profile; no new benchmark or product acceptance.
-
-EV-0012: [A2.4 synthesis](2026-12-09-A2-4-consolidation.md). Provisional technical recommendation; runtime feasibility incomplete, no product credit.
-
-EV-0013: [A3 architecture proposal](2026-12-09-A3-architecture.md). Conditional A2 planning baseline and proposed architecture; no product credit.
-
-EV-0014: [Native state migration and A4 authorization](2026-12-09-A4-eos-migration.md). One-time Engineering-OS v2.0.0 migration and A4 authorization; no product credit.
-
-EV-0015: [A4 UI/UX design system and interactive prototype](2026-12-09-A4-design-prototype.md). Isolated synthetic prototype and browser QA verification; A2 gates open, no product credit.
-
-
-EV-0016: [ChatGPT takeover and A4 refinement](2026-12-09-A4-chatgpt-refinement.md). Actual DOM-independent checks; browser/owner review pending, no product credit.
-
-EV-0017: [Governance reconciliation](2026-12-09-governance-reconciliation.md). ChatGPT lead, Claude retired, A/P reporting, landing-page screenshot only; no product acceptance or owner-local retirement verification.
+Previous scorecard and index snapshots remain reachable at [pre-audit revision](https://github.com/Sonkhe-Shongwe/AcademIQ-/tree/d58f0cae4d9cbe62360088577426def7a6b4aaf7). 

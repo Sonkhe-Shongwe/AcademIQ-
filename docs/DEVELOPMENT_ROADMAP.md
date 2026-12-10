@@ -1,6 +1,6 @@
 # AcademIQ | Development roadmap
 
-The A-series governs lifecycle authority; P-series is the proposed delivery breakdown within A6/A7, not an additional acceptance denominator. Engineering-OS E-series is a separate repository and is not part of AcademIQ's earned product score.
+The A-series governs lifecycle authority; P-series is the adopted 33-check delivery breakdown within phased A6/A7, not an additional product acceptance denominator. Engineering-OS E-series is a separate repository and is not part of AcademIQ's earned product score.
 
 | Phase | Outcome | Exit condition |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ The A-series governs lifecycle authority; P-series is the proposed delivery brea
 | A3 | Architecture | Provisional logical model accepted for design; runtime and physical design remain conditional |
 | A4 | Design | Interactive prototype, visual and interaction review, design adoption |
 | A5 | Implementation blueprint | Fixed package/check definitions, dependencies, technical thresholds and verification plan |
-| A6 | Application development | Working vertical slices with real data and measured verification |
+| A6 | Application development | Working vertical slices with permitted synthetic verification and measured behaviour; private real data only within separately approved custody |
 | A7 | Integrated acceptance | End-to-end usability, security, recovery and release readiness; separate release authority |
 
 ## Adopted P-series delivery sequence (phased A6 authority)

@@ -1,6 +1,6 @@
 # AcademIQ | A3 system architecture proposal
 
-2026-12-09. Owner continuation after A2.4 review recommendation interpreted as conditional technical planning baseline and A3 architecture-design authority only. A2 runtime gates remain open. No application implementation or adopted dependency versions. [Product specification](MASTER_SPECIFICATION.md), [A1 baseline](requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md), [A2 technical recommendation](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md).
+A3 logical baseline provisionally accepted for design under ADR-018; A5 adopted and phased A6 portable work authorized under ADR-024. A2 runtime gates and final dependency choices remain open. [A5 blueprint](implementation/A5_IMPLEMENTATION_BLUEPRINT.md) refines physical model and contracts; [portable core](../src/portable/README.md) records implemented P0 source. [Product specification](MASTER_SPECIFICATION.md), [A1 baseline](requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md), [A2 technical recommendation](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md).
 
 ## Design direction
 
@@ -18,4 +18,4 @@ UI -> typed scoped commands/queries -> application core -> domain rules and pers
 - [Threat model](architecture/THREAT_MODEL.md): local trust boundaries, untrusted inputs, provider privacy, resource and supply-chain risks.
 - [Validation matrix](architecture/VALIDATION_MATRIX.md): AC-01–12 coverage and outstanding TG01–08 gates.
 
-Architecture packages proposed: A3.1 boundaries/domain model, A3.2 application integration contracts, A3.3 consistency/security/recovery, A3.4 traceability and review. Documentary package prepared, not independently verified, owner adoption pending. No physical DDL, code, native experiment or implementation acceptance. A4 UX may follow only applicable owner authorization; A2 target runtime debt remains explicit. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md), [scorecard](PROJECT_STATUS_CURRENT.md), [evidence](evidence/2026-12-09-A3-architecture.md).
+A3 package comprises A3.1 boundaries/domain model, A3.2 application integration contracts, A3.3 consistency/security/recovery and A3.4 traceability. The logical baseline is provisionally accepted; implementation and runtime evidence are separate. See A5 candidate physical catalog and P0 source status; no installed native or integrated product acceptance is implied. A2 target runtime debt remains explicit. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md), [scorecard](PROJECT_STATUS_CURRENT.md), [evidence](evidence/2026-12-09-A3-architecture.md).

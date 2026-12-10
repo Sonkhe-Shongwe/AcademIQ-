@@ -1,5 +1,7 @@
 # A5 B3 | Feasibility, resource and decision plan (draft v0.1)
 
+**Current disposition (EV-0038):** Owner adopted the A5 blueprint under ADR-024. The design candidates and experiment plan below are retained as specifications, not verified migrations, final runtime choices or passed gates. Current evidence and remaining obligations live in [gate consolidation](A5_GATE_CONSOLIDATION.md), [scorecard](../PROJECT_STATUS_CURRENT.md) and [portable source](../../src/portable/README.md).
+
 Date 2026-12-10. Parent f1c0ecdb19094fc4781a0d1e54bc64d88c7a4d7c. [A2 recommendation](../research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md), [reference profile](../research/A2_3_RESOURCE_PROFILE_AND_AI_SHORTLIST_2026-12-09.md), [target evaluation plan](../research/A2_3_TARGET_DEVICE_EVALUATION_PLAN.md), [A3 validation matrix](../architecture/VALIDATION_MATRIX.md), [B2 data and recovery](A5_DATA_AND_RECOVERY.md), [acceptance register](../ACCEPTANCE_CRITERIA.md). All eight existing technical gates remain open; this is an experiment plan, not a runtime receipt or final stack approval. No external claims about latest package versions; pin only when a candidate is evaluated using authoritative exact-version documentation.
 
 ## 1. Decision strategy

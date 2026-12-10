@@ -1,5 +1,7 @@
 # AcademIQ | A1 product requirements proposal
 
+**Current disposition (EV-0038):** A1 requirements baseline accepted for progression; [master specification](../MASTER_SPECIFICATION.md) and [acceptance register](../ACCEPTANCE_CRITERIA.md) retain adopted scope. The dated proposal below preserves its original wording; later owner decisions govern phase authority. ADR-024 admits phased portable A6 without changing the 12 mandatory AC families.
+
 Date: 2026-12-09. Status: candidate contractual baseline for owner review, not implementation authority. Owner continuation after A0.3 review recommendation is interpreted as acceptance of the documentary discovery baseline and authorization of A1 requirements definition only. See [master narrative](../MASTER_SPECIFICATION.md#product-narrative-and-structural-outline), [consolidated discovery](../research/A0_3_CONSOLIDATED_PRODUCT_PROPOSAL_2026-12-09.md), [decisions](../ENGINEERING_DECISIONS_CURRENT.md), [privacy policy](../SECURITY_PRIVACY_AND_DATA_CUSTODY.md) and [candidate acceptance](../ACCEPTANCE_CRITERIA.md).
 
 ## 1. Scope and jobs

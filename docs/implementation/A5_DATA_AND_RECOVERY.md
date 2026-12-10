@@ -1,5 +1,7 @@
 # A5 B2 | Physical data, scoped contracts and recovery (design candidate v0.1)
 
+**Current disposition (EV-0038):** Owner adopted the A5 blueprint under ADR-024. The design candidates and experiment plan below are retained as specifications, not verified migrations, final runtime choices or passed gates. Current evidence and remaining obligations live in [gate consolidation](A5_GATE_CONSOLIDATION.md), [scorecard](../PROJECT_STATUS_CURRENT.md) and [portable source](../../src/portable/README.md).
+
 Status: documentary schema/contract design, not production DDL or implemented RPC. Expected parent 10dbec10926783845876ff9252ed4e6c016442ed. [A3 model](../architecture/DOMAIN_MODEL.md), [contracts](../architecture/APPLICATION_CONTRACTS.md), [recovery](../architecture/CONSISTENCY_AND_RECOVERY.md), [threat model](../architecture/THREAT_MODEL.md), [A1 requirements](../requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md), [blueprint](A5_IMPLEMENTATION_BLUEPRINT.md).
 
 ## 1. Physical candidate

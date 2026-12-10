@@ -1,6 +1,6 @@
 # AcademIQ | ChatGPT design refinement
 
-Independent A4.2 alternative to the unchanged original in ../prototype. No dependencies, no production functionality. Synthetic data and in-memory academic state. Appearance preference only is stored locally.
+Owner-adopted A4.2 design baseline; original in ../prototype is historical comparison only. No dependencies, no production functionality. Synthetic data and in-memory academic state. Appearance preference only is stored locally.
 
 Open index.html directly, or run from the repository root:
 
@@ -30,4 +30,4 @@ EV-0025: owner reported 43/44 browser checks; narrow planner overflow corrected 
 
 EV-0026: corrected owner-browser report 44/44 passed at 3c093c3, source checks 120/120. No executable source changes in evidence checkpoint. Adoption and A5 grant required; see [receipt](../../docs/evidence/2026-12-09-A4-corrected-browser-verification.md).
 
-EV-0027 / ADR-021: owner adopted this verified design baseline and closed A4. A5 planning active; no production implementation authority. Earlier pending-adoption wording above is historical.
+EV-0027 / ADR-021: owner adopted this verified design baseline and closed A4. ADR-024 adopts A5 and authorizes phased A6 portable implementation outside this preview. Earlier pending-adoption wording above is historical. [Production core](../../src/portable/README.md) and [scorecard](../../docs/PROJECT_STATUS_CURRENT.md) track actual implementation.

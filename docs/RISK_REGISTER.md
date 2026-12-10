@@ -21,3 +21,7 @@ R-03 remains open: constrained memory; candidate budgets and worker admission ga
 ## A3 proposed controls
 
 [Threat model](architecture/THREAT_MODEL.md) and [consistency/recovery](architecture/CONSISTENCY_AND_RECOVERY.md) refine responses to R-01–R-11; all remain open. Actual worker isolation, native reminder reconciliation, file/database consistency, provider policy and dependency selection need verification. No risk closure or security certification.
+
+## A6 residual risk review (EV-0038)
+
+All R-01–R-11 remain open; no risk closure inferred. EV-0031..0036 provide bounded feasibility evidence for R-01/R-03/R-04/R-05/R-06/R-07/R-11. EV-0037 adds source-level input, scope and repeat-safe coordination controls; durable adapter, native target, licence/rights and independent acceptance remain pending. R-10 native delivery remains target-only. See [gate consolidation](implementation/A5_GATE_CONSOLIDATION.md) and [scorecard](PROJECT_STATUS_CURRENT.md). Avoid new risk IDs for existing obligations; maintain actual residuals and evidence in gate plan and scorecard.

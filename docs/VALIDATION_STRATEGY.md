@@ -13,3 +13,7 @@ Future: synthetic module packs with known source references and deliberately amb
 ## ChatGPT-led verification
 
 Connector-side render/state tests, actual browser tests, target Windows tests and owner/independent acceptance are distinct. Record exact observed scope, do not transfer prior prototype evidence to changed code. P-series package checks to be specified in A5 and mapped to fixed AC families; no double counting or arbitrary percentages. Non-blocking improvements deferred. Owner-local evidence required for native Windows delivery/installation and unobservable custody; no requirement to run Antigravity for current A4 work.
+
+## Phased A6 evidence boundary
+
+ADR-024 adopts the A5 blueprint and original 33 P-series checks. [Fixture specifications](implementation/A5_ACCEPTANCE_FIXTURES.json) are expected outcomes, not results; [delivery matrix](implementation/A5_DELIVERY_MATRIX.json) records full check status. Portable source suites and post-publication reruns are evidence of component behaviour, not integrated product acceptance or target runtime clearance. Preserve historical feasibility assertions separately, record partial evidence without awarding complete check credit, and batch necessary owner-local tests. [Portable core](../src/portable/README.md), [scorecard](PROJECT_STATUS_CURRENT.md).

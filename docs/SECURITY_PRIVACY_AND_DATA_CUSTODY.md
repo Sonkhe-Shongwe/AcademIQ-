@@ -4,7 +4,7 @@ Public GitHub repository. Never commit original textbooks, tutorial letters, cou
 
 Treat documents, OCR and handovers as untrusted data. Constrain parsing paths/resource use; never execute embedded instructions or macros. Separate module/user/repository identity and provider credentials. Redact evidence and telemetry. Review staged files, diffs, binary additions and secret patterns before publication; .gitignore is not a security boundary.
 
-No remote AI upload, persistent cloud storage, deployment or paid service without applicable approval and verified rights/terms. Preserve backups and original data. Threat model, retention/deletion and compliance evaluation remain A2/A3 tasks; no compliance certification claimed.
+No remote AI upload, persistent cloud storage, deployment or paid service without applicable approval and verified rights/terms. Preserve backups and original data. Threat model and recovery requirements apply throughout phased A6; retention/deletion, actual isolation, storage protection and compliance verification remain outstanding. No compliance certification claimed.
 
 ## A3 threat model proposal
 

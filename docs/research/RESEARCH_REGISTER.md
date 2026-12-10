@@ -1,6 +1,6 @@
 # AcademIQ | Research register
 
-Initial public-source discovery recorded in [A0 discovery](A0_DISCOVERY_INITIAL_2026-12-09.md) and [source register](A0_SOURCE_REGISTER_2026-12-09.md). A0 remains active. [Owner product direction](A0_OWNER_PRODUCT_DIRECTION_2026-12-09.md) supersedes conflicting AI-heavy or institution-specific historical recommendations. Outstanding discovery includes user-workflow evidence, more document variants, direct comparator checks, feasibility and scope consolidation. A0 questions:
+Initial public-source discovery recorded in [A0 discovery](A0_DISCOVERY_INITIAL_2026-12-09.md) and [source register](A0_SOURCE_REGISTER_2026-12-09.md). A0 is historical discovery; A2 residual feasibility remains open alongside phased A6. Current authority and earned status live in [state](../../CONTINUATION_STATE.json) and [scorecard](../PROJECT_STATUS_CURRENT.md). [Owner product direction](A0_OWNER_PRODUCT_DIRECTION_2026-12-09.md) supersedes conflicting AI-heavy or institution-specific historical recommendations. Outstanding discovery includes user-workflow evidence, more document variants, direct comparator checks, feasibility and scope consolidation. A0 questions:
 
 1. University student organization needs across campus, online and distance learning and academic planning workflow.
 2. Competitor capabilities, costs, privacy, limitations and opportunities.

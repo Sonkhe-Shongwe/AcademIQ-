@@ -1,5 +1,7 @@
 # AcademIQ | A4 UI/UX Specification
 
+**Current disposition (EV-0038):** This A4 design document is historical design input. ADR-021 adopted the verified ChatGPT preview at [design/prototype-next](../../design/prototype-next/README.md), not every provisional technology or exploratory feature described below. ADR-024 authorizes phased portable A6. Preserve the original design record and use the adopted preview and [A5 blueprint](../implementation/A5_IMPLEMENTATION_BLUEPRINT.md) for implementation. Native gates remain open.
+
 Status: **PROPOSED A4 UI/UX Specification** (2026-12-09). Translates [Master Specification](../MASTER_SPECIFICATION.md), [A1 Requirements](../requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md), [Design Brief](DESIGN_BRIEF.md), and provisional [A3 Architecture](../ARCHITECTURE.md) into a coherent desktop-first academic organizer experience, demonstrated in the isolated interactive prototype at [design/prototype/](../../design/prototype/README.md).
 
 ## 1. Comparative Productivity Research Synthesis
