@@ -1,0 +1,79 @@
+"""Run reviewed native store tests offline, retaining the log in the permanent workspace."""
+import hashlib
+import json
+import os
+import re
+import subprocess
+import zipfile
+from pathlib import Path
+
+LOCK = '697ad05da12c7125a862e3839a858865cff412f520b8071df8e5a7992d154730'
+REVIEW = '34309709eb118c9c9d7720af8cc2b144fd904ef39ba41d75c891642104f0b4d0'
+BASE = 'bd2c6b20e417ab30d4ebe76a8e4488816e28af6d84118696a4eb21ab1a6b4911'
+EXE = 'd4709ee035f01674d78635717c4761d21c8a1b3f515ac9d3cedcac0f10e8dad8'
+TOOLCHAIN = '1.99.1-x86_64-pc-windows-msvc'
+
+
+def digest(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def main():
+    repo = Path(__file__).resolve().parents[3]
+    probe = repo / '.academiq-local/p0-native'
+    store = probe / 'store'
+    cache = probe / '.cargo-home'
+    exe = probe / 'target/x86_64-pc-windows-msvc/debug/academiq-p0-native-probe.exe'
+    review = store / 'store-dependency-review.zip'
+    for path, wanted in ((store / 'Cargo.lock', LOCK), (review, REVIEW), (probe / 'Cargo.lock', BASE), (exe, EXE)):
+        if digest(path) != wanted:
+            raise ValueError('Reviewed artifact differs: ' + path.name)
+    if subprocess.check_output(['git', 'status', '--porcelain'], cwd=repo).strip():
+        raise ValueError('Primary clone not clean')
+    for name in ('Cargo.toml', 'src/lib.rs', 'migrations/001.sql', 'migrations/002.sql'):
+        canonical = subprocess.check_output(['git', 'show', 'HEAD:src/native/p0_store/' + name], cwd=repo)
+        if (store / name).read_bytes() != canonical:
+            raise ValueError('Staged source differs: ' + name)
+    for directory, names in (('src', {'lib.rs'}), ('migrations', {'001.sql', '002.sql'})):
+        if {p.relative_to(store / directory).as_posix() for p in (store / directory).rglob('*') if p.is_file()} != names:
+            raise ValueError('Unexpected source inventory')
+    with zipfile.ZipFile(review) as z:
+        index = json.loads(z.read('review-index.json'))
+        if index['lockSha256'] != LOCK or len(index['packages']) != 20:
+            raise ValueError('Review index differs')
+        for p in index['packages']:
+            archives = list((cache / 'registry/cache').glob('*/' + p['name'] + '-' + p['version'] + '.crate'))
+            if len(archives) != 1 or digest(archives[0]) != p['checksum']:
+                raise ValueError('Reviewed archive missing or changed: ' + p['name'])
+    installed = subprocess.check_output(['rustup', 'toolchain', 'list'], text=True)
+    if not any(line.split()[0] == TOOLCHAIN for line in installed.splitlines() if line.strip()):
+        raise ValueError('Pinned installed Rust toolchain missing')
+    env = os.environ.copy()
+    for name in ('LIBSQLITE3_FLAGS', 'SQLITE_MAX_COLUMN', 'SQLITE_MAX_EXPR_DEPTH', 'SQLITE_MAX_VARIABLE_NUMBER', 'LIBSQLITE3_SYS_BUNDLING'):
+        env.pop(name, None)
+    env.update(CARGO_HOME=str(cache), CARGO_TARGET_DIR=str(probe / 'target'), CARGO_NET_OFFLINE='true', LIBSQLITE3_SYS_USE_PKG_CONFIG='0')
+    logs = probe / 'logs'
+    logs.mkdir(exist_ok=True)
+    n = 1
+    while (logs / f'native-store-test-{n:03}.log').exists():
+        n += 1
+    log = logs / f'native-store-test-{n:03}.log'
+    cmd = ['cargo', '+' + TOOLCHAIN, 'test', '--locked', '--offline', '--target', 'x86_64-pc-windows-msvc', '--jobs', '2', '--color', 'never', '--lib']
+    with log.open('x', encoding='utf-8') as out:
+        with subprocess.Popen(cmd, cwd=store, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace') as run:
+            for line in run.stdout:
+                print(line, end='', flush=True)
+                out.write(line)
+            code = run.wait()
+    if digest(store / 'Cargo.lock') != LOCK or digest(probe / 'Cargo.lock') != BASE or digest(exe) != EXE:
+        raise ValueError('Preserved artifact changed during test')
+    result = log.read_text(encoding='utf-8')
+    print('Test log:', log)
+    if code != 0 or not re.search(r'test result: ok\. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out', result):
+        raise SystemExit('Native store tests incomplete or failed; preserve log')
+    print('NATIVE_STORE_TESTS_PASSED 10/10')
+
+
+if __name__ == '__main__':
+    main()

@@ -63,6 +63,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0057 | [Resource retry and lifecycle diagnosis](2026-12-10-EV-0057-resource-retry-lifecycle.md) | [JSON](2026-12-10-EV-0057-resource-retry-summary.json); 3 recorded, 1 requested close |
 | EV-0058 | [Targeted lifetime result](2026-12-10-EV-0058-native-lifetime-result.md) | 30s observation and accepted close; exit code/lifetime inconclusive |
 | EV-0059 | [Native P0 implementation and schema start](2026-12-10-EV-0059-native-store-start.md) | [JSON](2026-12-10-EV-0059-native-store-results.json); SQL 13/13, utility 5/5, Rust pending |
+| EV-0060 | [Native store dependency review and test readiness](2026-12-10-EV-0060-native-store-review.md) | 20 records / 102 hashes; Rust tests pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
