@@ -67,3 +67,5 @@ Active preview: [design/prototype-next](../design/prototype-next/README.md). Ori
 **EV-0033:** [Scheduling validator feasibility](evidence/2026-12-10-A2-A5-schedule-validation.md). 47/47 isolated assertions; 132 cumulative across EV-0031..0033. Partial TG04 evidence only; 0/8 gates closed; product/foundation unchanged. Next TG03 gold corpus. R0.
 
 **EV-0034:** [Synthetic extraction corpus](evidence/2026-12-10-A2-A5-extraction-corpus.md). 32/32 assertions; 27 TP, 0 FP, 0 FN on 27 same-author gold candidates. Cumulative 164/164 instances. Partial TG03; actual PDF/table worker and target outstanding. No gate/product acceptance. R0.
+
+**EV-0035:** [Actual PDF/table and worker feasibility](evidence/2026-12-10-A2-A5-pdf-worker-feasibility.md). 14/14 isolated assertions, three gold raw rows matched, actual image-only/malformed/limit and synthetic timeout/cancellation cases. Cumulative 178/178 instances. Partial TG03; 0/8 gates closed. Next TG07/TG08 and bounded native route. R0.

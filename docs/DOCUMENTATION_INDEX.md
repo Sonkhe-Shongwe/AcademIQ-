@@ -167,3 +167,7 @@
 - [EV-0034 actual results](evidence/2026-12-10-EV-0034-probe-results.json)
 - [EV-0034 fixed gold corpus](../research/probes/ev0034_gold_corpus.json)
 - [EV-0034 exact probe](../research/probes/ev0034_extraction_probe.cjs)
+
+- [EV-0035 PDF and worker evidence](evidence/2026-12-10-A2-A5-pdf-worker-feasibility.md)
+- [EV-0035 actual result](evidence/2026-12-10-EV-0035-probe-results.json)
+- [EV-0035 executed probe](../research/probes/ev0035_pdf_probe.py)

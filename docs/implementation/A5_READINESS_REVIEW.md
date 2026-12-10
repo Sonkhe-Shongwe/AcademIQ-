@@ -45,3 +45,5 @@ ADR-022 adopted; ADR-023 grants bounded isolated A2/A5 probes, initial optional 
 EV-0033: isolated TG04 candidate/validator 47/47 assertions; fixed minute horizon and in-memory apply only. Full time-zone, solver comparison, target runtime and persistence evidence outstanding. Next TG03 frozen gold corpus.
 
 EV-0034: frozen original same-author page-text corpus, 32/32 assertions; actual PDF/table worker evidence next. No blinded benchmark or production acceptance.
+
+EV-0035: actual synthetic PDF/table and worker probe 14/14; raw rows, shared table bbox, synthetic child lifecycle only. No production/security/target acceptance. Next applicable governance/rights and bounded Windows readiness; preserve remaining gate obligations.

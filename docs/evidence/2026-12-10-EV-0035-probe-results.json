@@ -1,0 +1,142 @@
+{
+  "sourceSha256": "fec57ed50ffec3780e82b7e14d86cdfd1dd5404aa3b254bbd4151eb706c2c7d3",
+  "environment": {
+    "python": "3.13.5",
+    "system": "Linux",
+    "pypdf": "5.9.0",
+    "pdfplumber": "0.11.9",
+    "reportlab": "4.4.9",
+    "Pillow": "12.3.0"
+  },
+  "fixtureHashes": {
+    "broken.pdf": "2ded9aa4e00ad7203a80be08715d67b2e540828c0628513544e75d32e8bccc36",
+    "image.pdf": "df3de904679796be757c739a3d998bb71e4b83390ebe6b390b7102453fc00d6c",
+    "oversize.pdf": "1abe08ebecf1c18cab71f6fe28aaddf20268f85bad78bb9a72f88ca47c874662",
+    "pages.pdf": "c56c54224738f83c5fee40fc190eb8b50c96679b37e8d1492aeda1ab9a4a068d",
+    "table.pdf": "b8eb6fca67867b17a8096605e9af082f11866389b70ce04adab5fe6efc3bdb7b"
+  },
+  "gold": [
+    [
+      "A1",
+      "2027-02-01",
+      "25%",
+      0
+    ],
+    [
+      "A2",
+      "TBA",
+      "",
+      0
+    ],
+    [
+      "B1",
+      "2027-04-20",
+      "12.5%",
+      1
+    ]
+  ],
+  "observed": {
+    "status": "REVIEW_REQUIRED",
+    "rows": [
+      [
+        "A1",
+        "2027-02-01",
+        "25%",
+        0
+      ],
+      [
+        "A2",
+        "TBA",
+        "",
+        0
+      ],
+      [
+        "B1",
+        "2027-04-20",
+        "12.5%",
+        1
+      ]
+    ],
+    "anchors": [
+      [
+        0,
+        [
+          72,
+          131.88980000000004,
+          460,
+          221.88980000000004
+        ]
+      ],
+      [
+        0,
+        [
+          72,
+          131.88980000000004,
+          460,
+          221.88980000000004
+        ]
+      ]
+    ],
+    "confirmed": false
+  },
+  "results": [
+    {
+      "name": "actual PDF table first row",
+      "passed": true
+    },
+    {
+      "name": "actual PDF table missing weight",
+      "passed": true
+    },
+    {
+      "name": "actual second page narrative",
+      "passed": true
+    },
+    {
+      "name": "exact gold rows no extras",
+      "passed": true
+    },
+    {
+      "name": "table bounding boxes on page zero",
+      "passed": true
+    },
+    {
+      "name": "printed label not page index",
+      "passed": true
+    },
+    {
+      "name": "candidates not confirmed",
+      "passed": true
+    },
+    {
+      "name": "image XObject actually embedded",
+      "passed": true
+    },
+    {
+      "name": "actual image-only PDF unsupported",
+      "passed": true
+    },
+    {
+      "name": "malformed PDF refused",
+      "passed": true
+    },
+    {
+      "name": "oversized bytes refused",
+      "passed": true
+    },
+    {
+      "name": "page limit refused",
+      "passed": true
+    },
+    {
+      "name": "synthetic stalled worker killed and reaped",
+      "passed": true
+    },
+    {
+      "name": "synthetic cancellation reaps worker",
+      "passed": true
+    }
+  ],
+  "passed": 14,
+  "failed": 0
+}

@@ -131,3 +131,7 @@ Isolated bounded allocator, separately written interval/accounting validator and
 ## 2026-12-10 | Synthetic page-text extraction
 
 14 revision fixtures and 27 gold candidates; 32/32 assertions. Actual PDF/table worker and target evidence pending. EV-0034; no full gate closure.
+
+## 2026-12-10 | Actual synthetic PDF and worker feasibility
+
+14/14 assertions, actual ruled table/text extraction, image-only and malformed/limit rejection, isolated stalled/cancelled worker reaping. EV-0035; no production or full gate closure.
