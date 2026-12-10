@@ -74,7 +74,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC-01 through AC-12 adopted, product 0/12 and foundation 0/4. Original 33 delivery check identities adopted; P0 active, 0/33 earned. EX-01/02 exploratory; optional AI initially disabled. Portable source exists; no integrated product acceptance. TG01-TG08 open. Scorecard owns earned credit."
+    "summary": "AC-01 through AC-12 adopted; product 0/12 and foundation 0/4. Original 33 delivery checks adopted; bounded P0 accepted 3/3, 3/33 overall. P1-M01 portable verified (1/5); full P1-C01/02/03 unearned. EX-01/02 exploratory; optional AI initially disabled. TG01-TG08 open. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -1139,6 +1139,11 @@
       "path": "docs/evidence/2026-12-10-EV-0111-p0-final-consolidation.md",
       "purpose": "Final P0 documentation and repository structural health consolidation; closure evidence unchanged",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0112-p1-programme-period-portable.md",
+      "purpose": "P1-M01 portable programme/period implementation, exact source and contract projection, 33/33 new and 26/26 affected P0 regression",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1147,17 +1152,19 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0111 final P0 documentation/health consolidation; EV-0110 closure unchanged: 9/9 milestones, 3/3 P0, 3/33 overall, installed 26/26 reported. P1-M01 portable next. ADR-027 consumed; no new execution or credit.",
+    "evidenceSummary": "EV-0112: P1-M01 portable verified 33/33, affected P0 SQLite regressions 26/26; exact source and adopted six-operation projection matched. P1 1/5 implemented and verified (20%), P0 9/9 and 3/3, overall 3/33 unchanged. FX-04 only partial; no new native or integrated acceptance.",
     "unexecutedChecks": [
-      "P1-C01/02/03 and remaining package checks; begin P1-M01 independently testable portable programme/period slice; applicable TG05 prerequisites and actual domain isolation retained.",
-      "Current owner-local revision/hooks/custody and native validator not independently verified; connector-equivalent checks performed at EV-0111, no product credit.",
+      "P1-C01/02/03 remain unearned. P1-M02 module management and same-programme memberships next; applicable TG05 safeguards, archive impact expansion, P1 restore integration and actual workspace journey remain.",
+      "Current owner-local revision/hooks/custody and native validator not independently verified; connector-equivalent structural checks at EV-0112, no product credit.",
       "Remaining 30 original delivery checks; P0 three bounded checks accepted EV-0110",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
       "Broader accessibility, supported-target runtime and rights verification"
     ],
     "approvedVerificationCommands": [
-      "python docs/continuation/validate_state.py"
+      "python docs/continuation/validate_state.py",
+      "node tests/portable/academic_records.test.cjs",
+      "node tests/portable/sqlite_store.test.cjs"
     ],
     "checkedCriteria": [
       "P0-C01",
@@ -1195,6 +1202,12 @@
       "severity": "medium",
       "summary": "Bounded elevated synthetic P0 passes; ordinary-user compatibility, general long-path support, actual specialist workloads, full cold/warm statistics, version-to-version installer upgrade and final rights remain unverified.",
       "mitigation": "Preserve applicable TG01/05/07/08, AC/F and existing P9/P10 obligations; no claim of production native readiness or redistribution. Administrator-only owner workflow retained. P1 portable only under ADR-024; new native authority separate."
+    },
+    {
+      "id": "AQ-P1-M01-PORTABLE",
+      "severity": "medium",
+      "summary": "P1-M01 verified in isolated Linux portable SQLite only; module descendants and reminder impacts not yet implemented. P1 v3 recovery/restore and renderer integration remain open; P0 native v2 route unchanged.",
+      "mitigation": "Complete M02-M05 and applicable TG05; use explicit portable academic store only in synthetic tests. Never migrate owner/native P0 data or infer full FX-04/AC/F/TG acceptance."
     }
   ],
   "blockers": [
@@ -1234,7 +1247,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "fdef67e3b53b7b661d864e74e2179a773d683849",
+      "remoteHeadSha": "c9d439d9a8ec71f786ba777481ea6b22c9d3a96f",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1243,7 +1256,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0111 P0 final consolidation complete; no P0 execution queued. Start P1-M01 under ADR-024: read adopted programme/period contracts, physical catalogue and FX-04, implement portable programme/period CRUD, overlapping periods, stable identity and archive semantics; independently verify actual behavior in a meaningful batch. P1 0/5, P0 9/9 and 3/3, overall 3/33; TG05 domain constraints retained. No further installer, new native, production-data, release or A7 authority. Administrator PowerShell only for authorized local work. No owner-local action now. R0.",
+  "nextAuthorizedAction": "EV-0112 P1-M01 verified at bounded portable scope (33/33, affected P0 regression 26/26); P1 1/5 implemented and verified (20%), original checks 3/33 unchanged. Next P1-M02 under ADR-024: extend explicit academic migration and same-scope command handlers to module instances and one-home/multiple-period memberships, repeat codes, rename identity and archive impact guards; independently verify FX-04 remainder. Retain TG05, no new native, installer, production data, release or A7 authority; no owner-local action. R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1664,6 +1677,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0111-p0-final-consolidation.md",
       "role": "EV-0111 final closed-package audit and P1 routing; no new product evidence or authority"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0112-p1-programme-period-portable.md",
+      "role": "EV-0112 verified bounded P1-M01; P1-M02 portable next, no formal check or authority change"
     }
   ],
   "existingGovernance": {
@@ -1694,6 +1711,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "cc7e627db91c8289b0dc0310da31c850fe1c0491fc0a32709ae9238883eba4e7"
+    "canonicalSha256": "5ba23270a254f24ec0a297617790f5beb5c86fa1306c7332c2537b9ff5a5ca4a"
   }
 }

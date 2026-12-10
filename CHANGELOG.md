@@ -367,3 +367,7 @@ EV-0110: P0 bounded delivery accepted, 9/9 implemented and verified, 3/3 origina
 ## 2026-12-10 | EV-0111 P0 final consolidation
 
 EV-0111 final P0 documentation/health consolidation; EV-0110 closure unchanged: 9/9 milestones, 3/3 P0, 3/33 overall, installed 26/26 reported. P1-M01 portable next. ADR-027 consumed; no new execution or credit. Source and original acceptance definitions unchanged, no owner-local action. R0.
+
+## 2026-12-10 | EV-0112 P1-M01 portable verification
+
+Programme/period CRUD, stable IDs, overlapping dates, scoped reviewed archive and durable history implemented with explicit portable v3 schema. 33/33 new and 26/26 affected P0 regression passed. P1 1/5 (+20 pp implemented and verified); formal 3/33 unchanged. M02 next, R0, no new native/installer/A7 authority.

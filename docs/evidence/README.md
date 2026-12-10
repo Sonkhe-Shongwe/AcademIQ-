@@ -115,6 +115,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0109 | [Installed batch passed](2026-12-10-EV-0109-installed-batch-pass.md) | Owner-reported successful bounded batch and removal; closure review only |
 | EV-0110 | [P0 bounded closure](2026-12-10-EV-0110-p0-bounded-closure.md) | 26/26 installed; metrics reconciled; 9/9, 3/3; P1 portable next |
 | EV-0111 | [P0 final consolidation and health](2026-12-10-EV-0111-p0-final-consolidation.md) | Documentation-only, 9/9 and 3/3 unchanged; P1 portable next |
+| EV-0112 | [P1-M01 portable programme and period management](2026-12-10-EV-0112-p1-programme-period-portable.md) | 33/33 new, 26/26 affected P0 regression; 1/5 P1, formal checks unchanged |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

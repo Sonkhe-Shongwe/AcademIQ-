@@ -1,15 +1,15 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-10: EV-0111 final P0 consolidation; EV-0110 closure unchanged (9/9 implemented and verified, 3/3 P0, 3/33 overall). P1-M01 portable next. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
+Updated 2026-12-10: EV-0112 P1-M01 portable verified (33/33; affected P0 store regression 26/26); P1 1/5 (20%) implemented and verified. P0 bounded closure unchanged (9/9, 3/3); 3/33 overall. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
 
 ## Product development dashboard (primary)
 
-P0-M09 closed at bounded delivery scope; next P1-M01 programme and period management (portable ADR-024). See [closure evidence](evidence/2026-12-10-EV-0110-p0-bounded-closure.md) and [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
+P0-M09 closed at bounded delivery scope; P1-M01 verified, next P1-M02 module management and membership (portable ADR-024). See [closure evidence](evidence/2026-12-10-EV-0110-p0-bounded-closure.md) and [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
 
 | Package | Deliverable | Implemented milestones | Verified milestones | Formal checks | Closure |
 | --- | --- | ---: | ---: | ---: | --- |
 | P0 | Desktop foundation and database | 9/9 (100%) | 9/9 (100%) | 3/3 | Accepted; bounded elevated synthetic delivery |
-| P1 | Academic workspace | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
+| P1 | Academic workspace | 1/5 (20%) | 1/5 (20%) | 0/3 | In progress |
 | P2 | Tasks, assessments and overview | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P3 | Calendar and replanning | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
@@ -22,6 +22,18 @@ P0-M09 closed at bounded delivery scope; next P1-M01 programme and period manage
 
 Packages formally closed: 1/11. Original delivery checks earned: 3/33 (9.1%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
 
+## Active P1 milestone evidence
+
+| Milestone | Status | Evidence / remaining proof |
+| --- | --- | --- |
+| P1-M01 | Verified | [EV-0112](evidence/2026-12-10-EV-0112-p1-programme-period-portable.md): 33/33 portable plus 26/26 P0 store regressions; programme/period CRUD and scoped archive, overlap, stable identity |
+| P1-M02 | Outstanding | Modules, repeat codes, memberships and archive impact |
+| P1-M03 | Outstanding | Scoped navigation and source association |
+| P1-M04 | Outstanding | Restore and historical continuity |
+| P1-M05 | Outstanding | Integrated manual workspace and keyboard journey |
+
+Prior EV-0111: 0/5 implemented and verified; current EV-0112: 1/5 each (+20 pp each). P1-C01/FX-04 partial; no formal check earned. No native P1, full TG05 or A7 acceptance.
+
 ## Lifecycle and delivery (governance)
 
 | Phase | Status |
@@ -32,24 +44,24 @@ Packages formally closed: 1/11. Original delivery checks earned: 3/33 (9.1%). No
 | A3 | Provisionally accepted logical architecture for design |
 | A4 | Accepted current design; A4.1 historical comparison verified; A4.2 accepted |
 | A5 | Owner-adopted blueprint, accepted 1/1; runtime debt retained |
-| A6 | In progress; bounded P0 accepted, portable P1 next |
+| A6 | In progress; bounded P0 accepted, P1-M01 portable verified |
 | A7 | Not started; separate authorization |
 
-| Metric | Prior EV-0099 | Current EV-0110 |
+| Metric | Prior EV-0111 | Current EV-0112 |
 | --- | ---: | ---: |
 | Accepted planning milestones | 5/8 (62.5%) | 5/8 (62.5%) |
-| P-series packages started | 1/11 (9.1%) | 1/11 (9.1%) |
-| P0 full delivery checks | 0/3 | 3/3 |
-| Full delivery checks | 0/33 | 3/33 |
+| P-series packages started | 1/11 (9.1%) | 2/11 (18.2%) |
+| P0 full delivery checks | 3/3 | 3/3 |
+| Full delivery checks | 3/33 | 3/33 |
 | Product AC-01–12 | 0/12 | 0/12 |
 | Foundation F-01–04 | 0/4 | 0/4 |
 | Technical gates TG01–08 | 0/8 | 0/8 |
 
-EV-0110 closure earned +100 pp P0 and +9.1 pp overall delivery; EV-0111 consolidation changes no counts. AC/F/TG and planning unchanged. 37 full technical experiment groups incomplete. [Adopted delivery matrix](implementation/A5_DELIVERY_MATRIX.json) and [acceptance criteria](ACCEPTANCE_CRITERIA.md) retain original identities, conditional P8 disposition, EX-01/02 exploratory, F-01 identity/governance, F-02 startup/recovery/checkpoint, F-03 privacy/isolation, F-04 validator/migration readiness.
+EV-0110 closure earned +100 pp P0 and +9.1 pp overall delivery (historical); EV-0111 consolidation and EV-0112 P1-M01 change no formal counts. AC/F/TG and planning unchanged. 37 full technical experiment groups incomplete. [Adopted delivery matrix](implementation/A5_DELIVERY_MATRIX.json) and [acceptance criteria](ACCEPTANCE_CRITERIA.md) retain original identities, conditional P8 disposition, EX-01/02 exploratory, F-01 identity/governance, F-02 startup/recovery/checkpoint, F-03 privacy/isolation, F-04 validator/migration readiness.
 
 ## Historical indicative source coverage (not earned acceptance)
 
-Owner-requested equal-weight indicator: evidence in 10/11 areas (90.9% P0; unchanged since EV-0044; EV-0043 9/11 or 81.8%). Areas: command boundary, coordinator, SQLite persistence, migrations, durable receipts, integrity, response integration, file custody, backup, restore staging/selection, native desktop/resource verification. Some are representative or partial, not completed. Equal-package proxy 10/121 (8.3% A6; unchanged since EV-0044; EV-0043 9/121 or 7.4%). P1–P10 not started. Neither proxy is actual software/effort completion or a new formal denominator.
+Owner-requested equal-weight indicator: evidence in 10/11 areas (90.9% P0; unchanged since EV-0044; EV-0043 9/11 or 81.8%). Areas: command boundary, coordinator, SQLite persistence, migrations, durable receipts, integrity, response integration, file custody, backup, restore staging/selection, native desktop/resource verification. Some are representative or partial, not completed. Equal-package proxy 10/121 (8.3% A6; unchanged since EV-0044; EV-0043 9/121 or 7.4%). At that historical baseline P1–P10 not started. Neither proxy is actual software/effort completion or a new formal denominator.
 
 ## Completed P0 native engineering milestones (supplementary, not acceptance)
 
@@ -72,7 +84,7 @@ Fixed reporting baseline established EV-0074 at owner's request to show movement
 | Native source milestones implemented | 8/9 (88.9%) | 9/9 (100%) | +11.1 pp |
 | Native milestones verified | 8/9 (88.9%) | 9/9 (100%) | +11.1 pp |
 
-EV-0077: M07 writable activation sub-slice passed 10/10. Both milestone numerators unchanged; cooperative work permits do not establish actual process quiescence. EV-0075 verified +1/9 (+11.1 percentage points before rounding). Prior baseline retained in EV-0074. Preserve failed cases in evidence and report regression if verified conditions cease to hold. No milestone credit from partial or unexecuted proof; no formal credit from milestone completion alone. P0-M09 verified EV-0110; no broad native/release claim. P1-P10 not started; fixed reporting milestones now defined in the roadmap and traced to adopted checks, no pre-score or scope expansion. Do not average these native-only milestones into overall A6/P-series completion. The original broad evidence coverage proxy remains historical/comparative, not a completion estimate. [Reporting receipt](evidence/2026-12-10-EV-0074-milestone-reporting.md).
+EV-0077: M07 writable activation sub-slice passed 10/10. Both milestone numerators unchanged; cooperative work permits do not establish actual process quiescence. EV-0075 verified +1/9 (+11.1 percentage points before rounding). Prior baseline retained in EV-0074. Preserve failed cases in evidence and report regression if verified conditions cease to hold. No milestone credit from partial or unexecuted proof; no formal credit from milestone completion alone. P0-M09 verified EV-0110; no broad native/release claim. At the EV-0110 historical checkpoint P1-P10 had not started; fixed reporting milestones defined in the roadmap and traced to adopted checks, no pre-score or scope expansion. Do not average these native-only milestones into overall A6/P-series completion. The original broad evidence coverage proxy remains historical/comparative, not a completion estimate. [Reporting receipt](evidence/2026-12-10-EV-0074-milestone-reporting.md).
 
 ## Verified evidence
 
@@ -81,6 +93,7 @@ EV-0077: M07 writable activation sub-slice passed 10/10. Both milestone numerato
 | Adopted A4 preview | 120/120 source; owner-reported 44/44 browser | [EV-0026](evidence/2026-12-09-A4-corrected-browser-verification.md), [EV-0027](evidence/2026-12-09-A5-adoption-and-blueprint-start.md); exact candidate 3c093c3, not production |
 | A5 blueprint | 70/70; drafts 4/4 | B1–B4 documentary checks |
 | A2/A5 feasibility | 194/194 | EV-0031–0036, partial portable experiments |
+| P1-M01 portable | 33/33 new; 26/26 P0 store regression | [EV-0112](evidence/2026-12-10-EV-0112-p1-programme-period-portable.md); Linux Node/SQLite, not native or full FX-04 |
 | P0 portable | 206/206 | [EV-0045](evidence/2026-12-10-A6-P0-foundation-readiness.md), eight suites, 62 request schemas; POSIX startup/custody/backup/sealed restore selection; no live activation |
 | Native Windows store | 116/116 (100%; 0 change vs 026; 7 ignored) | [EV-0094](evidence/2026-12-10-EV-0094-m09-regression-pass-staging-resume.md); fixture 027 14/14 pins, 26/26 markers, new test executable receipt |
 | Native Windows real restart | 1/1 (100%; 0.25s) | EV-0092 same fixture, prior log and executable receipts match |
@@ -108,6 +121,6 @@ Do not sum suites or count repeated runs as new assertions. Historical source ch
 
 ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. ADR-027 exact synthetic installer execution/removal completed and consumed; no irreversible stack selection, other installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 bounded closure achieved; next portable P1 only, applicable TG05 retained. R0 additional expenditure.
 
-Next: P1-M01, portable programme and period management under ADR-024. Read adopted contracts, catalogue and FX-04; implement and independently verify in one meaningful batch. No P0 replay or further installer execution.
+Next: P1-M02, portable module management and membership under ADR-024. Read adopted contracts and FX-04, extend scope guards and independently verify. No P0 replay or further installer execution.
 
 Historical failures and superseded instructions remain in the [evidence register](evidence/README.md), [changelog](../CHANGELOG.md) and [pre-audit scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/308303a0bb613c6ea98afe2bcf8d702baa2a2618/docs/PROJECT_STATUS_CURRENT.md). Local unpublished work unknown; retired Claude alternative excluded. No historical evidence deleted.

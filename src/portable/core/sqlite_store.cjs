@@ -5,6 +5,7 @@ const {createHash}=require('node:crypto');
 const fs=require('node:fs');
 const path=require('node:path');
 const {assertPrivateDatabase,assertSchema}=require('./storage_guards.cjs');
+const {migration:academicMigration,academicPort}=require('./academic_records.cjs');
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const id=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(s);
 const integer=n=>Number.isSafeInteger(n)&&n>=1&&n<=2147483647;
@@ -18,27 +19,29 @@ CREATE TABLE custody_operation(id TEXT PRIMARY KEY,workspace_id TEXT NOT NULL RE
 `CREATE INDEX domain_event_command ON domain_event(workspace_id,command_id);
 CREATE INDEX custody_workspace ON custody_operation(workspace_id);`
 ]);
+const academicMigrations=Object.freeze([...migrations,academicMigration]);
 const version=db=>db.prepare('PRAGMA user_version').get().user_version;
 function check(db){if(db.prepare('PRAGMA integrity_check').get().integrity_check!=='ok'||db.prepare('PRAGMA foreign_key_check').all().length)fail('DATABASE_INTEGRITY');}
-function ledger(db,v){const rows=db.prepare('SELECT version,checksum FROM schema_migration ORDER BY version').all();if(rows.length!==v||rows.some((r,i)=>r.version!==i+1||r.checksum!==hash(migrations[i])))fail('MIGRATION_LEDGER');}
-function migrate(db,file){
+function ledger(db,v,migrations){const rows=db.prepare('SELECT version,checksum FROM schema_migration ORDER BY version').all();if(rows.length!==v||rows.some((r,i)=>r.version!==i+1||r.checksum!==hash(migrations[i])))fail('MIGRATION_LEDGER');}
+function migrate(db,file,migrations){
  const start=version(db);if(start<0||start>migrations.length)fail('UNKNOWN_SCHEMA');
- check(db);if(start){ledger(db,start);assertSchema(db,migrations,start);}else if(db.prepare("SELECT name FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%'").all().length)fail('UNKNOWN_SCHEMA');
+ check(db);if(start){ledger(db,start,migrations);assertSchema(db,migrations,start);}else if(db.prepare("SELECT name FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%'").all().length)fail('UNKNOWN_SCHEMA');
  if(start>0&&start<migrations.length){
   const dir=fs.mkdtempSync(path.join(path.dirname(file),'.migration-'));const backup=path.join(dir,'snapshot.sqlite');
-  db.prepare('VACUUM INTO ?').run(backup);fs.chmodSync(backup,0o600);assertPrivateDatabase(backup);const b=new DatabaseSync(backup,{readOnly:true});try{check(b);if(version(b)!==start)fail('BACKUP_VERSION');ledger(b,start);assertSchema(b,migrations,start);}finally{b.close();}
+  db.prepare('VACUUM INTO ?').run(backup);fs.chmodSync(backup,0o600);assertPrivateDatabase(backup);const b=new DatabaseSync(backup,{readOnly:true});try{check(b);if(version(b)!==start)fail('BACKUP_VERSION');ledger(b,start,migrations);assertSchema(b,migrations,start);}finally{b.close();}
  }
  for(let i=start;i<migrations.length;i++){
-  db.exec('BEGIN IMMEDIATE');try{if(version(db)!==i)fail('MIGRATION_CONFLICT');db.exec(migrations[i]);db.prepare('INSERT INTO schema_migration VALUES(?,?,?)').run(i+1,hash(migrations[i]),Date.now());db.exec('PRAGMA user_version='+String(i+1));check(db);ledger(db,i+1);assertSchema(db,migrations,i+1);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}
+  db.exec('BEGIN IMMEDIATE');try{if(version(db)!==i)fail('MIGRATION_CONFLICT');db.exec(migrations[i]);db.prepare('INSERT INTO schema_migration VALUES(?,?,?)').run(i+1,hash(migrations[i]),Date.now());db.exec('PRAGMA user_version='+String(i+1));check(db);ledger(db,i+1,migrations);assertSchema(db,migrations,i+1);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}
  }
 }
 function boundedJson(v){if(!v||typeof v!=='object'||Array.isArray(v))fail('INVALID_RESULT');const s=JSON.stringify(v);if(typeof s!=='string'||Buffer.byteLength(s)>65536)fail('RESULT_LIMIT');return s;}
-function openStore(file){
+function openStoreInternal(file,academicEnabled){
+ const migrationsForStore=academicEnabled?academicMigrations:migrations;
  assertPrivateDatabase(file);
  if(!fs.existsSync(file))fs.closeSync(fs.openSync(file,'wx',0o600));
  assertPrivateDatabase(file);
  const db=new DatabaseSync(file);let busy=false,closed=false;
- try{db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=1000;');migrate(db,file);db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;');}catch(e){db.close();throw e;}
+ try{db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=1000;');migrate(db,file,migrationsForStore);db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;');}catch(e){db.close();throw e;}
  const available=()=>{if(closed||busy)fail('STORE_UNAVAILABLE');};
  const workspace=w=>db.prepare('SELECT id,name,zone,version FROM workspace WHERE id=?').get(w);
  function validateWorkspace(w,name,zone){if(!id(w)||typeof name!=='string'||!name.trim()||name.length>200||typeof zone!=='string'||zone.length>100)fail('INVALID_WORKSPACE');try{new Intl.DateTimeFormat('en',{timeZone:zone});}catch{fail('INVALID_ZONE');}}
@@ -48,13 +51,19 @@ function openStore(file){
   transaction(w,callback){available();if(!id(w)||typeof callback!=='function')fail('INVALID_SCOPE');busy=true;let live=true,started=false,changed=false,receipt=null,eventCommand=null;
    const guard=()=>{if(!live)fail('TRANSACTION_CLOSED');};
    try{db.exec('BEGIN IMMEDIATE');started=true;if(!workspace(w))fail('UNKNOWN_WORKSPACE');
+    const academic=academicEnabled?academicPort(db,w,guard,(cmd,entityId,entityVersion,payload)=>{
+     const expected=cmd.expectedVersions[w];if(changed||!integer(expected)||expected===2147483647)fail('INVALID_VERSION');
+     if(db.prepare('UPDATE workspace SET version=version+1 WHERE id=? AND version=?').run(w,expected).changes!==1)fail('STALE_VERSION');
+     db.prepare('INSERT INTO domain_event SELECT ?,COALESCE(MAX(seq),0)+1,?,?,?,?,?,? FROM domain_event WHERE workspace_id=?').run(w,cmd.commandId,cmd.operation,entityId,entityVersion,Date.now(),boundedJson(payload),w);changed=true;eventCommand=cmd.commandId;
+    }):null;
     const tx=Object.freeze({
+     ...(academic?{academic}:{}),
      // Internal custody port; only core-owned opaque IDs and manifest hashes.
      readCustody(k){guard();if(!id(k))fail('INVALID_CUSTODY');return db.prepare('SELECT * FROM custody_operation WHERE workspace_id=? AND id=?').get(w,k)||null;},
      listCustody(){guard();return db.prepare("SELECT * FROM custody_operation WHERE workspace_id=? AND kind='FILE_PROMOTION' ORDER BY id LIMIT 1001").all(w);},
      prepareCustody(k,d){guard();if(!id(k)||typeof d!=='string'||!/^[a-f0-9]{64}$/.test(d))fail('INVALID_CUSTODY');db.prepare("INSERT INTO custody_operation VALUES(?,?,'FILE_PROMOTION','PREPARED',?,?,0)").run(k,w,k,d);},
      advanceCustody(k,from,to){guard();if(!id(k)||!['PREPARED:ISSUED','PREPARED:UNKNOWN','ISSUED:RECONCILED','ISSUED:UNKNOWN','RECONCILED:UNKNOWN'].includes(from+':'+to))fail('INVALID_CUSTODY_TRANSITION');if(db.prepare("UPDATE custody_operation SET state=?,attempt=attempt+? WHERE workspace_id=? AND id=? AND kind='FILE_PROMOTION' AND state=?").run(to,to==='ISSUED'?1:0,w,k,from).changes!==1)fail('CUSTODY_CONFLICT');},
-     getVersion(k){guard();return k===w?workspace(w).version:undefined;},
+     getVersion(k){guard();return k===w?workspace(w).version:academic?.getVersion(k);},
      readReceipt(k){guard();if(!id(k))fail('INVALID_COMMAND');const r=db.prepare('SELECT request_digest,result_json FROM operation_receipt WHERE workspace_id=? AND command_id=?').get(w,k);return r?{digest:r.request_digest,result:JSON.parse(r.result_json)}:null;},
      writeReceipt(k,r){guard();if(receipt||!id(k)||!id(r?.operation)||typeof r.digest!=='string'||!/^[a-f0-9]{64}$/.test(r.digest))fail('INVALID_RECEIPT');db.prepare('INSERT INTO operation_receipt VALUES(?,?,?,?,?,?)').run(w,k,r.operation,r.digest,boundedJson(r.result),Date.now());receipt=k;},
      updateWorkspace(expected,name,zone){guard();validateWorkspace(w,name,zone);if(changed||!integer(expected)||expected===2147483647)fail('INVALID_VERSION');if(db.prepare('UPDATE workspace SET name=?,zone=?,version=version+1 WHERE id=? AND version=?').run(name,zone,w,expected).changes!==1)fail('STALE_VERSION');changed=true;},
@@ -70,4 +79,6 @@ function openStore(file){
   close(){available();db.close();closed=true;}
  });
 }
-module.exports={openStore,migrations};
+const openStore=file=>openStoreInternal(file,false);
+const openAcademicStore=file=>openStoreInternal(file,true);
+module.exports={openStore,migrations,openAcademicStore,academicMigrations};

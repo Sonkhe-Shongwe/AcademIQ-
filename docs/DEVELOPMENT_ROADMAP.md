@@ -57,7 +57,7 @@ Retain the exact EV-0074 P0-M01 through P0-M09 objectives and traces in the scor
 
 ### P1: Academic workspace (5 milestones)
 
-Dependencies: P0. Applicable gates: TG05. AC: AC-01, AC-05, AC-07. Formal closure: P1-C01, P1-C02, P1-C03; see original fixture specifications. Status: next admitted portable package after EV-0110, not started. This catalogue is a fixed reporting baseline, not new execution authority.
+Dependencies: P0. Applicable gates: TG05. AC: AC-01, AC-05, AC-07. Formal closure: P1-C01, P1-C02, P1-C03; see original fixture specifications. Status: active portable package; M01 verified EV-0112, M02 next. This catalogue is a fixed reporting baseline, not new execution authority.
 
 | Milestone | Deliverable | Existing check / fixture trace | Completion evidence required |
 | --- | --- | --- | --- |
