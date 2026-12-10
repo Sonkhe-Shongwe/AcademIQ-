@@ -130,6 +130,15 @@
           "scope": "Exact native migration SQL projection on Linux Python SQLite, not Rust execution or target acceptance; separate from prior portable suite",
           "passed": 13,
           "failed": 0
+        },
+        {
+          "ref": "docs/evidence/2026-12-10-EV-0061-native-store-tests-and-transactions.md",
+          "checks": [
+            "P0-C02"
+          ],
+          "scope": "Uploaded Windows native schema test log; ten tests on synthetic in-memory schema, not full acceptance; new transactions unexecuted",
+          "passed": 10,
+          "failed": 0
         }
       ]
     },

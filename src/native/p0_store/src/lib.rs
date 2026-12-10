@@ -162,3 +162,6 @@ mod tests {
         assert_eq!(db.query_row("SELECT sqlite_version()",[],|r|r.get::<_,String>(0)).unwrap(),"3.54.1");
     }
 }
+
+// Trusted synthetic transaction slice; not a renderer command.
+pub mod transaction;

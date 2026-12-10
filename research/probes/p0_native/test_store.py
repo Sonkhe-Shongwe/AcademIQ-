@@ -31,11 +31,32 @@ def main():
             raise ValueError('Reviewed artifact differs: ' + path.name)
     if subprocess.check_output(['git', 'status', '--porcelain'], cwd=repo).strip():
         raise ValueError('Primary clone not clean')
-    for name in ('Cargo.toml', 'src/lib.rs', 'migrations/001.sql', 'migrations/002.sql'):
-        canonical = subprocess.check_output(['git', 'show', 'HEAD:src/native/p0_store/' + name], cwd=repo)
-        if (store / name).read_bytes() != canonical:
-            raise ValueError('Staged source differs: ' + name)
-    for directory, names in (('src', {'lib.rs'}), ('migrations', {'001.sql', '002.sql'})):
+    # Stage only the known transition from the previous tested source.
+    names = ('Cargo.toml', 'src/lib.rs', 'src/transaction.rs', 'migrations/001.sql', 'migrations/002.sql')
+    canonical = {name: subprocess.check_output(['git', 'show', 'HEAD:src/native/p0_store/' + name], cwd=repo) for name in names}
+    previous = subprocess.check_output(['git', 'cat-file', 'blob', '706f287d4e1254785856584f6788ab1a6f5f9959'], cwd=repo)
+    for name, data in canonical.items():
+        target = store / name
+        if target.exists():
+            prior = target.read_bytes()
+            if prior != data and not (name == 'src/lib.rs' and prior == previous):
+                raise ValueError('Staged source differs: ' + name)
+        elif name != 'src/transaction.rs':
+            raise ValueError('Staged source missing: ' + name)
+    for directory, allowed in (('src', {'lib.rs', 'transaction.rs'}), ('migrations', {'001.sql', '002.sql'})):
+        if not {p.relative_to(store / directory).as_posix() for p in (store / directory).rglob('*') if p.is_file()} <= allowed:
+            raise ValueError('Unexpected source inventory before staging')
+    for name in ('src/lib.rs', 'src/transaction.rs'):
+        target = store / name
+        if not target.exists() or target.read_bytes() != canonical[name]:
+            stage = target.with_name(target.name + '.next')
+            with stage.open('xb') as f:
+                f.write(canonical[name])
+            stage.replace(target)
+    for name, data in canonical.items():
+        if (store / name).read_bytes() != data:
+            raise ValueError('Staged source verification failed: ' + name)
+    for directory, names in (('src', {'lib.rs', 'transaction.rs'}), ('migrations', {'001.sql', '002.sql'})):
         if {p.relative_to(store / directory).as_posix() for p in (store / directory).rglob('*') if p.is_file()} != names:
             raise ValueError('Unexpected source inventory')
     with zipfile.ZipFile(review) as z:
@@ -59,6 +80,11 @@ def main():
     while (logs / f'native-store-test-{n:03}.log').exists():
         n += 1
     log = logs / f'native-store-test-{n:03}.log'
+    fixtures = store / 'fixtures'
+    fixtures.mkdir(exist_ok=True)
+    fixture_root = fixtures / f'transaction-{n:03}'
+    fixture_root.mkdir()
+    env['ACADEMIQ_FIXTURE_ROOT'] = str(fixture_root)
     cmd = ['cargo', '+' + TOOLCHAIN, 'test', '--locked', '--offline', '--target', 'x86_64-pc-windows-msvc', '--jobs', '2', '--color', 'never', '--lib']
     with log.open('x', encoding='utf-8') as out:
         with subprocess.Popen(cmd, cwd=store, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace') as run:
@@ -70,9 +96,9 @@ def main():
         raise ValueError('Preserved artifact changed during test')
     result = log.read_text(encoding='utf-8')
     print('Test log:', log)
-    if code != 0 or not re.search(r'test result: ok\. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out', result):
+    if code != 0 or not re.search(r'test result: ok\. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out', result):
         raise SystemExit('Native store tests incomplete or failed; preserve log')
-    print('NATIVE_STORE_TESTS_PASSED 10/10')
+    print('NATIVE_STORE_TESTS_PASSED 19/19')
 
 
 if __name__ == '__main__':

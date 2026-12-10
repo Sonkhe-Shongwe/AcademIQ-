@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-10 (EV-0060; portable source evidence remains EV-0045). [Native live state](../CONTINUATION_STATE.json) owns routing and authority; [decisions](ENGINEERING_DECISIONS_CURRENT.md) record grants; [evidence register](evidence/README.md) owns dated observations. This scorecard owns earned acceptance. Current grants ADR-024: phased, independently testable portable A6; ADR-025: bounded isolated native P0 feasibility and verified R0 project-scoped dependency downloads. ADR-026: phased native P0 implementation and synthetic integration with verified R0 dependencies. A2 residual feasibility continues. No irreversible native commitment, installation, deployment, release, private transfer or A7 authority. R0 additional expenditure.
+Updated 2026-12-10 (EV-0061; portable source evidence remains EV-0045). [Native live state](../CONTINUATION_STATE.json) owns routing and authority; [decisions](ENGINEERING_DECISIONS_CURRENT.md) record grants; [evidence register](evidence/README.md) owns dated observations. This scorecard owns earned acceptance. Current grants ADR-024: phased, independently testable portable A6; ADR-025: bounded isolated native P0 feasibility and verified R0 project-scoped dependency downloads. ADR-026: phased native P0 implementation and synthetic integration with verified R0 dependencies. A2 residual feasibility continues. No irreversible native commitment, installation, deployment, release, private transfer or A7 authority. R0 additional expenditure.
 
 ## Lifecycle status
 
@@ -52,7 +52,7 @@ Do not sum these into acceptance percentages. Repeated execution is not addition
 - TG03/TG04/TG05: broader corpus/isolation, timezone/DST and scheduling integration, portable adapter/migration source now tested; full semantic, target and file-custody recovery still required.
 - TG06: optional AI initially disabled; manual route and explicit disposition remain. TG07: ADR-022 adopted, equivalent connector checks and isolated Git recovery available; native validator/local applicable hooks/custody unverified. TG08: exact production dependency and redistribution/branding rights unresolved.
 - Actual owner-local custody remains unknown; original Gemini preview historical only, Claude alternative excluded, no local deletion/merge implied. No native or product acceptance inferred.
-- Next: **First offline locked native Rust store tests**. [EV-0060](evidence/2026-12-10-EV-0060-native-store-review.md). Uploaded dependency review reconciled 20/20 records, 102/102 payloads, 39 license files; two build entry points reviewed. Ten Rust tests pending; no formal credit.
+- Next: **Native durable synthetic transaction verification (19-test suite)**. [EV-0061](evidence/2026-12-10-EV-0061-native-store-tests-and-transactions.md). Uploaded Windows schema log confirms 10/10; nine new tests authored; no dependency changes. Backup-protected migration and narrow desktop integration follow. No formal credit.
 
 [Gate consolidation](implementation/A5_GATE_CONSOLIDATION.md) · [Risk register](RISK_REGISTER.md) · [Full evidence register](evidence/README.md).
 
@@ -79,3 +79,5 @@ EV-0058: targeted lifetime observation completed without early exit. Reporting f
 EV-0059: ADR-026 native P0 implementation authorized; exact migration projection and initial Rust schema module prepared. Separate SQL 13/13 and utility 5/5; Rust 0/10 executed. No acceptance increase.
 
 EV-0060: native store dependency review passed bounded local preflight; no Rust execution or formal acceptance yet.
+
+EV-0061: native Windows schema suite 10/10 passed (20.40s compile, 0.02s tests). Synthetic native transaction source and nine new tests prepared, not yet compiled. All formal checks unchanged.

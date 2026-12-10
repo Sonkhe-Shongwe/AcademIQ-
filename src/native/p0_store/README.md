@@ -7,3 +7,5 @@ Exact candidates: rusqlite 0.43.0 with bundled SQLite, libsqlite3-sys 0.40.0 (SQ
 Run tracked research/probes/p0_native/prepare_store.py from verified primary clone to stage exact source and prepare dependency review only. Then review store-dependency-review.zip before offline locked compilation. Do not run against real data.
 
 EV-0060: exact Windows dependency review reconciled. Run tracked `research/probes/p0_native/test_store.py` after synchronization and state validation. No further fetch or resolution; numbered logs in permanent workspace. Ten Rust tests pending.
+
+EV-0061: Windows schema tests passed 10/10. Added fixed-scope synthetic transaction module, receipt replay and version CAS, atomic event/receipt, rollback injection and disk reopen tests. Nine new tests pending. Updated runner stages known source transition and creates a numbered fixture inside permanent workspace. No new dependency graph, v1 upgrade, Windows ACL or desktop integration yet.
