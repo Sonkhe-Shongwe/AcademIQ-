@@ -196,7 +196,14 @@ fn check_acl(f: &File, user: &UserSid, directory: bool) -> StoreResult<()> {
         let (mut owner,mut acl,mut sd)=(null_mut(),null_mut(),null_mut());
         let rc=GetSecurityInfo(f.as_raw_handle(),1,5,&mut owner,null_mut(),&mut acl,null_mut(),&mut sd);
         let _owned=Local(sd);
-        if rc!=0 || sd.is_null() || owner.is_null() || IsValidSid(owner)==0 || EqualSid(owner,user.ptr())==0 {
+        if rc!=0 || sd.is_null() || owner.is_null() || IsValidSid(owner)==0 {
+            #[cfg(test)]
+            println!("PRIVATE_ACL_QUERY_FAILURE rc={rc}");
+            return guard("ACL_OWNER");
+        }
+        if EqualSid(owner,user.ptr())==0 {
+            #[cfg(test)]
+            println!("PRIVATE_ACL_OWNER_MISMATCH class={}",if IsWellKnownSid(owner,26)!=0 {"administrators"} else {"other"});
             return guard("ACL_OWNER");
         }
         let (mut control,mut revision)=(0u16,0u32);
@@ -279,7 +286,11 @@ impl PrivateRoot {
                 Err(_)=>return guard("DATABASE_PATH_OPEN"),
             };
             check_info(&f,false)?;
-            check_acl(&f,&self.user,false)?;
+            if let Err(e)=check_acl(&f,&self.user,false) {
+                #[cfg(test)]
+                println!("PRIVATE_ACL_MEMBER_FAILURE member={name} error={e:?}");
+                return Err(e);
+            }
         }
         Ok(())
     }

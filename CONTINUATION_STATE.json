@@ -889,6 +889,11 @@
       "path": "src/native/p0_store/src/private_store.rs",
       "purpose": "Native synthetic private SQLite creation/reopen, custody validation and ten integration tests; Windows execution pending",
       "status": "proposed"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0070-sqlite-owner-correction.md",
+      "purpose": "EV-0070 source-matched partial Windows test evidence and targeted same-user default-owner correction",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -897,7 +902,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0069: Windows native 40/40 verified, all 30 prior regressions and ten private-path/ACL cases; explicit inheritance flags 0x9004 -> 0x8404 and exact rejection. Compile 2.29s, tests 1.46s. Ten actual private SQLite integration tests authored, unexecuted. Prior A4 120/120 source, owner-reported 44/44 browser; A5 70/70; A2/A5 194/194; portable P0 206/206; mocked native frontend 6/6; integrated desktop 2/2 and selected dependency identities 252/252. No formal acceptance; current local validator/custody and full target gates pending. See scorecard and evidence register.",
+    "evidenceSummary": "EV-0070: 43/50 Windows native tests passed; all 40 prior regressions, three new rejection cases; seven private SQLite creation ACL_OWNER failures. Log records exact tested HEAD 9e323ee and 8/8 source hashes independently matched. Compile 2.43s, tests 1.54s. Likely elevated token default owner differs from user; exact failing file/API vs mismatch unconfirmed. Scoped same-user duplicate default-owner correction and categorical diagnostics authored, not executed. Prior A4 120/120 source, owner-reported 44/44 browser; A5 70/70; A2/A5 194/194; portable 206/206; mocked frontend 6/6; integrated desktop 2/2; selected dependency identities 252/252. No formal acceptance. Current validator/local custody and target gates outstanding; see scorecard.",
     "unexecutedChecks": [
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
@@ -973,7 +978,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "31a4dd22e1c3d73449926f77def3ddc09645f129",
+      "remoteHeadSha": "9e323eea3013f32947416e4a8607a2e33fca8a0e",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -982,7 +987,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "P0 ADR-026: execute prepared 50-test Windows native private SQLite suite. EV-0069 verified 40/40 incl. all ten path/ACL tests and both abrupt exits; ten new SQLite custody tests unexecuted. Guarded sync, validator, test_store.py; upload new numbered log incl. failures and source provenance. Expect prior markers plus PRIVATE_SQLITE_REPLAY_VERIFIED, PRIVATE_SQLITE_SIDECARS_VERIFIED, PRIVATE_SQLITE_PREMUTATION_REJECTED. Preserve existing workspace, logs/fixtures, locks/cache and both executables; no downloads, OS changes or integrated rebuild. Then native file promotion/reconciliation, backup/restore activation, bounded workers, integrated resources and applicable acceptance. No P1 or A7.",
+  "nextAuthorizedAction": "P0 ADR-026: execute corrected 50-test Windows native private SQLite suite. EV-0070 43/50, all 40 prior and three new rejection cases; seven ACL_OWNER failures, 8/8 source hashes matched. Scoped same-user duplicate default-owner correction preserves strict ACL policy; no OS/process token or existing-file ownership changes. Guarded sync, validator, test_store.py; upload new numbered log even on failure. Expect prior markers and PRIVATE_OWNER_SCOPE_VERIFIED. Preserve locks/cache/executables/fixtures/logs; no downloads, integrated rebuild or settings changes. If failure persists, use member/API/owner diagnostics before further correction. Dependent file promotion and restore held until pass; no P1/A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1235,6 +1240,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0069-private-path-pass-sqlite-custody.md",
       "role": "EV-0069 private-path full pass and ten actual SQLite custody tests unexecuted"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0070-sqlite-owner-correction.md",
+      "role": "EV-0070 seven ACL_OWNER failures; scoped duplicate-token correction pending target execution"
     }
   ],
   "existingGovernance": {
@@ -1265,6 +1274,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "0d78dd14ae9083e455116fbe9a3310ae52a33fac04837d50afc649a15a3f050a"
+    "canonicalSha256": "24ed8e60ddb605b919c2fb361b88f9b0827fa9989afede28213c563404a0479a"
   }
 }

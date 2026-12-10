@@ -39,14 +39,17 @@ def main():
     # Stage only the known transition from the previous tested source.
     names = ('Cargo.toml', 'src/lib.rs', 'src/transaction.rs', 'src/upgrade.rs', 'src/private_path.rs', 'src/private_store.rs', 'migrations/001.sql', 'migrations/002.sql')
     canonical = {name: subprocess.check_output(['git', 'show', 'HEAD:src/native/p0_store/' + name], cwd=repo) for name in names}
-    previous_private = subprocess.check_output(['git', 'cat-file', 'blob', 'd35c8ae1b19a77fc2a4eea4bff2c7f8fee401c78'], cwd=repo)
+    previous = {
+        'src/private_path.rs': subprocess.check_output(['git', 'cat-file', 'blob', '9bb3b1925f19b727908f4140a7539e0941e59e2d'], cwd=repo),
+        'src/private_store.rs': subprocess.check_output(['git', 'cat-file', 'blob', '7fbb4f6b5e429651cf181020fda6421cfeb9ddb7'], cwd=repo),
+    }
     for name, data in canonical.items():
         target = store / name
         if target.exists():
             prior = target.read_bytes()
-            if prior != data and not (name == 'src/private_path.rs' and prior == previous_private):
+            if prior != data and prior != previous.get(name):
                 raise ValueError('Staged source differs: ' + name)
-        elif name != 'src/private_store.rs':
+        else:
             raise ValueError('Staged source missing: ' + name)
     for directory, allowed in (('src', {'lib.rs', 'transaction.rs', 'upgrade.rs', 'private_path.rs', 'private_store.rs'}), ('migrations', {'001.sql', '002.sql'})):
         if not {p.relative_to(store / directory).as_posix() for p in (store / directory).rglob('*') if p.is_file()} <= allowed:
@@ -57,10 +60,7 @@ def main():
             stage = target.with_name(target.name + '.next')
             with stage.open('xb') as f:
                 f.write(canonical[name])
-            if name == 'src/private_store.rs':
-                stage.rename(target)  # Windows refuses an existing destination
-            else:
-                stage.replace(target)  # only the verified prior private-path blob may be replaced
+            stage.replace(target)  # only exact verified predecessor bytes may be replaced
     for name, data in canonical.items():
         if (store / name).read_bytes() != data:
             raise ValueError('Staged source verification failed: ' + name)
@@ -120,7 +120,7 @@ def main():
     for marker in ('PRIVATE_FAMILY_VERIFIED', 'PRIVATE_REPARSE_REJECTED', 'PRIVATE_BROAD_ACL_REJECTED', 'PRIVATE_INHERITANCE_FIXTURE', 'PRIVATE_UNPROTECTED_REJECTED'):
         if marker not in result:
             raise SystemExit('Missing private path evidence; preserve log')
-    for marker in ('PRIVATE_SQLITE_REPLAY_VERIFIED', 'PRIVATE_SQLITE_SIDECARS_VERIFIED', 'PRIVATE_SQLITE_PREMUTATION_REJECTED'):
+    for marker in ('PRIVATE_SQLITE_REPLAY_VERIFIED', 'PRIVATE_SQLITE_SIDECARS_VERIFIED', 'PRIVATE_SQLITE_PREMUTATION_REJECTED', 'PRIVATE_OWNER_SCOPE_VERIFIED'):
         if marker not in result:
             raise SystemExit('Missing private SQLite evidence; preserve log')
     with log.open('a', encoding='utf-8') as out:

@@ -8,6 +8,113 @@ use std::time::Duration;
 
 const DB: &str = "store.sqlite";
 
+// SQLite's Windows VFS creates sidecars with default security attributes. The
+// default owner of an elevated token may be a group, even in a private root.
+// Use only an existing same-user token duplicate, with owner changed on that
+// duplicate alone. No new privileges, process token change, ACL relaxation,
+// or existing-file ownership rewrite. Never replace a caller's thread token.
+#[link(name="kernel32")]
+unsafe extern "system" {
+    fn GetCurrentThread()->Ptr;
+}
+#[link(name="advapi32")]
+unsafe extern "system" {
+    fn OpenThreadToken(thread:Ptr,access:u32,open_as_self:i32,token:*mut Ptr)->i32;
+    fn DuplicateTokenEx(token:Ptr,access:u32,attributes:*const SecurityAttributes,
+        level:i32,kind:i32,duplicate:*mut Ptr)->i32;
+    fn SetTokenInformation(token:Ptr,class:u32,information:Ptr,length:u32)->i32;
+    fn SetThreadToken(thread:*mut Ptr,token:Ptr)->i32;
+    fn RevertToSelf()->i32;
+}
+const TOKEN_QUERY:u32=0x0008;
+const TOKEN_DUPLICATE:u32=0x0002;
+const TOKEN_IMPERSONATE:u32=0x0004;
+const TOKEN_ADJUST_DEFAULT:u32=0x0080;
+const TOKEN_OWNER_CLASS:u32=4;
+#[repr(C)]
+struct TokenOwner { sid:Ptr }
+struct OwnerInfo(Vec<usize>);
+impl OwnerInfo {
+    fn read(token:&OwnedHandle)->StoreResult<Self> {
+        unsafe {
+            let mut needed=0u32;
+            GetTokenInformation(token.as_raw_handle(),TOKEN_OWNER_CLASS,null_mut(),0,&mut needed);
+            if needed<size_of::<TokenOwner>() as u32 || needed>4096 {return guard("TOKEN_OWNER_SIZE");}
+            let mut bytes=vec![0usize;(needed as usize).div_ceil(size_of::<usize>())];
+            let cap=(bytes.len()*size_of::<usize>()) as u32;
+            if GetTokenInformation(token.as_raw_handle(),TOKEN_OWNER_CLASS,bytes.as_mut_ptr().cast(),cap,&mut needed)==0 {
+                return guard("TOKEN_OWNER_QUERY");
+            }
+            let result=Self(bytes);
+            if result.sid().is_null() || IsValidSid(result.sid())==0 {return guard("TOKEN_OWNER_SID");}
+            Ok(result)
+        }
+    }
+    fn sid(&self)->Ptr {unsafe {(*(self.0.as_ptr().cast::<TokenOwner>())).sid}}
+    fn matches(&self,sid:Ptr)->bool {unsafe {EqualSid(self.sid(),sid)!=0}}
+}
+fn process_token(access:u32)->StoreResult<OwnedHandle> {
+    let mut h=null_mut();
+    if unsafe {OpenProcessToken(GetCurrentProcess(),access,&mut h)}==0 || h.is_null() {
+        return guard("OWNER_TOKEN_OPEN");
+    }
+    Ok(unsafe {OwnedHandle::from_raw_handle(h)})
+}
+fn no_thread_token()->StoreResult<()> {
+    let mut h=null_mut();
+    if unsafe {OpenThreadToken(GetCurrentThread(),TOKEN_QUERY,1,&mut h)}!=0 {
+        if !h.is_null() {drop(unsafe {OwnedHandle::from_raw_handle(h)});}
+        return guard("EXISTING_THREAD_TOKEN");
+    }
+    if std::io::Error::last_os_error().raw_os_error()!=Some(1008) {
+        return guard("THREAD_TOKEN_QUERY");
+    }
+    Ok(())
+}
+// !Send + !Sync so the guard cannot restore another thread's identity.
+// All callers are synchronous and never invoke untrusted callbacks.
+struct OwnerScope {
+    token:Option<OwnedHandle>,
+    _thread:std::marker::PhantomData<std::rc::Rc<()>>,
+}
+impl OwnerScope {
+    fn enter()->StoreResult<Self> {
+        no_thread_token()?;
+        let user=UserSid::current()?;
+        let process=process_token(TOKEN_QUERY|TOKEN_DUPLICATE)?;
+        let owner=OwnerInfo::read(&process)?;
+        if owner.matches(user.ptr()) {
+            return Ok(Self {token:None,_thread:std::marker::PhantomData});
+        }
+        #[cfg(test)]
+        println!("PRIVATE_TOKEN_DEFAULT_OWNER class={}",if unsafe {IsWellKnownSid(owner.sid(),26)}!=0 {"administrators"} else {"other"});
+        let mut duplicate=null_mut();
+        if unsafe {DuplicateTokenEx(process.as_raw_handle(),TOKEN_QUERY|TOKEN_IMPERSONATE|TOKEN_ADJUST_DEFAULT,
+            null_mut(),2,2,&mut duplicate)}==0 || duplicate.is_null() {
+            return guard("OWNER_TOKEN_DUPLICATE");
+        }
+        let token=unsafe {OwnedHandle::from_raw_handle(duplicate)};
+        let mut wanted=TokenOwner {sid:user.ptr()};
+        if unsafe {SetTokenInformation(token.as_raw_handle(),TOKEN_OWNER_CLASS,
+            (&mut wanted as *mut TokenOwner).cast(),size_of::<TokenOwner>() as u32)}==0 {
+            return guard("OWNER_TOKEN_SET");
+        }
+        if !OwnerInfo::read(&token)?.matches(user.ptr()) {return guard("OWNER_TOKEN_VERIFY");}
+        if unsafe {SetThreadToken(null_mut(),token.as_raw_handle())}==0 {return guard("OWNER_TOKEN_ASSIGN");}
+        Ok(Self {token:Some(token),_thread:std::marker::PhantomData})
+    }
+}
+impl Drop for OwnerScope {
+    fn drop(&mut self) {
+        // Microsoft requires stopping execution if reverting fails. Never
+        // return to unrelated work with an unexpected thread identity.
+        if self.token.is_some() && unsafe {RevertToSelf()}==0 {
+            std::process::abort();
+        }
+    }
+}
+
+
 // Only a new file in the verified private root. Explicit owner/DACL avoids
 // relying on the elevated token's default owner for the main database.
 fn reserve_database(root: &PrivateRoot) -> StoreResult<()> {
@@ -60,6 +167,7 @@ pub struct PrivateStore {
 impl PrivateStore {
     pub fn create_new(path:&Path,now:i64)->StoreResult<Self> {
         if now<0 { return guard("INVALID_CLOCK"); }
+        let _owner_scope=OwnerScope::enter()?;
         let root=PrivateRoot::create_new(path)?;
         reserve_database(&root)?;
         let mut db=connect(&root)?;
@@ -73,6 +181,7 @@ impl PrivateStore {
     }
 
     pub fn open_existing(path:&Path)->StoreResult<Self> {
+        let _owner_scope=OwnerScope::enter()?;
         let root=PrivateRoot::open(path)?;
         root.verify_database_family()?;
         // Do not permit SQLite to initialize an empty/missing replacement.
@@ -91,6 +200,7 @@ impl PrivateStore {
 
     pub fn rename(&mut self,id:&str,expected:i64,name:&str,now:i64)->StoreResult<Receipt> {
         if self.blocked { return guard("CUSTODY_RECONCILE_REQUIRED"); }
+        let _owner_scope=OwnerScope::enter()?;
         if let Err(e)=self.root.verify_database_family() {
             self.blocked=true;
             return Err(e);
@@ -104,6 +214,7 @@ impl PrivateStore {
     }
 
     pub fn close(self)->StoreResult<()> {
+        let _owner_scope=OwnerScope::enter()?;
         let Self { db,root,blocked }=self;
         let before=root.verify_database_family();
         let result=db.close().map_err(|(_db,e)|StoreError::Sql(e));
@@ -143,16 +254,36 @@ mod tests {
     }
     #[test] fn validates_real_wal_and_shm() {
         let p=fixture("custody-wal");
+        no_thread_token().unwrap();
+        let process=process_token(TOKEN_QUERY).unwrap();
+        let original_owner=OwnerInfo::read(&process).unwrap();
+        let user=UserSid::current().unwrap();
+        let expected_duplicate=!original_owner.matches(user.ptr());
+        {
+            let scope=OwnerScope::enter().unwrap();
+            assert_eq!(scope.token.is_some(),expected_duplicate);
+            if expected_duplicate {
+                assert!(matches!(OwnerScope::enter(),Err(StoreError::Guard("EXISTING_THREAD_TOKEN"))));
+                assert!(OwnerInfo::read(scope.token.as_ref().unwrap()).unwrap().matches(user.ptr()));
+            }
+        }
+        no_thread_token().unwrap();
+        assert!(OwnerInfo::read(&process).unwrap().matches(original_owner.sid()));
         let mut a=PrivateStore::create_new(&p,0).unwrap();
+        no_thread_token().unwrap();
         a.rename("one",1,"WAL fixture",1).unwrap();
         for n in ["store.sqlite-wal","store.sqlite-shm"] {
             assert!(p.join(n).is_file(),"SQLite sidecar absent");
         }
         a.root.verify_database_family().unwrap();
         a.close().unwrap();
+        no_thread_token().unwrap();
         let b=PrivateStore::open_existing(&p).unwrap();
         assert_eq!(state(&b.db),(2,1,1));
         b.close().unwrap();
+        no_thread_token().unwrap();
+        assert!(OwnerInfo::read(&process).unwrap().matches(original_owner.sid()));
+        println!("PRIVATE_OWNER_SCOPE_VERIFIED duplicate={expected_duplicate}");
         println!("PRIVATE_SQLITE_SIDECARS_VERIFIED");
     }
     #[test] fn refuses_existing_root() {
@@ -161,6 +292,7 @@ mod tests {
         a.close().unwrap();
         let before=fs::read(p.join(DB)).unwrap();
         assert!(matches!(PrivateStore::create_new(&p,1),Err(StoreError::Guard("PRIVATE_CREATE"))));
+        no_thread_token().unwrap();
         assert_eq!(fs::read(p.join(DB)).unwrap(),before);
     }
     #[test] fn refuses_missing_database_without_creation() {
@@ -205,7 +337,8 @@ mod tests {
     #[test] fn refuses_nonfixture_workspace() {
         let p=fixture("custody-foreign");
         let a=PrivateStore::create_new(&p,0).unwrap();
-        a.db.execute("INSERT INTO workspace VALUES('foreign','Other','UTC',1)",[]).unwrap();
+        { let _scope=OwnerScope::enter().unwrap();
+          a.db.execute("INSERT INTO workspace VALUES('foreign','Other','UTC',1)",[]).unwrap(); }
         a.close().unwrap();
         assert!(matches!(PrivateStore::open_existing(&p),Err(StoreError::Guard("UNKNOWN_WORKSPACE"))));
     }

@@ -73,6 +73,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0067 | [Abrupt-exit pass and private Windows path boundary](2026-12-10-EV-0067-abrupt-pass-private-path.md) | 30/30 Windows store, 2/2 new abrupt exits; 10 private-path tests authored/unexecuted |
 | EV-0068 | [Private-path failure and targeted inheritance correction](2026-12-10-EV-0068-private-path-inheritance-correction.md) | 39/40; 9/10 new; one fixture-only correction unexecuted |
 | EV-0069 | [Private path full pass and actual SQLite custody preparation](2026-12-10-EV-0069-private-path-pass-sqlite-custody.md) | 40/40; 10/10 private-path; ten new actual SQLite tests authored/unexecuted |
+| EV-0070 | [SQLite custody ownership failure and scoped correction](2026-12-10-EV-0070-sqlite-owner-correction.md) | 43/50; 8/8 source hashes match; seven ACL_OWNER failures; scoped correction unexecuted |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

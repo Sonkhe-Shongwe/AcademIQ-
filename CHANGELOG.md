@@ -197,3 +197,7 @@ Owner-uploaded Windows log independently inspected: 30/30 tests, both abrupt exi
 ## 2026-12-10 | EV-0069 private path verified, SQLite custody prepared
 
 40/40 Windows native tests passed, including actual inheritance transition and exact rejection. Ten new synthetic private SQLite integration tests and guarded offline runner prepared; source provenance and final runner marker added to log. No new dependencies, production data, release or formal acceptance. Target execution pending.
+
+## 2026-12-10 | EV-0070 private SQLite ownership partial pass
+
+43/50 native tests, all 40 prior regressions, three new rejection cases; seven ACL_OWNER failures. Exact logged HEAD and eight source hashes reconciled independently. Narrow same-user duplicate token default-owner correction and diagnostic/identity-restoration assertions prepared; strict owner/DACL policy unchanged. No additional privilege, OS setting, dependency or formal acceptance changes. Corrected target suite unexecuted.
