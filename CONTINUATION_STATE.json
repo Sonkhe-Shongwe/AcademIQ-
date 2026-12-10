@@ -36,7 +36,7 @@
       "title": "Working vertical slices (portable and phased native P0)",
       "prerequisites": [
         "A5 adopted; independently testable portable slices under ADR-024 and phased native P0 implementation/synthetic integration under ADR-026; applicable TG prerequisites retained",
-        "P0 first; ADR-027 permits only exact pinned synthetic P0 installer execution/offline observation and identity-guarded removal, no irreversible production/native commitment, deployment, release, paid services, global install or private transfer; A7 separate",
+        "P0 bounded delivery accepted EV-0110; ADR-027 exact installer execution/removal consumed. P1 portable only under ADR-024; no irreversible native commitment, further installer execution, production data, deployment, release, paid services, global installation or private transfer; A7 separate.",
         "Exact verified R0 project-scoped dependencies and rights preflight before build; permanent workspace; no production data"
       ],
       "authorizationRequired": false
@@ -1129,6 +1129,11 @@
       "path": "docs/evidence/2026-12-10-EV-0109-installed-batch-pass.md",
       "purpose": "Owner-reported installed batch pass, safe removal and closure trace",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0110-p0-bounded-closure.md",
+      "purpose": "P0 closure adjudication against original three bounded checks, exact observed metrics and residuals",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1137,11 +1142,11 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0109: owner screenshot reports P0_INSTALLED_BATCH_PASSED, guarded uninstall exit 0, installed root removed, retained DBs and historical evidence unchanged. AQ-P0-M09-009 reconciled reported pass; no replay. Exact full receipt/measurement and applicable closure disposition pending. P0 8/9; formal 0/3 and 0/33 pending adjudication.",
+    "evidenceSummary": "EV-0110: P0 bounded delivery accepted, 9/9 implemented and verified, 3/3 original checks earned (3/33 overall). Owner-reported installed 26/26, both exit 0, zero observed remaining processes, approved sampled resource envelope passed. All broader AC/F/TG and release obligations retained; P1 portable next under ADR-024.",
     "unexecutedChecks": [
-      "Adjudicate original FX-01/02/03 from completed installed batch and previous evidence; read existing acceptance-003 summary/measurement, no further execution; distinguish applicable TG01/05/07/08 residuals from future product obligations.",
+      "P1-C01/02/03 and remaining package checks; begin P1-M01 independently testable portable programme/period slice; applicable TG05 prerequisites and actual domain isolation retained.",
       "Current checkpoint local validator, applicable runtime/hooks/custody (parent validator owner-reported valid)",
-      "All 33 full delivery checks (P0 partial source evidence)",
+      "Remaining 30 original delivery checks; P0 three bounded checks accepted EV-0110",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
       "Broader accessibility, supported-target runtime and rights verification"
@@ -1150,7 +1155,11 @@
       "python docs/continuation/validate_state.py",
       "python research/probes/p0_native/test_store.py"
     ],
-    "checkedCriteria": [],
+    "checkedCriteria": [
+      "P0-C01",
+      "P0-C02",
+      "P0-C03"
+    ],
     "sourceRevision": {
       "headSha": null,
       "treeHash": null,
@@ -1176,6 +1185,12 @@
       "severity": "medium",
       "summary": "Owner showed local unpublished Claude alternative; user directed retirement. Connector cannot remove or verify local files/branch.",
       "mitigation": "Exclude from active development; owner may move to local archive outside repo and retire branch safely. No merge, publication or destructive reset."
+    },
+    {
+      "id": "AQ-P0-TARGET-RESIDUALS",
+      "severity": "medium",
+      "summary": "Bounded elevated synthetic P0 passes; ordinary-user compatibility, general long-path support, actual specialist workloads, full cold/warm statistics, version-to-version installer upgrade and final rights remain unverified.",
+      "mitigation": "Preserve applicable TG01/05/07/08, AC/F and existing P9/P10 obligations; no claim of production native readiness or redistribution. Administrator-only owner workflow retained. P1 portable only under ADR-024; new native authority separate."
     }
   ],
   "blockers": [
@@ -1215,7 +1230,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "e356bf482dd112c293c403e9419f62a960cb9c87",
+      "remoteHeadSha": "f8b131784d94668d2ab094281192cc51b6915838",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1224,7 +1239,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0109: AQ-P0-M09-009 RECONCILED owner-reported pass; installer execution/removal consumed. Read-only inspect existing acceptance-003 summary.json and measurement.json (public-safe synthetic metrics, no raw paths/log transfer), adjudicate original FX-01/02/03 and applicable TG prerequisites; obtain explicit disposition if any required residual prevents P0 closure. No reinstall, rerun, rebuild, offline disconnection or new native execution. Administrator PowerShell only. P0 8/9, formal 0/33 pending adjudication, R0.",
+  "nextAuthorizedAction": "EV-0110 P0 closed at bounded synthetic delivery scope (9/9, 3/3). Next P1-M01: under ADR-024 read adopted programme/period contracts, data catalogue and P1 FX-04, implement and independently verify portable programme/period CRUD, overlap, stable identity and archive semantics in a meaningful batch. P1 0/5 before implementation; no new native or installer authority; applicable TG05 domain safeguards retained. No owner-local test replay. R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1637,6 +1652,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0109-installed-batch-pass.md",
       "role": "EV-0109 consumed installed acceptance execution; preserve results, final adjudication only"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0110-p0-bounded-closure.md",
+      "role": "EV-0110 P0 bounded acceptance and P1 portable routing, no scope or denominator change"
     }
   ],
   "existingGovernance": {
@@ -1667,6 +1686,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "1ef701e0cd6c5662aa416750bd62fd7fee4be12847b57703fa5ba97554b84702"
+    "canonicalSha256": "fa86bb3ab68d857a238049627282fa3830aec088f9033128ea72dd13d1ace0d1"
   }
 }

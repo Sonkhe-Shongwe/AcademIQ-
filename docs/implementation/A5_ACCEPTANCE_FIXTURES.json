@@ -1,6 +1,6 @@
 {
   "version": "0.1",
-  "status": "proposed_not_executed",
+  "status": "partially_executed",
   "basis": "3827c9b9500259eda70dba1d24692d20f13609de",
   "fixtureRights": "Original synthetic scenario specifications, no real documents, student records or private paths. Executable fixtures and independent holdout manifest must be created and frozen before tuning.",
   "fixtures": [
@@ -24,8 +24,8 @@
       "route": "installed",
       "input": "Minimal packaged shell, no network, keyboard-only launch/navigation/exit; attempt unauthorized raw SQL/path/shell command.",
       "expected": "Usable offline; focus visible; unknown command denied without effects; clean exit.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-10-EV-0110-p0-bounded-closure.md"
     },
     {
       "id": "FX-02",
@@ -47,8 +47,8 @@
       "route": "portable+target",
       "input": "Synthetic v1 database, wrong-module FK, null composite bypass, duplicate command same/different digest, crash before/after commit.",
       "expected": "Wrong associations refused; prior or committed snapshot, 1 effect for matching retry, mismatch rejected; FK/integrity checks clean.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-10-EV-0110-p0-bounded-closure.md"
     },
     {
       "id": "FX-03",
@@ -70,8 +70,8 @@
       "route": "installed",
       "input": "REF-WIN-8 ordinary concurrent session, 5 cold/20 warm proposed runs, no private data; staged blob and worker cancellation.",
       "expected": "Record raw memory/latency/exit metrics; no private path leakage or orphan worker; compare reviewed resource thresholds, not assumed pass.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-10-EV-0110-p0-bounded-closure.md"
     },
     {
       "id": "FX-04",

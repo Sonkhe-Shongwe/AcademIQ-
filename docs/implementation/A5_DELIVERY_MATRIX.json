@@ -24,23 +24,23 @@
         {
           "id": "P0-C01",
           "description": "Installed target shell and offline launch; narrow command surface and keyboard focus",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-10-EV-0110-p0-bounded-closure.md"
         },
         {
           "id": "P0-C02",
           "description": "Versioned SQLite migration and transaction/foreign-key enforcement; failure injection preserves prior or committed state",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-10-EV-0110-p0-bounded-closure.md"
         },
         {
           "id": "P0-C03",
           "description": "Private storage, bounded process tree and measured launch/idle resource budget",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-10-EV-0110-p0-bounded-closure.md"
         }
       ],
-      "status": "in_progress",
+      "status": "accepted",
       "sourceEvidence": [
         {
           "ref": "docs/evidence/2026-12-10-A6-P0-command-boundary.md",

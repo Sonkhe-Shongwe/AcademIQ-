@@ -359,3 +359,7 @@ EV-0108: installed short-root attempt 002 reached bridge, native recovery PASS e
 ## 2026-12-10 | EV-0109 installed batch pass
 
 EV-0109: owner screenshot reports P0_INSTALLED_BATCH_PASSED, guarded uninstall exit 0, installed root removed, retained DBs and historical evidence unchanged. AQ-P0-M09-009 reconciled reported pass; no replay. Exact full receipt/measurement and applicable closure disposition pending. P0 8/9; formal 0/3 and 0/33 pending adjudication.
+
+## 2026-12-10 | EV-0110 P0 bounded closure
+
+EV-0110: P0 bounded delivery accepted, 9/9 implemented and verified, 3/3 original checks earned (3/33 overall). Owner-reported installed 26/26, both exit 0, zero observed remaining processes, approved sampled resource envelope passed. All broader AC/F/TG and release obligations retained; P1 portable next under ADR-024. R0. No new execution or broader grant.
