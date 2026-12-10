@@ -41,6 +41,8 @@ unsafe extern "system" {
     fn CreateProcessW(app:*const u16,cmd:*mut u16,pa:Ptr,ta:Ptr,inherit:i32,flags:u32,env:Ptr,cwd:*const u16,start:*mut Startup,info:*mut ProcessInfo)->i32;
     fn WaitForSingleObject(handle:Ptr,ms:u32)->u32;
     fn GetExitCodeProcess(handle:Ptr,code:*mut u32)->i32;
+    #[cfg(test)] fn IsProcessInJob(process:Ptr,job:Ptr,result:*mut i32)->i32;
+    #[cfg(test)] fn TerminateProcess(process:Ptr,code:u32)->i32;
 }
 fn owned(h:Ptr)->StoreResult<OwnedHandle> {
     if h.is_null()||h as isize == -1 {return guard("WORKER_HANDLE");}
@@ -108,12 +110,13 @@ impl Job {
         let _thread=owned(pi.thread)?;
         Ok(Self{job,process})
     }
-    fn active(&self)->StoreResult<u32>{
+    fn accounting(&self)->StoreResult<Accounting>{
         let mut a:Accounting=unsafe{zeroed()};
         if unsafe{QueryInformationJobObject(self.job.as_raw_handle(),1,(&mut a as *mut Accounting).cast(),size_of::<Accounting>() as u32,null_mut())}==0 {
             return guard("WORKER_ACCOUNTING");
-        } Ok(a.active)
+        } Ok(a)
     }
+    fn active(&self)->StoreResult<u32>{Ok(self.accounting()?.active)}
     fn root_exit(&self)->StoreResult<Option<u32>> {
         match unsafe{WaitForSingleObject(self.process.as_raw_handle(),0)} {
             258=>Ok(None),
@@ -217,14 +220,69 @@ fn payload_exit() {std::process::exit(82);}
 #[ignore="subprocess payload only"]
 fn payload_sleep(){std::thread::sleep(Duration::from_secs(10));}
 #[cfg(test)]
+fn ready_path()->PathBuf {
+    PathBuf::from(std::env::var_os("ACADEMIQ_FIXTURE_ROOT").expect("tracked runner")).join("worker-tree-ready.rec")
+}
+#[cfg(test)]
+#[test]
+#[ignore="subprocess payload only"]
+fn payload_descendant(){
+    use std::io::Write as _;
+    let mut ready=fs::OpenOptions::new().write(true).create_new(true).open(ready_path()).unwrap();
+    write!(ready,"{}",std::process::id()).unwrap();
+    ready.sync_all().unwrap();
+    drop(ready);
+    // Bounded even if the test harness itself fails. No user work or files.
+    std::thread::sleep(Duration::from_secs(15));
+}
+#[cfg(test)]
+fn abort_fixture_child(process:&OwnedHandle,code:i32)->! {
+    // This handle refers only to the exact synthetic child just created below.
+    unsafe {
+        if WaitForSingleObject(process.as_raw_handle(),0)==258 {
+            let _=TerminateProcess(process.as_raw_handle(),code as u32);
+            let _=WaitForSingleObject(process.as_raw_handle(),2000);
+        }
+    }
+    std::process::exit(code);
+}
+#[cfg(test)]
 #[test]
 #[ignore="subprocess payload only"]
 fn payload_tree(){
-    let _child=std::process::Command::new(std::env::current_exe().unwrap())
-        .args(["--ignored","--exact",&payload_name("payload_sleep"),"--nocapture"])
-        .stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null())
-        .spawn().unwrap();
-    // Root exits while a real descendant is still in the job.
+    // Same direct Windows creation semantics as the root: explicit executable,
+    // no stdio or inherited handles, no shell and no breakaway flag. Descendant
+    // must inherit the root's job through the OS. No new job assignment.
+    let exe=std::env::current_exe().unwrap();
+    let app=wide(&exe).unwrap();
+    let mut cmd=vec![34u16];
+    cmd.extend(exe.as_os_str().encode_wide());
+    cmd.extend(format!("\" --ignored --exact {} --nocapture",payload_name("payload_descendant")).encode_utf16());
+    cmd.push(0);
+    let mut si:Startup=unsafe{zeroed()};
+    si.cb=size_of::<Startup>() as u32;
+    let mut pi:ProcessInfo=unsafe{zeroed()};
+    if unsafe{CreateProcessW(app.as_ptr(),cmd.as_mut_ptr(),null_mut(),null_mut(),0,0x08000000,null_mut(),null(),&mut si,&mut pi)}==0 {
+        std::process::exit(84);
+    }
+    let child=owned(pi.process).unwrap();
+    let _thread=owned(pi.thread).unwrap();
+    let mut member=0;
+    if unsafe{IsProcessInJob(child.as_raw_handle(),null_mut(),&mut member)}==0||member==0 {
+        abort_fixture_child(&child,85);
+    }
+    let start=Instant::now();
+    let expected=pi.pid.to_string();
+    loop {
+        if unsafe{WaitForSingleObject(child.as_raw_handle(),0)}!=258 {
+            abort_fixture_child(&child,86);
+        }
+        if fs::read_to_string(ready_path()).is_ok_and(|s|s==expected) {break;}
+        if start.elapsed()>=Duration::from_secs(3){abort_fixture_child(&child,87);}
+        std::thread::sleep(POLL);
+    }
+    // Exact child code has executed and is still live. Parent will independently
+    // check that the *specific* outer job accounts for both processes.
     std::process::exit(83);
 }
 
@@ -256,10 +314,22 @@ mod tests {
         while w.job.root_exit().unwrap().is_none(){
             assert!(start.elapsed()<Duration::from_secs(5));std::thread::sleep(POLL);
         }
-        assert_eq!(w.job.root_exit().unwrap(),Some(83));
-        while w.job.active().unwrap()!=1 {
-            assert!(start.elapsed()<Duration::from_secs(5));std::thread::sleep(POLL);
+        let root_code=w.job.root_exit().unwrap();
+        let mut last=None;
+        loop {
+            let accounting=w.job.accounting().unwrap();
+            let counts=(accounting.total,accounting.active,accounting.terminated);
+            if last!=Some(counts) {
+                println!("NATIVE_WORKER_TREE_DIAGNOSTIC root={root_code:?} total={} active={} terminated={}",counts.0,counts.1,counts.2);
+                last=Some(counts);
+            }
+            assert_eq!(root_code,Some(83),"root fixture: 84 create, 85 membership, 86 early exit, 87 readiness timeout");
+            if counts==(2,1,1) {break;}
+            assert!(start.elapsed()<Duration::from_secs(5),"unexpected job accounting: {counts:?}");
+            std::thread::sleep(POLL);
         }
+        assert!(fs::read_to_string(ready_path()).unwrap().parse::<u32>().is_ok_and(|pid|pid!=0));
+        println!("NATIVE_WORKER_TREE_READY_VERIFIED");
         assert!(matches!(c.activate("two",Some(&one),&b,true),Err(StoreError::Guard("ACTIVATION_BUSY"))));
         assert_eq!(w.cancel().unwrap(),Outcome::Cancelled);
         assert_eq!(w.job.active().unwrap(),0);

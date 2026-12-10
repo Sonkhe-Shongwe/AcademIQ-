@@ -233,3 +233,7 @@ Added fixed supplementary P0 native milestone reporting: 6/9 implemented, 5/9 ve
 ## 2026-12-10 | EV-0078 owner resumption and native worker lifecycle
 
 First synthetic Job Object worker source, durable unsettled marker, six target tests and guarded offline runner prepared. Native execution pending; historical 100/100 unchanged, no milestone or acceptance credit. ADR-026 scope unchanged.
+
+## 2026-12-10 | EV-0079 worker tree partial result
+
+105/106 target tests passed, 14/14 source hashes; one descendant observation failure retained. Test-only readiness/membership/accounting correction and guarded offline runner prepared, not executed. No milestone or acceptance change.

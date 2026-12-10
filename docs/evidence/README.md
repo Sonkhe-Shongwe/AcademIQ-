@@ -82,6 +82,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0076 | [Sealed selection pass and writable activation preparation](2026-12-10-EV-0076-selection-pass-activation.md) | 90/90; 12/12 source hashes; ten activation tests unexecuted; M07 partial |
 | EV-0077 | [Activation pass and P-series closure roadmap audit](2026-12-10-EV-0077-phase-closure-roadmap.md) | 100/100; 13/13 source hashes; fixed milestone catalogue; no new execution/acceptance; paused |
 | EV-0078 | [Native worker lifecycle first batch](2026-12-10-EV-0078-native-worker-lifecycle-prepared.md) | Owner resumed; six tests prepared, no target run or acceptance credit |
+| EV-0079 | [Worker tree partial pass and correction](2026-12-10-EV-0079-worker-tree-partial-pass.md) | 105/106, 14/14 source hashes, descendant failure; first causal fixture correction unexecuted |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
