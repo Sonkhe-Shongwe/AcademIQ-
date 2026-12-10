@@ -4,6 +4,7 @@ const {DatabaseSync}=require('node:sqlite');
 const {createHash}=require('node:crypto');
 const fs=require('node:fs');
 const path=require('node:path');
+const {assertPrivateDatabase,assertSchema}=require('./storage_guards.cjs');
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const id=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(s);
 const integer=n=>Number.isSafeInteger(n)&&n>=1&&n<=2147483647;
@@ -22,19 +23,20 @@ function check(db){if(db.prepare('PRAGMA integrity_check').get().integrity_check
 function ledger(db,v){const rows=db.prepare('SELECT version,checksum FROM schema_migration ORDER BY version').all();if(rows.length!==v||rows.some((r,i)=>r.version!==i+1||r.checksum!==hash(migrations[i])))fail('MIGRATION_LEDGER');}
 function migrate(db,file){
  const start=version(db);if(start<0||start>migrations.length)fail('UNKNOWN_SCHEMA');
- check(db);if(start)ledger(db,start);else if(db.prepare("SELECT name FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%'").all().length)fail('UNKNOWN_SCHEMA');
+ check(db);if(start){ledger(db,start);assertSchema(db,migrations,start);}else if(db.prepare("SELECT name FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%'").all().length)fail('UNKNOWN_SCHEMA');
  if(start>0&&start<migrations.length){
   const dir=fs.mkdtempSync(path.join(path.dirname(file),'.migration-'));const backup=path.join(dir,'snapshot.sqlite');
-  db.prepare('VACUUM INTO ?').run(backup);const b=new DatabaseSync(backup,{readOnly:true});try{check(b);if(version(b)!==start)fail('BACKUP_VERSION');ledger(b,start);}finally{b.close();}
+  db.prepare('VACUUM INTO ?').run(backup);fs.chmodSync(backup,0o600);assertPrivateDatabase(backup);const b=new DatabaseSync(backup,{readOnly:true});try{check(b);if(version(b)!==start)fail('BACKUP_VERSION');ledger(b,start);assertSchema(b,migrations,start);}finally{b.close();}
  }
  for(let i=start;i<migrations.length;i++){
-  db.exec('BEGIN IMMEDIATE');try{if(version(db)!==i)fail('MIGRATION_CONFLICT');db.exec(migrations[i]);db.prepare('INSERT INTO schema_migration VALUES(?,?,?)').run(i+1,hash(migrations[i]),Date.now());db.exec('PRAGMA user_version='+String(i+1));check(db);ledger(db,i+1);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}
+  db.exec('BEGIN IMMEDIATE');try{if(version(db)!==i)fail('MIGRATION_CONFLICT');db.exec(migrations[i]);db.prepare('INSERT INTO schema_migration VALUES(?,?,?)').run(i+1,hash(migrations[i]),Date.now());db.exec('PRAGMA user_version='+String(i+1));check(db);ledger(db,i+1);assertSchema(db,migrations,i+1);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}
  }
 }
 function boundedJson(v){if(!v||typeof v!=='object'||Array.isArray(v))fail('INVALID_RESULT');const s=JSON.stringify(v);if(typeof s!=='string'||Buffer.byteLength(s)>65536)fail('RESULT_LIMIT');return s;}
 function openStore(file){
- if(typeof file!=='string'||!path.isAbsolute(file))fail('TRUSTED_PATH_REQUIRED');
- if(fs.existsSync(file)){if(!fs.lstatSync(file).isFile())fail('TRUSTED_PATH_REQUIRED');}else fs.closeSync(fs.openSync(file,'wx',0o600));
+ assertPrivateDatabase(file);
+ if(!fs.existsSync(file))fs.closeSync(fs.openSync(file,'wx',0o600));
+ assertPrivateDatabase(file);
  const db=new DatabaseSync(file);let busy=false,closed=false;
  try{db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=1000;');migrate(db,file);db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;');}catch(e){db.close();throw e;}
  const available=()=>{if(closed||busy)fail('STORE_UNAVAILABLE');};

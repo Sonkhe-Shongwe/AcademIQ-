@@ -721,6 +721,17 @@
       "scope": "P0 five-table portable SQLite adapter, selected migration/rollback/restart and existing-runtime rights preflight only; no full case closure",
       "passed": 26,
       "failed": 0
+    },
+    {
+      "ref": "docs/evidence/2026-12-10-A6-P0-storage-guards.md",
+      "caseIds": [
+        "TG05-E01",
+        "TG05-E02",
+        "TG05-E05"
+      ],
+      "scope": "Schema drift, POSIX metadata/path guards, verified private v1 backup and competing writer; no full case closure",
+      "passed": 20,
+      "failed": 0
     }
   ],
   "ownerDisposition": {

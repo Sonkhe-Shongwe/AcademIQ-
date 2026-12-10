@@ -153,3 +153,7 @@ Reviewed 93 Markdown and 18 JSON files at pinned parent; 435 relative link occur
 ## 2026-12-10 | EV-0039 P0 portable SQLite persistence
 
 Five P0 tables, checksum-ledger migrations, pre-upgrade snapshot, atomic scoped receipt/event, restart and rollback. 26/26 new source assertions and 51/51 original regression after harness correction; 77/77 distinct source assertion instances, no full acceptance or technical gate credit. Experimental existing Node built-in SQLite, no final runtime commitment or additional cost. [Receipt](docs/evidence/2026-12-10-A6-P0-sqlite-store.md).
+
+## 2026-12-10 | EV-0040 P0 storage hardening
+
+Migration-derived schema validation, private POSIX directory and SQLite file/sidecar checks, private verified backup and competing-writer safety. 20/20 new assertions, 26/26 SQLite regression; 97 distinct verified P0 source assertions overall, no full acceptance credit. [Evidence](docs/evidence/2026-12-10-A6-P0-storage-guards.md).

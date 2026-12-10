@@ -503,6 +503,26 @@
       "path": "docs/evidence/2026-12-10-A6-P0-sqlite-store.md",
       "purpose": "P0 durable SQLite source evidence, dependency preflight and limitations",
       "status": "verified"
+    },
+    {
+      "path": "src/portable/core/storage_guards.cjs",
+      "purpose": "Portable schema and private POSIX database path guards",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/storage_guards.test.cjs",
+      "purpose": "20 executed portable storage guard assertions",
+      "status": "tested"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0040-storage-guards-results.json",
+      "purpose": "EV-0040 result transcript and tested source hashes",
+      "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-A6-P0-storage-guards.md",
+      "purpose": "P0 schema and storage hardening evidence and residual limits",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -511,7 +531,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "Current: A4 adopted 120/120 source and owner-reported 44/44 browser (EV-0026/27); A5 adopted 4/4 drafts, 70/70 structural checks (EV-0027..30,37); 194/194 isolated feasibility assertions (EV-0031..36); P0 source 51/51, identical published rerun (EV-0037). EV-0038 documentation audit reconciles authority, navigation and evidence; no additional source or acceptance credit. Native validator execution pending; connector equivalent checks only. Historical detail in docs/evidence/README.md and preserved receipts. EV-0039: 26/26 new portable SQLite assertions, 51/51 original boundary regression after harness correction; 77/77 source assertion instances, full acceptance unchanged.",
+    "evidenceSummary": "Current: A4 adopted 120/120 source and owner-reported 44/44 browser (EV-0026/27); A5 adopted 4/4 drafts, 70/70 structural checks (EV-0027..30,37); 194/194 isolated feasibility assertions (EV-0031..36); P0 source 51/51, identical published rerun (EV-0037). EV-0038 documentation audit reconciles authority, navigation and evidence; no additional source or acceptance credit. Native validator execution pending; connector equivalent checks only. Historical detail in docs/evidence/README.md and preserved receipts. EV-0039: 26/26 new portable SQLite assertions, 51/51 original boundary regression after harness correction; 77/77 source assertion instances, full acceptance unchanged. EV-0040: 20/20 new portable storage guards; 26/26 SQLite regression. 97 distinct verified P0 source assertions; full gates unchanged.",
     "unexecutedChecks": [
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
@@ -587,7 +607,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "25fb453ed2942b68a0347d26b39d333a5944ce0b",
+      "remoteHeadSha": "e0362785190e6f1d999ed800cf967af1de7e6145",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -596,7 +616,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "A6 P0: harden portable SQLite schema/version and private custody boundaries, exercise full boundary-to-store integration with closed response DTOs and scoped file-custody/recovery tests; use actual adopted contracts, retain applicable TG05/TG08 prerequisites and native/A7/release holds. No routine owner action.",
+  "nextAuthorizedAction": "A6 P0: implement closed success response DTO validation and actual adopted request-boundary-to-SQLite integration tests, then durable private file custody/recovery and verified backup manifests. Preserve existing schema and rights prerequisites, native/A7/release holds; no routine owner action.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -729,6 +749,10 @@
     {
       "path": "docs/evidence/2026-12-10-A6-P0-sqlite-store.md",
       "role": "EV-0039 portable real SQLite source verification; 26 new assertions, 51 original regression; no gate closure"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-A6-P0-storage-guards.md",
+      "role": "EV-0040 20/20 storage guard source assertions; 26/26 SQLite regression; no full acceptance"
     }
   ],
   "existingGovernance": {
@@ -759,6 +783,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "6168e96ef2f2351d08d8524a74426dbad7ae8b39bdf4f64363885afd4152c3ae"
+    "canonicalSha256": "2022973a3d5c3bb1e9733afb3d737492217b20ffa0eabc993d38dee42ef0e049"
   }
 }

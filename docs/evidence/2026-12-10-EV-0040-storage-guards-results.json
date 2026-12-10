@@ -1,0 +1,108 @@
+{
+  "evidence": "EV-0040",
+  "expectedParent": "e0362785190e6f1d999ed800cf967af1de7e6145",
+  "runtime": "v22.16.0",
+  "sqlite": "3.49.1",
+  "platform": "linux",
+  "command": "node tests/portable/storage_guards.test.cjs",
+  "sourceHashes": {
+    "sqlite_store": "84cddcb6af2936b9b153d5df102f950f47f672f266b697a10615ad594dc1477d",
+    "storage_guards": "089cc2e94025c1d7e7e605676f8d0aea800d85ef79a66af119eae049aa80efb6",
+    "tests": "7fd254f24f2266ef4c2d41668e7937576c68a447512f2710a3838caa42089e83"
+  },
+  "results": [
+    {
+      "name": "valid private directory opens and restarts",
+      "passed": true
+    },
+    {
+      "name": "relative database path refused",
+      "passed": true
+    },
+    {
+      "name": "noncanonical path refused",
+      "passed": true
+    },
+    {
+      "name": "public directory rejected before file creation",
+      "passed": true
+    },
+    {
+      "name": "symlinked directory rejected",
+      "passed": true
+    },
+    {
+      "name": "symlink ancestor rejected even when immediate directory private",
+      "passed": true
+    },
+    {
+      "name": "database symlink refused without touching target",
+      "passed": true
+    },
+    {
+      "name": "dangling database symlink refused without creating target",
+      "passed": true
+    },
+    {
+      "name": "hard-linked database refused",
+      "passed": true
+    },
+    {
+      "name": "group-writable database refused",
+      "passed": true
+    },
+    {
+      "name": "dangling WAL symlink refused before database creation",
+      "passed": true
+    },
+    {
+      "name": "SHM symlink refused",
+      "passed": true
+    },
+    {
+      "name": "rollback journal symlink refused",
+      "passed": true
+    },
+    {
+      "name": "added column rejected despite unchanged migration ledger",
+      "passed": true
+    },
+    {
+      "name": "missing index rejected despite valid ledger",
+      "passed": true
+    },
+    {
+      "name": "unexpected trigger rejected",
+      "passed": true
+    },
+    {
+      "name": "unexpected table rejected",
+      "passed": true
+    },
+    {
+      "name": "drifted v1 fails before migration or backup",
+      "passed": true
+    },
+    {
+      "name": "valid v1 migration preserves private backup and records",
+      "passed": true
+    },
+    {
+      "name": "competing writer blocks migration without partial upgrade; retry after release succeeds",
+      "passed": true
+    }
+  ],
+  "passed": 20,
+  "failed": 0,
+  "regression": {
+    "command": "node tests/portable/sqlite_store.test.cjs",
+    "passed": 26,
+    "failed": 0,
+    "scope": "Exact unchanged test file; prior isolated reconstructed dispatcher function, not full request boundary; conflicting-index case now rejected at preflight instead of reaching migration DDL."
+  },
+  "priorBoundary": {
+    "passed": 51,
+    "failed": 0,
+    "scope": "EV-0039 verified exact unchanged boundary, not rerun this batch."
+  }
+}
