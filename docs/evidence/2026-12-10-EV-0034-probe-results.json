@@ -1,0 +1,640 @@
+{
+  "environment": "Connector ECMAScript isolate, no PDF parser or Node command executed in this batch",
+  "sourceSha256": "1159b0e70bff48f9a7c40e11de97928646aa5badde528c90edcfcf3158f7a66d",
+  "corpusSha256": "846489b5066bd7507eaacbe72fd0a0f0147e39d8e7a2870889a280365ba20898",
+  "metrics": {
+    "due": {
+      "tp": 13,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "weight": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "objective": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "all": {
+      "tp": 27,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    }
+  },
+  "results": [
+    {
+      "name": "exact fixture D01 r1",
+      "passed": true
+    },
+    {
+      "name": "exact fixture D02 r1",
+      "passed": true
+    },
+    {
+      "name": "exact fixture D03 r1",
+      "passed": true
+    },
+    {
+      "name": "exact fixture D04 r1",
+      "passed": true
+    },
+    {
+      "name": "exact fixture D05 r1",
+      "passed": true
+    },
+    {
+      "name": "exact fixture D06 r1",
+      "passed": true
+    },
+    {
+      "name": "exact fixture D07 r1",
+      "passed": true
+    },
+    {
+      "name": "exact fixture D07 r2",
+      "passed": true
+    },
+    {
+      "name": "exact fixture D08 r1",
+      "passed": true
+    },
+    {
+      "name": "exact fixture D09 r1",
+      "passed": true
+    },
+    {
+      "name": "exact fixture D10 r1",
+      "passed": true
+    },
+    {
+      "name": "exact fixture D11 r1",
+      "passed": true
+    },
+    {
+      "name": "exact fixture D12 r1",
+      "passed": true
+    },
+    {
+      "name": "exact fixture D13 r1",
+      "passed": true
+    },
+    {
+      "name": "no duplicate candidate identities",
+      "passed": true
+    },
+    {
+      "name": "all candidates unconfirmed",
+      "passed": true
+    },
+    {
+      "name": "all anchors in exact document revision",
+      "passed": true
+    },
+    {
+      "name": "printed page label distinct from index",
+      "passed": true
+    },
+    {
+      "name": "missing weight flagged without invented zero",
+      "passed": true
+    },
+    {
+      "name": "explicit zero weight retained",
+      "passed": true
+    },
+    {
+      "name": "same revision conflict flagged",
+      "passed": true
+    },
+    {
+      "name": "image marker explicitly unsupported",
+      "passed": true
+    },
+    {
+      "name": "misleading example not extracted",
+      "passed": true
+    },
+    {
+      "name": "unresolved local time has no instant",
+      "passed": true
+    },
+    {
+      "name": "invalid calendar date rejected",
+      "passed": true
+    },
+    {
+      "name": "ambiguous slash date unresolved",
+      "passed": true
+    },
+    {
+      "name": "revision change visible without replacing old",
+      "passed": true
+    },
+    {
+      "name": "wrong module authorization denied",
+      "passed": true
+    },
+    {
+      "name": "malformed page shape refused",
+      "passed": true
+    },
+    {
+      "name": "oversized page count refused",
+      "passed": true
+    },
+    {
+      "name": "oversized line refused",
+      "passed": true
+    },
+    {
+      "name": "toy extraction and failure leave confirmed snapshot unchanged",
+      "passed": true
+    }
+  ],
+  "output": [
+    {
+      "id": "D01",
+      "rev": 1,
+      "module": "M1",
+      "status": "REVIEW_REQUIRED",
+      "records": [
+        {
+          "source": "D01",
+          "rev": 1,
+          "module": "M1",
+          "entity": "A1",
+          "field": "due",
+          "status": "DATE_ONLY",
+          "value": "2027-02-01",
+          "page": 0,
+          "line": 1,
+          "confirmed": false
+        },
+        {
+          "source": "D01",
+          "rev": 1,
+          "module": "M1",
+          "entity": "A1",
+          "field": "weight",
+          "status": "KNOWN",
+          "value": 2500,
+          "page": 0,
+          "line": 1,
+          "confirmed": false
+        },
+        {
+          "source": "D01",
+          "rev": 1,
+          "module": "M1",
+          "entity": "O1",
+          "field": "objective",
+          "status": "KNOWN",
+          "value": "Explain data integrity.",
+          "page": 0,
+          "line": 2,
+          "confirmed": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "D02",
+      "rev": 1,
+      "module": "M1",
+      "status": "REVIEW_REQUIRED",
+      "records": [
+        {
+          "source": "D02",
+          "rev": 1,
+          "module": "M1",
+          "entity": "A2",
+          "field": "due",
+          "status": "UNKNOWN",
+          "value": null,
+          "page": 0,
+          "line": 1,
+          "confirmed": false
+        },
+        {
+          "source": "D02",
+          "rev": 1,
+          "module": "M1",
+          "entity": "A2",
+          "field": "weight",
+          "status": "KNOWN",
+          "value": 1000,
+          "page": 0,
+          "line": 2,
+          "confirmed": false
+        },
+        {
+          "source": "D02",
+          "rev": 1,
+          "module": "M1",
+          "entity": "O2",
+          "field": "objective",
+          "status": "KNOWN",
+          "value": "Compare relational models.",
+          "page": 1,
+          "line": 0,
+          "confirmed": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "D03",
+      "rev": 1,
+      "module": "M2",
+      "status": "REVIEW_REQUIRED",
+      "records": [
+        {
+          "source": "D03",
+          "rev": 1,
+          "module": "M2",
+          "entity": "B1",
+          "field": "due",
+          "status": "DATE_ONLY",
+          "value": "2027-04-20",
+          "page": 0,
+          "line": 0,
+          "confirmed": false
+        },
+        {
+          "source": "D03",
+          "rev": 1,
+          "module": "M2",
+          "entity": "B1",
+          "field": "weight",
+          "status": "UNKNOWN",
+          "value": null,
+          "page": 0,
+          "line": 1,
+          "confirmed": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "D04",
+      "rev": 1,
+      "module": "M2",
+      "status": "REVIEW_REQUIRED",
+      "records": [
+        {
+          "source": "D04",
+          "rev": 1,
+          "module": "M2",
+          "entity": "B2",
+          "field": "due",
+          "status": "AMBIGUOUS",
+          "value": null,
+          "page": 0,
+          "line": 1,
+          "confirmed": false
+        },
+        {
+          "source": "D04",
+          "rev": 1,
+          "module": "M2",
+          "entity": "B2",
+          "field": "weight",
+          "status": "INVALID",
+          "value": null,
+          "page": 0,
+          "line": 2,
+          "confirmed": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "D05",
+      "rev": 1,
+      "module": "M3",
+      "status": "REVIEW_REQUIRED",
+      "records": [
+        {
+          "source": "D05",
+          "rev": 1,
+          "module": "M3",
+          "entity": "C1",
+          "field": "due",
+          "status": "INVALID",
+          "value": null,
+          "page": 0,
+          "line": 1,
+          "confirmed": false
+        },
+        {
+          "source": "D05",
+          "rev": 1,
+          "module": "M3",
+          "entity": "C1",
+          "field": "weight",
+          "status": "KNOWN",
+          "value": 1250,
+          "page": 0,
+          "line": 2,
+          "confirmed": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "D06",
+      "rev": 1,
+      "module": "M3",
+      "status": "REVIEW_REQUIRED",
+      "records": [
+        {
+          "source": "D06",
+          "rev": 1,
+          "module": "M3",
+          "entity": "C2",
+          "field": "due",
+          "status": "INSTANT",
+          "value": "2027-06-01T07:00:00.000Z",
+          "page": 0,
+          "line": 0,
+          "confirmed": false
+        },
+        {
+          "source": "D06",
+          "rev": 1,
+          "module": "M3",
+          "entity": "C2",
+          "field": "weight",
+          "status": "KNOWN",
+          "value": 4000,
+          "page": 0,
+          "line": 0,
+          "confirmed": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "D07",
+      "rev": 1,
+      "module": "M4",
+      "status": "REVIEW_REQUIRED",
+      "records": [
+        {
+          "source": "D07",
+          "rev": 1,
+          "module": "M4",
+          "entity": "E1",
+          "field": "due",
+          "status": "DATE_ONLY",
+          "value": "2027-03-15",
+          "page": 0,
+          "line": 1,
+          "confirmed": false
+        },
+        {
+          "source": "D07",
+          "rev": 1,
+          "module": "M4",
+          "entity": "E1",
+          "field": "weight",
+          "status": "KNOWN",
+          "value": 2000,
+          "page": 0,
+          "line": 2,
+          "confirmed": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "D07",
+      "rev": 2,
+      "module": "M4",
+      "status": "REVIEW_REQUIRED",
+      "records": [
+        {
+          "source": "D07",
+          "rev": 2,
+          "module": "M4",
+          "entity": "E1",
+          "field": "due",
+          "status": "DATE_ONLY",
+          "value": "2027-03-22",
+          "page": 0,
+          "line": 1,
+          "confirmed": false
+        },
+        {
+          "source": "D07",
+          "rev": 2,
+          "module": "M4",
+          "entity": "E1",
+          "field": "weight",
+          "status": "KNOWN",
+          "value": 2000,
+          "page": 0,
+          "line": 2,
+          "confirmed": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "D08",
+      "rev": 1,
+      "module": "M5",
+      "status": "REVIEW_REQUIRED",
+      "records": [
+        {
+          "source": "D08",
+          "rev": 1,
+          "module": "M5",
+          "entity": "F1",
+          "field": "due",
+          "status": "DATE_ONLY",
+          "value": "2027-07-01",
+          "page": 0,
+          "line": 1,
+          "confirmed": false
+        },
+        {
+          "source": "D08",
+          "rev": 1,
+          "module": "M5",
+          "entity": "F1",
+          "field": "due",
+          "status": "DATE_ONLY",
+          "value": "2027-07-02",
+          "page": 0,
+          "line": 2,
+          "confirmed": false
+        }
+      ],
+      "flags": [
+        {
+          "kind": "CONFLICT",
+          "entity": "F1",
+          "field": "due"
+        },
+        {
+          "kind": "MISSING",
+          "entity": "F1",
+          "field": "weight"
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "rev": 1,
+      "module": "M6",
+      "status": "REVIEW_REQUIRED",
+      "records": [
+        {
+          "source": "D09",
+          "rev": 1,
+          "module": "M6",
+          "entity": "O3",
+          "field": "objective",
+          "status": "KNOWN",
+          "value": "Explain why examples are not authoritative.",
+          "page": 0,
+          "line": 1,
+          "confirmed": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "D10",
+      "rev": 1,
+      "module": "M7",
+      "status": "REVIEW_REQUIRED",
+      "records": [
+        {
+          "source": "D10",
+          "rev": 1,
+          "module": "M7",
+          "entity": "G1",
+          "field": "due",
+          "status": "LOCAL_UNRESOLVED",
+          "value": null,
+          "page": 0,
+          "line": 1,
+          "confirmed": false
+        },
+        {
+          "source": "D10",
+          "rev": 1,
+          "module": "M7",
+          "entity": "G1",
+          "field": "weight",
+          "status": "KNOWN",
+          "value": 0,
+          "page": 0,
+          "line": 2,
+          "confirmed": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "D11",
+      "rev": 1,
+      "module": "M7",
+      "status": "REVIEW_REQUIRED",
+      "records": [
+        {
+          "source": "D11",
+          "rev": 1,
+          "module": "M7",
+          "entity": "H1",
+          "field": "due",
+          "status": "DATE_ONLY",
+          "value": "2027-11-01",
+          "page": 0,
+          "line": 1,
+          "confirmed": false
+        }
+      ],
+      "flags": [
+        {
+          "kind": "MISSING",
+          "entity": "H1",
+          "field": "weight"
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "rev": 1,
+      "module": "M8",
+      "status": "REVIEW_REQUIRED",
+      "records": [],
+      "flags": [
+        {
+          "kind": "UNSUPPORTED_IMAGE_MARKER",
+          "page": 0
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "rev": 1,
+      "module": "M8",
+      "status": "REVIEW_REQUIRED",
+      "records": [
+        {
+          "source": "D13",
+          "rev": 1,
+          "module": "M8",
+          "entity": "J1",
+          "field": "due",
+          "status": "DATE_ONLY",
+          "value": "2027-12-01",
+          "page": 0,
+          "line": 1,
+          "confirmed": false
+        },
+        {
+          "source": "D13",
+          "rev": 1,
+          "module": "M8",
+          "entity": "J1",
+          "field": "weight",
+          "status": "KNOWN",
+          "value": 500,
+          "page": 0,
+          "line": 2,
+          "confirmed": false
+        },
+        {
+          "source": "D13",
+          "rev": 1,
+          "module": "M8",
+          "entity": "O4",
+          "field": "objective",
+          "status": "KNOWN",
+          "value": "Distinguish evidence from interpretation.",
+          "page": 1,
+          "line": 0,
+          "confirmed": false
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "passed": 32,
+  "failed": 0
+}

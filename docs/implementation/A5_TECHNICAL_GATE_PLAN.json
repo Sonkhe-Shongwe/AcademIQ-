@@ -671,6 +671,18 @@
       "scope": "Isolated integer-minute scheduler and separately written candidate validator; task-iteration limit and in-memory apply model, no target runtime or full case completion",
       "passed": 47,
       "failed": 0
+    },
+    {
+      "ref": "docs/evidence/2026-12-10-A2-A5-extraction-corpus.md",
+      "caseIds": [
+        "TG03-E01",
+        "TG03-E02",
+        "TG03-E03",
+        "TG03-E04"
+      ],
+      "scope": "Same-author frozen page-text corpus and toy extraction guards; no actual PDF parser, blind holdout, worker or target evidence in this batch",
+      "passed": 32,
+      "failed": 0
     }
   ],
   "ownerDisposition": {

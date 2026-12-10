@@ -127,3 +127,7 @@ Materialized all 40 proposed tables, matched 67 FK definitions and ran selected 
 ## 2026-12-10 | Scheduling validator feasibility
 
 Isolated bounded allocator, separately written interval/accounting validator and in-memory preview/apply model. 47/47 assertions passed. No full gate closure or production implementation. EV-0033.
+
+## 2026-12-10 | Synthetic page-text extraction
+
+14 revision fixtures and 27 gold candidates; 32/32 assertions. Actual PDF/table worker and target evidence pending. EV-0034; no full gate closure.

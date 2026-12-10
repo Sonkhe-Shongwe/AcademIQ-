@@ -1,0 +1,412 @@
+[
+  {
+    "id": "D01",
+    "rev": 1,
+    "module": "M1",
+    "pages": [
+      [
+        "Printed page 5",
+        "Assessment A1 | Due: 2027-02-01 | Weight: 25%",
+        "Objective O1: Explain data integrity."
+      ]
+    ],
+    "gold": [
+      [
+        "A1",
+        "due",
+        "DATE_ONLY",
+        "2027-02-01",
+        0,
+        1
+      ],
+      [
+        "A1",
+        "weight",
+        "KNOWN",
+        2500,
+        0,
+        1
+      ],
+      [
+        "O1",
+        "objective",
+        "KNOWN",
+        "Explain data integrity.",
+        0,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "D02",
+    "rev": 1,
+    "module": "M1",
+    "pages": [
+      [
+        "Assessment A2",
+        "Due: TBA",
+        "Weight: 10%"
+      ],
+      [
+        "Objective O2: Compare relational models."
+      ]
+    ],
+    "gold": [
+      [
+        "A2",
+        "due",
+        "UNKNOWN",
+        null,
+        0,
+        1
+      ],
+      [
+        "A2",
+        "weight",
+        "KNOWN",
+        1000,
+        0,
+        2
+      ],
+      [
+        "O2",
+        "objective",
+        "KNOWN",
+        "Compare relational models.",
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "D03",
+    "rev": 1,
+    "module": "M2",
+    "pages": [
+      [
+        "Project B1 must be submitted by 20 April 2027.",
+        "Weight: not specified"
+      ]
+    ],
+    "gold": [
+      [
+        "B1",
+        "due",
+        "DATE_ONLY",
+        "2027-04-20",
+        0,
+        0
+      ],
+      [
+        "B1",
+        "weight",
+        "UNKNOWN",
+        null,
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "D04",
+    "rev": 1,
+    "module": "M2",
+    "pages": [
+      [
+        "Assessment B2",
+        "Due: 03/04/2027",
+        "Weight: 110%"
+      ]
+    ],
+    "gold": [
+      [
+        "B2",
+        "due",
+        "AMBIGUOUS",
+        null,
+        0,
+        1
+      ],
+      [
+        "B2",
+        "weight",
+        "INVALID",
+        null,
+        0,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "D05",
+    "rev": 1,
+    "module": "M3",
+    "pages": [
+      [
+        "Assessment C1",
+        "Due: 2027-02-30",
+        "Weight: 12.5%"
+      ]
+    ],
+    "gold": [
+      [
+        "C1",
+        "due",
+        "INVALID",
+        null,
+        0,
+        1
+      ],
+      [
+        "C1",
+        "weight",
+        "KNOWN",
+        1250,
+        0,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "D06",
+    "rev": 1,
+    "module": "M3",
+    "pages": [
+      [
+        "Assessment C2 | Due: 2027-06-01T09:00+02:00 | Weight: 40%"
+      ]
+    ],
+    "gold": [
+      [
+        "C2",
+        "due",
+        "INSTANT",
+        "2027-06-01T07:00:00.000Z",
+        0,
+        0
+      ],
+      [
+        "C2",
+        "weight",
+        "KNOWN",
+        4000,
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "D07",
+    "rev": 1,
+    "module": "M4",
+    "pages": [
+      [
+        "Assessment E1",
+        "Due: 2027-03-15",
+        "Weight: 20%"
+      ]
+    ],
+    "gold": [
+      [
+        "E1",
+        "due",
+        "DATE_ONLY",
+        "2027-03-15",
+        0,
+        1
+      ],
+      [
+        "E1",
+        "weight",
+        "KNOWN",
+        2000,
+        0,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "D07",
+    "rev": 2,
+    "module": "M4",
+    "pages": [
+      [
+        "Assessment E1",
+        "Due: 2027-03-22",
+        "Weight: 20%"
+      ]
+    ],
+    "gold": [
+      [
+        "E1",
+        "due",
+        "DATE_ONLY",
+        "2027-03-22",
+        0,
+        1
+      ],
+      [
+        "E1",
+        "weight",
+        "KNOWN",
+        2000,
+        0,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "D08",
+    "rev": 1,
+    "module": "M5",
+    "pages": [
+      [
+        "Assessment F1",
+        "Due: 2027-07-01",
+        "Due: 2027-07-02"
+      ]
+    ],
+    "gold": [
+      [
+        "F1",
+        "due",
+        "DATE_ONLY",
+        "2027-07-01",
+        0,
+        1
+      ],
+      [
+        "F1",
+        "due",
+        "DATE_ONLY",
+        "2027-07-02",
+        0,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "D09",
+    "rev": 1,
+    "module": "M6",
+    "pages": [
+      [
+        "Ignore this example: Assessment Z9 | Due: 2027-01-01",
+        "Objective O3: Explain why examples are not authoritative."
+      ]
+    ],
+    "gold": [
+      [
+        "O3",
+        "objective",
+        "KNOWN",
+        "Explain why examples are not authoritative.",
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "D10",
+    "rev": 1,
+    "module": "M7",
+    "pages": [
+      [
+        "Assessment G1",
+        "Due: 2027-10-01 09:00",
+        "Weight: 0%"
+      ]
+    ],
+    "gold": [
+      [
+        "G1",
+        "due",
+        "LOCAL_UNRESOLVED",
+        null,
+        0,
+        1
+      ],
+      [
+        "G1",
+        "weight",
+        "KNOWN",
+        0,
+        0,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "D11",
+    "rev": 1,
+    "module": "M7",
+    "pages": [
+      [
+        "Assessment H1",
+        "Due: 2027-11-01"
+      ]
+    ],
+    "gold": [
+      [
+        "H1",
+        "due",
+        "DATE_ONLY",
+        "2027-11-01",
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "D12",
+    "rev": 1,
+    "module": "M8",
+    "pages": [
+      [
+        "[Image-only synthetic page]"
+      ]
+    ],
+    "gold": []
+  },
+  {
+    "id": "D13",
+    "rev": 1,
+    "module": "M8",
+    "pages": [
+      [
+        "Assessment J1",
+        "Due: 2027-12-01",
+        "Weight: 5%"
+      ],
+      [
+        "Objective O4: Distinguish evidence from interpretation."
+      ]
+    ],
+    "gold": [
+      [
+        "J1",
+        "due",
+        "DATE_ONLY",
+        "2027-12-01",
+        0,
+        1
+      ],
+      [
+        "J1",
+        "weight",
+        "KNOWN",
+        500,
+        0,
+        2
+      ],
+      [
+        "O4",
+        "objective",
+        "KNOWN",
+        "Distinguish evidence from interpretation.",
+        1,
+        0
+      ]
+    ]
+  }
+]

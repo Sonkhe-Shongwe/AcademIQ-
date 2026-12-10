@@ -162,3 +162,8 @@
 - [EV-0033 scheduling validation](evidence/2026-12-10-A2-A5-schedule-validation.md)
 - [EV-0033 actual results](evidence/2026-12-10-EV-0033-probe-results.json)
 - [EV-0033 exact probe source](../research/probes/ev0033_schedule_probe.cjs)
+
+- [EV-0034 synthetic extraction corpus](evidence/2026-12-10-A2-A5-extraction-corpus.md)
+- [EV-0034 actual results](evidence/2026-12-10-EV-0034-probe-results.json)
+- [EV-0034 fixed gold corpus](../research/probes/ev0034_gold_corpus.json)
+- [EV-0034 exact probe](../research/probes/ev0034_extraction_probe.cjs)
