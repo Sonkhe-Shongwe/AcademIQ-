@@ -187,6 +187,130 @@ impl<'a> ActiveController<'a> {
     }
 }
 
+// Narrow trusted desktop synthetic facade. Host supplies the fixed, generated
+// fixture path; renderer never supplies paths, SQL, epoch, process or arguments.
+pub fn desktop_worker_entry()->Option<i32>{
+    let mut args=std::env::args_os();
+    args.next();
+    match (args.next(),args.next()){
+        (None,None)=>None,
+        (Some(a),None) if a==std::ffi::OsStr::new("--academiq-p0-worker")=>Some(native_worker::desktop_payload(false)),
+        (Some(a),None) if a==std::ffi::OsStr::new("--academiq-p0-worker-leaf")=>Some(native_worker::desktop_payload(true)),
+        _=>Some(64),
+    }
+}
+pub fn desktop_elevated()->StoreResult<bool>{
+    let mut raw:Ptr=null_mut();
+    if unsafe{OpenProcessToken(GetCurrentProcess(),8,&mut raw)}==0||raw.is_null(){
+        return guard("DESKTOP_TOKEN_QUERY");
+    }
+    let token=unsafe{OwnedHandle::from_raw_handle(raw)};
+    let (mut value,mut returned)=(0u32,0u32);
+    if unsafe{GetTokenInformation(token.as_raw_handle(),20,(&mut value as *mut u32).cast(),4,&mut returned)}==0||returned!=4||value>1{
+        return guard("DESKTOP_TOKEN_QUERY");
+    }
+    Ok(value==1)
+}
+fn desktop_root(fixture:&Path)->StoreResult<PrivateRoot>{
+    let path=fixture.join("private");
+    let fresh=!io(path.try_exists())?;
+    if !fresh{return PrivateRoot::open(&path);}
+    // Exclusive creation, never repair/overwrite a partially initialized root.
+    let outer={let _scope=OwnerScope::enter()?;PrivateRoot::create_new(&path)?};
+    let mut source=PrivateStore::create_new(&outer.path.join("source"),0)?;
+    let (backups,gens)={
+        let _scope=OwnerScope::enter()?;
+        (PrivateRoot::create_new(&outer.path.join("backups"))?,PrivateRoot::create_new(&outer.path.join("generations"))?)
+    };
+    source.rename("first",1,"First snapshot",1)?;
+    {
+        let mut custody=FileCustody::open(&mut source,true)?;
+        let bytes=b"AcademIQ synthetic desktop blob";
+        custody.prepare("desktop-blob",bytes,&hash(bytes))?;
+        if custody.reconcile("desktop-blob")?.state!="RECONCILED"{return guard("DESKTOP_CUSTODY");}
+        create_backup(&mut custody,&backups,"one")?;
+    }
+    source.rename("second",2,"Second snapshot",2)?;
+    create_backup(&mut FileCustody::open(&mut source,false)?,&backups,"two")?;
+    source.close()?;
+    let one=stage_restore(&backups.path.join("backup-one"),&gens,"one")?;
+    stage_restore(&backups.path.join("backup-two"),&gens,"two")?;
+    let mut c=ActiveController::open(&gens,true)?;
+    if c.activate("one",None,&one,true)?.epoch!=1{return guard("DESKTOP_SELECTION");}
+    c.close()?;
+    Ok(outer)
+}
+pub fn desktop_fixture_status(fixture:&Path)->StoreResult<u32>{
+    let outer=desktop_root(fixture)?;
+    let gens=PrivateRoot::open(&outer.path.join("generations"))?;
+    let c=ActiveController::open(&gens,false)?;
+    let selected=c.current()?.ok_or(StoreError::Guard("DESKTOP_SELECTION"))?;
+    let row=c.workspace(selected.epoch)?;
+    if !matches!((selected.epoch,row.0.as_str(),row.1),(1,"First snapshot",2)|(2,"Desktop verified",4)){
+        return guard("DESKTOP_FIXTURE_STATE");
+    }
+    c.close()?;
+    Ok(selected.epoch)
+}
+pub fn desktop_fixture_run(fixture:&Path)->StoreResult<u32>{
+    let outer=PrivateRoot::open(&fixture.join("private"))?;
+    let gens=PrivateRoot::open(&outer.path.join("generations"))?;
+    let a=validate_generation(&gens,"one")?;
+    let b=validate_generation(&gens,"two")?;
+    let mut c=ActiveController::open(&gens,false)?;
+    let selected=c.current()?.ok_or(StoreError::Guard("DESKTOP_SELECTION"))?;
+    let epoch=selected.epoch;
+    if epoch==1{
+        if c.workspace(1)?!=("First snapshot".to_owned(),2){return guard("DESKTOP_FIXTURE_STATE");}
+        let edit=c.rename(1,"desktop-old",2,"Desktop preserved",3)?;
+        if edit.version!=3||edit!=c.rename(1,"desktop-old",2,"Desktop preserved",4)?{
+            return guard("DESKTOP_REPLAY");
+        }
+    }else if epoch!=2||c.workspace(2)?!=("Desktop verified".to_owned(),4){
+        return guard("DESKTOP_FIXTURE_STATE");
+    }
+    {
+        let mut worker=native_worker::launch_desktop(&c,epoch)?;
+        native_worker::observe_desktop(&worker)?;
+        // The second launch verifies the same permit barrier, with a different
+        // candidate; never actually switch back on the replay journey.
+        let target=if epoch==1{&b}else{&a};
+        if !matches!(c.activate("desktop-blocked",Some(&selected),target,true),Err(StoreError::Guard("ACTIVATION_BUSY"))){
+            return guard("DESKTOP_ACTIVATION_BARRIER");
+        }
+        native_worker::verify_desktop_cancel(&mut worker)?;
+    }
+    if epoch==1 {
+        if c.activate("two",Some(&selected),&b,true)?.epoch!=2{return guard("DESKTOP_SELECTION");}
+        if c.workspace(2)?!=("Second snapshot".to_owned(),3){return guard("DESKTOP_FIXTURE_STATE");}
+    }
+    let edit=c.rename(2,"desktop-current",3,"Desktop verified",5)?;
+    if edit.version!=4||edit!=c.rename(2,"desktop-current",3,"Desktop verified",6)?||
+        !matches!(c.rename(2,"desktop-current",3,"Changed",7),Err(StoreError::Guard("IDEMPOTENCY_MISMATCH")))||
+        !matches!(c.rename(2,"desktop-stale",3,"Stale",7),Err(StoreError::Guard("STALE_VERSION")))||
+        !matches!(c.rename(1,"desktop-epoch",4,"Wrong epoch",7),Err(StoreError::Guard("STALE_STORE_EPOCH"))){
+        return guard("DESKTOP_REPLAY");
+    }
+    if c.workspace(2)?!=("Desktop verified".to_owned(),4)||validate_generation(&gens,"one")?!=a||validate_generation(&gens,"two")?!=b{
+        return guard("DESKTOP_FIXTURE_STATE");
+    }
+    let preserved=c.backups.path.join("backup-two");
+    validate_backup(&preserved)?;
+    let old_path=c.root.path.join("active-one");
+    c.close()?;
+    let old=PrivateStore::open_existing(&old_path)?;
+    if old.db.query_row("SELECT name,version FROM workspace WHERE id='p0-fixture'",[],|r|Ok((r.get::<_,String>(0)?,r.get::<_,i64>(1)?)))?!=("Desktop preserved".to_owned(),3){
+        return guard("DESKTOP_PRESERVED");
+    }
+    {let backup=PrivateRoot::open(&preserved)?;let snap=snapshot(&backup)?;same_data(&old.db,&snap)?;}
+    old.close()?;
+    let c=ActiveController::open(&gens,false)?;
+    if c.workspace(2)?!=("Desktop verified".to_owned(),4){return guard("DESKTOP_REOPEN");}
+    c.close()?;
+    println!("DESKTOP_PRIVATE_JOURNEY_PASS start_epoch={epoch} end_epoch=2 version=4");
+    Ok(epoch)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

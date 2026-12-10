@@ -94,7 +94,7 @@ def main(post_restart_fixture=None):
     # Stage only the known transition from the previous tested source.
     names = ('Cargo.toml', 'src/lib.rs', 'src/transaction.rs', 'src/upgrade.rs', 'src/private_path.rs', 'src/private_store.rs', 'src/file_custody.rs', 'src/private_backup.rs', 'src/restore_staging.rs', 'src/restore_selection.rs', 'src/restore_activation.rs', 'src/native_worker.rs', 'migrations/001.sql', 'migrations/002.sql')
     canonical = {name: subprocess.check_output(['git', 'show', 'HEAD:src/native/p0_store/' + name], cwd=repo) for name in names}
-    previous = {'src/native_worker.rs': subprocess.check_output(['git', 'cat-file', 'blob', 'be6d86bf130c2f1b98e31e452a3e9a6e4bbc5134'], cwd=repo), 'src/restore_activation.rs': subprocess.check_output(['git', 'cat-file', 'blob', '5af835b61bf88394005d0a6965db3065178f0936'], cwd=repo), 'src/restore_selection.rs': subprocess.check_output(['git', 'cat-file', 'blob', '1bb392417d8599caa949196e974f45a91a418b3d'], cwd=repo)}
+    previous = {'src/native_worker.rs': subprocess.check_output(['git', 'cat-file', 'blob', '9dd01cd3d1b9c0ee84fb62d416d5cec371acb093'], cwd=repo), 'src/restore_activation.rs': subprocess.check_output(['git', 'cat-file', 'blob', '5af835b61bf88394005d0a6965db3065178f0936'], cwd=repo), 'src/restore_selection.rs': subprocess.check_output(['git', 'cat-file', 'blob', '1bb392417d8599caa949196e974f45a91a418b3d'], cwd=repo)}
     for name, data in canonical.items():
         target = store / name
         if target.exists():

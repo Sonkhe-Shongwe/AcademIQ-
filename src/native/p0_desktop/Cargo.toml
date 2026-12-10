@@ -12,3 +12,8 @@ tauri-build = "=2.8.0"
 tauri = { version = "=2.13.0", features = ["custom-protocol"] }
 academiq-p0-store = { path = "../p0_store" }
 rusqlite = { version = "=0.43.0", default-features = false, features = ["bundled"] }
+
+# Distinct output preserves the previously verified desktop executable.
+[[bin]]
+name = "academiq-p0-m09"
+path = "src/main.rs"

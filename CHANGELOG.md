@@ -291,3 +291,7 @@ EV-0091: owner screenshot of fixture 025 settlement-point-2 child log confirms W
 ## 2026-12-10 | EV-0092 M08 verified
 
 EV-0092: AQ-P0-WORKER-012 RECONCILED PASS fixture 026: 116/116, zero failed, seven ignored; 14/14 pins matched, 26 worker markers, 0.09s cached build and 22.56s run. Owner performed Windows Restart; exact fixture post-restart attempt 001 passed 1/1 in 0.25s, prior raw log SHA-256 independently matched and executable receipts identical. M08 bounded synthetic objective VERIFIED; P0 8/9 (88.9%) implemented and verified, verified +11.1 pp. M09 next; formal 0/33, no P1 deferral.
+
+## 2026-12-10 | EV-0093 integrated desktop source
+
+EV-0093 AQ-P0-M09-001 PREPARED: integrated private desktop synthetic source, shared bounded worker launch and fixed two-process payload, fixed typed IPC, exact staged-source transition, unchanged reviewed lock/dependencies, regression and build runner plus two non-elevated measured journeys. Source authored; target compilation/execution and integrated resource review/installed acceptance pending. P0 8/9 (88.9%) implemented and verified historically; M09 partial, formal 0/33.

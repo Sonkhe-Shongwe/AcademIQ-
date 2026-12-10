@@ -54,7 +54,7 @@ unsafe extern "system" {
     fn CreateProcessW(app:*const u16,cmd:*mut u16,pa:Ptr,ta:Ptr,inherit:i32,flags:u32,env:Ptr,cwd:*const u16,start:*mut Startup,info:*mut ProcessInfo)->i32;
     fn WaitForSingleObject(handle:Ptr,ms:u32)->u32;
     fn GetExitCodeProcess(handle:Ptr,code:*mut u32)->i32;
-    #[cfg(test)] fn IsProcessInJob(process:Ptr,job:Ptr,result:*mut i32)->i32;
+    fn IsProcessInJob(process:Ptr,job:Ptr,result:*mut i32)->i32;
     #[cfg(test)] fn OpenProcess(access:u32,inherit:i32,pid:u32)->Ptr;
     #[cfg(test)] fn GetProcessId(process:Ptr)->u32;
     #[cfg(test)] fn TerminateProcess(process:Ptr,code:u32)->i32;
@@ -152,9 +152,9 @@ impl Drop for Attributes {fn drop(&mut self){unsafe{DeleteProcThreadAttributeLis
 
 struct Job {job:OwnedHandle,process:OwnedHandle}
 impl Job {
-    // Internal only: callers supply the current test executable and a fixed
-    // allowlisted payload name. No arbitrary executable or shell interface.
-    fn launch(exe:&Path,case:&str)->StoreResult<Self> {
+    // Private callers supply only the current executable and fixed internal
+    // arguments. No renderer executable, path, arguments or shell interface.
+    fn launch(exe:&Path,args:&str)->StoreResult<Self> {
         let job=owned(unsafe{CreateJobObjectW(null_mut(),null())})?;
         let mut limit:ExtendedLimit=unsafe{zeroed()};
         // ACTIVE_PROCESS | JOB_MEMORY | KILL_ON_JOB_CLOSE; no breakaway.
@@ -174,7 +174,7 @@ impl Job {
         let app=wide(exe)?;
         let mut cmd=vec![34u16];
         cmd.extend(exe.as_os_str().encode_wide());
-        cmd.extend(format!("\" --ignored --exact {case} --nocapture").encode_utf16());
+        cmd.extend(format!("\" {args}").encode_utf16());
         cmd.push(0);
         let mut si:StartupEx=unsafe{zeroed()};
         si.startup.cb=size_of::<StartupEx>() as u32;
@@ -398,28 +398,30 @@ pub(super) fn launch(controller:&ActiveController<'_>,epoch:u32,fixture:Fixture)
 #[cfg(test)]
 fn launch_with_deadline(controller:&ActiveController<'_>,epoch:u32,fixture:Fixture,deadline:Duration)->StoreResult<Worker>{
     if deadline.is_zero()||deadline>MAX_DEADLINE{return guard("WORKER_DEADLINE_LIMIT");}
+    let case=payload_name(match fixture {
+        Fixture::Exit=>"payload_exit", Fixture::Tree=>"payload_tree", Fixture::Sleep=>"payload_sleep",
+        Fixture::Cap=>"payload_cap", Fixture::Memory=>"payload_memory",
+    });
+    launch_bound(controller,epoch,&format!("--ignored --exact {case} --nocapture"),deadline)
+}
+fn launch_bound(controller:&ActiveController<'_>,epoch:u32,args:&str,deadline:Duration)->StoreResult<Worker>{
+    if deadline.is_zero()||deadline>MAX_DEADLINE{return guard("WORKER_DEADLINE_LIMIT");}
     let permit=controller.begin_work(epoch)?;
     ensure_idle(&controller.root)?;
     admit(available()?)?;
     let root={let _scope=OwnerScope::enter()?;PrivateRoot::open(&controller.root.path)?};
     let exe=io(std::env::current_exe())?;
-    let case=payload_name(match fixture {
-        Fixture::Exit=>"payload_exit", Fixture::Tree=>"payload_tree", Fixture::Sleep=>"payload_sleep",
-        Fixture::Cap=>"payload_cap", Fixture::Memory=>"payload_memory",
-    });
     let marker=new_marker()?;
     prepare_launch(&root,&marker,0)?;
     // Only after the barrier was removed and verified absent may creation
     // occur. A marker without a barrier or proof is still uncertain.
     let expires=Instant::now()+deadline;
-    let job=std::sync::Arc::new(Job::launch(&exe,&case)?);
+    let job=std::sync::Arc::new(Job::launch(&exe,args)?);
     let watchdog=Watchdog::start(job.clone(),expires)?;
     Ok(Worker{job,root,permit:Some(permit),watchdog:Some(watchdog),watchdog_failed:false,marker})
 }
 
-// Test-only launch boundary shared by actual synthetic launch and the
-// abrupt-interruption harness. No production caller-supplied crash point.
-#[cfg(test)]
+// Shared bounded synthetic launch boundary. Only tests select crash points.
 fn prepare_launch(root:&PrivateRoot,marker:&[u8],point:u8)->StoreResult<()> {
     let _scope=OwnerScope::enter()?;
     if !valid_marker(marker)||read_optional(root,PREPARED,RECORD_MAX)?.is_some()||
@@ -428,14 +430,87 @@ fn prepare_launch(root:&PrivateRoot,marker:&[u8],point:u8)->StoreResult<()> {
     }
     write_new(root,PREPARED,marker)?;
     if required(root,PREPARED,RECORD_MAX)?!=marker{return guard("WORKER_PREPARATION_MISMATCH");}
+    #[cfg(test)]
     if point==1{std::process::exit(103);}
+    #[cfg(not(test))]
+    if point!=0{return guard("WORKER_PREPARATION_MISMATCH");}
     write_new(root,MARKER,marker)?;
     if required(root,MARKER,RECORD_MAX)?!=marker{return guard("WORKER_MARKER");}
+    #[cfg(test)]
     if point==2{std::process::exit(104);}
     io(fs::remove_file(root.path.join(PREPARED)))?;
     if read_optional(root,PREPARED,RECORD_MAX)?.is_some(){return guard("WORKER_PREPARATION_MISMATCH");}
     // This scope drops on return, before process creation.
     Ok(())
+}
+// Fixed synthetic desktop payloads use the same exact job admission, deadline,
+ // durable marker and settlement code as the verified libtest route.
+pub(super) fn launch_desktop(c:&ActiveController<'_>,epoch:u32)->StoreResult<Worker>{
+    launch_bound(c,epoch,"--academiq-p0-worker",Duration::from_secs(15))
+}
+pub(super) fn observe_desktop(w:&Worker)->StoreResult<()> {
+    let start=Instant::now();
+    while w.job.active()?!=2 {
+        if w.job.root_exit()?.is_some()||start.elapsed()>=Duration::from_secs(5){
+            return guard("DESKTOP_WORKER_TREE");
+        }
+        std::thread::sleep(POLL);
+    }
+    Job::verify_limits(&w.job.job)?;
+    println!("DESKTOP_WORKER_OVERLAP_BEGIN active=2 cap=2 memory={MEMORY}");
+    // Fixed overlap observation; no long job or untrusted data. The watchdog
+    // remains independent. Retain the same system reserve throughout sampling.
+    let start=Instant::now();
+    while start.elapsed()<Duration::from_secs(4){
+        if available()?<RESERVE{return guard("WORKER_MEMORY_LIMIT");}
+        if w.job.active()?!=2||w.job.root_exit()?.is_some(){return guard("DESKTOP_WORKER_TREE");}
+        std::thread::sleep(Duration::from_millis(100));
+    }
+    Ok(())
+}
+pub(super) fn verify_desktop_cancel(w:&mut Worker)->StoreResult<()> {
+    if w.cancel()?!=Outcome::Cancelled||w.job.active()?!=0||w.job.root_exit()?!=Some(CANCEL_CODE){
+        return guard("DESKTOP_WORKER_CANCEL");
+    }
+    ensure_idle(&w.root)?;
+    println!("DESKTOP_WORKER_OVERLAP_END active=0 root_exit=81");
+    Ok(())
+}
+// Called by the desktop executable before any UI, data path or IPC setup.
+// Only an exact fixed mode is accepted, and only inside an OS job. Neither
+// payload reads files, invokes SQL, accepts work nor inherits handles.
+pub(super) fn desktop_payload(leaf:bool)->i32{
+    let result=(||->StoreResult<i32>{
+        let mut member=0;
+        // Pseudo-handle is not owned or closed.
+        if unsafe{IsProcessInJob(-1isize as Ptr,null_mut(),&mut member)}==0||member==0{
+            return guard("DESKTOP_WORKER_JOB");
+        }
+        if leaf {std::thread::sleep(Duration::from_secs(12));return Ok(90);}
+        let exe=io(std::env::current_exe())?;
+        let app=wide(&exe)?;
+        let mut cmd=vec![34u16];
+        cmd.extend(exe.as_os_str().encode_wide());
+        cmd.extend("\" --academiq-p0-worker-leaf".encode_utf16());
+        cmd.push(0);
+        let mut si:Startup=unsafe{zeroed()};
+        si.cb=size_of::<Startup>() as u32;
+        let mut pi:ProcessInfo=unsafe{zeroed()};
+        if unsafe{CreateProcessW(app.as_ptr(),cmd.as_mut_ptr(),null_mut(),null_mut(),0,DETACHED_PROCESS,null_mut(),null(),&mut si,&mut pi)}==0{
+            return guard("DESKTOP_WORKER_CHILD");
+        }
+        let child=owned(pi.process)?;
+        let _thread=owned(pi.thread)?;
+        let mut in_job=0;
+        if unsafe{IsProcessInJob(child.as_raw_handle(),null_mut(),&mut in_job)}==0||in_job==0{
+            return guard("DESKTOP_WORKER_JOB");
+        }
+        // No breakaway; the exact parent job has cap 2 and kills on last close.
+        // Root remains live so the controller can positively observe both.
+        std::thread::sleep(Duration::from_secs(12));
+        Ok(90)
+    })();
+    result.unwrap_or(84)
 }
 #[cfg(test)]
 fn payload_name(name:&str)->String {

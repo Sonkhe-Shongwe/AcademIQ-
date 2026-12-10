@@ -1034,6 +1034,11 @@
       "path": "docs/evidence/2026-12-10-EV-0092-worker-milestone-closure.md",
       "purpose": "EV-0092 fixture 026 116/116 and exact real restart 1/1; bounded M08 verified",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0093-integrated-desktop-source.md",
+      "purpose": "EV-0093 M09 desktop integration source and guarded verification prepared",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1042,9 +1047,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0092: AQ-P0-WORKER-012 RECONCILED PASS fixture 026: 116/116, zero failed, seven ignored; 14/14 pins matched, 26 worker markers, 0.09s cached build and 22.56s run. Owner performed Windows Restart; exact fixture post-restart attempt 001 passed 1/1 in 0.25s, prior raw log SHA-256 independently matched and executable receipts identical. M08 bounded synthetic objective VERIFIED; P0 8/9 (88.9%) implemented and verified, verified +11.1 pp. M09 next; formal 0/33, no P1 deferral. Portable 206/206, earlier desktop 2/2 and selected dependencies 252/252 retained; not integrated acceptance.",
+    "evidenceSummary": "EV-0093 AQ-P0-M09-001 PREPARED: integrated private desktop synthetic source, shared bounded worker launch and fixed two-process payload, fixed typed IPC, exact staged-source transition, unchanged reviewed lock/dependencies, regression and build runner plus two non-elevated measured journeys. Source authored; target compilation/execution and integrated resource review/installed acceptance pending. P0 8/9 (88.9%) implemented and verified historically; M09 partial, formal 0/33.",
     "unexecutedChecks": [
-      "M09 actual desktop private-store/worker integration, non-elevated offline/keyboard/IPC, integrated resource measurements and applicable P0 adjudication",
+      "AQ-P0-M09-001: full native regression, locked offline M09 build and two non-elevated measured integrated journeys; full resource/installed/applicable acceptance pending",
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1120,7 +1125,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "97cfff491c1aa5bf4f029be655f11d47c19bfe3e",
+      "remoteHeadSha": "98dcefa38af2a956e86193816dc041b0741a14f1",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1129,7 +1134,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0092 AQ-P0-WORKER-012 RECONCILED PASS fixture 026 116/116 and owner actual post-restart attempt 001 1/1; prior raw log and executable receipts matched, exact tested HEAD. M08 VERIFIED bounded synthetic scope; 8/9 implemented and 8/9 verified. Preserve consumed fixtures, no rerun or owner-local action now. Next P0-M09 connector-side narrow synthetic private controller/worker desktop facade, fixed typed IPC, updated guarded integration runner using full canonical store inventory and exact existing reviewed dependencies, preserve locks/cache/prior fixtures. Then integrated non-elevated offline/keyboard/custody/worker/restore and resource evidence per handoff, review thresholds before applicable acceptance. No installer execution without authority, no production data, irreversible commitment, deployment, release, paid services, global install, P1 deferral or A7. Formal P0 0/3, project 0/33. Same-boot uncertainty remains fail-closed; local unpublished work unknown; R0.",
+  "nextAuthorizedAction": "EV-0093 AQ-P0-M09-001 PREPARED integrated desktop synthetic source and runner. Guard clean main and exact HEAD, validate state; python research/probes/p0_native/integrate_m09.py in existing Admin PowerShell, expect 116/116 regression and M09_BUILD_PASSED BUILD=<n>. Preserve prior binaries/logs, diagnose any failure. On pass run python research/probes/p0_native/integrate_m09.py --run-only <n> in standard non-elevated PowerShell at same HEAD; two keyboard measured journeys, expected M09_INTEGRATED_JOURNEYS_PASSED 2/2; upload numbered logs/receipts. No repeat 026 restart, no new deps, installation, deployment, release, A7 or P1 deferral. M09 partial, 8/9 implemented/verified historical; formal 0/33, R0, local unpublished unknown.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1474,6 +1479,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0092-worker-milestone-closure.md",
       "role": "EV-0092 M08 closure evidence and M09 integration handoff"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0093-integrated-desktop-source.md",
+      "role": "EV-0093 integrated private desktop source and target handoff"
     }
   ],
   "existingGovernance": {
@@ -1504,6 +1513,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "ad5acf42a879ac229c6da5977f4138325082a934b4aac2a879e555ca8f4144c7"
+    "canonicalSha256": "98006816e6b6396cd9438396d094bea9a68b5e7b3ab6d9d0b1e2bca81448e962"
   }
 }
