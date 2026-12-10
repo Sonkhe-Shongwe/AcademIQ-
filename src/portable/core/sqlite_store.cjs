@@ -5,7 +5,7 @@ const {createHash}=require('node:crypto');
 const fs=require('node:fs');
 const path=require('node:path');
 const {assertPrivateDatabase,assertSchema}=require('./storage_guards.cjs');
-const {migration:academicMigration,academicPort}=require('./academic_records.cjs');
+const {migration:academicMigration,moduleMigration,academicPort}=require('./academic_records.cjs');
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const id=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(s);
 const integer=n=>Number.isSafeInteger(n)&&n>=1&&n<=2147483647;
@@ -19,7 +19,7 @@ CREATE TABLE custody_operation(id TEXT PRIMARY KEY,workspace_id TEXT NOT NULL RE
 `CREATE INDEX domain_event_command ON domain_event(workspace_id,command_id);
 CREATE INDEX custody_workspace ON custody_operation(workspace_id);`
 ]);
-const academicMigrations=Object.freeze([...migrations,academicMigration]);
+const academicMigrations=Object.freeze([...migrations,academicMigration,moduleMigration]);
 const version=db=>db.prepare('PRAGMA user_version').get().user_version;
 function check(db){if(db.prepare('PRAGMA integrity_check').get().integrity_check!=='ok'||db.prepare('PRAGMA foreign_key_check').all().length)fail('DATABASE_INTEGRITY');}
 function ledger(db,v,migrations){const rows=db.prepare('SELECT version,checksum FROM schema_migration ORDER BY version').all();if(rows.length!==v||rows.some((r,i)=>r.version!==i+1||r.checksum!==hash(migrations[i])))fail('MIGRATION_LEDGER');}

@@ -371,3 +371,7 @@ EV-0111 final P0 documentation/health consolidation; EV-0110 closure unchanged: 
 ## 2026-12-10 | EV-0112 P1-M01 portable verification
 
 Programme/period CRUD, stable IDs, overlapping dates, scoped reviewed archive and durable history implemented with explicit portable v3 schema. 33/33 new and 26/26 affected P0 regression passed. P1 1/5 (+20 pp implemented and verified); formal 3/33 unchanged. M02 next, R0, no new native/installer/A7 authority.
+
+## 2026-12-10 | EV-0113 P1-M02 reconciliation
+
+Recovered staged exact source; verified 30/30 module, 33/33 M01 and 26/26 P0. P1 2/5 (40%), formal 3/33 unchanged. Year modules, repeat codes and same-programme memberships supported. M03 next, R0.

@@ -74,7 +74,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC-01 through AC-12 adopted; product 0/12 and foundation 0/4. Original 33 delivery checks adopted; bounded P0 accepted 3/3, 3/33 overall. P1-M01 portable verified (1/5); full P1-C01/02/03 unearned. EX-01/02 exploratory; optional AI initially disabled. TG01-TG08 open. Scorecard owns earned credit."
+    "summary": "AC-01 through AC-12 adopted; product 0/12 and foundation 0/4. Original 33 delivery checks adopted; bounded P0 accepted 3/3, 3/33 overall. P1-M01/M02 portable verified (2/5); full P1-C01/02/03 unearned. EX-01/02 exploratory; optional AI initially disabled. TG01-TG08 open. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -1144,6 +1144,11 @@
       "path": "docs/evidence/2026-12-10-EV-0112-p1-programme-period-portable.md",
       "purpose": "P1-M01 portable programme/period implementation, exact source and contract projection, 33/33 new and 26/26 affected P0 regression",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0113-p1-module-membership-portable.md",
+      "purpose": "P1-M02 module and membership portable verification, 30/30 new, 33/33 M01 and 26/26 P0 regressions",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1152,10 +1157,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0112: P1-M01 portable verified 33/33, affected P0 SQLite regressions 26/26; exact source and adopted six-operation projection matched. P1 1/5 implemented and verified (20%), P0 9/9 and 3/3, overall 3/33 unchanged. FX-04 only partial; no new native or integrated acceptance.",
+    "evidenceSummary": "EV-0113: recovered exact M02 staged tree; 30/30 new, M01 33/33 and P0 store 26/26 passed on Linux Node/SQLite. P1 2/5 (40%) implemented and verified; FX-04 portable predicates passed, formal closure pending. P0 3/3, overall 3/33 unchanged.",
     "unexecutedChecks": [
-      "P1-C01/02/03 remain unearned. P1-M02 module management and same-programme memberships next; applicable TG05 safeguards, archive impact expansion, P1 restore integration and actual workspace journey remain.",
-      "Current owner-local revision/hooks/custody and native validator not independently verified; connector-equivalent structural checks at EV-0112, no product credit.",
+      "P1-C01/02/03 remain unearned; M03 workspace navigation and source association next. FX-05/06, P1 restore, full TG05 and integrated keyboard journey remain.",
+      "Current owner-local revision/hooks/custody and native validator not independently verified; connector-equivalent structural checks EV-0113.",
       "Remaining 30 original delivery checks; P0 three bounded checks accepted EV-0110",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1164,7 +1169,8 @@
     "approvedVerificationCommands": [
       "python docs/continuation/validate_state.py",
       "node tests/portable/academic_records.test.cjs",
-      "node tests/portable/sqlite_store.test.cjs"
+      "node tests/portable/sqlite_store.test.cjs",
+      "node tests/portable/module_records.test.cjs"
     ],
     "checkedCriteria": [
       "P0-C01",
@@ -1206,8 +1212,8 @@
     {
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
-      "summary": "P1-M01 verified in isolated Linux portable SQLite only; module descendants and reminder impacts not yet implemented. P1 v3 recovery/restore and renderer integration remain open; P0 native v2 route unchanged.",
-      "mitigation": "Complete M02-M05 and applicable TG05; use explicit portable academic store only in synthetic tests. Never migrate owner/native P0 data or infer full FX-04/AC/F/TG acceptance."
+      "summary": "P1-M01/M02 verified in isolated Linux portable SQLite only; v4 module relationships implemented, source/reminder impacts and P1 restore/renderer integration remain open. P0 native v2 unchanged.",
+      "mitigation": "Complete M03-M05 and applicable TG05; use explicit portable academic store only in synthetic tests. Never migrate owner/native P0 data or infer formal FX-04/AC/F/TG acceptance."
     }
   ],
   "blockers": [
@@ -1247,7 +1253,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "c9d439d9a8ec71f786ba777481ea6b22c9d3a96f",
+      "remoteHeadSha": "55e2fb452711bac9df2807bdf3e75e90db952522",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1256,7 +1262,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0112 P1-M01 verified at bounded portable scope (33/33, affected P0 regression 26/26); P1 1/5 implemented and verified (20%), original checks 3/33 unchanged. Next P1-M02 under ADR-024: extend explicit academic migration and same-scope command handlers to module instances and one-home/multiple-period memberships, repeat codes, rename identity and archive impact guards; independently verify FX-04 remainder. Retain TG05, no new native, installer, production data, release or A7 authority; no owner-local action. R0.",
+  "nextAuthorizedAction": "EV-0113 M02 portable verified, P1 2/5 (40%), 30/30 new, 33/33 M01 and 26/26 P0 regressions. Next P1-M03 under ADR-024: implement scoped workspace navigation and logical source association, test FX-05 1/5/10-module and scoped duplicate import isolation; no native, production data, release or A7 authority. Preserve staged import/custody boundaries and P5 actual ingestion scope; R0. No owner-local action.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1681,6 +1687,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0112-p1-programme-period-portable.md",
       "role": "EV-0112 verified bounded P1-M01; P1-M02 portable next, no formal check or authority change"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0113-p1-module-membership-portable.md",
+      "role": "EV-0113 reconciled staged M02, year modules and FX-04 portable behavior; M03 next"
     }
   ],
   "existingGovernance": {
@@ -1711,6 +1721,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "5ba23270a254f24ec0a297617790f5beb5c86fa1306c7332c2537b9ff5a5ca4a"
+    "canonicalSha256": "582523617c2a28030071370c59600c85d10f6fc5ca6fffd32a5af6c43ad05c0f"
   }
 }

@@ -1,7 +1,8 @@
 "use strict";
-// P1-M01 portable synthetic domain port. Only trusted transaction callers use SQL.
+// P1 portable synthetic domain port. Only trusted transaction callers use SQL.
 const {createHash,randomUUID}=require('node:crypto');
 const {CommandError}=require('./command_boundary.cjs');
+const {moduleMigration,moduleOperations,modulePort}=require('./module_records.cjs');
 const fail=code=>{throw new CommandError(code);};
 const migration=`CREATE TABLE programme(id TEXT PRIMARY KEY,workspace_id TEXT NOT NULL REFERENCES workspace(id) ON DELETE RESTRICT,label TEXT NOT NULL CHECK(length(trim(label)) BETWEEN 1 AND 160),institution TEXT,qualification TEXT,archived INTEGER NOT NULL CHECK(archived IN (0,1)),version INTEGER NOT NULL CHECK(version BETWEEN 1 AND 2147483647),UNIQUE(id,workspace_id)) STRICT;
 CREATE TABLE academic_period(id TEXT PRIMARY KEY,workspace_id TEXT NOT NULL,programme_id TEXT NOT NULL,label TEXT NOT NULL CHECK(length(trim(label)) BETWEEN 1 AND 160),start_date TEXT,end_date TEXT,zone TEXT,archived INTEGER NOT NULL CHECK(archived IN (0,1)),version INTEGER NOT NULL CHECK(version BETWEEN 1 AND 2147483647),UNIQUE(id,programme_id,workspace_id),FOREIGN KEY(programme_id,workspace_id) REFERENCES programme(id,workspace_id) ON DELETE RESTRICT,CHECK(start_date IS NULL OR end_date IS NULL OR start_date<=end_date)) STRICT;
@@ -19,12 +20,13 @@ function academicPort(db,w,guard,record){
  const read=(table,k)=>{guard();return db.prepare(`SELECT * FROM ${table} WHERE workspace_id=? AND id=?`).get(w,k)||null;};
  const programme=k=>read('programme',k),period=k=>read('academic_period',k);
  const active=(r)=>{if(!r||r.archived)fail('CONFLICT');return r;};
- const impact=(type,k)=>{guard();if(!['programme','period'].includes(type))fail('INVALID_INPUT');const r=active(type==='programme'?programme(k):period(k));const base=db.prepare('SELECT version FROM workspace WHERE id=?').get(w).version;const h=createHash('sha256').update(JSON.stringify([type,w,base,r.id,r.version,r.programme_id?active(programme(r.programme_id)).version:null]));let blocked=false;if(type==='programme')for(const c of db.prepare('SELECT id,version,archived FROM academic_period WHERE workspace_id=? AND programme_id=? ORDER BY id').iterate(w,k)){h.update(JSON.stringify(c));blocked||=!c.archived;}return {digest:h.digest('hex'),blocked};};
- const nextId=()=>{const k='aq-'+randomUUID();if(db.prepare('SELECT id FROM workspace WHERE id=? UNION ALL SELECT id FROM programme WHERE id=? UNION ALL SELECT id FROM academic_period WHERE id=?').get(k,k,k))fail('CONFLICT');return k;};
- return Object.freeze({programme,period,impact,
-  getVersion(k){return programme(k)?.version??period(k)?.version;},
-  list(type,after='',limit=50){guard();if(!['programme','academic_period'].includes(type)||typeof after!=='string'||!Number.isInteger(limit)||limit<1||limit>100)fail('INVALID_INPUT');return db.prepare(`SELECT * FROM ${type} WHERE workspace_id=? AND id>? ORDER BY id LIMIT ?`).all(w,after,limit);},
-  apply(cmd){guard();const p=cmd.payload,op=cmd.operation;let k,table,expected,before=null;
+ const impact=(type,k)=>{guard();if(!['programme','period'].includes(type))fail('INVALID_INPUT');const r=active(type==='programme'?programme(k):period(k));const base=db.prepare('SELECT version FROM workspace WHERE id=?').get(w).version;const h=createHash('sha256').update(JSON.stringify([type,w,base,r.id,r.version,r.programme_id?active(programme(r.programme_id)).version:null]));let blocked=false;if(type==='programme')for(const c of db.prepare('SELECT id,version,archived FROM academic_period WHERE workspace_id=? AND programme_id=? ORDER BY id').iterate(w,k)){h.update(JSON.stringify(c));blocked||=!c.archived;}const query=type==='programme'?'SELECT id,version,archived FROM module_instance WHERE workspace_id=? AND programme_id=? ORDER BY id':'SELECT m.id,m.version,m.archived,l.is_home FROM module_period l JOIN module_instance m ON m.id=l.module_id AND m.workspace_id=l.workspace_id AND m.programme_id=l.programme_id WHERE l.workspace_id=? AND l.period_id=? ORDER BY m.id';for(const c of db.prepare(query).iterate(w,k)){h.update(JSON.stringify(c));blocked||=!c.archived;}return {digest:h.digest('hex'),blocked};};
+ const nextId=()=>{const k='aq-'+randomUUID();if(db.prepare('SELECT id FROM workspace WHERE id=? UNION ALL SELECT id FROM programme WHERE id=? UNION ALL SELECT id FROM academic_period WHERE id=? UNION ALL SELECT id FROM module_instance WHERE id=?').get(k,k,k,k))fail('CONFLICT');return k;};
+ const modules=modulePort({db,w,guard,programme,period,active,nextId,dates,label,record,read});
+ return Object.freeze({programme,period,impact,module:modules.module,memberships:modules.memberships,moduleImpact:modules.impact,modulesForPeriod:modules.modulesForPeriod,moduleAffected:modules.affected,
+  getVersion(k){return programme(k)?.version??period(k)?.version??modules.module(k)?.version;},
+  list(type,after='',limit=50){guard();if(!['programme','academic_period','module_instance'].includes(type)||typeof after!=='string'||!Number.isInteger(limit)||limit<1||limit>100)fail('INVALID_INPUT');return db.prepare(`SELECT * FROM ${type} WHERE workspace_id=? AND id>? ORDER BY id LIMIT ?`).all(w,after,limit);},
+  apply(cmd){guard();const p=cmd.payload,op=cmd.operation;if(moduleOperations.includes(op))return modules.apply(cmd);let k,table,expected,before=null;
    if(op==='CreateProgramme'){label(p);k=nextId();table='programme';db.prepare('INSERT INTO programme VALUES(?,?,?,?,?,0,1)').run(k,w,p.label,p.institution,p.qualification);}
    else if(op==='CreatePeriod'){label(p);dates(p);active(programme(p.programmeId));k=nextId();table='academic_period';db.prepare('INSERT INTO academic_period VALUES(?,?,?,?,?,?,?,0,1)').run(k,w,p.programmeId,p.label,p.startDate,p.endDate,p.zone);}
    else {table=op.endsWith('Programme')?'programme':'academic_period';k=table==='programme'?p.programmeId:p.periodId;const r=active(read(table,k));before=r;expected=cmd.expectedVersions[k];if(r.version!==expected||expected===2147483647)fail('STALE_VERSION');if(table==='academic_period')active(programme(r.programme_id));let changed;
@@ -37,9 +39,9 @@ function academicPort(db,w,guard,record){
   }
  });
 }
-const operations=['CreateProgramme','EditProgramme','ArchiveProgramme','CreatePeriod','EditPeriod','ArchivePeriod'];
+const operations=['CreateProgramme','EditProgramme','ArchiveProgramme','CreatePeriod','EditPeriod','ArchivePeriod',...moduleOperations];
 function handlers(){return Object.fromEntries(operations.map(op=>[op,{
- affected(tx,cmd){const p=cmd.payload,a=tx.academic;const ids=[cmd.workspaceId];if(op==='CreatePeriod'){if(!a.programme(p.programmeId))fail('PERMISSION_DENIED');ids.push(p.programmeId);}else if(op!=='CreateProgramme'){const r=op.endsWith('Programme')?a.programme(p.programmeId):a.period(p.periodId);if(!r)fail('PERMISSION_DENIED');ids.push(r.id);if(r.programme_id)ids.push(r.programme_id);}return ids;},
+ affected(tx,cmd){const p=cmd.payload,a=tx.academic;if(moduleOperations.includes(op))return a.moduleAffected(cmd);const ids=[cmd.workspaceId];if(op==='CreatePeriod'){if(!a.programme(p.programmeId))fail('PERMISSION_DENIED');ids.push(p.programmeId);}else if(op!=='CreateProgramme'){const r=op.endsWith('Programme')?a.programme(p.programmeId):a.period(p.periodId);if(!r)fail('PERMISSION_DENIED');ids.push(r.id);if(r.programme_id)ids.push(r.programme_id);}return ids;},
  apply(tx,cmd){const k=tx.academic.apply(cmd);const ids=[...new Set([...Object.keys(cmd.expectedVersions),k])];return {commandId:cmd.commandId,recordIds:[k],resultVersions:Object.fromEntries(ids.map(id=>[id,tx.getVersion(id)])),warnings:[],pendingExternalOperations:[]};}
 }]));}
-module.exports={migration,academicPort,handlers,operations};
+module.exports={migration,moduleMigration,academicPort,handlers,operations};
