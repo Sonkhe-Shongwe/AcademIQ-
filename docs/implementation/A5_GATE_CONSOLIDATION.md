@@ -1,6 +1,6 @@
 # A5 | Technical gate consolidation and residuals
 
-EV-0075: A5 adopted under ADR-024; ADR-026 admits phased native P0 implementation and synthetic integration. All eight gates remain open; no full case-group credit. Summary only, not an additional approval or test plan. Original [technical gate plan](A5_TECHNICAL_GATE_PLAN.json), [resource plan](A5_FEASIBILITY_AND_RESOURCE_PLAN.md), [delivery matrix](A5_DELIVERY_MATRIX.json) retain checks and prerequisites.
+EV-0076: A5 adopted under ADR-024; ADR-026 admits phased native P0 implementation and synthetic integration. All eight gates remain open; no full case-group credit. Summary only, not an additional approval or test plan. Original [technical gate plan](A5_TECHNICAL_GATE_PLAN.json), [resource plan](A5_FEASIBILITY_AND_RESOURCE_PLAN.md), [delivery matrix](A5_DELIVERY_MATRIX.json) retain checks and prerequisites.
 
 | Gate | Current bounded evidence | Decisive residual |
 | --- | --- | --- |
@@ -8,7 +8,7 @@ EV-0075: A5 adopted under ADR-024; ADR-026 admits phased native P0 implementatio
 | TG02 | Reminder intent model | Installed native identity, schedule/cancel, closed-app/offline delivery, reconciliation and fallback |
 | TG03 | Generated PDF/table, synthetic corpus, leaf worker termination | Varied held-out corpus, row/cell anchors, review burden, bounded native isolation/resources |
 | TG04 | Candidate allocator/validator, 47 assertions | Timezone/DST, durable scheduling/task locks, quality comparison/target timing; optional optimizer disposition |
-| TG05 | 40 tables/67 FKs design probe; portable 206/206 suite incl. storage; native 80/80 (10/10 isolated restore; interrupted readiness), 2/2 integrated persistence | Full semantics, desktop custody, native sealed selection target suite/live activation |
+| TG05 | 40 tables/67 FKs design probe; portable 206/206 suite incl. storage; native 90/90 (10/10 sealed selection; both child exits), 2/2 integrated persistence | Full semantics, desktop custody, native writable activation suite and actual worker quiescence |
 | TG06 | Optional AI initially disabled; manual/rule research | Integrated provider-independent manual route; conditional disposition, not auto-pass |
 | TG07 | Schema-equivalent checks, expected-HEAD checkpoints, isolated Git CAS drill; earlier owner validator pass EV-0050 | Current owner-local custody/hooks/validator and applicable independent acceptance; external runtime optional under ADR-022 |
 | TG08 | Linux inventory, reviewed 246 desktop + 20 store, exact union 252 selected with no checksum conflict EV-0065 | Complete chosen production artifact locks, feature-specific security/rights, notices, redistribution/branding; no release clearance |

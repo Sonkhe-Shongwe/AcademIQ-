@@ -79,6 +79,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0073 | [Native backup pass and isolated restore staging](2026-12-10-EV-0073-native-backup-pass-restore-staging.md) | 70/70; 10/10 source hashes; interrupted backup verified; ten restore tests unexecuted |
 | EV-0074 | [Milestone reporting refinement](2026-12-10-EV-0074-milestone-reporting.md) | Reporting only; P0 native 6/9 implemented, 5/9 verified; no new runtime credit |
 | EV-0075 | [Restore staging pass and sealed selection preparation](2026-12-10-EV-0075-restore-pass-selection.md) | 80/80; 11/11 source hashes; 6/9 native milestones verified; ten selection tests unexecuted |
+| EV-0076 | [Sealed selection pass and writable activation preparation](2026-12-10-EV-0076-selection-pass-activation.md) | 90/90; 12/12 source hashes; ten activation tests unexecuted; M07 partial |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

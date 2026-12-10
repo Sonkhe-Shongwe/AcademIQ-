@@ -236,3 +236,7 @@ mod tests {
     #[test] fn abrupt_before_commit() {abrupt(1,"private_path::private_store::file_custody::private_backup::restore_staging::restore_selection::tests::abrupt_before_commit");}
     #[test] fn abrupt_after_commit() {abrupt(2,"private_path::private_store::file_custody::private_backup::restore_staging::restore_selection::tests::abrupt_after_commit");}
 }
+
+// Writable synthetic activation coordinator, preserving sealed generations.
+#[path = "restore_activation.rs"]
+pub mod restore_activation;

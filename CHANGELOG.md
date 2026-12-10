@@ -221,3 +221,7 @@ Added fixed supplementary P0 native milestone reporting: 6/9 implemented, 5/9 ve
 ## 2026-12-10 | EV-0075 isolated restore verified, sealed selection prepared
 
 80/80 native tests passed, eleven source hashes matched, final marker present. P0 native milestone verification 5/9 -> 6/9 (+11.1 pp); implementation 6/9 unchanged. Ten sealed selection tests authored (two child exits), M07 partial; no live activation, new dependencies/schema or formal acceptance. Target execution pending.
+
+## 2026-12-10 | EV-0076 sealed selection verified, writable activation prepared
+
+90/90 native tests passed, twelve source hashes matched, final marker present. Both selection child exits verified. Ten writable activation tests authored including old-store backup, epoch and cooperative permit guards, and two child exits. P0 native 6/9 implemented and verified unchanged, M07 partial; actual worker lifecycle/quiescence outstanding. No new dependencies/schema or formal acceptance. Target execution pending.
