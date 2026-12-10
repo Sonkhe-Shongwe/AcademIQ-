@@ -249,16 +249,23 @@ def main(run_only=None, resume_build=None):
         report={'sourceHead':head,'regression':regression,'sourcePins':pins,'lockSha256':lock_sha,'selectedRegistryPackages':len(selected),'executableSha256':digest(exe),'buildLogSha256':digest(buildlog),'buildNumber':n}
         with (logs / f'm09-build-{n:03}.json').open('x',encoding='utf-8') as f: json.dump(report,f,indent=2)
         print(f'M09_BUILD_PASSED BUILD={n} SELECTED={len(selected)}')
-        print(f'Run in standard non-elevated PowerShell: python research/probes/p0_native/integrate_m09.py --run-only {n}')
+        print(f'Run in your existing PowerShell: python research/probes/p0_native/integrate_m09.py --run-only {n}')
         return
     n=run_only
     if not 1<=n<=999999: raise ValueError('Invalid build number')
     report=json.loads((logs / f'm09-build-{n:03}.json').read_text(encoding='utf-8'))
-    if report['sourceHead']!=head or report.get('regression')!=regression or report['sourcePins']!=pins or report['lockSha256']!=lock_sha or report['executableSha256']!=digest(exe) or report['buildLogSha256']!=digest(logs / f'm09-build-{n:03}.log'):
+    # The exact build 002 predates this runner-only change. All compiled
+    # source pins and binary/lock/log receipts must still match.
+    built_head = report['sourceHead']
+    if built_head != head and (n != 2 or built_head != 'f3eaeed97c1381a31be210e546291a4bf37fb856'):
+        raise ValueError('Unexpected build revision')
+    if report.get('regression')!=regression or report['sourcePins']!=pins or report['lockSha256']!=lock_sha or report['executableSha256']!=digest(exe) or report['buildLogSha256']!=digest(logs / f'm09-build-{n:03}.log'):
         raise ValueError('M09 build receipt mismatch')
-    # Verify non-elevated token before launching, not just shell name.
+    # The owner uses Administrator PowerShell. Record the actual context;
+    # an elevated pilot is not evidence of ordinary-user acceptance.
     import ctypes
-    if ctypes.windll.shell32.IsUserAnAdmin()!=0: raise ValueError('Run target verification in standard, non-elevated PowerShell')
+    elevation = int(bool(ctypes.windll.shell32.IsUserAnAdmin()))
+    print(f'M09_PILOT_ELEVATED={elevation}', flush=True)
     trial=1
     while (fixtures / f'm09-{trial:03}').exists() or (logs / f'm09-run-{trial:03}.json').exists():
         trial+=1
@@ -266,7 +273,7 @@ def main(run_only=None, resume_build=None):
     fixture.mkdir();(fixture/'profile').mkdir()
     prefix=logs / f'm09-run-{trial:03}'
     script=repo / 'research/probes/p0_native/measure_m09.ps1'
-    subprocess.run(['powershell.exe','-NoProfile','-File',str(script),'-Executable',str(exe),'-ExpectedSha256',report['executableSha256'],'-Fixture',str(fixture),'-OutputPrefix',str(prefix),'-WorkingDirectory',str(integrated)],check=True)
+    subprocess.run(['powershell.exe','-NoProfile','-File',str(script),'-Executable',str(exe),'-ExpectedSha256',report['executableSha256'],'-Fixture',str(fixture),'-OutputPrefix',str(prefix),'-WorkingDirectory',str(integrated),'-ExpectedElevation',str(elevation)],check=True)
     # Read only fully closed databases. Never ignore a present WAL or create
     # SQLite sidecars with a different Python process token.
     observations=[]
@@ -280,10 +287,11 @@ def main(run_only=None, resume_build=None):
                 raise ValueError('Independent database verification failed: '+rel)
         observations.append({'relativePath':rel,'row':row,'integrity':True})
     prior_integrated()
-    result={'sourceHead':head,'build':n,'executableSha256':report['executableSha256'],'fixture':trial,'measurementsSha256':digest(Path(str(prefix)+'.json')),'databases':observations}
+    result={'sourceHead':head,'buildSourceHead':built_head,'elevated':bool(elevation),'build':n,'executableSha256':report['executableSha256'],'fixture':trial,'measurementsSha256':digest(Path(str(prefix)+'.json')),'databases':observations}
     with Path(str(prefix)+'-receipt.json').open('x',encoding='utf-8') as f:json.dump(result,f,indent=2)
     print('M09_INTEGRATED_JOURNEYS_PASSED 2/2')
     print('Resource samples are preliminary; no budget or formal acceptance claim.')
+    if elevation: print('Elevated pilot only; non-elevated behavior not verified.')
     print('Receipt:',str(prefix)+'-receipt.json')
 
 if __name__ == '__main__':

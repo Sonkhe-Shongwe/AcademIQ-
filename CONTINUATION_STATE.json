@@ -1044,6 +1044,11 @@
       "path": "docs/evidence/2026-12-10-EV-0094-m09-regression-pass-staging-resume.md",
       "purpose": "EV-0094 fixture 027 native regression verified, desktop staging refusal and guarded resume",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0095-admin-runtime-pilot.md",
+      "purpose": "EV-0095 owner build screenshot and elevated pilot runner prepared",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1052,9 +1057,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0094 AQ-P0-M09-001 RECONCILED partial: fixture 027 native regression PASS 116/116, zero failed, seven ignored, build 3.18s, run 27.63s, 14/14 source pins and 26/26 worker markers matched. Desktop staging STOPPED at README.md before compile. Exact fixture 027 receipt reuse and non-build README exclusion prepared AQ-P0-M09-002; no Rust/desktop/lock changes or repeat regression. M09 partial, 8/9 implemented and verified, formal 0/33.",
+    "evidenceSummary": "EV-0095: owner screenshot reports M09_BUILD_PASSED BUILD=2 SELECTED=252, cached build completion 0.77s and five nonfatal warnings. Run-only 2 reached elevation guard after receipt checks; no desktop launched. Owner reaffirms Administrator PowerShell workflow. AQ-P0-M09-003 PREPARED elevated pilot using existing exact build 002 and all preserved source/binary/lock/regression checks; actual token recorded and checked. No rebuild or repeat regression. Non-elevated acceptance remains unverified; M09 partial, P0 8/9 implemented/verified, formal 0/33.",
     "unexecutedChecks": [
-      "AQ-P0-M09-002: exact fixture 027 receipt reuse and locked offline desktop build, two non-elevated measured journeys, full resource/installed/applicable acceptance",
+      "AQ-P0-M09-003: build 002 exact receipt reconciliation, two elevated measured journeys; resource and applicable ordinary-user/installed acceptance pending",
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1130,7 +1135,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "e356c31d4ca4b0790b43bd884c7c58fae65ebe34",
+      "remoteHeadSha": "f3eaeed97c1381a31be210e546291a4bf37fb856",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1139,7 +1144,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0094 AQ-P0-M09-001 RECONCILED partial: 027 native regression 116/116 (14/14 source pins, 26/26 markers), desktop staging stopped before compile at historical README.md. AQ-P0-M09-002 PREPARED guarded runner-only resume. Clean main, exact HEAD fast-forward, validate state; python research/probes/p0_native/integrate_m09.py --resume-build 27 in Admin PowerShell. Verify original raw log, executable receipt, 14 native pins; retain exact binaries, preserve historical README unmodified, exact executable source/asset guards and locks. Expected M09_REGRESSION_RECEIPT_VERIFIED FIXTURE=027 116/116 and M09_BUILD_PASSED BUILD=<n>. No repeat regression, no restart, no blind retry. After build pass, --run-only <n> in ordinary PowerShell same HEAD, upload evidence. M09 partial, P0 8/9 implemented/verified, formal 0/33. ADR-026 R0, no P1 deferral, A7 or installation/release. Local unpublished unknown.",
+  "nextAuthorizedAction": "EV-0095 AQ-P0-M09-002 build 002 owner-reported PASS; run-only stopped before launch at elevation guard. AQ-P0-M09-003 PREPARED Administrator pilot, exact clean main fast-forward and validator; python research/probes/p0_native/integrate_m09.py --run-only 2. Reuse exact original build HEAD and all compiled pins, binary, lock, regression and build log digests; no rebuild/retest/restart. Expect M09_PILOT_ELEVATED=1, two measured journeys, M09_INTEGRATED_JOURNEYS_PASSED 2/2. Preserve build and runtime receipts. Elevated pilot not ordinary-user acceptance; retain applicable criteria. M09 partial, P0 8/9 implemented/verified, formal 0/33, R0, ADR-026 restrictions unchanged.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1492,6 +1497,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0094-m09-regression-pass-staging-resume.md",
       "role": "EV-0094 AQ-P0-M09-001 partial outcome, exact receipt reuse, AQ-P0-M09-002 prepared"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0095-admin-runtime-pilot.md",
+      "role": "EV-0095 owner standard Administrator workflow reaffirmed; pilot prepared"
     }
   ],
   "existingGovernance": {
@@ -1522,6 +1531,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "608aa12b4fc87313cfc3a8204d35de6e38b71fad7e791b958026349e57ac457b"
+    "canonicalSha256": "f4c476280995fc758013068927ae5c2a291f322a45c073c92ebdb094a2891cc3"
   }
 }

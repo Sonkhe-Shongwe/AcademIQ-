@@ -299,3 +299,7 @@ EV-0093 AQ-P0-M09-001 PREPARED: integrated private desktop synthetic source, sha
 ## 2026-12-10 | EV-0094 M09 regression and staging diagnosis
 
 EV-0094 AQ-P0-M09-001 RECONCILED partial: fixture 027 native regression PASS 116/116, zero failed, seven ignored, build 3.18s, run 27.63s, 14/14 source pins and 26/26 worker markers matched. Desktop staging STOPPED at README.md before compile. Exact fixture 027 receipt reuse and non-build README exclusion prepared AQ-P0-M09-002; no Rust/desktop/lock changes or repeat regression. M09 partial, 8/9 implemented and verified, formal 0/33.
+
+## 2026-12-10 | EV-0095 Administrator runtime pilot
+
+EV-0095: owner screenshot reports M09_BUILD_PASSED BUILD=2 SELECTED=252, cached build completion 0.77s and five nonfatal warnings. Run-only 2 reached elevation guard after receipt checks; no desktop launched. Owner reaffirms Administrator PowerShell workflow. AQ-P0-M09-003 PREPARED elevated pilot using existing exact build 002 and all preserved source/binary/lock/regression checks; actual token recorded and checked. No rebuild or repeat regression. Non-elevated acceptance remains unverified; M09 partial, P0 8/9 implemented/verified, formal 0/33.

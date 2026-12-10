@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory=$true)][string]$ExpectedSha256,
     [Parameter(Mandatory=$true)][string]$Fixture,
     [Parameter(Mandatory=$true)][string]$OutputPrefix,
-    [Parameter(Mandatory=$true)][string]$WorkingDirectory
+    [Parameter(Mandatory=$true)][string]$WorkingDirectory,
+    [Parameter(Mandatory=$true)][ValidateSet(0,1)][int]$ExpectedElevation
 )
 $ErrorActionPreference = 'Stop'
 if ((Get-FileHash -LiteralPath $Executable -Algorithm SHA256).Hash.ToLowerInvariant() -ne $ExpectedSha256) { throw 'Executable digest mismatch' }
@@ -97,9 +98,9 @@ for ($trial=1; $trial -le 2; $trial++) {
     }
     $raw=Get-Content -LiteralPath $stdout -Raw
     $expectedEpoch=if($trial -eq 1){1}else{2}
-    $pass=($exitCode -eq 0 -and $remaining -eq 0 -and $null -ne $ready -and $prompted -and $raw -match 'DESKTOP_ELEVATED=0' -and $raw -match "DESKTOP_START_EPOCH=$expectedEpoch" -and $raw -match "DESKTOP_PRIVATE_JOURNEY_PASS start_epoch=$expectedEpoch end_epoch=2 version=4" -and $raw -match 'DESKTOP_WORKER_OVERLAP_END active=0 root_exit=81' -and $raw -match 'WINDOW_CLOSE_REQUESTED' -and $raw -match 'EXIT_MS=' -and @($samples|Where-Object phase -eq 'idle').Count -gt 0 -and @($samples|Where-Object phase -eq 'worker-overlap').Count -gt 0 -and $raw -notmatch 'DESKTOP_DENIED_SENTINEL_EXECUTED')
-    $runs += [pscustomobject]@{trial=$trial;baseline=$baseline;windowObservedMs=$window;bridgeReadyObservedMs=$ready;journeyStartObservedMs=$journeyStart;samples=$samples;exitCode=$exitCode;remainingObservedProcesses=$remaining;knownProcessCount=$known.Count;failure=$failure;journeyPassed=($pass -and -not $failure)}
-    @{executableSha256=$ExpectedSha256;measurementScope='two preliminary sequential runs; sampled attributable process tree, not installed acceptance';runs=$runs}|ConvertTo-Json -Depth 10|Set-Content -LiteralPath "$OutputPrefix.json" -Encoding UTF8
+    $pass=($exitCode -eq 0 -and $remaining -eq 0 -and $null -ne $ready -and $prompted -and $raw -match "(?m)^DESKTOP_ELEVATED=$ExpectedElevation\s*$" -and $raw -match "DESKTOP_START_EPOCH=$expectedEpoch" -and $raw -match "DESKTOP_PRIVATE_JOURNEY_PASS start_epoch=$expectedEpoch end_epoch=2 version=4" -and $raw -match 'DESKTOP_WORKER_OVERLAP_END active=0 root_exit=81' -and $raw -match 'WINDOW_CLOSE_REQUESTED' -and $raw -match 'EXIT_MS=' -and @($samples|Where-Object phase -eq 'idle').Count -gt 0 -and @($samples|Where-Object phase -eq 'worker-overlap').Count -gt 0 -and $raw -notmatch 'DESKTOP_DENIED_SENTINEL_EXECUTED')
+    $runs += [pscustomobject]@{trial=$trial;expectedElevation=$ExpectedElevation;baseline=$baseline;windowObservedMs=$window;bridgeReadyObservedMs=$ready;journeyStartObservedMs=$journeyStart;samples=$samples;exitCode=$exitCode;remainingObservedProcesses=$remaining;knownProcessCount=$known.Count;failure=$failure;journeyPassed=($pass -and -not $failure)}
+    @{executableSha256=$ExpectedSha256;expectedElevation=$ExpectedElevation;measurementScope='two preliminary sequential runs; sampled attributable process tree, not installed acceptance';runs=$runs}|ConvertTo-Json -Depth 10|Set-Content -LiteralPath "$OutputPrefix.json" -Encoding UTF8
     if(-not $pass -or $failure){throw 'M09 journey incomplete; preserve logs'}
 }
 Write-Host 'M09_MEASURED_JOURNEYS_PASSED 2/2'
