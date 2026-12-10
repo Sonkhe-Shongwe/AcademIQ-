@@ -51,3 +51,7 @@ Owner selected P0 closure first. Main, zero changed/untracked items, seven comma
 ## Exact toolchain reported (EV-0047)
 
 Owner reported exact versions, MSVC toolchain and local HEAD; remote comparison confirms ancestor, 22 commits behind at EV-0046. No sync performed. [Evidence](../evidence/2026-12-10-EV-0047-windows-toolchain-candidate.md). [Pinned native probe proposal](P0_NATIVE_PROBE_PLAN.md) selects initial evaluation candidate only. Next guarded owner-local fast-forward and validator plus bounded probe authority; no further generic diagnostic.
+
+## ADR-025 authorized probe (EV-0048)
+
+Owner granted isolated native Tauri feasibility and verified R0 project-scoped downloads. Source staged under [research/probes/p0_native](../../research/probes/p0_native/README.md); actual Windows sync/prepare/build still unobserved. Next owner-local guarded fast-forward, existing validator, archive exact probe source into fresh isolated temp directory and run non-elevated prepare.ps1. Return lock and audit/license evidence before compile. All original acceptance checks retained.

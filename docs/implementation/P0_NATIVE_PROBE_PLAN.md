@@ -1,6 +1,6 @@
 # P0 | Isolated native probe proposal
 
-Status: proposed, not a final stack decision or production authorization. [EV-0047](../evidence/2026-12-10-EV-0047-windows-toolchain-candidate.md). Owner prioritizes P0 closure first. Use installed Windows toolchain, no global installs or unrelated changes.
+Status: bounded feasibility execution authorized by ADR-025; candidate not a final stack decision or production authorization. [EV-0047](../evidence/2026-12-10-EV-0047-windows-toolchain-candidate.md). Owner prioritizes P0 closure first. Use installed Windows toolchain, no global installs or unrelated changes.
 
 ## Candidate and scope
 
@@ -14,3 +14,7 @@ First candidate is the original A5 Tauri/Rust/WebView2 route, with exact propose
 4. If feasible, prepare explicit native stack disposition and target P0 adapter/ACL/worker tests with preserved command, database, file and recovery invariants. Actual live restore activation and epoch handling remain outstanding. Verify installer/upgrade/uninstall only when authorized, then evaluate each original P0-C01/C02/C03 acceptance check. Preserve all TG and AC requirements. No P1 deferral or A7/release authority.
 
 No source scaffold or build is represented as executed. Exact dependency lock and rights audit are required before build; no need for further broad hardware inventory. [Target handoff](P0_TARGET_VERIFICATION_HANDOFF.md).
+
+## Authorized preparation (EV-0048)
+
+[Probe source and instructions](../../research/probes/p0_native/README.md) are staged for isolated Windows execution. Fresh project-local cache selected to avoid modifying shared dependency state; necessary public registry downloads authorized, no global installs. Six audit tests and five mocked frontend/config checks passed; actual dependencies, Rust build and native run unexecuted. Only owner-local guarded synchronization and preparation run are next. Send Cargo.lock, audit.json and license-texts.zip, not local-path metadata.json. Review complete selected dependency rights and build-script inventory before locked offline compile. No additional generic diagnostics or native commitment. [Evidence](../evidence/2026-12-10-EV-0048-native-probe-preparation.md).

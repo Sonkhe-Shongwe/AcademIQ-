@@ -33,10 +33,11 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (phased portable implementation)",
+      "title": "Working vertical slices (portable plus bounded native P0 feasibility)",
       "prerequisites": [
         "A5 adopted; independently testable portable slices only; applicable TG prerequisites retained",
-        "P0 first; no irreversible native/runtime commitments, installation, deployment, release, paid services or private transfer; A7 separate"
+        "P0 first; no irreversible native/runtime commitments, installation, deployment, release, paid services or private transfer; A7 separate",
+        "ADR-025 isolated Tauri P0 feasibility and necessary verified R0 project-scoped dependency downloads only; exact rights audit before offline build; no final stack choice or production data, global install, deployment or release"
       ],
       "authorizationRequired": false
     },
@@ -78,7 +79,7 @@
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
     "decisionRegisterRef": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-    "latestAdr": "ADR-024"
+    "latestAdr": "ADR-025"
   },
   "phases": [
     {
@@ -638,6 +639,26 @@
       "path": "docs/implementation/P0_NATIVE_PROBE_PLAN.md",
       "purpose": "Proposed exact direct-pin isolated Windows native probe and authority sequence",
       "status": "drafted"
+    },
+    {
+      "path": "research/probes/p0_native/README.md",
+      "purpose": "Authorized isolated native feasibility scaffold; compile pending",
+      "status": "drafted"
+    },
+    {
+      "path": "research/probes/p0_native/audit_dependencies.py",
+      "purpose": "Six synthetic crate audit tests passed; actual dependency audit pending",
+      "status": "tested"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0048-native-probe-preparation.md",
+      "purpose": "ADR-025 scope, prepared operation and observed source checks",
+      "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0048-native-probe-results.json",
+      "purpose": "Exact scaffold pins and pre-build audit/mock results",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -646,7 +667,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "Current: A4 adopted 120/120 source and owner-reported 44/44 browser (EV-0026/27); A5 adopted 4/4 drafts, 70/70 structural checks (EV-0027..30,37); 194/194 isolated feasibility assertions (EV-0031..36); P0 source 51/51, identical published rerun (EV-0037). EV-0038 documentation audit reconciles authority, navigation and evidence; no additional source or acceptance credit. Native validator execution pending; connector equivalent checks only. Historical detail in docs/evidence/README.md and preserved receipts. EV-0039: 26/26 new portable SQLite assertions, 51/51 original boundary regression after harness correction; 77/77 source assertion instances, full acceptance unchanged. EV-0040: 20/20 new portable storage guards; 26/26 SQLite regression. 97 distinct verified P0 source assertions; full gates unchanged. EV-0041: 29/29 new response integration, 77/77 regressions; 126 distinct verified P0 source assertions; full gates unchanged. EV-0042: 22/22 new private file custody assertions; 148 cumulative verified P0 source assertions, prior suites not rerun; full gates unchanged. EV-0043: 22/22 new private backup assertions and 148/148 regressions; 170 distinct verified P0 source assertions; full gates unchanged. EV-0044: 21/21 new restore staging/selection and 170/170 regressions; 191 distinct verified P0 source assertions; full gates unchanged. EV-0045: 15/15 new startup/readiness and 191/191 regressions; 206 distinct verified P0 source assertions; full gates unchanged; target handoff prepared. EV-0046: owner-reported partial target inventory, no new tests or acceptance; local HEAD and exact toolchain pending. EV-0047: owner exact toolchain/HEAD, independent reported ancestor comparison and candidate top-level rights preflight; no new tests or acceptance.",
+    "evidenceSummary": "Current: A4 adopted 120/120 source and owner-reported 44/44 browser (EV-0026/27); A5 adopted 4/4 drafts, 70/70 structural checks (EV-0027..30,37); 194/194 isolated feasibility assertions (EV-0031..36); P0 source 51/51, identical published rerun (EV-0037). EV-0038 documentation audit reconciles authority, navigation and evidence; no additional source or acceptance credit. Native validator execution pending; connector equivalent checks only. Historical detail in docs/evidence/README.md and preserved receipts. EV-0039: 26/26 new portable SQLite assertions, 51/51 original boundary regression after harness correction; 77/77 source assertion instances, full acceptance unchanged. EV-0040: 20/20 new portable storage guards; 26/26 SQLite regression. 97 distinct verified P0 source assertions; full gates unchanged. EV-0041: 29/29 new response integration, 77/77 regressions; 126 distinct verified P0 source assertions; full gates unchanged. EV-0042: 22/22 new private file custody assertions; 148 cumulative verified P0 source assertions, prior suites not rerun; full gates unchanged. EV-0043: 22/22 new private backup assertions and 148/148 regressions; 170 distinct verified P0 source assertions; full gates unchanged. EV-0044: 21/21 new restore staging/selection and 170/170 regressions; 191 distinct verified P0 source assertions; full gates unchanged. EV-0045: 15/15 new startup/readiness and 191/191 regressions; 206 distinct verified P0 source assertions; full gates unchanged; target handoff prepared. EV-0046: owner-reported partial target inventory, no new tests or acceptance; local HEAD and exact toolchain pending. EV-0047: owner exact toolchain/HEAD, independent reported ancestor comparison and candidate top-level rights preflight; no new tests or acceptance. EV-0048: ADR-025 isolated Tauri feasibility authorized; 6/6 Python audit and 5/5 mock/config pre-build checks; no Rust/Windows compile or formal credit; 206 portable unchanged.",
     "unexecutedChecks": [
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
@@ -722,7 +743,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "0e682e8d7f96749f6747924a6b443f55f74eac65",
+      "remoteHeadSha": "048e97d268840817bff78796fd549ca6c14fa361",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -731,7 +752,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "P0 closure first. Owner to explicitly run guarded fast-forward of confirmed primary clone (previously clean local 3c093c3, ancestor of remote 0e682e8 by 22 commits) and structural validator; verify resulting HEAD and cleanliness. Seek bounded authority for isolated synthetic Tauri 2.13.0 / tauri-build 2.8.0 candidate using installed Rust 1.99.1 MSVC and WebView2; resolve lockfile/cache offline first, any necessary R0 project-scoped dependency fetch only with explicit approval, complete exact artifact/licence checks before build. No global install, final stack selection, P1 deferral, production data, release or A7.",
+  "nextAuthorizedAction": "P0 native feasibility under ADR-025: owner-local non-elevated guarded primary-clone fast-forward (last owner HEAD 3c093c3; recheck current branch/cleanliness/ancestry) and structural validator. Archive exact reviewed research/probes/p0_native into a fresh isolated temp workspace, execute prepare.ps1 for project-scoped official registry dependency resolution/fetch and read-only audit only. Return Cargo.lock, audit.json and license-texts.zip; keep metadata.json local. Review exact selected dependency hashes, license texts, build scripts and rights before locked offline native compilation. No repeated approval for admitted probe work; no final platform choice, global install, production data, deployment, release or A7. P0 dependency retained.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -896,6 +917,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0047-windows-toolchain-candidate.md",
       "role": "Owner-reported Windows toolchain, verified reported local ancestor, proposed Tauri evaluation; no formal credit"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0048-native-probe-preparation.md",
+      "role": "ADR-025 bounded native feasibility authorization; 11 pre-build checks, no native execution or formal acceptance"
     }
   ],
   "existingGovernance": {
@@ -926,6 +951,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "ac0f2f88947daedefae8a947b5d3048cbd62be9d31afc083a7877c57639477f6"
+    "canonicalSha256": "ede8d9ccc3381e33571de72df9abdc0d48793f4d919c4029dd558fc75a649bff"
   }
 }

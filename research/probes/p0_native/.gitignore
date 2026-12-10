@@ -1,0 +1,8 @@
+/target/
+/.cargo-home/
+/profile/
+/metadata.json
+/audit.json
+/license-texts.zip
+/__pycache__/
+/Cargo.lock

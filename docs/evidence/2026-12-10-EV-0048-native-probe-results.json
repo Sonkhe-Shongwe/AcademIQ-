@@ -1,0 +1,94 @@
+{
+  "evidence": "EV-0048",
+  "expectedParent": "048e97d268840817bff78796fd549ca6c14fa361",
+  "sourceBlobs": {
+    "audit_dependencies.py": "305bf5d5e744a0e291f952481ee03a003941731d",
+    "test_audit.py": "e970f0e105876686ba1ab5486aa3075bfa40ba03",
+    "Cargo.toml": "c14f6b467bb95e6869ef8abfdd054d185d63a6c2",
+    "build.rs": "2612b47a9b0d1aebd363a4fa8698240ff52fed31",
+    "src/main.rs": "1a0d9713fd76fd0f906ed1e61d8dc3ed182aa16e",
+    "tauri.conf.json": "deba6fe64970807add71a5f2ad6ce9a3871402eb",
+    "capabilities/probe-main.json": "3b7183c112f68866aa05f3917e072eae9753aa62",
+    "frontend/index.html": "130c71cd97dbed4557171c1e97ab7e456085d11d",
+    "frontend/style.css": "cd19ae360c51acee980eaf58fbe80b7027535343",
+    "frontend/probe.js": "c4758bbd835c0a6f2c400eae3d4cf3955b515e08",
+    ".gitignore": "178e3bd330bac5acf849c8b8e2c4e0b74f16a71d",
+    "prepare.ps1": "efe2a3c6952f1ccd3c4fadfa95824dd8fd18d328",
+    "README.md": "44c8397020f50df86d8d0872495732a22ed4efbd",
+    "icons/icon.ico": "f50993a247c7b9d84b0a108eaa5e8b7d968df2fc"
+  },
+  "localAudit": {
+    "runtime": "Python 3.13.5 Linux",
+    "command": "python test_audit.py",
+    "sourceSha256": "72e461e758b3490c2f65c2357caf14a8b8c2e03aab56e748274745b61f844334",
+    "testSha256": "1ab67bb912193f788cdd4491ac6e8320ca755385242a8f40363b90407c48a6fd",
+    "results": [
+      {
+        "name": "valid archive and deduplicated license texts",
+        "passed": true
+      },
+      {
+        "name": "tampered crate archive rejected",
+        "passed": true
+      },
+      {
+        "name": "unapproved registry rejected",
+        "passed": true
+      },
+      {
+        "name": "unselected direct pin rejected",
+        "passed": true
+      },
+      {
+        "name": "missing archive rejected",
+        "passed": true
+      },
+      {
+        "name": "audit output no overwrite",
+        "passed": true
+      }
+    ],
+    "passed": 6,
+    "failed": 0
+  },
+  "connectorMocks": {
+    "results": [
+      {
+        "name": "allow-and-deny",
+        "passed": true
+      },
+      {
+        "name": "wrong-status",
+        "passed": true
+      },
+      {
+        "name": "sentinel-executed",
+        "passed": true
+      },
+      {
+        "name": "generic-error",
+        "passed": true
+      },
+      {
+        "name": "configuration scope",
+        "passed": true
+      }
+    ],
+    "passed": 5,
+    "failed": 0,
+    "scope": "Mocked JavaScript invoke and configuration checks; not actual Tauri IPC"
+  },
+  "totalNew": 11,
+  "totalFailed": 0,
+  "priorPortable": {
+    "passed": 206,
+    "scope": "EV-0045 historical verified unchanged; not rerun"
+  },
+  "native": {
+    "lockResolved": false,
+    "cratesFetched": false,
+    "compiled": false,
+    "executed": false
+  },
+  "additionalCostZAR": 0
+}
