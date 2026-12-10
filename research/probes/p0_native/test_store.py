@@ -39,28 +39,25 @@ def main():
     # Stage only the known transition from the previous tested source.
     names = ('Cargo.toml', 'src/lib.rs', 'src/transaction.rs', 'src/upgrade.rs', 'src/private_path.rs', 'migrations/001.sql', 'migrations/002.sql')
     canonical = {name: subprocess.check_output(['git', 'show', 'HEAD:src/native/p0_store/' + name], cwd=repo) for name in names}
-    previous_lib = subprocess.check_output(['git', 'cat-file', 'blob', '2669698bd27bfc3903ce2631ca1b91a9afa98ce8'], cwd=repo)
+    previous_private = subprocess.check_output(['git', 'cat-file', 'blob', 'e4bfc111cea55c6de0e60213c7d8b0e2e83ff68d'], cwd=repo)
     for name, data in canonical.items():
         target = store / name
         if target.exists():
             prior = target.read_bytes()
-            if prior != data and not (name == 'src/lib.rs' and prior == previous_lib):
+            if prior != data and not (name == 'src/private_path.rs' and prior == previous_private):
                 raise ValueError('Staged source differs: ' + name)
-        elif name != 'src/private_path.rs':
+        else:
             raise ValueError('Staged source missing: ' + name)
     for directory, allowed in (('src', {'lib.rs', 'transaction.rs', 'upgrade.rs', 'private_path.rs'}), ('migrations', {'001.sql', '002.sql'})):
         if not {p.relative_to(store / directory).as_posix() for p in (store / directory).rglob('*') if p.is_file()} <= allowed:
             raise ValueError('Unexpected source inventory before staging')
-    for name in ('src/lib.rs', 'src/private_path.rs'):
+    for name in ('src/private_path.rs',):
         target = store / name
         if not target.exists() or target.read_bytes() != canonical[name]:
             stage = target.with_name(target.name + '.next')
             with stage.open('xb') as f:
                 f.write(canonical[name])
-            if name == 'src/private_path.rs':
-                stage.rename(target)  # Windows refuses an existing destination
-            else:
-                stage.replace(target)
+            stage.replace(target)  # only the verified prior private-path blob may be replaced
     for name, data in canonical.items():
         if (store / name).read_bytes() != data:
             raise ValueError('Staged source verification failed: ' + name)
@@ -112,7 +109,7 @@ def main():
     for marker in ('ABRUPT_EXIT_VERIFIED point=4 child_code=73 prior=(1, 0, 0)', 'ABRUPT_EXIT_VERIFIED point=5 child_code=74 prior=(2, 1, 1)'):
         if marker not in result:
             raise SystemExit('Missing abrupt exit evidence; preserve log')
-    for marker in ('PRIVATE_FAMILY_VERIFIED', 'PRIVATE_REPARSE_REJECTED', 'PRIVATE_BROAD_ACL_REJECTED'):
+    for marker in ('PRIVATE_FAMILY_VERIFIED', 'PRIVATE_REPARSE_REJECTED', 'PRIVATE_BROAD_ACL_REJECTED', 'PRIVATE_INHERITANCE_FIXTURE', 'PRIVATE_UNPROTECTED_REJECTED'):
         if marker not in result:
             raise SystemExit('Missing private path evidence; preserve log')
     print('NATIVE_STORE_TESTS_PASSED 40/40')

@@ -189,3 +189,7 @@ Consolidated current scorecard, native P0 execution and gate residuals; removed 
 ## 2026-12-10 | EV-0067 native abrupt recovery and private path
 
 Owner-uploaded Windows log independently inspected: 30/30 tests, both abrupt exit markers, 3.82s compile and 1.30s tests. Ten Windows-only private-path/ACL tests and guarded runner transition prepared; no new dependencies, production file opening or formal acceptance. Target execution pending.
+
+## 2026-12-10 | EV-0068 private path partial pass
+
+39/40 native tests passed (all 30 previous, nine new); one inheritance assertion failed without actual guard result. Test-only explicit inheritance transition and readback prepared, production guard unchanged. No new dependency or acceptance. Full target rerun pending.

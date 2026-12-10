@@ -71,7 +71,8 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0065 | [Complete desktop integration and abrupt-exit test preparation](2026-12-10-EV-0065-integrated-pass-abrupt-exit.md) | 2/2 journeys; 252/252 selected package identities; two new tests pending |
 | EV-0066 | [Documentation audit and directive optimization](2026-12-10-EV-0066-documentation-audit.md) | Documentation only; no runtime/acceptance change |
 | EV-0067 | [Abrupt-exit pass and private Windows path boundary](2026-12-10-EV-0067-abrupt-pass-private-path.md) | 30/30 Windows store, 2/2 new abrupt exits; 10 private-path tests authored/unexecuted |
+| EV-0068 | [Private-path failure and targeted inheritance correction](2026-12-10-EV-0068-private-path-inheritance-correction.md) | 39/40; 9/10 new; one fixture-only correction unexecuted |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
-Previous scorecard and index snapshots remain reachable at [pre-audit revision](https://github.com/Sonkhe-Shongwe/AcademIQ-/tree/d58f0cae4d9cbe62360088577426def7a6b4aaf7). 
+Previous scorecard and index snapshots remain reachable at [pre-audit revision](https://github.com/Sonkhe-Shongwe/AcademIQ-/tree/d58f0cae4d9cbe62360088577426def7a6b4aaf7).

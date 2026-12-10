@@ -57,6 +57,9 @@ unsafe extern "system" {
     fn GetSecurityInfo(handle: Ptr, object_type: u32, information: u32, owner: *mut Ptr,
         group: *mut Ptr, dacl: *mut Ptr, sacl: *mut Ptr, descriptor: *mut Ptr) -> u32;
     fn GetSecurityDescriptorControl(descriptor: Ptr, control: *mut u16, revision: *mut u32) -> i32;
+    #[cfg(test)]
+    fn SetSecurityInfo(handle: Ptr, object_type: u32, information: u32, owner: Ptr,
+        group: Ptr, dacl: Ptr, sacl: Ptr) -> u32;
     fn IsValidAcl(acl: Ptr) -> i32;
     fn GetAclInformation(acl: Ptr, info: Ptr, length: u32, class: u32) -> i32;
     fn GetAce(acl: Ptr, index: u32, ace: *mut Ptr) -> i32;
@@ -330,9 +333,55 @@ mod tests {
         assert!(matches!(PrivateRoot::open(&p),Err(StoreError::Guard("ACL_PRINCIPAL"))));
     }
     #[test] fn rejects_unprotected_root() {
-        let p=fixture("private-inherit"); let u=UserSid::current().unwrap();
-        make_dir(&p,&private_sddl(&u,true).unwrap().replace("D:P","D:"));
-        assert!(matches!(PrivateRoot::open(&p),Err(StoreError::Guard("ACL_INHERITANCE"))));
+        // Use a fresh, verified private parent: the inherited ACEs are limited
+        // to the current user and System. Never alter an existing owner directory.
+        let parent=PrivateRoot::create_new(&fixture("private-inherit")).unwrap();
+        let p=parent.path.join("child");
+        let child=PrivateRoot::create_new(&p).unwrap();
+        drop(child);
+        let h=OpenOptions::new().read(true)
+            .access_mode(READ_CONTROL|0x40000|READ_ATTRIBUTES) // WRITE_DAC, test only
+            .share_mode(SHARE_READ_WRITE).custom_flags(OPEN_REPARSE_POINT|BACKUP_SEMANTICS)
+            .open(&p).unwrap();
+        check_info(&h,true).unwrap();
+        unsafe {
+            let (mut owner,mut acl,mut sd)=(null_mut(),null_mut(),null_mut());
+            let rc=GetSecurityInfo(h.as_raw_handle(),1,5,&mut owner,null_mut(),&mut acl,null_mut(),&mut sd);
+            let _before=Local(sd);
+            assert_eq!(rc,0,"fixture security read failed");
+            assert!(!sd.is_null() && !owner.is_null() && !acl.is_null(),"fixture descriptor incomplete");
+            assert_ne!(IsValidSid(owner),0);
+            assert_ne!(EqualSid(owner,parent.user.ptr()),0);
+            assert_ne!(IsValidAcl(acl),0);
+            let (mut control,mut revision)=(0u16,0u32);
+            assert_ne!(GetSecurityDescriptorControl(sd,&mut control,&mut revision),0);
+            assert_ne!(control&DACL_PROTECTED,0,"initial fixture not protected");
+            // Explicitly enable inheritance on this empty synthetic child.
+            // Never pass a null DACL. The parent remains private and unchanged.
+            let rc=SetSecurityInfo(h.as_raw_handle(),1,0x20000004,
+                null_mut(),null_mut(),acl,null_mut());
+            assert_eq!(rc,0,"fixture inheritance transition failed: {rc}");
+            let (mut owner2,mut acl2,mut sd2)=(null_mut(),null_mut(),null_mut());
+            let rc=GetSecurityInfo(h.as_raw_handle(),1,5,&mut owner2,null_mut(),&mut acl2,null_mut(),&mut sd2);
+            let _after=Local(sd2);
+            assert_eq!(rc,0,"fixture security reread failed");
+            assert!(!sd2.is_null() && !owner2.is_null() && !acl2.is_null(),"fixture descriptor incomplete");
+            assert_ne!(IsValidSid(owner2),0);
+            assert_ne!(EqualSid(owner2,parent.user.ptr()),0);
+            assert_ne!(IsValidAcl(acl2),0);
+            let (mut after,mut revision2)=(0u16,0u32);
+            assert_ne!(GetSecurityDescriptorControl(sd2,&mut after,&mut revision2),0);
+            println!("PRIVATE_INHERITANCE_FIXTURE before=0x{control:04x} after=0x{after:04x}");
+            assert_ne!(after&DACL_PRESENT,0,"fixture DACL absent");
+            assert_eq!(after&DACL_PROTECTED,0,"fixture still protected after transition");
+        }
+        drop(h);
+        match PrivateRoot::open(&p) {
+            Err(StoreError::Guard("ACL_INHERITANCE"))=>println!("PRIVATE_UNPROTECTED_REJECTED"),
+            Err(e)=>panic!("wrong rejection: {e:?}"),
+            Ok(_)=>panic!("unprotected synthetic child incorrectly admitted"),
+        }
+        check_acl(parent._ancestors.last().unwrap(),&parent.user,true).unwrap();
     }
     #[test] fn verifies_fixed_database_family() {
         let r=PrivateRoot::create_new(&fixture("private-family")).unwrap();

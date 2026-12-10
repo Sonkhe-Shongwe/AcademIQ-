@@ -874,6 +874,11 @@
       "path": "src/native/p0_store/src/private_path.rs",
       "purpose": "Native Windows trusted synthetic private directory/database family guard and ten tests; Windows execution pending",
       "status": "proposed"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0068-private-path-inheritance-correction.md",
+      "purpose": "EV-0068 independently inspected 39/40 Windows suite and targeted inheritance fixture correction",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -882,7 +887,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0067: Windows store 30/30 (+2; +7.14%), both abrupt child exits verified, 3.82s compile/1.30s tests; ten private-path/ACL tests prepared, unexecuted. Prior: A4 120/120 source, owner-reported 44/44 browser (EV-0026/27); A5 70/70 structural; A2/A5 194/194 partial feasibility; P0 portable 206/206 (EV-0045); mocked native frontend 6/6 (EV-0063); integrated desktop 2/2, 3 PASS commands, both exit 0, integrity/FK, 252/252 selected dependency identities (EV-0065). Current local validator/custody, full acceptance and target gates pending. No full acceptance credit. See scorecard and evidence register.",
+    "evidenceSummary": "EV-0068: Windows native suite 39/40, all 30 prior regressions and 9/10 private path tests passed; one unprotected-root assertion failed, actual guard return unknown. Compile 3.18s, tests 1.36s; both abrupt exits retained. Test-only explicit ACL inheritance transition/readback prepared, not executed. Prior A4 120/120 source, owner-reported 44/44 browser; A5 70/70; A2/A5 194/194; portable P0 206/206; mocked native frontend 6/6; integrated desktop 2/2 and selected dependency identities 252/252. No full acceptance; current local validator/custody and target gates pending. See scorecard and evidence register.",
     "unexecutedChecks": [
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
@@ -958,7 +963,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "a18d6948426b1342cada8ed60f41ee662baac738",
+      "remoteHeadSha": "66f40094d96739cd19286597adbf36ccbfce089d",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -967,7 +972,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "P0 ADR-026: execute prepared 40-test native Windows store/private-path suite per docs/implementation/P0_TARGET_VERIFICATION_HANDOFF.md. EV-0067 verified 30/30 and both abrupt exits; ten new tests unexecuted. Guarded sync, native validator, updated test_store.py; upload newest numbered log including failure if any. Preserve permanent workspace, locks/cache and both executables; no new downloads, integrated rebuild or OS settings changes. Then actual SQLite file custody/promotion, backup/restore activation, bounded workers, integrated resources and applicable acceptance. No power-loss, full custody, P1 or A7 claim.",
+  "nextAuthorizedAction": "P0 ADR-026: execute corrected 40-test native suite. EV-0068 observed 39/40, 30 prior regressions and 9/10 private path cases; rejects_unprotected_root failed without actual guard result. Test-only explicit inheritance transition on empty synthetic child, readback and exact rejection; production guard unchanged. Guarded sync, validator, test_store.py; upload numbered log including failures. Expect both abrupt markers, five private markers including PRIVATE_INHERITANCE_FIXTURE and PRIVATE_UNPROTECTED_REJECTED. No downloads, OS settings, integrated rebuild, P1 or A7. If still failed, diagnose actual output before further correction. Dependent custody remains pending.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1212,6 +1217,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0067-abrupt-pass-private-path.md",
       "role": "EV-0067 native 30/30, pre/post commit abrupt exits verified; ten new private-path tests unexecuted"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0068-private-path-inheritance-correction.md",
+      "role": "EV-0068 partial pass; original failure retained and one test-only correction prepared"
     }
   ],
   "existingGovernance": {
@@ -1242,6 +1251,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "44ff4823348100d6e14eacf49a63e9ef7076d43c365e90e9afdade0ae705b654"
+    "canonicalSha256": "d92a3b503f2c9c7c4115cd81e1ffe5160bd7aa5088f23150c22389f322df78f4"
   }
 }

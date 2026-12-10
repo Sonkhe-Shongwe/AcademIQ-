@@ -1,15 +1,15 @@
 # P0 | Current target verification handoff
 
-EV-0067: native abrupt exits verified; private-path guard source prepared. Live [state](../../CONTINUATION_STATE.json) owns routing. ADR-026 admits phased native P0 work; no P1 deferral, irreversible production commitment, installer execution, private data, global install, paid services, deployment, release or A7. P0 closure first. R0.
+EV-0068: 39/40 latest native tests, one inheritance fixture correction pending execution. Live [state](../../CONTINUATION_STATE.json) owns routing. ADR-026 admits phased native P0 work; no P1 deferral, irreversible production commitment, installer execution, private data, global install, paid services, deployment, release or A7. P0 closure first. R0.
 
-## Next owner-local batch: 40-test native store/private-path suite
+## Next owner-local batch: corrected 40-test native suite
 
-30/30 verified Windows store tests (including both abrupt exits); ten new Windows-only tests authored, not compiled/executed. Trusted synthetic root creation with exact owner + protected DACL, handle-based path/ACL checks, fixed database family and negative path/link/ACL cases. No production file or actual SQLite custody/restore claim. Use existing primary clone and [permanent workspace](LOCAL_WORKSPACE_CURRENT.md), Administrator PowerShell. No generic inventory, migration, dependency fetch or integrated rebuild. Preserve original and integrated executables, lockfiles, previous logs, local unpublished files.
+EV-0068: 39/40 passed, all 30 prior regressions and nine private-path cases. Only rejects_unprotected_root failed: exact observed return not logged. Test-only correction explicitly enables inheritance on an empty generated child under a verified private synthetic parent, reads back the control bits and checks the exact ACL_INHERITANCE rejection. Production guard unchanged. No skip, weaker assertion or OS settings change. Do not advance dependent custody until this passes.
 
-1. Verify repository/branch main, clean local working tree and absence of divergent/unpublished commits; fetch origin main, compare FETCH_HEAD with freshly verified remote SHA, fast-forward only, verify exact checked-out HEAD. Stop on mismatch; never reset or force.
+1. Guarded primary-clone fetch/fast-forward to verified main HEAD; preserve all prior numbered fixtures/logs and unpublished work.
 2. Run `python docs/continuation/validate_state.py`; stop on failure.
-3. Run `python research/probes/p0_native/test_store.py`. Runner checks reviewed locks/executables/cache and stages only known lib.rs transition plus new private_path.rs. Locked offline, two jobs, fresh numbered fixture/log. No package changes.
-4. Expect `NATIVE_STORE_TESTS_PASSED 40/40`, both prior abrupt-exit markers plus `PRIVATE_FAMILY_VERIFIED`, `PRIVATE_REPARSE_REJECTED`, `PRIVATE_BROAD_ACL_REJECTED`. Symlink creation is part of synthetic test; fail/retain log if unavailable, do not change system settings. Upload newest `.academiq-local/p0-native/logs/native-store-test-*.log` privately even if failed. Never publish raw paths/logs.
+3. Run `python research/probes/p0_native/test_store.py`. It stages only the exact prior private_path.rs transition, preserves reviewed locks/cache and both executables, runs locked offline with two jobs and new numbered fixtures.
+4. Expect 40/40, both abrupt-exit markers, three prior private-path markers, `PRIVATE_INHERITANCE_FIXTURE before=...` and `PRIVATE_UNPROTECTED_REJECTED`. Upload newest log privately even if failed. No dependency downloads or repeated generic diagnostics. If fixture transition or guard still fails, preserve actual diagnostic and reassess before another correction.
 
 ## Remaining decisive checks
 
