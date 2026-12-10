@@ -265,3 +265,7 @@ EV-0085: fixture 020 passed 109/109, six child-only ignored, 14/14 hashes matche
 ## 2026-12-10 | EV-0086 deadline pass and settlement recovery
 
 EV-0086: fixture 021 passed 111/111, six child-only ignored, 14/14 source hashes matched pinned expectations; changed worker independently hashed, 13 unchanged. All 16 required worker markers and final marker; build 3.87s, run 18.44s, unattended 2026ms exit 81, invalid deadline rejected. AQ-P0-WORKER-008 prepared nonce-bound reaped receipt recovery and two tests; expect 113 passes, six ignored; target unexecuted. P0 7/9 (77.8%), M08 partial, no formal credit.
+
+## 2026-12-10 | EV-0087 settlement scope regression
+
+EV-0087: fixture 022 failed 106 passed, 7 failed, six child-only ignored; 14/14 hashes match expected pins, both changed sources independently rehashed. Build 3.90s, run 18.51s. All seven errors EXISTING_THREAD_TOKEN, traced to nested OwnerScope in settle_reaped -> ensure_idle. AQ-P0-WORKER-008 reconciled FAILED; AQ-P0-WORKER-009 prepared narrow lexical-scope correction and unchanged 113-test rerun. Latest full pass remains fixture 021 111/111, current source verification pending; P0 7/9 historical verified, M08 partial, no new formal credit.

@@ -197,24 +197,26 @@ pub(super) fn reconcile_reaped(root:&PrivateRoot,_lease:&SelectionJournal<'_>)->
     settle_reaped(root)
 }
 fn settle_reaped(root:&PrivateRoot)->StoreResult<()> {
-    let _scope=OwnerScope::enter()?;
-    let marker=read_optional(root,MARKER,64)?;
-    let proof=read_optional(root,REAPED,64)?;
-    match (marker,proof){
-        (None,None)=>Ok(()),
-        (Some(_),None)=>guard("WORKER_RECONCILE_REQUIRED"),
-        (Some(m),Some(p)) if valid_marker(&m)&&m==p=>{
-            io(fs::remove_file(root.path.join(MARKER)))?;
-            io(fs::remove_file(root.path.join(REAPED)))?;
-            ensure_idle(root)
+    {
+        let _scope=OwnerScope::enter()?;
+        let marker=read_optional(root,MARKER,64)?;
+        let proof=read_optional(root,REAPED,64)?;
+        match (marker,proof){
+            (None,None)=>return Ok(()),
+            (Some(_),None)=>return guard("WORKER_RECONCILE_REQUIRED"),
+            (Some(m),Some(p)) if valid_marker(&m)&&m==p=>{
+                io(fs::remove_file(root.path.join(MARKER)))?;
+                io(fs::remove_file(root.path.join(REAPED)))?;
+            }
+            (None,Some(p)) if valid_marker(&p)=>{
+                // Interrupted after marker removal, before receipt removal.
+                io(fs::remove_file(root.path.join(REAPED)))?;
+            }
+            _=>return guard("WORKER_RECEIPT_MISMATCH"),
         }
-        (None,Some(p)) if valid_marker(&p)=>{
-            // Interrupted after marker removal, before receipt removal.
-            io(fs::remove_file(root.path.join(REAPED)))?;
-            ensure_idle(root)
-        }
-        _=>guard("WORKER_RECEIPT_MISMATCH"),
-    }
+    } // Revert impersonation before ensure_idle enters its own OwnerScope.
+    // The same exclusive journal lease/worker permit remains held throughout.
+    ensure_idle(root)
 }
 #[derive(Debug,PartialEq,Eq)]
 pub(super) enum Outcome {Exited(u32),Cancelled,TimedOut}

@@ -1004,6 +1004,11 @@
       "path": "docs/evidence/2026-12-10-EV-0086-worker-deadline-pass-settlement.md",
       "purpose": "EV-0086 fixture 021 111/111 and matched source pins; settlement recovery prepared",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0087-settlement-scope-regression-fix.md",
+      "purpose": "EV-0087 fixture 022 failed 106/113; exact scope regression diagnosed and narrow correction prepared",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1012,9 +1017,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0086: fixture 021 passed 111/111, six child-only ignored, 14/14 source hashes matched pinned expectations; changed worker independently hashed, 13 unchanged. All 16 required worker markers and final marker; build 3.87s, run 18.44s, unattended 2026ms exit 81, invalid deadline rejected. AQ-P0-WORKER-008 prepared nonce-bound reaped receipt recovery and two tests; expect 113 passes, six ignored; target unexecuted. P0 7/9 (77.8%), M08 partial, no formal credit. Portable 206/206, desktop 2/2, selected dependencies 252/252 retained; formal 0/33.",
+    "evidenceSummary": "EV-0087: fixture 022 failed 106 passed, 7 failed, six child-only ignored; 14/14 hashes match expected pins, both changed sources independently rehashed. Build 3.90s, run 18.51s. All seven errors EXISTING_THREAD_TOKEN, traced to nested OwnerScope in settle_reaped -> ensure_idle. AQ-P0-WORKER-008 reconciled FAILED; AQ-P0-WORKER-009 prepared narrow lexical-scope correction and unchanged 113-test rerun. Latest full pass remains fixture 021 111/111, current source verification pending; P0 7/9 historical verified, M08 partial, no new formal credit. Portable 206/206, desktop 2/2, selected dependencies 252/252 retained; formal 0/33.",
     "unexecutedChecks": [
-      "AQ-P0-WORKER-008: durable reaping receipt settlement/restart and mismatch tests, 113-test batch; pre-proof crash reconciliation and integrated target remain",
+      "AQ-P0-WORKER-009: corrected 113-test batch; seven fixture 022 failures must clear; pre-proof crash reconciliation and integrated target remain",
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1090,7 +1095,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "2dcc5442a4be28859d176799f7c8c47899ce690e",
+      "remoteHeadSha": "40747ef8f8d66a210627b795871588f43008375c",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1099,7 +1104,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0086 AQ-P0-WORKER-007 RECONCILED 111/111, 14/14 hashes, fixture 021. AQ-P0-WORKER-008 PREPARED nonce-bound settlement recovery and two tests. Guard primary clean main and exact HEAD, fast-forward only, validator and tracked offline runner. Expect 113 passed zero failed six ignored, 14 hashes, 16 prior required worker markers and three new markers, final 113/113. Preserve numbered fixture/main and crash/settlement child logs; diagnose first failure. Pre-proof crash remains fail-closed; no arbitrary launch-crash or power-loss claim. M09 remains. P0 7/9 formal 0/33; ADR-026 R0 restrictions unchanged; no P1 deferral/A7. Local unpublished work unknown.",
+  "nextAuthorizedAction": "EV-0087 AQ-P0-WORKER-008 RECONCILED FAILED 106/113, seven EXISTING_THREAD_TOKEN failures, 14/14 hashes fixture 022. AQ-P0-WORKER-009 PREPARED narrow OwnerScope lexical correction; guard unchanged. Guard primary clean main and exact HEAD, fast-forward only, validator and tracked offline runner. Expect 113 passed zero failed six ignored, 14 hashes, all 19 required worker markers, final 113/113. Preserve 022 and numbered fixture/main and crash/settlement child logs; diagnose first failure. Pre-proof crash remains fail-closed; no arbitrary launch-crash or power-loss claim. M09 remains. P0 7/9 historical verified, formal 0/33; ADR-026 R0 restrictions unchanged; no P1 deferral/A7. Local unpublished work unknown.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1420,6 +1425,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0086-worker-deadline-pass-settlement.md",
       "role": "EV-0086 reconciled watchdog; nonce-bound durable reaping receipt recovery prepared, no formal acceptance"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0087-settlement-scope-regression-fix.md",
+      "role": "EV-0087 failed batch reconciled; nested impersonation correction prepared; no formal acceptance"
     }
   ],
   "existingGovernance": {
@@ -1450,6 +1459,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "fc308d05fb98f13d99c08cd22b2d26cdee084d0a040f8efc2ba7a03bd481e262"
+    "canonicalSha256": "e65d49bf784e80f71a86ab6a031e5da2b89343a9a2e691cfef8bc302db8378a0"
   }
 }
