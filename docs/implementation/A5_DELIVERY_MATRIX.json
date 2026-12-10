@@ -166,6 +166,16 @@
           "scope": "6 mocked frontend command-order, denial and error scenarios; not real native IPC",
           "passed": 6,
           "failed": 0
+        },
+        {
+          "ref": "docs/evidence/2026-12-10-EV-0065-integrated-pass-abrupt-exit.md",
+          "checks": [
+            "P0-C01",
+            "P0-C02"
+          ],
+          "scope": "Two native synthetic desktop persistence journeys, owner runner exit and read-only DB checks; no installed target, full crash or resource acceptance",
+          "passed": 2,
+          "failed": 0
         }
       ]
     },

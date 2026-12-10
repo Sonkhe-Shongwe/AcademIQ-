@@ -13,3 +13,5 @@ EV-0061: Windows schema tests passed 10/10. Added fixed-scope synthetic transact
 EV-0062: Windows schema+transaction suite passed 19/19. Added synthetic-only backup-protected v1->v2 upgrade, unique retained snapshot, equality/integrity checks, transactional rollback and competing writer guard. Nine new tests pending; unchanged dependencies. General prepare_schema still refuses v1; actual Windows ACL, production migration and live restore activation remain pending.
 
 EV-0063: full synthetic schema/transaction/migration suite 28/28 passed on Windows. Integrated desktop candidate now consumes this exact store. No production recovery or private-storage acceptance yet.
+
+EV-0065: two test-only abrupt child exit tests prepared, before and after commit, with parent reopen/retry and bounded child wait. Import warning corrected in source. Expect 30 tests, Windows execution pending; previous 28 verified. No power loss or native file custody claim.

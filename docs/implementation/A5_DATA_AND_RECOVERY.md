@@ -84,3 +84,5 @@ EV-0061: native schema tests 10/10 passed on Windows. Trusted synthetic rename t
 EV-0062: native schema and transaction tests 19/19 passed on Windows; synthetic backup-protected migration prepared, nine tests pending. SQL behavior checked separately in DELETE and WAL modes. No full native recovery or renderer acceptance. [Evidence](../evidence/2026-12-10-EV-0062-native-transaction-pass-and-migration.md).
 
 EV-0063: native synthetic backup-protected migrations verified on Windows (nine new tests, 19 regressions). Fixed synthetic desktop integration source prepared; actual GUI persistence, abrupt interruption, ACL, live restore and resource verification pending. [Evidence](../evidence/2026-12-10-EV-0063-native-migration-pass-desktop-integration.md).
+
+EV-0065: two integrated desktop persistence journeys verified; two abrupt process-exit tests prepared for native store, before/after commit. Actual target interruption, file promotion/restore, ACL and workers still pending. [Evidence](../evidence/2026-12-10-EV-0065-integrated-pass-abrupt-exit.md).

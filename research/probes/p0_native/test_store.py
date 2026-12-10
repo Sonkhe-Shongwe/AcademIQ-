@@ -26,6 +26,11 @@ def main():
     cache = probe / '.cargo-home'
     exe = probe / 'target/x86_64-pc-windows-msvc/debug/academiq-p0-native-probe.exe'
     review = store / 'store-dependency-review.zip'
+    integrated_exe = probe / 'target/x86_64-pc-windows-msvc/debug/academiq-p0-integrated.exe'
+    integrated_lock = probe / 'integrated/Cargo.lock'
+    for path, wanted in ((integrated_exe, '53b2174840f34d779095ea6ccf30326bc591d67728faf0dd176b457fb5fdb46e'), (integrated_lock, '75fb975359b0f580fb1df43394862c16adcb0b945cb4319c5ffc09151252a4b0')):
+        if digest(path) != wanted:
+            raise ValueError('Integrated artifact differs: ' + path.name)
     for path, wanted in ((store / 'Cargo.lock', LOCK), (review, REVIEW), (probe / 'Cargo.lock', BASE), (exe, EXE)):
         if digest(path) != wanted:
             raise ValueError('Reviewed artifact differs: ' + path.name)
@@ -34,19 +39,19 @@ def main():
     # Stage only the known transition from the previous tested source.
     names = ('Cargo.toml', 'src/lib.rs', 'src/transaction.rs', 'src/upgrade.rs', 'migrations/001.sql', 'migrations/002.sql')
     canonical = {name: subprocess.check_output(['git', 'show', 'HEAD:src/native/p0_store/' + name], cwd=repo) for name in names}
-    previous = subprocess.check_output(['git', 'cat-file', 'blob', '616b10a8c860bdff51651a1fb4351fb3ea32d8b4'], cwd=repo)
+    previous = subprocess.check_output(['git', 'cat-file', 'blob', 'e2618b8b00b3ef8511ae26b55d030ab9b29869a2'], cwd=repo)
     for name, data in canonical.items():
         target = store / name
         if target.exists():
             prior = target.read_bytes()
-            if prior != data and not (name == 'src/lib.rs' and prior == previous):
+            if prior != data and not (name == 'src/transaction.rs' and prior == previous):
                 raise ValueError('Staged source differs: ' + name)
-        elif name != 'src/upgrade.rs':
+        else:
             raise ValueError('Staged source missing: ' + name)
     for directory, allowed in (('src', {'lib.rs', 'transaction.rs', 'upgrade.rs'}), ('migrations', {'001.sql', '002.sql'})):
         if not {p.relative_to(store / directory).as_posix() for p in (store / directory).rglob('*') if p.is_file()} <= allowed:
             raise ValueError('Unexpected source inventory before staging')
-    for name in ('src/lib.rs', 'src/upgrade.rs'):
+    for name in ('src/transaction.rs',):
         target = store / name
         if not target.exists() or target.read_bytes() != canonical[name]:
             stage = target.with_name(target.name + '.next')
@@ -71,6 +76,7 @@ def main():
     if not any(line.split()[0] == TOOLCHAIN for line in installed.splitlines() if line.strip()):
         raise ValueError('Pinned installed Rust toolchain missing')
     env = os.environ.copy()
+    env.pop('ACADEMIQ_CRASH_CHILD', None)
     for name in ('LIBSQLITE3_FLAGS', 'SQLITE_MAX_COLUMN', 'SQLITE_MAX_EXPR_DEPTH', 'SQLITE_MAX_VARIABLE_NUMBER', 'LIBSQLITE3_SYS_BUNDLING'):
         env.pop(name, None)
     env.update(CARGO_HOME=str(cache), CARGO_TARGET_DIR=str(probe / 'target'), CARGO_NET_OFFLINE='true', LIBSQLITE3_SYS_USE_PKG_CONFIG='0')
@@ -85,7 +91,7 @@ def main():
     fixture_root = fixtures / f'transaction-{n:03}'
     fixture_root.mkdir()
     env['ACADEMIQ_FIXTURE_ROOT'] = str(fixture_root)
-    cmd = ['cargo', '+' + TOOLCHAIN, 'test', '--locked', '--offline', '--target', 'x86_64-pc-windows-msvc', '--jobs', '2', '--color', 'never', '--lib']
+    cmd = ['cargo', '+' + TOOLCHAIN, 'test', '--locked', '--offline', '--target', 'x86_64-pc-windows-msvc', '--jobs', '2', '--color', 'never', '--lib', '--', '--nocapture']
     with log.open('x', encoding='utf-8') as out:
         with subprocess.Popen(cmd, cwd=store, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace') as run:
             for line in run.stdout:
@@ -94,11 +100,16 @@ def main():
             code = run.wait()
     if digest(store / 'Cargo.lock') != LOCK or digest(probe / 'Cargo.lock') != BASE or digest(exe) != EXE:
         raise ValueError('Preserved artifact changed during test')
+    if digest(integrated_exe) != '53b2174840f34d779095ea6ccf30326bc591d67728faf0dd176b457fb5fdb46e' or digest(integrated_lock) != '75fb975359b0f580fb1df43394862c16adcb0b945cb4319c5ffc09151252a4b0':
+        raise ValueError('Integrated artifact changed during test')
     result = log.read_text(encoding='utf-8')
     print('Test log:', log)
-    if code != 0 or not re.search(r'test result: ok\. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out', result):
+    if code != 0 or not re.search(r'test result: ok\. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out', result):
         raise SystemExit('Native store tests incomplete or failed; preserve log')
-    print('NATIVE_STORE_TESTS_PASSED 28/28')
+    for marker in ('ABRUPT_EXIT_VERIFIED point=4 child_code=73 prior=(1, 0, 0)', 'ABRUPT_EXIT_VERIFIED point=5 child_code=74 prior=(2, 1, 1)'):
+        if marker not in result:
+            raise SystemExit('Missing abrupt exit evidence; preserve log')
+    print('NATIVE_STORE_TESTS_PASSED 30/30')
 
 
 if __name__ == '__main__':

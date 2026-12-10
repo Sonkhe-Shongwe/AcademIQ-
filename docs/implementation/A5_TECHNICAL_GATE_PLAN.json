@@ -832,6 +832,16 @@
       "scope": "6 mocked integrated frontend checks, not actual native target",
       "passed": 6,
       "failed": 0
+    },
+    {
+      "ref": "docs/evidence/2026-12-10-EV-0065-integrated-pass-abrupt-exit.md",
+      "caseIds": [
+        "TG01-E02",
+        "TG05-E01"
+      ],
+      "scope": "Two synthetic native desktop persistence journeys; actual narrow bridge and integrity, not installed target or full recovery",
+      "passed": 2,
+      "failed": 0
     }
   ],
   "ownerDisposition": {

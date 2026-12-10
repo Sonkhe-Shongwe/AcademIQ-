@@ -1,6 +1,8 @@
 //! Trusted P0 synthetic transaction fixture, not an adopted renderer operation.
 //! No arbitrary SQL, file paths or real workspace mutations accepted here.
-use super::{Connection, StoreError, StoreResult, TransactionBehavior, digest, params, prepare_schema};
+use super::{Connection, StoreError, StoreResult, TransactionBehavior, digest, params};
+#[cfg(test)]
+use super::prepare_schema;
 
 const WORKSPACE: &str = "p0-fixture";
 const OP: &str = "SyntheticRenameWorkspace";
@@ -86,7 +88,12 @@ fn rename_inner(db: &mut Connection, id: &str, expected: i64, name: &str, now: i
     let payload = format!(r#"{{"name":"{name}"}}"#);
     tx.execute("INSERT INTO domain_event SELECT ?,COALESCE(MAX(seq),0)+1,?,?,?,?,?,? FROM domain_event WHERE workspace_id=?",params![WORKSPACE,id,"SyntheticWorkspaceRenamed",WORKSPACE,v,now,payload,WORKSPACE])?;
     if fail_after == 3 { return guard("INJECTED_ROLLBACK"); }
+    // Test child only: exit without running Rust destructors.
+    #[cfg(test)]
+    if fail_after == 4 { std::process::exit(73); }
     tx.commit()?;
+    #[cfg(test)]
+    if fail_after == 5 { std::process::exit(74); }
     Ok(Receipt{result_json:result,version:v})
 }
 
@@ -159,6 +166,69 @@ mod tests {
         db.execute("DELETE FROM domain_event",[]).unwrap();
         assert!(matches!(rename_fixture(&mut db,"one",1,"Next",2),Err(StoreError::Guard("INVALID_RECEIPT_EVENT"))));
     }
+    fn crash_connection(path: &std::path::Path) -> Connection {
+        let mut db=Connection::open_with_flags(path,rusqlite::OpenFlags::SQLITE_OPEN_READ_WRITE).unwrap();
+        prepare_schema(&mut db,0).unwrap();
+        assert_eq!(db.query_row("PRAGMA journal_mode=WAL",[],|r|r.get::<_,String>(0)).unwrap(),"wal");
+        db.pragma_update(None,"synchronous","FULL").unwrap();
+        assert_eq!(db.query_row("PRAGMA synchronous",[],|r|r.get::<_,i64>(0)).unwrap(),2);
+        db
+    }
+    fn abrupt_case(point:u8, test_name:&str) {
+        use std::{path::PathBuf,process::{Command,Stdio},time::{Duration,Instant}};
+        let base=PathBuf::from(std::env::var_os("ACADEMIQ_FIXTURE_ROOT").expect("Use tracked runner"));
+        assert!(base.is_absolute() && base.is_dir());
+        let root=base.join(format!("abrupt-{point}"));
+        let path=root.join("crash.sqlite");
+        if let Some(mode)=std::env::var_os("ACADEMIQ_CRASH_CHILD") {
+            assert_eq!(mode.to_str(),Some(if point==4 {"before"} else {"after"}));
+            let mut db=crash_connection(&path);
+            assert_eq!(counts(&db),(1,0,0));
+            let _=rename_inner(&mut db,"crash-one",1,"Crash verified",1,point);
+            panic!("abrupt exit point not reached");
+        }
+        std::fs::create_dir(&root).unwrap();
+        std::fs::OpenOptions::new().write(true).create_new(true).open(&path).unwrap();
+        {
+            let mut db=crash_connection(&path);
+            initialize_fixture(&mut db).unwrap();
+        }
+        let log=std::fs::OpenOptions::new().write(true).create_new(true).open(root.join("child.log")).unwrap();
+        let err=log.try_clone().unwrap();
+        let mut child=Command::new(std::env::current_exe().unwrap())
+            .args(["--exact",test_name,"--nocapture"])
+            .env("ACADEMIQ_CRASH_CHILD",if point==4 {"before"} else {"after"})
+            .stdin(Stdio::null()).stdout(Stdio::from(log)).stderr(Stdio::from(err))
+            .spawn().unwrap();
+        let start=Instant::now();
+        let status=loop {
+            match child.try_wait() {
+                Ok(Some(status))=>break status,
+                Ok(None) if start.elapsed()<Duration::from_secs(30)=>std::thread::sleep(Duration::from_millis(25)),
+                _=>{
+                    let _=child.kill();
+                    let _=child.wait();
+                    panic!("test child did not finish within deadline");
+                }
+            }
+        };
+        assert_eq!(status.code(),Some(if point==4 {73} else {74}));
+        let mut db=crash_connection(&path);
+        let prior=if point==4 {(1,0,0)} else {(2,1,1)};
+        assert_eq!(counts(&db),prior);
+        let expected_name=if point==4 {"Synthetic fixture"} else {"Crash verified"};
+        assert_eq!(db.query_row("SELECT name FROM workspace",[],|r|r.get::<_,String>(0)).unwrap(),expected_name);
+        let a=rename_fixture(&mut db,"crash-one",1,"Crash verified",1).unwrap();
+        let b=rename_fixture(&mut db,"crash-one",1,"Crash verified",2).unwrap();
+        assert_eq!(a,b);
+        assert_eq!(counts(&db),(2,1,1));
+        drop(db);
+        let db=crash_connection(&path);
+        assert_eq!(counts(&db),(2,1,1));
+        println!("ABRUPT_EXIT_VERIFIED point={point} child_code={} prior={prior:?}",status.code().unwrap());
+    }
+    #[test] fn abrupt_before_commit() { abrupt_case(4,"transaction::tests::abrupt_before_commit"); }
+    #[test] fn abrupt_after_commit() { abrupt_case(5,"transaction::tests::abrupt_after_commit"); }
     #[test] fn disk_reopen_and_replay() {
         let root=std::path::PathBuf::from(std::env::var_os("ACADEMIQ_FIXTURE_ROOT").expect("Use tracked runner"));
         assert!(root.is_absolute() && root.is_dir());
