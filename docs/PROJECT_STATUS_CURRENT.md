@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-10: EV-0074 reporting refinement; latest engineering result EV-0073 (native private backup verified; isolated restore staging source prepared). [Live state](../CONTINUATION_STATE.json) owns routing and authority, [decisions](ENGINEERING_DECISIONS_CURRENT.md) own grants, [evidence register](evidence/README.md) owns chronology. This scorecard owns earned acceptance.
+Updated 2026-12-10: EV-0075 isolated restore staging verified; sealed selection source prepared (P0-M07 partial). [Live state](../CONTINUATION_STATE.json) owns routing and authority, [decisions](ENGINEERING_DECISIONS_CURRENT.md) own grants, [evidence register](evidence/README.md) owns chronology. This scorecard owns earned acceptance.
 
 ## Lifecycle and delivery
 
@@ -15,7 +15,7 @@ Updated 2026-12-10: EV-0074 reporting refinement; latest engineering result EV-0
 | A6 | In progress; P0 portable and phased native implementation |
 | A7 | Not started; separate authorization |
 
-| Metric | Prior EV-0073 | Current EV-0074 |
+| Metric | Prior EV-0074 | Current EV-0075 |
 | --- | ---: | ---: |
 | Accepted planning milestones | 5/8 (62.5%) | 5/8 (62.5%) |
 | P-series packages started | 1/11 (9.1%) | 1/11 (9.1%) |
@@ -35,24 +35,24 @@ Owner-requested equal-weight indicator: evidence in 10/11 areas (90.9% P0; uncha
 
 Fixed reporting baseline established EV-0074 at owner's request to show movement within P0. Nine equal-count milestones, not equal effort. A milestone is source-implemented only when its entire stated bounded objective has authored source; it is verified only when that objective's required evidence passes. Verified is a subset of implemented. Partial/failing evidence is recorded without awarding a verified milestone. Historical and current states below are based on exact existing receipts, not new execution.
 
-| ID | Bounded objective | Formal trace | EV-0072 | EV-0073/74 | Evidence / remaining proof |
+| ID | Bounded objective | Formal trace | EV-0074 | EV-0075 | Evidence / remaining proof |
 | --- | --- | --- | --- | --- | --- |
 | P0-M01 | Synthetic database schema, migrations, transaction and abrupt-exit recovery | C02 | Verified | Verified | EV-0063, EV-0067; both child exits |
 | P0-M02 | Windows private-path/ACL guards | C03 | Verified | Verified | EV-0069; 10/10 path tests |
 | P0-M03 | Actual synthetic private SQLite custody | C02/C03 | Verified | Verified | EV-0071; 10/10 integration, WAL/SHM |
 | P0-M04 | Native file promotion and restart reconciliation | C02/C03 | Verified | Verified | EV-0072; 10/10 incl. both child exits |
-| P0-M05 | Native private backup | C02/C03 | Implemented | Verified | EV-0073; 10/10 incl. interrupted completion |
-| P0-M06 | Isolated restore staging | C02/C03 | Outstanding | Implemented | EV-0073; source authored, 0/10 executed |
-| P0-M07 | Sealed selection and live restore activation | C02/C03 | Outstanding | Outstanding | Native selection, epoch switching, quiescence and restart reconciliation |
+| P0-M05 | Native private backup | C02/C03 | Verified | Verified | EV-0073; 10/10 incl. interrupted completion |
+| P0-M06 | Isolated restore staging | C02/C03 | Implemented | Verified | EV-0075; 10/10 incl. interrupted readiness |
+| P0-M07 | Sealed selection and live restore activation | C02/C03 | Outstanding | Partial | Sealed selection journal and ten tests authored, unexecuted; live store activation, quiescence and epoch reconciliation outstanding |
 | P0-M08 | Bounded background worker lifecycle | C03 | Outstanding | Outstanding | Native process tree, cancellation, cleanup and reap |
 | P0-M09 | Integrated target performance and applicable P0 acceptance | C01/C02/C03 | Outstanding | Outstanding | Actual integrated storage, offline/keyboard/accessibility, non-elevated operation, resource budgets, remaining applicable gate/closure obligations |
 
-| Supplementary metric | EV-0072 reconstructed | EV-0073 reconstructed | EV-0074 current |
+| Supplementary metric | EV-0074 prior | EV-0075 current | Change |
 | --- | ---: | ---: | ---: |
-| Native source milestones implemented | 5/9 (55.6%) | 6/9 (66.7%) | 6/9 (66.7%) |
-| Native milestones verified | 4/9 (44.4%) | 5/9 (55.6%) | 5/9 (55.6%) |
+| Native source milestones implemented | 6/9 (66.7%) | 6/9 (66.7%) | 0 pp |
+| Native milestones verified | 5/9 (55.6%) | 6/9 (66.7%) | +11.1 pp |
 
-EV-0072 -> EV-0073: both +1/9 (+11.1 percentage points calculated before rounding). EV-0073 -> EV-0074: unchanged; documentation only. Preserve failed cases in evidence and report regression if verified conditions cease to hold. No milestone credit from partial or unexecuted proof; no formal credit from milestone completion alone. P0-M09 may contain existing partial evidence; it is not yet implemented or verified. P1-P10 not started; define package-specific reporting milestones before each authorized implementation, trace to adopted checks, do not pre-score or expand scope. Do not average these native-only milestones into overall A6/P-series completion. The original broad evidence coverage proxy remains historical/comparative, not a completion estimate. [Reporting receipt](evidence/2026-12-10-EV-0074-milestone-reporting.md).
+EV-0075: verified +1/9 (+11.1 percentage points before rounding); source numerator unchanged because M07 is only partial. Prior baseline retained in EV-0074. Preserve failed cases in evidence and report regression if verified conditions cease to hold. No milestone credit from partial or unexecuted proof; no formal credit from milestone completion alone. P0-M09 may contain existing partial evidence; it is not yet implemented or verified. P1-P10 not started; define package-specific reporting milestones before each authorized implementation, trace to adopted checks, do not pre-score or expand scope. Do not average these native-only milestones into overall A6/P-series completion. The original broad evidence coverage proxy remains historical/comparative, not a completion estimate. [Reporting receipt](evidence/2026-12-10-EV-0074-milestone-reporting.md).
 
 ## Verified evidence
 
@@ -62,7 +62,7 @@ EV-0072 -> EV-0073: both +1/9 (+11.1 percentage points calculated before roundin
 | A5 blueprint | 70/70; drafts 4/4 | B1–B4 documentary checks |
 | A2/A5 feasibility | 194/194 | EV-0031–0036, partial portable experiments |
 | P0 portable | 206/206 | [EV-0045](evidence/2026-12-10-A6-P0-foundation-readiness.md), eight suites, 62 request schemas; POSIX startup/custody/backup/sealed restore selection; no live activation |
-| Native Windows store | 70/70 (100%; +10 passing, +16.67% from 60) | [EV-0073](evidence/2026-12-10-EV-0073-native-backup-pass-restore-staging.md); 10/10 source hashes match, final runner marker present |
+| Native Windows store | 80/80 (100%; +10 passing, +14.29% from 70) | [EV-0075](evidence/2026-12-10-EV-0075-restore-pass-selection.md); 11/11 source hashes match, final runner marker present |
 | Mocked native frontend | 6/6 | EV-0063 |
 | Native integrated desktop | 2/2 journeys, 3 PASS commands, both exit 0 | [EV-0065](evidence/2026-12-10-EV-0065-integrated-pass-abrupt-exit.md), persisted row/version/receipt/event, independent read-only integrity/FK, 34.03s debug build |
 | Selected dependency identities | 252/252 | EV-0065, union 246+20 with 14 overlap; not redistribution clearance |
@@ -71,7 +71,8 @@ EV-0072 -> EV-0073: both +1/9 (+11.1 percentage points calculated before roundin
 | Real private SQLite custody tests | 10/10 passed | EV-0071; elevated default owner Administrators, scoped duplicate verified, actual WAL/SHM and replay passed |
 | Native staged-file promotion tests | 10/10 passed | EV-0072; actual child exits after issue and move, replay and conflict rejection |
 | Native private backup tests | 10/10 passed | EV-0073; snapshot, unresolved custody and abrupt exit before completion verified |
-| Native isolated restore staging tests | 0/10 executed | EV-0073; ten authored including child exit before ready marker; 80-test suite pending |
+| Native isolated restore staging tests | 10/10 passed | EV-0075; exact reconstruction, incomplete/corrupt rejection, actual child exit before ready (78) |
+| Native sealed selection tests | 0/10 executed | EV-0075; ten authored incl. child exits before/after commit; 90-test suite pending |
 
 Do not sum suites or count repeated runs as new assertions. Historical source checkpoint 29d627e and governance correction d58f0ca; see evidence for exact pins and failed/partial results. Early native lifetime and resource measurements remain inconclusive for full integrated target acceptance. Native validator passed at an earlier owner-local revision (EV-0050), current owner-local revision/hooks/custody remain unverified.
 
@@ -79,6 +80,6 @@ Do not sum suites or count repeated runs as new assertions. Historical source ch
 
 ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. No irreversible stack selection, installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 closure first. R0 additional expenditure.
 
-Next: [native restore staging suite](implementation/P0_TARGET_VERIFICATION_HANDOFF.md), then native sealed selection/live restore activation, bounded workers, integrated resources/non-elevated behavior and applicable full checks. No full native custody or power-loss claim. TG01/TG02 installed target and closed-app reminders, TG03 corpus/worker isolation, TG04 timezone/DST and scheduling, TG05 storage/restore, TG06 integrated manual fallback, TG07 applicable local custody/hooks/validation, TG08 complete production rights remain open. [Gate consolidation](implementation/A5_GATE_CONSOLIDATION.md) and [risk register](RISK_REGISTER.md) detail residuals.
+Next: [native sealed selection suite](implementation/P0_TARGET_VERIFICATION_HANDOFF.md), then native live restore activation, bounded workers, integrated resources/non-elevated behavior and applicable full checks. No full native custody or power-loss claim. TG01/TG02 installed target and closed-app reminders, TG03 corpus/worker isolation, TG04 timezone/DST and scheduling, TG05 storage/restore, TG06 integrated manual fallback, TG07 applicable local custody/hooks/validation, TG08 complete production rights remain open. [Gate consolidation](implementation/A5_GATE_CONSOLIDATION.md) and [risk register](RISK_REGISTER.md) detail residuals.
 
-No local cleanliness or unpublished-work claim; retired Claude alternative excluded. Prior chronological scorecard: [EV-0065 pre-audit version](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/4165b018f0e8f6c3bfc4f0bb47815a0fd71987b0/docs/PROJECT_STATUS_CURRENT.md). [EV-0066 audit receipt](evidence/2026-12-10-EV-0066-documentation-audit.md). [EV-0068 failure and correction](evidence/2026-12-10-EV-0068-private-path-inheritance-correction.md) retained. [EV-0069 pass](evidence/2026-12-10-EV-0069-private-path-pass-sqlite-custody.md) retained. [EV-0070 partial pass](evidence/2026-12-10-EV-0070-sqlite-owner-correction.md) retained. [EV-0071 pass](evidence/2026-12-10-EV-0071-sqlite-pass-native-promotion.md) retained. [EV-0072 pass](evidence/2026-12-10-EV-0072-native-promotion-pass-backup.md) retained. Latest [EV-0073 receipt](evidence/2026-12-10-EV-0073-native-backup-pass-restore-staging.md). 60 -> 70 passing tests (+16.67%), 10/10 logged source hashes match, final runner marker present. No full acceptance.
+No local cleanliness or unpublished-work claim; retired Claude alternative excluded. Prior chronological scorecard: [EV-0065 pre-audit version](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/4165b018f0e8f6c3bfc4f0bb47815a0fd71987b0/docs/PROJECT_STATUS_CURRENT.md). [EV-0066 audit receipt](evidence/2026-12-10-EV-0066-documentation-audit.md). [EV-0068 failure and correction](evidence/2026-12-10-EV-0068-private-path-inheritance-correction.md) retained. [EV-0069 pass](evidence/2026-12-10-EV-0069-private-path-pass-sqlite-custody.md) retained. [EV-0070 partial pass](evidence/2026-12-10-EV-0070-sqlite-owner-correction.md) retained. [EV-0071 pass](evidence/2026-12-10-EV-0071-sqlite-pass-native-promotion.md) retained. [EV-0072 pass](evidence/2026-12-10-EV-0072-native-promotion-pass-backup.md) retained. [EV-0073 pass](evidence/2026-12-10-EV-0073-native-backup-pass-restore-staging.md) retained. Latest [EV-0075 receipt](evidence/2026-12-10-EV-0075-restore-pass-selection.md). 70 -> 80 passing tests (+14.29%); 11/11 logged source hashes match. No full acceptance.

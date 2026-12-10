@@ -217,3 +217,7 @@ Owner-uploaded Windows log independently inspected: 30/30 tests, both abrupt exi
 ## 2026-12-10 | EV-0074 milestone reporting refinement
 
 Added fixed supplementary P0 native milestone reporting: 6/9 implemented, 5/9 verified based on EV-0073. Retained all formal and historical coverage denominators. No source change, new execution or earned acceptance; pending 80-test isolated restore suite unchanged.
+
+## 2026-12-10 | EV-0075 isolated restore verified, sealed selection prepared
+
+80/80 native tests passed, eleven source hashes matched, final marker present. P0 native milestone verification 5/9 -> 6/9 (+11.1 pp); implementation 6/9 unchanged. Ten sealed selection tests authored (two child exits), M07 partial; no live activation, new dependencies/schema or formal acceptance. Target execution pending.

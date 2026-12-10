@@ -929,6 +929,16 @@
       "path": "docs/evidence/2026-12-10-EV-0074-milestone-reporting.md",
       "purpose": "EV-0074 supplementary native milestone reporting baseline; no new runtime or formal acceptance",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0075-restore-pass-selection.md",
+      "purpose": "EV-0075 source-matched 80/80 native test evidence and sealed selection preparation",
+      "status": "verified"
+    },
+    {
+      "path": "src/native/p0_store/src/restore_selection.rs",
+      "purpose": "Trusted synthetic sealed restore selection journal, epoch and cooperative lease, ten tests; execution pending",
+      "status": "proposed"
     }
   ],
   "verification": {
@@ -937,7 +947,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0074 reporting only: P0 native milestone baseline 6/9 implemented, 5/9 verified, reconstructed EV-0072 5/9 and 4/9. No new runtime credit. EV-0073: Windows native 70/70, ten private backup cases passed incl. child exit 77; compile 3.77s, tests 2.12s; 10/10 source hashes match and final marker present. Ten isolated restore staging cases authored/unexecuted. Prior A4 120/120 source, owner-reported 44/44 browser; A5 70/70; A2/A5 194/194; portable 206/206; mocked frontend 6/6; integrated desktop 2/2; dependency identities 252/252. Formal acceptance, current local validator/custody and target gates outstanding. See scorecard.",
+    "evidenceSummary": "EV-0075: Windows native 80/80, ten isolated restore cases passed incl. child exit 78; 11/11 source hashes match 544cf44; final marker present. Cached build ready 0.04s, tests 2.32s. P0 native milestones 6/9 implemented and 6/9 verified (+1/9, +11.1 pp verified). M07 partial: sealed selection ten tests authored/unexecuted; live activation outstanding. Prior A4 120/120 source, owner-reported 44/44 browser; A5 70/70; A2/A5 194/194; portable 206/206; mocked frontend 6/6; desktop integration 2/2; dependency identities 252/252. Formal acceptance, current local validator/custody and target gates outstanding.",
     "unexecutedChecks": [
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
@@ -1013,7 +1023,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "21f4c5c7d4ec1748887006116b914f7d4dbfe9a8",
+      "remoteHeadSha": "544cf44103230f16423f675bd61d5b7defaba755",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1022,7 +1032,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "P0 ADR-026: execute 80-test native Windows isolated restore suite. EV-0073 verified 70/70, 10/10 source hashes and final runner marker; ten new tests including actual child exit before ready marker unexecuted. Guarded sync, native validator, test_store.py; upload new numbered log including failures and restore-child.log if child case fails. Expect prior markers plus PRIVATE_RESTORE_GENERATION_VERIFIED, PRIVATE_RESTORE_INCOMPLETE_REJECTED, PRIVATE_RESTORE_ABRUPT_VERIFIED child_code=78. Preserve prior fixtures/logs, reviewed locks/cache/executables; no downloads, OS changes, integrated rebuild, real data or destructive handling. Then native sealed selection/live restore activation, bounded workers, integrated resources and applicable acceptance. No P1/A7.",
+  "nextAuthorizedAction": "P0 ADR-026: execute 90-test native Windows sealed selection suite. EV-0075 verified 80/80, 11/11 source hashes and final marker; P0 native 6/9 implemented and verified. M07 partial: ten new selection tests including before/after commit child exits unexecuted; live activation remains. Guarded sync, native validator, test_store.py; upload new numbered log incl. failure and selection-child-before/after.log if relevant. Expect PRIVATE_SELECTION_REPLAY_VERIFIED, PRIVATE_SELECTION_STALE_REJECTED, PRIVATE_SELECTION_ABRUPT_VERIFIED points 1/2 codes 79/80 and 90/90 final marker. Preserve fixtures/logs, locks/cache/executables; no downloads, OS changes, integrated rebuild or real data. Then live activation/epochs/quiescence, bounded workers and integrated resources/acceptance. No P1/A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1295,6 +1305,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0074-milestone-reporting.md",
       "role": "EV-0074 reporting refinement; 80-test native isolated restore action unchanged"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0075-restore-pass-selection.md",
+      "role": "EV-0075 isolated restore verified, P0-M06 earned, M07 sealed selection partial"
     }
   ],
   "existingGovernance": {
@@ -1325,6 +1339,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "5096bc0b734483db6123065743bde3bcf2ed1113f91ec054ff63aeec8bc038f6"
+    "canonicalSha256": "51b34b8b093a16bdcd983ba7dd71c59c68868e21389a1061499d7c19a9eb4f2f"
   }
 }

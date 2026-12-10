@@ -188,3 +188,7 @@ mod tests {
         s.close().unwrap();println!("PRIVATE_RESTORE_ABRUPT_VERIFIED child_code=78");
     }
 }
+
+// Sealed selection journal only; live activation is separate.
+#[path = "restore_selection.rs"]
+pub mod restore_selection;
