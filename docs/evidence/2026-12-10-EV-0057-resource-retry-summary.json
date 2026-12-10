@@ -1,0 +1,61 @@
+{
+  "evidence": "EV-0057",
+  "inputSha256": "13b7fa8c646ca16bb1b7122592ee15c7da3496fa1771b021c38bd1c34ae562d4",
+  "inputBytes": 32131,
+  "executableSha256": "d4709ee035f01674d78635717c4761d21c8a1b3f515ac9d3cedcac0f10e8dad8",
+  "requested": 3,
+  "recorded": 3,
+  "scriptRequestedCloseAndExit0": 1,
+  "runs": [
+    {
+      "trial": 1,
+      "baselineAvailableBytes": 1304829952,
+      "windowObservedMs": 271,
+      "samples": 9,
+      "lastSampleMs": 8900,
+      "peakPrivateBytes": 167645184,
+      "peakSummedWorkingSetBytes": 393277440,
+      "minAvailableBytes": 930881536,
+      "maxPagesPerSec": 18164,
+      "maxUnreadable": 3,
+      "closeRequested": false,
+      "exitCode": 0,
+      "remainingObserved": 0,
+      "failure": null
+    },
+    {
+      "trial": 2,
+      "baselineAvailableBytes": 1025265664,
+      "windowObservedMs": 173,
+      "samples": 9,
+      "lastSampleMs": 8896,
+      "peakPrivateBytes": 162603008,
+      "peakSummedWorkingSetBytes": 387796992,
+      "minAvailableBytes": 760954880,
+      "maxPagesPerSec": 14041,
+      "maxUnreadable": 0,
+      "closeRequested": true,
+      "exitCode": 0,
+      "remainingObserved": 0,
+      "failure": null
+    },
+    {
+      "trial": 3,
+      "baselineAvailableBytes": 1003180032,
+      "windowObservedMs": 183,
+      "samples": 8,
+      "lastSampleMs": 7888,
+      "peakPrivateBytes": 165146624,
+      "peakSummedWorkingSetBytes": 391757824,
+      "minAvailableBytes": 583172096,
+      "maxPagesPerSec": 2674,
+      "maxUnreadable": 0,
+      "closeRequested": false,
+      "exitCode": 0,
+      "remainingObserved": 0,
+      "failure": "Exited before planned close"
+    }
+  ],
+  "medianWindowObservedMs": 183,
+  "scope": "Debug warm-ish pilot; owner instructed to close unnecessary apps; actual background app inventory unverified; no formal acceptance"
+}
