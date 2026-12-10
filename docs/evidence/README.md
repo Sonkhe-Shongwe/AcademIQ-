@@ -61,6 +61,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0055 | [Native exit evidence and resource pilot](2026-12-10-EV-0055-native-exit-resource-pilot.md) | Owner screenshot exit 0; pilot pending |
 | EV-0056 | [Uploaded native build and partial resource result](2026-12-10-EV-0056-native-resource-pilot-result.md) | [JSON](2026-12-10-EV-0056-resource-summary.json); 1/3 trials recorded |
 | EV-0057 | [Resource retry and lifecycle diagnosis](2026-12-10-EV-0057-resource-retry-lifecycle.md) | [JSON](2026-12-10-EV-0057-resource-retry-summary.json); 3 recorded, 1 requested close |
+| EV-0058 | [Targeted lifetime result](2026-12-10-EV-0058-native-lifetime-result.md) | 30s observation and accepted close; exit code/lifetime inconclusive |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

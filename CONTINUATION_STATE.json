@@ -759,6 +759,16 @@
       "path": "research/probes/p0_native/diagnose_lifetime.ps1",
       "purpose": "Targeted main process lifetime diagnostic; Windows execution pending",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0058-native-lifetime-result.md",
+      "purpose": "Verified uploaded 30-second lifetime result and limitations",
+      "status": "verified"
+    },
+    {
+      "path": "docs/implementation/P0_NATIVE_ADAPTER_PROPOSAL.md",
+      "purpose": "Proposed bounded phased native P0 adapter authority and sequencing",
+      "status": "proposed"
     }
   ],
   "verification": {
@@ -767,7 +777,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "Current: A4 adopted 120/120 source and owner-reported 44/44 browser (EV-0026/27); A5 adopted 4/4 drafts, 70/70 structural checks (EV-0027..30,37); 194/194 isolated feasibility assertions (EV-0031..36); P0 source 51/51, identical published rerun (EV-0037). EV-0038 documentation audit reconciles authority, navigation and evidence; no additional source or acceptance credit. Native validator execution pending; connector equivalent checks only. Historical detail in docs/evidence/README.md and preserved receipts. EV-0039: 26/26 new portable SQLite assertions, 51/51 original boundary regression after harness correction; 77/77 source assertion instances, full acceptance unchanged. EV-0040: 20/20 new portable storage guards; 26/26 SQLite regression. 97 distinct verified P0 source assertions; full gates unchanged. EV-0041: 29/29 new response integration, 77/77 regressions; 126 distinct verified P0 source assertions; full gates unchanged. EV-0042: 22/22 new private file custody assertions; 148 cumulative verified P0 source assertions, prior suites not rerun; full gates unchanged. EV-0043: 22/22 new private backup assertions and 148/148 regressions; 170 distinct verified P0 source assertions; full gates unchanged. EV-0044: 21/21 new restore staging/selection and 170/170 regressions; 191 distinct verified P0 source assertions; full gates unchanged. EV-0045: 15/15 new startup/readiness and 191/191 regressions; 206 distinct verified P0 source assertions; full gates unchanged; target handoff prepared. EV-0046: owner-reported partial target inventory, no new tests or acceptance; local HEAD and exact toolchain pending. EV-0047: owner exact toolchain/HEAD, independent reported ancestor comparison and candidate top-level rights preflight; no new tests or acceptance. EV-0048: ADR-025 isolated Tauri feasibility authorized; 6/6 Python audit and 5/5 mock/config pre-build checks; no Rust/Windows compile or formal credit; 206 portable unchanged. Owner-local terminal preference recorded; preparation script elevation-only refusal removed. Static diff checked; Windows execution pending. No new acceptance credit. EV-0049: owner-local validator rejected four unsupported drafted artifact statuses; corrected to proposed. Full pinned schema, canonical digest, identity, phase/package and tree reference checks performed by connector equivalent. Native validator rerun pending; no product acceptance credit. EV-0050: owner-reported native validator passed at e47e239; 405 packages resolved before inline Python quoting failure. 6/6 standalone lock tests; Windows resume not executed. EV-0051: owner preparation successful; independent uploaded lock/audit/license bundle reconciliation 246/246 and 157/157; 35 build scripts and 5 text exceptions pending narrow review; exporter 4/4 synthetic checks. EV-0052: owner reported review export 39 packages/162 files; stable workspace adopted; 5/5 synthetic migration tests, Windows migration and archive review pending. EV-0053: 39/39 uploaded review package records and 162/162 member hashes verified; 35 exported build entry points bounded review; offline native build prepared, not issued; migration unconfirmed. EV-0054: owner screenshots show successful Windows debug build, 12955136-byte executable, native rendering, allowed status and explicit ACL denial. Full hash/log, offline keyboard/exit and target resources pending. EV-0055: owner screenshot reports full executable SHA and main exit 0; offline keyboard owner confirmation pending; resource pilot prepared. EV-0056: uploaded build log confirms 4m50s debug compile; resource report owner offline keyboard yes, 1/3 trials recorded, 162197504 peak private bytes, 1785 ms window observed, early exit 0. Retry bounded; no formal credit. EV-0057: uploaded retry 3/3 recorded, median window 183 ms, peak sampled private 167645184 bytes; all exit 0, only one close requested. Targeted diagnostic prepared; no formal credit.",
+    "evidenceSummary": "Current: A4 adopted 120/120 source and owner-reported 44/44 browser (EV-0026/27); A5 adopted 4/4 drafts, 70/70 structural checks (EV-0027..30,37); 194/194 isolated feasibility assertions (EV-0031..36); P0 source 51/51, identical published rerun (EV-0037). EV-0038 documentation audit reconciles authority, navigation and evidence; no additional source or acceptance credit. Native validator execution pending; connector equivalent checks only. Historical detail in docs/evidence/README.md and preserved receipts. EV-0039: 26/26 new portable SQLite assertions, 51/51 original boundary regression after harness correction; 77/77 source assertion instances, full acceptance unchanged. EV-0040: 20/20 new portable storage guards; 26/26 SQLite regression. 97 distinct verified P0 source assertions; full gates unchanged. EV-0041: 29/29 new response integration, 77/77 regressions; 126 distinct verified P0 source assertions; full gates unchanged. EV-0042: 22/22 new private file custody assertions; 148 cumulative verified P0 source assertions, prior suites not rerun; full gates unchanged. EV-0043: 22/22 new private backup assertions and 148/148 regressions; 170 distinct verified P0 source assertions; full gates unchanged. EV-0044: 21/21 new restore staging/selection and 170/170 regressions; 191 distinct verified P0 source assertions; full gates unchanged. EV-0045: 15/15 new startup/readiness and 191/191 regressions; 206 distinct verified P0 source assertions; full gates unchanged; target handoff prepared. EV-0046: owner-reported partial target inventory, no new tests or acceptance; local HEAD and exact toolchain pending. EV-0047: owner exact toolchain/HEAD, independent reported ancestor comparison and candidate top-level rights preflight; no new tests or acceptance. EV-0048: ADR-025 isolated Tauri feasibility authorized; 6/6 Python audit and 5/5 mock/config pre-build checks; no Rust/Windows compile or formal credit; 206 portable unchanged. Owner-local terminal preference recorded; preparation script elevation-only refusal removed. Static diff checked; Windows execution pending. No new acceptance credit. EV-0049: owner-local validator rejected four unsupported drafted artifact statuses; corrected to proposed. Full pinned schema, canonical digest, identity, phase/package and tree reference checks performed by connector equivalent. Native validator rerun pending; no product acceptance credit. EV-0050: owner-reported native validator passed at e47e239; 405 packages resolved before inline Python quoting failure. 6/6 standalone lock tests; Windows resume not executed. EV-0051: owner preparation successful; independent uploaded lock/audit/license bundle reconciliation 246/246 and 157/157; 35 build scripts and 5 text exceptions pending narrow review; exporter 4/4 synthetic checks. EV-0052: owner reported review export 39 packages/162 files; stable workspace adopted; 5/5 synthetic migration tests, Windows migration and archive review pending. EV-0053: 39/39 uploaded review package records and 162/162 member hashes verified; 35 exported build entry points bounded review; offline native build prepared, not issued; migration unconfirmed. EV-0054: owner screenshots show successful Windows debug build, 12955136-byte executable, native rendering, allowed status and explicit ACL denial. Full hash/log, offline keyboard/exit and target resources pending. EV-0055: owner screenshot reports full executable SHA and main exit 0; offline keyboard owner confirmation pending; resource pilot prepared. EV-0056: uploaded build log confirms 4m50s debug compile; resource report owner offline keyboard yes, 1/3 trials recorded, 162197504 peak private bytes, 1785 ms window observed, early exit 0. Retry bounded; no formal credit. EV-0057: uploaded retry 3/3 recorded, median window 183 ms, peak sampled private 167645184 bytes; all exit 0, only one close requested. Targeted diagnostic prepared; no formal credit. EV-0058: uploaded targeted 30s lifetime diagnostic, no early exit, accepted close, finished; null exit and zero lifetime inconclusive; residual risk retained, adapter authority proposed.",
     "unexecutedChecks": [
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
@@ -843,7 +853,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "a4976083462bd6677ed629138b664f5ceaffc493",
+      "remoteHeadSha": "5b07cd3e126a48a0e73adcddb630438383f2fd91",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -852,7 +862,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "P0 ADR-025: resource retry 3/3 recorded, all exit 0, only one script-requested close; third early exit repeats, first closes near sampling boundary with no failure. Do not repeat generic resource pilot. Guarded sync and one targeted existing-executable lifetime diagnostic (30 seconds observation without sampling/interaction, exact hash, stdout/stderr retained locally, scoped event IDs, explicit close timing); upload lifetime JSON. If spontaneous exit repeats, instrument native lifecycle events within isolated feasibility using existing lock/cache before further performance acceptance. Propose bounded Windows SQLite adapter authority and Tauri/Rust preferred route; final adoption, production commitment, installation, P1, deployment and release remain held. Permanent workspace only.",
+  "nextAuthorizedAction": "P0 closure first: EV-0058 targeted lifetime diagnostic did not reproduce early exit (30s observation; accepted close; finished; null exit code and invalid zero lifetime retained). Stop generic pilot/retries; retain intermittent lifecycle risk for next integrated instrumented build and final target tests. Seek explicit bounded phased native P0 implementation grant per P0_NATIVE_ADAPTER_PROPOSAL.md (Tauri/Rust preferred reversible candidate; native SQLite, private Windows storage, recovery and worker adapters; verified R0 scoped dependencies, synthetic fixtures, preserve all TG prerequisites). Until owner grants, only existing ADR-024/025 work authorized; no production-native commitment, installer, real data, P1, release or A7. Permanent workspace and Administrator PowerShell; no rebuild needed for evidence reconciliation.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1057,6 +1067,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0057-resource-retry-lifecycle.md",
       "role": "EV-0057 resource retry observed; repeated early exit; targeted diagnostic prepared"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0058-native-lifetime-result.md",
+      "role": "EV-0058 lifetime test did not reproduce early exit; exit measurements inconclusive; adapter grant proposed"
     }
   ],
   "existingGovernance": {
@@ -1087,6 +1101,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "5e5799a16519f0dbc29535740e58f5a3f9c8ff54a447558b8ae418e1b11c4341"
+    "canonicalSha256": "0cff12fa449a5ee90534ca2a7b0e62da14d8007dbd17a52d652610786bd662f9"
   }
 }
