@@ -245,3 +245,7 @@ Repeated 105/106 target pass, 14/14 hashes. Corrected test accounting assumption
 ## 2026-12-10 | EV-0081 console-host diagnosis
 
 EV-0081: third 105/106 partial result preserved. Independent D5 confirms console-host mechanism: four running members with no-window vs two detached, third detached worker rejected 1816, all jobs drained. Owner approved narrow detached/readback correction; actual Rust execution pending. No earned credit.
+
+## 2026-12-10 | EV-0082 detached worker pass
+
+EV-0082: fixture 018 exact corrected revision, 106/106, four child-only ignored, 14/14 hashes matched, nine worker markers and final marker. Build 4.31s, run 23.16s; total 2 active 1, exact descendant exit 81 and zero/empty drain before activation. M07 earned at synthetic scope; M08 partial; 7/9 implemented/verified (77.8%), +11.1 pp. Formal acceptance unchanged.

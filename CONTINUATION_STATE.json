@@ -979,6 +979,11 @@
       "path": "docs/evidence/2026-12-10-EV-0081-console-host-root-cause.md",
       "purpose": "Independent diagnostic evidence and narrow authorized correction",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0082-detached-worker-pass.md",
+      "purpose": "Verified detached Rust worker correction and M07 milestone evidence",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -987,9 +992,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0081: third 105/106 partial result preserved. Independent D5 confirms console-host mechanism: four running members with no-window vs two detached, third detached worker rejected 1816, all jobs drained. Owner approved narrow detached/readback correction; actual Rust execution pending. No earned credit. Prior EV-0077 100/100, portable 206/206, desktop 2/2, dependency identities 252/252 retained. P0 6/9 M07/M08 partial; formal 0/33.",
+    "evidenceSummary": "EV-0082: fixture 018 exact corrected revision, 106/106, four child-only ignored, 14/14 hashes matched, nine worker markers and final marker. Build 4.31s, run 23.16s; total 2 active 1, exact descendant exit 81 and zero/empty drain before activation. M07 earned at synthetic scope; M08 partial; 7/9 implemented/verified (77.8%), +11.1 pp. Formal acceptance unchanged. Prior 100/100, portable 206/206, desktop 2/2, selected dependency identities 252/252 retained. Formal 0/33.",
     "unexecutedChecks": [
-      "AQ-P0-WORKER-004: detached/readback Rust target 106 tests, four ignored, nine worker markers, 14 hashes; crash/recovery, enforced limits and integrated target outstanding",
+      "M08 remaining: actual abrupt supervisor death and restart reconciliation, enforced Rust process/memory limits and unattended deadline; no new batch prepared",
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -997,8 +1002,7 @@
       "Broader accessibility, supported-target runtime and rights verification"
     ],
     "approvedVerificationCommands": [
-      "python docs/continuation/validate_state.py",
-      "python research/probes/p0_native/test_store.py"
+      "python docs/continuation/validate_state.py"
     ],
     "checkedCriteria": [],
     "sourceRevision": {
@@ -1065,7 +1069,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "c2b8d094887844da9f2c420d085ddeec9d51fcad",
+      "remoteHeadSha": "7f75db78a0676549e80058bbe733521625a067fe",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1074,7 +1078,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0081: AQ-P0-WORKER-003 reconciled fixture 016 105/106; independent D5 confirmed console-host mechanism, detached two processes and third rejected 1816. Owner approved AQ-P0-WORKER-004 PREPARED narrow detached/readback correction. Guard primary clean main and exact HEAD, fast-forward only, validator then tracked offline runner. Expect 106 passed zero failed four ignored, 14 hashes, nine worker markers incl limit readback and descendant code 81 plus all prior markers and final success. Preserve fixtures 014/015/016 and D5 logs. If failure park and diagnose; no blind retry. M07/M08 partial P0 6/9 formal 0/33. ADR-026 R0 restrictions unchanged, no P1 deferral/A7. Local unpublished work unknown.",
+  "nextAuthorizedAction": "EV-0082: AQ-P0-WORKER-004 RECONCILED PASS fixture 018 exact corrected 7f75db7, 106/106, 14/14 hashes and all markers; M07 verified, P0 7/9 (77.8%), M08 partial M09 outstanding, formal 0/33. Narrow correction authority consumed. Evidence-only checkpoint, await owner direction for remaining M08 abrupt supervisor death/restart reconciliation, enforced Rust limits and unattended deadline, then M09 integrated target/non-elevated resources and original P0 closure. Do not rerun solely for documentation. Preserve prior fixtures 014-018 and D5; R0, ADR-026 restrictions unchanged, no P1 deferral/A7. Local unpublished work unknown.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1375,6 +1379,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0081-console-host-root-cause.md",
       "role": "EV-0081 fixture 016 and D5 console-host root cause; Rust correction pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0082-detached-worker-pass.md",
+      "role": "EV-0082 fixture 018 106/106, actual quiescence, M07 earned"
     }
   ],
   "existingGovernance": {
@@ -1405,6 +1413,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "dd5021d8259e10fdd09b6f6226389e74e58d6e09e16db98e793dc1dbf01e77d6"
+    "canonicalSha256": "63f99b3b707a04032861ce5fcab749e4ee9dcf16380a137120e6148262e3d488"
   }
 }

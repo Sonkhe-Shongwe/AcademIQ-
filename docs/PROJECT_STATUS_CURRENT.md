@@ -1,14 +1,14 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-10: EV-0081 third 105/106 result; independent console-host diagnosis confirmed; narrow correction prepared, target pending. [Live state](../CONTINUATION_STATE.json) owns routing and authority, [decisions](ENGINEERING_DECISIONS_CURRENT.md) own grants, [evidence register](evidence/README.md) owns chronology. This scorecard owns earned acceptance.
+Updated 2026-12-10: EV-0082 corrected Rust 106/106; console-host blocker resolved; M07 verified. [Live state](../CONTINUATION_STATE.json) owns routing and authority, [decisions](ENGINEERING_DECISIONS_CURRENT.md) own grants, [evidence register](evidence/README.md) owns chronology. This scorecard owns earned acceptance.
 
 ## Product development dashboard (primary)
 
-Active P0-M07. Latest verified target 100/100 native tests, 13/13 source hashes matched. Native milestone progress 6/9 implemented and 6/9 verified; activation sub-slice passed but actual worker quiescence remains. Worker batches 014/015/016 each 105/106; D5 isolated diagnosis complete; detached correction pending target. The [fixed milestone catalogue](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue) defines all package deliverables and closure evidence. P-series is the primary reporting view; lifecycle and technical obligations below remain governing.
+Active P0-M08. Latest verified target 106/106 native tests, 14/14 hashes matched. Native milestone progress 7/9 implemented and 7/9 verified; M07 actual worker quiescence passed. M08 crash/recovery and enforced limits remain; further source work awaits owner direction after narrow correction. The [fixed milestone catalogue](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue) defines all package deliverables and closure evidence. P-series is the primary reporting view; lifecycle and technical obligations below remain governing.
 
 | Package | Deliverable | Implemented milestones | Verified milestones | Formal checks | Closure |
 | --- | --- | ---: | ---: | ---: | --- |
-| P0 | Desktop foundation and database | 6/9 (66.7%) | 6/9 (66.7%) | 0/3 | In progress; worker correction prepared |
+| P0 | Desktop foundation and database | 7/9 (77.8%) | 7/9 (77.8%) | 0/3 | In progress; M07 verified, M08 partial |
 | P1 | Academic workspace | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P2 | Tasks, assessments and overview | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P3 | Calendar and replanning | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
@@ -35,7 +35,7 @@ Packages formally closed: 0/11. Original delivery checks earned: 0/33. No overal
 | A6 | In progress; P0 portable and phased native implementation |
 | A7 | Not started; separate authorization |
 
-| Metric | Prior EV-0080 | Current EV-0081 |
+| Metric | Prior EV-0081 | Current EV-0082 |
 | --- | ---: | ---: |
 | Accepted planning milestones | 5/8 (62.5%) | 5/8 (62.5%) |
 | P-series packages started | 1/11 (9.1%) | 1/11 (9.1%) |
@@ -55,7 +55,7 @@ Owner-requested equal-weight indicator: evidence in 10/11 areas (90.9% P0; uncha
 
 Fixed reporting baseline established EV-0074 at owner's request to show movement within P0. Nine equal-count milestones, not equal effort. A milestone is source-implemented only when its entire stated bounded objective has authored source; it is verified only when that objective's required evidence passes. Verified is a subset of implemented. Partial/failing evidence is recorded without awarding a verified milestone. Historical and current states below are based on exact existing receipts, not new execution.
 
-| ID | Bounded objective | Formal trace | EV-0080 | EV-0081 | Evidence / remaining proof |
+| ID | Bounded objective | Formal trace | EV-0081 | EV-0082 | Evidence / remaining proof |
 | --- | --- | --- | --- | --- | --- |
 | P0-M01 | Synthetic database schema, migrations, transaction and abrupt-exit recovery | C02 | Verified | Verified | EV-0063, EV-0067; both child exits |
 | P0-M02 | Windows private-path/ACL guards | C03 | Verified | Verified | EV-0069; 10/10 path tests |
@@ -63,14 +63,14 @@ Fixed reporting baseline established EV-0074 at owner's request to show movement
 | P0-M04 | Native file promotion and restart reconciliation | C02/C03 | Verified | Verified | EV-0072; 10/10 incl. both child exits |
 | P0-M05 | Native private backup | C02/C03 | Verified | Verified | EV-0073; 10/10 incl. interrupted completion |
 | P0-M06 | Isolated restore staging | C02/C03 | Verified | Verified | EV-0075; 10/10 incl. interrupted readiness |
-| P0-M07 | Sealed selection and live restore activation | C02/C03 | Partial | Partial | Sealed selection 10/10 EV-0076; writable activation 10/10 EV-0077 including old-store backup, epochs, cooperative work permits and both child exits. EV-0081 console-host mechanism reproduced independently; detached correction pending; restart recovery outstanding |
-| P0-M08 | Bounded background worker lifecycle | C03 | Partial | Partial | EV-0081 5/6 worker tests; diagnostic complete, detached correction unexecuted; actual abrupt exit/recovery and resource enforcement pending |
+| P0-M07 | Sealed selection and live restore activation | C02/C03 | Partial | Verified | EV-0076 sealed selection; EV-0077 writable activation incl. both abrupt exits, old backup and epochs; EV-0082 exact worker cancellation/reap and activation after zero/empty job |
+| P0-M08 | Bounded background worker lifecycle | C03 | Partial | Partial | EV-0082 six of six worker tests; configured limits read back and actual tree cancellation passed; abrupt supervisor death/restart reconciliation, enforced limits and unattended deadline remain |
 | P0-M09 | Integrated target performance and applicable P0 acceptance | C01/C02/C03 | Outstanding | Outstanding | Actual integrated storage, offline/keyboard/accessibility, non-elevated operation, resource budgets, remaining applicable gate/closure obligations |
 
-| Supplementary metric | EV-0080 prior | EV-0081 current | Change |
+| Supplementary metric | EV-0081 prior | EV-0082 current | Change |
 | --- | ---: | ---: | ---: |
-| Native source milestones implemented | 6/9 (66.7%) | 6/9 (66.7%) | 0 pp |
-| Native milestones verified | 6/9 (66.7%) | 6/9 (66.7%) | 0 pp |
+| Native source milestones implemented | 6/9 (66.7%) | 7/9 (77.8%) | +11.1 pp |
+| Native milestones verified | 6/9 (66.7%) | 7/9 (77.8%) | +11.1 pp |
 
 EV-0077: M07 writable activation sub-slice passed 10/10. Both milestone numerators unchanged; cooperative work permits do not establish actual process quiescence. EV-0075 verified +1/9 (+11.1 percentage points before rounding). Prior baseline retained in EV-0074. Preserve failed cases in evidence and report regression if verified conditions cease to hold. No milestone credit from partial or unexecuted proof; no formal credit from milestone completion alone. P0-M09 may contain existing partial evidence; it is not yet implemented or verified. P1-P10 not started; fixed reporting milestones now defined in the roadmap and traced to adopted checks, no pre-score or scope expansion. Do not average these native-only milestones into overall A6/P-series completion. The original broad evidence coverage proxy remains historical/comparative, not a completion estimate. [Reporting receipt](evidence/2026-12-10-EV-0074-milestone-reporting.md).
 
@@ -82,7 +82,7 @@ EV-0077: M07 writable activation sub-slice passed 10/10. Both milestone numerato
 | A5 blueprint | 70/70; drafts 4/4 | B1–B4 documentary checks |
 | A2/A5 feasibility | 194/194 | EV-0031–0036, partial portable experiments |
 | P0 portable | 206/206 | [EV-0045](evidence/2026-12-10-A6-P0-foundation-readiness.md), eight suites, 62 request schemas; POSIX startup/custody/backup/sealed restore selection; no live activation |
-| Native Windows store | 100/100 (100%; +10 passing, +11.11% from 90) | [EV-0077](evidence/2026-12-10-EV-0077-phase-closure-roadmap.md); 13/13 source hashes match, final runner marker present |
+| Native Windows store | 106/106 (100%; +6 passing, +6% from 100) | [EV-0082](evidence/2026-12-10-EV-0082-detached-worker-pass.md); 14/14 source hashes, all markers; EV-0077 100/100 retained |
 | Mocked native frontend | 6/6 | EV-0063 |
 | Native integrated desktop | 2/2 journeys, 3 PASS commands, both exit 0 | [EV-0065](evidence/2026-12-10-EV-0065-integrated-pass-abrupt-exit.md), persisted row/version/receipt/event, independent read-only integrity/FK, 34.03s debug build |
 | Selected dependency identities | 252/252 | EV-0065, union 246+20 with 14 overlap; not redistribution clearance |
@@ -101,7 +101,7 @@ Do not sum suites or count repeated runs as new assertions. Historical source ch
 
 ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. No irreversible stack selection, installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 closure first. R0 additional expenditure.
 
-Next: [EV-0081 guarded detached-process Windows verification](implementation/P0_TARGET_VERIFICATION_HANDOFF.md), then complete actual worker/restart evidence, integrated resources/non-elevated behavior and applicable full checks. No repeat of verified 100-test suite solely for documentation changes. No full native custody or power-loss claim. TG01/TG02 installed target and closed-app reminders, TG03 corpus/worker isolation, TG04 timezone/DST and scheduling, TG05 storage/restore, TG06 integrated manual fallback, TG07 applicable local custody/hooks/validation, TG08 complete production rights remain open. [Gate consolidation](implementation/A5_GATE_CONSOLIDATION.md) and [risk register](RISK_REGISTER.md) detail residuals.
+Next: [EV-0082 handoff](implementation/P0_TARGET_VERIFICATION_HANDOFF.md); evidence-only checkpoint, await owner direction for M08 crash/recovery and enforced limits, then integrated resources/non-elevated and applicable full checks. No repeat of verified 100-test suite solely for documentation changes. No full native custody or power-loss claim. TG01/TG02 installed target and closed-app reminders, TG03 corpus/worker isolation, TG04 timezone/DST and scheduling, TG05 storage/restore, TG06 integrated manual fallback, TG07 applicable local custody/hooks/validation, TG08 complete production rights remain open. [Gate consolidation](implementation/A5_GATE_CONSOLIDATION.md) and [risk register](RISK_REGISTER.md) detail residuals.
 
 No local cleanliness or unpublished-work claim; retired Claude alternative excluded. Prior chronological scorecard: [EV-0065 pre-audit version](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/4165b018f0e8f6c3bfc4f0bb47815a0fd71987b0/docs/PROJECT_STATUS_CURRENT.md). [EV-0066 audit receipt](evidence/2026-12-10-EV-0066-documentation-audit.md). [EV-0068 failure and correction](evidence/2026-12-10-EV-0068-private-path-inheritance-correction.md) retained. [EV-0069 pass](evidence/2026-12-10-EV-0069-private-path-pass-sqlite-custody.md) retained. [EV-0070 partial pass](evidence/2026-12-10-EV-0070-sqlite-owner-correction.md) retained. [EV-0071 pass](evidence/2026-12-10-EV-0071-sqlite-pass-native-promotion.md) retained. [EV-0072 pass](evidence/2026-12-10-EV-0072-native-promotion-pass-backup.md) retained. [EV-0073 pass](evidence/2026-12-10-EV-0073-native-backup-pass-restore-staging.md) retained. [EV-0075 pass](evidence/2026-12-10-EV-0075-restore-pass-selection.md) retained. [EV-0076 pass](evidence/2026-12-10-EV-0076-selection-pass-activation.md) retained. Prior [EV-0077 receipt](evidence/2026-12-10-EV-0077-phase-closure-roadmap.md). 90 -> 100 passing tests (+11.11%); 13/13 source hashes match. No full acceptance.
 
@@ -112,3 +112,5 @@ EV-0079: 105/106 target assertions passed (99.06%; 5/6 new, all 100 previous reg
 EV-0080: fixture 015 105/106 (99.06%; five new, all 100 regressions), 14/14 hashes, no final marker. Root 83, aggregate (4,2,0); previous assertion misread limit-termination count. Second causal correction checks specific descendant membership and actual process-handle exit. Compile 3.13s, run 21.18s. No new earned credit. [Receipt](evidence/2026-12-10-EV-0080-worker-accounting-diagnostic.md).
 
 EV-0081: third 105/106 partial result preserved. Independent D5 confirms console-host mechanism: four running members with no-window vs two detached, third detached worker rejected 1816, all jobs drained. Owner approved narrow detached/readback correction; actual Rust execution pending. No earned credit. [Receipt](evidence/2026-12-10-EV-0081-console-host-root-cause.md).
+
+EV-0082: fixture 018 exact corrected revision, 106/106, four child-only ignored, 14/14 hashes matched, nine worker markers and final marker. Build 4.31s, run 23.16s; total 2 active 1, exact descendant exit 81 and zero/empty drain before activation. M07 earned at synthetic scope; M08 partial; 7/9 implemented/verified (77.8%), +11.1 pp. Formal acceptance unchanged. [Receipt](evidence/2026-12-10-EV-0082-detached-worker-pass.md).

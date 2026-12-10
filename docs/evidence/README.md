@@ -85,6 +85,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0079 | [Worker tree partial pass and correction](2026-12-10-EV-0079-worker-tree-partial-pass.md) | 105/106, 14/14 source hashes, descendant failure; first causal fixture correction unexecuted |
 | EV-0080 | [Worker accounting diagnostic and second correction](2026-12-10-EV-0080-worker-accounting-diagnostic.md) | Repeated 105/106, 14/14 hashes; root 83, counts (4,2,0); second causal correction unexecuted |
 | EV-0081 | [Console-host root cause and narrow correction](2026-12-10-EV-0081-console-host-root-cause.md) | Third partial; independent diagnosis; target correction unexecuted |
+| EV-0082 | [Detached worker pass and activation milestone](2026-12-10-EV-0082-detached-worker-pass.md) | 106/106, 14/14 hashes; M07 verified, M08 partial; P0 7/9 |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
