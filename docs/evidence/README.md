@@ -55,6 +55,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0049 | [Native validator enum failure and state correction](2026-12-10-EV-0049-state-schema-correction.md) | Structural correction only |
 | EV-0050 | [Native lock resolution and quoting correction](2026-12-10-EV-0050-native-lock-resume.md) | 6/6 lock checker tests; native resume pending |
 | EV-0051 | [Native dependency evidence reconciled](2026-12-10-EV-0051-native-dependency-audit.md) | 246 records / 157 text hashes; remaining source review |
+| EV-0052 | [Permanent local workspace and migration](2026-12-10-EV-0052-permanent-local-workspace.md) | 5/5 synthetic migration tests; Windows migration pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

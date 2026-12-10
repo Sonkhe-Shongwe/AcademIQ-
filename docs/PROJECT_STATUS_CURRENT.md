@@ -52,7 +52,7 @@ Do not sum these into acceptance percentages. Repeated execution is not addition
 - TG03/TG04/TG05: broader corpus/isolation, timezone/DST and scheduling integration, portable adapter/migration source now tested; full semantic, target and file-custody recovery still required.
 - TG06: optional AI initially disabled; manual route and explicit disposition remain. TG07: ADR-022 adopted, equivalent connector checks and isolated Git recovery available; native validator/local applicable hooks/custody unverified. TG08: exact production dependency and redistribution/branding rights unresolved.
 - Actual owner-local custody remains unknown; original Gemini preview historical only, Claude alternative excluded, no local deletion/merge implied. No native or product acceptance inferred.
-- Next: **P0 native probe authorized under ADR-025; owner-local guarded synchronization and isolated dependency audit**. [EV-0048](evidence/2026-12-10-EV-0048-native-probe-preparation.md). 11/11 separate pre-build audit/mock checks; native compilation and acceptance unexecuted. Portable 206/206 unchanged. No final native choice, production data, global install, deployment or release. Live state authoritative.
+- Next: **Permanent local workspace migration and build-review upload** under ADR-025. [Workspace policy](implementation/LOCAL_WORKSPACE_CURRENT.md), [EV-0052](evidence/2026-12-10-EV-0052-permanent-local-workspace.md). Owner-reported review export successful; actual migration and archive review pending. No new downloads or compilation yet.
 
 [Gate consolidation](implementation/A5_GATE_CONSOLIDATION.md) · [Risk register](RISK_REGISTER.md) · [Full evidence register](evidence/README.md).
 
@@ -61,3 +61,5 @@ EV-0049: owner-local structural validator exposed four unsupported artifact stat
 EV-0050: owner-reported native validator passed; 405 packages resolved, then inline Python quoting failed before crate fetch. Standalone lock checker 6/6 synthetic checks, explicit resume prepared. Prior evidence and acceptance percentages unchanged; actual audit and build pending.
 
 EV-0051: owner dependency preparation passed; independent uploaded lock/audit/license bundle reconciliation 246/246 selected records and 157/157 distinct text hashes. All 246 license metadata entries present; 5 standalone text exceptions, 35 build targets pending narrow review. Exporter synthetic 4/4. No Windows compile or formal acceptance; 90.9% P0 source-area and 8.3% A6 proxy unchanged. Next: existing-cache build-review export, review, then locked offline compile.
+
+EV-0052: 5/5 synthetic migration checks; owner-local migration pending. No formal acceptance or percentage increase.

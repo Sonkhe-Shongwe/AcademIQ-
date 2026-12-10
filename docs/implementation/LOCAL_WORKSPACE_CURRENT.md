@@ -1,0 +1,21 @@
+# AcademIQ | Permanent owner-local workspace
+
+Owner decision 2026-12-10: one primary clone and one stable, repository-contained local execution area. Administrator PowerShell remains standard. This supersedes earlier temporary-workspace instructions for continuing owner-local operations, not historical evidence or ADR-025 authority. Source and sanitized evidence are tracked; local artifacts and private data are not.
+
+| Path (relative to primary clone) | Purpose |
+| --- | --- |
+| src/, tests/, research/probes/ | Canonical version-controlled source and tests |
+| docs/ | Specifications, decisions, sanitized evidence and scorecard |
+| .academiq-local/ | Git-ignored owner-local execution and evidence root |
+| .academiq-local/p0-native/ | Permanent isolated native P0 probe snapshot, exact lock, audit and review ZIPs |
+| .academiq-local/p0-native/.cargo-home/ | Existing project-scoped dependency cache |
+| .academiq-local/p0-native/target/ | Future build output |
+| .academiq-local/p0-native/profile/ | Future synthetic WebView profile |
+
+Use paths relative to the verified primary clone. New execution areas must be named deterministically within .academiq-local, not generated under TEMP. Source edits happen in the tracked tree, then are deliberately synchronized into the local execution snapshot with evidence of revision and hashes; do not independently edit two authoritative copies. New logs/results should be under the relevant local execution area with stable paths and named checkpoint records; preserve historical evidence. Do not commit local artifacts or raw metadata. .gitignore is not encryption or protection against deliberate force-add; no force-add.
+
+## One-time migration of existing probe
+
+The previous external probe already contains the resolved lock, downloaded cache, audit, metadata and completed review archive. Do not rerun preparation or fetch. Run the tracked migrate_workspace.py with its actual source path while no Cargo or probe process is running. It checks exact evidence pins, review ZIP inventory, canonical build-source equality, and full directory/file hash equivalence before activating a new stable directory. Original is retained as an inactive recovery copy, not a second active environment. No automatic deletion or overwrite; interrupted staging remains available for reconciliation. Requires sufficient disk for a second copy during migration. Owner may remove the old copy separately after verification if desired; no deletion instructed here.
+
+metadata.json is retained unchanged as historical evidence and contains former absolute paths; regenerate offline metadata under the new directory before any operation requiring current absolute paths. Build scripts still require review; no compilation permission beyond ADR-025 and no acceptance credit. All future build instructions refer to .academiq-local/p0-native. No downloads needed for migration. See [EV-0052](../evidence/2026-12-10-EV-0052-permanent-local-workspace.md).

@@ -49,3 +49,6 @@ build/
 Thumbs.db
 .vscode/
 .idea/
+
+# Permanent owner-local execution, caches and raw evidence
+/.academiq-local/
