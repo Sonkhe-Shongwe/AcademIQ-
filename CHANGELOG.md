@@ -303,3 +303,7 @@ EV-0094 AQ-P0-M09-001 RECONCILED partial: fixture 027 native regression PASS 116
 ## 2026-12-10 | EV-0095 Administrator runtime pilot
 
 EV-0095: owner screenshot reports M09_BUILD_PASSED BUILD=2 SELECTED=252, cached build completion 0.77s and five nonfatal warnings. Run-only 2 reached elevation guard after receipt checks; no desktop launched. Owner reaffirms Administrator PowerShell workflow. AQ-P0-M09-003 PREPARED elevated pilot using existing exact build 002 and all preserved source/binary/lock/regression checks; actual token recorded and checked. No rebuild or repeat regression. Non-elevated acceptance remains unverified; M09 partial, P0 8/9 implemented/verified, formal 0/33.
+
+## 2026-12-10 | EV-0096 M09 exit capture correction
+
+EV-0096 AQ-P0-M09-003 RECONCILED partial: elevated run 001 journey 1 application PASS epoch 1->2 version 4, worker active 2->0 exit 81, bridge observed 2047ms, journey start 14467ms, app EXIT_MS=21859; zero remaining observed processes. Measurement exitCode missing; journeyPassed false, second journey not reached. Documented Start-Process redirected-output exit-code capture issue is consistent with source. AQ-P0-M09-004 PREPARED measurement-only correction retaining exact process handle, bounded exit wait, non-null real exit code and named pass predicates. Reuse build 002, fresh numbered fixture, preserve 001; no rebuild/retest/restart. P0 8/9 implemented/verified, formal 0/33.

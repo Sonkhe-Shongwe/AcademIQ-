@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-10: EV-0095: owner screenshot reports M09_BUILD_PASSED BUILD=2 SELECTED=252, cached build completion 0.77s and five nonfatal warnings. Run-only 2 reached elevation guard after receipt checks; no desktop launched. Owner reaffirms Administrator PowerShell workflow. AQ-P0-M09-003 PREPARED elevated pilot using existing exact build 002 and all preserved source/binary/lock/regression checks; actual token recorded and checked. No rebuild or repeat regression. Non-elevated acceptance remains unverified; M09 partial, P0 8/9 implemented/verified, formal 0/33. [Live state](../CONTINUATION_STATE.json) owns routing and authority; this scorecard owns earned acceptance.
+Updated 2026-12-10: EV-0096 AQ-P0-M09-003 RECONCILED partial: elevated run 001 journey 1 application PASS epoch 1->2 version 4, worker active 2->0 exit 81, bridge observed 2047ms, journey start 14467ms, app EXIT_MS=21859; zero remaining observed processes. Measurement exitCode missing; journeyPassed false, second journey not reached. Documented Start-Process redirected-output exit-code capture issue is consistent with source. AQ-P0-M09-004 PREPARED measurement-only correction retaining exact process handle, bounded exit wait, non-null real exit code and named pass predicates. Reuse build 002, fresh numbered fixture, preserve 001; no rebuild/retest/restart. P0 8/9 implemented/verified, formal 0/33. [Live state](../CONTINUATION_STATE.json) owns routing and authority; this scorecard owns earned acceptance.
 
 ## Product development dashboard (primary)
 
@@ -35,7 +35,7 @@ Packages formally closed: 0/11. Original delivery checks earned: 0/33. No overal
 | A6 | In progress; P0 portable and phased native implementation |
 | A7 | Not started; separate authorization |
 
-| Metric | Prior EV-0094 | Current EV-0095 |
+| Metric | Prior EV-0095 | Current EV-0096 |
 | --- | ---: | ---: |
 | Accepted planning milestones | 5/8 (62.5%) | 5/8 (62.5%) |
 | P-series packages started | 1/11 (9.1%) | 1/11 (9.1%) |
@@ -55,7 +55,7 @@ Owner-requested equal-weight indicator: evidence in 10/11 areas (90.9% P0; uncha
 
 Fixed reporting baseline established EV-0074 at owner's request to show movement within P0. Nine equal-count milestones, not equal effort. A milestone is source-implemented only when its entire stated bounded objective has authored source; it is verified only when that objective's required evidence passes. Verified is a subset of implemented. Partial/failing evidence is recorded without awarding a verified milestone. Historical and current states below are based on exact existing receipts, not new execution.
 
-| ID | Bounded objective | Formal trace | EV-0094 | EV-0095 | Evidence / remaining proof |
+| ID | Bounded objective | Formal trace | EV-0095 | EV-0096 | Evidence / remaining proof |
 | --- | --- | --- | --- | --- | --- |
 | P0-M01 | Synthetic database schema, migrations, transaction and abrupt-exit recovery | C02 | Verified | Verified | EV-0063, EV-0067; both child exits |
 | P0-M02 | Windows private-path/ACL guards | C03 | Verified | Verified | EV-0069; 10/10 path tests |
@@ -65,9 +65,9 @@ Fixed reporting baseline established EV-0074 at owner's request to show movement
 | P0-M06 | Isolated restore staging | C02/C03 | Verified | Verified | EV-0075; 10/10 incl. interrupted readiness |
 | P0-M07 | Sealed selection and live restore activation | C02/C03 | Verified | Verified | EV-0076 sealed selection; EV-0077 writable activation incl. both abrupt exits, old backup and epochs; EV-0082 exact worker cancellation/reap and activation after zero/empty job |
 | P0-M08 | Bounded background worker lifecycle | C03 | Implemented (verification pending) | Verified | [EV-0092](evidence/2026-12-10-EV-0092-worker-milestone-closure.md): fixture 026 116/116 plus actual restart 1/1, exact prior log/executable receipts matched; bounded synthetic scope |
-| P0-M09 | Integrated target performance and applicable P0 acceptance | C01/C02/C03 | Partial | Partial | EV-0095 build 002 owner-reported successful; Administrator pilot prepared; resource and applicable acceptance outstanding |
+| P0-M09 | Integrated target performance and applicable P0 acceptance | C01/C02/C03 | Partial | Partial | EV-0096 first elevated application journey reports PASS; measurement exit code missing; capture correction prepared, full pilot and resource acceptance pending |
 
-| Supplementary metric | EV-0094 prior | EV-0095 current | Change |
+| Supplementary metric | EV-0095 prior | EV-0096 current | Change |
 | --- | ---: | ---: | ---: |
 | Native source milestones implemented | 8/9 (88.9%) | 8/9 (88.9%) | 0 pp |
 | Native milestones verified | 8/9 (88.9%) | 8/9 (88.9%) | 0 pp |
@@ -102,7 +102,7 @@ Do not sum suites or count repeated runs as new assertions. Historical source ch
 
 ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. No irreversible stack selection, installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 closure first. R0 additional expenditure.
 
-Next: [EV-0095 Administrator runtime pilot](implementation/P0_TARGET_VERIFICATION_HANDOFF.md); reuse build 002, no rebuild; record actual elevation; ordinary-user acceptance not yet verified.
+Next: [EV-0096 corrected measurement pilot](implementation/P0_TARGET_VERIFICATION_HANDOFF.md); exact build 002, fresh numbered fixture, retain actual exit code and named checks; no rebuild or restart.
 
 No local cleanliness or unpublished-work claim; retired Claude alternative excluded. Prior chronological scorecard: [EV-0065 pre-audit version](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/4165b018f0e8f6c3bfc4f0bb47815a0fd71987b0/docs/PROJECT_STATUS_CURRENT.md). [EV-0066 audit receipt](evidence/2026-12-10-EV-0066-documentation-audit.md). [EV-0068 failure and correction](evidence/2026-12-10-EV-0068-private-path-inheritance-correction.md) retained. [EV-0069 pass](evidence/2026-12-10-EV-0069-private-path-pass-sqlite-custody.md) retained. [EV-0070 partial pass](evidence/2026-12-10-EV-0070-sqlite-owner-correction.md) retained. [EV-0071 pass](evidence/2026-12-10-EV-0071-sqlite-pass-native-promotion.md) retained. [EV-0072 pass](evidence/2026-12-10-EV-0072-native-promotion-pass-backup.md) retained. [EV-0073 pass](evidence/2026-12-10-EV-0073-native-backup-pass-restore-staging.md) retained. [EV-0075 pass](evidence/2026-12-10-EV-0075-restore-pass-selection.md) retained. [EV-0076 pass](evidence/2026-12-10-EV-0076-selection-pass-activation.md) retained. Prior [EV-0077 receipt](evidence/2026-12-10-EV-0077-phase-closure-roadmap.md). 90 -> 100 passing tests (+11.11%); 13/13 source hashes match. No full acceptance.
 

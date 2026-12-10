@@ -53,10 +53,18 @@ for ($trial=1; $trial -le 2; $trial++) {
     $stderr = "$OutputPrefix-$trial.stderr.log"
     if ((Test-Path -LiteralPath $stdout) -or (Test-Path -LiteralPath $stderr)) { throw 'Existing evidence' }
     $known = @{}; $samples = @(); $ready = $null; $window = $null; $prompted = $false
-    $failure = $null; $exitCode = $null; $remaining = $null; $raw = ''; $journeyStart = $null
+    $failure = $null; $exitCode = $null; $remaining = $null; $raw = ''; $journeyStart = $null; $handleRetained = $false; $exitCaptureError = $null
     $clock = [Diagnostics.Stopwatch]::StartNew()
     $app = Start-Process -FilePath $Executable -WorkingDirectory $WorkingDirectory -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
     try {
+        # Start-Process with redirected streams can lose exit status unless
+        # its Process object opens/caches the OS handle while still running.
+        # Retain this exact Process object through WaitForExit and ExitCode.
+        $retainedHandle = $app.Handle
+        if ($null -eq $retainedHandle -or $retainedHandle -eq [IntPtr]::Zero -or $retainedHandle -eq [IntPtr](-1)) {
+            throw 'Unable to retain exact process handle'
+        }
+        $handleRetained = $true
         $row = Get-CimInstance Win32_Process -Filter ("ProcessId=" + $app.Id)
         if (-not $row) { throw 'Root process disappeared before sampling' }
         $known[[int]$app.Id] = $row.CreationDate
@@ -83,24 +91,53 @@ for ($trial=1; $trial -le 2; $trial++) {
             Start-Sleep -Milliseconds 400
         }
         if (-not $app.HasExited -and -not $failure) { $failure='Measurement timed out' }
-    } catch { $failure=$_.Exception.GetType().Name }
+    } catch { $failure=$_.Exception.GetType().Name + ': ' + $_.Exception.Message }
     finally {
-        $app.Refresh()
-        if (-not $app.HasExited) {
-            [void]$app.CloseMainWindow()
-            if (-not $app.WaitForExit(10000)) { $failure='Normal close deferred or timed out; close manually after operation ends' }
-        }
-        if ($app.HasExited) {
-            $exitCode=$app.ExitCode
-            Start-Sleep -Seconds 2
-            $remaining=(TreeSample $app.Id $known).processCount
+        try {
+            $app.Refresh()
+            if (-not $app.HasExited) {
+                [void]$app.CloseMainWindow()
+                if (-not $app.WaitForExit(10000)) { $failure='Normal close deferred or timed out; close manually after operation ends' }
+            }
+            if ($app.HasExited) {
+                if (-not $handleRetained -or -not $app.WaitForExit(0)) { throw 'Exact process exit not established' }
+                $captured = $app.ExitCode
+                if ($null -eq $captured) { throw 'Windows process exit code unavailable' }
+                $exitCode = [int]$captured
+                Start-Sleep -Seconds 2
+                $remaining=(TreeSample $app.Id $known).processCount
+            }
+        } catch {
+            $exitCaptureError=$_.Exception.GetType().Name + ': ' + $_.Exception.Message
+            if (-not $failure) { $failure='Exit observation incomplete' }
+        } finally {
+            $app.Dispose()
         }
     }
     $raw=Get-Content -LiteralPath $stdout -Raw
     $expectedEpoch=if($trial -eq 1){1}else{2}
-    $pass=($exitCode -eq 0 -and $remaining -eq 0 -and $null -ne $ready -and $prompted -and $raw -match "(?m)^DESKTOP_ELEVATED=$ExpectedElevation\s*$" -and $raw -match "DESKTOP_START_EPOCH=$expectedEpoch" -and $raw -match "DESKTOP_PRIVATE_JOURNEY_PASS start_epoch=$expectedEpoch end_epoch=2 version=4" -and $raw -match 'DESKTOP_WORKER_OVERLAP_END active=0 root_exit=81' -and $raw -match 'WINDOW_CLOSE_REQUESTED' -and $raw -match 'EXIT_MS=' -and @($samples|Where-Object phase -eq 'idle').Count -gt 0 -and @($samples|Where-Object phase -eq 'worker-overlap').Count -gt 0 -and $raw -notmatch 'DESKTOP_DENIED_SENTINEL_EXECUTED')
-    $runs += [pscustomobject]@{trial=$trial;expectedElevation=$ExpectedElevation;baseline=$baseline;windowObservedMs=$window;bridgeReadyObservedMs=$ready;journeyStartObservedMs=$journeyStart;samples=$samples;exitCode=$exitCode;remainingObservedProcesses=$remaining;knownProcessCount=$known.Count;failure=$failure;journeyPassed=($pass -and -not $failure)}
+    # Preserve each original condition; never treat a missing exit code as 0.
+    $checks = [ordered]@{
+        exitCodeZero = ($null -ne $exitCode -and $exitCode -eq 0)
+        noRemainingObservedProcesses = ($null -ne $remaining -and $remaining -eq 0)
+        bridgeReady = ($null -ne $ready)
+        keyboardPrompt = $prompted
+        actualElevation = ($raw -match "(?m)^DESKTOP_ELEVATED=$ExpectedElevation\s*$")
+        expectedStartEpoch = ($raw -match "DESKTOP_START_EPOCH=$expectedEpoch")
+        privateJourney = ($raw -match "DESKTOP_PRIVATE_JOURNEY_PASS start_epoch=$expectedEpoch end_epoch=2 version=4")
+        workerReaped = ($raw -match 'DESKTOP_WORKER_OVERLAP_END active=0 root_exit=81')
+        windowClose = ($raw -match 'WINDOW_CLOSE_REQUESTED')
+        exitMarker = ($raw -match 'EXIT_MS=')
+        idleSample = (@($samples|Where-Object phase -eq 'idle').Count -gt 0)
+        overlapSample = (@($samples|Where-Object phase -eq 'worker-overlap').Count -gt 0)
+        noDeniedSentinel = ($raw -notmatch 'DESKTOP_DENIED_SENTINEL_EXECUTED')
+    }
+    $failedChecks = @($checks.GetEnumerator() | Where-Object { -not $_.Value } | ForEach-Object { $_.Key })
+    $pass = ($failedChecks.Count -eq 0 -and -not $failure)
+    if (-not $pass -and -not $failure) { $failure='Failed checks: ' + ($failedChecks -join ', ') }
+    $runs += [pscustomobject]@{trial=$trial;expectedElevation=$ExpectedElevation;baseline=$baseline;windowObservedMs=$window;bridgeReadyObservedMs=$ready;journeyStartObservedMs=$journeyStart;samples=$samples;exitCode=$exitCode;handleRetained=$handleRetained;exitCaptureError=$exitCaptureError;remainingObservedProcesses=$remaining;knownProcessCount=$known.Count;failure=$failure;checks=$checks;failedChecks=$failedChecks;journeyPassed=$pass}
     @{executableSha256=$ExpectedSha256;expectedElevation=$ExpectedElevation;measurementScope='two preliminary sequential runs; sampled attributable process tree, not installed acceptance';runs=$runs}|ConvertTo-Json -Depth 10|Set-Content -LiteralPath "$OutputPrefix.json" -Encoding UTF8
-    if(-not $pass -or $failure){throw 'M09 journey incomplete; preserve logs'}
+    if(-not $pass){throw ('M09 journey incomplete; preserve logs: ' + $failure + '; checks: ' + ($failedChecks -join ', '))}
+    Write-Host "M09_JOURNEY_PASSED trial=$trial exitCode=$exitCode"
 }
 Write-Host 'M09_MEASURED_JOURNEYS_PASSED 2/2'

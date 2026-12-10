@@ -1049,6 +1049,11 @@
       "path": "docs/evidence/2026-12-10-EV-0095-admin-runtime-pilot.md",
       "purpose": "EV-0095 owner build screenshot and elevated pilot runner prepared",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0096-m09-process-exit-capture.md",
+      "purpose": "EV-0096 first elevated application journey evidence and exit capture correction",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1057,9 +1062,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0095: owner screenshot reports M09_BUILD_PASSED BUILD=2 SELECTED=252, cached build completion 0.77s and five nonfatal warnings. Run-only 2 reached elevation guard after receipt checks; no desktop launched. Owner reaffirms Administrator PowerShell workflow. AQ-P0-M09-003 PREPARED elevated pilot using existing exact build 002 and all preserved source/binary/lock/regression checks; actual token recorded and checked. No rebuild or repeat regression. Non-elevated acceptance remains unverified; M09 partial, P0 8/9 implemented/verified, formal 0/33.",
+    "evidenceSummary": "EV-0096 AQ-P0-M09-003 RECONCILED partial: elevated run 001 journey 1 application PASS epoch 1->2 version 4, worker active 2->0 exit 81, bridge observed 2047ms, journey start 14467ms, app EXIT_MS=21859; zero remaining observed processes. Measurement exitCode missing; journeyPassed false, second journey not reached. Documented Start-Process redirected-output exit-code capture issue is consistent with source. AQ-P0-M09-004 PREPARED measurement-only correction retaining exact process handle, bounded exit wait, non-null real exit code and named pass predicates. Reuse build 002, fresh numbered fixture, preserve 001; no rebuild/retest/restart. P0 8/9 implemented/verified, formal 0/33.",
     "unexecutedChecks": [
-      "AQ-P0-M09-003: build 002 exact receipt reconciliation, two elevated measured journeys; resource and applicable ordinary-user/installed acceptance pending",
+      "AQ-P0-M09-004: corrected exact-handle exit observation, two elevated measured journeys and independent database receipt; resource and applicable ordinary-user/installed acceptance",
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1135,7 +1140,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "f3eaeed97c1381a31be210e546291a4bf37fb856",
+      "remoteHeadSha": "5d33e3c80d40466181976600ce13e466dd53f4df",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1144,7 +1149,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0095 AQ-P0-M09-002 build 002 owner-reported PASS; run-only stopped before launch at elevation guard. AQ-P0-M09-003 PREPARED Administrator pilot, exact clean main fast-forward and validator; python research/probes/p0_native/integrate_m09.py --run-only 2. Reuse exact original build HEAD and all compiled pins, binary, lock, regression and build log digests; no rebuild/retest/restart. Expect M09_PILOT_ELEVATED=1, two measured journeys, M09_INTEGRATED_JOURNEYS_PASSED 2/2. Preserve build and runtime receipts. Elevated pilot not ordinary-user acceptance; retain applicable criteria. M09 partial, P0 8/9 implemented/verified, formal 0/33, R0, ADR-026 restrictions unchanged.",
+  "nextAuthorizedAction": "EV-0096 AQ-P0-M09-003 RECONCILED partial run 001: first app journey PASS, worker reaped, zero observed descendants, null exitCode, measurement failed; second not reached. AQ-P0-M09-004 PREPARED measurement-only correction, exact cached handle and real exit code, named checks. Clean main, exact HEAD fast-forward and validator; python research/probes/p0_native/integrate_m09.py --run-only 2 in Administrator PowerShell. Preserve run 001 and fresh numbered fixture; no rebuild/retest/restart. Expect both M09_JOURNEY_PASSED with exitCode=0, measured and integrated 2/2. Preserve build/stream/measurement/receipt logs; diagnose actual failedChecks before retry. P0 8/9 implemented/verified, M09 partial, formal 0/33, R0, ADR-026 restrictions unchanged. Non-elevated/installed acceptance separate.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1501,6 +1506,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0095-admin-runtime-pilot.md",
       "role": "EV-0095 owner standard Administrator workflow reaffirmed; pilot prepared"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0096-m09-process-exit-capture.md",
+      "role": "EV-0096 AQ-P0-M09-003 partial reconciled; exact-handle measurement correction prepared"
     }
   ],
   "existingGovernance": {
@@ -1531,6 +1540,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "f4c476280995fc758013068927ae5c2a291f322a45c073c92ebdb094a2891cc3"
+    "canonicalSha256": "30e736fbe9e8d53f14fe936c74baac8fbef1ec95b485e902ed90e38a4facd0a4"
   }
 }
