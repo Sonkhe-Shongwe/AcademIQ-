@@ -623,12 +623,12 @@
     {
       "path": "docs/implementation/P0_TARGET_VERIFICATION_HANDOFF.md",
       "purpose": "Consolidated P0 target inventory and authority handoff",
-      "status": "drafted"
+      "status": "proposed"
     },
     {
       "path": "docs/evidence/2026-12-10-EV-0046-owner-windows-preflight.md",
       "purpose": "Sanitized owner-reported partial target preflight and closure priority",
-      "status": "drafted"
+      "status": "proposed"
     },
     {
       "path": "docs/evidence/2026-12-10-EV-0047-windows-toolchain-candidate.md",
@@ -638,12 +638,12 @@
     {
       "path": "docs/implementation/P0_NATIVE_PROBE_PLAN.md",
       "purpose": "Proposed exact direct-pin isolated Windows native probe and authority sequence",
-      "status": "drafted"
+      "status": "proposed"
     },
     {
       "path": "research/probes/p0_native/README.md",
       "purpose": "Authorized isolated native feasibility scaffold; compile pending",
-      "status": "drafted"
+      "status": "proposed"
     },
     {
       "path": "research/probes/p0_native/audit_dependencies.py",
@@ -659,6 +659,11 @@
       "path": "docs/evidence/2026-12-10-EV-0048-native-probe-results.json",
       "purpose": "Exact scaffold pins and pre-build audit/mock results",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0049-state-schema-correction.md",
+      "purpose": "Owner-reported native validator failure and verified connector-side correction",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -667,7 +672,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "Current: A4 adopted 120/120 source and owner-reported 44/44 browser (EV-0026/27); A5 adopted 4/4 drafts, 70/70 structural checks (EV-0027..30,37); 194/194 isolated feasibility assertions (EV-0031..36); P0 source 51/51, identical published rerun (EV-0037). EV-0038 documentation audit reconciles authority, navigation and evidence; no additional source or acceptance credit. Native validator execution pending; connector equivalent checks only. Historical detail in docs/evidence/README.md and preserved receipts. EV-0039: 26/26 new portable SQLite assertions, 51/51 original boundary regression after harness correction; 77/77 source assertion instances, full acceptance unchanged. EV-0040: 20/20 new portable storage guards; 26/26 SQLite regression. 97 distinct verified P0 source assertions; full gates unchanged. EV-0041: 29/29 new response integration, 77/77 regressions; 126 distinct verified P0 source assertions; full gates unchanged. EV-0042: 22/22 new private file custody assertions; 148 cumulative verified P0 source assertions, prior suites not rerun; full gates unchanged. EV-0043: 22/22 new private backup assertions and 148/148 regressions; 170 distinct verified P0 source assertions; full gates unchanged. EV-0044: 21/21 new restore staging/selection and 170/170 regressions; 191 distinct verified P0 source assertions; full gates unchanged. EV-0045: 15/15 new startup/readiness and 191/191 regressions; 206 distinct verified P0 source assertions; full gates unchanged; target handoff prepared. EV-0046: owner-reported partial target inventory, no new tests or acceptance; local HEAD and exact toolchain pending. EV-0047: owner exact toolchain/HEAD, independent reported ancestor comparison and candidate top-level rights preflight; no new tests or acceptance. EV-0048: ADR-025 isolated Tauri feasibility authorized; 6/6 Python audit and 5/5 mock/config pre-build checks; no Rust/Windows compile or formal credit; 206 portable unchanged. Owner-local terminal preference recorded; preparation script elevation-only refusal removed. Static diff checked; Windows execution pending. No new acceptance credit.",
+    "evidenceSummary": "Current: A4 adopted 120/120 source and owner-reported 44/44 browser (EV-0026/27); A5 adopted 4/4 drafts, 70/70 structural checks (EV-0027..30,37); 194/194 isolated feasibility assertions (EV-0031..36); P0 source 51/51, identical published rerun (EV-0037). EV-0038 documentation audit reconciles authority, navigation and evidence; no additional source or acceptance credit. Native validator execution pending; connector equivalent checks only. Historical detail in docs/evidence/README.md and preserved receipts. EV-0039: 26/26 new portable SQLite assertions, 51/51 original boundary regression after harness correction; 77/77 source assertion instances, full acceptance unchanged. EV-0040: 20/20 new portable storage guards; 26/26 SQLite regression. 97 distinct verified P0 source assertions; full gates unchanged. EV-0041: 29/29 new response integration, 77/77 regressions; 126 distinct verified P0 source assertions; full gates unchanged. EV-0042: 22/22 new private file custody assertions; 148 cumulative verified P0 source assertions, prior suites not rerun; full gates unchanged. EV-0043: 22/22 new private backup assertions and 148/148 regressions; 170 distinct verified P0 source assertions; full gates unchanged. EV-0044: 21/21 new restore staging/selection and 170/170 regressions; 191 distinct verified P0 source assertions; full gates unchanged. EV-0045: 15/15 new startup/readiness and 191/191 regressions; 206 distinct verified P0 source assertions; full gates unchanged; target handoff prepared. EV-0046: owner-reported partial target inventory, no new tests or acceptance; local HEAD and exact toolchain pending. EV-0047: owner exact toolchain/HEAD, independent reported ancestor comparison and candidate top-level rights preflight; no new tests or acceptance. EV-0048: ADR-025 isolated Tauri feasibility authorized; 6/6 Python audit and 5/5 mock/config pre-build checks; no Rust/Windows compile or formal credit; 206 portable unchanged. Owner-local terminal preference recorded; preparation script elevation-only refusal removed. Static diff checked; Windows execution pending. No new acceptance credit. EV-0049: owner-local validator rejected four unsupported drafted artifact statuses; corrected to proposed. Full pinned schema, canonical digest, identity, phase/package and tree reference checks performed by connector equivalent. Native validator rerun pending; no product acceptance credit.",
     "unexecutedChecks": [
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
@@ -743,7 +748,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "99b30c3653d0fc90cfbac858afdd967447b17bc3",
+      "remoteHeadSha": "7e0583206011a0445f2f87d49e8eafbd0adaab15",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -921,6 +926,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0048-native-probe-preparation.md",
       "role": "ADR-025 bounded native feasibility authorization; 11 pre-build checks, no native execution or formal acceptance"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0049-state-schema-correction.md",
+      "role": "EV-0049 native structural validator rejected four drafted status values; corrected without schema change"
     }
   ],
   "existingGovernance": {
@@ -951,6 +960,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "b9904119b9c615fbc7ecc2266a7a3d29d46ccf7f310ebc61c8202e3e0c698113"
+    "canonicalSha256": "310e98014774bef317cf261da0ffef969d74567c9fa1e990d4cf959c89f77baf"
   }
 }

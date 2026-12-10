@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-10 (EV-0048; portable source evidence remains EV-0045). [Native live state](../CONTINUATION_STATE.json) owns routing and authority; [decisions](ENGINEERING_DECISIONS_CURRENT.md) record grants; [evidence register](evidence/README.md) owns dated observations. This scorecard owns earned acceptance. Current grants ADR-024: phased, independently testable portable A6; ADR-025: bounded isolated native P0 feasibility and verified R0 project-scoped dependency downloads. A2 residual feasibility continues. No irreversible native commitment, installation, deployment, release, private transfer or A7 authority. R0 additional expenditure.
+Updated 2026-12-10 (EV-0049; portable source evidence remains EV-0045). [Native live state](../CONTINUATION_STATE.json) owns routing and authority; [decisions](ENGINEERING_DECISIONS_CURRENT.md) record grants; [evidence register](evidence/README.md) owns dated observations. This scorecard owns earned acceptance. Current grants ADR-024: phased, independently testable portable A6; ADR-025: bounded isolated native P0 feasibility and verified R0 project-scoped dependency downloads. A2 residual feasibility continues. No irreversible native commitment, installation, deployment, release, private transfer or A7 authority. R0 additional expenditure.
 
 ## Lifecycle status
 
@@ -55,3 +55,5 @@ Do not sum these into acceptance percentages. Repeated execution is not addition
 - Next: **P0 native probe authorized under ADR-025; owner-local guarded synchronization and isolated dependency audit**. [EV-0048](evidence/2026-12-10-EV-0048-native-probe-preparation.md). 11/11 separate pre-build audit/mock checks; native compilation and acceptance unexecuted. Portable 206/206 unchanged. No final native choice, production data, global install, deployment or release. Live state authoritative.
 
 [Gate consolidation](implementation/A5_GATE_CONSOLIDATION.md) · [Risk register](RISK_REGISTER.md) · [Full evidence register](evidence/README.md).
+
+EV-0049: owner-local structural validator exposed four unsupported artifact status values. Corrected to proposed without changing schema or validator; connector-equivalent full validation passed. Native rerun and dependency preparation remain next. No formal acceptance credit.

@@ -52,6 +52,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0046 | [Owner-reported partial Windows preflight](2026-12-10-EV-0046-owner-windows-preflight.md) | Not source tests |
 | EV-0047 | [Owner toolchain inventory and native candidate preflight](2026-12-10-EV-0047-windows-toolchain-candidate.md) | Not source tests |
 | EV-0048 | [Native feasibility authorization and scaffold, 11/11 pre-build checks](2026-12-10-EV-0048-native-probe-preparation.md) | [JSON](2026-12-10-EV-0048-native-probe-results.json) |
+| EV-0049 | [Native validator enum failure and state correction](2026-12-10-EV-0049-state-schema-correction.md) | Structural correction only |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
