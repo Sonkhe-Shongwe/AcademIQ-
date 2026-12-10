@@ -37,31 +37,34 @@ def main():
     if subprocess.check_output(['git', 'status', '--porcelain'], cwd=repo).strip():
         raise ValueError('Primary clone not clean')
     # Stage only the known transition from the previous tested source.
-    names = ('Cargo.toml', 'src/lib.rs', 'src/transaction.rs', 'src/upgrade.rs', 'src/private_path.rs', 'migrations/001.sql', 'migrations/002.sql')
+    names = ('Cargo.toml', 'src/lib.rs', 'src/transaction.rs', 'src/upgrade.rs', 'src/private_path.rs', 'src/private_store.rs', 'migrations/001.sql', 'migrations/002.sql')
     canonical = {name: subprocess.check_output(['git', 'show', 'HEAD:src/native/p0_store/' + name], cwd=repo) for name in names}
-    previous_private = subprocess.check_output(['git', 'cat-file', 'blob', 'e4bfc111cea55c6de0e60213c7d8b0e2e83ff68d'], cwd=repo)
+    previous_private = subprocess.check_output(['git', 'cat-file', 'blob', 'd35c8ae1b19a77fc2a4eea4bff2c7f8fee401c78'], cwd=repo)
     for name, data in canonical.items():
         target = store / name
         if target.exists():
             prior = target.read_bytes()
             if prior != data and not (name == 'src/private_path.rs' and prior == previous_private):
                 raise ValueError('Staged source differs: ' + name)
-        else:
+        elif name != 'src/private_store.rs':
             raise ValueError('Staged source missing: ' + name)
-    for directory, allowed in (('src', {'lib.rs', 'transaction.rs', 'upgrade.rs', 'private_path.rs'}), ('migrations', {'001.sql', '002.sql'})):
+    for directory, allowed in (('src', {'lib.rs', 'transaction.rs', 'upgrade.rs', 'private_path.rs', 'private_store.rs'}), ('migrations', {'001.sql', '002.sql'})):
         if not {p.relative_to(store / directory).as_posix() for p in (store / directory).rglob('*') if p.is_file()} <= allowed:
             raise ValueError('Unexpected source inventory before staging')
-    for name in ('src/private_path.rs',):
+    for name in ('src/private_path.rs', 'src/private_store.rs'):
         target = store / name
         if not target.exists() or target.read_bytes() != canonical[name]:
             stage = target.with_name(target.name + '.next')
             with stage.open('xb') as f:
                 f.write(canonical[name])
-            stage.replace(target)  # only the verified prior private-path blob may be replaced
+            if name == 'src/private_store.rs':
+                stage.rename(target)  # Windows refuses an existing destination
+            else:
+                stage.replace(target)  # only the verified prior private-path blob may be replaced
     for name, data in canonical.items():
         if (store / name).read_bytes() != data:
             raise ValueError('Staged source verification failed: ' + name)
-    for directory, names in (('src', {'lib.rs', 'transaction.rs', 'upgrade.rs', 'private_path.rs'}), ('migrations', {'001.sql', '002.sql'})):
+    for directory, names in (('src', {'lib.rs', 'transaction.rs', 'upgrade.rs', 'private_path.rs', 'private_store.rs'}), ('migrations', {'001.sql', '002.sql'})):
         if {p.relative_to(store / directory).as_posix() for p in (store / directory).rglob('*') if p.is_file()} != names:
             raise ValueError('Unexpected source inventory')
     with zipfile.ZipFile(review) as z:
@@ -82,17 +85,22 @@ def main():
     env.update(CARGO_HOME=str(cache), CARGO_TARGET_DIR=str(probe / 'target'), CARGO_NET_OFFLINE='true', LIBSQLITE3_SYS_USE_PKG_CONFIG='0')
     logs = probe / 'logs'
     logs.mkdir(exist_ok=True)
-    n = 1
-    while (logs / f'native-store-test-{n:03}.log').exists():
-        n += 1
-    log = logs / f'native-store-test-{n:03}.log'
     fixtures = store / 'fixtures'
     fixtures.mkdir(exist_ok=True)
+    n = 1
+    while (logs / f'native-store-test-{n:03}.log').exists() or (fixtures / f'transaction-{n:03}').exists():
+        n += 1
+    log = logs / f'native-store-test-{n:03}.log'
     fixture_root = fixtures / f'transaction-{n:03}'
     fixture_root.mkdir()
     env['ACADEMIQ_FIXTURE_ROOT'] = str(fixture_root)
     cmd = ['cargo', '+' + TOOLCHAIN, 'test', '--locked', '--offline', '--target', 'x86_64-pc-windows-msvc', '--jobs', '2', '--color', 'never', '--lib', '--', '--nocapture']
     with log.open('x', encoding='utf-8') as out:
+        head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip()
+        out.write(f'SOURCE_HEAD {head} FIXTURE {n:03}\n')
+        for name, data in canonical.items():
+            out.write(f'SOURCE_SHA256 {name} {hashlib.sha256(data).hexdigest()}\n')
+        out.flush()
         with subprocess.Popen(cmd, cwd=store, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace') as run:
             for line in run.stdout:
                 print(line, end='', flush=True)
@@ -104,7 +112,7 @@ def main():
         raise ValueError('Integrated artifact changed during test')
     result = log.read_text(encoding='utf-8')
     print('Test log:', log)
-    if code != 0 or not re.search(r'test result: ok\. 40 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out', result):
+    if code != 0 or not re.search(r'test result: ok\. 50 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out', result):
         raise SystemExit('Native store tests incomplete or failed; preserve log')
     for marker in ('ABRUPT_EXIT_VERIFIED point=4 child_code=73 prior=(1, 0, 0)', 'ABRUPT_EXIT_VERIFIED point=5 child_code=74 prior=(2, 1, 1)'):
         if marker not in result:
@@ -112,7 +120,12 @@ def main():
     for marker in ('PRIVATE_FAMILY_VERIFIED', 'PRIVATE_REPARSE_REJECTED', 'PRIVATE_BROAD_ACL_REJECTED', 'PRIVATE_INHERITANCE_FIXTURE', 'PRIVATE_UNPROTECTED_REJECTED'):
         if marker not in result:
             raise SystemExit('Missing private path evidence; preserve log')
-    print('NATIVE_STORE_TESTS_PASSED 40/40')
+    for marker in ('PRIVATE_SQLITE_REPLAY_VERIFIED', 'PRIVATE_SQLITE_SIDECARS_VERIFIED', 'PRIVATE_SQLITE_PREMUTATION_REJECTED'):
+        if marker not in result:
+            raise SystemExit('Missing private SQLite evidence; preserve log')
+    with log.open('a', encoding='utf-8') as out:
+        out.write('NATIVE_STORE_TESTS_PASSED 50/50\n')
+    print('NATIVE_STORE_TESTS_PASSED 50/50')
 
 
 if __name__ == '__main__':

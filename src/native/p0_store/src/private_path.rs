@@ -40,7 +40,6 @@ unsafe extern "system" {
     fn GetFileType(h: Ptr) -> u32;
     fn GetDriveTypeW(root: *const u16) -> u32;
     fn CreateDirectoryW(path: *const u16, attrs: *const SecurityAttributes) -> i32;
-    #[cfg(test)]
     fn CreateFileW(path: *const u16, access: u32, share: u32, attrs: *const SecurityAttributes,
         disposition: u32, flags: u32, template: Ptr) -> Ptr;
 }
@@ -418,3 +417,7 @@ mod tests {
         println!("PRIVATE_BROAD_ACL_REJECTED");
     }
 }
+
+// Synthetic integration of this guard with real SQLite files.
+#[path = "private_store.rs"]
+pub mod private_store;

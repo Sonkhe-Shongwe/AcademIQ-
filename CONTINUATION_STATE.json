@@ -879,6 +879,16 @@
       "path": "docs/evidence/2026-12-10-EV-0068-private-path-inheritance-correction.md",
       "purpose": "EV-0068 independently inspected 39/40 Windows suite and targeted inheritance fixture correction",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0069-private-path-pass-sqlite-custody.md",
+      "purpose": "EV-0069 verified private-path suite and actual private SQLite custody preparation",
+      "status": "verified"
+    },
+    {
+      "path": "src/native/p0_store/src/private_store.rs",
+      "purpose": "Native synthetic private SQLite creation/reopen, custody validation and ten integration tests; Windows execution pending",
+      "status": "proposed"
     }
   ],
   "verification": {
@@ -887,7 +897,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0068: Windows native suite 39/40, all 30 prior regressions and 9/10 private path tests passed; one unprotected-root assertion failed, actual guard return unknown. Compile 3.18s, tests 1.36s; both abrupt exits retained. Test-only explicit ACL inheritance transition/readback prepared, not executed. Prior A4 120/120 source, owner-reported 44/44 browser; A5 70/70; A2/A5 194/194; portable P0 206/206; mocked native frontend 6/6; integrated desktop 2/2 and selected dependency identities 252/252. No full acceptance; current local validator/custody and target gates pending. See scorecard and evidence register.",
+    "evidenceSummary": "EV-0069: Windows native 40/40 verified, all 30 prior regressions and ten private-path/ACL cases; explicit inheritance flags 0x9004 -> 0x8404 and exact rejection. Compile 2.29s, tests 1.46s. Ten actual private SQLite integration tests authored, unexecuted. Prior A4 120/120 source, owner-reported 44/44 browser; A5 70/70; A2/A5 194/194; portable P0 206/206; mocked native frontend 6/6; integrated desktop 2/2 and selected dependency identities 252/252. No formal acceptance; current local validator/custody and full target gates pending. See scorecard and evidence register.",
     "unexecutedChecks": [
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
@@ -963,7 +973,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "66f40094d96739cd19286597adbf36ccbfce089d",
+      "remoteHeadSha": "31a4dd22e1c3d73449926f77def3ddc09645f129",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -972,7 +982,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "P0 ADR-026: execute corrected 40-test native suite. EV-0068 observed 39/40, 30 prior regressions and 9/10 private path cases; rejects_unprotected_root failed without actual guard result. Test-only explicit inheritance transition on empty synthetic child, readback and exact rejection; production guard unchanged. Guarded sync, validator, test_store.py; upload numbered log including failures. Expect both abrupt markers, five private markers including PRIVATE_INHERITANCE_FIXTURE and PRIVATE_UNPROTECTED_REJECTED. No downloads, OS settings, integrated rebuild, P1 or A7. If still failed, diagnose actual output before further correction. Dependent custody remains pending.",
+  "nextAuthorizedAction": "P0 ADR-026: execute prepared 50-test Windows native private SQLite suite. EV-0069 verified 40/40 incl. all ten path/ACL tests and both abrupt exits; ten new SQLite custody tests unexecuted. Guarded sync, validator, test_store.py; upload new numbered log incl. failures and source provenance. Expect prior markers plus PRIVATE_SQLITE_REPLAY_VERIFIED, PRIVATE_SQLITE_SIDECARS_VERIFIED, PRIVATE_SQLITE_PREMUTATION_REJECTED. Preserve existing workspace, logs/fixtures, locks/cache and both executables; no downloads, OS changes or integrated rebuild. Then native file promotion/reconciliation, backup/restore activation, bounded workers, integrated resources and applicable acceptance. No P1 or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1221,6 +1231,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0068-private-path-inheritance-correction.md",
       "role": "EV-0068 partial pass; original failure retained and one test-only correction prepared"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0069-private-path-pass-sqlite-custody.md",
+      "role": "EV-0069 private-path full pass and ten actual SQLite custody tests unexecuted"
     }
   ],
   "existingGovernance": {
@@ -1251,6 +1265,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "d92a3b503f2c9c7c4115cd81e1ffe5160bd7aa5088f23150c22389f322df78f4"
+    "canonicalSha256": "0d78dd14ae9083e455116fbe9a3310ae52a33fac04837d50afc649a15a3f050a"
   }
 }

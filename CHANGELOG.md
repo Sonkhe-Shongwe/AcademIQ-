@@ -193,3 +193,7 @@ Owner-uploaded Windows log independently inspected: 30/30 tests, both abrupt exi
 ## 2026-12-10 | EV-0068 private path partial pass
 
 39/40 native tests passed (all 30 previous, nine new); one inheritance assertion failed without actual guard result. Test-only explicit inheritance transition and readback prepared, production guard unchanged. No new dependency or acceptance. Full target rerun pending.
+
+## 2026-12-10 | EV-0069 private path verified, SQLite custody prepared
+
+40/40 Windows native tests passed, including actual inheritance transition and exact rejection. Ten new synthetic private SQLite integration tests and guarded offline runner prepared; source provenance and final runner marker added to log. No new dependencies, production data, release or formal acceptance. Target execution pending.
