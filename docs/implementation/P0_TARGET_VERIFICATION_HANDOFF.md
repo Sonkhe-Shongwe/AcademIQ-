@@ -1,11 +1,19 @@
 # P0 | Current target verification handoff
 
-[EV-0103](../evidence/2026-12-10-EV-0103-installer-compiled-owner-review.md): installer compilation reported passed, exit 0, 4862286 bytes, SHA-256 e7b1e5eb2266dcad25af7cd37cce79a993167668001fada12e62a6170653ca05. P0 8/9 implemented and verified, formal 0/3.
+[EV-0104](../evidence/2026-12-10-EV-0104-installed-acceptance-grant.md): ADR-027 exact synthetic installed acceptance and resource thresholds approved. P0 8/9, formal 0/3. Prior compilation successful, no replay.
 
-## Next action: owner review (hold)
+## One consolidated owner-local batch
 
-No installer execution authorized yet. Request explicit grant for fixed project-local synthetic install/launch/relaunch and identity-guarded removal of generated installation files only; offline observation with owner-controlled disconnect/reconnect, no global settings change or reboot. Review candidate resource thresholds: open private <=350 MB, specialist increment <500 MB, available reserve >=500 MB, one heavy job at a time, decimal units; latency descriptive. Earlier measured resource evidence in [EV-0097](../evidence/2026-12-10-EV-0097-m09-integrated-pilot-pass.md) is descriptive, not installed or specialist peak acceptance.
+Synchronize clean primary clone while online and validate exact published HEAD. For this specific missing ordinary-user evidence only, open non-Administrator PowerShell in the same repo. Manually disconnect Wi-Fi/Ethernet/VPN (no adapter/settings mutation by runner). Run:
 
-Preserve .academiq-local/p0-native/installer-candidates/compile-NNN, log and summary. Full sanitized summary and actual hashes must be reconciled before execution. No replay of compile, package, pilot or regression. Upon explicit grant prepare bounded installed acceptance procedure, FX-01/03 installed observations, FX-02 adjudication, applicable TG01/05/07/08; ordinary-user evidence separate. No P1 deferral, production data, A7, release or private transfer. R0.
+```powershell
+python research/probes/p0_native/accept_p0_installed.py
+```
+
+Confirm actual offline state when prompted; for each of two journeys wait for measurement prompt, verify visible keyboard focus and activate by Tab/Enter or Space, wait for PASS and Alt+F4. Confirm both observations if true. Script verifies exact installer and receipt, installs, measures two launches, checks closed databases and resource limits, identity-checks uninstall and verifies retained DB bytes. Reconnect after run, send sanitized summary and measurement JSON if needed; preserve all raw artifacts locally. Expected P0_INSTALLED_BATCH_PASSED. Failure: preserve journal/logs; do not rerun or manually delete. No extra installation cycle.
+
+## Fixed finishing line
+
+Original FX-01/02/03; reuse EV-0063/0067/0092/0094 regression/recovery, no repeat. Adjudicate applicable TG01/05/07/08, retain unproven full-gate obligations (real version upgrade, representative specialist workload, full proposed cold/warm protocol not established). Approved idle private <=350 MB, specialist increment <500 MB, reserve >=500 MB, one heavy job; latency descriptive. Two sequential installed journeys are not 25 cold/warm observations. No new gate, no automatic closure. No P1 deferral, A7, release or private transfer. R0.
 
 [Workspace policy](LOCAL_WORKSPACE_CURRENT.md) · [Resource plan](A5_FEASIBILITY_AND_RESOURCE_PLAN.md) · [Scorecard](../PROJECT_STATUS_CURRENT.md).

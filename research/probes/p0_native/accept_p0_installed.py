@@ -1,0 +1,170 @@
+"""ADR-027: one bounded offline, ordinary-user synthetic installed acceptance batch."""
+import ctypes
+import hashlib
+import json
+import os
+import sqlite3
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+from compile_p0_installer import plain, verify, digest, git, ARCHIVE, COMPILER, PACKAGE, PAYLOAD, TEMPLATE_BLOB
+from review_p0_benchmark import evaluate
+
+INSTALLER = 'e7b1e5eb2266dcad25af7cd37cce79a993167668001fada12e62a6170653ca05'
+LOG = '9bf2c825341a7e8070a36c130f19260c7ed27a53261ce27181d6c0553a91411f'
+COMPILE_HEAD = 'da3d6d405f288941033900ec65ae3e0ec85804b9'
+REGRESSION = 'b2ea2bc7f555a7b10e233e5480f60aa28ee0d05d0f47931810333bdf12c63f2e'
+RESTART = '2babe8ac8af92a9d67f24522f7c021794eeb53849921290de285feed547ec144'
+
+def ps(code):
+    return subprocess.check_output(['powershell.exe','-NoProfile','-NonInteractive','-Command',
+        "$ErrorActionPreference='Stop'; "+code], text=True).strip()
+
+def offline():
+    count = int(ps("@(Get-NetRoute -PolicyStore ActiveStore | Where-Object {$_.DestinationPrefix -in @('0.0.0.0/0','::/0')}).Count"))
+    if count != 0:
+        raise ValueError('Active default route remains; disconnect manually; no settings changed')
+    return count
+
+def confirm(question):
+    if input(question+' [YES/NO]: ').strip() != 'YES':
+        raise ValueError('Owner observation not confirmed; preserve evidence')
+
+def dbs(fixture):
+    rows=[]
+    for rel,name,version in [('activation/active-one/store.sqlite','Desktop preserved',3),
+        ('activation/active-two/store.sqlite','Desktop verified',4),
+        ('activation/preserved/backup-two/snapshot.sqlite','Desktop preserved',3)]:
+        p=fixture/'private/generations'/rel
+        plain(p)
+        if not p.is_file() or any(Path(str(p)+suffix).exists() for suffix in ('-wal','-shm','-journal')):
+            raise ValueError('Database not closed: '+rel)
+        with sqlite3.connect(p.resolve().as_uri()+'?mode=ro&immutable=1',uri=True) as db:
+            row=db.execute("SELECT name,version FROM workspace WHERE id='p0-fixture'").fetchone()
+            if row!=(name,version) or db.execute('PRAGMA integrity_check').fetchall()!=[('ok',)] or db.execute('PRAGMA foreign_key_check').fetchall():
+                raise ValueError('Independent DB check failed: '+rel)
+        rows.append({'relativePath':rel,'row':list(row),'sha256':digest(p),'integrity':True})
+    return rows
+
+def main():
+    if sys.platform!='win32' or ctypes.windll.shell32.IsUserAnAdmin():
+        raise ValueError('This specific acceptance batch requires ordinary-user PowerShell')
+    repo=Path(__file__).resolve().parents[3]
+    head=git(repo,'rev-parse','HEAD')
+    if git(repo,'branch','--show-current')!='main' or git(repo,'status','--porcelain') or head!=git(repo,'rev-parse','origin/main'):
+        raise ValueError('Clean synchronized main required; sync before disconnect')
+    subprocess.run([sys.executable,str(repo/'docs/continuation/validate_state.py')],cwd=repo,check=True)
+    probe=repo/'.academiq-local/p0-native'
+    for rel,pin in [('logs/native-store-test-027.log',REGRESSION),('logs/native-store-post-restart-026-001.log',RESTART)]:
+        p=probe/rel;plain(p);verify(p,pin)
+    roots=probe/'installer-candidates';plain(roots)
+    matches=[]
+    for p in sorted(roots.glob('compile-*/academiq-p0-setup.exe')):
+        plain(p)
+        if digest(p)==INSTALLER:
+            matches.append(p)
+    if len(matches)!=1:
+        raise ValueError('Exact installer not uniquely identified')
+    installer=matches[0];candidate=installer.parent
+    summary_path=candidate/'summary.json';compile_log=candidate/'compile.log'
+    plain(summary_path);plain(compile_log);verify(compile_log,LOG)
+    compile_receipt=json.loads(summary_path.read_text(encoding='utf-8'))
+    expected={'sourceHead':COMPILE_HEAD,'compilerSha256':COMPILER,'archiveSha256':ARCHIVE,
+        'packageSha256':PACKAGE,'payloadSha256':PAYLOAD,'templateBlob':TEMPLATE_BLOB,
+        'exitCode':0,'installerBytes':4862286,'installerSha256':INSTALLER,
+        'compileLogSha256':LOG,'installerExecuted':False,'redistributionApproved':False}
+    if any(compile_receipt.get(k)!=v for k,v in expected.items()) or installer.stat().st_size!=4862286:
+        raise ValueError('Compile receipt mismatch')
+    installed=candidate/'installed'
+    if installed.exists():
+        raise ValueError('Existing installation: reconcile prior attempt, do not replay')
+    if list(candidate.glob('acceptance-*')):
+        raise ValueError('Previous attempt exists: reconcile before retry')
+    if int(ps("@(Get-Process -Name 'academiq-p0-m09' -ErrorAction SilentlyContinue).Count"))!=0:
+        raise ValueError('Existing application process')
+    confirm('Confirm Wi-Fi/Ethernet and VPN are disconnected manually and no real data is in scope')
+    before=offline()
+    work=candidate/'acceptance-001';work.mkdir()
+    fixture=work/'fixtures'/'installed-001';fixture.mkdir(parents=True);(fixture/'profile').mkdir()
+    temp=work/'installer-temp';temp.mkdir()
+    env=os.environ.copy();env['TEMP']=env['TMP']=str(temp)
+    receipt={'sourceHead':head,'compileSourceHead':COMPILE_HEAD,'installerSha256':INSTALLER,
+        'compileSummarySha256':digest(summary_path),'compileLogSha256':LOG,'ordinaryUser':True,
+        'ownerOfflineConfirmed':True,'defaultRoutesBefore':before,'status':'ISSUED','steps':{}}
+    def record(step, value):
+        receipt['steps'][step]=value
+        with (work/'journal.jsonl').open('a',encoding='utf-8') as f:
+            f.write(json.dumps({'step':step,'value':value})+'\n');f.flush();os.fsync(f.fileno())
+    try:
+        record('installIssued',True)
+        result=subprocess.run([str(installer),'/S'],cwd=candidate,env=env,timeout=120)
+        record('installExitCode',result.returncode)
+        if result.returncode!=0:
+            raise ValueError('Install failed')
+        plain(installed)
+        exe=installed/'academiq-p0-m09.exe';uninstaller=installed/'uninstall.exe'
+        if {p.name for p in installed.iterdir()}!={exe.name,uninstaller.name}:
+            raise ValueError('Unexpected installed inventory')
+        plain(exe);plain(uninstaller);verify(exe,PAYLOAD)
+        uninstall_pin=digest(uninstaller)
+        record('installedIdentity',{'payloadSha256':PAYLOAD,'uninstallerSha256':uninstall_pin})
+        record('defaultRoutesAfterInstall',offline())
+        prefix=work/'measurement'
+        measurement=repo/'research/probes/p0_native/measure_m09.ps1'
+        subprocess.run(['powershell.exe','-NoProfile','-File',str(measurement),
+            '-Executable',str(exe),'-ExpectedSha256',PAYLOAD,'-Fixture',str(fixture),
+            '-OutputPrefix',str(prefix),'-WorkingDirectory',str(work),'-ExpectedElevation','0'],check=True)
+        raw=Path(str(prefix)+'.json')
+        runs=json.loads(raw.read_text(encoding='utf-8-sig'))['runs']
+        if len(runs)!=2 or any(r.get('expectedElevation')!=0 or len(r.get('checks',{}))!=13 or not all(v is True for v in r['checks'].values()) for r in runs):
+            raise ValueError('Incomplete installed journeys')
+        metrics=[evaluate(r) for r in runs]
+        record('journeys',{'measurementsSha256':digest(raw),'checksPassed':26,
+            'metrics':metrics,'scope':'two sequential ordinary-user installed synthetic journeys; not cold/warm population or real specialist load'})
+        if not all(r['withinCandidateEnvelope'] for r in metrics):
+            raise ValueError('Measured resource envelope failed')
+        confirm('Both journeys: visible keyboard focus, keyboard only activation and exit, no network reconnection, PASS displayed?')
+        record('ownerKeyboardOfflineObservation',True)
+        record('defaultRoutesAfterJourneys',offline())
+        before_remove=dbs(fixture);record('closedDatabases',before_remove)
+        verify(exe,PAYLOAD);verify(uninstaller,uninstall_pin)
+        if {p.name for p in installed.iterdir()}!={exe.name,uninstaller.name}:
+            raise ValueError('Installed inventory changed; removal refused')
+        if int(ps("@(Get-Process -Name 'academiq-p0-m09' -ErrorAction SilentlyContinue).Count"))!=0:
+            raise ValueError('Application still running; removal refused')
+        record('uninstallIssued',True)
+        # Normal NSIS uninstaller may spawn a temporary copy. A launcher exit
+        # alone is insufficient; observe actual removal and retained DB bytes.
+        result=subprocess.run([str(uninstaller),'/S'],cwd=candidate,env=env,timeout=120)
+        record('uninstallLauncherExitCode',result.returncode)
+        deadline=time.monotonic()+60
+        while installed.exists() and time.monotonic()<deadline:
+            time.sleep(.5)
+        if result.returncode!=0 or installed.exists():
+            raise ValueError('Removal incomplete; preserve, never force delete')
+        record('installedRootRemoved',True)
+        after_remove=dbs(fixture)
+        if before_remove!=after_remove:
+            raise ValueError('Retained fixture changed after uninstall')
+        record('retainedDatabasesUnchanged',True)
+        record('defaultRoutesAfterRemoval',offline())
+        verify(installer,INSTALLER);verify(compile_log,LOG)
+        if git(repo,'rev-parse','HEAD')!=head or git(repo,'status','--porcelain'):
+            raise ValueError('Tracked source changed during run')
+        receipt['status']='OBSERVED_PASS'
+    except BaseException as exc:
+        receipt['status']='PARTIAL_OR_FAILED'
+        # Do not expose local paths or exception text in the public-safe summary.
+        receipt['failureType']=type(exc).__name__
+        raise
+    finally:
+        with (work/'summary.json').open('x',encoding='utf-8') as f:
+            json.dump(receipt,f,indent=2)
+        print(json.dumps(receipt,indent=2),flush=True)
+    print('P0_INSTALLED_BATCH_PASSED')
+
+if __name__=='__main__':
+    main()

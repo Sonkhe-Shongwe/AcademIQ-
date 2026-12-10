@@ -335,3 +335,7 @@ EV-0102: owner screenshot reports NSIS 3.13 archive verified; exact full compile
 ## 2026-12-10 | EV-0103 installer compiled
 
 EV-0103: owner screenshot reports P0_INSTALLER_COMPILED, exit 0, 4862286 bytes; compile receipt hashes preserved. Installer execution and resource threshold owner review outstanding. P0 8/9 implemented/verified, formal 0/3 and 0/33. AQ-P0-M09-006 RECONCILED owner-reported pass. No installer execution, redistribution or threshold adoption. R0.
+
+## 2026-12-10 | EV-0104 installed acceptance grant
+
+EV-0104: owner grants scoped synthetic installer execution/offline observation/identity-guarded removal and adopts P0 resource thresholds. One ordinary-user installed batch prepared; target execution pending. Prior compile and regression evidence retained. P0 8/9, formal 0/3 and 0/33. AQ-P0-M09-007 PREPARED. No release or additional cost. Preserve original criteria and evidence; one consolidated batch.

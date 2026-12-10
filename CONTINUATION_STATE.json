@@ -36,14 +36,14 @@
       "title": "Working vertical slices (portable and phased native P0)",
       "prerequisites": [
         "A5 adopted; independently testable portable slices under ADR-024 and phased native P0 implementation/synthetic integration under ADR-026; applicable TG prerequisites retained",
-        "P0 first; no irreversible production/native commitment, installer execution, deployment, release, paid services, global install or private transfer; A7 separate",
+        "P0 first; ADR-027 permits only exact pinned synthetic P0 installer execution/offline observation and identity-guarded removal, no irreversible production/native commitment, deployment, release, paid services, global install or private transfer; A7 separate",
         "Exact verified R0 project-scoped dependencies and rights preflight before build; permanent workspace; no production data"
       ],
       "authorizationRequired": false
     },
     "approvalRequiredFor": [
       "A7 or later phase",
-      "production work beyond phased portable A6 and native P0 grant; irreversible native platform commitments; installer execution",
+      "production work beyond phased portable A6 and native P0 grant; irreversible native platform commitments; installer execution beyond ADR-027 exact synthetic candidate",
       "scope or acceptance denominator change",
       "private document/data transfer or publication",
       "paid services",
@@ -79,7 +79,7 @@
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
     "decisionRegisterRef": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-    "latestAdr": "ADR-026"
+    "latestAdr": "ADR-027"
   },
   "phases": [
     {
@@ -1094,6 +1094,16 @@
       "path": "docs/evidence/2026-12-10-EV-0103-installer-compiled-owner-review.md",
       "purpose": "EV-0103 owner-reported compilation pass and outstanding owner decisions",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0104-installed-acceptance-grant.md",
+      "purpose": "EV-0104 owner approval and bounded acceptance plan",
+      "status": "verified"
+    },
+    {
+      "path": "research/probes/p0_native/accept_p0_installed.py",
+      "purpose": "Guarded installed acceptance batch; target execution pending",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1102,9 +1112,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0103: owner screenshot reports P0_INSTALLER_COMPILED, exit 0, 4862286 bytes; compile receipt hashes preserved. Installer execution and resource threshold owner review outstanding. P0 8/9 implemented/verified, formal 0/3 and 0/33.",
+    "evidenceSummary": "EV-0104: owner grants scoped synthetic installer execution/offline observation/identity-guarded removal and adopts P0 resource thresholds. One ordinary-user installed batch prepared; target execution pending. Prior compile and regression evidence retained. P0 8/9, formal 0/3 and 0/33.",
     "unexecutedChecks": [
-      "Owner authorization for scoped synthetic installer execution and reviewed resource thresholds; reconcile full compile summary and hashes; applicable installed P0 acceptance",
+      "Execute bounded ordinary-user installed acceptance batch under ADR-027; adjudicate original FX-01/02/03 and applicable TG01/05/07/08",
       "Current checkpoint local validator, applicable runtime/hooks/custody (parent validator owner-reported valid)",
       "All 33 full delivery checks (P0 partial source evidence)",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1180,7 +1190,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "da3d6d405f288941033900ec65ae3e0ec85804b9",
+      "remoteHeadSha": "b6d472c1ad0e5c605439019d62ac5402c2865ba2",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1189,7 +1199,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0103 / AQ-P0-M09-006 RECONCILED owner-reported compile pass. Stop at owner hold: request explicit scoped synthetic installer execution/removal and offline testing authority, plus review provisional 350 MB open private, <500 MB additional specialist, 500 MB available reserve, one heavy job. Preserve compile log/summary and exact installer; no replay. After grant prepare guarded installed FX-01/03 and adjudicate FX-02 and applicable TG01/05/07/08; ordinary-user evidence separate. P0 8/9, formal 0/33, ADR-026 R0.",
+  "nextAuthorizedAction": "EV-0104 / AQ-P0-M09-007 PREPARED: sync clean main while online, then ordinary-user PowerShell once, manually disconnect Wi-Fi/Ethernet/VPN, python research/probes/p0_native/accept_p0_installed.py. Exact installer only; two keyboard journeys, resource/DB/cleanup evidence, guarded removal; reconnect after completion. Preserve summary/logs, no replay. ADR-027 approved thresholds; no additional authority, P0 8/9 formal 0/33 R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1578,6 +1588,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0103-installer-compiled-owner-review.md",
       "role": "EV-0103 compile pass receipt; installation and threshold review hold retained"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0104-installed-acceptance-grant.md",
+      "role": "ADR-027 explicit owner approval, original checks retained; prepared installed batch"
     }
   ],
   "existingGovernance": {
@@ -1608,6 +1622,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "316368f9952a8b200afaa015f691cb2ea94881352d4b7b27bba88f99f0cd119f"
+    "canonicalSha256": "dae7865928207b8ee35d8ad5b8a69d3784746671496f4cd73175fd116cbb3d8b"
   }
 }
