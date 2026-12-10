@@ -347,3 +347,7 @@ EV-0105: owner mandates Administrator PowerShell for all owner-local development
 ## 2026-12-10 | EV-0106 offline preflight correction
 
 EV-0106: pre-install offline guard refused a retained IPv4 default route on owner-reported disconnected Wi-Fi; no install issued. Read-only route/interface/adapter classifier correction prepared with 9 synthetic checks. Administrator workflow, exact installer, criteria and R0 unchanged; P0 8/9, formal 0/3 and 0/33.
+
+## 2026-12-10 | EV-0107 installed startup diagnosis
+
+EV-0107: installed candidate 001 exited install 0, exact payload and uninstaller identified; offline route check passed. Installed launch failed 101 / CUSTODY_EXCLUSIVE_CREATE before bridge. Deep fixture path is leading cause; short-root resume prepared with read-only evidence gate. P0 8/9, formal 0/3 and 0/33.

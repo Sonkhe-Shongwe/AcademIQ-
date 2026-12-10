@@ -1,4 +1,4 @@
-"""ADR-027: one bounded offline, elevated synthetic installed acceptance batch."""
+"""ADR-027: resume already-installed elevated synthetic acceptance after startup refusal."""
 import ctypes
 import hashlib
 import json
@@ -134,45 +134,107 @@ def main():
     if any(compile_receipt.get(k)!=v for k,v in expected.items()) or installer.stat().st_size!=4862286:
         raise ValueError('Compile receipt mismatch')
     installed=candidate/'installed'
-    if installed.exists():
-        raise ValueError('Existing installation: reconcile prior attempt, do not replay')
-    if list(candidate.glob('acceptance-*')):
-        raise ValueError('Previous attempt exists: reconcile before retry')
+    # Resume only the exact already-issued install. Never reinstall.
+    if candidate.name!='compile-001' or not installed.is_dir():
+        raise ValueError('Exact existing installation required')
+    if {p.name for p in candidate.glob('acceptance-*')}!={'acceptance-001'}:
+        raise ValueError('Unexpected prior acceptance inventory; reconcile before execution')
+    prior=candidate/'acceptance-001'
+    prior_files=[prior/n for n in ('summary.json','journal.jsonl','measurement.json',
+        'measurement-1.stdout.log','measurement-1.stderr.log')]
+    for p in prior_files:
+        plain(p)
+    old_hashes={p.name:digest(p) for p in prior_files}
+    previous=json.loads(prior_files[0].read_text(encoding='utf-8'))
+    steps=previous['steps']
+    expected_identity={'payloadSha256':PAYLOAD,
+        'uninstallerSha256':'8dec56312aa79ecd5358ded82936fceb3178bf26527375e0852132af271b911a'}
+    if (previous.get('sourceHead')!='fc9e6f2ddaf5b8e71a899a43f0e9a7a1e1d0250d' or previous.get('installerSha256')!=INSTALLER
+        or previous.get('status')!='PARTIAL_OR_FAILED' or previous.get('elevated') is not True
+        or previous.get('ownerOfflineConfirmed') is not True
+        or previous.get('failureType')!='CalledProcessError'
+        or steps.get('installIssued') is not True or steps.get('installExitCode')!=0
+        or steps.get('installedIdentity')!=expected_identity
+        or steps.get('defaultRoutesAfterInstall',{}).get('connectedOrUnknownDefaultRoutes')!=0
+        or 'uninstallIssued' in steps or 'journeys' in steps):
+        raise ValueError('Prior installation receipt differs; no replay')
+    prior_runs=json.loads(prior_files[2].read_text(encoding='utf-8-sig'))['runs']
+    if (len(prior_runs)!=1 or prior_runs[0].get('exitCode')!=101
+        or prior_runs[0].get('journeyPassed') is not False
+        or 'CUSTODY_EXCLUSIVE_CREATE' not in prior_files[4].read_text(encoding='utf-8-sig',errors='replace')
+        or 'DESKTOP_JOURNEY_BEGIN' in prior_files[3].read_text(encoding='utf-8-sig',errors='replace')):
+        raise ValueError('Prior startup failure differs; diagnose before retry')
+    plain(installed)
+    exe=installed/'academiq-p0-m09.exe';uninstaller=installed/'uninstall.exe'
+    if {p.name for p in installed.iterdir()}!={exe.name,uninstaller.name}:
+        raise ValueError('Unexpected installed inventory')
+    plain(exe);plain(uninstaller);verify(exe,PAYLOAD)
+    uninstall_pin=expected_identity['uninstallerSha256']
+    verify(uninstaller,uninstall_pin)
     if int(ps("@(Get-Process -Name 'academiq-p0-m09' -ErrorAction SilentlyContinue).Count"))!=0:
         raise ValueError('Existing application process')
-    confirm('Confirm Wi-Fi/Ethernet and VPN are disconnected manually and no real data is in scope')
+    # The native writer uses unprefixed CreateFileW. Check the exact
+    # first activation blob target, retaining the incomplete original root.
+    old_fixture=prior/'fixtures/installed-001'
+    blob=hashlib.sha256(b'AcademIQ synthetic desktop blob').hexdigest()+'.blob'
+    missing=old_fixture/'private/generations/activation/active-one/blobs'/blob
+    source=old_fixture/'private/generations/generation-one/blobs'/blob
+    def units(p):
+        return len(str(p).encode('utf-16-le'))//2
+    plain(old_fixture)
+    # Print only relative paths and lengths, not absolute owner paths.
+    evidence={'oldActivationBlobPathUnits':units(missing),
+              'oldActivationBlobParentExists':missing.parent.is_dir(),
+              'oldActivationBlobExists':missing.exists(),
+              'sealedSourceBlobExists':source.is_file()}
+    print('STARTUP_PATH_DIAGNOSIS '+json.dumps(evidence),flush=True)
+    if (units(missing)<260 or not missing.parent.is_dir() or missing.exists()
+        or not source.is_file()):
+        raise ValueError('Path-length hypothesis not corroborated; preserve and review')
+    plain(missing.parent);plain(source);verify(source,blob[:-5])
+    # Same permanent primary-clone workspace, shorter working directory
+    # from the successful integrated pilot; no relocation of existing data.
+    launch_root=probe/'integrated';plain(launch_root)
+    fixture=launch_root/'fixtures'/'ia-001'
+    plain(fixture.parent)
+    work=candidate/'acceptance-002'
+    if fixture.exists() or work.exists():
+        raise ValueError('Resume fixture already exists; reconcile before retry')
+    longest=fixture/'private/generations/activation/preserved/backup-two'/('b-'+blob)
+    if units(longest)>240:
+        raise ValueError('Fresh fixture path budget too long; no launch')
+    available=int(ps("(Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory).AvailableBytes"))
+    if available<850000000:
+        raise ValueError('Insufficient memory for measured launch; close unrelated apps manually')
+    print('EXISTING_INSTALL_VERIFIED; path units '+str(units(missing))+' -> '+str(units(longest))+' (new deepest blob budget)',flush=True)
+    # Offline observation is required for the application journeys only.
+    # Keep the network connected for sync and preflight, then disconnect once.
+    confirm('Disconnect Wi-Fi/Ethernet/VPN now for the two offline application journeys; confirm synthetic data only')
     offline_selfcheck()
     before=offline()
-    work=candidate/'acceptance-001';work.mkdir()
-    fixture=work/'fixtures'/'installed-001';fixture.mkdir(parents=True);(fixture/'profile').mkdir()
+    work.mkdir()
+    fixture.mkdir();(fixture/'profile').mkdir()
     temp=work/'installer-temp';temp.mkdir()
     env=os.environ.copy();env['TEMP']=env['TMP']=str(temp)
     receipt={'sourceHead':head,'compileSourceHead':COMPILE_HEAD,'installerSha256':INSTALLER,
-        'compileSummarySha256':digest(summary_path),'compileLogSha256':LOG,'ordinaryUser':False,'elevated':True,
-        'ownerOfflineConfirmed':True,'defaultRoutesBefore':before,'status':'ISSUED','steps':{}}
-    def record(step, value):
+        'compileSummarySha256':digest(summary_path),'compileLogSha256':LOG,
+        'ordinaryUser':False,'elevated':True,'ownerOfflineConfirmed':True,
+        'defaultRoutesBefore':before,'status':'ISSUED','steps':{}}
+    def record(step,value):
         receipt['steps'][step]=value
         with (work/'journal.jsonl').open('a',encoding='utf-8') as f:
             f.write(json.dumps({'step':step,'value':value})+'\n');f.flush();os.fsync(f.fileno())
     try:
-        record('installIssued',True)
-        result=subprocess.run([str(installer),'/S'],cwd=candidate,env=env,timeout=120)
-        record('installExitCode',result.returncode)
-        if result.returncode!=0:
-            raise ValueError('Install failed')
-        plain(installed)
-        exe=installed/'academiq-p0-m09.exe';uninstaller=installed/'uninstall.exe'
-        if {p.name for p in installed.iterdir()}!={exe.name,uninstaller.name}:
-            raise ValueError('Unexpected installed inventory')
-        plain(exe);plain(uninstaller);verify(exe,PAYLOAD)
-        uninstall_pin=digest(uninstaller)
-        record('installedIdentity',{'payloadSha256':PAYLOAD,'uninstallerSha256':uninstall_pin})
-        record('defaultRoutesAfterInstall',offline())
+        record('priorInstallReused',{'priorReceiptSha256':old_hashes['summary.json'],
+            'priorEvidenceSha256':old_hashes,'installedIdentity':expected_identity,
+            'priorOfflineInstallExitCode':0})
+        record('pathDiagnosis',dict(evidence,newDeepestBlobBudget=units(longest),
+            cause='strongly corroborated, native Windows error number unavailable'))
         prefix=work/'measurement'
         measurement=repo/'research/probes/p0_native/measure_m09.ps1'
         subprocess.run(['powershell.exe','-NoProfile','-File',str(measurement),
             '-Executable',str(exe),'-ExpectedSha256',PAYLOAD,'-Fixture',str(fixture),
-            '-OutputPrefix',str(prefix),'-WorkingDirectory',str(work),'-ExpectedElevation','1'],check=True)
+            '-OutputPrefix',str(prefix),'-WorkingDirectory',str(launch_root),'-ExpectedElevation','1'],check=True)
         raw=Path(str(prefix)+'.json')
         runs=json.loads(raw.read_text(encoding='utf-8-sig'))['runs']
         if len(runs)!=2 or any(r.get('expectedElevation')!=1 or len(r.get('checks',{}))!=13 or not all(v is True for v in r['checks'].values()) for r in runs):
@@ -185,6 +247,7 @@ def main():
         confirm('Both journeys: visible keyboard focus, keyboard only activation and exit, no network reconnection, PASS displayed?')
         record('ownerKeyboardOfflineObservation',True)
         record('defaultRoutesAfterJourneys',offline())
+        print('OFFLINE_JOURNEYS_COMPLETE; you may reconnect now.',flush=True)
         before_remove=dbs(fixture);record('closedDatabases',before_remove)
         verify(exe,PAYLOAD);verify(uninstaller,uninstall_pin)
         if {p.name for p in installed.iterdir()}!={exe.name,uninstaller.name}:
@@ -206,7 +269,9 @@ def main():
         if before_remove!=after_remove:
             raise ValueError('Retained fixture changed after uninstall')
         record('retainedDatabasesUnchanged',True)
-        record('defaultRoutesAfterRemoval',offline())
+        record('priorEvidenceUnchanged',all(digest(p)==old_hashes[p.name] for p in prior_files))
+        if not receipt['steps']['priorEvidenceUnchanged']:
+            raise ValueError('Historical evidence changed')
         verify(installer,INSTALLER);verify(compile_log,LOG)
         if git(repo,'rev-parse','HEAD')!=head or git(repo,'status','--porcelain'):
             raise ValueError('Tracked source changed during run')

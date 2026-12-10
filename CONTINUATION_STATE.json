@@ -1114,6 +1114,11 @@
       "path": "docs/evidence/2026-12-10-EV-0106-offline-route-reconciliation.md",
       "purpose": "Pre-install offline route refusal, causal diagnosis and narrowly corrected runner",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0107-installed-startup-path-diagnosis.md",
+      "purpose": "EV-0107 installation pass, native startup failure and scoped resume",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1122,9 +1127,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0106: pre-install offline guard refused a retained IPv4 default route on owner-reported disconnected Wi-Fi; no install issued. Read-only route/interface/adapter classifier correction prepared with 9 synthetic checks. Administrator workflow, exact installer, criteria and R0 unchanged; P0 8/9, formal 0/3 and 0/33.",
+    "evidenceSummary": "EV-0107: installed candidate 001 exited install 0, exact payload and uninstaller identified; offline route check passed. Installed launch failed 101 / CUSTODY_EXCLUSIVE_CREATE before bridge. Deep fixture path is leading cause; short-root resume prepared with read-only evidence gate. P0 8/9, formal 0/3 and 0/33.",
     "unexecutedChecks": [
-      "Execute bounded elevated installed acceptance under ADR-027; adjudicate original FX-01/02/03 and applicable TG01/05/07/08. Ordinary-user behavior unverified; no owner-local non-admin session requested.",
+      "Resume exact installed candidate using short fresh fixture after corroborating startup failure; original FX-01/02/03 and applicable TG01/05/07/08 adjudication outstanding. Ordinary-user compatibility unverified.",
       "Current checkpoint local validator, applicable runtime/hooks/custody (parent validator owner-reported valid)",
       "All 33 full delivery checks (P0 partial source evidence)",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1200,7 +1205,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "844e0150e663c4128fe4f461654485022c6fea2f",
+      "remoteHeadSha": "fc9e6f2ddaf5b8e71a899a43f0e9a7a1e1d0250d",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1209,7 +1214,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0106 / AQ-P0-M09-007 PREPARED: same elevated installed batch, corrected read-only offline route classifier. Sync clean main online, manually disconnect Wi-Fi/Ethernet/VPN, run python research/probes/p0_native/accept_p0_installed.py. Require no connected/unknown default routes and owner confirmation, no network changes. Preserve logs/summary; no repeat completed tests. P0 8/9 formal 0/33 R0; ordinary-user compatibility unverified.",
+  "nextAuthorizedAction": "EV-0107 / AQ-P0-M09-008 PREPARED: use Administrator PowerShell, sync online and run python research/probes/p0_native/accept_p0_installed.py. Reconcile prior install and startup failure; verify short fixture path, disconnect only when prompted for offline application journeys. No reinstall, rebuild or prior test replay. Reconnect after offline journeys. Preserve all evidence. P0 8/9 formal 0/33 R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1610,6 +1615,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0106-offline-route-reconciliation.md",
       "role": "EV-0106 retained default route on disconnected Wi-Fi; offline classifier correction and retained evidence boundary"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0107-installed-startup-path-diagnosis.md",
+      "role": "Installed acceptance interruption reconciled; path hypothesis and bounded resume"
     }
   ],
   "existingGovernance": {
@@ -1640,6 +1649,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "9b1bd2bd2370cb1a8dd3fff4c87ad8babd285f7469bd787ff7c1d0c47fd6617d"
+    "canonicalSha256": "d3d3ea23fe4219cc317cbeacf371321f2a66f93d5d5710a9ce352cda7b48df41"
   }
 }

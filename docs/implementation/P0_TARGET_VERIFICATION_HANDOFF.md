@@ -1,19 +1,17 @@
 # P0 | Current target verification handoff
 
-[EV-0106](../evidence/2026-12-10-EV-0106-offline-route-reconciliation.md): Administrator-only workflow clarified; ADR-027 exact synthetic installed acceptance and resource thresholds remain approved. P0 8/9, formal 0/3. Prior compilation successful, no replay.
+[EV-0107](../evidence/2026-12-10-EV-0107-installed-startup-path-diagnosis.md): exact installation passed (exit 0), installed launch failed before bridge (101, CUSTODY_EXCLUSIVE_CREATE). Existing installation retained; path-length hypothesis subject to local corroboration. P0 8/9, formal 0/3.
 
-## One consolidated owner-local batch
+## Resume installed batch (Administrator PowerShell)
 
-Synchronize clean primary clone while online and validate exact published HEAD. Use the existing Administrator PowerShell for every command. Manually disconnect Wi-Fi/Ethernet/VPN (no adapter/settings mutation by runner). Run:
+Synchronize clean primary clone online. Run:
 
 ```powershell
 python research/probes/p0_native/accept_p0_installed.py
 ```
 
-Confirm actual offline state when prompted; retained default routes on positively disconnected interfaces are distinguished from connected/unknown routes, using read-only observations at each existing boundary; for each of two journeys wait for measurement prompt, verify visible keyboard focus and activate by Tab/Enter or Space, wait for PASS and Alt+F4. Confirm both observations if true. Script verifies exact installer and receipt, installs, measures two launches, checks closed databases and resource limits, identity-checks uninstall and verifies retained DB bytes. Reconnect after run, send sanitized summary and measurement JSON if needed; preserve all raw artifacts locally. Expected P0_INSTALLED_BATCH_PASSED. Failure: preserve journal/logs; do not rerun or manually delete. No extra installation cycle.
+Runner checks exact installation and prior failure/fixture evidence, then uses a shorter fresh project-local fixture. Do not reinstall, rebuild, delete previous fixture or change Windows settings. Keep network connected until prompted, disconnect once for the two offline application journeys. Wait for measurement prompt before Tab/Enter or Space; wait for PASS, Alt+F4, repeat second launch. Confirm truthful keyboard/offline observation. Reconnect when runner says OFFLINE_JOURNEYS_COMPLETE. DB integrity/resource/guarded removal checks and prior evidence preservation follow. Expected P0_INSTALLED_BATCH_PASSED. If preflight or batch fails, preserve all evidence; no blind retry.
 
 ## Fixed finishing line
 
-Original FX-01/02/03; reuse EV-0063/0067/0092/0094 regression/recovery, no repeat. Adjudicate applicable TG01/05/07/08, retain unproven full-gate obligations (real version upgrade, representative specialist workload, full proposed cold/warm protocol not established). Approved idle private <=350 MB, specialist increment <500 MB, reserve >=500 MB, one heavy job; latency descriptive. Two sequential elevated installed journeys are not 25 cold/warm observations or proof of ordinary-user compatibility. No new gate, no automatic closure. No P1 deferral, A7, release or private transfer. R0.
-
-[Workspace policy](LOCAL_WORKSPACE_CURRENT.md) · [Resource plan](A5_FEASIBILITY_AND_RESOURCE_PLAN.md) · [Scorecard](../PROJECT_STATUS_CURRENT.md).
+Original FX-01/02/03; reuse prior regression/recovery evidence. Applicable TG01/05/07/08 residuals retained. Approved idle private <=350 MB, specialist increment <500 MB, reserve >=500 MB, one heavy job; latency descriptive. Two sequential elevated installed journeys do not establish ordinary-user compatibility, general long-path support, full cold/warm statistics, real upgrade or representative specialist workload. No P1 deferral, A7, release or private transfer. R0.
