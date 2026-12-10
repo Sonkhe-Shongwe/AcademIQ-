@@ -1,6 +1,6 @@
 # A5 | Implementation blueprint (working baseline v0.1)
 
-Status: accepted by owner under ADR-024 (2026-12-10); phased portable A6 authorized subject to applicable prerequisites. Historical draft sections below are retained as planning evidence, not live authority. A4 was accepted on 2026-12-09. Adopted design source: [3c093c3](https://github.com/Sonkhe-Shongwe/AcademIQ-/commit/3c093c3cd7904f81f8635a12707c1c1c35ed3882), verified owner report 44/44, source 120/120, [EV-0026](../evidence/2026-12-09-A4-corrected-browser-verification.md). No new production tests or runtime gates closed. Original prototype remains historical; do not revive retired alternatives.
+Status: accepted by owner under ADR-024 (2026-12-10); phased portable A6 authorized subject to applicable prerequisites; ADR-026 subsequently admits phased native P0 source and synthetic integration, not final stack selection. Historical draft sections below are retained as planning evidence, not live authority. A4 was accepted on 2026-12-09. Adopted design source: [3c093c3](https://github.com/Sonkhe-Shongwe/AcademIQ-/commit/3c093c3cd7904f81f8635a12707c1c1c35ed3882), verified owner report 44/44, source 120/120, [EV-0026](../evidence/2026-12-09-A4-corrected-browser-verification.md). No new production tests or runtime gates closed. Original prototype remains historical; do not revive retired alternatives.
 
 ## 1. Outcomes and architecture boundary
 
@@ -23,7 +23,7 @@ Do not turn documents written into earned product progress. B1-B4 drafted 4/4 do
 
 ## 3. Proposed P-series matrix
 
-Machine-readable [delivery matrix](A5_DELIVERY_MATRIX.json) proposes 33 check IDs across 11 packages. All unexecuted. Dependencies are prerequisites for downstream integration, not blanket prohibition on disjoint design or authorized independent implementation. Gate lists identify applicable evidence, not a declaration that a gate is closed or mandatory AI must be selected. Gate resolution and explicit scope decisions govern irreversible commitment. P8 optional provider path may be deferred only with documented fallback and retained mandatory AC obligations; conditional checks cannot become automatic passes. P9 assesses mandatory families independently; P10 release remains separate.
+Machine-readable [delivery matrix](A5_DELIVERY_MATRIX.json) defines the adopted 33 check IDs across 11 packages. Full checks remain unexecuted; partial evidence and current counts are in the [scorecard](../PROJECT_STATUS_CURRENT.md). Dependencies are prerequisites for downstream integration, not blanket prohibition on disjoint design or authorized independent implementation. Gate lists identify applicable evidence, not a declaration that a gate is closed or mandatory AI must be selected. Gate resolution and explicit scope decisions govern irreversible commitment. P8 optional provider path may be deferred only with documented fallback and retained mandatory AC obligations; conditional checks cannot become automatic passes. P9 assesses mandatory families independently; P10 release remains separate.
 
 | Package | Dependency | Proposed checks | AC trace |
 | --- | --- | ---: | --- |
@@ -39,7 +39,7 @@ Machine-readable [delivery matrix](A5_DELIVERY_MATRIX.json) proposes 33 check ID
 | P9 Integrated quality and recovery | P0, P1, P2, P3, P4, P5, P6, P7, P8 | 3 | AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12 |
 | P10 Packaging and release readiness | P9 | 3 | AC-06, AC-07, AC-08, AC-10 |
 
-Proposed progress accounting: each check has stable ID, expected result, status, exact revision, test command/environment and evidence. Once adopted, per-package percent = independently verified applicable checks / fixed adopted checks; record unexecuted, failed, deferred separately. A check spanning multiple AC families does not award those families automatically. A full family earns credit only on all its independently specified mandatory evidence and acceptance. No aggregate app percentage; preserve original denominator when approved changes occur. Current product 0/12, foundation 0/4, TG 0/8, P-series started 0/11. Proposed check count is not an adopted denominator.
+Proposed progress accounting: each check has stable ID, expected result, status, exact revision, test command/environment and evidence. Once adopted, per-package percent = independently verified applicable checks / fixed adopted checks; record unexecuted, failed, deferred separately. A check spanning multiple AC families does not award those families automatically. A full family earns credit only on all its independently specified mandatory evidence and acceptance. No aggregate app percentage; preserve original denominator when approved changes occur. Historical pre-adoption counts: product 0/12, foundation 0/4, TG 0/8, P-series started 0/11. ADR-024 adopted 33 identities; current counts belong solely in the scorecard.
 
 ## 4. Technical gate routing (initial, evidence pending)
 

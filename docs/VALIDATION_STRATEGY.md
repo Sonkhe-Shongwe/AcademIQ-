@@ -4,7 +4,7 @@ Separate specification review, static checks, unit tests, integration tests, act
 
 Foundation: [validator](continuation/validate_state.py) checks local structural invariants and paths. It is read-only, dependency-free, not full JSON Schema validation or a live remote/approval check. Independently inspect GitHub HEAD and published content.
 
-Future: synthetic module packs with known source references and deliberately ambiguous/conflicting inputs. Cover variable module counts, deadlines, capacity, rescheduling, malformed documents, provenance, persistence, backup/restore, data isolation, prompt injection, accessibility and performance. No CI or product tests configured yet.
+Use synthetic module packs with known source references and deliberately ambiguous/conflicting inputs. Cover variable module counts, deadlines, capacity, rescheduling, malformed documents, provenance, persistence, backup/restore, data isolation, prompt injection, accessibility and performance. CI activation is not authorized. Portable and native synthetic application suites exist; current results are in the scorecard, not integrated acceptance.
 
 ## A3 architecture traceability
 
@@ -12,8 +12,8 @@ Future: synthetic module packs with known source references and deliberately amb
 
 ## ChatGPT-led verification
 
-Connector-side render/state tests, actual browser tests, target Windows tests and owner/independent acceptance are distinct. Record exact observed scope, do not transfer prior prototype evidence to changed code. P-series package checks to be specified in A5 and mapped to fixed AC families; no double counting or arbitrary percentages. Non-blocking improvements deferred. Owner-local evidence required for native Windows delivery/installation and unobservable custody; no requirement to run Antigravity for current A4 work.
+Connector-side render/state tests, actual browser tests, target Windows tests and owner/independent acceptance are distinct. Record exact observed scope, do not transfer prior prototype evidence to changed code. P-series package checks adopted in A5 and mapped to fixed AC families; no double counting or arbitrary percentages. Non-blocking improvements deferred. Owner-local evidence required for native Windows delivery/installation and unobservable custody; no requirement to run Antigravity for ChatGPT-led connector delivery under ADR-022.
 
 ## Phased A6 evidence boundary
 
-ADR-024 adopts the A5 blueprint and original 33 P-series checks. [Fixture specifications](implementation/A5_ACCEPTANCE_FIXTURES.json) are expected outcomes, not results; [delivery matrix](implementation/A5_DELIVERY_MATRIX.json) records full check status. Portable source suites and post-publication reruns are evidence of component behaviour, not integrated product acceptance or target runtime clearance. Preserve historical feasibility assertions separately, record partial evidence without awarding complete check credit, and batch necessary owner-local tests. [Portable core](../src/portable/README.md), [scorecard](PROJECT_STATUS_CURRENT.md).
+ADR-024 adopts the A5 blueprint and original 33 P-series checks; ADR-026 admits native P0 synthetic integration. Reuse verified unchanged evidence across documentation-only descendants with exact tree comparison. Do not rerun unchanged suites merely to refresh a count. [Fixture specifications](implementation/A5_ACCEPTANCE_FIXTURES.json) are expected outcomes, not results; [delivery matrix](implementation/A5_DELIVERY_MATRIX.json) records full check status. Portable source suites and post-publication reruns are evidence of component behaviour, not integrated product acceptance or target runtime clearance. Preserve historical feasibility assertions separately, record partial evidence without awarding complete check credit, and batch necessary owner-local tests. [Portable core](../src/portable/README.md), [scorecard](PROJECT_STATUS_CURRENT.md).

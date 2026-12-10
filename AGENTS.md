@@ -17,6 +17,8 @@ ChatGPT leads AcademIQ delivery. Antigravity and Claude are inactive optional to
 
 Owner-local Windows workflow: Administrator PowerShell is the owner's standard terminal. Do not require switching terminal or repeat routine warnings/approvals merely because of elevation. Keep commands project-scoped, non-destructive, and within existing authority. Elevation is not permission for global changes. Non-elevated application behavior remains a separate target acceptance requirement where applicable.
 
+Maintain lean current records: use the scorecard for earned counts, live state for the next action, evidence register for chronology, and applicable handoff for commands. Read dated material only when required by the active objective; never discard historical evidence. Follow documentation maintenance rules in the protocol.
+
 Before publishing any continuation-state change, validate against the complete pinned state.schema.json, canonical digest, identity, phase/package relationship and reference paths; use the native validator where available or an explicitly identified equivalent. Do not invent enum values. Failed validation blocks publication until corrected; no product credit for structural validation.
 
 Owner decision: maintain one permanent primary-clone workspace per [local workspace policy](docs/implementation/LOCAL_WORKSPACE_CURRENT.md). Owner-local generated files, dependency caches, build outputs and raw evidence belong in the Git-ignored `.academiq-local/` tree, not randomly named external TEMP folders. Tracked source is authoritative; preserve existing cache/lock/evidence and do not create a second active workspace. Prior TEMP instructions are historical. No unrelated or global changes.

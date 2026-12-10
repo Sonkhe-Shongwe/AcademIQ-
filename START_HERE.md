@@ -2,10 +2,9 @@
 
 Repository: Sonkhe-Shongwe/AcademIQ-; authoritative branch: main.
 
-1. Verify live remote HEAD and repository identity. Read [AGENTS](AGENTS.md) and [native continuation state](CONTINUATION_STATE.json) at the exact revision.
-2. Reconcile active scope, interrupted operations, blockers, local/unpublished custody and applicable requirements. Unknown owner-local state must remain unknown. Do not replay historical grants.
-3. Validate native state schema, canonical digest and references using `python docs/continuation/validate_state.py --startup` or equivalent read-only connector checks. Engineering-OS runtime is optional for ChatGPT-led work; preserve installed hooks/configuration and native schema. Do not run eos-init.
-4. Use [phase policy](docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md), [protocol](docs/continuation/PROTOCOL.md), [roadmap](docs/DEVELOPMENT_ROADMAP.md), [scorecard](docs/PROJECT_STATUS_CURRENT.md) and relevant referenced evidence.
-5. Execute the highest-priority authorized package named in live state, subject to applicable prerequisites. Use the [adopted delivery matrix](docs/implementation/A5_DELIVERY_MATRIX.json), [blueprint](docs/implementation/A5_IMPLEMENTATION_BLUEPRINT.md) and [portable core](src/portable/README.md) when relevant. Publish coherent public-safe checkpoints. Do not infer authority for restricted work or revive retired alternatives.
+1. Verify remote identity and live HEAD; read [AGENTS](AGENTS.md) and [native continuation state](CONTINUATION_STATE.json) once at that exact revision.
+2. Reconcile authority, active package, interrupted operations, pending receipts, blockers and unpublished work. Unknown owner-local custody remains unknown. Validate schema, canonical digest, identity, phase/package relationship and referenced paths using `python docs/continuation/validate_state.py --startup` or a connector equivalent.
+3. Read [protocol](docs/continuation/PROTOCOL.md), [phase policy](docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md), [delivery directive](docs/PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md) and [scorecard](docs/PROJECT_STATUS_CURRENT.md). Use [documentation index](docs/DOCUMENTATION_INDEX.md) to retrieve only applicable contracts, decisions, evidence and execution instructions.
+4. Advance the highest-priority admitted objective; verify results, preserve failures and publish one coherent public-safe expected-HEAD checkpoint. Report per [roadmap](docs/DEVELOPMENT_ROADMAP.md#reporting-discipline).
 
-ChatGPT is lead developer. Antigravity/Claude is not a required development route. Owner-local work is limited to necessary synchronization, runtime checks and decisions. [Governance reconciliation](docs/evidence/2026-12-09-governance-reconciliation.md).
+Current P0 target execution: [consolidated handoff](docs/implementation/P0_TARGET_VERIFICATION_HANDOFF.md). Live state controls if the route changes. Do not restart historical preflight or retired alternatives. Engineering-OS external runtime is optional for connector delivery; preserve native governance and hooks; no eos-init.

@@ -1,8 +1,8 @@
-# P0 | Proposed phased native adapter implementation
+# P0 | Adopted phased native adapter design
 
 Status: adopted under ADR-026, 2026-12-10. Existing ADR-024/025 and all acceptance obligations preserved. Evidence EV-0054 through EV-0058 supports Tauri/Rust/WebView2 as preferred reversible engineering route for P0. No final production stack selection or installation grant.
 
-## Proposed bounded authority
+## Recorded bounded authority (ADR-026)
 
 Owner authorizes phased native P0 source implementation, isolated Windows integration and synthetic target verification of the desktop, SQLite, private file custody, backup/recovery, and bounded worker adapters. Necessary verified R0 project-scoped dependencies may be evaluated/fetched after exact-version rights and integrity preflight. Retain existing permanent local workspace, lock/cache evidence, prior executable, all 33 delivery checks and original TG prerequisites. No real student data, global install, irreversible production selection, installer/upgrade/uninstall execution, deployment, release, paid path, P1 deferral or A7. Separate authorization at these consequential boundaries; no repeated approvals for admitted steps. Owner adopted this bounded scope; the actual grant is ADR-026 in the decision register.
 
@@ -19,4 +19,4 @@ References: [portable core](../../src/portable/README.md), [physical/recovery de
 
 EV-0059: [native store](../../src/native/p0_store/README.md) prepared, original migration text/hash preserved; 13 SQL-level projection checks and 5 preparation utility checks. Ten Rust tests unexecuted; actual new lock/audit and compile pending.
 
-EV-0063: native store suite 28/28 verified; first fixed synthetic desktop bridge source prepared, six mocked frontend checks. Run combined offline locked build and two-launch persistence journey next. Actual abrupt interruption and native private storage/recovery/worker remain pending.
+EV-0063/0065: native store 28/28, mocked frontend 6/6, integrated desktop 2/2 verified. Abrupt-exit suite prepared; native private custody, restore activation, workers and integrated resource acceptance outstanding. [Current target handoff](P0_TARGET_VERIFICATION_HANDOFF.md) owns execution; do not rerun completed integration routinely.

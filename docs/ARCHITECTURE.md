@@ -1,6 +1,6 @@
 # AcademIQ | A3 system architecture proposal
 
-A3 logical baseline provisionally accepted for design under ADR-018; A5 adopted and phased A6 portable work authorized under ADR-024. A2 runtime gates and final dependency choices remain open. [A5 blueprint](implementation/A5_IMPLEMENTATION_BLUEPRINT.md) refines physical model and contracts; [portable core](../src/portable/README.md) records implemented P0 source. [Product specification](MASTER_SPECIFICATION.md), [A1 baseline](requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md), [A2 technical recommendation](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md).
+A3 logical baseline provisionally accepted for design under ADR-018; A5 adopted and phased A6 portable work authorized under ADR-024 and native P0 under ADR-026. A2 runtime gates and final dependency choices remain open. [A5 blueprint](implementation/A5_IMPLEMENTATION_BLUEPRINT.md) refines physical model and contracts; [portable core](../src/portable/README.md), [native store](../src/native/p0_store/README.md) and [integrated desktop](../src/native/p0_desktop/README.md) record implemented P0 source. [Product specification](MASTER_SPECIFICATION.md), [A1 baseline](requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md), [A2 technical recommendation](research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md).
 
 ## Design direction
 

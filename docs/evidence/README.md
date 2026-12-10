@@ -69,6 +69,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0063 | [Native migration pass and integrated desktop preparation](2026-12-10-EV-0063-native-migration-pass-desktop-integration.md) | 28/28 native tests; 6/6 mocked frontend; integrated Windows run pending |
 | EV-0064 | [Partial native desktop integration results](2026-12-10-EV-0064-native-desktop-partial-results.md) | 2 run logs; final JSON/build log pending |
 | EV-0065 | [Complete desktop integration and abrupt-exit test preparation](2026-12-10-EV-0065-integrated-pass-abrupt-exit.md) | 2/2 journeys; 252/252 selected package identities; two new tests pending |
+| EV-0066 | [Documentation audit and directive optimization](2026-12-10-EV-0066-documentation-audit.md) | Documentation only; no runtime/acceptance change |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

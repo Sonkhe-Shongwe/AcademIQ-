@@ -1,6 +1,6 @@
 # A5 B4 | Acceptance and implementation readiness (historical draft v0.1)
 
-**Current disposition:** ADR-024 adopted A5 and authorized phased portable A6. Earlier recommendations, pre-grant holds and draft statuses below are historical; all applicable gate/rights obligations remain live.
+**Current disposition:** ADR-024 adopted A5 and authorized phased portable A6. ADR-026 subsequently grants phased native P0 source and synthetic integration. Earlier recommendations, pre-grant holds and draft statuses below are historical; all applicable gate/rights obligations remain live.
 
 Date 2026-12-10. Parent 3827c9b9500259eda70dba1d24692d20f13609de. [Blueprint](A5_IMPLEMENTATION_BLUEPRINT.md), [B2 data design](A5_DATA_AND_RECOVERY.md), [B3 gate plan](A5_FEASIBILITY_AND_RESOURCE_PLAN.md), [adopted AC families](../ACCEPTANCE_CRITERIA.md). All four documentary workstreams drafted; not a formal A5 acceptance or A6 grant. No production code or gate execution.
 

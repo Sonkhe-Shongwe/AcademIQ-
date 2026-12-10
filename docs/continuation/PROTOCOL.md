@@ -33,6 +33,10 @@ Proceed immediately within established authority. Report earned progress, eviden
 
 Independently verify remote HEAD, repository identity and branch. Read AGENTS and state once at exact commit; inspect currentPhase, activePackage, authorization, interruptedOperation, blockers, nextAuthorizedAction and relevant historicalContextRefs/specRefs. Use compact local validator projection where available; connector agents can perform equivalent checks. Validator is advisory, not a remote or authority check. Inspect local HEAD, dirty/untracked files and unpublished commits where access exists; mark unknown otherwise. Stop consequential work on invalid state, conflicting authority, missing refs or uncertain operations. No replay.
 
+### Context budget and source precedence
+
+At startup load governance, pinned state, current scorecard, phase policy and delivery directive. Resolve reference paths structurally without reading every historical artifact. Retrieve applicable decision clauses, contracts, latest evidence and test instructions on demand; expand only for conflict, dependency or decisive failure. A dated receipt is evidence at its revision, not a task queue. For P0, the [target handoff](../implementation/P0_TARGET_VERIFICATION_HANDOFF.md) is the execution guide, not a new grant. Avoid asking the owner to repeat verified evidence or run an already completed probe. A documentation-only descendant does not invalidate unchanged source evidence; compare trees and run structural checks, not redundant runtime tests.
+
 ## Operation lifecycle
 
 Native phase/package states: not_started, in_progress, implemented, verified, accepted. Operation receipt lifecycle: PREPARED, ISSUED, UNKNOWN, RECONCILED; interruptedOperation records active interruption. Before consequential restricted work persist operation ID, expected HEAD, scope, paths, authority, expected evidence and recovery. Mark ISSUED only upon actual start; uncertain outcomes UNKNOWN; reconcile actual Git/runner outcomes before RECONCILED. Preserve pending custody and original evidence.
@@ -43,7 +47,7 @@ Confirm expected parent and scope; review local/remote changes, disclosure and e
 
 ## History and documentation health
 
-Preserve closed decisions, grants and evidence at reachable exact commit/blob refs, optionally JSON pointers. Never restore historical permission as live. Keep active/uncertain work and risks in state; retrieve history on demand. Check links, state, acceptance, authority and source evidence at meaningful checkpoints; no fabricated documentation-health or product scores.
+Preserve closed decisions, grants and evidence at reachable exact commit/blob refs, optionally JSON pointers. Never restore historical permission as live. Keep active/uncertain work and risks in state; retrieve history on demand. Check links, state, acceptance, authority and source evidence at meaningful checkpoints; no fabricated documentation-health or product scores. Keep state evidenceSummary short: current measured counts, exact receipt pointers and unresolved evidence only. Keep scorecard as a consolidated snapshot, not an append-only log; update rows in place. Append chronology to evidence register/changelog, not live routing documents. Mark superseded instructions historical, preserve prior exact revisions, and use a single actionable handoff. Documentation-only audits change no adopted requirements, gates, source or earned credit.
 
 ## Engineering-OS compatibility
 

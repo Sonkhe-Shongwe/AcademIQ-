@@ -22,6 +22,10 @@ R-03 remains open: constrained memory; candidate budgets and worker admission ga
 
 [Threat model](architecture/THREAT_MODEL.md) and [consistency/recovery](architecture/CONSISTENCY_AND_RECOVERY.md) refine responses to R-01–R-11; all remain open. Actual worker isolation, native reminder reconciliation, file/database consistency, provider policy and dependency selection need verification. No risk closure or security certification.
 
-## A6 residual risk review (EV-0038)
+## Historical A6 residual risk review (EV-0038)
 
 All R-01–R-11 remain open; no risk closure inferred. EV-0031..0036 provide bounded feasibility evidence for R-01/R-03/R-04/R-05/R-06/R-07/R-11. EV-0037 adds source-level input, scope and repeat-safe coordination controls; durable adapter, native target, licence/rights and independent acceptance remain pending. R-10 native delivery remains target-only. See [gate consolidation](implementation/A5_GATE_CONSOLIDATION.md) and [scorecard](PROJECT_STATUS_CURRENT.md). Avoid new risk IDs for existing obligations; maintain actual residuals and evidence in gate plan and scorecard.
+
+## Current residuals (EV-0066; engineering evidence EV-0065)
+
+R-06/R-07: earlier local validator pass and connector equivalents observed; current local custody/hooks and unpublished work unknown. R-02/R-09: selected native dependency union reviewed for bounded local build, not full rights or redistribution; Windows ACL/private file custody open. R-11: native synthetic transaction/migration 28/28, integrated persistence 2/2; two abrupt-exit tests pending, real file promotion/restore activation, worker quiescence and reminder consistency open. R-03: preliminary native memory/lifetime evidence incomplete; integrated overlap and full target profile open. R-01/R-04/R-05/R-08/R-10 remain open; no new risk closure or certification. See [gate consolidation](implementation/A5_GATE_CONSOLIDATION.md), [current target handoff](implementation/P0_TARGET_VERIFICATION_HANDOFF.md) and [scorecard](PROJECT_STATUS_CURRENT.md). Preserve original risks and mitigations; no duplicate IDs.

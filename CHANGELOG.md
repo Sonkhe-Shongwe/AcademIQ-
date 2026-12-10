@@ -181,3 +181,7 @@ Trusted private POSIX startup and recovery status, safe creation/open and close,
 ## 2026-12-10 | EV-0048 / ADR-025 native feasibility preparation
 
 Owner granted isolated native Tauri feasibility and verified R0 project-scoped downloads. Exact-pin isolated scaffold and dependency audit prepared; 6/6 synthetic audit and 5/5 mocked bridge/config checks. No compilation or formal credit. [Evidence](docs/evidence/2026-12-10-EV-0048-native-probe-preparation.md).
+
+## 2026-12-10 | EV-0066 documentation audit
+
+Consolidated current scorecard, native P0 execution and gate residuals; removed stale active preflight/approval instructions and optimized context routing. Historical evidence and adopted requirements unchanged. No runtime rerun or new acceptance. Next: prepared 30-test native abrupt-exit suite.
