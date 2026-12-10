@@ -1029,6 +1029,11 @@
       "path": "docs/evidence/2026-12-10-EV-0091-worker-memory-diagnosis.md",
       "purpose": "EV-0091 both fixture 025 admission denials diagnosed; controlled unchanged-source rerun prepared",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0092-worker-milestone-closure.md",
+      "purpose": "EV-0092 fixture 026 116/116 and exact real restart 1/1; bounded M08 verified",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1037,9 +1042,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0091: owner screenshot of fixture 025 settlement-point-2 child log confirms WORKER_MEMORY_LIMIT at native_worker.rs:942:51. Both failures are admission denials; exit 101 was a test panic. Current CIM available physical memory 2394.98 MB vs 634.22 MB required; not historical telemetry or future guarantee. No native or runner changes, no weakened guard. AQ-P0-WORKER-012 PREPARED one fresh controlled 116-test regression after memory preflight, preserving 025. Real restart separately authorized only after full pass. 8/9 implemented provisional, 7/9 verified; formal 0/33.",
+    "evidenceSummary": "EV-0092: AQ-P0-WORKER-012 RECONCILED PASS fixture 026: 116/116, zero failed, seven ignored; 14/14 pins matched, 26 worker markers, 0.09s cached build and 22.56s run. Owner performed Windows Restart; exact fixture post-restart attempt 001 passed 1/1 in 0.25s, prior raw log SHA-256 independently matched and executable receipts identical. M08 bounded synthetic objective VERIFIED; P0 8/9 (88.9%) implemented and verified, verified +11.1 pp. M09 next; formal 0/33, no P1 deferral. Portable 206/206, earlier desktop 2/2 and selected dependencies 252/252 retained; not integrated acceptance.",
     "unexecutedChecks": [
-      "AQ-P0-WORKER-012: fresh controlled unchanged-source 116-test full regression, then separately authorized actual restart proof and M08 adjudication",
+      "M09 actual desktop private-store/worker integration, non-elevated offline/keyboard/IPC, integrated resource measurements and applicable P0 adjudication",
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1115,7 +1120,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "9c170b4fa38052b5dbd6e4e96aee3db3e8930a19",
+      "remoteHeadSha": "97cfff491c1aa5bf4f029be655f11d47c19bfe3e",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1124,7 +1129,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0091 both fixture 025 failures confirmed WORKER_MEMORY_LIMIT from parent log and child screenshot. AQ-P0-WORKER-012 PREPARED one fresh unchanged-source regression at exact clean main with memory preflight (634217728 bytes minimum; current screenshot 2394.98 MB). No weakening or system changes. Preserve failed 025; expect 116 passed zero failed seven ignored, 14 hashes, 26 markers, exact test executable digest and final 116/116. Stop and diagnose on any failure. No real restart until full pass and separate owner authority; same tested HEAD and actual successful fixture required. M08 8/9 implemented provisional, 7/9 verified; M09 remains, formal 0/33, ADR-026 R0 restrictions unchanged. Local unpublished work unknown.",
+  "nextAuthorizedAction": "EV-0092 AQ-P0-WORKER-012 RECONCILED PASS fixture 026 116/116 and owner actual post-restart attempt 001 1/1; prior raw log and executable receipts matched, exact tested HEAD. M08 VERIFIED bounded synthetic scope; 8/9 implemented and 8/9 verified. Preserve consumed fixtures, no rerun or owner-local action now. Next P0-M09 connector-side narrow synthetic private controller/worker desktop facade, fixed typed IPC, updated guarded integration runner using full canonical store inventory and exact existing reviewed dependencies, preserve locks/cache/prior fixtures. Then integrated non-elevated offline/keyboard/custody/worker/restore and resource evidence per handoff, review thresholds before applicable acceptance. No installer execution without authority, no production data, irreversible commitment, deployment, release, paid services, global install, P1 deferral or A7. Formal P0 0/3, project 0/33. Same-boot uncertainty remains fail-closed; local unpublished work unknown; R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1465,6 +1470,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0091-worker-memory-diagnosis.md",
       "role": "EV-0091 child log screenshot resolved diagnostic hold; memory guard preserved"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0092-worker-milestone-closure.md",
+      "role": "EV-0092 M08 closure evidence and M09 integration handoff"
     }
   ],
   "existingGovernance": {
@@ -1495,6 +1504,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "9742e16f2c25978cb11b8e6ba32d0032211ee2eb9681b8952517ab1f3984e910"
+    "canonicalSha256": "ad5acf42a879ac229c6da5977f4138325082a934b4aac2a879e555ca8f4144c7"
   }
 }

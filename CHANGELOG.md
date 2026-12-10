@@ -287,3 +287,7 @@ EV-0090: AQ-P0-WORKER-011 standard fixture 025 RECONCILED FAILED, 114/116 passed
 ## 2026-12-10 | EV-0091 worker memory diagnosis
 
 EV-0091: owner screenshot of fixture 025 settlement-point-2 child log confirms WORKER_MEMORY_LIMIT at native_worker.rs:942:51. Both failures are admission denials; exit 101 was a test panic. Current CIM available physical memory 2394.98 MB vs 634.22 MB required; not historical telemetry or future guarantee. No native or runner changes, no weakened guard. AQ-P0-WORKER-012 PREPARED one fresh controlled 116-test regression after memory preflight, preserving 025. Real restart separately authorized only after full pass. 8/9 implemented provisional, 7/9 verified; formal 0/33.
+
+## 2026-12-10 | EV-0092 M08 verified
+
+EV-0092: AQ-P0-WORKER-012 RECONCILED PASS fixture 026: 116/116, zero failed, seven ignored; 14/14 pins matched, 26 worker markers, 0.09s cached build and 22.56s run. Owner performed Windows Restart; exact fixture post-restart attempt 001 passed 1/1 in 0.25s, prior raw log SHA-256 independently matched and executable receipts identical. M08 bounded synthetic objective VERIFIED; P0 8/9 (88.9%) implemented and verified, verified +11.1 pp. M09 next; formal 0/33, no P1 deferral.
