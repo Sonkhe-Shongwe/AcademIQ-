@@ -1174,6 +1174,11 @@
       "path": "docs/evidence/2026-12-11-EV-0118-p1-workspace-http-slice.md",
       "purpose": "Partial P1-M05 real portable workspace HTTP/form/store slice: 19/19, 158/158 regression; Chromium policy blocked before keyboard checks",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0119-p1-workspace-controls.md",
+      "purpose": "P1-M05 expanded actual portable workspace controls, 42/42 HTTP including 23 new; 158/158 core regressions; browser unexecuted",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1182,10 +1187,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0118: actual portable HTTP/form/store workspace integration 19/19; 158/158 affected core regression. Chromium ERR_BLOCKED_BY_ADMINISTRATOR before first page load, zero browser assertions passed; M05 partial. P1 remains 4/5 (80%), formal 3/33 unchanged.",
+    "evidenceSummary": "EV-0119: expanded real portable workspace controls 42/42 HTTP (23 new, 19 retained), 158/158 affected core regression, total 200/200 final runtime. Browser script expanded and syntax checked only; EV-0118 administrator navigation denial remains, no retry/bypass. M05 partial, P1 4/5 (80%), formal 3/33 unchanged.",
     "unexecutedChecks": [
-      "P1-C01/02/03 remain unearned; complete M05 remaining integrated controls and actual keyboard/visible focus/responsive browser evidence in permitted environment; Chromium policy refused loopback at EV-0118, no circumvention. FX-04/05/06 full journey and package adjudication, full P1 backup/restore, P5 staged import/extraction, full TG05 remain. P2/P4 full functionality and native delivery unearned.",
-      "Current owner-local revision/hooks/custody and native validator not independently verified; connector-equivalent structural checks EV-0118.",
+      "P1-C01/02/03 remain unearned; integrated M05 actual keyboard, visible focus and responsive rendering proof in permitted POSIX browser environment outstanding. EV-0118 Chromium policy denied navigation before assertions, no bypass. EV-0119 expanded browser suite unexecuted. Full applicable FX-04/05/06 journey and package adjudication, P1 backup/restore, P5 import/extraction, TG05 remain. P2/P4 complete functionality and native delivery unearned.",
+      "Current owner-local revision/hooks/custody and native validator not independently verified; connector-equivalent structural checks EV-0119.",
       "Remaining 30 original delivery checks; P0 three bounded checks accepted EV-0110",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1243,8 +1248,8 @@
     {
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
-      "summary": "P1-M01/M02/M03/M04 verified in isolated Linux portable SQLite only. Academic v7 adds strictly bounded task/reminder lifecycle dependencies; actual persisted completed-work history, pending suppression and explicit reminder review. Desired state only; native_ref prohibited. Task support limited to module-owned unlinked manual tasks, unknown/date-only targets; task follow-up intent only; max 200 tasks and 200 rules per archive impact (fail closed); future P2/P4 schema expansion and outbox/native work remain. No renderer import, extraction writer, full P1 backup/restore, registered-blob availability reconciliation or UI integration. P0 native v2 unchanged. Partial M05 adds synthetic-only loopback HTTP workspace with real core dispatch; 19/19 HTTP evidence. Not authenticated against other local processes; no production use. Browser navigation blocked by administrator policy; keyboard, focus, responsive rendering and complete controls unverified.",
-      "mitigation": "Complete M05 controls and applicable TG05; use permitted browser route only, never bypass policy. Preserve all P2/P4/P5 obligations, rights boundaries, full backup/restore and native restrictions. No owner/native data migration or formal FX/AC/F/TG acceptance inferred."
+      "summary": "P1-M01/M02/M03/M04 verified in isolated Linux portable SQLite. M05 expanded actual synthetic-only loopback UI, 42/42 HTTP. Read-only module-scoped revisions and synthetic candidates, bounded 20-record pages, period choice forms disabled when 100 active periods reached (safe 99 displayed), module task/reminder histories and explicit UTC desired-intent review. No renderer import/extraction or native delivery, no auth against other local processes, no production use. Task scope and archive 200-task/200-rule limits retained; full P1 backup/restore and registered-blob reconciliation remain. P0 native v2 unchanged. Browser policy denied loopback at EV-0118; expanded suite syntax checked only; actual keyboard/focus/responsive proof outstanding. Portable custody requires POSIX; not Windows-only.",
+      "mitigation": "Use permitted existing R0 POSIX browser environment only, never bypass policy or install without authority. Resolve actual browser defects and applicable TG05, preserve P2/P4/P5 obligations and full recovery, no native or owner data migration. Keep milestone and formal counts unchanged until evidence passes."
     }
   ],
   "blockers": [
@@ -1284,7 +1289,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "4d153af5f5a74aee8cc78ca08926e84517986dd1",
+      "remoteHeadSha": "ec935e262e42364bfab5dfb167fa998062daf998",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1293,7 +1298,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0118 P1-M05 partial: real loopback HTML form-to-command/store integration 19/19; 158/158 regression. P1 4/5 (80%) unchanged. Complete missing programme/period edit and lifecycle, module membership edit, module metadata, scoped revision/candidate and task/reminder history/review controls and accurate bounded/paged projection. Verify integrated FX-04/05/06 journey. Chromium policy ERR_BLOCKED_BY_ADMINISTRATOR prevented first loopback navigation; do not bypass or repeatedly retry unchanged policy. Use permitted browser environment only; if necessary consolidate indispensable owner-local browser evidence after source completion and applicable authority, administrator PowerShell only. Preserve R0, synthetic-only private store, no production/local data migration, native, release, A7 or deployment authority. No owner action yet.",
+  "nextAuthorizedAction": "EV-0119 expanded M05 controls 42/42 HTTP (23 new) and 158/158 core regression; P1 4/5 (80%), formal 3/33 unchanged. Next obtain actual browser keyboard/focus/responsive evidence for the exact integrated portable workspace in an already permitted POSIX browser environment with existing approved R0 tools, run python tests/portable/workspace_browser.py (authored, unexecuted expanded suite), diagnose actual failures and correct within ADR-024. Chromium policy blocked at EV-0118, do not bypass or retry unchanged restrictions; Windows-only execution cannot satisfy POSIX custody guard. If no suitable existing environment, record blocker and seek owner decision on an approved verification route, not install or native work without authority. Complete FX-04/05/06 and applicable TG05 package adjudication without weakening criteria. Synthetic-only private store, no owner data, native, release, deployment or A7 authority. No owner-local action yet.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1742,6 +1747,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0118-p1-workspace-http-slice.md",
       "role": "EV-0118 partial M05, 4/5 unchanged; actual browser journey blocked by environment, not passed"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0119-p1-workspace-controls.md",
+      "role": "EV-0119 M05 expanded controls verified in HTTP, browser still outstanding; no milestone/formal increment"
     }
   ],
   "existingGovernance": {
@@ -1772,6 +1781,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "0e165aff8bf99f5c4a93066a6d436e1fafeb9d721393cbebb8a7adf0613deab4"
+    "canonicalSha256": "d5de4f77641189e5ead4b5eb988043f19a01c7e85eedb4e1df0ecf106aaa4af8"
   }
 }

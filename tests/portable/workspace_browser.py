@@ -1,5 +1,5 @@
 """Bounded Chromium journey for real portable workspace; synthetic private fixture only."""
-import pathlib, subprocess, tempfile, urllib.parse, urllib.request, urllib.error
+import os, pathlib, subprocess, tempfile, urllib.parse, urllib.request, urllib.error, re
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SERVER = ROOT / 'src/portable/workspace/server.cjs'
@@ -19,8 +19,9 @@ def start(folder):
     return proc, url
 
 def stop(proc):
-    proc.terminate()
-    assert proc.wait(timeout=10) == 0
+    if proc.poll() is None:
+        proc.terminate()
+        assert proc.wait(timeout=10) == 0
 
 def focus(page, locator):
     # Real keyboard traversal, not DOM .focus(), click(), or scripted form submission.
@@ -39,15 +40,16 @@ def type_text(page, label, value):
 
 def press(page, role, name):
     focus(page, page.get_by_role(role, name=name, exact=True))
-    page.keyboard.press('Enter')
-    page.wait_for_load_state('load')
+    with page.expect_navigation(wait_until='load'):
+        page.keyboard.press('Enter')
 
 def heading(page, text):
     return page.get_by_role('heading', level=1, name=text, exact=True).count() == 1
 
-with tempfile.TemporaryDirectory(prefix='aq-browser-') as folder, sync_playwright() as pw:
+# Run only in an already permitted POSIX/browser environment; no policy overrides.
+with tempfile.TemporaryDirectory(prefix='aq-browser-', dir=os.environ.get('ACADEMIQ_QA_ROOT')) as folder, sync_playwright() as pw:
     proc, url = start(folder)
-    browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
+    browser = pw.chromium.launch(executable_path=os.environ.get('ACADEMIQ_CHROMIUM', '/usr/bin/chromium'))
     page = browser.new_page(viewport={'width':1280,'height':800})
     errors = []
     page.on('pageerror', lambda err: errors.append(str(err)))
@@ -94,12 +96,28 @@ with tempfile.TemporaryDirectory(prefix='aq-browser-') as folder, sync_playwrigh
         type_text(page,'Source title','<Synthetic> shared')
         press(page,'button','Register logical source')
         press(page,'button','Associate source')
-        check('source rendered as literal text', page.get_by_text('<Synthetic> shared (DOCUMENT)',exact=True).count()==1 and page.locator('synthetic').count()==0)
-        page.goto(url+second)
-        check('unassociated module source is absent', page.get_by_text('<Synthetic> shared (DOCUMENT)',exact=True).count()==0)
+        check('source rendered as literal text', page.get_by_role('listitem').filter(has_text='<Synthetic> shared (DOCUMENT)').count()==1 and page.locator('synthetic').count()==0)
+        press(page,'link','Computing')
+        press(page,'link','Repeat module · CS101')
+        check('unassociated module source is absent', page.get_by_role('listitem').filter(has_text='<Synthetic> shared (DOCUMENT)').count()==0)
         press(page,'button','Associate source')
-        check('explicit shared source association', page.get_by_text('<Synthetic> shared (DOCUMENT)',exact=True).count()==1)
-        page.goto(url+first)
+        check('explicit shared source association', page.get_by_role('listitem').filter(has_text='<Synthetic> shared (DOCUMENT)').count()==1)
+        press(page,'link','Computing')
+        press(page,'link','Renamed module · CS101')
+        type_text(page,'Credits (thousandths, optional)','12000')
+        press(page,'button','Save module')
+        check('module metadata editable by keyboard', page.get_by_label('Credits (thousandths, optional)').input_value()=='12000')
+        focus(page,page.get_by_role('checkbox',name='Semester 2',exact=True));page.keyboard.press('Space')
+        press(page,'button','Save memberships')
+        check('membership edit updates additional count',page.get_by_text('(Additional)',exact=False).count()==1)
+        type_text(page,'Task title','Completed work');press(page,'button','Create task')
+        press(page,'link','Completed work');press(page,'button','Complete task')
+        check('completed history visible',page.get_by_role('listitem').filter(has_text='COMPLETE').count()>=1)
+        type_text(page,'Task title','Pending work');press(page,'button','Create task')
+        press(page,'link','Pending work');type_text(page,'Follow-up UTC (YYYY-MM-DDTHH:mm:ssZ)','2099-01-01T12:00:00Z');press(page,'button','Create reminder')
+        rule=page.get_by_role('link',name=re.compile('^Reminder aq-')).inner_text()
+        press(page,'link',rule)
+        check('desired reminder generation shown',page.get_by_text('Generation 1 · SCHEDULED',exact=True).count()==1)
         focus(page,page.get_by_label('Confirm archive'))
         page.keyboard.press('Space')
         press(page,'button','Archive module')
@@ -109,7 +127,12 @@ with tempfile.TemporaryDirectory(prefix='aq-browser-') as folder, sync_playwrigh
         page.goto(url+first)
         check('archived identity survives actual server restart', heading(page,'Renamed module (Archived)'))
         press(page,'button','Restore module')
-        check('restoration preserves identity and source', heading(page,'Renamed module') and page.get_by_text('<Synthetic> shared (DOCUMENT)',exact=True).count()==1 and page.get_by_text('RestoreAcademicRecord',exact=False).count()==1)
+        check('restoration preserves identity and source', heading(page,'Renamed module') and page.get_by_role('listitem').filter(has_text='<Synthetic> shared (DOCUMENT)').count()==1 and page.get_by_text('RestoreAcademicRecord',exact=False).count()==1)
+        press(page,'link','Pending work');press(page,'link',rule)
+        check('restored reminder requires explicit review',page.get_by_text('Generation 2 · CANCELLED',exact=True).count()==1 and not page.get_by_label('Enable desired reminder').is_checked())
+        type_text(page,'Follow-up UTC (YYYY-MM-DDTHH:mm:ssZ)','2099-02-01T12:00:00Z')
+        focus(page,page.get_by_label('Enable desired reminder'));page.keyboard.press('Space');press(page,'button','Save reminder review');press(page,'link',rule)
+        check('keyboard reminder review creates new generation',page.get_by_text('Generation 3 · SCHEDULED',exact=True).count()==1)
         page.set_viewport_size({'width':390,'height':844})
         check('narrow viewport has no horizontal overflow', page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
         page.goto(url)

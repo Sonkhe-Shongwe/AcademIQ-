@@ -395,3 +395,7 @@ Academic v7 persisted task completion/history, archive suppression and desired r
 ## 2026-12-11 | EV-0118 partial P1-M05
 
 Real synthetic loopback workspace and actual command/SQLite form integration verified 19/19, 158/158 regression. Chromium policy blocked before first page; zero browser assertions passed. M05 partial, P1 4/5 (80%), formal 3/33 unchanged. Remaining controls and permitted browser evidence required. R0.
+
+## 2026-12-11 | EV-0119 expanded P1-M05 controls
+
+Programme/period/module edits and lifecycle, scoped revision/candidate display, task/reminder history/review and bounded page controls: 42/42 HTTP (23 new), 158/158 regression. First expanded test receipt expectation corrected for legitimate duplicate reuse; final 200/200. Actual browser proof outstanding; no milestone/formal increment, P1 4/5 (80%), formal 3/33. R0.

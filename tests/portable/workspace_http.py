@@ -97,4 +97,80 @@ with tempfile.TemporaryDirectory(prefix='aq-http-') as folder:
         check('all successful writes have atomic receipts and events',query(folder,'SELECT count(*) FROM operation_receipt')==query(folder,'SELECT count(*) FROM domain_event'))
         check('database integrity and referential consistency',query(folder,'PRAGMA integrity_check')==[('ok',)] and query(folder,'PRAGMA foreign_key_check')==[])
         print('P1_M05_HTTP_SLICE_PASSED',passed,flush=True)
+        # Remaining M05 controls, using only real HTTP forms and trusted fixture setup.
+        import re
+        programme=url+'/?programme='+q
+        _,_,html=get(programme)
+        status,_,html=post(url,form(html,'Save programme',label='Computing updated',institution='Synthetic Institute',qualification='BSc'))
+        check('programme edit preserves ID and optional metadata',status==200 and query(folder,'SELECT label,institution,qualification FROM programme WHERE id=?',(q,))==[('Computing updated','Synthetic Institute','BSc')])
+        yr=url+'/?period='+periods['Year'];_,_,html=get(yr)
+        status,_,html=post(url,form(html,'Save period',label='Academic year',zone='Africa/Johannesburg'))
+        check('period edit keeps dates and identity',status==200 and query(folder,'SELECT label,start_date,end_date,zone FROM academic_period WHERE id=?',(periods['Year'],))==[('Academic year','2027-01-01','2027-12-31','Africa/Johannesburg')])
+        _,_,html=get(first);status,_,html=post(url,form(html,'Save module',label='Renamed',creditsMilli='12000',startDate='2027-01-01',endDate='2027-12-31',scopeKnown='yes'))
+        check('module metadata persisted',status==200 and query(folder,'SELECT credits_milli,start_date,end_date,scope_known FROM module_instance WHERE id=?',(m,))==[(12000,'2027-01-01','2027-12-31',1)])
+        status,_,html=post(url,form(html,'Save memberships',homePeriodId=periods['Semester 1'],additionalPeriodIds=[periods['Year']]))
+        check('membership edit retains ID and updates exact home',status==200 and query(folder,'SELECT period_id,is_home FROM module_period WHERE module_id=? ORDER BY is_home DESC',(m,))==[(periods['Semester 1'],1),(periods['Year'],0)])
+        check('removed membership absent from period navigation','module='+m not in get(url+'/?period='+periods['Semester 2'])[2])
+        check('active descendant archive is visibly blocked','Archive blocked' in get(programme)[2] and 'Archive blocked' in get(yr)[2])
+        # Create a different programme/period, then exercise safe lifecycle and scope rejection.
+        _,_,html=get(url);status,otherProgramme,html=post(url,form(html,'Create programme',label='Other programme'));assert status==200
+        q2=query(folder,"SELECT id FROM programme WHERE label='Other programme'")[0][0]
+        status,_,html=post(url,form(html,'Create period',label='Other period'));assert status==200
+        p2=query(folder,"SELECT id FROM academic_period WHERE programme_id=?",(q2,))[0][0];otherPeriod=url+'/?period='+p2
+        _,_,html=get(first)
+        check('foreign programme membership refused',post(url,form(html,'Save memberships',homePeriodId=p2))[0]==400 and query(folder,'SELECT count(*) FROM module_period WHERE module_id=?',(m,))==[(2,)])
+        _,_,html=get(otherPeriod);status,_,html=post(url,form(html,'Archive period',confirmed='yes'));assert status==200
+        _,_,html=get(otherProgramme);status,_,html=post(url,form(html,'Archive programme',confirmed='yes'))
+        check('programme and period archive through reviewed forms',status==200 and query(folder,'SELECT archived FROM programme WHERE id=?',(q2,))==[(1,)] and query(folder,'SELECT archived FROM academic_period WHERE id=?',(p2,))==[(1,)])
+        _,_,html=get(otherPeriod);check('restore requires active ancestor',post(url,form(html,'Restore period'))[0]==400)
+        _,_,html=get(otherProgramme);assert post(url,form(html,'Restore programme'))[0]==200
+        _,_,html=get(otherPeriod);status,_,html=post(url,form(html,'Restore period'))
+        check('parent-first restore preserves both IDs',status==200 and query(folder,'SELECT archived FROM academic_period WHERE id=?',(p2,))==[(0,)])
+        # Work and desired reminders, not OS notifications.
+        _,_,html=get(first);assert post(url,form(html,'Create task',title='Completed work'))[0]==200
+        t=query(folder,"SELECT id FROM task WHERE title='Completed work'")[0][0];taskUrl=first+'&task='+t
+        _,_,html=get(taskUrl);assert post(url,form(html,'Complete task'))[0]==200
+        _,_,html=get(first);assert post(url,form(html,'Create task',title='Pending work',date='2027-12-31'))[0]==200
+        u=query(folder,"SELECT id FROM task WHERE title='Pending work'")[0][0];pendingUrl=first+'&task='+u
+        _,_,html=get(pendingUrl);status,_,html=post(url,form(html,'Create reminder',trigger='2099-01-01T12:00:00Z',enabled='yes'))
+        r=query(folder,'SELECT id FROM reminder_rule WHERE task_id=?',(u,))[0][0];ruleUrl=pendingUrl+'&rule='+r
+        check('task and explicit UTC reminder forms persist',status==200 and query(folder,'SELECT desired_state,native_ref FROM reminder_intent WHERE rule_id=?',(r,))==[('SCHEDULED',None)])
+        _,_,html=get(taskUrl);check('completed history displayed with no completion mutation', 'Task history: Completed work' in html and '<li>COMPLETE</li>' in html and 'Complete task</button>' not in html)
+        _,_,html=get(first);assert post(url,form(html,'Archive module',confirmed='yes'))[0]==200
+        _,_,html=get(ruleUrl);check('archived task history and cancelled desired intent visible','Active work and reminders suppressed.' in html and 'Generation 2 · CANCELLED' in html and 'Save reminder review</button>' not in html)
+        stop(p);p,url=start(folder);first=url+'/?module='+m;pendingUrl=first+'&task='+u;ruleUrl=pendingUrl+'&rule='+r
+        _,_,html=get(first);assert post(url,form(html,'Restore module'))[0]==200
+        _,_,html=get(ruleUrl);check('restore exposes reminder review but not automatic scheduling','Disabled; review required' in html and 'Generation 2 · CANCELLED' in html)
+        status,_,html=post(url,form(html,'Save reminder review',trigger='2099-02-01T12:00:00Z',enabled='yes'))
+        check('review creates third generation and retains previous',status==200 and query(folder,'SELECT generation,desired_state,native_ref FROM reminder_intent WHERE rule_id=? ORDER BY generation',(r,))==[(1,'SCHEDULED',None),(2,'CANCELLED',None),(3,'SCHEDULED',None)])
+        def rejected_get(u):
+            try:get(u);return False
+            except urllib.error.HTTPError as e:return e.code==400
+        check('task details cannot cross module scope',rejected_get(url+'/?module='+n+'&task='+u))
+        # Real custody/revision setup, synthetic candidate rows; no browser import shortcut.
+        stop(p)
+        fixture=ROOT/'tests/portable/workspace_fixture.cjs'
+        subprocess.run(['node',str(fixture),folder,s,m,n],check=True,capture_output=True,text=True)
+        p,url=start(folder);first=url+'/?module='+m;second=url+'/?module='+n
+        a=get(first+'&source='+s)[2];b=get(second+'&source='+s)[2]
+        check('scoped revision display and distinct candidate facts','fixture-M1' in a and 'fixture-M2' not in a and 'fixture-M2' in b and 'fixture-M1' not in b and 'Source revisions' in a and query(folder,'SELECT count(*),count(DISTINCT blob_id) FROM source_revision')==[(2,1)])
+        _,_,html=get(first);assert post(url,form(html,'Register logical source',title='Not associated'))[0]==200
+        sid=query(folder,"SELECT id FROM academic_source WHERE title='Not associated'")[0][0]
+        check('unassociated revision route refused',rejected_get(first+'&source='+sid))
+        # 1/5/10 fixtures and pagination: use the other programme to avoid global truncation.
+        otherProgramme=url+'/?programme='+q2;_,_,html=get(otherProgramme)
+        for label in ['One','Five','Ten','Paged']:
+            status,_,html=post(url,form(html,'Create period',label=label));assert status==200
+        for label,count in [('One',1),('Five',5),('Ten',10),('Paged',21)]:
+            pid=query(folder,'SELECT id FROM academic_period WHERE programme_id=? AND label=?',(q2,label))[0][0]
+            for j in range(count):
+                status,_,html=post(url,form(html,'Register module',label=label+' '+str(j),code='CS101',homePeriodId=pid));assert status==200
+            view=url+'/?period='+pid;page=get(view)[2];ids=re.findall(r'href="/\?module=([^"&]+)"',page)
+            if count<=20:check(label+' exact module view count',len(ids)==count and len(set(ids))==count)
+            else:
+                match=re.search(r'href="([^"]+)">Next modules page',page);assert match
+                nextPage=get(url+match.group(1).replace('&amp;','&'))[2];otherIds=re.findall(r'href="/\?module=([^"&]+)"',nextPage)
+                check('paged period view exact distinct total',len(ids)==20 and len(otherIds)==1 and len(set(ids+otherIds))==21 and 'More available.' in page and 'More available.' not in nextPage)
+        check('final integrity and only deduplication receipt lacks event',query(folder,'PRAGMA integrity_check')==[('ok',)] and not query(folder,'PRAGMA foreign_key_check') and query(folder,'SELECT command_id FROM operation_receipt EXCEPT SELECT command_id FROM domain_event')==[('fixture-1',)] and not query(folder,'SELECT command_id FROM domain_event EXCEPT SELECT command_id FROM operation_receipt'))
+        print('P1_M05_HTTP_EXPANDED_PASSED',passed,flush=True)
     finally:stop(p)
