@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-10 (EV-0055; portable source evidence remains EV-0045). [Native live state](../CONTINUATION_STATE.json) owns routing and authority; [decisions](ENGINEERING_DECISIONS_CURRENT.md) record grants; [evidence register](evidence/README.md) owns dated observations. This scorecard owns earned acceptance. Current grants ADR-024: phased, independently testable portable A6; ADR-025: bounded isolated native P0 feasibility and verified R0 project-scoped dependency downloads. A2 residual feasibility continues. No irreversible native commitment, installation, deployment, release, private transfer or A7 authority. R0 additional expenditure.
+Updated 2026-12-10 (EV-0056; portable source evidence remains EV-0045). [Native live state](../CONTINUATION_STATE.json) owns routing and authority; [decisions](ENGINEERING_DECISIONS_CURRENT.md) record grants; [evidence register](evidence/README.md) owns dated observations. This scorecard owns earned acceptance. Current grants ADR-024: phased, independently testable portable A6; ADR-025: bounded isolated native P0 feasibility and verified R0 project-scoped dependency downloads. A2 residual feasibility continues. No irreversible native commitment, installation, deployment, release, private transfer or A7 authority. R0 additional expenditure.
 
 ## Lifecycle status
 
@@ -48,11 +48,11 @@ Do not sum these into acceptance percentages. Repeated execution is not addition
 
 ## Residual blockers and next action
 
-- TG01/TG02: synthetic Windows shell build and bridge observed; installed target, offline/keyboard/resources and scheduled reminder evidence outstanding; batch indispensable target tests when authorized.
+- TG01/TG02: synthetic Windows shell build and bridge observed; owner-confirmed offline keyboard; installed target, full resource characterization and scheduled reminder evidence outstanding; batch indispensable target tests when authorized.
 - TG03/TG04/TG05: broader corpus/isolation, timezone/DST and scheduling integration, portable adapter/migration source now tested; full semantic, target and file-custody recovery still required.
 - TG06: optional AI initially disabled; manual route and explicit disposition remain. TG07: ADR-022 adopted, equivalent connector checks and isolated Git recovery available; native validator/local applicable hooks/custody unverified. TG08: exact production dependency and redistribution/branding rights unresolved.
 - Actual owner-local custody remains unknown; original Gemini preview historical only, Claude alternative excluded, no local deletion/merge implied. No native or product acceptance inferred.
-- Next: **Three-trial native debug resource pilot using existing executable**. [EV-0055](evidence/2026-12-10-EV-0055-native-exit-resource-pilot.md). Owner-reported main exit 0 and complete SHA; offline/keyboard owner confirmation pending. No formal credit.
+- Next: **One bounded retry of existing debug resource pilot without manual interaction**. [EV-0056](evidence/2026-12-10-EV-0056-native-resource-pilot-result.md). Uploaded build log and owner offline keyboard pass; one trial, 162.2 MB sampled private peak, 1.785 s window handle, early normal exit before planned close. No formal credit.
 
 [Gate consolidation](implementation/A5_GATE_CONSOLIDATION.md) · [Risk register](RISK_REGISTER.md) · [Full evidence register](evidence/README.md).
 
@@ -69,3 +69,5 @@ EV-0053: 39/39 review package records and 162/162 member hashes verified; bounde
 EV-0054: owner screenshots show successful 12955136-byte debug executable, native window and exact bridge pass. No formal acceptance; native desktop/resource area remains partial. No additional dependency work.
 
 EV-0055: full executable fingerprint and normal main-process termination recorded; preliminary resource pilot prepared. No formal credit.
+
+EV-0056: build log and partial resource report inspected, one of three trials recorded with early exit 0; no full acceptance. No rebuild or download needed.

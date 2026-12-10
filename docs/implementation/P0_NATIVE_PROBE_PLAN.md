@@ -28,3 +28,5 @@ EV-0053: uploaded review ZIP independently reconciled and bounded entry-point/ri
 EV-0054: [owner-reported native build and bridge pass](../evidence/2026-12-10-EV-0054-native-build-and-bridge.md). Existing executable ready for offline keyboard/exit checks and target resource characterization; no rebuild needed. Final platform choice and full acceptance remain held.
 
 EV-0055: owner screenshot reports full SHA and exit 0. Run tracked `measure_probe.ps1` in primary clone for three preliminary warm-ish debug resource samples; report prior offline/keyboard outcome honestly. Pilot precedes full target characterization; no rebuild or downloads. [Evidence](../evidence/2026-12-10-EV-0055-native-exit-resource-pilot.md).
+
+EV-0056: [uploaded native build and partial resource result](../evidence/2026-12-10-EV-0056-native-resource-pilot-result.md). Owner-confirmed offline keyboard pass, first sample within provisional private-memory envelope, early exit before script close. Retry once without manual interaction using the same executable and permanent workspace. No final platform decision or product acceptance.

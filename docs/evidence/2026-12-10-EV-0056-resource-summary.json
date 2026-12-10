@@ -1,0 +1,38 @@
+{
+  "evidence": "EV-0056",
+  "expectedParent": "83476cb06f9ac0558e846d72d8c10655688b7cbd",
+  "inputs": {
+    "buildLogSha256": "b2914290d6f41fdae0caebf088dd77a8d807f6768a83f043d70c35425e430221",
+    "resourceReportSha256": "89a92cca899170d4ac94e8d2e544fa801863cc4935cf37b0de2b0b19c93283a1"
+  },
+  "executableSha256": "d4709ee035f01674d78635717c4761d21c8a1b3f515ac9d3cedcac0f10e8dad8",
+  "build": {
+    "profile": "debug",
+    "durationSeconds": 290,
+    "bytes": 12955136,
+    "source": "owner log and prior screenshot",
+    "fatalCargoErrorLines": 0
+  },
+  "offlineKeyboardOwnerReport": "yes",
+  "pilot": {
+    "requested": 3,
+    "recorded": 1,
+    "completedAsPlanned": 0,
+    "trial": 1,
+    "baselineAvailableBytes": 983232512,
+    "windowObservedMs": 1785,
+    "samples": 8,
+    "peakSampledPrivateBytes": 162197504,
+    "peakSummedWorkingSetBytes": 388620288,
+    "minAvailableBytes": 690356224,
+    "maxPagesPerSec": 59418,
+    "knownProcesses": 8,
+    "maxUnreadable": 3,
+    "closeRequested": false,
+    "exitCode": 0,
+    "remainingObservedProcesses": 0,
+    "failure": "Exited before planned close"
+  },
+  "scope": "Owner-local uploaded evidence, sampled tree and window handle only; no final performance/acceptance",
+  "additionalCostZAR": 0
+}
