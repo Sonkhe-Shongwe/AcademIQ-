@@ -58,6 +58,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0052 | [Permanent local workspace and migration](2026-12-10-EV-0052-permanent-local-workspace.md) | 5/5 synthetic migration tests; Windows migration pending |
 | EV-0053 | [Native build review and bounded compilation readiness](2026-12-10-EV-0053-native-build-readiness.md) | 39 records / 162 hashes; first build pending |
 | EV-0054 | [Owner-reported first native build and bridge pass](2026-12-10-EV-0054-native-build-and-bridge.md) | Screenshot evidence; offline/keyboard/resources pending |
+| EV-0055 | [Native exit evidence and resource pilot](2026-12-10-EV-0055-native-exit-resource-pilot.md) | Owner screenshot exit 0; pilot pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
