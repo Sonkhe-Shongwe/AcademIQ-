@@ -50,4 +50,4 @@ function openCustody(store,root,w){
   orphans(){dirs();const rows=tx(t=>t.listCustody());if(rows.length>1000)fail('CUSTODY_LIMIT');const known=new Set(rows.map(r=>r.id));const out=[];for(const [dir,ext] of [[stages,'.stage'],[manifests,'.json']]){const names=fs.readdirSync(dir);if(names.length>1000)fail('CUSTODY_LIMIT');for(const n of names){const k=n.slice(0,-ext.length);if(!n.endsWith(ext)||!id(k)||!known.has(k))out.push(n);}}return out.sort();}
  });
 }
-module.exports={openCustody,MAX};
+module.exports={openCustody,MAX,fileIO:Object.freeze({privateDir,syncDir,writeNew,read})};

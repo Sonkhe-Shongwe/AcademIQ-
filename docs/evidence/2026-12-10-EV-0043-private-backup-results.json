@@ -1,0 +1,138 @@
+{
+  "evidence": "EV-0043",
+  "expectedParent": "cb52d257d0f398301689081b22ed5874d65d9630",
+  "runtime": "v22.16.0",
+  "sqlite": "3.49.1",
+  "platform": "linux",
+  "command": "node tests/portable/private_backup.test.cjs",
+  "sourceHashes": {
+    "sqlite_store": "20c35ebf1416b7f930943c5bcb85f2b0c1d47b526e11a7c9b648a8793bf7d3f5",
+    "file_custody": "16db8a67cd8c74cd1d32e4e6593052ca5aca7aa5d5949070b6334f4c18532e3e",
+    "private_backup": "757816183f0e6bbbfa798f2569db3aa00520b661714f21e9050db6c4557aa25d",
+    "private_backup_test": "0738d36e0583684456715937ee19c09e92e172fd5e36686d95d2fbf54a5a2c79"
+  },
+  "results": [
+    {
+      "name": "consistent backup with deduplicated blob and pending stage",
+      "passed": true
+    },
+    {
+      "name": "read-only validation checks exact same digest",
+      "passed": true
+    },
+    {
+      "name": "backup database contains durable receipts and pending intent",
+      "passed": true
+    },
+    {
+      "name": "all bundle files and directory are private",
+      "passed": true
+    },
+    {
+      "name": "existing backup ID cannot overwrite prior verified bundle",
+      "passed": true
+    },
+    {
+      "name": "wrong workspace validation refused",
+      "passed": true
+    },
+    {
+      "name": "missing completion marker never accepted",
+      "passed": true
+    },
+    {
+      "name": "tampered completion marker refused",
+      "passed": true
+    },
+    {
+      "name": "tampered blob refused",
+      "passed": true
+    },
+    {
+      "name": "missing pending stage refused",
+      "passed": true
+    },
+    {
+      "name": "tampered custody manifest refused",
+      "passed": true
+    },
+    {
+      "name": "forged manifest plus marker cannot omit referenced file",
+      "passed": true
+    },
+    {
+      "name": "forged manifest plus marker cannot add path traversal",
+      "passed": true
+    },
+    {
+      "name": "unexpected file refused",
+      "passed": true
+    },
+    {
+      "name": "symlink file rejected without reading target",
+      "passed": true
+    },
+    {
+      "name": "schema drift rejected even if outer digest updated",
+      "passed": true
+    },
+    {
+      "name": "orphan source blocks backup without deletion",
+      "passed": true
+    },
+    {
+      "name": "missing live blob blocks backup without changing receipt",
+      "passed": true
+    },
+    {
+      "name": "issued state blocks completion without mutating operation",
+      "passed": true
+    },
+    {
+      "name": "abrupt process exit before completion marker leaves unaccepted bundle",
+      "passed": true
+    },
+    {
+      "name": "unknown custody blocks completion and remains untouched",
+      "passed": true
+    },
+    {
+      "name": "snapshot lease prevents reentrant workspace transaction",
+      "passed": true
+    }
+  ],
+  "passed": 22,
+  "failed": 0,
+  "regressions": [
+    {
+      "suite": "sqlite_store.test.cjs",
+      "passed": 26,
+      "failed": 0
+    },
+    {
+      "suite": "storage_guards.test.cjs",
+      "passed": 20,
+      "failed": 0
+    },
+    {
+      "suite": "response_integration.test.cjs",
+      "passed": 29,
+      "failed": 0,
+      "scope": "Node SQLite; exact adopted CreateProgramme projection, SHA-256 11e76fb1b65a1cc5eb525263fd3d54a3859343ce92df4d265f1c6278bc276a97"
+    },
+    {
+      "suite": "file_custody.test.cjs",
+      "passed": 22,
+      "failed": 0
+    },
+    {
+      "suite": "command_boundary.test.cjs",
+      "passed": 51,
+      "failed": 0,
+      "scope": "Connector V8 exact pinned complete 62-operation schema, actual SHA-256",
+      "schemaBlob": "174369efb65a1a9f9f7856ca37ed7d25c44272aa"
+    }
+  ],
+  "totalPassed": 170,
+  "totalFailed": 0
+}

@@ -46,6 +46,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0040 | [P0 storage guards 20/20; SQLite regression 26/26](2026-12-10-A6-P0-storage-guards.md) | [JSON](2026-12-10-EV-0040-storage-guards-results.json) |
 | EV-0041 | [P0 response integration 29/29; 77/77 regressions](2026-12-10-A6-P0-response-integration.md) | [JSON](2026-12-10-EV-0041-response-integration-results.json) |
 | EV-0042 | [P0 private file custody 22/22](2026-12-10-A6-P0-file-custody.md) | [JSON](2026-12-10-EV-0042-file-custody-results.json) |
+| EV-0043 | [P0 private backup 22/22; 148/148 regressions](2026-12-10-A6-P0-private-backup.md) | [JSON](2026-12-10-EV-0043-private-backup-results.json) |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

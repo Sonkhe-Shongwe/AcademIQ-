@@ -165,3 +165,7 @@ Closed success DTO, post-write scoped version validation, rollback on invalid re
 ## 2026-12-10 | EV-0042 P0 private file custody
 
 Private bounded staging and manifest, scoped durable intent, no-overwrite content-addressed promotion, restart reconciliation, UNKNOWN and orphan retention. 22/22 new assertions; 148 cumulative source assertions, earlier suites not rerun. No full acceptance credit. [Evidence](docs/evidence/2026-12-10-A6-P0-file-custody.md).
+
+## 2026-12-10 | EV-0043 P0 verified private backup
+
+Synchronous SQLite snapshot lease, exact custody inventory and independently verified private backup manifest/completion marker; pending staged bytes retained, unknown/incomplete rejected. 22/22 new and 148/148 regression assertions, 170 distinct verified source assertions. No full acceptance credit. [Evidence](docs/evidence/2026-12-10-A6-P0-private-backup.md).

@@ -63,6 +63,10 @@ function openStore(file){
     const out=callback(tx);if(out&&typeof out.then==='function')fail('ASYNC_TRANSACTION');if(changed&&(!receipt||eventCommand!==receipt))fail('MISSING_ATOMIC_RECEIPT_EVENT');db.exec('COMMIT');started=false;return out;
    }catch(e){if(started)db.exec('ROLLBACK');throw e;}finally{live=false;busy=false;}
   },
+  // Trusted synchronous snapshot lease. Caller serializes all custody writers.
+  withSnapshot(w,dest,callback){available();if(!id(w)||!workspace(w)||typeof callback!=='function')fail('INVALID_SCOPE');assertPrivateDatabase(dest);if(fs.existsSync(dest))fail('SNAPSHOT_EXISTS');
+   busy=true;try{if(db.prepare('PRAGMA page_count').get().page_count*db.prepare('PRAGMA page_size').get().page_size>32*1024*1024)fail('SNAPSHOT_LIMIT');db.prepare('VACUUM INTO ?').run(dest);fs.chmodSync(dest,0o600);const fd=fs.openSync(dest,'r');try{fs.fsyncSync(fd);}finally{fs.closeSync(fd);}const out=callback();if(out&&typeof out.then==='function')fail('ASYNC_SNAPSHOT');return out;}finally{busy=false;}
+  },
   close(){available();db.close();closed=true;}
  });
 }

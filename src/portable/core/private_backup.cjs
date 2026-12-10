@@ -1,0 +1,53 @@
+"use strict";
+// P0 private directory bundle; trusted core, serialized custody writers only.
+const fs=require('node:fs'),path=require('node:path');
+const {createHash}=require('node:crypto'),{DatabaseSync}=require('node:sqlite');
+const {migrations}=require('./sqlite_store.cjs'),{assertSchema}=require('./storage_guards.cjs');
+const {MAX,fileIO:{privateDir,syncDir,writeNew,read}}=require('./file_custody.cjs');
+const DB_MAX=32*1024*1024,TOTAL=64*1024*1024,MANIFEST=512*1024;
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const id=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(s);
+const digest=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
+const fail=s=>{throw Error(s);};
+const json=o=>Buffer.from(JSON.stringify(o));
+function root(p){if(typeof p!=='string'||!path.isAbsolute(p)||p!==path.resolve(p)||typeof process.getuid!=='function')fail('PRIVATE_CUSTODY_UNVERIFIED');privateDir(p);}
+function names(p){const a=fs.readdirSync(p).sort();if(a.length>3004)fail('BACKUP_LIMIT');return a;}
+function exact(actual,expected){if(JSON.stringify(actual)!==JSON.stringify([...expected].sort()))fail('BACKUP_INVENTORY');}
+function snapshot(file,w){const db=new DatabaseSync(file,{readOnly:true});try{
+ const v=db.prepare('PRAGMA user_version').get().user_version;if(v!==migrations.length)fail('BACKUP_SCHEMA');assertSchema(db,migrations,v);
+ if(db.prepare('PRAGMA integrity_check').all().some(r=>r.integrity_check!=='ok')||db.prepare('PRAGMA foreign_key_check').all().length)fail('DATABASE_INTEGRITY');
+ const ledger=db.prepare('SELECT version,checksum FROM schema_migration ORDER BY version').all();if(ledger.length!==v||ledger.some((r,i)=>r.version!==i+1||r.checksum!==hash(migrations[i])))fail('MIGRATION_LEDGER');
+ const ws=db.prepare('SELECT id FROM workspace LIMIT 2').all();if(ws.length!==1||ws[0].id!==w)fail('BACKUP_SCOPE');
+ const rows=db.prepare('SELECT * FROM custody_operation ORDER BY id LIMIT 1001').all();if(rows.length>1000)fail('BACKUP_LIMIT');return {version:v,rows};
+ }finally{db.close();}}
+function manifest(b,r,w){if(!id(r.id)||r.workspace_id!==w||r.kind!=='FILE_PROMOTION'||r.private_manifest_key!==r.id||!digest(r.manifest_digest)||hash(b)!==r.manifest_digest)fail('BACKUP_CUSTODY');
+ const m=JSON.parse(b);if(m.version!==1||m.workspaceId!==w||m.operationId!==r.id||!digest(m.sha256)||!Number.isSafeInteger(m.byteLength)||m.byteLength<1||m.byteLength>MAX||!json({version:1,workspaceId:w,operationId:r.id,sha256:m.sha256,byteLength:m.byteLength}).equals(b))fail('BACKUP_CUSTODY');return m;}
+function inventory(dir,w,source){
+ const db=read(path.join(dir,'snapshot.sqlite'),DB_MAX),{version,rows}=snapshot(path.join(dir,'snapshot.sqlite'),w),entries=[],seen=new Set();let total=db.length;
+ function add(name,b){if(seen.has(name))return;total+=b.length;if(total>TOTAL)fail('BACKUP_LIMIT');seen.add(name);if(source)writeNew(path.join(dir,name),b);entries.push({name,sha256:hash(b),byteLength:b.length});}
+ function get(name,folder,original,max){return read(source?path.join(source,folder,original):path.join(dir,name),max);}
+ const expected={manifests:[],stages:[],blobs:new Set()};
+ for(const r of rows){if(!['PREPARED','RECONCILED'].includes(r.state)||r.attempt!==(r.state==='PREPARED'?0:1))fail('UNRESOLVED_CUSTODY');
+  const mn='m-'+r.id+'.json',mf=r.id+'.json',b=get(mn,'manifests',mf,1024),m=manifest(b,r,w);expected.manifests.push(mf);add(mn,b);
+  const staged=r.state==='PREPARED',original=staged?r.id+'.stage':m.sha256+'.blob',name=staged?'s-'+original:'b-'+original;
+  if(staged)expected.stages.push(original);else expected.blobs.add(original);
+  if(!seen.has(name)){const file=get(name,staged?'stages':'blobs',original,MAX);if(file.length!==m.byteLength||hash(file)!==m.sha256)fail('BACKUP_FILE_INTEGRITY');add(name,file);}
+  else {const prior=entries.find(x=>x.name===name);if(prior.byteLength!==m.byteLength||prior.sha256!==m.sha256)fail('BACKUP_FILE_INTEGRITY');}
+ }
+ if(source){exact(names(path.join(source,'manifests')),expected.manifests);exact(names(path.join(source,'stages')),expected.stages);exact(names(path.join(source,'blobs')),expected.blobs);}
+ entries.sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0);
+ return {version:1,workspaceId:w,schemaVersion:version,database:{name:'snapshot.sqlite',sha256:hash(db),byteLength:db.length},files:entries};
+}
+function validateBackup(dir,w){root(dir);if(!id(w))fail('BACKUP_SCOPE');const listed=names(dir);if(!listed.includes('complete.json')||!listed.includes('manifest.json'))fail('INCOMPLETE_BACKUP');
+ if(listed.some(n=>!(/^(snapshot\.sqlite|manifest\.json|complete\.json|m-[A-Za-z0-9_-]+\.json|s-[A-Za-z0-9_-]+\.stage|b-[a-f0-9]{64}\.blob)$/.test(n))))fail('BACKUP_INVENTORY');
+ const b=read(path.join(dir,'manifest.json'),MANIFEST),marker=read(path.join(dir,'complete.json'),1024);if(!marker.equals(json({version:1,manifestSha256:hash(b)})))fail('BACKUP_MARKER');
+ const actual=inventory(dir,w,null);if(!b.equals(json(actual)))fail('BACKUP_MANIFEST');exact(listed,['snapshot.sqlite','manifest.json','complete.json',...actual.files.map(x=>x.name)]);return Object.freeze({state:'VERIFIED',schemaVersion:actual.schemaVersion,files:actual.files.length,manifestSha256:hash(b)});
+}
+function createBackup(store,custodyRoot,backupRoot,w,k){root(custodyRoot);root(backupRoot);if(!id(w)||!id(k)||custodyRoot===backupRoot||custodyRoot.startsWith(backupRoot+path.sep)||backupRoot.startsWith(custodyRoot+path.sep))fail('BACKUP_SCOPE');
+ const source=path.join(custodyRoot,w);for(const p of [source,...['manifests','stages','blobs'].map(n=>path.join(source,n))])privateDir(p);
+ const dir=path.join(backupRoot,'backup-'+k);fs.mkdirSync(dir,{mode:0o700});syncDir(backupRoot);
+ return store.withSnapshot(w,path.join(dir,'snapshot.sqlite'),()=>{syncDir(dir);const m=inventory(dir,w,source),b=json(m);if(b.length>MANIFEST)fail('BACKUP_LIMIT');writeNew(path.join(dir,'manifest.json'),b);
+  const verified=inventory(dir,w,null);if(!b.equals(json(verified)))fail('BACKUP_MANIFEST');exact(names(dir),['snapshot.sqlite','manifest.json',...m.files.map(x=>x.name)]);
+  writeNew(path.join(dir,'complete.json'),json({version:1,manifestSha256:hash(b)}));return validateBackup(dir,w);});
+}
+module.exports={createBackup,validateBackup};

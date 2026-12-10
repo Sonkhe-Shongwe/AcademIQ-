@@ -753,6 +753,15 @@
       "scope": "Private staged bytes and manifest, scoped custody intent, no-overwrite promotion, interruption reconciliation and orphan reporting; no full case closure",
       "passed": 22,
       "failed": 0
+    },
+    {
+      "ref": "docs/evidence/2026-12-10-A6-P0-private-backup.md",
+      "caseIds": [
+        "TG05-E03"
+      ],
+      "scope": "Verified snapshot/manifest/file inventory and completion marker interruption; restore switch and target tests outstanding",
+      "passed": 22,
+      "failed": 0
     }
   ],
   "ownerDisposition": {
