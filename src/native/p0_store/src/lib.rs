@@ -1,5 +1,5 @@
-//! Trusted-core schema foundation only. Never expose Connection or SQL to renderer.
-//! File opening/ACL, v1 backup/upgrade, domain command integration follow separately.
+//! Trusted-core P0 foundation. Never expose Connection or SQL to renderer.
+//! Native private path guard remains separate from SQLite opening and restore.
 use rusqlite::{Connection, TransactionBehavior, params};
 use sha2::{Digest, Sha256};
 
@@ -168,3 +168,7 @@ pub mod transaction;
 
 // Synthetic v1 migration with verified pre-upgrade snapshot.
 pub mod upgrade;
+
+// Windows-only trusted synthetic storage path/ACL boundary.
+#[cfg(windows)]
+pub mod private_path;

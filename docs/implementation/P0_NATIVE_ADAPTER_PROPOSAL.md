@@ -19,4 +19,4 @@ References: [portable core](../../src/portable/README.md), [physical/recovery de
 
 EV-0059: [native store](../../src/native/p0_store/README.md) prepared, original migration text/hash preserved; 13 SQL-level projection checks and 5 preparation utility checks. Ten Rust tests unexecuted; actual new lock/audit and compile pending.
 
-EV-0063/0065: native store 28/28, mocked frontend 6/6, integrated desktop 2/2 verified. Abrupt-exit suite prepared; native private custody, restore activation, workers and integrated resource acceptance outstanding. [Current target handoff](P0_TARGET_VERIFICATION_HANDOFF.md) owns execution; do not rerun completed integration routinely.
+EV-0063/0065: native store 28/28, mocked frontend 6/6, integrated desktop 2/2 verified. EV-0067: native store 30/30 including both abrupt exits; ten new Windows private-path tests prepared. Native actual file custody/promotion, restore activation, workers and integrated resource acceptance outstanding. [Current target handoff](P0_TARGET_VERIFICATION_HANDOFF.md) owns execution; do not rerun completed integration routinely.

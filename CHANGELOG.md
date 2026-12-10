@@ -185,3 +185,7 @@ Owner granted isolated native Tauri feasibility and verified R0 project-scoped d
 ## 2026-12-10 | EV-0066 documentation audit
 
 Consolidated current scorecard, native P0 execution and gate residuals; removed stale active preflight/approval instructions and optimized context routing. Historical evidence and adopted requirements unchanged. No runtime rerun or new acceptance. Next: prepared 30-test native abrupt-exit suite.
+
+## 2026-12-10 | EV-0067 native abrupt recovery and private path
+
+Owner-uploaded Windows log independently inspected: 30/30 tests, both abrupt exit markers, 3.82s compile and 1.30s tests. Ten Windows-only private-path/ACL tests and guarded runner transition prepared; no new dependencies, production file opening or formal acceptance. Target execution pending.

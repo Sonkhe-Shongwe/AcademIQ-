@@ -864,6 +864,16 @@
       "path": "docs/evidence/2026-12-10-EV-0066-documentation-audit.md",
       "purpose": "EV-0066 current documentation cleanup, directive alignment and continuity optimization",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0067-abrupt-pass-private-path.md",
+      "purpose": "EV-0067 independently inspected Windows recovery test evidence and prepared private path/ACL slice",
+      "status": "verified"
+    },
+    {
+      "path": "src/native/p0_store/src/private_path.rs",
+      "purpose": "Native Windows trusted synthetic private directory/database family guard and ten tests; Windows execution pending",
+      "status": "proposed"
     }
   ],
   "verification": {
@@ -872,7 +882,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0066 documentation-only audit; unchanged engineering evidence: A4 120/120 source, owner-reported 44/44 browser (EV-0026/27); A5 70/70 structural; A2/A5 194/194 partial feasibility; P0 portable 206/206 (EV-0045); Windows store 28/28 and mocked frontend 6/6 (EV-0063); integrated desktop 2/2, 3 PASS commands, both exit 0, integrity/FK and 252/252 selected dependency identities (EV-0065). Two abrupt-exit tests prepared/unexecuted; native validator at current local HEAD, custody, full acceptance and target gates pending. See scorecard and evidence register for historical results. No new source, test or acceptance credit.",
+    "evidenceSummary": "EV-0067: Windows store 30/30 (+2; +7.14%), both abrupt child exits verified, 3.82s compile/1.30s tests; ten private-path/ACL tests prepared, unexecuted. Prior: A4 120/120 source, owner-reported 44/44 browser (EV-0026/27); A5 70/70 structural; A2/A5 194/194 partial feasibility; P0 portable 206/206 (EV-0045); mocked native frontend 6/6 (EV-0063); integrated desktop 2/2, 3 PASS commands, both exit 0, integrity/FK, 252/252 selected dependency identities (EV-0065). Current local validator/custody, full acceptance and target gates pending. No full acceptance credit. See scorecard and evidence register.",
     "unexecutedChecks": [
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
@@ -948,7 +958,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "4165b018f0e8f6c3bfc4f0bb47815a0fd71987b0",
+      "remoteHeadSha": "a18d6948426b1342cada8ed60f41ee662baac738",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -957,7 +967,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "P0 ADR-026: run prepared native Windows abrupt-exit suite per docs/implementation/P0_TARGET_VERIFICATION_HANDOFF.md. EV-0065 verified integrated 2/2, native store prior 28/28; two new child-exit cases unexecuted. Guarded sync, native validator, test_store.py; upload newest numbered log, expect 30/30 and both markers. Preserve permanent workspace, reviewed locks/cache and both executables; no downloads or integrated rebuild. Then native private custody and restore activation, bounded workers, integrated resources and applicable full acceptance. EV-0066 docs-only; no scope change, power-loss claim, P1 or A7.",
+  "nextAuthorizedAction": "P0 ADR-026: execute prepared 40-test native Windows store/private-path suite per docs/implementation/P0_TARGET_VERIFICATION_HANDOFF.md. EV-0067 verified 30/30 and both abrupt exits; ten new tests unexecuted. Guarded sync, native validator, updated test_store.py; upload newest numbered log including failure if any. Preserve permanent workspace, locks/cache and both executables; no new downloads, integrated rebuild or OS settings changes. Then actual SQLite file custody/promotion, backup/restore activation, bounded workers, integrated resources and applicable acceptance. No power-loss, full custody, P1 or A7 claim.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1198,6 +1208,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0066-documentation-audit.md",
       "role": "EV-0066 documentation-only audit; prior source evidence and next runtime action unchanged"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0067-abrupt-pass-private-path.md",
+      "role": "EV-0067 native 30/30, pre/post commit abrupt exits verified; ten new private-path tests unexecuted"
     }
   ],
   "existingGovernance": {
@@ -1228,6 +1242,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "d1b38dcff3160daf7a5c0ab95e69b926f6e0490e231b3662259f3fa4f5645231"
+    "canonicalSha256": "44ff4823348100d6e14eacf49a63e9ef7076d43c365e90e9afdade0ae705b654"
   }
 }

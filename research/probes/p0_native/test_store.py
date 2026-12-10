@@ -37,31 +37,34 @@ def main():
     if subprocess.check_output(['git', 'status', '--porcelain'], cwd=repo).strip():
         raise ValueError('Primary clone not clean')
     # Stage only the known transition from the previous tested source.
-    names = ('Cargo.toml', 'src/lib.rs', 'src/transaction.rs', 'src/upgrade.rs', 'migrations/001.sql', 'migrations/002.sql')
+    names = ('Cargo.toml', 'src/lib.rs', 'src/transaction.rs', 'src/upgrade.rs', 'src/private_path.rs', 'migrations/001.sql', 'migrations/002.sql')
     canonical = {name: subprocess.check_output(['git', 'show', 'HEAD:src/native/p0_store/' + name], cwd=repo) for name in names}
-    previous = subprocess.check_output(['git', 'cat-file', 'blob', 'e2618b8b00b3ef8511ae26b55d030ab9b29869a2'], cwd=repo)
+    previous_lib = subprocess.check_output(['git', 'cat-file', 'blob', '2669698bd27bfc3903ce2631ca1b91a9afa98ce8'], cwd=repo)
     for name, data in canonical.items():
         target = store / name
         if target.exists():
             prior = target.read_bytes()
-            if prior != data and not (name == 'src/transaction.rs' and prior == previous):
+            if prior != data and not (name == 'src/lib.rs' and prior == previous_lib):
                 raise ValueError('Staged source differs: ' + name)
-        else:
+        elif name != 'src/private_path.rs':
             raise ValueError('Staged source missing: ' + name)
-    for directory, allowed in (('src', {'lib.rs', 'transaction.rs', 'upgrade.rs'}), ('migrations', {'001.sql', '002.sql'})):
+    for directory, allowed in (('src', {'lib.rs', 'transaction.rs', 'upgrade.rs', 'private_path.rs'}), ('migrations', {'001.sql', '002.sql'})):
         if not {p.relative_to(store / directory).as_posix() for p in (store / directory).rglob('*') if p.is_file()} <= allowed:
             raise ValueError('Unexpected source inventory before staging')
-    for name in ('src/transaction.rs',):
+    for name in ('src/lib.rs', 'src/private_path.rs'):
         target = store / name
         if not target.exists() or target.read_bytes() != canonical[name]:
             stage = target.with_name(target.name + '.next')
             with stage.open('xb') as f:
                 f.write(canonical[name])
-            stage.replace(target)
+            if name == 'src/private_path.rs':
+                stage.rename(target)  # Windows refuses an existing destination
+            else:
+                stage.replace(target)
     for name, data in canonical.items():
         if (store / name).read_bytes() != data:
             raise ValueError('Staged source verification failed: ' + name)
-    for directory, names in (('src', {'lib.rs', 'transaction.rs', 'upgrade.rs'}), ('migrations', {'001.sql', '002.sql'})):
+    for directory, names in (('src', {'lib.rs', 'transaction.rs', 'upgrade.rs', 'private_path.rs'}), ('migrations', {'001.sql', '002.sql'})):
         if {p.relative_to(store / directory).as_posix() for p in (store / directory).rglob('*') if p.is_file()} != names:
             raise ValueError('Unexpected source inventory')
     with zipfile.ZipFile(review) as z:
@@ -104,12 +107,15 @@ def main():
         raise ValueError('Integrated artifact changed during test')
     result = log.read_text(encoding='utf-8')
     print('Test log:', log)
-    if code != 0 or not re.search(r'test result: ok\. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out', result):
+    if code != 0 or not re.search(r'test result: ok\. 40 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out', result):
         raise SystemExit('Native store tests incomplete or failed; preserve log')
     for marker in ('ABRUPT_EXIT_VERIFIED point=4 child_code=73 prior=(1, 0, 0)', 'ABRUPT_EXIT_VERIFIED point=5 child_code=74 prior=(2, 1, 1)'):
         if marker not in result:
             raise SystemExit('Missing abrupt exit evidence; preserve log')
-    print('NATIVE_STORE_TESTS_PASSED 30/30')
+    for marker in ('PRIVATE_FAMILY_VERIFIED', 'PRIVATE_REPARSE_REJECTED', 'PRIVATE_BROAD_ACL_REJECTED'):
+        if marker not in result:
+            raise SystemExit('Missing private path evidence; preserve log')
+    print('NATIVE_STORE_TESTS_PASSED 40/40')
 
 
 if __name__ == '__main__':
