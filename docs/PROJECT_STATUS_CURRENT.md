@@ -63,3 +63,5 @@ Active preview: [design/prototype-next](../design/prototype-next/README.md). Ori
 **EV-0031:** [A2/A5 grant and portable evidence](evidence/2026-12-10-A2-A5-portable-probes.md). ADR-022 adopted, initial AI disabled, 22/22 reduced portable assertions passed (13 SQLite, 6 capacity, 3 PDF). Partial evidence only; 0/8 gates closed, full experiment groups unaccepted, product/foundation unchanged. R0.
 
 **EV-0032:** [Full catalog and isolated recovery](evidence/2026-12-10-A2-A5-full-catalog-recovery.md). 63/63 isolated assertions, all 40 tables / 67 FK definitions matched, selected integrity and abrupt exit plus DB/blob restore checks. Cumulative 85 assertion instances across EV-0031/0032. Partial TG05 only; 0/8 gates, product/foundation unchanged. Next TG04 constraint validator. R0.
+
+**EV-0033:** [Scheduling validator feasibility](evidence/2026-12-10-A2-A5-schedule-validation.md). 47/47 isolated assertions; 132 cumulative across EV-0031..0033. Partial TG04 evidence only; 0/8 gates closed; product/foundation unchanged. Next TG03 gold corpus. R0.

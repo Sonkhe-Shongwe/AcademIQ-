@@ -1,0 +1,452 @@
+{
+  "environment": "Connector ECMAScript isolate; source executed via new Function; Node reproduction command not executed in this batch",
+  "sourceSha256": "698887b6f7bd3394922291b9590d7c372821cec347e8f5105489d79da8d85be8",
+  "results": [
+    {
+      "name": "1 modules demand 90",
+      "passed": true,
+      "detail": {
+        "allocated": 90,
+        "shortfall": 0,
+        "status": "FEASIBLE",
+        "validatorErrors": []
+      }
+    },
+    {
+      "name": "1 modules demand 120",
+      "passed": true,
+      "detail": {
+        "allocated": 90,
+        "shortfall": 30,
+        "status": "PARTIAL",
+        "validatorErrors": []
+      }
+    },
+    {
+      "name": "5 modules demand 90",
+      "passed": true,
+      "detail": {
+        "allocated": 90,
+        "shortfall": 0,
+        "status": "FEASIBLE",
+        "validatorErrors": []
+      }
+    },
+    {
+      "name": "5 modules demand 120",
+      "passed": true,
+      "detail": {
+        "allocated": 90,
+        "shortfall": 30,
+        "status": "PARTIAL",
+        "validatorErrors": []
+      }
+    },
+    {
+      "name": "10 modules demand 90",
+      "passed": true,
+      "detail": {
+        "allocated": 90,
+        "shortfall": 0,
+        "status": "FEASIBLE",
+        "validatorErrors": []
+      }
+    },
+    {
+      "name": "10 modules demand 120",
+      "passed": true,
+      "detail": {
+        "allocated": 90,
+        "shortfall": 30,
+        "status": "PARTIAL",
+        "validatorErrors": []
+      }
+    },
+    {
+      "name": "contiguous and split placement",
+      "passed": true,
+      "detail": {
+        "allocated": 90,
+        "shortfall": 0,
+        "status": "FEASIBLE",
+        "validatorErrors": []
+      }
+    },
+    {
+      "name": "non-splittable uses one uninterrupted block",
+      "passed": true
+    },
+    {
+      "name": "contiguous task larger than any slot",
+      "passed": true,
+      "detail": {
+        "allocated": 0,
+        "shortfall": 75,
+        "status": "PARTIAL",
+        "validatorErrors": []
+      }
+    },
+    {
+      "name": "dependency before higher-priority successor",
+      "passed": true,
+      "detail": {
+        "allocated": 60,
+        "shortfall": 0,
+        "status": "FEASIBLE",
+        "validatorErrors": []
+      }
+    },
+    {
+      "name": "dependency exact temporal order",
+      "passed": true
+    },
+    {
+      "name": "partial predecessor blocks successor",
+      "passed": true,
+      "detail": {
+        "allocated": 90,
+        "shortfall": 20,
+        "status": "PARTIAL",
+        "validatorErrors": []
+      }
+    },
+    {
+      "name": "resolved deadline limits allocation",
+      "passed": true,
+      "detail": {
+        "allocated": 30,
+        "shortfall": 15,
+        "status": "PARTIAL",
+        "validatorErrors": []
+      }
+    },
+    {
+      "name": "date-only explicit personal cutoff",
+      "passed": true,
+      "detail": {
+        "allocated": 45,
+        "shortfall": 0,
+        "status": "FEASIBLE",
+        "validatorErrors": []
+      }
+    },
+    {
+      "name": "buffer and completed blocks preserve capacity",
+      "passed": true,
+      "detail": {
+        "allocated": 60,
+        "shortfall": 40,
+        "status": "PARTIAL",
+        "validatorErrors": []
+      }
+    },
+    {
+      "name": "priority order under scarce capacity",
+      "passed": true,
+      "detail": {
+        "allocated": 90,
+        "shortfall": 90,
+        "status": "PARTIAL",
+        "validatorErrors": []
+      }
+    },
+    {
+      "name": "high priority allocated before low",
+      "passed": true
+    },
+    {
+      "name": "bounded task budget returns UNKNOWN",
+      "passed": true,
+      "detail": {
+        "allocated": 30,
+        "shortfall": 30,
+        "status": "UNKNOWN",
+        "validatorErrors": []
+      }
+    },
+    {
+      "name": "cancellation yields no new work",
+      "passed": true,
+      "detail": {
+        "allocated": 0,
+        "shortfall": 30,
+        "status": "CANCELLED",
+        "validatorErrors": []
+      }
+    },
+    {
+      "name": "cycle rejected",
+      "passed": true
+    },
+    {
+      "name": "missing predecessor rejected",
+      "passed": true
+    },
+    {
+      "name": "unresolved zone rejected",
+      "passed": true
+    },
+    {
+      "name": "date-only without reviewed cutoff rejected",
+      "passed": true
+    },
+    {
+      "name": "unknown availability rejected",
+      "passed": true
+    },
+    {
+      "name": "touching half-open intervals valid",
+      "passed": true
+    },
+    {
+      "name": "validator rejects overlapping intervals",
+      "passed": true,
+      "detail": [
+        "overlap",
+        "dependency"
+      ]
+    },
+    {
+      "name": "validator rejects lock collision",
+      "passed": true,
+      "detail": [
+        "protected collision"
+      ]
+    },
+    {
+      "name": "validator rejects changed protected record",
+      "passed": true,
+      "detail": [
+        "protected mutation"
+      ]
+    },
+    {
+      "name": "validator rejects official deadline mutation",
+      "passed": true,
+      "detail": [
+        "official mutation"
+      ]
+    },
+    {
+      "name": "validator rejects zero-duration interval",
+      "passed": true,
+      "detail": [
+        "invalid interval",
+        "accounting",
+        "dependency"
+      ]
+    },
+    {
+      "name": "validator rejects invented task",
+      "passed": true,
+      "detail": [
+        "unknown task",
+        "accounting",
+        "dependency"
+      ]
+    },
+    {
+      "name": "validator rejects fabricated allocation totals",
+      "passed": true,
+      "detail": [
+        "accounting",
+        "missing reason",
+        "false feasible"
+      ]
+    },
+    {
+      "name": "validator rejects successor before predecessor",
+      "passed": true,
+      "detail": [
+        "dependency"
+      ]
+    },
+    {
+      "name": "validator rejects deadline breach",
+      "passed": true,
+      "detail": [
+        "cutoff"
+      ]
+    },
+    {
+      "name": "validator rejects unavailable time",
+      "passed": true,
+      "detail": [
+        "unavailable"
+      ]
+    },
+    {
+      "name": "validator rejects split of indivisible task",
+      "passed": true,
+      "detail": [
+        "contiguous"
+      ]
+    },
+    {
+      "name": "validator rejects false feasible status",
+      "passed": true,
+      "detail": [
+        "false feasible"
+      ]
+    },
+    {
+      "name": "validator rejects missing shortfall explanation",
+      "passed": true,
+      "detail": [
+        "missing reason"
+      ]
+    },
+    {
+      "name": "preview leaves confirmed store unchanged",
+      "passed": true
+    },
+    {
+      "name": "cancel leaves confirmed store unchanged",
+      "passed": true
+    },
+    {
+      "name": "accept valid replacement after missed session",
+      "passed": true
+    },
+    {
+      "name": "accept preserves official and protected facts",
+      "passed": true
+    },
+    {
+      "name": "same key replay adds no sessions",
+      "passed": true
+    },
+    {
+      "name": "stale preview cannot overwrite plan",
+      "passed": true
+    },
+    {
+      "name": "same key changed payload rejected",
+      "passed": true
+    },
+    {
+      "name": "cancelled candidate cannot commit",
+      "passed": true
+    },
+    {
+      "name": "changed availability exposes reduced capacity",
+      "passed": true
+    }
+  ],
+  "observations": [
+    {
+      "name": "1 modules demand 90",
+      "status": "FEASIBLE",
+      "allocated": 90,
+      "shortfall": 0,
+      "validatorErrors": []
+    },
+    {
+      "name": "1 modules demand 120",
+      "status": "PARTIAL",
+      "allocated": 90,
+      "shortfall": 30,
+      "validatorErrors": []
+    },
+    {
+      "name": "5 modules demand 90",
+      "status": "FEASIBLE",
+      "allocated": 90,
+      "shortfall": 0,
+      "validatorErrors": []
+    },
+    {
+      "name": "5 modules demand 120",
+      "status": "PARTIAL",
+      "allocated": 90,
+      "shortfall": 30,
+      "validatorErrors": []
+    },
+    {
+      "name": "10 modules demand 90",
+      "status": "FEASIBLE",
+      "allocated": 90,
+      "shortfall": 0,
+      "validatorErrors": []
+    },
+    {
+      "name": "10 modules demand 120",
+      "status": "PARTIAL",
+      "allocated": 90,
+      "shortfall": 30,
+      "validatorErrors": []
+    },
+    {
+      "name": "contiguous and split placement",
+      "status": "FEASIBLE",
+      "allocated": 90,
+      "shortfall": 0,
+      "validatorErrors": []
+    },
+    {
+      "name": "contiguous task larger than any slot",
+      "status": "PARTIAL",
+      "allocated": 0,
+      "shortfall": 75,
+      "validatorErrors": []
+    },
+    {
+      "name": "dependency before higher-priority successor",
+      "status": "FEASIBLE",
+      "allocated": 60,
+      "shortfall": 0,
+      "validatorErrors": []
+    },
+    {
+      "name": "partial predecessor blocks successor",
+      "status": "PARTIAL",
+      "allocated": 90,
+      "shortfall": 20,
+      "validatorErrors": []
+    },
+    {
+      "name": "resolved deadline limits allocation",
+      "status": "PARTIAL",
+      "allocated": 30,
+      "shortfall": 15,
+      "validatorErrors": []
+    },
+    {
+      "name": "date-only explicit personal cutoff",
+      "status": "FEASIBLE",
+      "allocated": 45,
+      "shortfall": 0,
+      "validatorErrors": []
+    },
+    {
+      "name": "buffer and completed blocks preserve capacity",
+      "status": "PARTIAL",
+      "allocated": 60,
+      "shortfall": 40,
+      "validatorErrors": []
+    },
+    {
+      "name": "priority order under scarce capacity",
+      "status": "PARTIAL",
+      "allocated": 90,
+      "shortfall": 90,
+      "validatorErrors": []
+    },
+    {
+      "name": "bounded task budget returns UNKNOWN",
+      "status": "UNKNOWN",
+      "allocated": 30,
+      "shortfall": 30,
+      "validatorErrors": []
+    },
+    {
+      "name": "cancellation yields no new work",
+      "status": "CANCELLED",
+      "allocated": 0,
+      "shortfall": 30,
+      "validatorErrors": []
+    }
+  ],
+  "passed": 47,
+  "failed": 0
+}

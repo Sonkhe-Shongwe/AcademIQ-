@@ -659,6 +659,18 @@
       "scope": "Full catalog materialized and FK metadata matched; selected DML and isolated subprocess/blob/backup cases, not full target or recovery gate",
       "passed": 63,
       "failed": 0
+    },
+    {
+      "ref": "docs/evidence/2026-12-10-A2-A5-schedule-validation.md",
+      "caseIds": [
+        "TG04-E01",
+        "TG04-E02",
+        "TG04-E04",
+        "TG04-E05"
+      ],
+      "scope": "Isolated integer-minute scheduler and separately written candidate validator; task-iteration limit and in-memory apply model, no target runtime or full case completion",
+      "passed": 47,
+      "failed": 0
     }
   ],
   "ownerDisposition": {

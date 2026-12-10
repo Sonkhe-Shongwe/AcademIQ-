@@ -41,3 +41,5 @@ Pin source, toolchain, dependency versions, installer hashes, notices/rights and
 ## Owner disposition and execution update
 
 ADR-022 adopted; ADR-023 grants bounded isolated A2/A5 probes, initial optional AI disabled. EV-0031 records 22/22 partial portable results. No gate/production acceptance; evidence route now active. Earlier authorization requests above historical.
+
+EV-0033: isolated TG04 candidate/validator 47/47 assertions; fixed minute horizon and in-memory apply only. Full time-zone, solver comparison, target runtime and persistence evidence outstanding. Next TG03 frozen gold corpus.

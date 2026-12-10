@@ -123,3 +123,7 @@ Owner granted bounded synthetic experiments; ADR-022 adopted; optional AI initia
 ## 2026-12-10 | Full-catalog storage feasibility
 
 Materialized all 40 proposed tables, matched 67 FK definitions and ran selected integrity, abrupt process exit and DB/blob backup checks (63/63). No production migration or full gate closure. EV-0032.
+
+## 2026-12-10 | Scheduling validator feasibility
+
+Isolated bounded allocator, separately written interval/accounting validator and in-memory preview/apply model. 47/47 assertions passed. No full gate closure or production implementation. EV-0033.

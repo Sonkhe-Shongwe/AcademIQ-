@@ -158,3 +158,7 @@
 - [EV-0032 full catalog and isolated recovery evidence](evidence/2026-12-10-A2-A5-full-catalog-recovery.md)
 - [EV-0032 results](evidence/2026-12-10-EV-0032-probe-results.json)
 - [EV-0032 probe source](../research/probes/ev0032_full_catalog_probe.py)
+
+- [EV-0033 scheduling validation](evidence/2026-12-10-A2-A5-schedule-validation.md)
+- [EV-0033 actual results](evidence/2026-12-10-EV-0033-probe-results.json)
+- [EV-0033 exact probe source](../research/probes/ev0033_schedule_probe.cjs)
