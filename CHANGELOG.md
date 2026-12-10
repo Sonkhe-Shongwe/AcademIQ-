@@ -379,3 +379,7 @@ Recovered staged exact source; verified 30/30 module, 33/33 M01 and 26/26 P0. P1
 ## 2026-12-10 | EV-0114 partial P1-M03
 
 Logical sources and scoped module navigation verified 17/17, 89/89 regression. M03 partial, import revision/fact isolation outstanding. P1 2/5 (40%), formal 3/33 unchanged, R0.
+
+## 2026-12-10 | EV-0115 P1-M03 scoped revision completion
+
+Trusted scoped registration after actual private custody, duplicate revision identity, shared blob and distinct synthetic module candidate isolation verified 19/19; 106/106 regression. P1 3/5 (60%), +20 pp; formal 3/33 unchanged. P5 renderer import/extraction and broader recovery retained; M04 next, R0.
