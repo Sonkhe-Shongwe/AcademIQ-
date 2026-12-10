@@ -623,6 +623,11 @@
       "path": "docs/implementation/P0_TARGET_VERIFICATION_HANDOFF.md",
       "purpose": "Consolidated P0 target inventory and authority handoff",
       "status": "drafted"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0046-owner-windows-preflight.md",
+      "purpose": "Sanitized owner-reported partial target preflight and closure priority",
+      "status": "drafted"
     }
   ],
   "verification": {
@@ -631,7 +636,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "Current: A4 adopted 120/120 source and owner-reported 44/44 browser (EV-0026/27); A5 adopted 4/4 drafts, 70/70 structural checks (EV-0027..30,37); 194/194 isolated feasibility assertions (EV-0031..36); P0 source 51/51, identical published rerun (EV-0037). EV-0038 documentation audit reconciles authority, navigation and evidence; no additional source or acceptance credit. Native validator execution pending; connector equivalent checks only. Historical detail in docs/evidence/README.md and preserved receipts. EV-0039: 26/26 new portable SQLite assertions, 51/51 original boundary regression after harness correction; 77/77 source assertion instances, full acceptance unchanged. EV-0040: 20/20 new portable storage guards; 26/26 SQLite regression. 97 distinct verified P0 source assertions; full gates unchanged. EV-0041: 29/29 new response integration, 77/77 regressions; 126 distinct verified P0 source assertions; full gates unchanged. EV-0042: 22/22 new private file custody assertions; 148 cumulative verified P0 source assertions, prior suites not rerun; full gates unchanged. EV-0043: 22/22 new private backup assertions and 148/148 regressions; 170 distinct verified P0 source assertions; full gates unchanged. EV-0044: 21/21 new restore staging/selection and 170/170 regressions; 191 distinct verified P0 source assertions; full gates unchanged. EV-0045: 15/15 new startup/readiness and 191/191 regressions; 206 distinct verified P0 source assertions; full gates unchanged; target handoff prepared.",
+    "evidenceSummary": "Current: A4 adopted 120/120 source and owner-reported 44/44 browser (EV-0026/27); A5 adopted 4/4 drafts, 70/70 structural checks (EV-0027..30,37); 194/194 isolated feasibility assertions (EV-0031..36); P0 source 51/51, identical published rerun (EV-0037). EV-0038 documentation audit reconciles authority, navigation and evidence; no additional source or acceptance credit. Native validator execution pending; connector equivalent checks only. Historical detail in docs/evidence/README.md and preserved receipts. EV-0039: 26/26 new portable SQLite assertions, 51/51 original boundary regression after harness correction; 77/77 source assertion instances, full acceptance unchanged. EV-0040: 20/20 new portable storage guards; 26/26 SQLite regression. 97 distinct verified P0 source assertions; full gates unchanged. EV-0041: 29/29 new response integration, 77/77 regressions; 126 distinct verified P0 source assertions; full gates unchanged. EV-0042: 22/22 new private file custody assertions; 148 cumulative verified P0 source assertions, prior suites not rerun; full gates unchanged. EV-0043: 22/22 new private backup assertions and 148/148 regressions; 170 distinct verified P0 source assertions; full gates unchanged. EV-0044: 21/21 new restore staging/selection and 170/170 regressions; 191 distinct verified P0 source assertions; full gates unchanged. EV-0045: 15/15 new startup/readiness and 191/191 regressions; 206 distinct verified P0 source assertions; full gates unchanged; target handoff prepared. EV-0046: owner-reported partial target inventory, no new tests or acceptance; local HEAD and exact toolchain pending.",
     "unexecutedChecks": [
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
@@ -707,7 +712,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "2c73572708c2501aded984a0fe8e62c22c48368d",
+      "remoteHeadSha": "9e3ba0ca61652b92d4fe720acd4b37acc2063e83",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -716,7 +721,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "P0 closure boundary: obtain the single read-only owner-local Windows runtime and primary-clone inventory in docs/implementation/P0_TARGET_VERIFICATION_HANDOFF.md. Use results to propose the exact isolated native candidate, rights and authority required; no installation, native commitment or owner data replacement yet. If native verification is to be deferred to permit independent P1 portable work, obtain explicit dependency disposition without awarding P0 acceptance. Avoid routine portable reruns absent changed source or concrete gap.",
+  "nextAuthorizedAction": "P0 closure first (owner direction). Obtain missing owner-local HEAD, exact installed runtime/SDK/toolchain and MSVC availability evidence only, then select and pin an isolated synthetic native candidate and seek applicable execution/dependency authority. Owner-reported preflight: main, changed/untracked count 0, all seven commands present, WebView2 registry 158.0.4370.61. No P1 deferral, installation, local sync, owner data replacement, A7 or release authorized; do not repeat completed inventory.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -873,6 +878,10 @@
     {
       "path": "docs/evidence/2026-12-10-A6-P0-foundation-readiness.md",
       "role": "EV-0045 15/15 new startup assertions and 191/191 regression; no formal acceptance"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0046-owner-windows-preflight.md",
+      "role": "Owner direction P0 closure first; partial Windows availability evidence, no formal acceptance"
     }
   ],
   "existingGovernance": {
@@ -903,6 +912,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "88d164c43a3d68747a7f8077fa113dec33dcad457b5b777c2eff094dfa0a3640"
+    "canonicalSha256": "23d7c5738833d4e5323c5753343f90225689ff2877e9a0d73b0b53b71efecabf"
   }
 }

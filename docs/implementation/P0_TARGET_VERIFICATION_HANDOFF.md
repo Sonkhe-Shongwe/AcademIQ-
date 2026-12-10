@@ -43,3 +43,7 @@ Send only the output above. No tool installation even if unavailable. Exact runt
 3. Follow existing resource measurement plan: actual target cold/warm, private bytes/working set, available memory, responsiveness, exit and worker tree; provisional budgets are not accepted limits. Batch target tests to minimize owner work. Keep owner data untouched and no release/A7.
 
 Stop routine portable expansion unless a concrete blocking defect or admitted objective remains. Source-tested is not accepted. See [scorecard](../PROJECT_STATUS_CURRENT.md), [gate plan](A5_TECHNICAL_GATE_PLAN.json) and [resource plan](A5_FEASIBILITY_AND_RESOURCE_PLAN.md).
+
+## Owner preflight received (EV-0046)
+
+Owner selected P0 closure first. Main, zero changed/untracked items, seven commands available and WebView2 registry version 158.0.4370.61 reported. Local HEAD not visible; exact runtime/toolchain/SDK and MSVC availability pending. Collect only these missing items, not the full inventory again. No sync, install or native commitment implied. [Sanitized evidence](../evidence/2026-12-10-EV-0046-owner-windows-preflight.md).
