@@ -323,3 +323,7 @@ EV-0099 AQ-P0-M09-005 RECONCILED owner-reported PASS: candidate 001, 5223850 byt
 ## 2026-12-10 | EV-0100 documentation audit
 
 EV-0100 documentation audit only; EV-0099 package 001 reported pass, local evidence snapshot pending, no installer compiler detected. P0 8/9 implemented and verified (88.9%), formal 0/3 and 0/33. No authority, source or acceptance change.
+
+## 2026-12-10 | EV-0101 evidence snapshot pass and NSIS preflight
+
+EV-0101: owner screenshot reports snapshot 001 verified (57 files, 13785406 bytes) and native state validator valid at 0f178a5; NSIS 3.13 upstream ZIP and published SHA-256 reviewed, local acquisition/inventory pending. P0 8/9 implemented/verified; formal 0/3 and 0/33. No installer execution or acceptance change. R0. No raw files published; exact portable archive pin and rights review recorded. Local acquisition and inventory next.

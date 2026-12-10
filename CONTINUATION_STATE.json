@@ -1074,6 +1074,11 @@
       "path": "docs/evidence/2026-12-10-EV-0100-documentation-audit.md",
       "purpose": "EV-0100 documentation audit",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0101-snapshot-pass-nsis-preflight.md",
+      "purpose": "EV-0101 owner screenshot snapshot pass, upstream NSIS preflight; no binary inspection or formal acceptance",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1082,10 +1087,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0100 documentation audit only; EV-0099 package 001 reported pass, local evidence snapshot pending, no installer compiler detected. P0 8/9 implemented and verified (88.9%), formal 0/3 and 0/33. No authority, source or acceptance change.",
+    "evidenceSummary": "EV-0101: owner screenshot reports snapshot 001 verified (57 files, 13785406 bytes) and native state validator valid at 0f178a5; NSIS 3.13 upstream ZIP and published SHA-256 reviewed, local acquisition/inventory pending. P0 8/9 implemented/verified; formal 0/3 and 0/33. No installer execution or acceptance change.",
     "unexecutedChecks": [
-      "Verify local evidence snapshot; reviewed project-scoped installer tool and compile, explicit installer execution authorization, reviewed resource and applicable P0 acceptance",
-      "Native validator execution and applicable owner-local runtime/hooks/custody",
+      "Acquire exact project-scoped NSIS ZIP, verify upstream hash and local license inventory, then compile; explicit installer execution authorization, reviewed resource and applicable P0 acceptance",
+      "Current checkpoint local validator, applicable runtime/hooks/custody (parent validator owner-reported valid)",
       "All 33 full delivery checks (P0 partial source evidence)",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1160,7 +1165,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "308303a0bb613c6ea98afe2bcf8d702baa2a2618",
+      "remoteHeadSha": "0f178a5b16764a74fba4b9c8d204ffb7f07ba9d7",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1169,7 +1174,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0100: resume EV-0099 evidence snapshot. Clean main, exact HEAD, validate state, Administrator PowerShell python research/probes/p0_native/preserve_evidence.py. Expect P0_EVIDENCE_SNAPSHOT_VERIFIED; preserve originals, submit sanitized snapshot and candidate 001 summaries. Then review scoped NSIS integrity/rights and compilation; installer execution and threshold review separate. No repeat regression/pilot/package or restart. P0 8/9 implemented/verified, formal 0/33, ADR-026 and R0 unchanged. See current handoff.",
+  "nextAuthorizedAction": "EV-0101: snapshot 001 owner-reported pass. Acquire NSIS 3.13 portable ZIP only in .academiq-local/p0-native/tools using upstream release SHA-256 ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8; verify before extraction/execution, inventory exact archive license texts and candidate 001 sanitized summary; see handoff. No compiler invocation until local rights/integrity review; then compile separately, installer execution and thresholds separate. No replay. P0 8/9, formal 0/33, ADR-026 R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1546,6 +1551,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0100-documentation-audit.md",
       "role": "EV-0100 consolidated current records, prior history retained"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0101-snapshot-pass-nsis-preflight.md",
+      "role": "EV-0101 owner-reported snapshot 001 and exact compiler candidate upstream pin; acquisition unexecuted"
     }
   ],
   "existingGovernance": {
@@ -1576,6 +1585,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "a083c01e870a903b20673249ff61ba3f0d7abbb4f7aee390a71b03e77f6f7d64"
+    "canonicalSha256": "e78c85de39200abe00dc102945fa4a867d8b14cb2ced50b303401877c49d30e0"
   }
 }
