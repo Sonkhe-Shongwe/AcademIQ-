@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-10 (EV-0046; source evidence remains EV-0045). [Native live state](../CONTINUATION_STATE.json) owns routing and authority; [decisions](ENGINEERING_DECISIONS_CURRENT.md) record grants; [evidence register](evidence/README.md) owns dated observations. This scorecard owns earned acceptance. Current grant ADR-024: phased, independently testable portable A6; A2 residual feasibility continues. No irreversible native commitment, installation, deployment, release, private transfer or A7 authority. R0 additional expenditure.
+Updated 2026-12-10 (EV-0047; source evidence remains EV-0045). [Native live state](../CONTINUATION_STATE.json) owns routing and authority; [decisions](ENGINEERING_DECISIONS_CURRENT.md) record grants; [evidence register](evidence/README.md) owns dated observations. This scorecard owns earned acceptance. Current grant ADR-024: phased, independently testable portable A6; A2 residual feasibility continues. No irreversible native commitment, installation, deployment, release, private transfer or A7 authority. R0 additional expenditure.
 
 ## Lifecycle status
 
@@ -52,6 +52,6 @@ Do not sum these into acceptance percentages. Repeated execution is not addition
 - TG03/TG04/TG05: broader corpus/isolation, timezone/DST and scheduling integration, portable adapter/migration source now tested; full semantic, target and file-custody recovery still required.
 - TG06: optional AI initially disabled; manual route and explicit disposition remain. TG07: ADR-022 adopted, equivalent connector checks and isolated Git recovery available; native validator/local applicable hooks/custody unverified. TG08: exact production dependency and redistribution/branding rights unresolved.
 - Actual owner-local custody remains unknown; original Gemini preview historical only, Claude alternative excluded, no local deletion/merge implied. No native or product acceptance inferred.
-- Next: **P0 closure first: finish missing exact Windows runtime/SDK/toolchain and local HEAD preflight**, then prepare isolated native candidate with applicable authority. Owner-reported availability passed; [EV-0046](evidence/2026-12-10-EV-0046-owner-windows-preflight.md). No P1 deferral or native commitment authorized. Live state is authoritative if this summary later lags.
+- Next: **P0 closure first: guarded owner-local fast-forward and validator, then bounded isolated native candidate authority**. [EV-0047](evidence/2026-12-10-EV-0047-windows-toolchain-candidate.md); [Tauri candidate proposal](implementation/P0_NATIVE_PROBE_PLAN.md). No formal credit, final native choice, P1 deferral or install authorized. Live state is authoritative if this summary later lags.
 
 [Gate consolidation](implementation/A5_GATE_CONSOLIDATION.md) · [Risk register](RISK_REGISTER.md) · [Full evidence register](evidence/README.md).

@@ -1,0 +1,16 @@
+# P0 | Isolated native probe proposal
+
+Status: proposed, not a final stack decision or production authorization. [EV-0047](../evidence/2026-12-10-EV-0047-windows-toolchain-candidate.md). Owner prioritizes P0 closure first. Use installed Windows toolchain, no global installs or unrelated changes.
+
+## Candidate and scope
+
+First candidate is the original A5 Tauri/Rust/WebView2 route, with exact proposed direct pins tauri = "=2.13.0" and tauri-build = "=2.8.0", upstream source commit [9379ff1](https://github.com/tauri-apps/tauri/tree/9379ff12ec0d87b969bb3e845acc5e34f19f5b31), explicit installed Rust 1.99.1 MSVC. Use a tiny original static HTML/CSS/JS frontend, not npm/React or Python dependencies for this feasibility probe. No production frontend redesign. One narrow read-only typed synthetic status command, no filesystem/shell/SQL/network plugin, no arbitrary paths or private data. Use an isolated directory and unprivileged Windows session, dedicated synthetic profile, no user data/registry settings changes. Initially a local executable only, no installer or release; install/upgrade/remove evidence remains separate. The .NET 10 SDK is a fallback candidate only if a decisive Tauri blocker appears.
+
+## Ordered execution, subject to applicable authority
+
+1. Owner checks primary clone cleanliness and uses fetch plus fast-forward-only merge; refuse divergence or unpublished changes. Run existing structural validator and report SHA/status without private paths. Do not disable hooks.
+2. Obtain bounded owner approval for isolated synthetic native probe and any needed project-scoped R0 dependency downloads; no install/global changes. Prepare exact source in an isolated workspace. Resolve lockfile offline if cache permits; on missing cache, report exact issue and use only approved registry fetch. Inventory lockfile versions, checksums, actual license texts and notices, build scripts and dependencies before executing build. Record toolchain/artifact origins, measured sizes and unresolved rights. No distribution claim. Stop if rights/cost unresolved.
+3. Compile and run the isolated probe with pinned toolchain/locked dependencies; verify actual WebView2 window, local offline assets, keyboard tab/activation, narrow bridge rejection, clean exit. Measure five cold and twenty warm samples if safe, private bytes, process tree, available memory and responsive behavior under reference profile; distinguish shared memory. Test no privileged execution and no external network requirement. No claim of product shell acceptance from synthetic probe.
+4. If feasible, prepare explicit native stack disposition and target P0 adapter/ACL/worker tests with preserved command, database, file and recovery invariants. Actual live restore activation and epoch handling remain outstanding. Verify installer/upgrade/uninstall only when authorized, then evaluate each original P0-C01/C02/C03 acceptance check. Preserve all TG and AC requirements. No P1 deferral or A7/release authority.
+
+No source scaffold or build is represented as executed. Exact dependency lock and rights audit are required before build; no need for further broad hardware inventory. [Target handoff](P0_TARGET_VERIFICATION_HANDOFF.md).

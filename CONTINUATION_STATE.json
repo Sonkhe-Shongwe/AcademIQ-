@@ -628,6 +628,16 @@
       "path": "docs/evidence/2026-12-10-EV-0046-owner-windows-preflight.md",
       "purpose": "Sanitized owner-reported partial target preflight and closure priority",
       "status": "drafted"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0047-windows-toolchain-candidate.md",
+      "purpose": "Sanitized exact owner toolchain inventory and independent ancestor verification",
+      "status": "verified"
+    },
+    {
+      "path": "docs/implementation/P0_NATIVE_PROBE_PLAN.md",
+      "purpose": "Proposed exact direct-pin isolated Windows native probe and authority sequence",
+      "status": "drafted"
     }
   ],
   "verification": {
@@ -636,7 +646,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "Current: A4 adopted 120/120 source and owner-reported 44/44 browser (EV-0026/27); A5 adopted 4/4 drafts, 70/70 structural checks (EV-0027..30,37); 194/194 isolated feasibility assertions (EV-0031..36); P0 source 51/51, identical published rerun (EV-0037). EV-0038 documentation audit reconciles authority, navigation and evidence; no additional source or acceptance credit. Native validator execution pending; connector equivalent checks only. Historical detail in docs/evidence/README.md and preserved receipts. EV-0039: 26/26 new portable SQLite assertions, 51/51 original boundary regression after harness correction; 77/77 source assertion instances, full acceptance unchanged. EV-0040: 20/20 new portable storage guards; 26/26 SQLite regression. 97 distinct verified P0 source assertions; full gates unchanged. EV-0041: 29/29 new response integration, 77/77 regressions; 126 distinct verified P0 source assertions; full gates unchanged. EV-0042: 22/22 new private file custody assertions; 148 cumulative verified P0 source assertions, prior suites not rerun; full gates unchanged. EV-0043: 22/22 new private backup assertions and 148/148 regressions; 170 distinct verified P0 source assertions; full gates unchanged. EV-0044: 21/21 new restore staging/selection and 170/170 regressions; 191 distinct verified P0 source assertions; full gates unchanged. EV-0045: 15/15 new startup/readiness and 191/191 regressions; 206 distinct verified P0 source assertions; full gates unchanged; target handoff prepared. EV-0046: owner-reported partial target inventory, no new tests or acceptance; local HEAD and exact toolchain pending.",
+    "evidenceSummary": "Current: A4 adopted 120/120 source and owner-reported 44/44 browser (EV-0026/27); A5 adopted 4/4 drafts, 70/70 structural checks (EV-0027..30,37); 194/194 isolated feasibility assertions (EV-0031..36); P0 source 51/51, identical published rerun (EV-0037). EV-0038 documentation audit reconciles authority, navigation and evidence; no additional source or acceptance credit. Native validator execution pending; connector equivalent checks only. Historical detail in docs/evidence/README.md and preserved receipts. EV-0039: 26/26 new portable SQLite assertions, 51/51 original boundary regression after harness correction; 77/77 source assertion instances, full acceptance unchanged. EV-0040: 20/20 new portable storage guards; 26/26 SQLite regression. 97 distinct verified P0 source assertions; full gates unchanged. EV-0041: 29/29 new response integration, 77/77 regressions; 126 distinct verified P0 source assertions; full gates unchanged. EV-0042: 22/22 new private file custody assertions; 148 cumulative verified P0 source assertions, prior suites not rerun; full gates unchanged. EV-0043: 22/22 new private backup assertions and 148/148 regressions; 170 distinct verified P0 source assertions; full gates unchanged. EV-0044: 21/21 new restore staging/selection and 170/170 regressions; 191 distinct verified P0 source assertions; full gates unchanged. EV-0045: 15/15 new startup/readiness and 191/191 regressions; 206 distinct verified P0 source assertions; full gates unchanged; target handoff prepared. EV-0046: owner-reported partial target inventory, no new tests or acceptance; local HEAD and exact toolchain pending. EV-0047: owner exact toolchain/HEAD, independent reported ancestor comparison and candidate top-level rights preflight; no new tests or acceptance.",
     "unexecutedChecks": [
       "Native validator execution and applicable owner-local runtime/hooks/custody",
       "All 33 full delivery checks (P0 partial source evidence)",
@@ -712,7 +722,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "9e3ba0ca61652b92d4fe720acd4b37acc2063e83",
+      "remoteHeadSha": "0e682e8d7f96749f6747924a6b443f55f74eac65",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -721,7 +731,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "P0 closure first (owner direction). Obtain missing owner-local HEAD, exact installed runtime/SDK/toolchain and MSVC availability evidence only, then select and pin an isolated synthetic native candidate and seek applicable execution/dependency authority. Owner-reported preflight: main, changed/untracked count 0, all seven commands present, WebView2 registry 158.0.4370.61. No P1 deferral, installation, local sync, owner data replacement, A7 or release authorized; do not repeat completed inventory.",
+  "nextAuthorizedAction": "P0 closure first. Owner to explicitly run guarded fast-forward of confirmed primary clone (previously clean local 3c093c3, ancestor of remote 0e682e8 by 22 commits) and structural validator; verify resulting HEAD and cleanliness. Seek bounded authority for isolated synthetic Tauri 2.13.0 / tauri-build 2.8.0 candidate using installed Rust 1.99.1 MSVC and WebView2; resolve lockfile/cache offline first, any necessary R0 project-scoped dependency fetch only with explicit approval, complete exact artifact/licence checks before build. No global install, final stack selection, P1 deferral, production data, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -882,6 +892,10 @@
     {
       "path": "docs/evidence/2026-12-10-EV-0046-owner-windows-preflight.md",
       "role": "Owner direction P0 closure first; partial Windows availability evidence, no formal acceptance"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0047-windows-toolchain-candidate.md",
+      "role": "Owner-reported Windows toolchain, verified reported local ancestor, proposed Tauri evaluation; no formal credit"
     }
   ],
   "existingGovernance": {
@@ -912,6 +926,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "23d7c5738833d4e5323c5753343f90225689ff2877e9a0d73b0b53b71efecabf"
+    "canonicalSha256": "ac0f2f88947daedefae8a947b5d3048cbd62be9d31afc083a7877c57639477f6"
   }
 }
