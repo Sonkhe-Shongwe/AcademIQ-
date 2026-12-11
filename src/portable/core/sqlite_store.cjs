@@ -9,6 +9,7 @@ const {migration:academicMigration,moduleMigration,sourceMigration,revisionMigra
 const {assessmentMigration,assessmentReviewMigration}=require('./assessment_records.cjs');
 const {personalTargetMigration}=require('./personal_target.cjs');
 const {taskManagementMigration}=require('./task_management.cjs');
+const {dependencyMigration}=require('./task_dependency.cjs');
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const id=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(s);
 const integer=n=>Number.isSafeInteger(n)&&n>=1&&n<=2147483647;
@@ -26,6 +27,7 @@ const academicMigrations=Object.freeze([...migrations,academicMigration,moduleMi
 const assessmentMigrations=Object.freeze([...academicMigrations,assessmentMigration,assessmentReviewMigration]);
 const personalTargetMigrations=Object.freeze([...assessmentMigrations,personalTargetMigration]);
 const taskManagementMigrations=Object.freeze([...personalTargetMigrations,taskManagementMigration]);
+const taskDependencyMigrations=Object.freeze([...taskManagementMigrations,dependencyMigration]);
 const version=db=>db.prepare('PRAGMA user_version').get().user_version;
 function check(db){if(db.prepare('PRAGMA integrity_check').get().integrity_check!=='ok'||db.prepare('PRAGMA foreign_key_check').all().length)fail('DATABASE_INTEGRITY');}
 function ledger(db,v,migrations){const rows=db.prepare('SELECT version,checksum FROM schema_migration ORDER BY version').all();if(rows.length!==v||rows.some((r,i)=>r.version!==i+1||r.checksum!==hash(migrations[i])))fail('MIGRATION_LEDGER');}
@@ -41,13 +43,14 @@ function migrate(db,file,migrations){
  }
 }
 function boundedJson(v){if(!v||typeof v!=='object'||Array.isArray(v))fail('INVALID_RESULT');const s=JSON.stringify(v);if(typeof s!=='string'||Buffer.byteLength(s)>65536)fail('RESULT_LIMIT');return s;}
-function openStoreInternal(file,academicEnabled,assessmentEnabled=false,personalTargets=false,taskManagement=false){
- const migrationsForStore=taskManagement?taskManagementMigrations:personalTargets?personalTargetMigrations:assessmentEnabled?assessmentMigrations:academicEnabled?academicMigrations:migrations;
+function openStoreInternal(file,academicEnabled,assessmentEnabled=false,personalTargets=false,taskManagement=false,taskDependencies=false){
+ const migrationsForStore=taskDependencies?taskDependencyMigrations:taskManagement?taskManagementMigrations:personalTargets?personalTargetMigrations:assessmentEnabled?assessmentMigrations:academicEnabled?academicMigrations:migrations;
  assertPrivateDatabase(file);
  if(!fs.existsSync(file))fs.closeSync(fs.openSync(file,'wx',0o600));
  assertPrivateDatabase(file);
  const db=new DatabaseSync(file);let busy=false,closed=false;
  try{db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=1000;');
+ if(taskDependencies&&version(db)>0&&version(db)<12)fail('P2_DEPENDENCY_STAGED_UPGRADE_REQUIRED');
  if(taskManagement&&version(db)>0&&version(db)<11)fail('P2_TASK_STAGED_UPGRADE_REQUIRED');
  if(personalTargets&&version(db)>0&&version(db)<10)fail('P2_TARGET_STAGED_UPGRADE_REQUIRED');
  if(assessmentEnabled&&version(db)>0&&version(db)<assessmentMigrations.length){
@@ -102,4 +105,6 @@ const openAssessmentStore=file=>openStoreInternal(file,true,true);
 const openPersonalTargetStore=file=>openStoreInternal(file,true,true,true);
 // Explicit v11 profile; older wrappers remain unchanged.
 const openTaskManagementStore=file=>openStoreInternal(file,true,true,true,true);
-module.exports={openStore,migrations,openAcademicStore,academicMigrations,openAssessmentStore,assessmentMigrations,openPersonalTargetStore,personalTargetMigrations,openTaskManagementStore,taskManagementMigrations};
+// Explicit v12 storage only; new command admission remains separate.
+const openTaskDependencyStore=file=>openStoreInternal(file,true,true,true,true,true);
+module.exports={openTaskDependencyStore,taskDependencyMigrations,openStore,migrations,openAcademicStore,academicMigrations,openAssessmentStore,assessmentMigrations,openPersonalTargetStore,personalTargetMigrations,openTaskManagementStore,taskManagementMigrations};

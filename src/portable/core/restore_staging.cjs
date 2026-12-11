@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto');
 const {fileIO:{privateDir,syncDir,writeNew,read}}=require('./file_custody.cjs');
-const {validateBackup,validateAcademicBackup,validateAssessmentBackup,validatePersonalTargetBackup,validateTaskManagementBackup,backupIO:{inventory,academicInventory,assessmentInventory,personalTargetInventory,taskManagementInventory,root,names,exact}}=require('./private_backup.cjs');
+const {validateBackup,validateAcademicBackup,validateAssessmentBackup,validatePersonalTargetBackup,validateTaskManagementBackup,validateTaskDependencyBackup,backupIO:{inventory,academicInventory,assessmentInventory,personalTargetInventory,taskManagementInventory,taskDependencyInventory,root,names,exact}}=require('./private_backup.cjs');
 const hash=b=>createHash('sha256').update(b).digest('hex'),json=o=>Buffer.from(JSON.stringify(o));
 const id=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(s);
 const digest=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
@@ -12,8 +12,8 @@ const exists=p=>{try{fs.lstatSync(p);return true;}catch(e){if(e.code==='ENOENT')
 function mkdir(p){fs.mkdirSync(p,{mode:0o700});syncDir(path.dirname(p));privateDir(p);}
 function generation(r,k){if(!id(k))fail('RESTORE_SCOPE');return path.join(r,'generation-'+k);}
 function tree(dir,w){if(!id(w))fail('RESTORE_SCOPE');const c=path.join(dir,'custody'),base=path.join(c,w);for(const p of [dir,c,base,...['manifests','stages','blobs'].map(n=>path.join(base,n))])privateDir(p);exact(names(c),[w]);exact(names(base),['manifests','stages','blobs']);return base;}
-const inventoryFor=profile=>profile===11?taskManagementInventory:profile===10?personalTargetInventory:profile===9?assessmentInventory:profile?academicInventory:inventory;
-const backupFor=profile=>profile===11?validateTaskManagementBackup:profile===10?validatePersonalTargetBackup:profile===9?validateAssessmentBackup:profile?validateAcademicBackup:validateBackup;
+const inventoryFor=profile=>profile===12?taskDependencyInventory:profile===11?taskManagementInventory:profile===10?personalTargetInventory:profile===9?assessmentInventory:profile?academicInventory:inventory;
+const backupFor=profile=>profile===12?validateTaskDependencyBackup:profile===11?validateTaskManagementBackup:profile===10?validatePersonalTargetBackup:profile===9?validateAssessmentBackup:profile?validateAcademicBackup:validateBackup;
 function verifyGeneration(r,w,k,academic){root(r);const dir=generation(r,k),base=tree(dir,w);exact(names(dir),['snapshot.sqlite','custody','manifest.json','ready.json']);const b=read(path.join(dir,'manifest.json'),512*1024),marker=read(path.join(dir,'ready.json'),1024);if(!marker.equals(json({version:1,manifestSha256:hash(b)})))fail('RESTORE_MARKER');if(!b.equals(json(inventoryFor(academic)(dir,w,base,false))))fail('RESTORE_MANIFEST');return Object.freeze({generation:k,manifestSha256:hash(b)});}
 function stage(bundle,r,w,k,academic){root(bundle);root(r);if(!id(w)||bundle===r||bundle.startsWith(r+path.sep)||r.startsWith(bundle+path.sep))fail('RESTORE_SCOPE');const proof=backupFor(academic)(bundle,w),b=read(path.join(bundle,'manifest.json'),512*1024);if(hash(b)!==proof.manifestSha256)fail('RESTORE_MANIFEST');const m=JSON.parse(b),dir=generation(r,k);mkdir(dir);const c=path.join(dir,'custody'),base=path.join(c,w);mkdir(c);mkdir(base);for(const n of ['manifests','stages','blobs'])mkdir(path.join(base,n));
  const copy=(e,d,max)=>{const bytes=read(path.join(bundle,e.name),max);if(bytes.length!==e.byteLength||hash(bytes)!==e.sha256)fail('RESTORE_FILE_INTEGRITY');writeNew(d,bytes);};
@@ -47,4 +47,6 @@ const stagePersonalTargetRestore=(b,r,w,k)=>stage(b,r,w,k,10);
 const validatePersonalTargetGeneration=(r,w,k)=>verifyGeneration(r,w,k,10);
 const stageTaskManagementRestore=(b,r,w,k)=>stage(b,r,w,k,11);
 const validateTaskManagementGeneration=(r,w,k)=>verifyGeneration(r,w,k,11);
-module.exports={stageRestore,validateGeneration,readSelection,selectGeneration,stageAcademicRestore,validateAcademicGeneration,readAcademicSelection,selectAcademicGeneration,stageAssessmentRestore,validateAssessmentGeneration,stagePersonalTargetRestore,validatePersonalTargetGeneration,stageTaskManagementRestore,validateTaskManagementGeneration};
+const stageTaskDependencyRestore=(b,r,w,k)=>stage(b,r,w,k,12);
+const validateTaskDependencyGeneration=(r,w,k)=>verifyGeneration(r,w,k,12);
+module.exports={stageTaskDependencyRestore,validateTaskDependencyGeneration,stageRestore,validateGeneration,readSelection,selectGeneration,stageAcademicRestore,validateAcademicGeneration,readAcademicSelection,selectAcademicGeneration,stageAssessmentRestore,validateAssessmentGeneration,stagePersonalTargetRestore,validatePersonalTargetGeneration,stageTaskManagementRestore,validateTaskManagementGeneration};
