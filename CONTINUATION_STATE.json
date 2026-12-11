@@ -1690,6 +1690,11 @@
       "path": "docs/evidence/2026-12-11-EV-0174-browser-smoke-stop.md",
       "purpose": "EV-0174 owner-observed browser smoke stop and read-only diagnostic routing",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0175-independent-http-verification.md",
+      "purpose": "EV-0175 owner diagnostic reconciliation and independent HTTP routing",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1698,9 +1703,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0174 owner-observed STOP SELFTEST BROWSER_SMOKE_FAILED; source control flow indicates Node smoke passed, browser proof not PASS, 0/104 product launches. Exact capture/exit/root cause and private receipt integrity pending read-only diagnostic. EV-0171 recovery 123/123 retained; EV-0172 9 isolated checks retained. P2 0/5, 0/3, overall 6/33.",
+    "evidenceSummary": "EV-0175 owner-observed diagnostic receipt hashes match; PROCESS_FAILED, exit 1, 748ms, TARGET_CLOSED, no marker, 0 products. Browser cause unconfirmed. HTTP-only handoff prepared against exact staged 28 pins; no new execution/credit. 64 HTTP and 40 browser checks pending. EV-0171 recovery 123/123 and EV-0172 nine isolated assertions retained. P2 0/5, 0/3, overall 6/33.",
     "unexecutedChecks": [
-      "EV-0174 104 workspace product checks unexecuted; workspace-0173-001 consumed after browser smoke stop. Read-only diagnostic of existing receipt first; no replay. C04.3 and M01 closure pending.",
+      "EV-0175 independent 64 HTTP checks pending; 40 browser checks separately blocked by unconfirmed TARGET_CLOSED cause. Original workspace-0173-001 consumed. C04.3 and M01 closure pending.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1775,8 +1780,8 @@
     {
       "id": "AQ-P2-M01-CANDIDATE",
       "severity": "high",
-      "summary": "EV-0174 workspace browser smoke STOP before product execution; capture/proof/root cause unknown. 104 product checks remain unexecuted. Prior verified recovery and isolated presentation proof retained; manual-only editor, session-bound review and future assessment reminder dependency unchanged.",
-      "mitigation": "Read-only receipt diagnosis; no retry until capture status and cause reconciled. Preserve originals and use fresh identity for any later authorized correction."
+      "summary": "EV-0175 owner diagnostic confirms browser process failure before product execution; TARGET_CLOSED symptom, underlying cause unresolved. 64 independent HTTP and 40 browser checks pending. Prior recovery and isolated presentation evidence retained. Manual-only editor, session-bound review and future assessment reminder dependency unchanged.",
+      "mitigation": "Use existing bounded tools and staged source for HTTP-only verification; do not expand diagnostics or replay browser. Resolve browser causally and verify remaining requirements before closure."
     },
     {
       "id": "AQ-ADVF-LOCAL",
@@ -1822,7 +1827,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "ec499d6785628625296eb3a27b2d9ec5427cbce6",
+      "remoteHeadSha": "6c7c70b5249cf7d741f97cd9cd1e278057ae8ccf",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1831,7 +1836,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0174 owner screenshot reports workspace-0173-001 STOP at SELFTEST BROWSER_SMOKE_FAILED. Exact EV-0173 source inspection places this after Node smoke and before all product launches; 0/104 executed, no product failure or acceptance inference. Original attempt consumed; preserve host/WSL receipts, do not replay. Sole next owner action read-only allowlisted receipt diagnostic at docs/implementation/P2_WORKSPACE_VERIFICATION_HANDOFF.md, no browser launch, installations, mutations or raw transfer. Verify original smoke receipt/log hashes and report capture/proof/exit/marker/diagnostic indicators to distinguish startup, report and process custody failures. Root cause and descendant settlement unknown until receipt reconciled. Then bounded causal correction, fresh attempt identity only after evidence review; no weakening safeguards. Existing recovery 123/123 retained. P2 0/5, 0/3, overall 6/33. No live data, native expansion, CI, paid services, release or A7.",
+  "nextAuthorizedAction": "EV-0175 owner receipt diagnosis: PROCESS_FAILED capture/proof, exit 1, 748ms, TARGET_CLOSED indicator, stderr 5535 bytes, no PASS/completion marker, hashes matched, no products launched. Exact browser root cause remains open; no replay. Owner prioritizes product development and simpler execution. Decouple independent HTTP from browser: next sole owner-local action docs/implementation/P2_WORKSPACE_VERIFICATION_HANDOFF.md, workspace-http-0175-001 once, Administrator PowerShell, no concurrent AcademIQ work. Reuse exact already staged 28 source pins, existing three bounded receipt/parser tools, original Node, private fixture copy; one Node smoke then 22 new assessment + 42 affected P1 HTTP checks, no Chromium or download. Stop on first failure; reconcile exact HTTP results, correct actual product defects before further expansion. Browser 40 checks remain required; investigate from private failed receipt and known working P1 environment separately, no blind retry or new subsystem. No acceptance waiver, no live data, native expansion, CI, installation, paid services, private transfer, release or A7. P2 0/5, 0/3, overall 6/33.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2504,6 +2509,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0174-browser-smoke-stop.md",
       "role": "EV-0174 failed smoke; product checks not launched; read-only diagnosis next"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0175-independent-http-verification.md",
+      "role": "EV-0175 owner-observed receipt and product-first independent HTTP handoff"
     }
   ],
   "existingGovernance": {
@@ -2536,6 +2545,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "55c0654827e2134e4a34a3b7e7d48addd27ea1abb5663b45f1c7210639c4699b"
+    "canonicalSha256": "b3325df44e2e72d9fc5313e52402683412f5cc274c38f4ed1189b3838fb71a09"
   }
 }

@@ -619,3 +619,7 @@ Sixteen new browser assertions, 104 fixed product checks and two smoke checks pr
 ## 2026-12-11 | EV-0174 browser smoke stop
 
 Owner-observed SELFTEST stop; no product checks launched. Retire failed attempt and route read-only receipt diagnosis; no product or acceptance change.
+
+## 2026-12-11 | EV-0175 independent HTTP verification
+
+Reconcile owner browser diagnostic. Separate HTTP from browser prerequisites using existing staged source and receipt tools; no new tracked runner or acceptance change.
