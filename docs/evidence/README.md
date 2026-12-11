@@ -132,6 +132,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0126 | [P1 academic recovery verified](2026-12-11-EV-0126-p1-academic-recovery-verified.md) | Owner-reported 20/20 academic and 43/43 P0 recovery, seven source pins and exit 0; formal closure pending |
 | EV-0127 | [P1 writable activation candidate](2026-12-11-EV-0127-p1-writable-activation-prepared.md) | 22 activation and 5 migration tests authored; syntax and isolated lease probe only; runtime pending, no new credit |
 | EV-0128 | [P1 writable activation verified](2026-12-11-EV-0128-p1-writable-activation-verified.md) | Owner-reported 22/22 activation and 5/5 migration, seven source pins and exit 0; bounded recovery verified, formal closure pending |
+| EV-0129 | [P1 original acceptance adjudication](2026-12-11-EV-0129-p1-closure-adjudication.md) | Original portable C01/C02 accepted; 2/3 P1, 5/33 overall; C03 target and custody follow-up pending; no runtime rerun |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

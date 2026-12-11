@@ -197,14 +197,14 @@
         {
           "id": "P1-C01",
           "description": "Manual programme/period/module CRUD; overlapping periods and repeat codes maintain stable identities",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-11-EV-0129-p1-closure-adjudication.md"
         },
         {
           "id": "P1-C02",
           "description": "1/5/10-module fixtures, source associations, duplicate import isolation",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-11-EV-0129-p1-closure-adjudication.md"
         },
         {
           "id": "P1-C03",
@@ -213,7 +213,7 @@
           "evidence": null
         }
       ],
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "P2",

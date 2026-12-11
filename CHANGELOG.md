@@ -435,3 +435,7 @@ Trusted portable academic writable restore controller, external epoch journal, p
 ## 2026-12-11 | EV-0128 writable activation verified
 
 Owner-reported exact 27/27 activation and migration interruption checks, seven source pins and exit 0. Previous 63/63 recovery retained. No product source changes, P1 5/5 bounded, formal 3/33 unchanged. Original closure audit next; target and integration limitations retained. R0.
+
+## 2026-12-11 | EV-0129 P1 closure adjudication
+
+Independent review of exact retained evidence earns original portable P1-C01/C02; P1 formal 2/3, overall 5/33. C03/FX-06 supported Windows target and applicable migration custody proof remain; no new native grant, no new runtime execution or source changes. R0.

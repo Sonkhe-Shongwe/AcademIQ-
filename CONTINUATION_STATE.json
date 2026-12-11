@@ -77,7 +77,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC-01 through AC-12 adopted; product 0/12 and foundation 0/4. Original 33 delivery checks adopted; bounded P0 accepted 3/3, 3/33 overall. P1-M01/M02/M03/M04/M05 bounded portable verified (5/5); full P1-C01/02/03 unearned. EX-01/02 exploratory; optional AI initially disabled. TG01-TG08 open. Scorecard owns earned credit."
+    "summary": "AC-01 through AC-12 adopted; product 0/12 and foundation 0/4. Original 33 delivery checks adopted; bounded P0 accepted 3/3; P1-C01/C02 individually accepted at original portable fixture scope, P1-C03 pending FX-06 target and applicable recovery follow-up; 5/33 overall. P1 5/5 bounded milestones, package not closed. EX-01/02 exploratory; optional AI initially disabled. TG01-TG08 open. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -1247,6 +1247,11 @@
       "path": "docs/evidence/2026-12-11-EV-0128-p1-writable-activation-verified.md",
       "purpose": "Owner-reported exact EV-0127 activation 22/22 and migration interruption 5/5, seven pins and exit 0",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0129-p1-closure-adjudication.md",
+      "purpose": "Independent P1 closure adjudication, two original portable checks passed; FX-06 target and remaining custody proof held",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1255,11 +1260,11 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0128: owner-reported exact seven pins; writable activation 22/22 and v6-v7 migration interruption 5/5, total 27/27 exit 0. EV-0126 63/63 retained, 90 checks across two batches including 43 P0 regressions. P1 5/5 bounded milestones, formal P1 0/3, overall 3/33 unchanged. Target, integration and applicable TG05 adjudication remain.",
+    "evidenceSummary": "EV-0129 independent adjudication: exact current pins reconciled against EV-0119/0124/0126/0128, including two superseding verified UI fixes. FX-04/05 pass at original portable scope, P1-C01/C02 earned; FX-06 portable journey passed, supported target pending. P1 5/5 milestones, formal 2/3, overall 5/33. No new runtime execution or full gate credit.",
     "unexecutedChecks": [
-      "P1-C01/02/03 formal adjudication remains. EV-0128 bounded writable activation, desired reminder generation fencing and v6-v7 migration interruption passed; browser/native activation wiring, full pre-migration DB+blob proof, native scheduler/worker reconciliation and FX-06 supported-target follow-up are not established. Evaluate applicable P1 scope against original TG05/fixtures; no full gate or native credit.",
-      "Owner-pasted output with seven pin markers reconciled to exact published tree; raw local logs/files and native validator not independently accessed. Connector-equivalent structural checks EV-0128; local synchronization and dirty state unknown.",
-      "Remaining 30 original delivery checks; P0 three bounded checks accepted EV-0110",
+      "P1-C03/FX-06 supported-target follow-up and relevant TG05 target storage/recovery evidence pending; complete v6 pre-migration custody evidence not established. Full native scheduler/worker, browser backup UI, broader integration remain original later-package/product obligations, not invented P1 fixture checks.",
+      "EV-0129 independent documentary adjudication of retained exact runtime receipts; raw owner logs and native validator not independently accessed. Connector-equivalent structural checks; owner-local sync/dirty unknown.",
+      "Remaining 28 original delivery checks; P0 three accepted EV-0110 and P1 two accepted EV-0129.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
       "Broader accessibility, supported-target runtime and rights verification"
@@ -1284,7 +1289,9 @@
     "checkedCriteria": [
       "P0-C01",
       "P0-C02",
-      "P0-C03"
+      "P0-C03",
+      "P1-C01",
+      "P1-C02"
     ],
     "sourceRevision": {
       "headSha": null,
@@ -1322,7 +1329,7 @@
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
       "summary": "P1-M01 through M05 bounded portable verified, including owner-reported WSL browser journey 24/24 and HTTP 42/42. UI synthetic-only loopback; no authentication against other local processes or production use. Scoped revisions and synthetic candidates read-only, 20-row pages, period form maximum 99 active choices, narrow task/reminder lifecycle and archive limits 200 tasks/rules retained. Browser focus measured on skip link, narrow viewport checked on one page, not full accessibility audit. Bounded academic DB+blob backup and sealed restore verified EV-0126; bounded trusted writable activation, desired reminder generation fencing and v6-v7 SQLite migration interruption verified EV-0128; full pre-migration DB+blob recovery, browser activation wiring, FX-06 Windows target follow-up, native integration, P2/P4/P5 behavior remain. P0 native v2 unchanged.",
-      "mitigation": "EV-0128 activation 22/22 and migration interruption 5/5 passed per owner output; existing backup limits, private POSIX root, single-controller lease, 100 epochs/1000 occurrence high-water rows remain. Trusted caller supplies epoch; no native scheduler calls, worker quiescence, same-UID adversary protection, full migration blob proof or power-loss claim. Audit applicable closure predicates before further implementation. No new installation or P2 progression before P1 closure."
+      "mitigation": "EV-0129 FX-04/05 accepted on original portable evidence. Preserve bounded v7 backup/activation and desired intent proof. Minimum remaining P1: v6 migration custody proof and FX-06 supported Windows target plus applicable TG05 target adapter evidence; separate native authority needed. No browser backup UI requirement in FX-06, full OS scheduler/worker and later product integration retained under applicable packages; no waiver. No P2 before closure."
     }
   ],
   "blockers": [
@@ -1337,6 +1344,12 @@
       "summary": "A7 integrated acceptance and release require separate authority; native commitments remain held",
       "severity": "high",
       "blockingTarget": "A7 and restricted platform work"
+    },
+    {
+      "id": "AQ-P1-TARGET-AUTH",
+      "summary": "Original FX-06 portable+target route requires supported Windows target proof; WSL receipt is portable Linux proof only. ADR-026 is P0 only; bounded P1 target implementation/test authority not granted.",
+      "severity": "high",
+      "blockingTarget": "P1-C03 and P1 closure/P2 progression"
     }
   ],
   "interruptedOperation": null,
@@ -1362,7 +1375,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "a23afec51222b45ec764bbd606ac4027312fcc54",
+      "remoteHeadSha": "c53b689beef9aee922a8721dee73d52858543539",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1371,7 +1384,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0128 reconciles EV-0127 22/22 writable academic activation and 5/5 migration interruption, seven exact pins, exit 0. No replay. Next perform original P1-C01/02/03, FX-04/05/06 and applicable TG05 E01-E05 closure audit against exact receipts; identify minimum remaining portable integration/pre-migration custody proof and supported-target authority. Implement only actual in-scope gaps, consolidate indispensable local checks, present any native/target authority decision separately without inferring approval. Preserve all original criteria and denominators; no P2 before P1 closure. No additional installation, production data, deployment, release, A7 or native commitment. P1 5/5 bounded, formal 0/3, overall 3/33. No owner execution requested now.",
+  "nextAuthorizedAction": "EV-0129: P1-C01/FX-04 and P1-C02/FX-05 independently adjudicated PASS under original portable routes, P1 2/3, overall 5/33, 5/5 bounded milestones. P1-C03/FX-06 portable pass only, supported Windows target and applicable TG05 recovery proof pending; P2 held. Next bounded portable v6-to-v7 migration custody proof: synthetic existing registered blob and pending stage with verified pre-migration snapshot+custody, compare complete old/new records and file hashes after interruption/restart; no new archive format or backup UI unless actual gap requires it. Prepare one minimal target evidence plan referencing existing native P0 adapter/desktop, obtain explicit bounded P1 native synthetic development/verification grant before target implementation or execution; no installer/global install/production/A7. Native scheduler/worker and full product backup UI remain later applicable work, not new P1 fixture requirements. Do not repeat prior passing suites unchanged. R0. No owner-local action requested yet.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1860,6 +1873,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0128-p1-writable-activation-verified.md",
       "role": "EV-0128 bounded portable writable activation, epoch/reminder reconciliation and v6-v7 migration interruption verified; package closure audit remains"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0129-p1-closure-adjudication.md",
+      "role": "EV-0129 adjudicates P1-C01/C02 from exact retained runtime evidence; C03 target pending; no scope change"
     }
   ],
   "existingGovernance": {
@@ -1890,6 +1907,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "73a6eb3af7c4bc329c50323030239414df69857e12733f41b524106455dcff54"
+    "canonicalSha256": "57e2a3e4a206b68752af68deb1f93f1ec2c5d84ad5932dba49359c0ad7b650ee"
   }
 }
