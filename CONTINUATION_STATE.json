@@ -1750,6 +1750,26 @@
       "path": "docs/evidence/2026-12-11-EV-0182-personal-target-integration-candidate.md",
       "purpose": "EV-0182 personal target integration source and isolated verification boundary",
       "status": "implemented"
+    },
+    {
+      "path": "tests/portable/personal_target_workspace_browser.py",
+      "purpose": "EV-0183 v10 FX-07 browser journey, unexecuted",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p2_m02_handoff.py",
+      "purpose": "EV-0183 fixed affected verification handoff, unexecuted",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P2_M02_VERIFICATION_HANDOFF.md",
+      "purpose": "EV-0183 stage 1 owner-local verification instructions",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0183-p2-m02-verification-handoff.md",
+      "purpose": "EV-0183 preparation evidence, no runtime proof",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1758,9 +1778,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0182 8 exact CJS syntax parses; 7 isolated actual UI/parser assertions with synthetic adapters; 12 recovery and 9 new HTTP checks authored, unexecuted. EV-0180 12/12 isolated SQLite with synthetic adapters, EV-0178 17/17 isolated V8. EV-0177 104/104 workspace and EV-0171 123/123 recovery retained at prior pins. P2 1/5, 0/3; overall 6/33. No earned credit increase.",
+    "evidenceSummary": "EV-0183 pinned handoff prepared, not issued; 319 core/recovery/HTTP checks pending, 50 browser checks held until stage 1 review. EV-0182 8 syntax parses, 7 isolated UI assertions; EV-0180 12/12 isolated and EV-0178 17/17 isolated. EV-0177 104/104 workspace and EV-0171 123/123 recovery retained at prior pins. P2 1/5, 0/3; overall 6/33. No earned credit increase.",
     "unexecutedChecks": [
-      "EV-0178 exact typed_time Node and affected HTTP/browser; EV-0180 actual dependency port test; EV-0181/0182 12 recovery/activation and 9 new HTTP checks, targeted v10 keyboard-browser, affected prior regressions and full FX-07/P2-C01 pending. M01 historical scope preserved.",
+      "EV-0183 stage 1 319 core/recovery/HTTP checks, then stage 2 50 browser checks and original FX-07/P2-C01 evidence review. M01 historical scope preserved.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1847,8 +1867,8 @@
     {
       "id": "AQ-P2-M02-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0182 explicit v10 writable activation/dispatcher/UI source candidate; isolated UI/parser proof only. 12 recovery and 9 HTTP tests unexecuted; prior EV-0178/0180 isolated evidence only.",
-      "mitigation": "Add targeted v10 keyboard-browser journey and verify exact affected runtime with FX-07, preserve v7-v9 and boundaries."
+      "summary": "EV-0182 v10 source candidate; EV-0183 test preparation only, owner-local runtime verification pending.",
+      "mitigation": "Execute exact EV-0183 stage 1 once, reconcile then admit stage 2; preserve previous scopes and approval boundaries."
     }
   ],
   "blockers": [
@@ -1888,7 +1908,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "0fcdcb101844d3f1fe7657625fd877109f61d6ce",
+      "remoteHeadSha": "c9002cff06d4378d4c980b272e293aaf8504e361",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1897,7 +1917,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0182 v10 writable activation, dispatcher and separate personal target UI integrated in source; 8 exact CJS syntax parses, 7 isolated UI/parser checks with synthetic adapters, 12 recovery and 9 new HTTP tests unexecuted. Continue P2-M02 add targeted v10 keyboard-browser FX-07 journey and prepare consolidated affected exact Node/core/recovery/HTTP/browser handoff (EV-0178 typed time, EV-0180 actual dependency port test, EV-0181/0182 recovery/HTTP plus affected prior regressions); reuse existing successful short-path private WSL environment. No blanket replay. EV-0171 123/123 and EV-0177 104/104 retained at prior pins. FX-07/P2-C01 and future assessment-linked reminder reconciliation open. P2 1/5 implemented/verified, 0/3 formal, overall 6/33. No owner-local command pending. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0183 PREPARED (not issued): owner-local stage 1 core/recovery/HTTP verification once via docs/implementation/P2_M02_VERIFICATION_HANDOFF.md, exact containing commit and runner blob 8a8be17e797380a095928dee37c01f907a76f818, m183 exclusive attempt, Administrator PowerShell existing primary clone/nonroot WSL. 17 suites 319 checks, 46 source pins, one smoke; reconcile full allowlisted JSON or screenshot before stage 2 browser (50 checks, b183 held). No retry on existing attempt, timeout, STOP or count review. EV-0182 isolated source evidence retained; FX-07/P2-C01 and future assessment-linked reminder reconciliation open. P2 1/5 verified, 0/3 formal, overall 6/33. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2602,6 +2622,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0182-personal-target-integration-candidate.md",
       "role": "EV-0182 v10 activation/command/UI candidate, 7 isolated UI assertions, no milestone credit"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0183-p2-m02-verification-handoff.md",
+      "role": "EV-0183 fixed affected scope, prepared stage 1 and held stage 2"
     }
   ],
   "existingGovernance": {
@@ -2634,6 +2658,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "7d2a655b3deb52f47d38e0bc70d500ba48e9cc61c4cfc8eb5c1772b9e2cc8a82"
+    "canonicalSha256": "0afae55af3a643ee802416862fb20db585335c1403c1e36ce07a8598f03861de"
   }
 }
