@@ -1605,6 +1605,11 @@
       "path": "docs/evidence/2026-12-11-EV-0161-diagnostic-provenance-admission.md",
       "purpose": "EV-0161 owner provenance confirmation and isolated admission planning verification",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0162-diagnostic-bounded-receipts.md",
+      "purpose": "EV-0162 bounded capture and suite receipt synthetic verification",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1613,10 +1618,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0161 owner confirms original logs untouched; 92/361 historical checks reconciled at owner-attested scope (missing machine chain retained); 269 outstanding. Admission planner 8/8 isolated synthetic tests in 0.003s non-root Linux, 39 distinct earlier framework checks retained, no product credit. P2 0/5, 0/3, overall 6/33.",
+    "evidenceSummary": "EV-0162 bounded Linux capture and suite receipt layer 19/19 combined new synthetic tests in 11.116s non-root Linux Python 3.13.5; previous 47 distinct retained (66 total across separate runs). 92 owner-attested historical checks, 269 outstanding. P2 0/5, 0/3, overall 6/33; no product execution.",
     "unexecutedChecks": [
-      "EV-0161 provenance confirmed; adapter admission candidate verified in isolation. Full execution adapter, fresh read-only binding to EV-0158 private receipt, safe process/output limits and actual remaining 269 product tests pending. No preflight replay.",
-      "Prior 39 synthetic tests retained, 8 additional admission tests passed; actual raw logs not inspected by connector. Complete runtime binding, process custody, streaming output caps and product execution CLI remain unverified. Connector-equivalent state validation; no native validator or product execution.",
+      "EV-0162 new bounded capture/receipt layer verified in isolation; trusted POSIX P2 batch entry point and host staging, fresh real receipt binding and remaining 269 product checks pending. No preflight or retained suite replay.",
+      "66 distinct framework tests across separate runs; new 19 use actual synthetic non-root Linux processes and stub parser. Real core parser integration, actual WSL process custody, complete environment/source/tool binding and batch status/resume pending. Connector-equivalent state validation; no native validator/product execution.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1696,8 +1701,8 @@
     {
       "id": "AQ-ADVF-LOCAL",
       "severity": "high",
-      "summary": "EV-0161 provenance owner-attested; 92 historical checks reconciled, machine chain absent. Admission plan 8/8 synthetic; prior EV-0159 39/39 retained. Full runtime binding, hard deadline/process custody, bounded streaming logs, execution/status/resume/report pending.",
-      "mitigation": "Do not repeat preflight or retained suites. Complete and verify adapter with fresh read-only doctor/import equality to retained private receipt before product tests. No CI or raw transfer."
+      "summary": "EV-0162 bounded Linux per-stream capture, same-group process settlement and exclusive suite receipt library 19/19 synthetic tests; owner-attested 92 retained, missing machine chain. Trusted batch wiring, real parser, full runtime/source/environment binding, host staging and actual WSL execution pending. No containment of session-escaping descendants or hard host deadline demonstrated.",
+      "mitigation": "Do not repeat preflight or retained suites. Integrate fixed runner and verify fresh read-only doctor/import equality to retained private receipt; exclusive fixtures and conservative checkpoint/resume. No CI or raw transfer."
     }
   ],
   "blockers": [
@@ -1737,7 +1742,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "e118466b95019ee715d04f7a0aa4f3b312c2584e",
+      "remoteHeadSha": "a998ea785afa5e82d78b0c57361a5ba145e90de9",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1746,7 +1751,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0161 owner confirms both original EV-0153/0154 verification logs untouched. Reconcile 92 historical checks at owner-attested provenance (no machine chain), 269 remaining across 14 suites. Admission planner 8/8 isolated synthetic tests, exact published pins; no execution CLI. Next complete bounded POSIX execution adapter with exact registry/tool pins, fresh read-only doctor/import compared to existing preflight receipt, full environment and command binding, exclusive fixture/attempt custody, output cap and process-group settlement, fail-closed interruption/resume and sanitized reporting; verify against synthetic tests before owner-local product execution. Do not rerun preflight or retained checks. P2 feature hold retained; no CI, installations, native expansion, production, release or A7.",
+  "nextAuthorizedAction": "EV-0162 bounded Linux capture and exclusive suite receipts 19/19 combined synthetic tests (10 capture, 9 receipt); prior 47 distinct retained, 66 distinct across separate runs. Owner-attested 92 historical checks, 269 remaining. Next wire trusted fixed POSIX P2 batch entry point: verify exact tool/registry pins and complete source dependency inventory, fresh read-only doctor/import equality to EV-0158 receipt, admission plan, per-suite fixture and stable environment/command binding, conservative budget and fail-closed receipt status/resume using new bounded capture; integrate real core parser and synthetic tests. Verify process/custody limits and host staging before owner-local product execution. No product tests or preflight replay; P2 feature hold, no CI, installations, native expansion, production, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2367,6 +2372,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0161-diagnostic-provenance-admission.md",
       "role": "EV-0161 92 retained owner-attested checks; admission planner 8/8, execution pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0162-diagnostic-bounded-receipts.md",
+      "role": "EV-0162 19/19 new synthetic capture and receipt tests; trusted runner pending"
     }
   ],
   "existingGovernance": {
@@ -2399,6 +2408,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "67b31d76d007cbd095ec17f732a0a507b6b1bab933ba5ab1af2d1bf6d2cbbac6"
+    "canonicalSha256": "1964eb823f7e0a798c742ec05304ae4e5dd89fa5359a5b12a26452cf8afd06bb"
   }
 }

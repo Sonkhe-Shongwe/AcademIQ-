@@ -567,3 +567,7 @@ Exact EV-0158 result READY_FOR_REVIEW with 27 self-tests, 37 pins, 92 candidate 
 ## 2026-12-11 | EV-0161 provenance and admission planner
 
 Owner confirms original verification logs untouched. Reconcile 92 historical checks with machine-chain limitation retained. Eight isolated admission tests passed; execution adapter and 269 product checks pending. No product acceptance change.
+
+## 2026-12-11 | EV-0162 bounded capture and suite receipts
+
+Linux per-stream output caps, process-group settlement and exclusive bound suite receipts; 19/19 new combined synthetic tests. Trusted batch integration and actual WSL pending. No product execution or acceptance change.

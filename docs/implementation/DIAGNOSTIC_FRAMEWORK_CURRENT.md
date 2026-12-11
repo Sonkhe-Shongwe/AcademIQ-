@@ -23,7 +23,11 @@ Structured per-suite start record before launch; independent stdout/stderr, elap
 
 Diagnostic levels: environment, execution, application invariant, root cause and recovery. Record observed facts separately from hypotheses; classify based on evidence and record next action, not guessed root cause. Known hazards: child masks for intentional permission fixtures, closed SQLite immutable readback only if exclusive closed DB and no WAL/SHM/journal (verify hashes before/after), exact package path/inventory checks, independent test count verification, complete receipt capture from before launch. Never weaken application protections to satisfy a test.
 
-## Current EV-0161 disposition
+## Current EV-0162 disposition
+
+Bounded Linux capture and exclusive suite receipt libraries 19/19 new synthetic tests (EV-0162). Per-stream caps, same-group settlement and receipt reuse tested on non-root Linux only; actual WSL, escaped descendants, hard host deadline, complete source/tool/runtime binding, fixed batch runner and real core parser integration remain unverified. No product execution CLI yet. Prior EV-0161 disposition below retained for history.
+
+### EV-0161 disposition
 
 Owner confirmation resolves provenance at bounded owner-attested scope (EV-0161); 92 retained historical checks, 269 remaining. Machine chain absent. Admission planner (8/8 isolated synthetic tests) supplies plan only; full adapter still pending, including source/tool pin enforcement, live read-only receipt binding, environment, fixture/process/output custody and resume/report. No replay or product credit. Historical EV-0159 plan below retained.
 
