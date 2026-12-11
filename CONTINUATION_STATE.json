@@ -38,7 +38,7 @@
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
         "ADR-027 exact installer grant and ADR-028/029/030 one-time WSL setup, APT and recovery grants consumed; ADR-031 bounded FX-06 target purpose fulfilled. No replay or extension. Full original clauses retained in docs/ENGINEERING_DECISIONS_CURRENT.md, docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md and EV-0158 parent state; no alteration of approval boundaries.",
-        "EV-0156 temporary P2 feature hold for lean ADVF support; no CI activation. EV-0158 exact preflight only until result and provenance adjudicated; no remaining P2 tests until execution adapter ready."
+        "EV-0156 temporary P2 feature hold for lean ADVF support; no CI activation. EV-0160 owner-reported EV-0158 preflight ready for review; provenance confirmation and execution adapter required before remaining product tests. No replay."
       ],
       "authorizationRequired": false
     },
@@ -1595,6 +1595,11 @@
       "path": "docs/evidence/2026-12-11-EV-0159-diagnostic-consolidation-audit.md",
       "purpose": "EV-0159 combined 39-test verification and consolidation audit",
       "status": "tested"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0160-diagnostic-preflight-observed.md",
+      "purpose": "EV-0160 owner-observed preflight result and pending provenance boundary",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1603,10 +1608,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0159 complete repository inventory (422 parent blobs), current-document consolidation, combined exact diagnostic Python files 39/39 passed in 14.425s non-root Linux. Same checks, no extra product credit. Actual EV-0158 preflight and provenance pending; 92 prior candidate, 269 planned remaining. P2 hold; 0/5, 0/3, overall 6/33.",
+    "evidenceSummary": "EV-0160 owner screenshot shows elevated EV-0158 exact bridge READY_FOR_REVIEW: 27/27 framework self-tests, 37 source pins, 92 candidate retained, 269 remaining, OWNER_PROVENANCE_REQUIRED. EV-0159 independent Linux 39/39 retained, no added distinct coverage or product credit. Actual raw log custody and owner provenance pending; P2 hold, 0/5, 0/3, overall 6/33.",
     "unexecutedChecks": [
-      "EV-0159 canonical docs/implementation/ADVF_PREFLIGHT_HANDOFF.md retains EV-0158 exact owner-local preflight (no new attempt). Review result/provenance and finalize execution adapter before remaining 269 P2 checks; feature hold retained.",
-      "Combined 39 synthetic tests passed, Windows mocked; real owner Windows/WSL, NTFS/ACL, owner log provenance, full runtime binding, process custody, streaming output caps and product execution CLI remain unverified. Connector-equivalent state validation; no native validator or product execution.",
+      "EV-0160 owner preflight observed; same attempt must not repeat. Owner confirmation of original EV-0153/0154 log provenance and reviewed execution adapter required before remaining 269 P2 checks.",
+      "Combined 39 synthetic framework tests retained; owner preflight reports 27 and 37 pins, not independent inspection of actual raw logs or host. Complete runtime binding, process custody, streaming output caps and product execution CLI remain unverified. Connector-equivalent state validation; no native validator or product execution.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1686,8 +1691,8 @@
     {
       "id": "AQ-ADVF-LOCAL",
       "severity": "high",
-      "summary": "EV-0159 39/39 combined exact diagnostic self-tests; actual owner preflight and prior-log provenance, complete runtime binding, hard cross-platform deadline/process custody, bounded streaming logs and execution/status/resume/report wiring pending. No automatic remote receipt access.",
-      "mitigation": "Use canonical ADVF preflight handoff, same exact EV-0158 attempt; inspect existing result if present, no retry or product execution until reviewed. Preserve logs; no CI activation or raw transfer."
+      "summary": "EV-0160 owner screenshot shows exact bridge READY_FOR_REVIEW; 27 framework tests, 37 pins, 92 candidate retained, 269 remaining; owner provenance required. EV-0159 39 distinct synthetic tests retained. Complete runtime binding, hard deadline/process custody, bounded streaming logs and execution/status/resume/report wiring pending.",
+      "mitigation": "Do not repeat preflight. Obtain owner confirmation of original unmodified log provenance; adjudicate candidate evidence, verify execution adapter before remaining tests. Preserve logs; no CI or raw transfer."
     }
   ],
   "blockers": [
@@ -1727,7 +1732,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "ae425ea7f6070a65c53be453ccad10b41f652d3a",
+      "remoteHeadSha": "747e70e95eb2b80b9ec06e323d40ac10d0dc091f",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1736,7 +1741,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0159 audit complete; pending EV-0158 bounded owner-local preflight only via docs/implementation/ADVF_PREFLIGHT_HANDOFF.md. Administrator PowerShell in verified primary clone, no active AcademIQ build/test; exact bridge blob ebbbcece751b5b7ddc7caefd33b254f11dfc0cb8, same fixed preflight-0158 identity. If already attempted, report existing allowlisted receipt or unresolved state, do not rerun. No remaining 269 product tests until result/provenance reviewed and execution adapter ready. 39/39 synthetic framework self-tests; 92 prior candidate checks; P2 feature hold, 0/5, 0/3, overall 6/33. No CI activation, install, private transfer, native expansion, production, deployment/release or A7.",
+  "nextAuthorizedAction": "EV-0160: exact EV-0158 owner-local preflight returned READY_FOR_REVIEW, 27/27 self-tests, 37/37 pins, 92 candidate retained, 269 remaining, OWNER_PROVENANCE_REQUIRED. Do not rerun. Next obtain owner confirmation that original EV-0153 and EV-0154 logs are the unmodified original outputs of their respective attempts, with no substitution or editing; if uncertain preserve limitation and diagnose read-only. No raw transfer. Then adjudicate candidate evidence and complete/verify execution adapter before any remaining product tests. P2 hold, 0/5, 0/3, overall 6/33; no CI, new installations, native expansion, production, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2349,6 +2354,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0159-diagnostic-consolidation-audit.md",
       "role": "EV-0159 current-document and diagnostic verification audit"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0160-diagnostic-preflight-observed.md",
+      "role": "EV-0160 exact preflight result observed; owner provenance and execution adapter pending"
     }
   ],
   "existingGovernance": {
@@ -2381,6 +2390,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "30d38530dcaee35e51ffd6b04df8d3a68c7a1208501a0e674c479d4570401d33"
+    "canonicalSha256": "15fe5a5f49baffcc8e741fcfe129b009d3329ae532ed41d4526bf267de099353"
   }
 }

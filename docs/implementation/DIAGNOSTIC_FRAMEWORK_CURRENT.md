@@ -23,6 +23,10 @@ Structured per-suite start record before launch; independent stdout/stderr, elap
 
 Diagnostic levels: environment, execution, application invariant, root cause and recovery. Record observed facts separately from hypotheses; classify based on evidence and record next action, not guessed root cause. Known hazards: child masks for intentional permission fixtures, closed SQLite immutable readback only if exclusive closed DB and no WAL/SHM/journal (verify hashes before/after), exact package path/inventory checks, independent test count verification, complete receipt capture from before launch. Never weaken application protections to satisfy a test.
 
+## Current EV-0160 disposition
+
+Owner screenshot reports exact EV-0158 preflight READY_FOR_REVIEW, 27/27 tests, 37 pins, 92 candidate and 269 remaining, OWNER_PROVENANCE_REQUIRED. This supersedes pending-preflight wording in the historical EV-0159 plan below. No replay. Next owner confirmation of original unmodified legacy logs, adjudication and execution adapter verification before remaining product tests. No new product credit or authority.
+
 ## Bounded work plan
 
 | ID | Deliverable | Status at EV-0159 |

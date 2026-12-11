@@ -559,3 +559,7 @@ Narrow Windows/WSL preflight bridge with fixed pins, deadlines, exclusive receip
 ## 2026-12-11 | EV-0159 diagnostic consolidation audit
 
 Correct stale P1/P2 live routing, consolidate exact preflight handoff, review residual risks, verify 39/39 combined diagnostic self-tests (14.425s); no application or acceptance changes, no new owner execution.
+
+## 2026-12-11 | EV-0160 owner-observed diagnostic preflight
+
+Exact EV-0158 result READY_FOR_REVIEW with 27 self-tests, 37 pins, 92 candidate and 269 remaining. Missing legacy provenance remains explicit; no replay or product execution, no earned progress change.
