@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P2-M01 assessment management; portable)",
+      "title": "Working vertical slices (P2-M02 official dates and personal targets; portable)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
@@ -1700,6 +1700,11 @@
       "path": "docs/evidence/2026-12-11-EV-0176-http-pass-browser-correction.md",
       "purpose": "EV-0176 HTTP pass and bounded browser-only correction",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0177-p2-m01-bounded-closure.md",
+      "purpose": "EV-0177 browser verification and bounded P2-M01 milestone closure",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1708,9 +1713,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0176 owner-observed HTTP COMPLETE, 64/64 (22 new, 42 affected), 1 smoke, 28 exact pins match live tree; 2860ms suite elapsed sum. Browser 40 pending; one bounded short-path correction handoff authored, static only, root cause unproven. Prior recovery 123/123 and 9 isolated presentation assertions retained. P2 0/5, 0/3, overall 6/33.",
+    "evidenceSummary": "EV-0177 40/40 browser owner-observed, 64/64 HTTP retained (104/104 workspace total at same 28 pins); one browser smoke, 17597ms sum suite elapsed, zero failures. EV-0171 recovery 123/123 exact pins retained. P2-M01 fixed bounded milestone verified; 1/5 implemented/verified (20%), formal 0/3, overall 6/33. C04.3 future assessment-linked reminder integration and FX-07 M02 obligations remain.",
     "unexecutedChecks": [
-      "EV-0176 HTTP 64/64 complete; 40 browser checks pending with one short-path correction smoke. C04.3 and M01 closure pending. No HTTP or recovery replay.",
+      "EV-0177 P2-M01 bounded milestone verified; next M02 typed official dates and independent personal targets, full FX-07/P2-C01 pending. Future assessment-linked reminder reconciliation remains required at applicable integration; broader P2 and native obligations open. No replay.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1785,8 +1790,8 @@
     {
       "id": "AQ-P2-M01-CANDIDATE",
       "severity": "high",
-      "summary": "EV-0176 HTTP 64/64 owner-observed at pinned EV-0172 product source. Browser TARGET_CLOSED cause unresolved, one short-path correction prepared, 40 browser checks pending. Manual-only editor, session-bound review, future assessment-target reminder dependency remain.",
-      "mitigation": "Run browser-only correction once, preserve prior results, stop on failure and diagnose actual private crash evidence. Review original M01 closure requirements after browser proof; do not weaken criteria."
+      "summary": "EV-0177 P2-M01 verified at bounded portable scope, 104/104 workspace and prior 123/123 recovery. Manual editor excludes evidence-linked/unsupported precision; session-bound confirmation and assessment-linked reminder integration remain limitations. Full FX-07 and native/production scope not claimed.",
+      "mitigation": "Advance M02 typed date/target functionality and applicable FX-07 evidence; preserve future assessment-linked reminder requirement for integration, no acceptance waiver. Reuse existing successful browser configuration, do not replay consumed checks."
     },
     {
       "id": "AQ-ADVF-LOCAL",
@@ -1832,7 +1837,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "97df1e96cb045ced57b96b0be2ba278a9000767b",
+      "remoteHeadSha": "e23282a20007ea5070f050017a936a7a1f34a52a",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1841,7 +1846,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0176 owner-observed workspace-http-0175-001 COMPLETE: 64/64 HTTP checks (22 assessment 847ms, 42 existing 2013ms), 1 smoke, 28 pins, zero failures. No replay; HTTP evidence retained at exact EV-0172 source plus EV-0173 test overlay. Next sole owner-local action docs/implementation/P2_WORKSPACE_VERIFICATION_HANDOFF.md once: b176 short-path browser-only correction in existing private non-root WSL companion from Administrator PowerShell. Existing browser receipt PROCESS_FAILED/TARGET_CLOSED root cause not established; restore short distinct browser profile/temp/cache/config layout and selected session environment based on prior successful P1 configuration; one smoke then 16 assessment and 24 affected P1 browser checks only if smoke passes. Reuse existing bounded receipt tools and source; no new runner, downloads, setup replay or policy change. Check prior HTTP receipt hashes, pins and browser identity, observe related process presence before/after, stop on first failure; no blind retries. If browser smoke fails again inspect exact private crash/exit evidence before any further correction. M01 closure review and C04.3 remaining dependency after evidence, M02 next under roadmap. P2 0/5, 0/3, overall 6/33. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0177 b176 owner-observed COMPLETE, 40/40 browser (16 assessment 7392ms, 24 P1 10205ms), 1 smoke, 28 pins, 64 HTTP retained; all 104 workspace checks reconciled. Both workspace and recovery pin inventories match live tree; no replay. Bounded portable P2-M01 verified/closed against fixed roadmap row (create/edit/status, reviewed withdrawal history, optional weights and honest unknowns), P2 1/5 implemented and verified (20%, +20pp), P2-C01/FX-07 not yet earned; C04.3 current task-only noninterference verified, future assessment-linked reminder reconciliation still required when applicable, not waived. Manual-only evidence-backed correction limitation and session-bound preview noted. Next P2-M02 official dates and personal targets under existing ADR-024: inspect adopted C04.2, typed time and SetPersonalTarget contracts and FX-07; implement bounded core and user-facing typed date-only/zoned due date and independent personal target with exact UTC normalization, version/history and status independence; preserve v7 default and immutable migration history, verify smallest affected functional increment before expansion. Use existing successful short browser path/session configuration and existing bounded tools if required; no new framework or repetitive batches. Formal P2 0/3, overall 6/33. No live data, native expansion, CI, installations, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2522,6 +2527,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0176-http-pass-browser-correction.md",
       "role": "EV-0176 owner-observed 64/64 HTTP; remaining browser path"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0177-p2-m01-bounded-closure.md",
+      "role": "EV-0177 104/104 workspace, bounded M01 closure, M02 next"
     }
   ],
   "existingGovernance": {
@@ -2554,6 +2563,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "91fb31e28253cff5c3288fa8c4dea886792b3ef1c081c0b3e40a2966d8a5a650"
+    "canonicalSha256": "6129f5dd9c51448058256c2315ca10dadfe21f0e8b3360e23ea4fcd3cea0d87e"
   }
 }

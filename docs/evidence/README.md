@@ -180,6 +180,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0174 | [Browser smoke stop](2026-12-11-EV-0174-browser-smoke-stop.md) | 0/104 launched; read-only receipt diagnosis |
 | EV-0175 | [Independent HTTP verification](2026-12-11-EV-0175-independent-http-verification.md) | Browser process failed; separate 64 HTTP and 40 browser checks |
 | EV-0176 | [HTTP pass and browser-only correction](2026-12-11-EV-0176-http-pass-browser-correction.md) | 64/64 HTTP, browser 40 pending |
+| EV-0177 | [P2-M01 bounded closure](2026-12-11-EV-0177-p2-m01-bounded-closure.md) | 104/104 workspace; M01 verified; P2 1/5 |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

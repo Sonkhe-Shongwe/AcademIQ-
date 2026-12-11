@@ -627,3 +627,7 @@ Reconcile owner browser diagnostic. Separate HTTP from browser prerequisites usi
 ## 2026-12-11 | EV-0176 HTTP integration pass
 
 64/64 independent HTTP checks passed, owner-observed. Retire HTTP handoff; one browser-only short-path correction prepared, 40 checks pending. No formal acceptance change.
+
+## 2026-12-11 | EV-0177 P2-M01 bounded milestone closure
+
+Browser 40/40 and retained HTTP 64/64; workspace 104/104 owner-observed. Fixed M01 verified, P2 1/5 implemented/verified; formal 0/3 unchanged. M02 next. No product changes.
