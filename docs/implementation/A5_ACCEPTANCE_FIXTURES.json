@@ -127,8 +127,8 @@
       "route": "portable+target",
       "input": "Archive M1 with historical completed work, future pending reminder; restart, restore; keyboard-only navigation.",
       "expected": "History survives; active work/reminders suppressed or reviewed safely; restoration preserves ID; visible focus and accessible controls.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-11-EV-0150-p1-bounded-closure.md"
     },
     {
       "id": "FX-07",

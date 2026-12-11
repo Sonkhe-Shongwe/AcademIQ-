@@ -209,11 +209,11 @@
         {
           "id": "P1-C03",
           "description": "Archive/restore preserves historical records; restart and keyboard journey verified",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-11-EV-0150-p1-bounded-closure.md"
         }
       ],
-      "status": "in_progress"
+      "status": "accepted"
     },
     {
       "id": "P2",

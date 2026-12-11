@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P1 portable and bounded Windows target follow-up; P0 closed)",
+      "title": "Working vertical slices (P2 portable next; P0/P1 bounded delivery closed)",
       "prerequisites": [
         "A5 adopted; independently testable portable slices under ADR-024 and phased native P0 implementation/synthetic integration under ADR-026; applicable TG prerequisites retained",
         "P0 bounded delivery accepted EV-0110; ADR-027 exact installer execution/removal consumed. P1 portable under ADR-024 and bounded target follow-up under ADR-031; no irreversible native commitment, further installer execution, production data, deployment, release, paid services, global installation or private transfer; A7 separate.",
@@ -41,7 +41,7 @@
         "ADR-028: explicit one-time P1-WSL-001 project-scoped Ubuntu-24.04 verification setup and synthetic browser run authorized. Pinned Node/wheels/official browser revision only, private ext4 execution companion and ignored primary-clone logs; no system libraries installation, global changes, policy bypass, production or native grant. Stop and reconcile failures; no replay without reconciliation. Historical one-time grant consumed EV-0124; no replay.",
         "ADR-029: explicit narrow Ubuntu-24.04 system-library installation grant for libnspr4, libnss3, libasound2t64 and necessary libasound2-data. P1-WSL-002 only; APT simulation, approved signed Ubuntu repository candidates, exact versions, no unrelated configuration, upgrades or removals. Root only for this library transaction; browser tests non-root. Preserve all other restrictions and partial artifacts. Historical one-time grant consumed EV-0124; no replay.",
         "ADR-030: owner-approved APT metadata refresh within existing Ubuntu-24.04 and resumed four-package ADR-029 grant, P1-WSL-003 only. No unrelated upgrades/removals, repository configuration, extra packages or redownload of toolchain. Refresh signed indexes, guard exact candidate plan, download before install, separate readiness and tests, preserve prior failed evidence. Root only for approved APT stage. Historical one-time grant consumed EV-0124; no replay.",
-        "ADR-031: owner approves bounded synthetic P1 Windows native development and target verification for original FX-06 and applicable TG05 only, conditional on portable migration custody verification. Existing rights-cleared R0 dependencies and tools, preserve P0 and owner data, no installation, settings changes, additional dependency acquisition without separate applicable authority, production commitment, deployment, release, A7 or P2. Administrator PowerShell for owner-local steps. Portable prerequisite passed EV-0131; existing environment preflight passed per owner EV-0133. Exact selected graph/features and unpacked source checks remain before build."
+        "ADR-031: owner approves bounded synthetic P1 Windows native development and target verification for original FX-06 and applicable TG05 only, conditional on portable migration custody verification. Existing rights-cleared R0 dependencies and tools, preserve P0 and owner data, no installation, settings changes, additional dependency acquisition without separate applicable authority, production commitment, deployment, release, A7 or P2. Administrator PowerShell for owner-local steps. Portable prerequisite passed EV-0131; existing environment preflight passed per owner EV-0133. Exact selected graph/features and unpacked source checks remain before build. Bounded target purpose fulfilled EV-0150; no replay or extension. P2 portable admitted under existing ADR-024 after P1 closure."
       ],
       "authorizationRequired": false
     },
@@ -78,7 +78,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC-01 through AC-12 adopted; product 0/12 and foundation 0/4. Original 33 delivery checks adopted; bounded P0 accepted 3/3; P1-C01/C02 individually accepted at original portable fixture scope, P1-C03 pending FX-06 target and applicable recovery follow-up; 5/33 overall. P1 5/5 bounded milestones, package not closed. EX-01/02 exploratory; optional AI initially disabled. TG01-TG08 open. Scorecard owns earned credit."
+    "summary": "AC-01 through AC-12 adopted; product 0/12 and foundation 0/4. Original 33 delivery checks adopted; P0 3/3 accepted EV-0110; P1 3/3 accepted EV-0129/0150 at bounded portable+target scope; 6/33 overall, packages closed 2/11. P2 portable next, not started. EX-01/02 exploratory; optional AI initially disabled. TG01-TG08 open. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -1473,6 +1473,11 @@
       "path": "docs/evidence/2026-12-11-EV-0149-p1-restart-readback-correction.md",
       "purpose": "EV-0149 non-mutating restart readback correction and evidence; Windows pending",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0150-p1-bounded-closure.md",
+      "purpose": "EV-0150 independent bounded P1 closure adjudication of owner-observed FX-06 and retained source evidence",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1481,11 +1486,11 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0149 owner reports EV-0148 archive/readback pass then restart ACL_OWNER; Get-Acl reports WAL/SHM incorrect owners, two main DB owners correct. Prior Python WAL readback strongly suspected of creating sidecars. Preserve old fixtures; guarded closed immutable readback prepared, Linux primitive smoke passed. Prior 36/36 native tests/build and 252 dependencies retained. P1 5/5, formal 2/3, overall 5/33.",
+    "evidenceSummary": "EV-0150 owner-observed FX-06 complete: archive gen4, actual restart, restore/review gen5, M1/history preserved, keyboard/focus YES, immutable DB/FK/integrity and registered/pending custody true; sidecars absent before/after. EV-0146 native 36/36/build/252 selected dependencies, EV-0131 portable 95/95 retained. Independent evidence adjudication P1-C03 accepted; P1 3/3, 5/5 milestones; overall 6/33, closed 2/11.",
     "unexecutedChecks": [
-      "P1-C03/FX-06 and applicable TG05 pending. EV-0149 fresh two-window restart with corrected non-mutating readback, actual restart/restore/review and keyboard/focus observation; independent adjudication. No build/test replay.",
-      "EV-0149 owner screenshots support sidecar ownership mismatch and startup refusal; actual sidecar creation not independently observed. Linux SQLite primitive smoke passed; connector-equivalent state checks only, full Windows runner/native validator pending. Ordinary-user and keyboard-only close unverified.",
-      "Remaining 28 original delivery checks; P0 three accepted EV-0110 and P1 two accepted EV-0129.",
+      "P2-M01 portable assessment domain, FX-07 and applicable TG05; P2 not started. No repeat P1 tests without material regression.",
+      "EV-0150 connector-equivalent structural validation, exact 34 native and 22 portable pins; owner-reported Windows execution and receipt, no independent local raw file inspection or native validator. Ordinary-user, keyboard-only window close and full accessibility unverified.",
+      "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
       "Broader accessibility, supported-target runtime and rights verification"
@@ -1513,7 +1518,8 @@
       "P0-C02",
       "P0-C03",
       "P1-C01",
-      "P1-C02"
+      "P1-C02",
+      "P1-C03"
     ],
     "sourceRevision": {
       "headSha": null,
@@ -1550,8 +1556,8 @@
     {
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
-      "summary": "P1-M01 through M05 bounded portable verified, including owner-reported WSL browser journey 24/24 and HTTP 42/42. UI synthetic-only loopback; no authentication against other local processes or production use. Scoped revisions and synthetic candidates read-only, 20-row pages, period form maximum 99 active choices, narrow task/reminder lifecycle and archive limits 200 tasks/rules retained. Browser focus measured on skip link, narrow viewport checked on one page, not full accessibility audit. Bounded academic DB+blob backup and sealed restore verified EV-0126; bounded trusted writable activation, desired reminder generation fencing and v6-v7 SQLite migration interruption verified EV-0128; bounded offline v6 pre-migration DB+blob proof verified EV-0131; browser activation wiring, FX-06 Windows target follow-up, native integration, P2/P4/P5 behavior remain. P0 native v2 unchanged.",
-      "mitigation": "Prior portable 95/95 and native 36/36/build pass retained. EV-0149 archive pass, restart ACL_OWNER and incorrect sidecar owners, corrected immutable closed readback pending. No native delivery or ordinary-user proof."
+      "summary": "P1 5/5 bounded portable milestones verified; 3/3 original formal delivery checks accepted EV-0129/0150. Portable synthetic loopback and scoped source/revision/academic lifecycle, backup and migration custody limits retained. Windows fixed M1 elevated synthetic target, 36/36 native tests, actual restart/restore/review and guarded readback passed; no general native academic migration, native reminder delivery, broader accessibility, production use or ordinary-user proof. P0 native v2 unchanged.",
+      "mitigation": "Retain all broader applicable TG/AC/F and later P2/P4/P5/P9/P10 obligations; no automatic full-gate or production credit. Preserve EV-0131, EV-0146 and EV-0150 evidence; do not replay unchanged tests. ADR-031 purpose fulfilled; P2 portable only under ADR-024."
     }
   ],
   "blockers": [
@@ -1566,12 +1572,6 @@
       "summary": "A7 integrated acceptance and release require separate authority; native commitments remain held",
       "severity": "high",
       "blockingTarget": "A7 and restricted platform work"
-    },
-    {
-      "id": "AQ-P1-TARGET-AUTH",
-      "summary": "EV-0149 archive pass then restart ACL_OWNER; owner diagnostic incorrect WAL/SHM owners. Guarded immutable verification correction, fresh fixture restart and keyboard/focus/custody evidence pending, no rebuild.",
-      "severity": "high",
-      "blockingTarget": "P1-C03 and P1 closure/P2 progression"
     }
   ],
   "interruptedOperation": null,
@@ -1597,7 +1597,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "3ff2a94dbc8d2eb3b8d438a479e6fa009e0e50bb",
+      "remoteHeadSha": "bd88856fadd23f07a1c5376bcaddb154dcae8092",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1606,7 +1606,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0149 reconcile archive pass, restart ACL_OWNER and incorrect WAL/SHM ownership. Request pinned research/probes/p1_native/finish_restart_immutable.py from verified EV-0149 containing commit in fresh handoff-0149 directory, Administrator PowerShell primary clone, no active application. Reuse exact executable, fresh fx06-004, two windows archive/X close then restore/review/X close. Closed immutable readback only with absent sidecars before/after and unchanged DB hash, explicit connection close. Preserve old fixtures/logs; no ACL changes, deletion, build/test replay, acquisition/install, production, deployment/release/A7/P2. Reconcile receipt before C03 adjudication.",
+  "nextAuthorizedAction": "EV-0150 P1 bounded closure accepted, 5/5 milestones and 3/3 checks, overall 6/33, closed 2/11. Begin P2-M01 portable assessment domain under existing ADR-024: read adopted P2 milestone catalogue, A5 physical model, command/request contracts and FX-07, inspect existing portable task/assessment and shared transaction boundaries, implement and verify first bounded milestone without changing P0/P1 or original criteria. Applicable TG05 retained. P2 not started at this checkpoint. No owner-local action now; preserve all prior evidence and artifacts, no redundant P1 build/test replay. No new native authority, installation, acquisition, production, irreversible commitment, deployment/release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2179,6 +2179,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0149-p1-restart-readback-correction.md",
       "role": "EV-0149 restart ownership failure and verification correction; actual restart pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0150-p1-bounded-closure.md",
+      "role": "EV-0150 P1 bounded closure, C03 accepted, P2 portable next"
     }
   ],
   "existingGovernance": {
@@ -2211,6 +2215,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "a8531a77f326040f8b7b24eef4c91554ebdefcac0ef5b7e8e9b6655aba8a466a"
+    "canonicalSha256": "1191a65ab4c0701606b4ce75e0b16662779d1d8418a95dbf7e919e1bf5576edf"
   }
 }

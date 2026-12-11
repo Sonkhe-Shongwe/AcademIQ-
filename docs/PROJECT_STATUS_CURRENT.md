@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-11: EV-0149 archive passed; restart ACL_OWNER with incorrect sidecar ownership, non-mutating readback correction pending. P1 bounded portable milestones verified 5/5; C01/C02 accepted, C03 Windows target pending. EV-0131 portable custody 95/95, EV-0133 reported Windows preflight passed, EV-0134/0136/0137/0138/0139 native schema/lifecycle/private store, custody, backup/staging, writable activation and desktop bridge candidate compiled (owner-observed 36/36 tests passed). [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
+Updated 2026-12-11: EV-0150 bounded P1 closure accepted, 5/5 milestones and 3/3 original checks. EV-0146 owner-observed 36/36 native tests and desktop build; EV-0150 successful FX-06 Windows restart/restore/review and custody readback. P2 portable next, not started. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
 
 ## Product development dashboard (primary)
 
@@ -9,7 +9,7 @@ P0-M09 closed at bounded delivery scope; P1-M01/M02/M03/M04/M05 verified at boun
 | Package | Deliverable | Implemented milestones | Verified milestones | Formal checks | Closure |
 | --- | --- | ---: | ---: | ---: | --- |
 | P0 | Desktop foundation and database | 9/9 (100%) | 9/9 (100%) | 3/3 | Accepted; bounded elevated synthetic delivery |
-| P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 2/3 | C01/C02 accepted; C03 target pending |
+| P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P2 | Tasks, assessments and overview | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P3 | Calendar and replanning | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
@@ -20,9 +20,9 @@ P0-M09 closed at bounded delivery scope; P1-M01/M02/M03/M04/M05 verified at boun
 | P9 | Integrated quality and recovery | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 | P10 | Packaging and release readiness | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 
-Packages formally closed: 1/11. Original delivery checks earned: 5/33 (15.2%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
+Packages formally closed: 2/11 (18.2%). Original delivery checks earned: 6/33 (18.2%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
 
-## Active P1 milestone evidence
+## Completed P1 milestone evidence
 
 | Milestone | Status | Evidence / remaining proof |
 | --- | --- | --- |
@@ -30,9 +30,9 @@ Packages formally closed: 1/11. Original delivery checks earned: 5/33 (15.2%). N
 | P1-M02 | Verified | [EV-0113](evidence/2026-12-10-EV-0113-p1-module-membership-portable.md): 30/30 new, year and repeated modules, membership and archive guards |
 | P1-M03 | Verified | [EV-0114](evidence/2026-12-10-EV-0114-p1-workspace-source-slice.md), [EV-0115](evidence/2026-12-10-EV-0115-p1-scoped-revision-identity.md): 17/17 navigation/source links, 19/19 scoped revision and fixture candidate isolation; P5 import/extraction remains open |
 | P1-M04 | Verified | [EV-0116](evidence/2026-12-10-EV-0116-p1-academic-lifecycle-slice.md), [EV-0117](evidence/2026-12-11-EV-0117-p1-work-lifecycle.md): 17/17 restore/history, 16/16 actual task/reminder lifecycle; desired intent only, no native delivery |
-| P1-M05 | Verified | [EV-0124](evidence/2026-12-11-EV-0124-p1-browser-verified.md): 42/42 HTTP, 24/24 owner-reported actual WSL keyboard/browser journey; exact source pins matched; target follow-up outstanding; migration custody verified EV-0131 |
+| P1-M05 | Verified | [EV-0124](evidence/2026-12-11-EV-0124-p1-browser-verified.md): 42/42 HTTP, 24/24 owner-reported actual WSL keyboard/browser journey; exact source pins matched; target follow-up passed EV-0150; migration custody verified EV-0131 |
 
-Prior EV-0148: 5/5; current EV-0149: 5/5 (0 pp). Formal P1 2/3 unchanged. Archive verified; restart ownership failure, corrected readback pending.
+Prior EV-0149: 5/5; current EV-0150: 5/5 (0 pp). Formal P1 2/3 to 3/3 (+33.3 pp). Actual target journey complete; bounded closure accepted.
 
 ## Lifecycle and delivery (governance)
 
@@ -44,21 +44,21 @@ Prior EV-0148: 5/5; current EV-0149: 5/5 (0 pp). Formal P1 2/3 unchanged. Archiv
 | A3 | Provisionally accepted logical architecture for design |
 | A4 | Accepted current design; A4.1 historical comparison verified; A4.2 accepted |
 | A5 | Owner-adopted blueprint, accepted 1/1; runtime debt retained |
-| A6 | In progress; bounded P0 accepted, P1-M01/M02/M03/M04/M05 bounded portable verified |
+| A6 | In progress; bounded P0 and P1 accepted; P2 portable next |
 | A7 | Not started; separate authorization |
 
-| Metric | Prior EV-0148 | Current EV-0149 |
+| Metric | Prior EV-0149 | Current EV-0150 |
 | --- | ---: | ---: |
 | Accepted planning milestones | 5/8 (62.5%) | 5/8 (62.5%) |
 | P-series packages started | 2/11 (18.2%) | 2/11 (18.2%) |
 | P0 full delivery checks | 3/3 | 3/3 |
-| P1 formal delivery checks | 2/3 | 2/3 |
-| Full delivery checks | 5/33 | 5/33 |
+| P1 formal delivery checks | 2/3 | 3/3 |
+| Full delivery checks | 5/33 | 6/33 |
 | Product AC-01–12 | 0/12 | 0/12 |
 | Foundation F-01–04 | 0/4 | 0/4 |
 | Technical gates TG01–08 | 0/8 | 0/8 |
 
-EV-0110 closure earned +100 pp P0 and +9.1 pp overall delivery (historical); EV-0111 through EV-0128 change no formal counts; EV-0129 earns two original portable P1 checks (+6.1 pp overall). AC/F/TG and planning unchanged. 37 full technical experiment groups incomplete. [Adopted delivery matrix](implementation/A5_DELIVERY_MATRIX.json) and [acceptance criteria](ACCEPTANCE_CRITERIA.md) retain original identities, conditional P8 disposition, EX-01/02 exploratory, F-01 identity/governance, F-02 startup/recovery/checkpoint, F-03 privacy/isolation, F-04 validator/migration readiness.
+EV-0110 closure earned +100 pp P0 and +9.1 pp overall delivery (historical); EV-0111 through EV-0128 change no formal counts; EV-0129 earns two original portable P1 checks (+6.1 pp overall). EV-0150 earns C03 (+3.0 pp overall), closes P1. AC/F/TG and planning unchanged. 37 full technical experiment groups incomplete. [Adopted delivery matrix](implementation/A5_DELIVERY_MATRIX.json) and [acceptance criteria](ACCEPTANCE_CRITERIA.md) retain original identities, conditional P8 disposition, EX-01/02 exploratory, F-01 identity/governance, F-02 startup/recovery/checkpoint, F-03 privacy/isolation, F-04 validator/migration readiness.
 
 ## Historical source-coverage indicator (not earned acceptance)
 
@@ -97,14 +97,14 @@ P0 historical reporting details and partial/failed stages retained in [EV-0074](
 | P1 domain and workspace | 158/158 affected core at EV-0119; 42/42 HTTP, 24/24 actual browser at EV-0124 | [EV-0119](evidence/2026-12-11-EV-0119-p1-workspace-controls.md), [EV-0124](evidence/2026-12-11-EV-0124-p1-browser-verified.md); WSL not Windows |
 | P1 recovery | 63/63; 27/27; 95/95 (10 new, 85 affected regressions) | [EV-0126](evidence/2026-12-11-EV-0126-p1-academic-recovery-verified.md), [EV-0128](evidence/2026-12-11-EV-0128-p1-writable-activation-verified.md), [EV-0131](evidence/2026-12-11-EV-0131-p1-migration-custody-verified.md); bounded portable; owner-reported |
 | P1 Windows preflight | 9/9 artifacts, 252/252 cached archives | [EV-0133](evidence/2026-12-11-EV-0133-p1-native-preflight-verified.md); owner-reported, no compile or WebView launch |
-| P1 native candidate | 14 tests authored; 0 executed | [EV-0134](evidence/2026-12-11-EV-0134-p1-native-lifecycle-candidate.md); schema/lifecycle/private store only |
+| P1 native target | 36/36 native tests, 252 selected dependencies, two-window FX-06 complete | [EV-0146](evidence/2026-12-11-EV-0146-p1-native-tests-pass-desktop-stop.md), [EV-0150](evidence/2026-12-11-EV-0150-p1-bounded-closure.md); owner-observed elevated synthetic, no native delivery |
 
 Do not sum repeated suites or count source existence as runtime or acceptance. Historical P0 sub-suite results, package/installer byte sizes, resource observations, snapshot and dependency details are preserved in the [exact pre-audit scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/e7e355d060d3f8e5eca8540540b16109df7688d2/docs/PROJECT_STATUS_CURRENT.md) and immutable [evidence register](evidence/README.md). Native validator passed at an earlier owner-local revision EV-0050, not this audit. All broader ordinary-user, runtime, rights, release and custody obligations remain.
 
 ## Constraints and decisive next work
 
-ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. ADR-027 exact synthetic installer execution/removal completed and consumed; no irreversible stack selection, other installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 bounded closure achieved; ADR-028/029/030 WSL grants consumed EV-0124. ADR-031 authorizes only bounded P1 synthetic Windows follow-up; portable prerequisite EV-0131 and reported environment preflight EV-0133 satisfied. Exact dependency graph/features and unpacked cache verification, native custody/recovery, compilation and FX-06 evidence remain. Applicable TG05 retained. R0 additional expenditure.
+ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. ADR-027 exact synthetic installer execution/removal completed and consumed; no irreversible stack selection, other installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 bounded closure achieved; ADR-028/029/030 WSL grants consumed EV-0124. ADR-031 authorizes only bounded P1 synthetic Windows follow-up; portable prerequisite EV-0131 and reported environment preflight EV-0133 satisfied. Exact graph/features/unpacked checks, native custody/recovery tests and FX-06 journey passed at bounded scope; ADR-031 purpose fulfilled. Broader TG05 retained. R0 additional expenditure.
 
-Next: bounded ADR-031 Windows registered/pending custody, complete recovery/epoch fencing and narrow desktop bridge; exact graph/cache verification and offline build/FX-06 target journey after candidate ready. No new installation or P2 before closure.
+Next: P2-M01 portable assessment domain under ADR-024; inspect adopted contracts, catalog, FX-07 and applicable TG05. P2 not started. No new native authority, installation, production, deployment, release or A7.
 
 Historical failures and superseded instructions remain in the [evidence register](evidence/README.md), [changelog](../CHANGELOG.md) and [pre-audit scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/308303a0bb613c6ea98afe2bcf8d702baa2a2618/docs/PROJECT_STATUS_CURRENT.md). EV-0133 local checkout reported clean at observation, not current independent custody or sync evidence; unpublished work remains unverified. Retired Claude alternative excluded. No historical evidence deleted.

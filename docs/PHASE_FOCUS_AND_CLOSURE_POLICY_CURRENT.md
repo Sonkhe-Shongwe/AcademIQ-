@@ -31,30 +31,6 @@
 
 - ADR-031 / EV-0130: bounded P1 synthetic Windows native development and verification for original FX-06 and applicable TG05 after successful portable migration custody proof and rights/toolchain preflight. Existing rights-cleared R0 dependencies only; preserve P0, no new installs/settings, production, irreversible platform commitment, deployment/release/A7, or P2 before closure. No automatic target/acceptance credit. [Target plan](implementation/P1_TARGET_VERIFICATION_PLAN.md).
 
-## Current disposition (EV-0149)
+## Current disposition (EV-0150)
 
-P0 accepted and ADR-027 consumed. ADR-028/029/030 setup/recovery grants consumed EV-0124; no replay. P1 5/5 bounded portable milestones, C01/C02 accepted EV-0129, C03/FX-06 Windows target pending. ADR-031 portable prerequisite EV-0131 and reported existing-environment preflight EV-0133 satisfied. Native schema/lifecycle/guarded store, fixed registered/pending custody, sealed backup/staging, writable activation and desktop candidate prepared EV-0132/0134/0136/0137/0138/0139, uncompiled; EV-0140/0141 consolidated runner prepared; execute only applicable deterministic staging/build and target evidence before adjudication. No new installer/dependency acquisition, irreversible commitment, production, deployment/release, A7 or P2 before closure. Live state owns execution, scorecard owns earned counts. Historical restrictions are superseded only by the exact later grants.
-
-
-EV-0142: native attempt 001 stopped before compilation; reconcile unpacked source mismatch read-only before any retry. Authority and holds unchanged.
-
-
-EV-0143: exact missing README diagnosed; bounded exclusive recovery from reviewed archive then attempt 002 pending. Authority/holds unchanged.
-
-
-EV-0144: recovery stopped at occupied destination; corrected bounded classification and preservation before retry. Authority/holds unchanged.
-
-
-EV-0145: bounded Windows alias verification correction, local proof pending. No cache changes, authority/holds unchanged.
-
-
-EV-0146: owner-observed native tests 36/36 and desktop build pass; Window 1 readback stopped. Reconcile only remaining desktop evidence; holds unchanged.
-
-
-EV-0147: extra actions explain Window 1 stop; guided remaining keyboard verification only, no rebuild. Holds unchanged.
-
-
-EV-0148: two-window remaining FX-06 journey, same original acceptance requirements; holds unchanged.
-
-
-EV-0149: archive pass; restart ACL_OWNER and incorrectly owned sidecars observed. Non-mutating verification correction only; no application security relaxation or holds change.
+P0 and P1 bounded delivery accepted (EV-0110, EV-0150); ADR-027 and ADR-028/029/030 consumed, no replay. ADR-031 bounded Windows target purpose fulfilled: 36/36 native tests, graph/unpacked verification and actual FX-06 restart/restore/review, owner-observed, with applicable TG05 evidence evaluated. P1 5/5 milestones, 3/3 checks; overall 6/33, closed 2/11. Original scope/denominators preserved. P2 portable sequential work now admitted by existing ADR-024; not started. No new native authority or installer, irreversible commitment, production, deployment/release or A7. Broader ordinary-user, accessibility, product, foundation and technical gate obligations remain open. Historical dispositions EV-0142 through EV-0149 retained at exact prior HEAD bd88856fadd23f07a1c5376bcaddb154dcae8092 and evidence register. Live state owns execution, scorecard owns earned counts.

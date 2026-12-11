@@ -11,32 +11,6 @@ Authority: ADR-031, bounded P1 synthetic native development and target verificat
 - Actual keyboard journey on the Windows target: create/use synthetic module with completed work and pending desired reminder, archive, restart, restore same identity and history, review reminder explicitly; visible focus, accessible controls, safe suppression, no obsolete automatic schedule. Native delivery is a later obligation. An installed MSI/NSIS candidate is not required by FX-06 (portable+target), and installer execution remains held.
 - Prepare minimal source and verification plan against the real adapter, build with existing permitted tools and dependencies, then use one consolidated owner-local batch (Administrator PowerShell; project-owned ignored paths only). No user files, personal data, private transfer, paid services, deployment, distribution, release, A7, P2 or scope/denominator change. Any newly discovered actual constraint is reported rather than waived.
 
-## Current disposition (EV-0149)
+## Closed disposition (EV-0150)
 
-ADR-031 grant EV-0130; portable prerequisite passed EV-0131 (95/95); reported read-only Windows preflight passed EV-0133 (9/9 artifacts, 252/252 cache archives). Do not replay either. EV-0132/0134 native schema, lifecycle and private store source prepared, EV-0136 adds fixed registered/pending custody and guarded reopening; EV-0137 adds DB+blob backup and sealed restore staging; EV-0138 adds writable activation and epoch/desired-generation fencing; EV-0139 adds desktop bridge and keyboard UI; 36 native tests passed and desktop built, owner-observed. EV-0140/0141 consolidates the pinned staging/graph/unpacked-source/build/test and keyboard runner; [owner handoff](P1_NATIVE_VERIFICATION_HANDOFF.md). [Native adapter design](../../src/native/p1_target/README.md) contains current source/staging boundary.
-
-Remaining sequence: execute the consolidated owner-local batch and actual keyboard journey, verify selected dependency graph/features and unpacked sources against reviewed pins before offline locked compile; execute actual supported-target evidence and independently adjudicate C03. Owner-local commands only when indispensable and consolidated, Administrator PowerShell. No source fixture downgrade, production data, extra installation, release or A7. P2 held until P1 closure. No full TG05/AC/F credit or ordinary-user claim. [Scorecard](../PROJECT_STATUS_CURRENT.md) owns counts and [live state](../../CONTINUATION_STATE.json) owns routing. [Previous exact plan](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/e7e355d060d3f8e5eca8540540b16109df7688d2/docs/implementation/P1_TARGET_VERIFICATION_PLAN.md).
-
-
-EV-0142: owner-observed attempt 001 stopped on UNPACKED_SOURCE_MISMATCH: static_vcruntime-3.0.0 before compilation. Preserve attempt and cache; read-only full selected inventory diagnosis first; no retry until reconciled. [Evidence](../evidence/2026-12-11-EV-0142-p1-target-attempt001-stop.md).
-
-
-EV-0143 diagnostic: 251/252 exact, only missing static_vcruntime-3.0.0 README.md, zero changed/extra files or diagnostic errors. Guarded exact-byte recovery then fresh attempt 002 prepared; no install/download or gate waiver. [Evidence](../evidence/2026-12-11-EV-0143-p1-readme-recovery.md).
-
-
-EV-0144: recovery stopped on DESTINATION_EXISTS. File-only inventory missed possible empty directory; type unconfirmed. Bounded classification/preservation wrapper prepared, attempt 002 not started. [Evidence](../evidence/2026-12-11-EV-0144-p1-readme-destination-stop.md).
-
-
-EV-0145: upstream confirms case-only README pair. Corrected runner requires exact local samefile and equal hashes for both names; no cache recovery or weakened byte checks. Attempt 002 pending. [Evidence](../evidence/2026-12-11-EV-0145-p1-windows-readme-alias.md).
-
-
-EV-0146: owner-observed 252/252 dependency proof, 36/36 native tests and desktop build pass. Window 1 DESKTOP_REMINDER stop; read-only state reconciliation pending. Do not repeat successful build/tests. [Evidence](../evidence/2026-12-11-EV-0146-p1-native-tests-pass-desktop-stop.md).
-
-
-EV-0147: diagnostic reconciled generation 8 from extra successful actions, no observed lifecycle defect. Three-window guided continuation with exact existing executable, separate fixture and no build/test replay prepared. [Evidence](../evidence/2026-12-11-EV-0147-p1-guided-keyboard-continuation.md).
-
-
-EV-0148: guided attempt valid archive/restore/review in one process; two-window restart evidence still required. No separate cancellation exercise required by FX-06.
-
-
-EV-0149: owner-observed archive pass, startup ACL_OWNER, two incorrectly owned SQLite sidecars; suspected verification readback contamination. Closed immutable readback with sidecar/hash guards prepared; preserve failed fixture and reuse executable. Linux primitive smoke passed; Windows runner pending.
+Bounded P1 Windows target follow-up completed: EV-0131 portable prerequisite 95/95, EV-0133 preflight, EV-0146 252 selected dependencies/36 native tests/build, EV-0150 actual archive/restart/restore/review, keyboard/focus owner observation, closed immutable DB and custody verification. [Closure evidence](../evidence/2026-12-11-EV-0150-p1-bounded-closure.md). Original P1-C03/FX-06 accepted and P1 closed. No repeat local operation or build required. Historical failure and correction records EV-0142 through EV-0149 remain at exact prior revision bd88856fadd23f07a1c5376bcaddb154dcae8092 and the evidence register. Native reminder delivery, ordinary-user, full accessibility, general migration/restore and broader TG05/AC/F obligations remain open. P2 portable next under ADR-024; no new native/installer/release authority.
