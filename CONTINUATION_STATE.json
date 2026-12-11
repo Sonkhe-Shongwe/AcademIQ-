@@ -1463,6 +1463,16 @@
       "path": "docs/evidence/2026-12-11-EV-0148-p1-simplified-restart.md",
       "purpose": "EV-0148 simplified restart verification; owner execution pending",
       "status": "implemented"
+    },
+    {
+      "path": "research/probes/p1_native/finish_restart_immutable.py",
+      "purpose": "EV-0149 non-mutating restart readback correction and evidence; Windows pending",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0149-p1-restart-readback-correction.md",
+      "purpose": "EV-0149 non-mutating restart readback correction and evidence; Windows pending",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1471,10 +1481,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0148 owner screenshot guided stop EXTRA_OR_WRONG_ACTION; log START/STATUS gen3, archive gen4, restore gen4, review gen5, valid M1/history and close. Prior 36/36 native tests/build verified. Two-window restart proof pending; no formal credit.",
+    "evidenceSummary": "EV-0149 owner reports EV-0148 archive/readback pass then restart ACL_OWNER; Get-Acl reports WAL/SHM incorrect owners, two main DB owners correct. Prior Python WAL readback strongly suspected of creating sidecars. Preserve old fixtures; guarded closed immutable readback prepared, Linux primitive smoke passed. Prior 36/36 native tests/build and 252 dependencies retained. P1 5/5, formal 2/3, overall 5/33.",
     "unexecutedChecks": [
-      "P1-C03/FX-06 and applicable TG05 pending: EV-0148 two-window archive/restart/restore/review, keyboard navigation/focus confirmation and independent custody readback; no rebuild/test replay.",
-      "EV-0148 connector-equivalent structural validation only; owner log screenshot, no independent local inspection or new target execution. Ordinary-user and keyboard-only window close unverified.",
+      "P1-C03/FX-06 and applicable TG05 pending. EV-0149 fresh two-window restart with corrected non-mutating readback, actual restart/restore/review and keyboard/focus observation; independent adjudication. No build/test replay.",
+      "EV-0149 owner screenshots support sidecar ownership mismatch and startup refusal; actual sidecar creation not independently observed. Linux SQLite primitive smoke passed; connector-equivalent state checks only, full Windows runner/native validator pending. Ordinary-user and keyboard-only close unverified.",
       "Remaining 28 original delivery checks; P0 three accepted EV-0110 and P1 two accepted EV-0129.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1541,7 +1551,7 @@
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
       "summary": "P1-M01 through M05 bounded portable verified, including owner-reported WSL browser journey 24/24 and HTTP 42/42. UI synthetic-only loopback; no authentication against other local processes or production use. Scoped revisions and synthetic candidates read-only, 20-row pages, period form maximum 99 active choices, narrow task/reminder lifecycle and archive limits 200 tasks/rules retained. Browser focus measured on skip link, narrow viewport checked on one page, not full accessibility audit. Bounded academic DB+blob backup and sealed restore verified EV-0126; bounded trusted writable activation, desired reminder generation fencing and v6-v7 SQLite migration interruption verified EV-0128; bounded offline v6 pre-migration DB+blob proof verified EV-0131; browser activation wiring, FX-06 Windows target follow-up, native integration, P2/P4/P5 behavior remain. P0 native v2 unchanged.",
-      "mitigation": "Prior portable 95/95 and native 36/36/build pass retained. EV-0148 guided lifecycle valid; two-window restart and keyboard/focus proof pending; no native delivery or ordinary-user proof."
+      "mitigation": "Prior portable 95/95 and native 36/36/build pass retained. EV-0149 archive pass, restart ACL_OWNER and incorrect sidecar owners, corrected immutable closed readback pending. No native delivery or ordinary-user proof."
     }
   ],
   "blockers": [
@@ -1559,7 +1569,7 @@
     },
     {
       "id": "AQ-P1-TARGET-AUTH",
-      "summary": "EV-0148 guided archive/restore/review valid within one process; remaining actual archived restart, keyboard/focus and custody evidence and C03 adjudication.",
+      "summary": "EV-0149 archive pass then restart ACL_OWNER; owner diagnostic incorrect WAL/SHM owners. Guarded immutable verification correction, fresh fixture restart and keyboard/focus/custody evidence pending, no rebuild.",
       "severity": "high",
       "blockingTarget": "P1-C03 and P1 closure/P2 progression"
     }
@@ -1587,7 +1597,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "78b873a635368602ffef82e91826a48b0db3a212",
+      "remoteHeadSha": "3ff2a94dbc8d2eb3b8d438a479e6fa009e0e50bb",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1596,7 +1606,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0148 reconcile guided stop: all three actions valid in same process, gen5. Request pinned research/probes/p1_native/finish_restart.py in fresh handoff-0148 directory, Administrator PowerShell primary clone; reuse verified executable, preserve prior fixtures/logs, fresh fx06-003. Two windows: archive and X close, reopen restore and review then X close. Keyboard navigation/actions and visible focus owner confirmation; X close permitted without keyboard-only close claim. Exact state transitions and custody readback. No rebuild, test replay, dependency acquisition, install, production, deployment/release/A7/P2. Reconcile receipt before C03 adjudication.",
+  "nextAuthorizedAction": "EV-0149 reconcile archive pass, restart ACL_OWNER and incorrect WAL/SHM ownership. Request pinned research/probes/p1_native/finish_restart_immutable.py from verified EV-0149 containing commit in fresh handoff-0149 directory, Administrator PowerShell primary clone, no active application. Reuse exact executable, fresh fx06-004, two windows archive/X close then restore/review/X close. Closed immutable readback only with absent sidecars before/after and unchanged DB hash, explicit connection close. Preserve old fixtures/logs; no ACL changes, deletion, build/test replay, acquisition/install, production, deployment/release/A7/P2. Reconcile receipt before C03 adjudication.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2165,6 +2175,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0148-p1-simplified-restart.md",
       "role": "EV-0148 guided stop reconciled; remaining two-window restart proof"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0149-p1-restart-readback-correction.md",
+      "role": "EV-0149 restart ownership failure and verification correction; actual restart pending"
     }
   ],
   "existingGovernance": {
@@ -2197,6 +2211,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "9c0b4ccab4984ed2298c41948c19aa77f79ca2f3d1c654bd41933ecff6f32d5b"
+    "canonicalSha256": "a8531a77f326040f8b7b24eef4c91554ebdefcac0ef5b7e8e9b6655aba8a466a"
   }
 }

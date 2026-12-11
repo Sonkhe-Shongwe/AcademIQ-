@@ -515,3 +515,7 @@ Owner diagnostic verified prior build/test hashes, extra valid desktop actions a
 ## 2026-12-11 | EV-0148 simplified FX-06 restart
 
 Guided attempt valid archive/restore/review in one process. Two-window restart test prepared; preserve prior evidence and reuse native build/tests. No acceptance credit.
+
+## 2026-12-11 | EV-0149 restart readback correction
+
+Owner observed archive pass and restart ACL_OWNER; WAL/SHM owners differ from expected. Correct verification readback to closed immutable SQLite with sidecar/hash guards; preserve fixtures and existing build/tests. Linux primitive smoke passed; Windows execution pending, no formal credit.

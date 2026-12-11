@@ -11,7 +11,7 @@ Authority: ADR-031, bounded P1 synthetic native development and target verificat
 - Actual keyboard journey on the Windows target: create/use synthetic module with completed work and pending desired reminder, archive, restart, restore same identity and history, review reminder explicitly; visible focus, accessible controls, safe suppression, no obsolete automatic schedule. Native delivery is a later obligation. An installed MSI/NSIS candidate is not required by FX-06 (portable+target), and installer execution remains held.
 - Prepare minimal source and verification plan against the real adapter, build with existing permitted tools and dependencies, then use one consolidated owner-local batch (Administrator PowerShell; project-owned ignored paths only). No user files, personal data, private transfer, paid services, deployment, distribution, release, A7, P2 or scope/denominator change. Any newly discovered actual constraint is reported rather than waived.
 
-## Current disposition (EV-0148)
+## Current disposition (EV-0149)
 
 ADR-031 grant EV-0130; portable prerequisite passed EV-0131 (95/95); reported read-only Windows preflight passed EV-0133 (9/9 artifacts, 252/252 cache archives). Do not replay either. EV-0132/0134 native schema, lifecycle and private store source prepared, EV-0136 adds fixed registered/pending custody and guarded reopening; EV-0137 adds DB+blob backup and sealed restore staging; EV-0138 adds writable activation and epoch/desired-generation fencing; EV-0139 adds desktop bridge and keyboard UI; 36 native tests passed and desktop built, owner-observed. EV-0140/0141 consolidates the pinned staging/graph/unpacked-source/build/test and keyboard runner; [owner handoff](P1_NATIVE_VERIFICATION_HANDOFF.md). [Native adapter design](../../src/native/p1_target/README.md) contains current source/staging boundary.
 
@@ -37,3 +37,6 @@ EV-0147: diagnostic reconciled generation 8 from extra successful actions, no ob
 
 
 EV-0148: guided attempt valid archive/restore/review in one process; two-window restart evidence still required. No separate cancellation exercise required by FX-06.
+
+
+EV-0149: owner-observed archive pass, startup ACL_OWNER, two incorrectly owned SQLite sidecars; suspected verification readback contamination. Closed immutable readback with sidecar/hash guards prepared; preserve failed fixture and reuse executable. Linux primitive smoke passed; Windows runner pending.
