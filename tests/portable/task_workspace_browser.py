@@ -63,8 +63,17 @@ def section(page,title):
 def value(page,title,text):
     return section(page,'Task: '+title).get_by_text(text,exact=True).count()==1
 
+def select_field(page,action,label,name):
+    # Nested SELECT options are included in Playwright label matching.
+    # Scope by the stable field name, verify the visible associated label,
+    # and keep real Tab/keyboard input rather than programmatic selection.
+    field=form(page,action).locator('select[name="'+name+'"]')
+    assert field.count()==1, 'SELECT_FIELD_UNIQUE'
+    assert field.evaluate("(e)=>Array.from(e.labels).map(l=>Array.from(l.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim())")==[label], 'SELECT_LABEL'
+    return field
+
 def choice(page,action,label,index,expected):
-    field=form(page,action).get_by_label(label,exact=True)
+    field=select_field(page,action,label,'taskPriority')
     focus(page,field)
     page.keyboard.press('Home')
     for _ in range(index):
@@ -151,7 +160,7 @@ with tempfile.TemporaryDirectory(prefix='aq-task-browser-',dir=os.environ['ACADE
         type_text(page,'Assessment title','A1','Register assessment')
         type_text(page,'Assessment type (assignment, exam, project, practical or other)','Assignment','Register assessment')
         press(page,'button','Register assessment')
-        field=form(page,'Create task').get_by_label('Linked assessment (optional)',exact=True)
+        field=select_field(page,'Create task','Linked assessment (optional)','taskAssessment')
         focus(page,field)
         page.keyboard.press('End')
         assert field.input_value()!=''
