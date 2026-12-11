@@ -1695,6 +1695,11 @@
       "path": "docs/evidence/2026-12-11-EV-0175-independent-http-verification.md",
       "purpose": "EV-0175 owner diagnostic reconciliation and independent HTTP routing",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0176-http-pass-browser-correction.md",
+      "purpose": "EV-0176 HTTP pass and bounded browser-only correction",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1703,9 +1708,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0175 owner-observed diagnostic receipt hashes match; PROCESS_FAILED, exit 1, 748ms, TARGET_CLOSED, no marker, 0 products. Browser cause unconfirmed. HTTP-only handoff prepared against exact staged 28 pins; no new execution/credit. 64 HTTP and 40 browser checks pending. EV-0171 recovery 123/123 and EV-0172 nine isolated assertions retained. P2 0/5, 0/3, overall 6/33.",
+    "evidenceSummary": "EV-0176 owner-observed HTTP COMPLETE, 64/64 (22 new, 42 affected), 1 smoke, 28 exact pins match live tree; 2860ms suite elapsed sum. Browser 40 pending; one bounded short-path correction handoff authored, static only, root cause unproven. Prior recovery 123/123 and 9 isolated presentation assertions retained. P2 0/5, 0/3, overall 6/33.",
     "unexecutedChecks": [
-      "EV-0175 independent 64 HTTP checks pending; 40 browser checks separately blocked by unconfirmed TARGET_CLOSED cause. Original workspace-0173-001 consumed. C04.3 and M01 closure pending.",
+      "EV-0176 HTTP 64/64 complete; 40 browser checks pending with one short-path correction smoke. C04.3 and M01 closure pending. No HTTP or recovery replay.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1780,8 +1785,8 @@
     {
       "id": "AQ-P2-M01-CANDIDATE",
       "severity": "high",
-      "summary": "EV-0175 owner diagnostic confirms browser process failure before product execution; TARGET_CLOSED symptom, underlying cause unresolved. 64 independent HTTP and 40 browser checks pending. Prior recovery and isolated presentation evidence retained. Manual-only editor, session-bound review and future assessment reminder dependency unchanged.",
-      "mitigation": "Use existing bounded tools and staged source for HTTP-only verification; do not expand diagnostics or replay browser. Resolve browser causally and verify remaining requirements before closure."
+      "summary": "EV-0176 HTTP 64/64 owner-observed at pinned EV-0172 product source. Browser TARGET_CLOSED cause unresolved, one short-path correction prepared, 40 browser checks pending. Manual-only editor, session-bound review, future assessment-target reminder dependency remain.",
+      "mitigation": "Run browser-only correction once, preserve prior results, stop on failure and diagnose actual private crash evidence. Review original M01 closure requirements after browser proof; do not weaken criteria."
     },
     {
       "id": "AQ-ADVF-LOCAL",
@@ -1827,7 +1832,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "6c7c70b5249cf7d741f97cd9cd1e278057ae8ccf",
+      "remoteHeadSha": "97df1e96cb045ced57b96b0be2ba278a9000767b",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1836,7 +1841,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0175 owner receipt diagnosis: PROCESS_FAILED capture/proof, exit 1, 748ms, TARGET_CLOSED indicator, stderr 5535 bytes, no PASS/completion marker, hashes matched, no products launched. Exact browser root cause remains open; no replay. Owner prioritizes product development and simpler execution. Decouple independent HTTP from browser: next sole owner-local action docs/implementation/P2_WORKSPACE_VERIFICATION_HANDOFF.md, workspace-http-0175-001 once, Administrator PowerShell, no concurrent AcademIQ work. Reuse exact already staged 28 source pins, existing three bounded receipt/parser tools, original Node, private fixture copy; one Node smoke then 22 new assessment + 42 affected P1 HTTP checks, no Chromium or download. Stop on first failure; reconcile exact HTTP results, correct actual product defects before further expansion. Browser 40 checks remain required; investigate from private failed receipt and known working P1 environment separately, no blind retry or new subsystem. No acceptance waiver, no live data, native expansion, CI, installation, paid services, private transfer, release or A7. P2 0/5, 0/3, overall 6/33.",
+  "nextAuthorizedAction": "EV-0176 owner-observed workspace-http-0175-001 COMPLETE: 64/64 HTTP checks (22 assessment 847ms, 42 existing 2013ms), 1 smoke, 28 pins, zero failures. No replay; HTTP evidence retained at exact EV-0172 source plus EV-0173 test overlay. Next sole owner-local action docs/implementation/P2_WORKSPACE_VERIFICATION_HANDOFF.md once: b176 short-path browser-only correction in existing private non-root WSL companion from Administrator PowerShell. Existing browser receipt PROCESS_FAILED/TARGET_CLOSED root cause not established; restore short distinct browser profile/temp/cache/config layout and selected session environment based on prior successful P1 configuration; one smoke then 16 assessment and 24 affected P1 browser checks only if smoke passes. Reuse existing bounded receipt tools and source; no new runner, downloads, setup replay or policy change. Check prior HTTP receipt hashes, pins and browser identity, observe related process presence before/after, stop on first failure; no blind retries. If browser smoke fails again inspect exact private crash/exit evidence before any further correction. M01 closure review and C04.3 remaining dependency after evidence, M02 next under roadmap. P2 0/5, 0/3, overall 6/33. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2513,6 +2518,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0175-independent-http-verification.md",
       "role": "EV-0175 owner-observed receipt and product-first independent HTTP handoff"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0176-http-pass-browser-correction.md",
+      "role": "EV-0176 owner-observed 64/64 HTTP; remaining browser path"
     }
   ],
   "existingGovernance": {
@@ -2545,6 +2554,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "b3325df44e2e72d9fc5313e52402683412f5cc274c38f4ed1189b3838fb71a09"
+    "canonicalSha256": "91fb31e28253cff5c3288fa8c4dea886792b3ef1c081c0b3e40a2966d8a5a650"
   }
 }

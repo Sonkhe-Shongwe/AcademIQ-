@@ -623,3 +623,7 @@ Owner-observed SELFTEST stop; no product checks launched. Retire failed attempt 
 ## 2026-12-11 | EV-0175 independent HTTP verification
 
 Reconcile owner browser diagnostic. Separate HTTP from browser prerequisites using existing staged source and receipt tools; no new tracked runner or acceptance change.
+
+## 2026-12-11 | EV-0176 HTTP integration pass
+
+64/64 independent HTTP checks passed, owner-observed. Retire HTTP handoff; one browser-only short-path correction prepared, 40 checks pending. No formal acceptance change.

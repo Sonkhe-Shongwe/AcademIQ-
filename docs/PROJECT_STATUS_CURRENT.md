@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-11: EV-0175 browser process failure diagnosed at symptom level; separate 64 HTTP checks from 40 browser checks. All 104 remain pending. Formal acceptance unchanged.
+Updated 2026-12-11: EV-0176 independent HTTP 64/64 owner-observed, zero failures; 40 browser checks pending. One short-path browser correction prepared. Formal acceptance unchanged.
 
 ## Product development dashboard (primary)
 
@@ -28,7 +28,7 @@ Packages formally closed: 2/11 (18.2%). Original delivery checks earned: 6/33 (1
 
 ## Active P2 milestone evidence
 
-P2-M01: [EV-0151](evidence/2026-12-11-EV-0151-p2-assessment-foundation.md), [EV-0152](evidence/2026-12-11-EV-0152-p2-reviewed-assessment-changes.md), [EV-0155](evidence/2026-12-11-EV-0155-p2-test-count-reconciliation.md): opt-in v9 candidate; 361/361 pinned integrated/regression checks reconciled EV-0167 (92 historical owner-attested EV-0161 plus 269 new owner-observed); [EV-0168](evidence/2026-12-11-EV-0168-assessment-custody-backup-staging.md) v9 backup/sealed staging candidate authored; [EV-0169](evidence/2026-12-11-EV-0169-assessment-upgrade-activation.md) staged upgrade and writable activation candidate, [EV-0171](evidence/2026-12-11-EV-0171-assessment-recovery-pass.md) targeted recovery 123/123 owner-observed, lifecycle command inventory reconciled; [EV-0172](evidence/2026-12-11-EV-0172-assessment-workspace-candidate.md) renderer source authored, 9 isolated assertions; [EV-0173](evidence/2026-12-11-EV-0173-assessment-workspace-verification-handoff.md) 104 targeted checks prepared; [EV-0174](evidence/2026-12-11-EV-0174-browser-smoke-stop.md) browser smoke stopped, none launched; HTTP/browser and remaining lifecycle proof open. 0/5 complete/verified; no formal credit.
+P2-M01: [EV-0151](evidence/2026-12-11-EV-0151-p2-assessment-foundation.md), [EV-0152](evidence/2026-12-11-EV-0152-p2-reviewed-assessment-changes.md), [EV-0155](evidence/2026-12-11-EV-0155-p2-test-count-reconciliation.md): opt-in v9 candidate; 361/361 pinned integrated/regression checks reconciled EV-0167 (92 historical owner-attested EV-0161 plus 269 new owner-observed); [EV-0168](evidence/2026-12-11-EV-0168-assessment-custody-backup-staging.md) v9 backup/sealed staging candidate authored; [EV-0169](evidence/2026-12-11-EV-0169-assessment-upgrade-activation.md) staged upgrade and writable activation candidate, [EV-0171](evidence/2026-12-11-EV-0171-assessment-recovery-pass.md) targeted recovery 123/123 owner-observed, lifecycle command inventory reconciled; [EV-0172](evidence/2026-12-11-EV-0172-assessment-workspace-candidate.md) renderer source authored, 9 isolated assertions; [EV-0173](evidence/2026-12-11-EV-0173-assessment-workspace-verification-handoff.md) 104 targeted checks prepared; [EV-0174](evidence/2026-12-11-EV-0174-browser-smoke-stop.md) browser smoke stopped, none launched; [EV-0176](evidence/2026-12-11-EV-0176-http-pass-browser-correction.md) HTTP 64/64 passed; browser 40 and remaining lifecycle proof open. 0/5 complete/verified; no formal credit.
 
 ## Completed P1 milestone evidence
 
@@ -113,6 +113,6 @@ Do not sum repeated suites or count source existence as runtime or acceptance. H
 
 ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. ADR-027 exact synthetic installer execution/removal completed and consumed; no irreversible stack selection, other installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 bounded closure achieved; ADR-028/029/030 WSL grants consumed EV-0124. ADR-031 authorizes only bounded P1 synthetic Windows follow-up; portable prerequisite EV-0131 and reported environment preflight EV-0133 satisfied. Exact graph/features/unpacked checks, native custody/recovery tests and FX-06 journey passed at bounded scope; ADR-031 purpose fulfilled. Broader TG05 retained. R0 additional expenditure.
 
-Next: [EV-0175 independent HTTP verification](implementation/P2_WORKSPACE_VERIFICATION_HANDOFF.md); browser failure remains separate, no replay.
+Next: [EV-0176 browser-only verification](implementation/P2_WORKSPACE_VERIFICATION_HANDOFF.md) once; no HTTP replay, then M01 closure review.
 
 Historical failures and superseded instructions remain in the [evidence register](evidence/README.md), [changelog](../CHANGELOG.md) and [pre-audit scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/308303a0bb613c6ea98afe2bcf8d702baa2a2618/docs/PROJECT_STATUS_CURRENT.md). EV-0133 local checkout reported clean at observation, not current independent custody or sync evidence; unpublished work remains unverified. Retired Claude alternative excluded. No historical evidence deleted.
