@@ -571,3 +571,7 @@ Owner confirms original verification logs untouched. Reconcile 92 historical che
 ## 2026-12-11 | EV-0162 bounded capture and suite receipts
 
 Linux per-stream output caps, process-group settlement and exclusive bound suite receipts; 19/19 new combined synthetic tests. Trusted batch integration and actual WSL pending. No product execution or acceptance change.
+
+## 2026-12-11 | EV-0163 fixed P2 batch library candidate
+
+Fixed Node batch loop, real parser, exact snapshot, exclusive fixtures and sequential receipt reconciliation. Initial permission failure corrected; 10/10 new synthetic tests passed. Complete execute admission and host staging pending; no product execution or acceptance change.

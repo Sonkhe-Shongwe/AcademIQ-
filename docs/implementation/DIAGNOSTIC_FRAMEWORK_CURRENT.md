@@ -23,7 +23,11 @@ Structured per-suite start record before launch; independent stdout/stderr, elap
 
 Diagnostic levels: environment, execution, application invariant, root cause and recovery. Record observed facts separately from hypotheses; classify based on evidence and record next action, not guessed root cause. Known hazards: child masks for intentional permission fixtures, closed SQLite immutable readback only if exclusive closed DB and no WAL/SHM/journal (verify hashes before/after), exact package path/inventory checks, independent test count verification, complete receipt capture from before launch. Never weaken application protections to satisfy a test.
 
-## Current EV-0162 disposition
+## Current EV-0163 disposition
+
+Fixed [P2 batch library](../../tools/diagnostics/p2_batch.py) candidate uses real parser and bounded receipts; 10/10 synthetic Node integration checks after private intermediate directory correction (EV-0163). Exact snapshot, sequential receipts, fixed argv, private per-suite environment and conservative budget verified at isolated scope. Complete execute() admission, lock and import binding, host staging, real owner receipt and actual WSL not verified. No product CLI or execution authority yet; next complete and verify full integration. Prior disposition retained below.
+
+### EV-0162 disposition
 
 Bounded Linux capture and exclusive suite receipt libraries 19/19 new synthetic tests (EV-0162). Per-stream caps, same-group settlement and receipt reuse tested on non-root Linux only; actual WSL, escaped descendants, hard host deadline, complete source/tool/runtime binding, fixed batch runner and real core parser integration remain unverified. No product execution CLI yet. Prior EV-0161 disposition below retained for history.
 
