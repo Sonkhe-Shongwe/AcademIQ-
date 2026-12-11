@@ -1503,6 +1503,16 @@
       "path": "docs/evidence/2026-12-11-EV-0152-p2-reviewed-assessment-changes.md",
       "purpose": "EV-0152 reviewed change evidence and pending integration",
       "status": "implemented"
+    },
+    {
+      "path": "research/probes/p2_portable/verify_assessment.py",
+      "purpose": "EV-0153 automated exact portable verification handoff; owner execution pending",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0153-p2-integrated-verification-handoff.md",
+      "purpose": "EV-0153 pending integrated verification and environment limits",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1511,10 +1521,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0152 P2-M01 reviewed correction/withdrawal candidate, opt-in v9. Actual isolated Node SQLite 7/7 smoke passed with exact helper/assessment source pins (see receipt); integrated dispatcher/migration/receipt tests not executed. P0/P1 prior acceptance retained, P2 0/5 complete/verified, 0/3 formal, overall 6/33.",
+    "evidenceSummary": "EV-0153 exact EV-0152 source pinned, 37 blobs, 18 suites, 344 expected checks. Connector DNS and archive retrieval unavailable; no actual integrated tests executed. Existing isolated 7/7 retained. P0/P1 acceptance unchanged, P2 0/5 complete/verified, 0/3 formal, overall 6/33.",
     "unexecutedChecks": [
-      "P2-M01 integrated dispatcher/schema/receipt tests, archive inventory reconciliation, renderer and safe v9 custody migration/recovery; M02 typed dates/targets then FX-07. No P1 Windows replay.",
-      "EV-0152 isolated port and migration smoke only; integration suite unexecuted. Connector-equivalent state validation; native validator and owner-local inspection not performed.",
+      "EV-0153 owner-local automated portable integration batch pending; reconcile actual result, then P2 custody migration/recovery, archive inventory and renderer; M02 typed dates/targets then FX-07.",
+      "EV-0153 connector-equivalent state validation only; no independent local raw inspection, native validator or WSL execution. Full integrated evidence not yet obtained.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1589,7 +1599,7 @@
       "id": "AQ-P2-M01-CANDIDATE",
       "severity": "high",
       "summary": "Opt-in v9 assessment candidate; registration/status/history and reviewed correction/withdrawal, unknown/date-only. Isolated 7/7 smoke; full dispatcher tests, v9 custody backup/activation/interruption, renderer and M02 full typed times/targets pending. Dedicated archive/reactivate unresolved; preview retention and later task/reminder impact need integration.",
-      "mitigation": "Keep default P1 v7 and native unchanged; candidate synthetic only. Refuse non-v7/v8 or custody-bearing upgrades; no owner/live data. Preserve v8 migration, verify full integrated commands and custody before broader use. Do not reinterpret withdrawal as archive."
+      "mitigation": "Keep P1 v7/native unchanged. Execute exact EV-0153 synthetic portable batch in existing WSL runtime, no setup replay. No owner/live data or custody-bearing v9 upgrade. Full P2 recovery and interface still required."
     }
   ],
   "blockers": [
@@ -1629,7 +1639,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "2c228b919d7e297a6ccd3556db7b292cb89d64d8",
+      "remoteHeadSha": "9b226f8a25d17ccf342dadb48a0d9fbc9a0535be",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1638,7 +1648,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0152 P2-M01 durable scoped correction/withdrawal preview/confirmation and linked append-only history candidate, opt-in v9; isolated 7/7 smoke passed. Next resolve full integrated portable execution and verify real dispatcher receipts/rollback and migration; reconcile archive command inventory, v9 DB+blob custody/restore activation and interruption scope, then M02 typed dates/targets. Preserve default P1 v7/native and adopted requirements, synthetic only. No owner-local action now, no P1 Windows replay, acquisition/install, production, deployment/release or A7. P2 0/5 complete/verified, 0/3 formal; overall 6/33.",
+  "nextAuthorizedAction": "EV-0153 request indispensable automated owner-local run of pinned research/probes/p2_portable/verify_assessment.py in fresh .academiq-local/p2-portable/handoff-0153 Administrator PowerShell primary clone. Existing Ubuntu-24.04 non-root private companion and Node v22.16.0 only. Exact EV-0152 source 9b226f8a25d17ccf342dadb48a0d9fbc9a0535be, 37 pins, 18 suites, 344 expected checks. No new installation/acquisition or native replay. Preserve logs/snapshot, stop first actual failure, return result then reconcile. P2 custody-bearing v9 migration, archive contract reconciliation, renderer and M02 remain. P2 0/5 complete/verified, 0/3 formal, overall 6/33. No production, deployment/release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2223,6 +2233,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0152-p2-reviewed-assessment-changes.md",
       "role": "EV-0152 reviewed assessment change candidate and isolated smoke; integration pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0153-p2-integrated-verification-handoff.md",
+      "role": "EV-0153 exact integrated verification handoff; no actual result yet"
     }
   ],
   "existingGovernance": {
@@ -2255,6 +2269,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "fec327e1f9e4600b241326a1b2a5659b427362696f0e0ae82e78fbf82f3fcbf7"
+    "canonicalSha256": "c3db4bc64130c240f3cfe2f04374119d8635029c313bb47f76c4d14f82229868"
   }
 }

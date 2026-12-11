@@ -531,3 +531,7 @@ Opt-in v8 assessment identity, initial revision, explicit status history and sco
 ## 2026-12-11 | EV-0152 P2 reviewed assessment changes
 
 Durable scoped correction/withdrawal previews and linked history, opt-in v9 migration preserving v8. Isolated 7/7 smoke; full integration and custody pending. No milestone or formal credit.
+
+## 2026-12-11 | EV-0153 P2 integrated verification handoff
+
+Exact existing-runtime automated assessment and affected storage regression batch prepared; connector DNS/archive retrieval unavailable. No product changes or new credit. Owner-local execution pending.
