@@ -1,6 +1,6 @@
 # ADVF | Canonical bounded owner preflight
 
-**Historical execution instruction:** EV-0160 records owner-observed READY_FOR_REVIEW with expected counts and OWNER_PROVENANCE_REQUIRED. Do not execute this block again. Next owner confirmation of original unmodified EV-0153 and EV-0154 logs, then adjudication and execution adapter verification. Live state governs.
+**Historical execution instruction:** EV-0160 records owner-observed READY_FOR_REVIEW with expected counts and OWNER_PROVENANCE_REQUIRED. Do not execute this block again. EV-0161 owner confirmation recorded; execution adapter verification is next. Live state governs.
 
 Live routing: [CONTINUATION_STATE.json](../../CONTINUATION_STATE.json). Execute only while the exact EV-0158 preflight is the admitted next action. The audit EV-0159 changes documentation only; bridge pin and attempt identity are unchanged. This replaces duplicated chat instructions, not the original historical receipts. Do not repeat if either host or WSL preflight-0158 already exists; report its result or unresolved status instead. No active AcademIQ build/test when starting. No product tests, installations, global changes, checkout reset, CI activation, upload or native replay.
 

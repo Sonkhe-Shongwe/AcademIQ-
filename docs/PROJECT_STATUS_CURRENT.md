@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-11: EV-0160 owner-observed ADVF preflight READY_FOR_REVIEW (27 self-tests, 37 pins, 92 candidate, 269 remaining); owner provenance pending. EV-0159 39/39 distinct synthetic tests retained. P2 hold retained, no product credit. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
+Updated 2026-12-11: EV-0161 owner provenance confirmed, 92 retained historical checks, 269 pending. Admission planner 8/8 isolated synthetic tests; prior 39 retained. P2 hold and product credit unchanged.
 
 ## Product development dashboard (primary)
 
@@ -24,11 +24,11 @@ Packages formally closed: 2/11 (18.2%). Original delivery checks earned: 6/33 (1
 
 ## Active engineering support
 
-[ADVF diagnostic policy](implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md), [EV-0159](evidence/2026-12-11-EV-0159-diagnostic-consolidation-audit.md): 39/39 combined synthetic framework tests; canonical preflight handoff consolidated, owner preflight observed EV-0160, provenance pending. No cloud activation or product credit.
+[ADVF diagnostic policy](implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md), [EV-0159](evidence/2026-12-11-EV-0159-diagnostic-consolidation-audit.md): 39/39 combined synthetic framework tests; canonical preflight handoff consolidated, owner preflight observed EV-0160, provenance reconciled EV-0161; admission planner 8/8, execution adapter pending. No cloud activation or product credit.
 
 ## Active P2 milestone evidence
 
-P2-M01: [EV-0151](evidence/2026-12-11-EV-0151-p2-assessment-foundation.md), [EV-0152](evidence/2026-12-11-EV-0152-p2-reviewed-assessment-changes.md), [EV-0155](evidence/2026-12-11-EV-0155-p2-test-count-reconciliation.md): opt-in v9 candidate; 92 successful integrated/regression checks observed/inferred, remaining 269 pending. 0/5 complete/verified; no formal credit.
+P2-M01: [EV-0151](evidence/2026-12-11-EV-0151-p2-assessment-foundation.md), [EV-0152](evidence/2026-12-11-EV-0152-p2-reviewed-assessment-changes.md), [EV-0155](evidence/2026-12-11-EV-0155-p2-test-count-reconciliation.md): opt-in v9 candidate; 92 historical integrated/regression checks reconciled at owner-attested provenance EV-0161, remaining 269 pending. 0/5 complete/verified; no formal credit.
 
 ## Completed P1 milestone evidence
 
@@ -113,6 +113,6 @@ Do not sum repeated suites or count source existence as runtime or acceptance. H
 
 ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. ADR-027 exact synthetic installer execution/removal completed and consumed; no irreversible stack selection, other installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 bounded closure achieved; ADR-028/029/030 WSL grants consumed EV-0124. ADR-031 authorizes only bounded P1 synthetic Windows follow-up; portable prerequisite EV-0131 and reported environment preflight EV-0133 satisfied. Exact graph/features/unpacked checks, native custody/recovery tests and FX-06 journey passed at bounded scope; ADR-031 purpose fulfilled. Broader TG05 retained. R0 additional expenditure.
 
-Next: [EV-0160 provenance confirmation](evidence/2026-12-11-EV-0160-diagnostic-preflight-observed.md), then evidence adjudication and execution adapter verification; no preflight replay or P2 product tests until reconciled.
+Next: [EV-0161](evidence/2026-12-11-EV-0161-diagnostic-provenance-admission.md) bounded execution adapter completion and verification; no preflight replay or product tests until ready.
 
 Historical failures and superseded instructions remain in the [evidence register](evidence/README.md), [changelog](../CHANGELOG.md) and [pre-audit scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/308303a0bb613c6ea98afe2bcf8d702baa2a2618/docs/PROJECT_STATUS_CURRENT.md). EV-0133 local checkout reported clean at observation, not current independent custody or sync evidence; unpublished work remains unverified. Retired Claude alternative excluded. No historical evidence deleted.

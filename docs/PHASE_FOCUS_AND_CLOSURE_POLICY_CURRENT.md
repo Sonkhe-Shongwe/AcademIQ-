@@ -38,3 +38,5 @@ P0 and P1 bounded delivery accepted (EV-0110, EV-0150); ADR-027 and ADR-028/029/
 EV-0156: owner-approved temporary P2 feature hold for lean diagnostic support. EV-0155 runner stopped SECOND_LOG_CHAIN before new tests; retire old handoff, retain prior evidence. Combined ADVF 39/39 synthetic self-tests EV-0159; actual owner preflight and real legacy reconciliation pending. Use the canonical handoff, no replay. No product execution authority until review. [ADVF policy](implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md) governs execution; no cloud activation, native expansion or acceptance change.
 
 EV-0160: owner-observed exact preflight ready for review; pending owner provenance and execution adapter verification. No replay; prior hold and all boundaries retained.
+
+EV-0161 supersedes EV-0160 provenance hold only: owner confirms both original logs untouched, 92 historical checks retained. Admission plan 8/8; execution adapter verification and fresh binding required before remaining product tests. Feature hold and other authority boundaries unchanged.

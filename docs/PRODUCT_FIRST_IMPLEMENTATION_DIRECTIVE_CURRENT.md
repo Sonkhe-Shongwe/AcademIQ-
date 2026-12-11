@@ -15,3 +15,5 @@ EV-0104/0105/0109/0110: consolidated installed batch passed and the exact ADR-02
 Owner direction EV-0156: adopt [diagnostic framework policy](implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md), local-first reusable verification, fail-fast staged execution and five-minute default CI job ceiling; no cloud activation or private upload authority. Temporarily hold P2 feature work while resolving local diagnostic foundation and prior verification. Preserve original acceptance and R0.
 
 EV-0160: preflight observed; do not rerun. Obtain owner confirmation of original log provenance before evidence adjudication; verify execution adapter before remaining product tests. No change in authority or credit.
+
+EV-0161 supersedes EV-0160 provenance hold only: owner confirms both original logs untouched, 92 historical checks retained. Admission plan 8/8; execution adapter verification and fresh binding required before remaining product tests. Feature hold and other authority boundaries unchanged.

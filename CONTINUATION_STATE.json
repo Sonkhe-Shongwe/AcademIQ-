@@ -38,7 +38,7 @@
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
         "ADR-027 exact installer grant and ADR-028/029/030 one-time WSL setup, APT and recovery grants consumed; ADR-031 bounded FX-06 target purpose fulfilled. No replay or extension. Full original clauses retained in docs/ENGINEERING_DECISIONS_CURRENT.md, docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md and EV-0158 parent state; no alteration of approval boundaries.",
-        "EV-0156 temporary P2 feature hold for lean ADVF support; no CI activation. EV-0160 owner-reported EV-0158 preflight ready for review; provenance confirmation and execution adapter required before remaining product tests. No replay."
+        "EV-0156 temporary P2 feature hold for lean ADVF support; no CI activation. EV-0161 owner provenance confirmed, 92 historical checks reconciled at bounded owner-attested scope; execution adapter verification and fresh receipt binding before remaining product tests. No replay."
       ],
       "authorizationRequired": false
     },
@@ -1600,6 +1600,11 @@
       "path": "docs/evidence/2026-12-11-EV-0160-diagnostic-preflight-observed.md",
       "purpose": "EV-0160 owner-observed preflight result and pending provenance boundary",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0161-diagnostic-provenance-admission.md",
+      "purpose": "EV-0161 owner provenance confirmation and isolated admission planning verification",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1608,10 +1613,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0160 owner screenshot shows elevated EV-0158 exact bridge READY_FOR_REVIEW: 27/27 framework self-tests, 37 source pins, 92 candidate retained, 269 remaining, OWNER_PROVENANCE_REQUIRED. EV-0159 independent Linux 39/39 retained, no added distinct coverage or product credit. Actual raw log custody and owner provenance pending; P2 hold, 0/5, 0/3, overall 6/33.",
+    "evidenceSummary": "EV-0161 owner confirms original logs untouched; 92/361 historical checks reconciled at owner-attested scope (missing machine chain retained); 269 outstanding. Admission planner 8/8 isolated synthetic tests in 0.003s non-root Linux, 39 distinct earlier framework checks retained, no product credit. P2 0/5, 0/3, overall 6/33.",
     "unexecutedChecks": [
-      "EV-0160 owner preflight observed; same attempt must not repeat. Owner confirmation of original EV-0153/0154 log provenance and reviewed execution adapter required before remaining 269 P2 checks.",
-      "Combined 39 synthetic framework tests retained; owner preflight reports 27 and 37 pins, not independent inspection of actual raw logs or host. Complete runtime binding, process custody, streaming output caps and product execution CLI remain unverified. Connector-equivalent state validation; no native validator or product execution.",
+      "EV-0161 provenance confirmed; adapter admission candidate verified in isolation. Full execution adapter, fresh read-only binding to EV-0158 private receipt, safe process/output limits and actual remaining 269 product tests pending. No preflight replay.",
+      "Prior 39 synthetic tests retained, 8 additional admission tests passed; actual raw logs not inspected by connector. Complete runtime binding, process custody, streaming output caps and product execution CLI remain unverified. Connector-equivalent state validation; no native validator or product execution.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1686,13 +1691,13 @@
       "id": "AQ-P2-M01-CANDIDATE",
       "severity": "high",
       "summary": "Opt-in v9 assessment candidate; registration/status/history and reviewed correction/withdrawal, unknown/date-only. Isolated 7/7 smoke; full dispatcher tests, v9 custody backup/activation/interruption, renderer and M02 full typed times/targets pending. Dedicated archive/reactivate unresolved; preview retention and later task/reminder impact need integration.",
-      "mitigation": "Retain P1 v7/native. EV-0155 legacy continuation stopped before new tests; 92 observed/inferred retained pending independently reconciled legacy reports. EV-0156 temporary feature hold for diagnostic support. No owner/live data, custody-bearing v9 upgrade or native replay."
+      "mitigation": "Retain P1 v7/native. EV-0155 legacy continuation stopped before new tests; 92 historical checks reconciled EV-0161 at owner-attested provenance. EV-0156 feature hold retained until adapter ready. No owner/live data, custody-bearing v9 upgrade or native replay."
     },
     {
       "id": "AQ-ADVF-LOCAL",
       "severity": "high",
-      "summary": "EV-0160 owner screenshot shows exact bridge READY_FOR_REVIEW; 27 framework tests, 37 pins, 92 candidate retained, 269 remaining; owner provenance required. EV-0159 39 distinct synthetic tests retained. Complete runtime binding, hard deadline/process custody, bounded streaming logs and execution/status/resume/report wiring pending.",
-      "mitigation": "Do not repeat preflight. Obtain owner confirmation of original unmodified log provenance; adjudicate candidate evidence, verify execution adapter before remaining tests. Preserve logs; no CI or raw transfer."
+      "summary": "EV-0161 provenance owner-attested; 92 historical checks reconciled, machine chain absent. Admission plan 8/8 synthetic; prior EV-0159 39/39 retained. Full runtime binding, hard deadline/process custody, bounded streaming logs, execution/status/resume/report pending.",
+      "mitigation": "Do not repeat preflight or retained suites. Complete and verify adapter with fresh read-only doctor/import equality to retained private receipt before product tests. No CI or raw transfer."
     }
   ],
   "blockers": [
@@ -1732,7 +1737,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "747e70e95eb2b80b9ec06e323d40ac10d0dc091f",
+      "remoteHeadSha": "e118466b95019ee715d04f7a0aa4f3b312c2584e",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1741,7 +1746,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0160: exact EV-0158 owner-local preflight returned READY_FOR_REVIEW, 27/27 self-tests, 37/37 pins, 92 candidate retained, 269 remaining, OWNER_PROVENANCE_REQUIRED. Do not rerun. Next obtain owner confirmation that original EV-0153 and EV-0154 logs are the unmodified original outputs of their respective attempts, with no substitution or editing; if uncertain preserve limitation and diagnose read-only. No raw transfer. Then adjudicate candidate evidence and complete/verify execution adapter before any remaining product tests. P2 hold, 0/5, 0/3, overall 6/33; no CI, new installations, native expansion, production, release or A7.",
+  "nextAuthorizedAction": "EV-0161 owner confirms both original EV-0153/0154 verification logs untouched. Reconcile 92 historical checks at owner-attested provenance (no machine chain), 269 remaining across 14 suites. Admission planner 8/8 isolated synthetic tests, exact published pins; no execution CLI. Next complete bounded POSIX execution adapter with exact registry/tool pins, fresh read-only doctor/import compared to existing preflight receipt, full environment and command binding, exclusive fixture/attempt custody, output cap and process-group settlement, fail-closed interruption/resume and sanitized reporting; verify against synthetic tests before owner-local product execution. Do not rerun preflight or retained checks. P2 feature hold retained; no CI, installations, native expansion, production, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2358,6 +2363,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0160-diagnostic-preflight-observed.md",
       "role": "EV-0160 exact preflight result observed; owner provenance and execution adapter pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0161-diagnostic-provenance-admission.md",
+      "role": "EV-0161 92 retained owner-attested checks; admission planner 8/8, execution pending"
     }
   ],
   "existingGovernance": {
@@ -2390,6 +2399,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "15fe5a5f49baffcc8e741fcfe129b009d3329ae532ed41d4526bf267de099353"
+    "canonicalSha256": "67b31d76d007cbd095ec17f732a0a507b6b1bab933ba5ab1af2d1bf6d2cbbac6"
   }
 }

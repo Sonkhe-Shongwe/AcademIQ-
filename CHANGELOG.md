@@ -563,3 +563,7 @@ Correct stale P1/P2 live routing, consolidate exact preflight handoff, review re
 ## 2026-12-11 | EV-0160 owner-observed diagnostic preflight
 
 Exact EV-0158 result READY_FOR_REVIEW with 27 self-tests, 37 pins, 92 candidate and 269 remaining. Missing legacy provenance remains explicit; no replay or product execution, no earned progress change.
+
+## 2026-12-11 | EV-0161 provenance and admission planner
+
+Owner confirms original verification logs untouched. Reconcile 92 historical checks with machine-chain limitation retained. Eight isolated admission tests passed; execution adapter and 269 product checks pending. No product acceptance change.
