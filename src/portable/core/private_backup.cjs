@@ -2,7 +2,7 @@
 // Explicit P0 and P1 private directory bundles; trusted core, serialized custody writers only.
 const fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto'),{DatabaseSync}=require('node:sqlite');
-const {migrations,academicMigrations}=require('./sqlite_store.cjs'),{assertSchema}=require('./storage_guards.cjs');
+const {migrations,academicMigrations}=require('./sqlite_store.cjs'),{assertSchema,assertPrivateDatabase}=require('./storage_guards.cjs');
 const {MAX,fileIO:{privateDir,syncDir,writeNew,read}}=require('./file_custody.cjs');
 const DB_MAX=32*1024*1024,TOTAL=64*1024*1024,MANIFEST=512*1024;
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -13,7 +13,7 @@ const json=o=>Buffer.from(JSON.stringify(o));
 function root(p){if(typeof p!=='string'||!path.isAbsolute(p)||p!==path.resolve(p)||typeof process.getuid!=='function')fail('PRIVATE_CUSTODY_UNVERIFIED');privateDir(p);}
 function names(p){const a=fs.readdirSync(p).sort();if(a.length>3004)fail('BACKUP_LIMIT');return a;}
 function exact(actual,expected){if(JSON.stringify(actual)!==JSON.stringify([...expected].sort()))fail('BACKUP_INVENTORY');}
-function snapshot(file,w,academic){const schema=academic?academicMigrations:migrations;const db=new DatabaseSync(file,{readOnly:true});try{
+function snapshot(file,w,academic){const schema=academic===6?academicMigrations.slice(0,6):academic?academicMigrations:migrations;const db=new DatabaseSync(file,{readOnly:true});try{
  const v=db.prepare('PRAGMA user_version').get().user_version;if(v!==schema.length)fail('BACKUP_SCHEMA');assertSchema(db,schema,v);
  if(db.prepare('PRAGMA integrity_check').all().some(r=>r.integrity_check!=='ok')||db.prepare('PRAGMA foreign_key_check').all().length)fail('DATABASE_INTEGRITY');
  const ledger=db.prepare('SELECT version,checksum FROM schema_migration ORDER BY version').all();if(ledger.length!==v||ledger.some((r,i)=>r.version!==i+1||r.checksum!==hash(schema[i])))fail('MIGRATION_LEDGER');
@@ -64,4 +64,23 @@ const validateBackup=(dir,w)=>validate(dir,w,false);
 const createAcademicBackup=(s,c,b,w,k)=>create(s,c,b,w,k,true);
 const validateAcademicBackup=(dir,w)=>validate(dir,w,true);
 const academicInventory=(dir,w,source,copy=true)=>inventory(dir,w,source,copy,true);
-module.exports={createBackup,validateBackup,createAcademicBackup,validateAcademicBackup,backupIO:Object.freeze({inventory,academicInventory,root,names,exact})};
+// Explicit offline v6 profile. Caller must serialize all DB/custody writers.
+// Does not mutate the source database, migrate it or admit v6 into v7 restore.
+function createPreV7Backup(file,custodyRoot,backupRoot,w,k){
+ assertPrivateDatabase(file);if(!fs.existsSync(file))fail('BACKUP_SCHEMA');
+ const db=new DatabaseSync(file,{readOnly:true});
+ try{
+  snapshot(file,w,6);
+  const adapter={withSnapshot(scope,dest,callback){
+   if(scope!==w||db.prepare('PRAGMA user_version').get().user_version!==6)fail('BACKUP_SCHEMA');
+   if(db.prepare('PRAGMA page_count').get().page_count*db.prepare('PRAGMA page_size').get().page_size>DB_MAX)fail('SNAPSHOT_LIMIT');
+   assertPrivateDatabase(dest);if(fs.existsSync(dest))fail('SNAPSHOT_EXISTS');
+   db.prepare('VACUUM INTO ?').run(dest);fs.chmodSync(dest,0o600);
+   const fd=fs.openSync(dest,'r');try{fs.fsyncSync(fd);}finally{fs.closeSync(fd);}
+   return callback();
+  }};
+  return create(adapter,custodyRoot,backupRoot,w,k,6);
+ }finally{db.close();}
+}
+const validatePreV7Backup=(dir,w)=>validate(dir,w,6);
+module.exports={createBackup,validateBackup,createAcademicBackup,validateAcademicBackup,createPreV7Backup,validatePreV7Backup,backupIO:Object.freeze({inventory,academicInventory,root,names,exact})};

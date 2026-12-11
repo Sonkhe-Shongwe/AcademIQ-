@@ -100,3 +100,7 @@ Owner expressly approves the necessary Ubuntu-24.04 system library installation 
 ## ADR-030 | Diagnostic-informed APT refresh and recovery (adopted 2026-12-11)
 
 Owner approves narrow refresh of signed indexes in existing Ubuntu-24.04 and resumed ADR-029 four-package grant after diagnostic. P1-WSL-003 only; no repository changes, unrelated packages, upgrades/removals, toolchain replay or broader system approval. Preview fresh exact version plan, acquire archives before install, check package state, separate readiness and exact tests, single gated host block. Preserve prior failure logs and partial setup; no native/production/release/A7 authority or criterion changes. [EV-0123](evidence/2026-12-11-EV-0123-p1-wsl-diagnostic-recovery.md).
+
+## ADR-031 | Bounded P1 Windows target follow-up (adopted 2026-12-11)
+
+Owner assents to complete remaining portable migration custody verification and narrow P1 synthetic Windows native development/verification for original FX-06 and applicable TG05. Conditional on portable batch passing and exact rights/toolchain preflight; existing rights-cleared R0 tools/dependencies, distinct synthetic candidate, preserve accepted P0, no additional dependency acquisition or installations, settings changes, production data, irreversible commitment, deployment, release, A7 or P2 progression. No change to criteria or denominator. [Plan](implementation/P1_TARGET_VERIFICATION_PLAN.md), [EV-0130](evidence/2026-12-11-EV-0130-p1-migration-custody-target-grant.md).

@@ -33,20 +33,21 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P1 portable; bounded P0 closed)",
+      "title": "Working vertical slices (P1 portable and bounded Windows target follow-up; P0 closed)",
       "prerequisites": [
         "A5 adopted; independently testable portable slices under ADR-024 and phased native P0 implementation/synthetic integration under ADR-026; applicable TG prerequisites retained",
         "P0 bounded delivery accepted EV-0110; ADR-027 exact installer execution/removal consumed. P1 portable only under ADR-024; no irreversible native commitment, further installer execution, production data, deployment, release, paid services, global installation or private transfer; A7 separate.",
         "Exact verified R0 project-scoped dependencies and rights preflight before build; permanent workspace; no production data",
         "ADR-028: explicit one-time P1-WSL-001 project-scoped Ubuntu-24.04 verification setup and synthetic browser run authorized. Pinned Node/wheels/official browser revision only, private ext4 execution companion and ignored primary-clone logs; no system libraries installation, global changes, policy bypass, production or native grant. Stop and reconcile failures; no replay without reconciliation.",
         "ADR-029: explicit narrow Ubuntu-24.04 system-library installation grant for libnspr4, libnss3, libasound2t64 and necessary libasound2-data. P1-WSL-002 only; APT simulation, approved signed Ubuntu repository candidates, exact versions, no unrelated configuration, upgrades or removals. Root only for this library transaction; browser tests non-root. Preserve all other restrictions and partial artifacts.",
-        "ADR-030: owner-approved APT metadata refresh within existing Ubuntu-24.04 and resumed four-package ADR-029 grant, P1-WSL-003 only. No unrelated upgrades/removals, repository configuration, extra packages or redownload of toolchain. Refresh signed indexes, guard exact candidate plan, download before install, separate readiness and tests, preserve prior failed evidence. Root only for approved APT stage."
+        "ADR-030: owner-approved APT metadata refresh within existing Ubuntu-24.04 and resumed four-package ADR-029 grant, P1-WSL-003 only. No unrelated upgrades/removals, repository configuration, extra packages or redownload of toolchain. Refresh signed indexes, guard exact candidate plan, download before install, separate readiness and tests, preserve prior failed evidence. Root only for approved APT stage.",
+        "ADR-031: owner approves bounded synthetic P1 Windows native development and target verification for original FX-06 and applicable TG05 only, conditional on portable migration custody verification. Existing rights-cleared R0 dependencies and tools, preserve P0 and owner data, no installation, settings changes, additional dependency acquisition without separate applicable authority, production commitment, deployment, release, A7 or P2. Administrator PowerShell for owner-local steps."
       ],
       "authorizationRequired": false
     },
     "approvalRequiredFor": [
       "A7 or later phase",
-      "production work beyond phased portable A6 and native P0 grant; irreversible native platform commitments; installer execution beyond ADR-027 exact synthetic candidate",
+      "production work beyond phased portable A6, bounded native P0 and ADR-031 bounded P1 synthetic target grant; irreversible native platform commitments; installer execution beyond ADR-027 exact synthetic candidate",
       "scope or acceptance denominator change",
       "private document/data transfer or publication",
       "paid services",
@@ -1252,6 +1253,21 @@
       "path": "docs/evidence/2026-12-11-EV-0129-p1-closure-adjudication.md",
       "purpose": "Independent P1 closure adjudication, two original portable checks passed; FX-06 target and remaining custody proof held",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0130-p1-migration-custody-target-grant.md",
+      "purpose": "ADR-031 bounded P1 native target grant and portable migration custody candidate; 10 new tests plus 85 affected regressions pending",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P1_TARGET_VERIFICATION_PLAN.md",
+      "purpose": "Minimal P1 FX-06 Windows target plan, conditional on portable migration custody proof and exact preflight",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p1_wsl/verify_migration_custody.py",
+      "purpose": "Pinned non-root WSL migration custody verification runner, 95 planned checks",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1260,10 +1276,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0129 independent adjudication: exact current pins reconciled against EV-0119/0124/0126/0128, including two superseding verified UI fixes. FX-04/05 pass at original portable scope, P1-C01/C02 earned; FX-06 portable journey passed, supported target pending. P1 5/5 milestones, formal 2/3, overall 5/33. No new runtime execution or full gate credit.",
+    "evidenceSummary": "EV-0130: ADR-031 limited P1 target grant adopted, exact pre-v7 DB+blob backup profile and explicit offline migration wrapper prepared, 10 new tests + 85 affected regressions pending. Three JS files syntax checked, isolated read-only VACUUM INTO probe passed; no product runtime execution. P1 5/5 bounded milestones, formal 2/3, overall 5/33.",
     "unexecutedChecks": [
-      "P1-C03/FX-06 supported-target follow-up and relevant TG05 target storage/recovery evidence pending; complete v6 pre-migration custody evidence not established. Full native scheduler/worker, browser backup UI, broader integration remain original later-package/product obligations, not invented P1 fixture checks.",
-      "EV-0129 independent documentary adjudication of retained exact runtime receipts; raw owner logs and native validator not independently accessed. Connector-equivalent structural checks; owner-local sync/dirty unknown.",
+      "P1-C03/FX-06 supported-target follow-up and applicable TG05 evidence pending. EV-0130 10 v6 custody migration checks and 85 affected recovery regressions pending. ADR-031 target plan conditional on successful portable batch and exact rights/toolchain preflight; no new native source or execution yet. Full later product obligations retained.",
+      "Three changed JS files syntax compiled; local read-only SQLite VACUUM INTO primitive passed, no exact full product runtime execution. Owner local raw data/files and native validator not independently accessed. Connector-equivalent structural checks EV-0130; local synchronization/dirty status unknown.",
       "Remaining 28 original delivery checks; P0 three accepted EV-0110 and P1 two accepted EV-0129.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1284,7 +1300,8 @@
       "node tests/portable/private_backup.test.cjs",
       "node tests/portable/restore_staging.test.cjs",
       "node tests/portable/academic_activation.test.cjs",
-      "node tests/portable/academic_migration_interruption.test.cjs"
+      "node tests/portable/academic_migration_interruption.test.cjs",
+      "node tests/portable/academic_migration_custody.test.cjs"
     ],
     "checkedCriteria": [
       "P0-C01",
@@ -1329,7 +1346,7 @@
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
       "summary": "P1-M01 through M05 bounded portable verified, including owner-reported WSL browser journey 24/24 and HTTP 42/42. UI synthetic-only loopback; no authentication against other local processes or production use. Scoped revisions and synthetic candidates read-only, 20-row pages, period form maximum 99 active choices, narrow task/reminder lifecycle and archive limits 200 tasks/rules retained. Browser focus measured on skip link, narrow viewport checked on one page, not full accessibility audit. Bounded academic DB+blob backup and sealed restore verified EV-0126; bounded trusted writable activation, desired reminder generation fencing and v6-v7 SQLite migration interruption verified EV-0128; full pre-migration DB+blob recovery, browser activation wiring, FX-06 Windows target follow-up, native integration, P2/P4/P5 behavior remain. P0 native v2 unchanged.",
-      "mitigation": "EV-0129 FX-04/05 accepted on original portable evidence. Preserve bounded v7 backup/activation and desired intent proof. Minimum remaining P1: v6 migration custody proof and FX-06 supported Windows target plus applicable TG05 target adapter evidence; separate native authority needed. No browser backup UI requirement in FX-06, full OS scheduler/worker and later product integration retained under applicable packages; no waiver. No P2 before closure."
+      "mitigation": "EV-0130 explicit offline v6 pre-migration complete backup and migration wrapper authored, ten new tests plus 85 regressions pending. Requires serialized DB and custody writers; not automatic startup integration or general v6 restore API. ADR-031 permits narrow Windows synthetic target work conditional on portable proof and rights/toolchain preflight; no actual target implementation or execution yet. No P2 until C03 adjudicated."
     }
   ],
   "blockers": [
@@ -1347,7 +1364,7 @@
     },
     {
       "id": "AQ-P1-TARGET-AUTH",
-      "summary": "Original FX-06 portable+target route requires supported Windows target proof; WSL receipt is portable Linux proof only. ADR-026 is P0 only; bounded P1 target implementation/test authority not granted.",
+      "summary": "ADR-031 grants bounded P1 Windows synthetic target development/verification conditional on portable custody verification. FX-06 supported Windows evidence and applicable TG05 target adapter evidence not yet executed; preserve all installation, production and release holds.",
       "severity": "high",
       "blockingTarget": "P1-C03 and P1 closure/P2 progression"
     }
@@ -1375,7 +1392,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "c53b689beef9aee922a8721dee73d52858543539",
+      "remoteHeadSha": "c732371b5ddfcc7e5d890fe9eecbf4afa8fd82dd",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1384,7 +1401,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0129: P1-C01/FX-04 and P1-C02/FX-05 independently adjudicated PASS under original portable routes, P1 2/3, overall 5/33, 5/5 bounded milestones. P1-C03/FX-06 portable pass only, supported Windows target and applicable TG05 recovery proof pending; P2 held. Next bounded portable v6-to-v7 migration custody proof: synthetic existing registered blob and pending stage with verified pre-migration snapshot+custody, compare complete old/new records and file hashes after interruption/restart; no new archive format or backup UI unless actual gap requires it. Prepare one minimal target evidence plan referencing existing native P0 adapter/desktop, obtain explicit bounded P1 native synthetic development/verification grant before target implementation or execution; no installer/global install/production/A7. Native scheduler/worker and full product backup UI remain later applicable work, not new P1 fixture requirements. Do not repeat prior passing suites unchanged. R0. No owner-local action requested yet.",
+  "nextAuthorizedAction": "EV-0130: execute exact containing-commit WSL migration-008 batch via research/probes/p1_wsl/verify_migration_custody.py, 10 new migration custody tests and 85 affected backup/staging/activation regressions, 22 exact source pins. Existing Node 22.16.0, private non-root companion, ignored archive/log, Administrator PowerShell. No install or replay of unrelated suites. Reconcile actual results then under ADR-031 bounded P1 synthetic Windows target grant inspect native P0 adapter and rights/toolchain cache, implement minimal distinct target candidate and prepare exact FX-06 and relevant TG05 target evidence per docs/implementation/P1_TARGET_VERIFICATION_PLAN.md; no new dependencies/installation, production data, irreversible commitment, release or A7. Do not infer C03 pass or start P2 before closure. P1 5/5 milestones, 2/3 formal, overall 5/33. Preserve failed artifacts.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1877,6 +1894,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0129-p1-closure-adjudication.md",
       "role": "EV-0129 adjudicates P1-C01/C02 from exact retained runtime evidence; C03 target pending; no scope change"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0130-p1-migration-custody-target-grant.md",
+      "role": "EV-0130 owner grants narrow P1 synthetic Windows target development and verification, no installs or A7; migration custody candidate prepared"
     }
   ],
   "existingGovernance": {
@@ -1907,6 +1928,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "57e2a3e4a206b68752af68deb1f93f1ec2c5d84ad5932dba49359c0ad7b650ee"
+    "canonicalSha256": "a041c8262c56c5887f687866b50b202b26c5a577fdad6ddc973989406ec3b544"
   }
 }

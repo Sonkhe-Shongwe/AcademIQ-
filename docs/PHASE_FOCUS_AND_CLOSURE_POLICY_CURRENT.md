@@ -28,3 +28,5 @@
 - ADR-029 / EV-0122: narrow owner-approved Ubuntu-24.04 system-library transaction (libnspr4/libnss3/libasound2t64 and required libasound2-data only); preview/version pins, no upgrades/removals/unrelated packages. P1-WSL-002 partial setup recovery; no broader installation/policy/native or A7 authority. Outcome pending, no acceptance credit.
 
 - ADR-030 / EV-0123: scoped signed APT index refresh and continued four-package grant for P1-WSL-003; no repository configuration changes, upgrades, unrelated packages or policy bypass. Readiness/test evidence separate; outcome pending, no acceptance credit.
+
+- ADR-031 / EV-0130: bounded P1 synthetic Windows native development and verification for original FX-06 and applicable TG05 after successful portable migration custody proof and rights/toolchain preflight. Existing rights-cleared R0 dependencies only; preserve P0, no new installs/settings, production, irreversible platform commitment, deployment/release/A7, or P2 before closure. No automatic target/acceptance credit. [Target plan](implementation/P1_TARGET_VERIFICATION_PLAN.md).

@@ -439,3 +439,7 @@ Owner-reported exact 27/27 activation and migration interruption checks, seven s
 ## 2026-12-11 | EV-0129 P1 closure adjudication
 
 Independent review of exact retained evidence earns original portable P1-C01/C02; P1 formal 2/3, overall 5/33. C03/FX-06 supported Windows target and applicable migration custody proof remain; no new native grant, no new runtime execution or source changes. R0.
+
+## 2026-12-11 | EV-0130 migration custody candidate and target grant
+
+Explicit v6 complete backup and offline migration route prepared; 10 new and 85 affected regression checks pending. ADR-031 narrowly authorizes synthetic P1 Windows target development/verification following portable pass and preflight; no native changes or execution, no installer or release. P1 2/3, overall 5/33 unchanged. R0.

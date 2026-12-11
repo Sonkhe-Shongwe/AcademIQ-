@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-11: EV-0129 independent P1 audit accepts original portable C01/C02; C03 supported target and applicable custody proof pending. P1 5/5 bounded milestones, 2/3 formal; P0 9/9, 3/3; 5/33 overall. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
+Updated 2026-12-11: EV-0130 migration custody candidate prepared, 10 new + 85 affected recovery regression checks pending; ADR-031 bounded P1 target grant. P1 5/5 milestones, 2/3 formal; P0 9/9, 3/3; 5/33 overall. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
 
 ## Product development dashboard (primary)
 
@@ -32,7 +32,7 @@ Packages formally closed: 1/11. Original delivery checks earned: 5/33 (15.2%). N
 | P1-M04 | Verified | [EV-0116](evidence/2026-12-10-EV-0116-p1-academic-lifecycle-slice.md), [EV-0117](evidence/2026-12-11-EV-0117-p1-work-lifecycle.md): 17/17 restore/history, 16/16 actual task/reminder lifecycle; desired intent only, no native delivery |
 | P1-M05 | Verified | [EV-0124](evidence/2026-12-11-EV-0124-p1-browser-verified.md): 42/42 HTTP, 24/24 owner-reported actual WSL keyboard/browser journey; exact source pins matched; target follow-up and migration custody proof outstanding |
 
-Prior EV-0128: 5/5; current EV-0129: 5/5 (0 pp). [EV-0129](evidence/2026-12-11-EV-0129-p1-closure-adjudication.md) adjudicates C01/C02 at original portable scope, formal 0/3 -> 2/3 (+66.7 pp). FX-06 portable pass; target and applicable custody evidence pending. No native P1, full TG05 or A7 acceptance.
+Prior EV-0129: 5/5; current EV-0130: 5/5 (0 pp). Formal 2/3 unchanged; FX-06 portable pass, target pending. Migration custody candidate unverified; ADR-031 bounded target grant conditional on portable proof and preflight.
 
 ## Lifecycle and delivery (governance)
 
@@ -47,13 +47,13 @@ Prior EV-0128: 5/5; current EV-0129: 5/5 (0 pp). [EV-0129](evidence/2026-12-11-E
 | A6 | In progress; bounded P0 accepted, P1-M01/M02/M03/M04/M05 bounded portable verified |
 | A7 | Not started; separate authorization |
 
-| Metric | Prior EV-0128 | Current EV-0129 |
+| Metric | Prior EV-0129 | Current EV-0130 |
 | --- | ---: | ---: |
 | Accepted planning milestones | 5/8 (62.5%) | 5/8 (62.5%) |
 | P-series packages started | 2/11 (18.2%) | 2/11 (18.2%) |
 | P0 full delivery checks | 3/3 | 3/3 |
-| P1 formal delivery checks | 0/3 | 2/3 |
-| Full delivery checks | 3/33 | 5/33 |
+| P1 formal delivery checks | 2/3 | 2/3 |
+| Full delivery checks | 5/33 | 5/33 |
 | Product AC-01–12 | 0/12 | 0/12 |
 | Foundation F-01–04 | 0/4 | 0/4 |
 | Technical gates TG01–08 | 0/8 | 0/8 |
@@ -124,6 +124,6 @@ Do not sum suites or count repeated runs as new assertions. Historical source ch
 
 ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. ADR-027 exact synthetic installer execution/removal completed and consumed; no irreversible stack selection, other installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 bounded closure achieved; next portable P1 only, applicable TG05 retained. R0 additional expenditure.
 
-Next: bounded portable v6 migration with registered blob/pending custody proof; separately obtain explicit P1 target authority and execute minimum FX-06 and applicable target recovery evidence. No P2 before P1 closure; no repeat of verified suites.
+Next: execute EV-0130 95-check migration custody batch, then bounded ADR-031 P1 Windows target follow-up per [plan](implementation/P1_TARGET_VERIFICATION_PLAN.md), subject to exact preflight. No new install or P2 before P1 closure.
 
 Historical failures and superseded instructions remain in the [evidence register](evidence/README.md), [changelog](../CHANGELOG.md) and [pre-audit scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/308303a0bb613c6ea98afe2bcf8d702baa2a2618/docs/PROJECT_STATUS_CURRENT.md). Local unpublished work unknown; retired Claude alternative excluded. No historical evidence deleted.
