@@ -194,6 +194,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0188 | [Task recovery profile candidate](2026-12-11-EV-0188-task-recovery-profile-candidate.md) | Explicit v11 recovery/activation source; 6 syntax parses; 9 runtime cases pending |
 | EV-0189 | [Task transaction candidate](2026-12-11-EV-0189-task-transaction-candidate.md) | Explicit v11 mutation/impact/receipt source; 6 syntax parses; 9 runtime cases pending |
 | EV-0190 | [Task workspace candidate](2026-12-11-EV-0190-task-workspace-candidate.md) | v11 UI and signed review source; 7 isolated checks, 11 HTTP cases pending |
+| EV-0191 | [M03 verification handoff](2026-12-11-EV-0191-p2-m03-verification-handoff.md) | 345 core/HTTP pending, 64 browser held; fixture isolation corrected |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

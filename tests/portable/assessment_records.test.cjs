@@ -8,7 +8,7 @@ const {createAssessmentPreview}=require('../../src/portable/core/assessment_reco
 const full=require('../../docs/implementation/A5_REQUEST_SCHEMAS.json');
 const digest=s=>createHash('sha256').update(s).digest('hex');
 const boundary=createBoundary(full),w='synthetic-workspace',ctx={workspaceId:w,enabledOperations:p2Operations};
-const root=path.resolve(__dirname,'../../.academiq-local/p2-portable');fs.mkdirSync(root,{recursive:true,mode:0o700});
+const root=process.env.ACADEMIQ_QA_ROOT||path.resolve(__dirname,'../../.academiq-local/p2-portable');fs.mkdirSync(root,{recursive:true,mode:0o700});
 const dir=fs.mkdtempSync(path.join(root,'assessment-'));const file=path.join(dir,'store.sqlite');let store,sequence=0,passed=0;
 const test=(name,fn)=>{fn();passed++;console.log('PASS '+name);};
 const read=fn=>store.transaction(w,tx=>fn(tx.academic,tx));

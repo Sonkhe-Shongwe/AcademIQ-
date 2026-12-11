@@ -1850,6 +1850,26 @@
       "path": "docs/evidence/2026-12-11-EV-0190-task-workspace-candidate.md",
       "purpose": "EV-0190 isolated UI verification and limitations",
       "status": "implemented"
+    },
+    {
+      "path": "tests/portable/task_workspace_browser.py",
+      "purpose": "EV-0191 M03 browser journey, unexecuted",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p2_m03_handoff.py",
+      "purpose": "EV-0191 fixed affected verification handoff, unexecuted",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P2_M03_VERIFICATION_HANDOFF.md",
+      "purpose": "EV-0191 staged owner-local verification instructions",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0191-p2-m03-verification-handoff.md",
+      "purpose": "EV-0191 preparation evidence and limitations",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1858,9 +1878,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0190 4 CJS syntax parses, 7 isolated UI assertions, 11 HTTP cases authored/unexecuted. EV-0187 10, EV-0188 9, EV-0189 9 runtime cases unexecuted; EV-0186 369/369 exact prior pins. P2 2/5, 1/3; 7/33 overall. No new credit.",
+    "evidenceSummary": "EV-0191 14 new keyboard-browser checks authored, 345 core/HTTP and 64 browser scheduled; no execution. Assessment regression fixture isolation corrected. EV-0190 7 isolated UI and EV-0187 8 isolated SQL/8 policy at own pins. EV-0186 369/369 prior scope. P2 2/5, 1/3; 7/33 overall.",
     "unexecutedChecks": [
-      "EV-0187 10-case storage, EV-0188 9 recovery, EV-0189 9 transactions, EV-0190 11 HTTP cases; targeted v11 keyboard-browser and affected regressions; M04 reopen/dependency/history and FX-08/P2-C02, M05 FX-09/P2-C03 open.",
+      "EV-0191 m191 345 core/HTTP, b191 64 browser held until stage 1 review. M03 closure, M04 reopen/dependencies/history and FX-08/P2-C02; M05 FX-09/P2-C03.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 26 original delivery checks; P0 3/3, P1 3/3 and P2-C01 passed at bounded scope.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1954,8 +1974,8 @@
     {
       "id": "AQ-P2-M03-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0190 v11 UI source and isolated parser/render checks, actual runtime pending. Manual editor preserves original-source targets; first 100 assessment choices bounded; association moves, objective relation P7 and M04 reopen/dependencies pending.",
-      "mitigation": "Prepare targeted browser journey, audit fixtures and verify exact affected runtime, preserve existing profiles and original acceptance."
+      "summary": "EV-0191 candidate source and affected verification prepared; 345 core/HTTP and 64 browser unexecuted. Association moves, objective relation P7 and M04 reopen/dependencies pending.",
+      "mitigation": "Run exact pinned stage 1 once, reconcile then admit browser-only stage 2; no blanket replay or scope waiver."
     }
   ],
   "blockers": [
@@ -1995,7 +2015,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "a7ced9d98a9ab43e05f08f1cab5e2d15c5358b7a",
+      "remoteHeadSha": "f910ad1a331b24327b229658d8541e1e2b9bbf11",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -2004,7 +2024,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0190 explicit v11 task workspace UI (--tasks), independent/module/assessment-linked task forms, signed session review split/archive, priority/target/actual/restore and reminders. 4 CJS syntax parses, 7 isolated UI/parser assertions, 11 HTTP cases unexecuted. Continue P2-M03 targeted keyboard-browser journey, audit exact EV-0187/0188/0189/0190 test fixtures (including source-path isolation) and consolidated affected Node/recovery/HTTP/browser verification. No blanket replay. M04 reopen/dependency/history and FX-08/C02 remain open. EV-0186 369/369 prior pins retained, affected shared regression proof required. P2 2/5 implemented/verified, 1/3 formal, 7/33 overall, 2/11 packages closed. No owner-local command pending. No live data, native expansion, CI, installs, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0191 M03 fixed affected handoff prepared not issued: docs/implementation/P2_M03_VERIFICATION_HANDOFF.md, runner blob f70963b4052fc5034b4a86d524f74fd18f52317c, exact containing commit, Administrator PowerShell primary clone/nonroot WSL. Stage 1 m191 20 suites 345 checks, 53 pins, one smoke. Execute once, reconcile screenshot/JSON before browser b191 (64 checks held). No blind retry or replay. Assessment regression honors QA root; prior unchanged isolated typed-time/personal-target tests retained. No product changes. EV-0186 369/369 prior pins retained. P2 2/5 implemented/verified, 1/3 formal, 7/33 overall. M03 closure pending, M04 reopen/dependency/history and FX-08/C02 open. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2741,6 +2761,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0190-task-workspace-candidate.md",
       "role": "EV-0190 v11 task workspace candidate, no milestone credit"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0191-p2-m03-verification-handoff.md",
+      "role": "EV-0191 fixed affected scope, fixture isolation correction and staged verification"
     }
   ],
   "existingGovernance": {
@@ -2773,6 +2797,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "8af4af58c582c15e576e7b99b2e33d78999ef6a4ecba883faa37040307504b98"
+    "canonicalSha256": "d0bde43de00ced1d911b9ea0372970cd08be8ce7420f77bc20445bd48f6d7c15"
   }
 }
