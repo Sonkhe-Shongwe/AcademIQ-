@@ -33,12 +33,12 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P2-M01 candidate; temporary local diagnostic support hold)",
+      "title": "Working vertical slices (P2-M01 assessment management; portable)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
         "ADR-027 exact installer grant and ADR-028/029/030 one-time WSL setup, APT and recovery grants consumed; ADR-031 bounded FX-06 target purpose fulfilled. No replay or extension. Full original clauses retained in docs/ENGINEERING_DECISIONS_CURRENT.md, docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md and EV-0158 parent state; no alteration of approval boundaries.",
-        "EV-0156 temporary P2 feature hold for lean ADVF support; no CI activation. EV-0161 owner provenance confirmed, 92 historical checks reconciled at bounded owner-attested scope; execution adapter verification and fresh receipt binding before remaining product tests. No replay."
+        "EV-0156 temporary hold fulfilled EV-0167: owner-observed 37 targeted self-tests and 269 new product checks passed; 92 retained at owner-attested provenance. Resume bounded portable P2 under ADR-024. No replay, no CI activation or broader authority."
       ],
       "authorizationRequired": false
     },
@@ -1640,6 +1640,11 @@
       "path": "docs/implementation/ADVF_RUN_HANDOFF.md",
       "purpose": "Exact gated run-0166-001 owner-local handoff",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0167-p2-regression-complete.md",
+      "purpose": "EV-0167 owner-observed complete pinned P2 regression and diagnostic hold disposition",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1648,10 +1653,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0166 owner-observed status READY_FOR_OWNER_REVIEW, retained 92, remaining 269, launched 0, 7 pins; corrected Git transport and actual Windows/WSL status binding reported passed. Combined non-root Linux targeted run 46/46 in 10.701s (37 existing + 9 new), 100 distinct tests across separate runs. New run bridge host/WSL path not independently executed. No actual product execution. P2 0/5, 0/3, overall 6/33.",
+    "evidenceSummary": "EV-0167 owner screenshot run-0166-001 COMPLETE; 37/37 targeted owner-local self-tests, 14/14 newly launched suites, 269/269 new checks, zero failed/remaining, 92 historical retained, 361/361 total at pinned portable source 9b226f8a25d17ccf342dadb48a0d9fbc9a0535be. All rows matched registry; summed suite elapsed 9062ms, not end-to-end. 100 distinct framework checks retained; repeat 37 not additive. Diagnostic hold fulfilled; P2-M01 candidate remains incomplete, 0/5, 0/3, overall 6/33.",
     "unexecutedChecks": [
-      "EV-0166 exact owner-local run-0166-001 pending; targeted 37 owner-local self-tests and real batch rebind before any of 269 product checks; reconcile actual result, no status/preflight replay.",
-      "100 distinct framework tests across separate runs; 46/46 targeted combined EV-0166. New run bridge unit-level validation verified; actual dispatch and product batch pending. Host/self-test output cap after buffering; no hard cross-platform process custody guarantee. Connector-equivalent state validation only.",
+      "P2-M01 remaining assessment-specific v9 DB+blob backup/restore/activation, interrupted upgrade, lifecycle inventory and required integration; M02 typed official dates/personal targets and remaining P2 scope. EV-0167 regression complete at prior exact pinned revision, no replay.",
+      "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1725,14 +1730,14 @@
     {
       "id": "AQ-P2-M01-CANDIDATE",
       "severity": "high",
-      "summary": "Opt-in v9 assessment candidate; registration/status/history and reviewed correction/withdrawal, unknown/date-only. Isolated 7/7 smoke; full dispatcher tests, v9 custody backup/activation/interruption, renderer and M02 full typed times/targets pending. Dedicated archive/reactivate unresolved; preview retention and later task/reminder impact need integration.",
-      "mitigation": "Retain P1 v7/native. EV-0155 legacy continuation stopped before new tests; 92 historical checks reconciled EV-0161 at owner-attested provenance. EV-0156 feature hold retained until adapter ready. No owner/live data, custody-bearing v9 upgrade or native replay."
+      "summary": "Opt-in v9 assessment candidate; registration/status/history and reviewed correction/withdrawal, unknown/date-only. EV-0167 pinned integrated regression 361/361 (92 owner-attested historical + 269 new owner-observed), no milestone closure. v9 custody backup/activation/interruption, renderer and M02 full typed times/targets pending. Dedicated archive/reactivate unresolved; preview retention and later task/reminder impact need integration.",
+      "mitigation": "Resume P2-M01 under ADR-024 after EV-0167 diagnostic hold fulfillment. Complete v9 custody and reconcile lifecycle inventory against adopted requirements, preserve P1 v7/native and prior migration strings. No owner/live data, native replay or broader acceptance credit."
     },
     {
       "id": "AQ-ADVF-LOCAL",
       "severity": "high",
-      "summary": "EV-0166 actual owner-observed Windows/WSL status and receipt binding pass; no product launch. New bounded run dispatch 9/9 unit tests, combined targeted 46/46; real run/self-tests pending. 92 retained, 269 outstanding. Hard cross-platform termination, session-escaping containment and host/self-test streaming cap unverified.",
-      "mitigation": "Run exact handoff once only; validate both status receipts and exact pins, 37 owner-local targeted self-tests, fresh batch binding before remaining suites. Stop/reconcile any failure or budget checkpoint. No status/preflight replay, CI or raw transfer."
+      "summary": "EV-0167 actual owner-observed gated dispatch complete: 37/37 targeted local self-tests, 269/269 new checks, 92 retained, 361/361 at pinned candidate. Immediate operational purpose fulfilled; generalized new-revision runner/impact selection, hard cross-platform termination, escaped-session containment and host/self-test streaming caps not established.",
+      "mitigation": "Retain historical private evidence; no replay. Use lean bounded affected-scope checks on new revisions, fresh binding and review on changed source. No further diagnostic expansion as a prerequisite; no CI or raw transfer."
     }
   ],
   "blockers": [
@@ -1772,7 +1777,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "5fe6619b069aef92238508dea0b1c2de3d3c3641",
+      "remoteHeadSha": "15903321c241e87258bb52715dad0722986e4e4e",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1781,7 +1786,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0166 owner screenshot confirms corrected Git bootstrap and status-0164 READY_FOR_OWNER_REVIEW, retained 92, remaining 269, launched 0, 7 tool pins. Status consumed; do not replay. Exact run bridge and nine new validator/admission unit tests published; combined 46/46 (37 prior targeted, 9 new), 100 distinct across separate runs. Next sole owner-local action: docs/implementation/ADVF_RUN_HANDOFF.md, run-0166-001, Administrator PowerShell primary clone, no concurrent AcademIQ build/test. Existing status receipts and exact seven staged tools revalidated; 37 targeted owner-local self-tests must pass before fixed batch execute rebinds original evidence and launches remaining suites only (180s scheduling budget). One attempt, no replay; if existing attempt, stop/failure/timeout/budget checkpoint report allowlisted result for reconciliation. No repeat preflight/status/92 retained checks. P2 feature hold pending actual product results, no CI, installations, native expansion, private transfer, production, release or A7.",
+  "nextAuthorizedAction": "EV-0167 owner-observed run-0166-001 COMPLETE: 37/37 targeted local framework checks, 14/14 new suites, 269/269 new product checks, 92 retained owner-attested historical, 361/361 total at exact pinned portable candidate 9b226f8a25d17ccf342dadb48a0d9fbc9a0535be. Reconciled exact registry; temporary EV-0156 diagnostic hold fulfilled at immediate operational scope; resume P2-M01 under existing ADR-024, no further diagnostic expansion as prerequisite. Next implement and verify P2 v9 assessment-specific DB+blob custody strategy (backup/restore/activation and interrupted upgrade) while preserving v2/v7 defaults and exact historical migrations. Reconcile assessment lifecycle/CRUD archive inventory against adopted requirements without inventing commands; retain withdrawal distinction. M02 typed dates/targets, renderer and other P2 work remain open. Use bounded affected-scope verification only; no replay of preflight, status, run-0166-001 or unchanged 361 checks. New revisions require fresh applicable evidence. No live data, native expansion, installations, CI, paid services, release or A7; formal counts unchanged.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2422,6 +2427,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0166-status-pass-and-run-handoff.md",
       "role": "EV-0166 actual status passed; gated run bridge unit verification and first product batch pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0167-p2-regression-complete.md",
+      "role": "EV-0167 361/361 pinned regression reconciled; immediate diagnostic hold fulfilled; resume P2-M01"
     }
   ],
   "existingGovernance": {
@@ -2454,6 +2463,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "39d8f778b51a0f95d2340309b6141dfd898a7fda17c6fae1c92d1870d4f0ac4d"
+    "canonicalSha256": "3c83cc6bb3f7536ac919b764bc387f9d360eb5247cd42ad2974b156aca36fde8"
   }
 }

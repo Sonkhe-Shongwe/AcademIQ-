@@ -1,6 +1,6 @@
 # AcademIQ | Diagnostic and verification framework (ADVF)
 
-Owner-approved bounded engineering support, EV-0156 (2026-12-11). This policy owns diagnostic execution discipline; [live state](../../CONTINUATION_STATE.json) owns routing, [scorecard](../PROJECT_STATUS_CURRENT.md) owns product credit, phase policy owns authority. Not a new product package, gate, acceptance denominator or phase. Temporarily hold P2 feature implementation until the local framework can safely reconcile the pending batch and resume. No activation of CI, public result uploads, new installations or services, production data, native work, A7, deployment or release. R0.
+Owner-approved bounded engineering support, EV-0156 (2026-12-11). This policy owns diagnostic execution discipline; [live state](../../CONTINUATION_STATE.json) owns routing, [scorecard](../PROJECT_STATUS_CURRENT.md) owns product credit, phase policy owns authority. Not a new product package, gate, acceptance denominator or phase. EV-0156 temporarily held P2 feature implementation until safe reconciliation and resumption; condition fulfilled EV-0167. Existing ADR-024 portable development resumes. No activation of CI, public result uploads, new installations or services, production data, native work, A7, deployment or release. R0.
 
 ## Fail-fast operating policy
 
@@ -23,7 +23,11 @@ Structured per-suite start record before launch; independent stdout/stderr, elap
 
 Diagnostic levels: environment, execution, application invariant, root cause and recovery. Record observed facts separately from hypotheses; classify based on evidence and record next action, not guessed root cause. Known hazards: child masks for intentional permission fixtures, closed SQLite immutable readback only if exclusive closed DB and no WAL/SHM/journal (verify hashes before/after), exact package path/inventory checks, independent test count verification, complete receipt capture from before launch. Never weaken application protections to satisfy a test.
 
-## Current EV-0166 disposition
+## Current EV-0167 disposition
+
+Immediate operational support objective fulfilled: actual owner-observed gated batch COMPLETE, 37 targeted local self-tests, 269 new product checks and 92 retained, 361/361 total at pinned revision. Original evidence remains private; no replay. Resume P2-M01 under ADR-024. D06 cloud held; generalized new-revision impact selection/runner, host deadline and process/capture limits remain backlog; no additional diagnostic feature work required as prerequisite. No formal product acceptance awarded. Earlier dispositions below historical.
+
+### EV-0166 disposition
 
 Actual owner-observed status READY_FOR_OWNER_REVIEW, seven tool pins, 92 retained, 269 remaining, zero launches. Status and preflight consumed. New gated [run bridge](../../tools/diagnostics/run_bridge.py), 9/9 unit tests, 46/46 targeted combined; [run handoff](ADVF_RUN_HANDOFF.md) sole next owner action. Actual 37 self-tests and fresh binding must pass before remaining product execution. No automatic replay or feature hold removal. Prior disposition retained below.
 

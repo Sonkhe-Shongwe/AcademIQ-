@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-11: EV-0166 actual owner status passed; gated run dispatch 9/9 new unit tests, 46/46 targeted combined; 100 distinct framework tests. 92 historical retained, 269 outstanding; P2 hold and acceptance unchanged.
+Updated 2026-12-11: EV-0167 owner-observed regression COMPLETE: 269/269 new + 92 retained = 361/361 pinned checks; 37 local self-tests passed, 100 distinct framework tests retained. Immediate diagnostic hold fulfilled; P2-M01 resumes; formal acceptance unchanged.
 
 ## Product development dashboard (primary)
 
@@ -10,7 +10,7 @@ P0-M09 closed at bounded delivery scope; P1-M01/M02/M03/M04/M05 verified at boun
 | --- | --- | ---: | ---: | ---: | --- |
 | P0 | Desktop foundation and database | 9/9 (100%) | 9/9 (100%) | 3/3 | Accepted; bounded elevated synthetic delivery |
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
-| P2 | Tasks, assessments and overview | 0/5 (0%) | 0/5 (0%) | 0/3 | M01 candidate; temporary diagnostic hold |
+| P2 | Tasks, assessments and overview | 0/5 (0%) | 0/5 (0%) | 0/3 | M01 candidate; portable work resumed |
 | P3 | Calendar and replanning | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
@@ -24,11 +24,11 @@ Packages formally closed: 2/11 (18.2%). Original delivery checks earned: 6/33 (1
 
 ## Active engineering support
 
-[ADVF diagnostic policy](implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md), [EV-0159](evidence/2026-12-11-EV-0159-diagnostic-consolidation-audit.md): 39/39 combined synthetic framework tests; canonical preflight handoff consolidated, owner preflight observed EV-0160, provenance reconciled EV-0161; admission planner 8/8; bounded capture/receipt 19/19 EV-0162; batch library 10/10 EV-0163; complete execute and host integration pending. No cloud activation or product credit.
+[EV-0167](evidence/2026-12-11-EV-0167-p2-regression-complete.md): immediate ADVF objective fulfilled, actual owner Windows/WSL gated regression complete. 100 distinct synthetic framework tests retained; 37 repeated local checks passed. Generalized runner/impact selection and process/host limits remain backlog; D06 cloud held. No further diagnostic expansion required for resumption. No formal product credit.
 
 ## Active P2 milestone evidence
 
-P2-M01: [EV-0151](evidence/2026-12-11-EV-0151-p2-assessment-foundation.md), [EV-0152](evidence/2026-12-11-EV-0152-p2-reviewed-assessment-changes.md), [EV-0155](evidence/2026-12-11-EV-0155-p2-test-count-reconciliation.md): opt-in v9 candidate; 92 historical integrated/regression checks reconciled at owner-attested provenance EV-0161, remaining 269 pending. 0/5 complete/verified; no formal credit.
+P2-M01: [EV-0151](evidence/2026-12-11-EV-0151-p2-assessment-foundation.md), [EV-0152](evidence/2026-12-11-EV-0152-p2-reviewed-assessment-changes.md), [EV-0155](evidence/2026-12-11-EV-0155-p2-test-count-reconciliation.md): opt-in v9 candidate; 361/361 pinned integrated/regression checks reconciled EV-0167 (92 historical owner-attested EV-0161 plus 269 new owner-observed); assessment-specific v9 custody and milestone obligations remain open. 0/5 complete/verified; no formal credit.
 
 ## Completed P1 milestone evidence
 
@@ -113,6 +113,6 @@ Do not sum repeated suites or count source existence as runtime or acceptance. H
 
 ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. ADR-027 exact synthetic installer execution/removal completed and consumed; no irreversible stack selection, other installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 bounded closure achieved; ADR-028/029/030 WSL grants consumed EV-0124. ADR-031 authorizes only bounded P1 synthetic Windows follow-up; portable prerequisite EV-0131 and reported environment preflight EV-0133 satisfied. Exact graph/features/unpacked checks, native custody/recovery tests and FX-06 journey passed at bounded scope; ADR-031 purpose fulfilled. Broader TG05 retained. R0 additional expenditure.
 
-Next: [EV-0166 gated run handoff](implementation/ADVF_RUN_HANDOFF.md); actual targeted self-tests and remaining product regression, no preflight or status replay.
+Next: [EV-0167](evidence/2026-12-11-EV-0167-p2-regression-complete.md) resume P2-M01: implement assessment-specific v9 custody and reconcile lifecycle inventory, then verify affected scope. No replay of completed regression.
 
 Historical failures and superseded instructions remain in the [evidence register](evidence/README.md), [changelog](../CHANGELOG.md) and [pre-audit scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/308303a0bb613c6ea98afe2bcf8d702baa2a2618/docs/PROJECT_STATUS_CURRENT.md). EV-0133 local checkout reported clean at observation, not current independent custody or sync evidence; unpublished work remains unverified. Retired Claude alternative excluded. No historical evidence deleted.

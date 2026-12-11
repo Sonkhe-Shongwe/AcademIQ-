@@ -1,6 +1,6 @@
-# ADVF | EV-0166 first gated product regression batch
+# ADVF | Historical EV-0166 first gated regression batch (consumed EV-0167)
 
-Use only while admitted by live state. Status-0164 is owner-observed successful and consumed. No active AcademIQ build or test. Administrator PowerShell in the primary clone. Do not rerun status or preflight. This command stages a new exact run bridge using Git transport, verifies both existing status receipts and the seven staged tools, performs 37 targeted framework self-tests, then runs only remaining product suites if every prerequisite passes. First attempt run-0166-001 only. No installation, checkout, raw upload, product changes, or retained suite replay. If either host/WSL attempt or the batch exists, stop and reconcile; do not overwrite.
+**Consumed:** EV-0167 owner-observed COMPLETE, 269/269 new plus 92 retained, zero remaining. Do not execute again. Historical instructions below retained for evidence. Status-0164 is owner-observed successful and consumed. No active AcademIQ build or test. Administrator PowerShell in the primary clone. Do not rerun status or preflight. This command stages a new exact run bridge using Git transport, verifies both existing status receipts and the seven staged tools, performs 37 targeted framework self-tests, then runs only remaining product suites if every prerequisite passes. First attempt run-0166-001 only. No installation, checkout, raw upload, product changes, or retained suite replay. If either host/WSL attempt or the batch exists, stop and reconcile; do not overwrite.
 
 ```powershell
 & {

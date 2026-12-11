@@ -587,3 +587,7 @@ REST rate limit stopped before bridge launch; use pinned Git object extraction w
 ## 2026-12-11 | EV-0166 owner status pass and gated first product batch
 
 Owner status READY_FOR_OWNER_REVIEW; no product launch. Nine new dispatch checks, 46/46 targeted combined. Exact first batch handoff gates remaining suites on 37 local self-tests and fresh binding. No acceptance change.
+
+## 2026-12-11 | EV-0167 regression complete and P2 resumption
+
+Owner-observed 37 local framework self-tests, 269/269 new product checks and zero remaining; 361/361 total at pinned candidate with 92 historical retained. Immediate diagnostic hold fulfilled; P2-M01 portable work resumes. No formal acceptance change or replay.

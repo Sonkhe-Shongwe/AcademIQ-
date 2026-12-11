@@ -40,3 +40,5 @@ EV-0156: owner-approved temporary P2 feature hold for lean diagnostic support. E
 EV-0160: owner-observed exact preflight ready for review; pending owner provenance and execution adapter verification. No replay; prior hold and all boundaries retained.
 
 EV-0161 supersedes EV-0160 provenance hold only: owner confirms both original logs untouched, 92 historical checks retained. Admission plan 8/8; execution adapter verification and fresh binding required before remaining product tests. Feature hold and other authority boundaries unchanged.
+
+EV-0167: immediate EV-0156 diagnostic hold condition fulfilled by owner-observed 361/361 pinned regression (92 retained, 269 new) and 37 targeted local framework self-tests. Resume existing ADR-024 portable P2-M01 work; no further diagnostic expansion as prerequisite. Preserve unchanged acceptance, all other holds and original requirements. No replay of consumed operations.
