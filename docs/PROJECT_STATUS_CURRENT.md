@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-11: EV-0185 core/recovery/HTTP 319/319 complete; browser pending. P2 1/5 implemented and verified, 0/3 formal; no acceptance change.
+Updated 2026-12-11: EV-0186 P2-M02 verified, FX-07/P2-C01 passed at bounded portable scope; P2 2/5 implemented and verified, 1/3 formal.
 
 ## Product development dashboard (primary)
 
@@ -10,7 +10,7 @@ P0-M09 closed at bounded delivery scope; P1-M01/M02/M03/M04/M05 verified at boun
 | --- | --- | ---: | ---: | ---: | --- |
 | P0 | Desktop foundation and database | 9/9 (100%) | 9/9 (100%) | 3/3 | Accepted; bounded elevated synthetic delivery |
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
-| P2 | Tasks, assessments and overview | 1/5 (20%) | 1/5 (20%) | 0/3 | M01 verified bounded portable; M02 in progress |
+| P2 | Tasks, assessments and overview | 2/5 (40%) | 2/5 (40%) | 1/3 | M01/M02 verified bounded portable; M03 next |
 | P3 | Calendar and replanning | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
@@ -20,21 +20,22 @@ P0-M09 closed at bounded delivery scope; P1-M01/M02/M03/M04/M05 verified at boun
 | P9 | Integrated quality and recovery | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 | P10 | Packaging and release readiness | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 
-Packages formally closed: 2/11 (18.2%). Original delivery checks earned: 6/33 (18.2%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
+Packages formally closed: 2/11 (18.2%). Original delivery checks earned: 7/33 (21.2%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
 
 ## Active P2 milestone evidence
 
 | Milestone | Status | Decisive evidence / remaining work |
 | --- | --- | --- |
 | P2-M01 | Verified, bounded portable | [EV-0177](evidence/2026-12-11-EV-0177-p2-m01-bounded-closure.md): workspace 104/104 (22 assessment HTTP, 42 P1 HTTP, 16 assessment browser, 24 P1 browser); [EV-0171](evidence/2026-12-11-EV-0171-assessment-recovery-pass.md): recovery 123/123 at exact EV-0169 revision. Reviewed assessment facts/status/history and unknowns verified in tested scope. |
-| P2-M02 | In development | [EV-0178](evidence/2026-12-11-EV-0178-typed-official-deadline-candidate.md): typed official deadline candidate, 17/17 isolated V8 assertions, six added HTTP cases (28 total unexecuted on changed source). [EV-0180](evidence/2026-12-11-EV-0180-personal-target-port-candidate.md): separate target relation/port candidate; 12/12 isolated real SQLite probe with synthetic adapters. [EV-0181](evidence/2026-12-11-EV-0181-personal-target-recovery-candidate.md): explicit v10 store/backup/staged upgrade/restore source; six new cases unexecuted. [EV-0182](evidence/2026-12-11-EV-0182-personal-target-integration-candidate.md): v10 writable activation, command and separate target UI integrated in source; 7 isolated UI checks, 12 recovery and 9 new HTTP cases unexecuted; [EV-0183](evidence/2026-12-11-EV-0183-p2-m02-verification-handoff.md): new 10-case FX-07 browser journey and pinned affected runtime handoff; stage 1 stopped after 164/319 owner-observed passes. [EV-0184](evidence/2026-12-11-EV-0184-p2-m02-source-inventory-stop.md): generated fixture inventory stop; [EV-0185](evidence/2026-12-11-EV-0185-p2-m02-core-http-pass.md): owner-observed m184 COMPLETE, 181 retained + 138 new = 319/319; two generated fixture files confirmed. Browser-only 50 pending. |
-| P2-M03–M05 | Not started | Fixed roadmap objectives; no expansion or credit. |
+| P2-M02 | Verified, bounded portable | [EV-0186](evidence/2026-12-11-EV-0186-p2-m02-bounded-closure.md): 369/369 at 46 exact pins; 240 core/recovery, 79 HTTP, 50 browser; typed official dates and separate personal targets, explicit review/withdrawal, persistent history and v10 recovery. Original FX-07/P2-C01 passed. EV-0183/0184/0185 preserve preparation, inventory stop and core/HTTP recovery. |
+| P2-M03 | Next | Task/subtask management, original FX-08/P2-C02; no earned credit yet. |
+| P2-M04–M05 | Not started | Fixed roadmap objectives; no expansion or credit. |
 
-Prior EV-0167 regression 361/361 (92 retained owner-attested, 269 new owner-observed) applies to its own pinned source. EV-0171 and EV-0177 counts apply at their respective pins; changed EV-0178 source requires affected verification. Do not sum overlapping suites. Future assessment-linked reminder reconciliation, broader evidence-linked editing, session-bound review limitation and native/product acceptance remain open. P2-C01/FX-07 not earned.
+Prior EV-0167 regression 361/361 (92 retained owner-attested, 269 new owner-observed) applies to its own pinned source. EV-0171 and EV-0177 counts apply at their respective pins; changed EV-0178 source requires affected verification. Do not sum overlapping suites. Future assessment-linked reminder reconciliation, broader evidence-linked editing, session-bound review limitation and native/product acceptance remain open. P2-C01/FX-07 passed at bounded portable scope EV-0186; P2-C02/03 outstanding.
 
 ## Active engineering support
 
-[EV-0167](evidence/2026-12-11-EV-0167-p2-regression-complete.md) fulfilled the EV-0156 temporary diagnostic hold (37 local self-tests; 100 distinct synthetic framework tests retained). EV-0176/0177 separated HTTP and browser and reused a successful shorter browser environment. Exact earlier browser root cause not isolated. General runner/impact selection, escaped-session containment, host deadline and capture limits remain backlog; D06 cloud held. No further diagnostic expansion prerequisite. [Policy](implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md); [completed workspace handoff](implementation/P2_WORKSPACE_VERIFICATION_HANDOFF.md). EV-0185 browser-only owner-local execution pending; see [handoff](implementation/P2_M02_VERIFICATION_HANDOFF.md).
+[EV-0167](evidence/2026-12-11-EV-0167-p2-regression-complete.md) fulfilled the EV-0156 temporary diagnostic hold (37 local self-tests; 100 distinct synthetic framework tests retained). EV-0176/0177 separated HTTP and browser and reused a successful shorter browser environment. Exact earlier browser root cause not isolated. General runner/impact selection, escaped-session containment, host deadline and capture limits remain backlog; D06 cloud held. No further diagnostic expansion prerequisite. [Policy](implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md); [completed workspace handoff](implementation/P2_WORKSPACE_VERIFICATION_HANDOFF.md). EV-0186 browser-only execution complete; [handoff](implementation/P2_M02_VERIFICATION_HANDOFF.md) consumed. No replay.
 
 ## Completed P1 milestone evidence
 
@@ -57,7 +58,7 @@ Prior EV-0167 regression 361/361 (92 retained owner-attested, 269 new owner-obse
 | --- | ---: |
 | Accepted planning milestones | 5/8 (62.5%) |
 | P-series packages started | 3/11 (27.3%) |
-| Full delivery checks | 6/33 (18.2%) |
+| Full delivery checks | 7/33 (21.2%) |
 | Product AC-01–AC-12 | 0/12 |
 | Foundation F-01–F-04 | 0/4 |
 | Technical gates TG01–TG08 | 0/8 |
@@ -80,6 +81,6 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: execute EV-0185 b185 browser-only once; core/HTTP consumed. [Live state](../CONTINUATION_STATE.json) owns the action. Owner-local continuation pending. Owner-local checkout, unpublished work, raw evidence and sync not independently verified; retired Claude alternative excluded.
+Next: P2-M03 task/subtask management, inspect existing foundation and implement remaining FX-08/P2-C02 gaps under ADR-024. [Live state](../CONTINUATION_STATE.json) owns the action. No owner-local command pending. Owner-local checkout, unpublished work, raw evidence and sync not independently verified; retired Claude alternative excluded.
 
-EV-0179 changed documentation only; EV-0180 added an isolated target candidate; EV-0181 added v10 sealed recovery source; EV-0182 adds v10 writable activation, dispatcher and UI candidate; EV-0183 added targeted tests and handoff; EV-0184 recorded observed stop and bounded continuation; EV-0185 records 319/319 and browser handoff only. No requirement, authority or acceptance change. Historical evidence preserved.
+EV-0179 changed documentation only; EV-0180 added an isolated target candidate; EV-0181 added v10 sealed recovery source; EV-0182 adds v10 writable activation, dispatcher and UI candidate; EV-0183 added targeted tests and handoff; EV-0184 recorded observed stop and bounded continuation; EV-0185 recorded 319/319 and browser handoff; EV-0186 records bounded M02/FX-07/C01 closure (no new product source, requirement or authority change). Historical evidence preserved.

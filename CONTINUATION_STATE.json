@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P2-M02 official dates and personal targets; portable)",
+      "title": "Working vertical slices (P2-M03 task and subtask management; portable)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
@@ -75,7 +75,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC-01 through AC-12 adopted; product 0/12 and foundation 0/4. Original 33 delivery checks adopted; P0 3/3 accepted EV-0110; P1 3/3 accepted EV-0129/0150 at bounded portable+target scope; 6/33 overall, packages closed 2/11. P2 portable active, M01 foundation candidate EV-0151; no complete milestone or formal P2 credit. EX-01/02 exploratory; optional AI initially disabled. TG01-TG08 open. Scorecard owns earned credit."
+    "summary": "AC-01 through AC-12 adopted; product 0/12 and foundation 0/4. Original 33 delivery checks adopted; P0 3/3 accepted EV-0110; P1 3/3 accepted EV-0129/0150 at bounded portable+target scope; P2-C01/FX-07 passed EV-0186 bounded portable, M01/M02 verified (2/5), 1/3 P2 formal; 7/33 overall, packages closed 2/11. P2-M03 next. EX-01/02 exploratory; optional AI initially disabled. TG01-TG08 open. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -1718,13 +1718,13 @@
     },
     {
       "path": "src/portable/core/personal_target.cjs",
-      "purpose": "EV-0180 inactive v10 personal target relation and port candidate",
-      "status": "implemented"
+      "purpose": "Explicit v10 personal target port verified EV-0186 bounded portable",
+      "status": "verified"
     },
     {
       "path": "tests/portable/personal_target.test.cjs",
-      "purpose": "Target port isolated SQLite test source; actual dependencies unexecuted",
-      "status": "implemented"
+      "purpose": "Target port isolated SQLite test source; exact runtime passed EV-0185/0186",
+      "status": "verified"
     },
     {
       "path": "docs/evidence/2026-12-11-EV-0180-personal-target-port-candidate.md",
@@ -1733,8 +1733,8 @@
     },
     {
       "path": "tests/portable/personal_target_upgrade.test.cjs",
-      "purpose": "EV-0181 v10 sealed upgrade tests, unexecuted",
-      "status": "implemented"
+      "purpose": "EV-0181 v10 sealed upgrade tests; exact runtime passed EV-0185/0186",
+      "status": "verified"
     },
     {
       "path": "docs/evidence/2026-12-11-EV-0181-personal-target-recovery-candidate.md",
@@ -1743,8 +1743,8 @@
     },
     {
       "path": "tests/portable/personal_target_workspace_http.test.cjs",
-      "purpose": "EV-0182 v10 FX-07 HTTP tests, unexecuted",
-      "status": "implemented"
+      "purpose": "EV-0182 v10 FX-07 HTTP tests; exact runtime passed EV-0185/0186",
+      "status": "verified"
     },
     {
       "path": "docs/evidence/2026-12-11-EV-0182-personal-target-integration-candidate.md",
@@ -1753,8 +1753,8 @@
     },
     {
       "path": "tests/portable/personal_target_workspace_browser.py",
-      "purpose": "EV-0183 v10 FX-07 browser journey, unexecuted",
-      "status": "implemented"
+      "purpose": "EV-0183 v10 FX-07 browser journey; exact runtime passed EV-0185/0186",
+      "status": "verified"
     },
     {
       "path": "tools/diagnostics/p2_m02_handoff.py",
@@ -1790,6 +1790,11 @@
       "path": "docs/evidence/2026-12-11-EV-0185-p2-m02-core-http-pass.md",
       "purpose": "EV-0185 owner-observed core/recovery/HTTP pass evidence",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0186-p2-m02-bounded-closure.md",
+      "purpose": "EV-0186 owner-observed 369/369 and bounded M02/FX-07 closure",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1798,11 +1803,11 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0185 owner-observed m184 COMPLETE 319/319 core/recovery/HTTP, 181 retained and 138 new, 46 source pins; m183 fixture inventory stop confirmed 2 extra files. Browser-only 50 pending. P2 1/5 verified, 0/3 formal; 6/33 overall, no earned credit increase.",
+    "evidenceSummary": "EV-0186 owner-observed b185 50/50 browser, EV-0185 319/319 core/recovery/HTTP, 369/369 combined 20 suites; 46 exact source pins independently matched tested and current trees. P2-M02 verified bounded portable and FX-07/P2-C01 passed; P2 2/5, 1/3 formal; 7/33 overall, 2/11 packages closed.",
     "unexecutedChecks": [
-      "EV-0185 b185 browser-only 50 checks at original EV-0183 product pins; FX-07/P2-C01 evidence review pending. Core/recovery/HTTP 319/319 complete, no replay.",
+      "P2-M03/M04 original FX-08/P2-C02 task/subtask and dependency/history verification; P2-M05 FX-09/P2-C03 daily overview; later assessment-linked reminder reconciliation. EV-0186 369/369 consumed.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
-      "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
+      "Remaining 26 original delivery checks; P0 3/3, P1 3/3 and P2-C01 passed at bounded scope.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
       "Broader accessibility, supported-target runtime and rights verification"
@@ -1832,7 +1837,8 @@
       "P0-C03",
       "P1-C01",
       "P1-C02",
-      "P1-C03"
+      "P1-C03",
+      "P2-C01"
     ],
     "sourceRevision": {
       "headSha": null,
@@ -1875,8 +1881,8 @@
     {
       "id": "AQ-P2-M01-CANDIDATE",
       "severity": "high",
-      "summary": "EV-0177 P2-M01 verified at bounded portable scope, 104/104 workspace and prior 123/123 recovery. Manual editor excludes evidence-linked/unsupported precision; session-bound confirmation and assessment-linked reminder integration remain limitations. Full FX-07 and native/production scope not claimed.",
-      "mitigation": "Advance M02 typed date/target functionality and applicable FX-07 evidence; preserve future assessment-linked reminder requirement for integration, no acceptance waiver. Reuse existing successful browser configuration, do not replay consumed checks."
+      "summary": "EV-0177 M01 verified bounded portable; EV-0186 M02 and FX-07/P2-C01 now passed. Manual editor excludes evidence-linked/unsupported precision; session-bound confirmation and assessment-linked reminder integration remain limitations.",
+      "mitigation": "Preserve future assessment-linked reminder and evidence-linked integration requirements; no native/production acceptance waiver."
     },
     {
       "id": "AQ-ADVF-LOCAL",
@@ -1887,8 +1893,8 @@
     {
       "id": "AQ-P2-M02-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0185 319/319 owner-observed core/recovery/HTTP pass. Browser verification and FX-07 review pending; raw owner-local receipts not agent-inspected.",
-      "mitigation": "Execute only b185 with exact prior receipt lineage and existing short-path environment; reconcile browser result."
+      "summary": "EV-0186 M02 and FX-07/P2-C01 verified bounded portable, 369/369 exact pins. Owner-observed terminal result, raw local receipts not independently inspected; date/time input uses browser fill after keyboard focus.",
+      "mitigation": "Preserve evidence and opt-in profiles; broader keyboard input/accessibility, ordinary-user, production and later integration obligations remain. No replay."
     }
   ],
   "blockers": [
@@ -1928,7 +1934,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "b32cf087b8df4d62ebd3756738a04ca44dd75382",
+      "remoteHeadSha": "cb73bc12d7bd22f91a6b08599fc49429d8296489",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1937,7 +1943,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0185 m184 owner-observed COMPLETE 319/319 (181 retained, 138 new, 0 remaining, 46 pins), original 37cda7129329cc4a8efc1b453f0eb0d337b42d1e; generated fixture cause confirmed 2 files. m183/m184 consumed. Browser-only b185 PREPARED not issued, docs/implementation/P2_M02_VERIFICATION_HANDOFF.md, runner blob 559a045ccf750a68b3a31377b2b6399c587ee68c. Administrator PowerShell primary clone/nonroot WSL, existing short browser environment, 50 checks (10+16+24), one smoke, verify prior receipts without replay. Run once; reconcile screenshot/JSON, no blind retry. FX-07/P2-C01 and future assessment-linked reminder reconciliation open. P2 1/5 verified, 0/3 formal, overall 6/33. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0186 b185 owner-observed COMPLETE 50/50 browser; EV-0185 319/319 retained, 369/369 combined across 20 suites, exact 46 pins unchanged at EV-0183 source. M02 verified bounded portable, FX-07/P2-C01 passed. P2 2/5 implemented/verified, 1/3 formal, overall 7/33, 2/11 packages closed. Next P2-M03 task/subtask management under ADR-024: inspect existing task foundation and adopted FX-08/C02 contracts, implement gaps in create/edit, valid split totals and atomic invalid split refusal, priorities, postpone, archive/restore, separate estimate/actual; preserve M04 dependency/history and v7-v10 profile/recovery behavior. Correct hardcoded assessment fixture path when affected suite next changed; no historical replay or new diagnostic expansion. No owner-local command pending. Future assessment-linked reminder reconciliation remains open. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2654,6 +2660,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0185-p2-m02-core-http-pass.md",
       "role": "EV-0185 319/319 owner-observed, browser-only handoff"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0186-p2-m02-bounded-closure.md",
+      "role": "EV-0186 M02 verified and P2-C01/FX-07 passed; 369/369 exact portable checks"
     }
   ],
   "existingGovernance": {
@@ -2686,6 +2696,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "a85e8b6ea8fe2d29629f75afa4dfc86473d2df22f50b7c9c7e1427c8f410c844"
+    "canonicalSha256": "4acfe52b383ad408dad81da5e0b7bf91e97a3d828173c925e8a96f2c3877f69b"
   }
 }

@@ -145,8 +145,8 @@
       "route": "portable",
       "input": "A1 unknown due/weight; A2 date-only 2027-02-01; A3 2027-02-02 09:00 Africa/Johannesburg; A2 personal target 2027-01-30; withdraw after review.",
       "expected": "No fabricated weight/time; A3 normalized 07:00 UTC; A2 official date unchanged; status independent; withdrawal retained as event.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-11-EV-0186-p2-m02-bounded-closure.md"
     },
     {
       "id": "FX-08",

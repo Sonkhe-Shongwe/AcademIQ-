@@ -232,8 +232,8 @@
         {
           "id": "P2-C01",
           "description": "Assessment CRUD and status/withdrawal, optional weights, typed official dates and separate personal targets",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-11-EV-0186-p2-m02-bounded-closure.md"
         },
         {
           "id": "P2-C02",
