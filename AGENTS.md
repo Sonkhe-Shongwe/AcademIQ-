@@ -9,7 +9,7 @@ Repository: Sonkhe-Shongwe/AcademIQ-; authoritative branch: main. Verify live HE
 - Restrict work to AcademIQ. No unrelated repos, owner files, global installation, destructive operations, force-push, history rewrite, visibility change, deployment or release without applicable authority.
 - Preserve evidence, failures, source pins and previous decisions. Separate research, implementation, source verification, integration, independent acceptance and release. No unearned credit.
 - Checkpoint with expected HEAD and non-force publication after disclosure review; read back actual remote result. GitHub is a published shared checkpoint, not real-time AI communication.
-- If blocked, preserve work; diagnose actual failure, bound retries and report the next authorized action.
+- If blocked, preserve work; diagnose actual failure, bound retries and report the next authorized action. Follow [diagnostic framework policy](docs/implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md): preflight and self-test first, targeted verification, structured checkpoints and bounded runtime. No blind retry or long default CI job; no hosted activation without applicable authority.
 
 See [privacy](docs/SECURITY_PRIVACY_AND_DATA_CUSTODY.md), [collaboration](docs/continuation/COLLABORATION.md), [roadmap](docs/DEVELOPMENT_ROADMAP.md), [index](docs/DOCUMENTATION_INDEX.md).
 

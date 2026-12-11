@@ -543,3 +543,7 @@ Owner observed storage guard 19/20; assessment 17/17 and SQLite 26/26 inferred f
 ## 2026-12-11 | EV-0155 P2 count reconciliation
 
 Response integration 29/29, original runner omitted 17 helper cases. Retain four suites, verify both logs, run remaining 14 only. No product or test source changes; no acceptance credit.
+
+## 2026-12-11 | EV-0156 diagnostic foundation
+
+Owner approves local-first diagnostic framework, bounded execution and five-minute default CI ceiling. P2 feature hold; retire broken legacy handoff. Initial POSIX core 14/14 self-tests passed, adapter/import pending. No CI activation or product credit.

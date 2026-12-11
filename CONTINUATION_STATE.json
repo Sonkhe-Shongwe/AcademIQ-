@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P2-M01 portable active; P0/P1 bounded delivery closed)",
+      "title": "Working vertical slices (P2-M01 candidate; temporary local diagnostic support hold)",
       "prerequisites": [
         "A5 adopted; independently testable portable slices under ADR-024 and phased native P0 implementation/synthetic integration under ADR-026; applicable TG prerequisites retained",
         "P0 bounded delivery accepted EV-0110; ADR-027 exact installer execution/removal consumed. P1 portable under ADR-024 and bounded target follow-up under ADR-031; no irreversible native commitment, further installer execution, production data, deployment, release, paid services, global installation or private transfer; A7 separate.",
@@ -1533,6 +1533,26 @@
       "path": "docs/evidence/2026-12-11-EV-0155-p2-test-count-reconciliation.md",
       "purpose": "EV-0155 owner result and audited test inventory",
       "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md",
+      "purpose": "EV-0156 canonical diagnostic framework policy",
+      "status": "accepted"
+    },
+    {
+      "path": "tools/diagnostics/core.py",
+      "purpose": "EV-0156 POSIX local evidence and execution core",
+      "status": "tested"
+    },
+    {
+      "path": "tools/diagnostics/test_core.py",
+      "purpose": "EV-0156 14 synthetic diagnostic self-tests",
+      "status": "tested"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0156-diagnostic-foundation.md",
+      "purpose": "EV-0156 diagnostic evidence and P2 interruption",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1541,10 +1561,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0155 owner screenshot response integration 29/29, runner PASS_COUNT_MISMATCH (expected 12). Earlier assessment 17/17, SQLite 26/26, corrected storage guards 20/20 inferred from sequential gates. 92 successful checks; audited remaining inventory, correct total 361, 269 remain in 14 suites. Full log reconciliation and continuation pending; P2 0/5, 0/3, overall 6/33.",
+    "evidenceSummary": "EV-0156 EV-0155 owner screenshot SECOND_LOG_CHAIN before new suite; old runner printed marker outside log. Prior 92 successful observed/inferred, 269 pending. Owner-approved ADVF local-first policy and temporary P2 feature hold. Actual non-root Linux Python 3.13.5 core 14/14 self-tests in 7.451s, exact source pins in evidence. Adapter/legacy import pending. No product credit; P2 0/5, 0/3, overall 6/33.",
     "unexecutedChecks": [
-      "EV-0155 owner-local continuation: verify both previous logs, retain 92, run remaining 269 checks in 14 suites. Then P2 custody migration/recovery, archive inventory, renderer and M02.",
-      "EV-0155 source audit and connector-equivalent state validation only; owner screenshot supports response 29/29, prior full logs not independently inspected. Continuation not executed.",
+      "EV-0156 ADVF local adapter/registry, whole-job time budget, preflight receipt capture, legacy log importer and stable CLI; self-test prior failure cases then reconcile P2 remaining 269 checks. P2 feature hold until safe operational resumption. Custody/renderer/archive/M02 pending.",
+      "EV-0156 core POSIX synthetic tests only, not full Windows/WSL adapter or product evidence. Prior local logs not independently inspected. Connector-equivalent structural checks; native validator pending.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1619,7 +1639,13 @@
       "id": "AQ-P2-M01-CANDIDATE",
       "severity": "high",
       "summary": "Opt-in v9 assessment candidate; registration/status/history and reviewed correction/withdrawal, unknown/date-only. Isolated 7/7 smoke; full dispatcher tests, v9 custody backup/activation/interruption, renderer and M02 full typed times/targets pending. Dedicated archive/reactivate unresolved; preview retention and later task/reminder impact need integration.",
-      "mitigation": "Retain P1 v7/native. EV-0155 corrected integrated count inventory, retain completed 92 checks after log reconciliation, run remaining 269 exact synthetic source. No owner/live data or custody-bearing v9 upgrade. Full P2 recovery and interface still required."
+      "mitigation": "Retain P1 v7/native. EV-0155 legacy continuation stopped before new tests; 92 observed/inferred retained pending independently reconciled legacy reports. EV-0156 temporary feature hold for diagnostic support. No owner/live data, custody-bearing v9 upgrade or native replay."
+    },
+    {
+      "id": "AQ-ADVF-LOCAL",
+      "severity": "high",
+      "summary": "EV-0156 initial POSIX diagnostic core passes 14 synthetic self-tests, but no operational Windows/WSL adapter, stable CLI, complete legacy import, aggregate time budget or change-aware selection. No live terminal or automatic remote receipt access.",
+      "mitigation": "Hold P2 feature work; complete lean local adapter and self-test before issuing one bounded owner-local diagnostic action. Preserve logs, no legacy runner replay, no CI activation or raw public transfer."
     }
   ],
   "blockers": [
@@ -1659,7 +1685,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "8a55b173613667ed0f48b90be3f188e45a4db71b",
+      "remoteHeadSha": "2c0337844b355f9d25c767789d9d8070a40fb262",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1668,7 +1694,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0155 reconcile response integration 29/29 with runner undercount of 17 helper cases. Request pinned research/probes/p2_portable/finish_regression.py in fresh handoff-0155 Administrator PowerShell primary clone; verify both prior logs and exact existing 37-pin WSL snapshot/runtime, retain 92, run only remaining 14 suites (269 expected). Corrected total 361. Child mask 022 only for file_custody, otherwise 077. Actual test failure stops; count discrepancy records without interrupting remaining independent suites, requires final reconciliation. No source changes, fetch, installation, ACL changes, native replay, production, deployment/release or A7. P2 0/5, 0/3, overall 6/33. Custody/renderer/archive/M02 still pending.",
+  "nextAuthorizedAction": "EV-0156 owner-approved ADVF support: P2 features temporarily held, legacy EV-0155 runner retired after SECOND_LOG_CHAIN; do not replay or alter logs. D01 policy adopted, initial POSIX core 14/14 synthetic self-tests. Next implement lean trusted Windows host/non-root WSL adapter with stable CLI, exact registry/runtime binding, full preflight failure receipt, bounded aggregate execution and tested legacy report import without fabricated marker; use conservative affected-suite selection. Self-test before owner action, reconcile original 92 observed/inferred and remaining 269 P2 checks in small bounded batches. No owner-local action yet. No CI activation, private upload, installation/acquisition, native expansion, production, deployment/release or A7. P2 0/5, 0/3, overall 6/33. See docs/implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2265,6 +2291,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0155-p2-test-count-reconciliation.md",
       "role": "EV-0155 response integration pass and count reconciliation"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0156-diagnostic-foundation.md",
+      "role": "EV-0156 owner-approved diagnostic support, exact core self-tests and pending P2 reconciliation"
     }
   ],
   "existingGovernance": {
@@ -2297,6 +2327,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "0756d0c703dd9ba4d6cd0e31f96fa6af9d5151e4d0ad33ed61b43a7bb341b038"
+    "canonicalSha256": "6d367e0cf0b7e784fc13428b7e671e33875eeac76e60293ef7c094773ada6372"
   }
 }

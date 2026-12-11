@@ -31,7 +31,7 @@ Proceed immediately within established authority. Report earned progress, eviden
 
 ## Startup and reconciliation
 
-Independently verify remote HEAD, repository identity and branch. Read AGENTS and state once at exact commit; inspect currentPhase, activePackage, authorization, interruptedOperation, blockers, nextAuthorizedAction and relevant historicalContextRefs/specRefs. Use compact local validator projection where available; connector agents can perform equivalent checks. Validator is advisory, not a remote or authority check. Inspect local HEAD, dirty/untracked files and unpublished commits where access exists; mark unknown otherwise. Stop consequential work on invalid state, conflicting authority, missing refs or uncertain operations. No replay.
+Independently verify remote HEAD, repository identity and branch. Read AGENTS and state once at exact commit; inspect currentPhase, activePackage, authorization, interruptedOperation, blockers, nextAuthorizedAction and relevant historicalContextRefs/specRefs. Use compact local validator projection where available; connector agents can perform equivalent checks. Validator is advisory, not a remote or authority check. Inspect local HEAD, dirty/untracked files and unpublished commits where access exists; mark unknown otherwise. Stop consequential work on invalid state, conflicting authority, missing refs or uncertain operations. No replay. For verification, consult [diagnostic framework policy](../implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md) and reconcile structured receipts before execution; a historical console message is not an authoritative checkpoint.
 
 ### Context budget and source precedence
 

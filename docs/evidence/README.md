@@ -159,6 +159,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0153 | [Integrated assessment verification handoff](2026-12-11-EV-0153-p2-integrated-verification-handoff.md) | 344 expected checks, exact pins; owner run pending |
 | EV-0154 | [Permission fixture correction](2026-12-11-EV-0154-p2-permission-fixture-correction.md) | 43 completed checks retained pending log reconciliation; storage guard fixture mask correction and 301-check continuation prepared |
 | EV-0155 | [P2 test-count reconciliation](2026-12-11-EV-0155-p2-test-count-reconciliation.md) | 92 successful checks observed/inferred; correct total 361, remaining 269 |
+| EV-0156 | [Diagnostic foundation](2026-12-11-EV-0156-diagnostic-foundation.md) | Consolidated policy; 14/14 synthetic POSIX core checks; P2 hold and adapter pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

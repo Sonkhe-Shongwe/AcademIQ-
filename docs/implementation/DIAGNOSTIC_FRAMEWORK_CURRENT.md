@@ -1,0 +1,42 @@
+# AcademIQ | Diagnostic and verification framework (ADVF)
+
+Owner-approved bounded engineering support, EV-0156 (2026-12-11). This policy owns diagnostic execution discipline; [live state](../../CONTINUATION_STATE.json) owns routing, [scorecard](../PROJECT_STATUS_CURRENT.md) owns product credit, phase policy owns authority. Not a new product package, gate, acceptance denominator or phase. Temporarily hold P2 feature implementation until the local framework can safely reconcile the pending batch and resume. No activation of CI, public result uploads, new installations or services, production data, native work, A7, deployment or release. R0.
+
+## Fail-fast operating policy
+
+| Mode | Default wall-clock budget | Required checks |
+| --- | --- | --- |
+| L0 syntax/config/pins | 15 seconds target | Exact revision, valid config, runner and registry self-check |
+| L1 readiness | 30 seconds target | Runtime, permissions, disk, dependencies, safe workspace |
+| Quick / L2 smoke | 60 seconds | Targeted invariant and failure primitive |
+| Targeted / L3 | 180 seconds | Changed component and dependencies |
+| Regression / L4 | 300 seconds | Affected suites only; checkpoint each |
+| Acceptance / L5 or deep diagnostic | Explicit justified bound | Original required evidence, not skipped because costly |
+
+Targets are design budgets, not measured user-device latency. Default CI job maximum five minutes (including checkout/setup); no long action or costly compile before readiness and smoke pass. Longer work requires recorded justification, exact scope, timeout, resource/cost and recovery plan within existing authority. Use small independently recoverable jobs; do not split to evade approval or test obligations. Do not assume cache hits. Stop on actual prerequisite/test failure; count disagreement is evidence-review, not false application failure or pass. No blind retries. Existing two-causal-correction default in delivery directive retained. Prefer existing local tooling; hosted synthetic execution only after separate applicable approval, cost/rights/privacy review and short preflight. No GitHub Actions workflows or remote agents activated.
+
+## One local execution and evidence contract
+
+Trusted registry supplies exact suite IDs, source/dependency pins, expected count or explicit report format, runtime identity, permitted arguments, working directory, fixture mask and time bound. No arbitrary user-supplied shell commands. Check framework itself before application tests. Select affected tests using declared dependencies; until dependency completeness is established conservatively invalidate affected group or full binding, not guessed selective reuse. Inspect real environment; never infer Windows compatibility from POSIX. Windows owner commands remain Administrator PowerShell; existing WSL companion non-root with private 0700 roots. Local outputs belong in existing ignored primary-clone tree or existing permitted private companion; no new active clone, global settings, deletion or transfer. No local changes made by connector.
+
+Structured per-suite start record before launch; independent stdout/stderr, elapsed time, exit code, observed versus expected counts, failure class and immutable-in-practice result receipt published atomically without replacing prior evidence. Bind exact source, runtime, registry, environment and command via fingerprints. Distinguish PASS, COUNT_REVIEW, TEST_FAILED, PROCESS_FAILED, REPORT_INVALID, TIMEOUT, EXECUTION_ERROR and interrupted/missing/changed evidence. Evidence hashes detect accidental mutation, not malicious same-user rewriting or authenticated attestation. Reconcile completed receipts and reparse reports; no console-marker hash chain. Unknown/interrupted attempts are preserved and must be reconciled before a new ID is authorized. Never equate success exit with acceptance. Raw logs and fixtures remain private. Allowlisted draft reports need disclosure review before sharing; no automatic publication, no hidden live access.
+
+Diagnostic levels: environment, execution, application invariant, root cause and recovery. Record observed facts separately from hypotheses; classify based on evidence and record next action, not guessed root cause. Known hazards: child masks for intentional permission fixtures, closed SQLite immutable readback only if exclusive closed DB and no WAL/SHM/journal (verify hashes before/after), exact package path/inventory checks, independent test count verification, complete receipt capture from before launch. Never weaken application protections to satisfy a test.
+
+## Bounded work plan
+
+| ID | Deliverable | Status at EV-0156 |
+| --- | --- | --- |
+| D01 | Consolidated fail-fast/local/cloud policy and live routing | Adopted; documented |
+| D02 | Local preflight / source / permission / DB safety primitives | Initial POSIX core tested; Windows host/runtime registry adapter pending |
+| D03 | Execution, error capture, structured receipts and shareable draft | Core tested; full batch/CLI and preflight-failure capture pending |
+| D04 | Recovery and change-aware selection | Exact binding and receipt reconciliation tested; legacy import, impact registry and batch budget pending |
+| D05 | Framework self-tests | 14/14 Linux synthetic tests passed; full adapter and historical failure replay pending |
+| D06 | Cloud integration | Held; separate approval, no activation |
+| D07 | Operational validation | Pending P2 legacy receipt reconciliation and remaining 14 suites; no replay of proven work |
+
+[Core](../../tools/diagnostics/core.py) and [self-tests](../../tools/diagnostics/test_core.py) use existing Python standard library only. Core is a library, not yet a general-purpose executable or Windows adapter. The intended stable local entry point will expose doctor, preflight, quick/test, diagnose, resume, status/report and audit as incrementally supported commands; do not advertise commands that are not implemented. Per-suite timeout exists; whole-job budget enforcement, process/custody checks at startup, bounded logs, full runtime/dependency fingerprint, atomic preflight-error receipts, suite selection, legacy importer and host/WSL reporting bridge are pending. Core requires trusted adapter to provide reviewed command, binding, exclusive fixture custody and stable private root. Test harness creates disposable synthetic folders; for future owner-local use adapter must set TMPDIR within approved private QA root. Do not run old EV-0155 handoff again.
+
+## Current P2 interruption
+
+EV-0153/0154 evidence supports 92 successful checks (29 direct, prior 63 inferred from sequential gates until actual logs reconciled); 269 planned checks not executed. EV-0155 owner screenshot shows SECOND_LOG_CHAIN before any further suite. Source inspection establishes EV-0154 printed P2_PRIOR_LOG_VERIFIED before opening its file, while EV-0155 requires it inside that file. Preserve all earlier raw logs and staging; do not fabricate the missing marker or alter old logs. Legacy import must independently validate original reports, sequence, source pins and provenance, record missing chain as a limitation and obtain owner observation if needed. Existing runner retired as live action. Next build and self-test the adapter/importer and one bounded local diagnostic preflight; then resume only evidence-supported remaining suites. No P2 feature work or new acceptance credit until reconciled. No owner-local action at this checkpoint.

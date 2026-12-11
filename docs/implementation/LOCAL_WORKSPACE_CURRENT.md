@@ -36,3 +36,7 @@ ADR-028 / EV-0121: primary clone remains canonical. For P1 synthetic POSIX custo
 ## Current P1 custody (EV-0135 audit)
 
 ADR-028/029/030 WSL setup grants consumed; preserve private companion and all numbered ignored artifacts, no setup replay. ADR-031 permits bounded P1 Windows synthetic follow-up only. Use new deterministic staging/build output within `.academiq-local/p1-native/`, distinct from accepted P0 artifacts; reuse reviewed cache only after exact selected graph/features and unpacked-source checks. EV-0133 reported local HEAD e356bf4, tracked/untracked clean at observation; this does not establish current sync or full local custody. Preserve old binaries, locks and evidence; no deletion, fresh install, settings changes, release or off-device backup claim. [P1 plan](P1_TARGET_VERIFICATION_PLAN.md).
+
+## Diagnostic framework EV-0156
+
+Follow [diagnostic policy](DIAGNOSTIC_FRAMEWORK_CURRENT.md). Proposed stable ignored .academiq-local/diagnostics/ host records and existing private WSL companion diagnostics subdirectory; no new workspace created on owner machine yet. Earlier handoff-0153/0154/0155 logs, source and fixtures remain untouched. No owner TEMP or separate clone; adapter must set synthetic QA TMPDIR to approved private root. No raw evidence publication or automatic transfer.
