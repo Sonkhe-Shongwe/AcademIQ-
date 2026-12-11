@@ -163,8 +163,8 @@
       "route": "portable",
       "input": "T1 120 minutes split into 45/75; invalid 45/80; actual effort 20; cyclic dependency T1->T2->T1; reopen/archive/restore.",
       "expected": "Valid split sum 120; invalid split atomic reject; actual 20 separate; cycle rejected; no duplicate history or submission.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-12-EV-0206-p2-m04-bounded-closure.md"
     },
     {
       "id": "FX-09",

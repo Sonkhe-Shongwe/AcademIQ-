@@ -238,8 +238,8 @@
         {
           "id": "P2-C02",
           "description": "Task/subtask split, priority, postpone, archive/restore and dependency validation; estimates/actuals separate",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-12-EV-0206-p2-m04-bounded-closure.md"
         },
         {
           "id": "P2-C03",

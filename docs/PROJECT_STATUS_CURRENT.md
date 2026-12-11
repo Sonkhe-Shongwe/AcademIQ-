@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-12: EV-0205 M04 core/HTTP verification passed; P2 3/5 implemented and verified, 1/3 formal unchanged.
+Updated 2026-12-12: EV-0206 M04/FX-08/P2-C02 bounded closure; P2 4/5 implemented and verified, 2/3 formal.
 
 ## Product development dashboard (primary)
 
@@ -10,7 +10,7 @@ P0-M09 closed at bounded delivery scope; P1-M01/M02/M03/M04/M05 verified at boun
 | --- | --- | ---: | ---: | ---: | --- |
 | P0 | Desktop foundation and database | 9/9 (100%) | 9/9 (100%) | 3/3 | Accepted; bounded elevated synthetic delivery |
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
-| P2 | Tasks, assessments and overview | 3/5 (60%) | 3/5 (60%) | 1/3 | M01–M03 verified bounded portable; M04 candidate |
+| P2 | Tasks, assessments and overview | 4/5 (80%) | 4/5 (80%) | 2/3 | M01–M04 verified bounded portable; M05 outstanding |
 | P3 | Calendar and replanning | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
@@ -20,7 +20,7 @@ P0-M09 closed at bounded delivery scope; P1-M01/M02/M03/M04/M05 verified at boun
 | P9 | Integrated quality and recovery | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 | P10 | Packaging and release readiness | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 
-Packages formally closed: 2/11 (18.2%). Original delivery checks earned: 7/33 (21.2%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
+Packages formally closed: 2/11 (18.2%). Original delivery checks earned: 8/33 (24.2%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
 
 ## Active P2 milestone evidence
 
@@ -28,11 +28,11 @@ Packages formally closed: 2/11 (18.2%). Original delivery checks earned: 7/33 (2
 | --- | --- | --- |
 | P2-M01 | Verified, bounded portable | [EV-0177](evidence/2026-12-11-EV-0177-p2-m01-bounded-closure.md): workspace 104/104 (22 assessment HTTP, 42 P1 HTTP, 16 assessment browser, 24 P1 browser); [EV-0171](evidence/2026-12-11-EV-0171-assessment-recovery-pass.md): recovery 123/123 at exact EV-0169 revision. Reviewed assessment facts/status/history and unknowns verified in tested scope. |
 | P2-M02 | Verified, bounded portable | [EV-0186](evidence/2026-12-11-EV-0186-p2-m02-bounded-closure.md): 369/369 at 46 exact pins; 240 core/recovery, 79 HTTP, 50 browser; typed official dates and separate personal targets, explicit review/withdrawal, persistent history and v10 recovery. Original FX-07/P2-C01 passed. EV-0183/0184/0185 preserve preparation, inventory stop and core/HTTP recovery. |
-| P2-M03 | Verified, bounded portable | [EV-0199](evidence/2026-12-12-EV-0199-p2-m03-bounded-closure.md): 409/409 across 24 suites (255 core/recovery, 90 HTTP, 64 browser); 53 new M03 cases and 356 affected regressions. Independent/linked create/edit, priorities, reviewed atomic split, effort, postpone, archive/restore, v11 recovery and restart. EV-0187–0198 preserve candidate, failure and correction history in evidence register. FX-08/P2-C02 requires M04. |
-| P2-M04 | In progress, isolated candidate | [EV-0200](evidence/2026-12-12-EV-0200-p2-m04-dependency-policy.md): 14/14 isolated policy checks; [EV-0201](evidence/2026-12-12-EV-0201-p2-m04-recovery-profile.md): explicit v12 storage/recovery source, 9/9 isolated SQLite checks; [EV-0202](evidence/2026-12-12-EV-0202-p2-m04-trusted-transactions.md): trusted dependency/reopen transactions, 7/7 isolated port checks, 11 runtime cases unexecuted; [EV-0203](evidence/2026-12-12-EV-0203-p2-m04-workspace-candidate.md): UI candidate, 9/9 isolated UI checks, HTTP/browser cases unexecuted; [EV-0204](evidence/2026-12-12-EV-0204-p2-m04-verification-handoff.md) adds cross-scope cases and fixes affected verification inventory at 465 checks. [EV-0205](evidence/2026-12-12-EV-0205-p2-m04-core-http-pass.md): 392/392 owner-observed at 60 exact pins; 73 browser checks pending. No milestone/formal credit. |
+| P2-M03 | Verified, bounded portable | [EV-0199](evidence/2026-12-12-EV-0199-p2-m03-bounded-closure.md): 409/409 across 24 suites (255 core/recovery, 90 HTTP, 64 browser); 53 new M03 cases and 356 affected regressions. Independent/linked create/edit, priorities, reviewed atomic split, effort, postpone, archive/restore, v11 recovery and restart. EV-0187–0198 preserve candidate, failure and correction history in evidence register. FX-08/P2-C02 passed EV-0206. |
+| P2-M04 | Verified, bounded portable | [EV-0206](evidence/2026-12-12-EV-0206-p2-m04-bounded-closure.md): 465/465 across 29 suites, 290 core/recovery, 102 HTTP, 73 browser, 60 exact pins; 56 new and 409 affected regressions. DAG validation, cross-module confirmation, completion/reopen history, receipt replay, estimate/effort/submission independence, v12 sealed recovery. Original FX-08/P2-C02 passed. EV-0200–0205 candidate and verification history retained. |
 | P2-M05 | Not started | Fixed roadmap objectives; no expansion or credit. |
 
-Prior EV-0167 regression 361/361 (92 retained owner-attested, 269 new owner-observed) applies to its own pinned source. EV-0171 and EV-0177 counts apply at their respective pins; changed EV-0178 source requires affected verification. Do not sum overlapping suites. Future assessment-linked reminder reconciliation, broader evidence-linked editing, session-bound review limitation and native/product acceptance remain open. P2-C01/FX-07 passed at bounded portable scope EV-0186; P2-C02/03 outstanding.
+Prior EV-0167 regression 361/361 (92 retained owner-attested, 269 new owner-observed) applies to its own pinned source. EV-0171 and EV-0177 counts apply at their respective pins; changed EV-0178 source requires affected verification. Do not sum overlapping suites. Future assessment-linked reminder reconciliation, broader evidence-linked editing, session-bound review limitation and native/product acceptance remain open. P2-C01/FX-07 passed at bounded portable scope EV-0186; P2-C02/FX-08 passed at bounded portable scope EV-0206; P2-C03 outstanding.
 
 ## Active engineering support
 
@@ -59,7 +59,7 @@ Prior EV-0167 regression 361/361 (92 retained owner-attested, 269 new owner-obse
 | --- | ---: |
 | Accepted planning milestones | 5/8 (62.5%) |
 | P-series packages started | 3/11 (27.3%) |
-| Full delivery checks | 7/33 (21.2%) |
+| Full delivery checks | 8/33 (24.2%) |
 | Product AC-01–AC-12 | 0/12 |
 | Foundation F-01–F-04 | 0/4 |
 | Technical gates TG01–TG08 | 0/8 |
@@ -82,6 +82,6 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: P2-M04 owner-local b204 browser-only verification under ADR-024, 73 expected checks; m204 392/392 consumed. [Handoff](implementation/P2_M04_VERIFICATION_HANDOFF.md). EV-0199 M03 verified, original FX-08/C02 open pending M04. [Live state](../CONTINUATION_STATE.json) owns the action. M04 owner-local b204 action pending; [M03 handoff](implementation/P2_M03_VERIFICATION_HANDOFF.md) consumed. Owner-local checkout, unpublished work, raw evidence and sync not independently verified; retired Claude alternative excluded.
+Next: P2-M05 daily overview and persistence under ADR-024. FX-09/P2-C03 portable+target route remains open: inspect existing overview reads and triage/time contracts, implement portable gap, verify ordering, unknown-date follow-up, completed exclusion and keyboard restart with independent assessment state; target authority/evidence separately reconcile before closure. [Live state](../CONTINUATION_STATE.json) owns the action. [M04 handoff](implementation/P2_M04_VERIFICATION_HANDOFF.md) consumed; no owner-local action pending. Owner-local checkout, unpublished work, raw evidence and sync not independently verified; retired Claude alternative excluded.
 
 EV-0179 changed documentation only; EV-0180 added an isolated target candidate; EV-0181 added v10 sealed recovery source; EV-0182 adds v10 writable activation, dispatcher and UI candidate; EV-0183 added targeted tests and handoff; EV-0184 recorded observed stop and bounded continuation; EV-0185 recorded 319/319 and browser handoff; EV-0186 records bounded M02/FX-07/C01 closure; EV-0187 added inactive v11 migration and accounting plans; EV-0188 adds v11 recovery/activation candidate; EV-0189 adds task transaction candidate; EV-0190 adds explicit task UI; EV-0191 prepared affected verification and fixed fixture isolation; EV-0192 records 345/345 core/HTTP; EV-0193 recorded browser stop; EV-0194 recorded causal locator correction; EV-0195 recorded bootstrap parser stop and correction; EV-0196 recorded b195 staging timeout and suspension; EV-0197 reconciled observed custody and isolated WSL mapping timeout; EV-0198 recorded readiness and simplified browser staging; EV-0199 closes M03 bounded portable, +20pp verified P2 milestone progress; formal delivery checks unchanged. Historical evidence preserved.
