@@ -188,6 +188,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0182 | [Personal target integration candidate](2026-12-11-EV-0182-personal-target-integration-candidate.md) | v10 activation, command, UI; 7 isolated UI checks; 12 recovery and 9 HTTP cases pending |
 | EV-0183 | [P2-M02 verification handoff](2026-12-11-EV-0183-p2-m02-verification-handoff.md) | FX-07 browser journey and pinned stage 1 owner-local handoff; no runtime result yet |
 | EV-0184 | [Source inventory stop](2026-12-11-EV-0184-p2-m02-source-inventory-stop.md) | 164 owner-observed passes; guarded reconciliation and remaining-only continuation |
+| EV-0185 | [P2-M02 core/HTTP pass](2026-12-11-EV-0185-p2-m02-core-http-pass.md) | 319/319 owner-observed; 181 retained, 138 new; browser-only handoff pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

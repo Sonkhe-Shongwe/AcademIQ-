@@ -1780,6 +1780,16 @@
       "path": "docs/evidence/2026-12-11-EV-0184-p2-m02-source-inventory-stop.md",
       "purpose": "EV-0184 owner-observed stop and guarded recovery evidence",
       "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p2_m02_browser.py",
+      "purpose": "EV-0185 browser-only verification candidate",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0185-p2-m02-core-http-pass.md",
+      "purpose": "EV-0185 owner-observed core/recovery/HTTP pass evidence",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1788,9 +1798,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0184 owner-observed m183 164/319 checks, eleven PASS, SOURCE_CHANGED after preceding suites; next 17-case receipt not observed. EV-0184 guarded continuation prepared, not issued. 181 conditional retained, 138 new pending; 50 browser held. P2 1/5 verified, 0/3 formal; 6/33 overall. No earned credit increase.",
+    "evidenceSummary": "EV-0185 owner-observed m184 COMPLETE 319/319 core/recovery/HTTP, 181 retained and 138 new, 46 source pins; m183 fixture inventory stop confirmed 2 extra files. Browser-only 50 pending. P2 1/5 verified, 0/3 formal; 6/33 overall, no earned credit increase.",
     "unexecutedChecks": [
-      "EV-0184 m183 17-case assessment_records receipt reconciliation and five unlaunched suites 138 checks; stage 2 browser 50 held; FX-07/P2-C01 pending. Earlier exact evidence preserved.",
+      "EV-0185 b185 browser-only 50 checks at original EV-0183 product pins; FX-07/P2-C01 evidence review pending. Core/recovery/HTTP 319/319 complete, no replay.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1877,8 +1887,8 @@
     {
       "id": "AQ-P2-M02-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0184 164 owner-observed passes, SOURCE_CHANGED. Generated fixture in staged source is likely cause, not verified locally. Remaining receipt and integration tests pending.",
-      "mitigation": "Guarded m184 revalidate pins and all receipts before remaining-only execution, then browser review."
+      "summary": "EV-0185 319/319 owner-observed core/recovery/HTTP pass. Browser verification and FX-07 review pending; raw owner-local receipts not agent-inspected.",
+      "mitigation": "Execute only b185 with exact prior receipt lineage and existing short-path environment; reconcile browser result."
     }
   ],
   "blockers": [
@@ -1918,7 +1928,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "37cda7129329cc4a8efc1b453f0eb0d337b42d1e",
+      "remoteHeadSha": "b32cf087b8df4d62ebd3756738a04ca44dd75382",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1927,7 +1937,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0184 m183 STOP SOURCE_CHANGED, 164/319 owner-observed PASS, next assessment_records hardcoded fixture source path likely cause. Guarded m184 continuation PREPARED not issued, docs/implementation/P2_M02_VERIFICATION_HANDOFF.md, runner blob f80f0addbc6eaaebb4ec4e51b5d6f40a0a77b078. Verify exact original pins, expected fixture family, smoke and all 12 receipts (181 only if reconciled), then five unlaunched suites 138 checks. If mismatch stop before new execution. Preserve original attempt, no replay. Stage 2 50 held; adjust browser lineage after stage 1 receipt review. Administrator PowerShell primary clone/nonroot WSL; no new installs. P2 1/5 verified, 0/3 formal, overall 6/33. FX-07/P2-C01 open. No live data, native expansion, CI, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0185 m184 owner-observed COMPLETE 319/319 (181 retained, 138 new, 0 remaining, 46 pins), original 37cda7129329cc4a8efc1b453f0eb0d337b42d1e; generated fixture cause confirmed 2 files. m183/m184 consumed. Browser-only b185 PREPARED not issued, docs/implementation/P2_M02_VERIFICATION_HANDOFF.md, runner blob 559a045ccf750a68b3a31377b2b6399c587ee68c. Administrator PowerShell primary clone/nonroot WSL, existing short browser environment, 50 checks (10+16+24), one smoke, verify prior receipts without replay. Run once; reconcile screenshot/JSON, no blind retry. FX-07/P2-C01 and future assessment-linked reminder reconciliation open. P2 1/5 verified, 0/3 formal, overall 6/33. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2640,6 +2650,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0184-p2-m02-source-inventory-stop.md",
       "role": "EV-0184 164 owner-observed passes; SOURCE_CHANGED and guarded continuation"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0185-p2-m02-core-http-pass.md",
+      "role": "EV-0185 319/319 owner-observed, browser-only handoff"
     }
   ],
   "existingGovernance": {
@@ -2672,6 +2686,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "fd1f125c63ab1d24815305dda300a93a56fb7bba31153f0ff3912b045b905d5d"
+    "canonicalSha256": "a85e8b6ea8fe2d29629f75afa4dfc86473d2df22f50b7c9c7e1427c8f410c844"
   }
 }
