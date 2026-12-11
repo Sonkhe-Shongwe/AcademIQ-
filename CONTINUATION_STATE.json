@@ -38,7 +38,8 @@
         "A5 adopted; independently testable portable slices under ADR-024 and phased native P0 implementation/synthetic integration under ADR-026; applicable TG prerequisites retained",
         "P0 bounded delivery accepted EV-0110; ADR-027 exact installer execution/removal consumed. P1 portable only under ADR-024; no irreversible native commitment, further installer execution, production data, deployment, release, paid services, global installation or private transfer; A7 separate.",
         "Exact verified R0 project-scoped dependencies and rights preflight before build; permanent workspace; no production data",
-        "ADR-028: explicit one-time P1-WSL-001 project-scoped Ubuntu-24.04 verification setup and synthetic browser run authorized. Pinned Node/wheels/official browser revision only, private ext4 execution companion and ignored primary-clone logs; no system libraries installation, global changes, policy bypass, production or native grant. Stop and reconcile failures; no replay without reconciliation."
+        "ADR-028: explicit one-time P1-WSL-001 project-scoped Ubuntu-24.04 verification setup and synthetic browser run authorized. Pinned Node/wheels/official browser revision only, private ext4 execution companion and ignored primary-clone logs; no system libraries installation, global changes, policy bypass, production or native grant. Stop and reconcile failures; no replay without reconciliation.",
+        "ADR-029: explicit narrow Ubuntu-24.04 system-library installation grant for libnspr4, libnss3, libasound2t64 and necessary libasound2-data. P1-WSL-002 only; APT simulation, approved signed Ubuntu repository candidates, exact versions, no unrelated configuration, upgrades or removals. Root only for this library transaction; browser tests non-root. Preserve all other restrictions and partial artifacts."
       ],
       "authorizationRequired": false
     },
@@ -1200,6 +1201,16 @@
       "path": "research/probes/p1_wsl/prepare.py",
       "purpose": "Project-scoped dependency setup and browser test runner; authored, not executed",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0122-p1-wsl-library-recovery-grant.md",
+      "purpose": "ADR-029 narrowly approved Ubuntu libraries and reconciled P1-WSL-001 reported failure; P1-WSL-002 prepared",
+      "status": "verified"
+    },
+    {
+      "path": "research/probes/p1_wsl/recover.py",
+      "purpose": "Guarded approved library install and retained-browser credits/test recovery runner; authored, execution pending",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1208,10 +1219,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0121: owner reports existing WSL2 Ubuntu and Ubuntu-24.04; Ubuntu-24.04 Python 3.12.3/ext4, Node, Playwright and browser absent in reported diagnostic. ADR-028 approved narrow project-scoped setup; P1-WSL-001 PREPARED, no local execution observed. Prior EV-0119 42/42 HTTP, 158/158 regression retained; P1 4/5 (80%), formal 3/33 unchanged.",
+    "evidenceSummary": "EV-0122: owner screenshots report ADR-028 setup reached exact Node 22.16.0/SQLite 3.49.1 and Python package imports, Chromium rev1200/143.0.7499.4 and FFmpeg download completed, exit 1 at standalone browser notices check; no browser assertions. Reported ldd five missing libraries, ABOUT and Widevine licence present, no standalone full browser notices found. ADR-029 approved narrow libraries; P1-WSL-002 recovery prepared, no new acceptance. Prior 200/200 retained, P1 4/5 (80%), formal 3/33.",
     "unexecutedChecks": [
-      "P1-C01/02/03 remain unearned. Owner-local P1-WSL-001 setup and actual browser keyboard/focus/responsive run pending; no system package permission. Full FX-04/05/06 journey, FX-06 target follow-up and applicable TG05 complete P1 backup/restore and switch/reminder reconciliation remain; P2/P4/P5 complete functionality and native delivery unearned.",
-      "Owner-local executable setup, primary clone revision/hooks/custody and native validator not independently verified; connector-equivalent structural checks EV-0121.",
+      "P1-C01/02/03 remain unearned. P1-WSL-002 guarded library install, embedded browser credits, actual browser keyboard/focus/responsive run pending. Full FX-04/05/06 journey, FX-06 target follow-up and applicable TG05 complete P1 backup/restore and switch/reminder reconciliation remain; P2/P4/P5 complete functionality and native delivery unearned.",
+      "Owner-reported screenshots only for partial setup; raw log, archive and local toolchain not independently inspected. Current owner-local revision/hooks/custody and native validator not independently verified; connector-equivalent structural checks EV-0122.",
       "Remaining 30 original delivery checks; P0 three bounded checks accepted EV-0110",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1270,7 +1281,7 @@
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
       "summary": "P1-M01/M02/M03/M04 verified in isolated Linux portable SQLite. M05 expanded actual synthetic-only loopback UI, 42/42 HTTP. Read-only module-scoped revisions and synthetic candidates, bounded 20-record pages, period choice forms disabled when 100 active periods reached (safe 99 displayed), module task/reminder histories and explicit UTC desired-intent review. No renderer import/extraction or native delivery, no auth against other local processes, no production use. Task scope and archive 200-task/200-rule limits retained; full P1 backup/restore and registered-blob reconciliation remain. P0 native v2 unchanged. Browser policy denied loopback at EV-0118; expanded suite syntax checked only; actual keyboard/focus/responsive proof outstanding. Portable custody requires POSIX; not Windows-only.",
-      "mitigation": "ADR-028 owner-approved scoped WSL setup; exact public distribution pins and notices, private ext4 companion, no second clone or user documents; verify runtime and permitted browser operation, stop and reconcile failure. System libraries require separate review/approval. Preserve TG05/full recovery and P2/P4/P5/native obligations. WSL is not Windows target acceptance."
+      "mitigation": "ADR-028/029 scoped WSL setup, owner-reported partial stop at notices and unresolved libraries. Recover only approved packages and embedded credits, verify actual browser operation. Preserve TG05/full recovery and P2/P4/P5/native obligations. No general global or system install grant. WSL is not Windows target acceptance."
     }
   ],
   "blockers": [
@@ -1288,12 +1299,24 @@
     },
     {
       "id": "AQ-P1-BROWSER-ROUTE",
-      "summary": "Chat runner Chromium administrative restriction remains; owner reports WSL2 Ubuntu-24.04 and ext4/Python, but Node/Playwright/browser missing. ADR-028 one-time scoped setup authorized; P1-WSL-001 prepared, execution and suitability not yet evidenced. No global or system package permission.",
+      "summary": "P1-WSL-001 owner-reported setup partially completed; Chrome downloaded, standalone notices check stopped, five unresolved shared libraries. ADR-029 authorizes narrow approved library transaction; P1-WSL-002 recovery prepared, no browser run or outcome yet. Chat runner policy restriction unchanged.",
       "severity": "high",
       "blockingTarget": "M05 keyboard/focus/responsive verification and sequential P1 closure"
     }
   ],
-  "interruptedOperation": null,
+  "interruptedOperation": {
+    "operationId": "P1-WSL-001",
+    "phase": "A6",
+    "package": "P1",
+    "startedAt": "2026-12-11",
+    "lastSafeStep": "Owner-reported Node, Python packages, Chromium and FFmpeg prepared; standalone browser notices check exited 1; read-only ldd found five missing shared libraries.",
+    "pendingSteps": [
+      "ADR-029 P1-WSL-002 approved library transaction",
+      "Revalidate retained source/dependencies and capture embedded browser credits",
+      "Execute existing browser suite and reconcile actual outcome"
+    ],
+    "resumeHint": "Use exact EV-0122 recovery runner and original source archive; preserve all existing artifacts; do not rerun prepare.py."
+  },
   "branchOwnership": {
     "activeBranch": "main",
     "ownerAgent": "unassigned",
@@ -1316,7 +1339,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "824bdd12ec53dcff0bf69faddd130c1e86a0c774",
+      "remoteHeadSha": "d5988eb7f06d223c0f8e28143904981459304dfd",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1325,7 +1348,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0121 / ADR-028: P1-WSL-001 PREPARED, owner-approved one-time project-scoped verification setup in existing Ubuntu-24.04. Owner runs pinned containing-commit archive and research/probes/p1_wsl/prepare.py from Administrator PowerShell primary clone per docs/implementation/P1_WSL_VERIFICATION_HANDOFF.md; capture setup-001.log in ignored .academiq-local/p1-wsl. Exact source, dependency hashes and private POSIX companion; no sudo, apt, global pip/npm, install-deps, system/WSL/policy changes. Stop at first failure, retain partial companion/archive/log; reconcile before retry. If browser succeeds reconcile actual evidence, fix actual failures within ADR-024, adjudicate FX-04/05/06 and TG05 without weakening criteria. No Windows target proof inferred, no P2 before P1 closure. Prior P1 4/5 (80%), formal 3/33. No owner data, native, deployment, release, A7 or additional installer authority.",
+  "nextAuthorizedAction": "EV-0122 / ADR-029: P1-WSL-001 stopped at browser notice gate (owner screenshots); preserve partial setup and setup-001.log. P1-WSL-002 prepared: fetch exact containing commit and extract only pinned research/probes/p1_wsl/recover.py into existing ignored .academiq-local/p1-wsl, Administrator PowerShell. Execute libraries mode in Ubuntu-24.04 root only; guarded approved Ubuntu APT simulation and exact-version installation of libnspr4/libnss3/libasound2t64 and required libasound2-data, no unrelated packages/upgrades/removals or repo change. Then browser mode non-root with original source-001.tar: verify archived snapshot and retained dependency hashes, ldd/version, capture actual embedded credits and local notices, exact EV-0119 browser suite. Preserve library-002.log and browser-002.log; stop on any failure, reconcile before retry; no download replay or policy bypass. No owner data, native/release/A7 authority, no P2 until P1 closure. Retain FX-06 target and TG05 obligations; P1 4/5 (80%), formal 3/33.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1786,6 +1809,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0121-p1-wsl-setup-grant.md",
       "role": "EV-0121 ADR-028 owner approves one-time project-scoped Ubuntu-24.04 dependency setup and synthetic verification only"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0122-p1-wsl-library-recovery-grant.md",
+      "role": "EV-0122 ADR-029 owner grant limited to Ubuntu browser libraries and needed direct dependency; P1-WSL-001 partial retained, P1-WSL-002 prepared"
     }
   ],
   "existingGovernance": {
@@ -1816,6 +1843,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "68429ed47efe7bed3573272b0f08e587edde77071c5b36662199215d91d72813"
+    "canonicalSha256": "ef052649505afa7565e481f92244a462970fe8c96ae7cce8d8055399813c5ebf"
   }
 }

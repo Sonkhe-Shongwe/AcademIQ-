@@ -24,3 +24,5 @@
 - Current disposition (EV-0110/0111): bounded P0 accepted 9/9 and 3/3; P1 portable next within ADR-024. No replay of ADR-027 installer grant, no new native authority, no full gate or product-family credit. Original applicable obligations and approval boundaries remain unchanged. [Closure](evidence/2026-12-10-EV-0110-p0-bounded-closure.md).
 
 - ADR-028 / EV-0121 (2026-12-11): narrow owner-approved one-time project-scoped Ubuntu-24.04 synthetic P1 verification setup with exact public toolchain pins, private POSIX companion and ignored primary-clone evidence; no system/global installation, policy/WSL changes, native, production, release or A7 grant. No acceptance criterion or denominator change. P1-WSL-001 prepared, outcome pending. [Handoff](implementation/P1_WSL_VERIFICATION_HANDOFF.md).
+
+- ADR-029 / EV-0122: narrow owner-approved Ubuntu-24.04 system-library transaction (libnspr4/libnss3/libasound2t64 and required libasound2-data only); preview/version pins, no upgrades/removals/unrelated packages. P1-WSL-002 partial setup recovery; no broader installation/policy/native or A7 authority. Outcome pending, no acceptance credit.

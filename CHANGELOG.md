@@ -407,3 +407,7 @@ Nine retained source/test pins matched; existing managed-browser restriction rem
 ## 2026-12-11 | EV-0121 ADR-028 scoped WSL verification setup
 
 Owner approval recorded; pinned dependency preparation and handoff authored, owner execution pending. Existing WSL2 Ubuntu-24.04 Python/ext4, missing runtime/browser packages. No system install or policy change. P1 4/5, formal 3/33 unchanged; R0.
+
+## 2026-12-11 | EV-0122 ADR-029 WSL library recovery
+
+Owner-reported original setup reached downloaded browser, failed standalone notices gate; missing runtime libs diagnosed. Approved limited Ubuntu libraries and embedded credits recovery prepared, not executed. P1 4/5, formal 3/33 unchanged; R0.
