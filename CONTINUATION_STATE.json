@@ -1870,6 +1870,11 @@
       "path": "docs/evidence/2026-12-11-EV-0191-p2-m03-verification-handoff.md",
       "purpose": "EV-0191 preparation evidence and limitations",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0192-p2-m03-core-http-pass.md",
+      "purpose": "EV-0192 owner-observed core/HTTP pass",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1878,9 +1883,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0191 14 new keyboard-browser checks authored, 345 core/HTTP and 64 browser scheduled; no execution. Assessment regression fixture isolation corrected. EV-0190 7 isolated UI and EV-0187 8 isolated SQL/8 policy at own pins. EV-0186 369/369 prior scope. P2 2/5, 1/3; 7/33 overall.",
+    "evidenceSummary": "EV-0192 owner-observed COMPLETE 345/345 core/recovery/HTTP, 20 suites, 53 pins independently matched. 64 browser pending. EV-0186 prior 369/369 retained. P2 2/5 verified, 1/3 formal, 7/33 overall; no new credit.",
     "unexecutedChecks": [
-      "EV-0191 m191 345 core/HTTP, b191 64 browser held until stage 1 review. M03 closure, M04 reopen/dependencies/history and FX-08/P2-C02; M05 FX-09/P2-C03.",
+      "EV-0192 b191 browser-only 64 checks, m191 345/345 consumed. M03 closure, M04 reopen/dependencies/history and FX-08/P2-C02; M05 FX-09/P2-C03 open.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 26 original delivery checks; P0 3/3, P1 3/3 and P2-C01 passed at bounded scope.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1974,8 +1979,8 @@
     {
       "id": "AQ-P2-M03-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0191 candidate source and affected verification prepared; 345 core/HTTP and 64 browser unexecuted. Association moves, objective relation P7 and M04 reopen/dependencies pending.",
-      "mitigation": "Run exact pinned stage 1 once, reconcile then admit browser-only stage 2; no blanket replay or scope waiver."
+      "summary": "EV-0192 345/345 owner-observed core/recovery/HTTP pass, browser pending. Association moves, objective relation P7 and M04 reopen/dependencies pending.",
+      "mitigation": "Execute only b191 with exact prior receipts and existing browser runtime, reconcile closure evidence; no replay."
     }
   ],
   "blockers": [
@@ -2015,7 +2020,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "f910ad1a331b24327b229658d8541e1e2b9bbf11",
+      "remoteHeadSha": "0a7464cd01426c0005416de8b265e7080f18157e",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -2024,7 +2029,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0191 M03 fixed affected handoff prepared not issued: docs/implementation/P2_M03_VERIFICATION_HANDOFF.md, runner blob f70963b4052fc5034b4a86d524f74fd18f52317c, exact containing commit, Administrator PowerShell primary clone/nonroot WSL. Stage 1 m191 20 suites 345 checks, 53 pins, one smoke. Execute once, reconcile screenshot/JSON before browser b191 (64 checks held). No blind retry or replay. Assessment regression honors QA root; prior unchanged isolated typed-time/personal-target tests retained. No product changes. EV-0186 369/369 prior pins retained. P2 2/5 implemented/verified, 1/3 formal, 7/33 overall. M03 closure pending, M04 reopen/dependency/history and FX-08/C02 open. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0192 m191 owner-observed COMPLETE 345/345, 20 suites, 53 pins at 0a7464cd01426c0005416de8b265e7080f18157e; 39 new M03 and 306 affected regressions. Stage 1 consumed. Execute b191 browser-only once, original EV-0191 runner blob f70963b4052fc5034b4a86d524f74fd18f52317c and tested revision 0a7464cd01426c0005416de8b265e7080f18157e, docs/implementation/P2_M03_VERIFICATION_HANDOFF.md, Administrator PowerShell primary clone/nonroot WSL. 64 checks across 4 suites, one smoke; revalidate prior receipts without replay. Reconcile screenshot/JSON, no blind retry. M03 closure pending; M04 reopen/dependency/history and FX-08/C02 open. P2 2/5 verified, 1/3 formal; 7/33 overall. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2765,6 +2770,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0191-p2-m03-verification-handoff.md",
       "role": "EV-0191 fixed affected scope, fixture isolation correction and staged verification"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0192-p2-m03-core-http-pass.md",
+      "role": "EV-0192 345/345 owner-observed; browser-only continuation"
     }
   ],
   "existingGovernance": {
@@ -2797,6 +2806,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "d0bde43de00ced1d911b9ea0372970cd08be8ce7420f77bc20445bd48f6d7c15"
+    "canonicalSha256": "298841e281d40d078ff59c1941ea421ec9cf370e928eb5ac37d445a1d31e9ad6"
   }
 }
