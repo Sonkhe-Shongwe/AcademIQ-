@@ -1,0 +1,43 @@
+"use strict";
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {createHash}=require('node:crypto'),{DatabaseSync}=require('node:sqlite');
+const {openAcademicStore,academicMigrations,openAssessmentStore,assessmentMigrations}=require('../../src/portable/core/sqlite_store.cjs');
+const {createBoundary,createDispatcher}=require('../../src/portable/core/command_boundary.cjs');
+const {handlers,operations,p2Operations}=require('../../src/portable/core/academic_records.cjs');
+const full=require('../../docs/implementation/A5_REQUEST_SCHEMAS.json');
+const digest=s=>createHash('sha256').update(s).digest('hex');
+const boundary=createBoundary(full),w='synthetic-workspace',ctx={workspaceId:w,enabledOperations:p2Operations};
+const root=path.resolve(__dirname,'../../.academiq-local/p2-portable');fs.mkdirSync(root,{recursive:true,mode:0o700});
+const dir=fs.mkdtempSync(path.join(root,'assessment-'));const file=path.join(dir,'store.sqlite');let store,sequence=0,passed=0;
+const test=(name,fn)=>{fn();passed++;console.log('PASS '+name);};
+const read=fn=>store.transaction(w,tx=>fn(tx.academic,tx));
+const versions=(keys=[])=>read((a,tx)=>Object.fromEntries([...new Set([w,...keys])].map(k=>[k,tx.getVersion(k)])));
+const cmd=(operation,payload,keys=[])=>({contractVersion:1,workspaceId:w,commandId:'cmd-'+(++sequence),operation,expectedVersions:versions(keys),payload});
+const execute=(c,enabled=true)=>createDispatcher({boundary,store,digest,handlers:handlers(enabled)}).execute(JSON.stringify(c),enabled?ctx:{workspaceId:w,enabledOperations:operations});
+const reject=(c,code)=>assert.throws(()=>execute(c),{code});
+const details={title:'Synthetic assessment',kind:'Assignment',weightBp:null,officialTime:{kind:'UNKNOWN',original:null},submissionDetails:null,origin:'MANUAL',evidenceId:null};
+const make=(op,p,keys=[],enabled=true)=>execute(cmd(op,p,keys),enabled).recordIds[0];
+try{
+ store=openAcademicStore(file);store.initialize(w,'Synthetic','Africa/Johannesburg');
+ const q=make('CreateProgramme',{label:'Q',institution:null,qualification:null},[],false);
+ const p=make('CreatePeriod',{programmeId:q,label:'Year',startDate:null,endDate:null,zone:null},[q],false);
+ const m=make('RegisterModule',{programmeId:q,homePeriodId:p,additionalPeriodIds:[],code:'M1',label:'Module',creditsMilli:null,startDate:null,endDate:null,scopeKnown:false},[q,p],false);
+ const keys=[q,p,m];
+ const task=make('CreateTask',{moduleId:m,assessmentId:null,objectiveId:null,parentId:null,title:'Existing task',remainingMinutes:20,priority:'NORMAL',target:{kind:'UNKNOWN',original:null},splittable:false},keys,false);
+ const oldTask=read(a=>a.task(task));
+ test('legacy P1 operations exclude P2',()=>assert.throws(()=>execute(cmd('RegisterAssessment',{moduleId:m,details},keys),false),{code:'PERMISSION_DENIED'}));
+ store.close();store=null;
+ test('opt-in v8 retains exact v7 prefix and old task',()=>{assert.equal(academicMigrations.length,7);assert.equal(assessmentMigrations.length,8);assert.deepEqual(assessmentMigrations.slice(0,7),academicMigrations);store=openAssessmentStore(file);assert.deepEqual(read(a=>a.task(task)),oldTask);const snap=fs.readdirSync(dir).find(n=>n.startsWith('.migration-'));const db=new DatabaseSync(path.join(dir,snap,'snapshot.sqlite'),{readOnly:true});try{assert.equal(db.prepare('PRAGMA user_version').get().user_version,7);assert.equal(db.prepare('SELECT id FROM task').get().id,task);}finally{db.close();}});
+ let id,first,result;
+ test('register unknown assessment facts and pending state',()=>{first=cmd('RegisterAssessment',{moduleId:m,details},keys);result=execute(first);id=result.recordIds[0];const a=read(x=>x.assessmentCurrent(id));assert.equal(a.revision.weight_bp,null);assert.deepEqual(JSON.parse(a.revision.official_time_json),details.officialTime);assert.equal(a.status.state,'PENDING');});
+ test('durable replay and mismatched replay',()=>{assert.deepEqual(execute(first),result);reject({...first,payload:{moduleId:m,details:{...details,title:'Changed'}}},'IDEMPOTENCY_MISMATCH');assert.equal(read(a=>a.assessmentsForModule(m)).length,1);});
+ test('invalid dates and manual evidence rejected atomically',()=>{const before=versions();reject(cmd('RegisterAssessment',{moduleId:m,details:{...details,officialTime:{kind:'DATE_ONLY',date:'2027-02-29',original:null}}},keys),'INVALID_INPUT');reject(cmd('RegisterAssessment',{moduleId:m,details:{...details,evidenceId:'unknown'}},keys),'INVALID_INPUT');reject(cmd('RegisterAssessment',{moduleId:m,details:{...details,origin:'SOURCE',evidenceId:'unknown'}},keys),'PERMISSION_DENIED');assert.deepEqual(versions(),before);});
+ test('zero weight distinct from unknown; date only retains precision',()=>{const k=make('RegisterAssessment',{moduleId:m,details:{...details,weightBp:0,officialTime:{kind:'DATE_ONLY',date:'2027-02-01',original:null}}},keys);const a=read(x=>x.assessmentCurrent(k));assert.equal(a.revision.weight_bp,0);assert.deepEqual(JSON.parse(a.revision.official_time_json),{kind:'DATE_ONLY',date:'2027-02-01',original:null});});
+ test('stale scope rejected',()=>{const c=cmd('RecordSubmission',{assessmentId:id,state:'SUBMITTED',recordedAtUtcMs:1800000000000},[...keys,id]);delete c.expectedVersions[m];reject(c,'STALE_VERSION');});
+ test('task completion does not submit assessment',()=>{make('CompleteTask',{taskId:task},[...keys,task]);assert.equal(read(a=>a.assessmentCurrent(id)).status.state,'PENDING');});
+ test('explicit submission completion and reopening append history',()=>{make('RecordSubmission',{assessmentId:id,state:'SUBMITTED',recordedAtUtcMs:1800000000000},[...keys,id]);make('RecordSubmission',{assessmentId:id,state:'COMPLETED',recordedAtUtcMs:1800000001000},[...keys,id]);reject(cmd('RecordSubmission',{assessmentId:id,state:'COMPLETED',recordedAtUtcMs:1800000002000},[...keys,id]),'CONFLICT');make('ReopenAssessment',{assessmentId:id,rationale:'Synthetic review',confirmed:true},[...keys,id]);const a=read(x=>x.assessmentCurrent(id));assert.equal(a.version,4);assert.equal(a.revision.revision_no,1);assert.deepEqual(read(x=>x.assessmentHistory(id,'status')).map(x=>x.state),['PENDING','SUBMITTED','COMPLETED','PENDING']);});
+ test('restart retains record, history and receipt',()=>{store.close();store=openAssessmentStore(file);assert.equal(read(a=>a.assessmentCurrent(id)).version,4);assert.deepEqual(execute(first),result);assert.equal(read(a=>a.assessmentHistory(id,'status')).length,4);});
+ test('archived module rejects assessment mutation but retains history',()=>{const preview=read(a=>a.moduleImpact(m));const ids=read(a=>a.moduleAffected({operation:'ArchiveModule',payload:{moduleId:m}}));make('ArchiveModule',{moduleId:m,reviewedImpactDigest:preview.digest,confirmed:true},ids);reject(cmd('RegisterAssessment',{moduleId:m,details},keys),'CONFLICT');assert.equal(read(a=>a.assessmentCurrent(id)).status.state,'PENDING');});
+ console.log('P2_ASSESSMENT_FOUNDATION_PASSED '+passed);
+}finally{if(store)store.close();}
+// Keep isolated synthetic test evidence for reconciliation.

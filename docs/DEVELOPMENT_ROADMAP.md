@@ -69,7 +69,7 @@ Dependencies: P0. Applicable gates: TG05. AC: AC-01, AC-05, AC-07. Formal closur
 
 ### P2: Tasks, assessments and overview (5 milestones)
 
-Dependencies: P1. Applicable gates: TG05. AC: AC-07, AC-09. Formal closure: P2-C01, P2-C02, P2-C03; see original fixture specifications. Status: not started in current scorecard; this is a fixed reporting baseline, not new execution authority.
+Dependencies: P1. Applicable gates: TG05. AC: AC-07, AC-09. Formal closure: P2-C01, P2-C02, P2-C03; see original fixture specifications. Status: M01 foundation candidate started EV-0151, 0/5 complete/verified and 0/3 formal; fixed reporting baseline, not new execution authority.
 
 | Milestone | Deliverable | Existing check / fixture trace | Completion evidence required |
 | --- | --- | --- | --- |

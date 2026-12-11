@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-11: EV-0150 bounded P1 closure accepted, 5/5 milestones and 3/3 original checks. EV-0146 owner-observed 36/36 native tests and desktop build; EV-0150 successful FX-06 Windows restart/restore/review and custody readback. P2 portable next, not started. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
+Updated 2026-12-11: EV-0151 P2-M01 assessment foundation candidate prepared; isolated port smoke passed, integrated verification and correction/withdrawal pending. P0/P1 remain accepted. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
 
 ## Product development dashboard (primary)
 
@@ -10,7 +10,7 @@ P0-M09 closed at bounded delivery scope; P1-M01/M02/M03/M04/M05 verified at boun
 | --- | --- | ---: | ---: | ---: | --- |
 | P0 | Desktop foundation and database | 9/9 (100%) | 9/9 (100%) | 3/3 | Accepted; bounded elevated synthetic delivery |
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
-| P2 | Tasks, assessments and overview | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
+| P2 | Tasks, assessments and overview | 0/5 (0%) | 0/5 (0%) | 0/3 | M01 foundation candidate; not complete |
 | P3 | Calendar and replanning | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
@@ -21,6 +21,10 @@ P0-M09 closed at bounded delivery scope; P1-M01/M02/M03/M04/M05 verified at boun
 | P10 | Packaging and release readiness | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 
 Packages formally closed: 2/11 (18.2%). Original delivery checks earned: 6/33 (18.2%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
+
+## Active P2 milestone evidence
+
+P2-M01: [EV-0151](evidence/2026-12-11-EV-0151-p2-assessment-foundation.md), opt-in assessment identity/revision/status foundation, isolated port smoke passed; integrated tests, reviewed correction/withdrawal and recovery scope pending. 0/5 complete/verified; no formal credit.
 
 ## Completed P1 milestone evidence
 
@@ -44,16 +48,16 @@ Prior EV-0149: 5/5; current EV-0150: 5/5 (0 pp). Formal P1 2/3 to 3/3 (+33.3 pp)
 | A3 | Provisionally accepted logical architecture for design |
 | A4 | Accepted current design; A4.1 historical comparison verified; A4.2 accepted |
 | A5 | Owner-adopted blueprint, accepted 1/1; runtime debt retained |
-| A6 | In progress; bounded P0 and P1 accepted; P2 portable next |
+| A6 | In progress; bounded P0 and P1 accepted; P2 portable active |
 | A7 | Not started; separate authorization |
 
-| Metric | Prior EV-0149 | Current EV-0150 |
+| Metric | Prior EV-0150 | Current EV-0151 |
 | --- | ---: | ---: |
 | Accepted planning milestones | 5/8 (62.5%) | 5/8 (62.5%) |
-| P-series packages started | 2/11 (18.2%) | 2/11 (18.2%) |
+| P-series packages started | 2/11 (18.2%) | 3/11 (27.3%) |
 | P0 full delivery checks | 3/3 | 3/3 |
-| P1 formal delivery checks | 2/3 | 3/3 |
-| Full delivery checks | 5/33 | 6/33 |
+| P1 formal delivery checks | 3/3 | 3/3 |
+| Full delivery checks | 6/33 | 6/33 |
 | Product AC-01–12 | 0/12 | 0/12 |
 | Foundation F-01–04 | 0/4 | 0/4 |
 | Technical gates TG01–08 | 0/8 | 0/8 |
@@ -105,6 +109,6 @@ Do not sum repeated suites or count source existence as runtime or acceptance. H
 
 ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. ADR-027 exact synthetic installer execution/removal completed and consumed; no irreversible stack selection, other installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 bounded closure achieved; ADR-028/029/030 WSL grants consumed EV-0124. ADR-031 authorizes only bounded P1 synthetic Windows follow-up; portable prerequisite EV-0131 and reported environment preflight EV-0133 satisfied. Exact graph/features/unpacked checks, native custody/recovery tests and FX-06 journey passed at bounded scope; ADR-031 purpose fulfilled. Broader TG05 retained. R0 additional expenditure.
 
-Next: P2-M01 portable assessment domain under ADR-024; inspect adopted contracts, catalog, FX-07 and applicable TG05. P2 not started. No new native authority, installation, production, deployment, release or A7.
+Next: complete P2-M01 reviewed correction/withdrawal, validate integrated command and migration scope; then M02 typed dates/targets. No owner-local or native action now.
 
 Historical failures and superseded instructions remain in the [evidence register](evidence/README.md), [changelog](../CHANGELOG.md) and [pre-audit scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/308303a0bb613c6ea98afe2bcf8d702baa2a2618/docs/PROJECT_STATUS_CURRENT.md). EV-0133 local checkout reported clean at observation, not current independent custody or sync evidence; unpublished work remains unverified. Retired Claude alternative excluded. No historical evidence deleted.

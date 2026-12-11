@@ -523,3 +523,7 @@ Owner observed archive pass and restart ACL_OWNER; WAL/SHM owners differ from ex
 ## 2026-12-11 | EV-0150 P1 bounded closure
 
 Owner-observed corrected two-window target restart/restore/review and independent custody readback passed. Retained 36/36 native tests and portable evidence independently adjudicated against original FX-06. P1-C03 accepted; P1 3/3, overall 6/33, closed 2/11. No broader AC/F/TG or release credit. P2 portable next under ADR-024; no owner action.
+
+## 2026-12-11 | EV-0151 P2 assessment foundation
+
+Opt-in v8 assessment identity, initial revision, explicit status history and scoped reads; isolated SQLite port smoke passed. Integrated tests, correction/withdrawal and full custody migration pending. P1 v7 default preserved; no formal or completed milestone credit.

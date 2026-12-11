@@ -6,6 +6,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {assertPrivateDatabase,assertSchema}=require('./storage_guards.cjs');
 const {migration:academicMigration,moduleMigration,sourceMigration,revisionMigration,workMigration,academicPort}=require('./academic_records.cjs');
+const {assessmentMigration}=require('./assessment_records.cjs');
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const id=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(s);
 const integer=n=>Number.isSafeInteger(n)&&n>=1&&n<=2147483647;
@@ -20,6 +21,7 @@ CREATE TABLE custody_operation(id TEXT PRIMARY KEY,workspace_id TEXT NOT NULL RE
 CREATE INDEX custody_workspace ON custody_operation(workspace_id);`
 ]);
 const academicMigrations=Object.freeze([...migrations,academicMigration,moduleMigration,sourceMigration,revisionMigration,workMigration]);
+const assessmentMigrations=Object.freeze([...academicMigrations,assessmentMigration]);
 const version=db=>db.prepare('PRAGMA user_version').get().user_version;
 function check(db){if(db.prepare('PRAGMA integrity_check').get().integrity_check!=='ok'||db.prepare('PRAGMA foreign_key_check').all().length)fail('DATABASE_INTEGRITY');}
 function ledger(db,v,migrations){const rows=db.prepare('SELECT version,checksum FROM schema_migration ORDER BY version').all();if(rows.length!==v||rows.some((r,i)=>r.version!==i+1||r.checksum!==hash(migrations[i])))fail('MIGRATION_LEDGER');}
@@ -35,13 +37,19 @@ function migrate(db,file,migrations){
  }
 }
 function boundedJson(v){if(!v||typeof v!=='object'||Array.isArray(v))fail('INVALID_RESULT');const s=JSON.stringify(v);if(typeof s!=='string'||Buffer.byteLength(s)>65536)fail('RESULT_LIMIT');return s;}
-function openStoreInternal(file,academicEnabled){
- const migrationsForStore=academicEnabled?academicMigrations:migrations;
+function openStoreInternal(file,academicEnabled,assessmentEnabled=false){
+ const migrationsForStore=assessmentEnabled?assessmentMigrations:academicEnabled?academicMigrations:migrations;
  assertPrivateDatabase(file);
  if(!fs.existsSync(file))fs.closeSync(fs.openSync(file,'wx',0o600));
  assertPrivateDatabase(file);
  const db=new DatabaseSync(file);let busy=false,closed=false;
- try{db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=1000;');migrate(db,file,migrationsForStore);db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;');}catch(e){db.close();throw e;}
+ try{db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=1000;');if(assessmentEnabled&&version(db)>0&&version(db)<assessmentMigrations.length){
+  // Only a synthetic v7 store with no document custody can use this candidate upgrade.
+  // Complete pre-v8 database + blob backup/activation is a later required integration.
+  if(version(db)!==academicMigrations.length)fail('P2_UPGRADE_SCOPE');
+  ledger(db,version(db),academicMigrations);assertSchema(db,academicMigrations,version(db));
+  if(db.prepare('SELECT count(*) n FROM custody_operation').get().n||db.prepare('SELECT count(*) n FROM document_blob').get().n)fail('P2_CUSTODY_UPGRADE_REQUIRED');
+ }migrate(db,file,migrationsForStore);db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;');}catch(e){db.close();throw e;}
  const available=()=>{if(closed||busy)fail('STORE_UNAVAILABLE');};
  const workspace=w=>db.prepare('SELECT id,name,zone,version FROM workspace WHERE id=?').get(w);
  function validateWorkspace(w,name,zone){if(!id(w)||typeof name!=='string'||!name.trim()||name.length>200||typeof zone!=='string'||zone.length>100)fail('INVALID_WORKSPACE');try{new Intl.DateTimeFormat('en',{timeZone:zone});}catch{fail('INVALID_ZONE');}}
@@ -55,7 +63,7 @@ function openStoreInternal(file,academicEnabled){
      const expected=cmd.expectedVersions[w];if(changed||!integer(expected)||expected===2147483647)fail('INVALID_VERSION');
      if(db.prepare('UPDATE workspace SET version=version+1 WHERE id=? AND version=?').run(w,expected).changes!==1)fail('STALE_VERSION');
      db.prepare('INSERT INTO domain_event SELECT ?,COALESCE(MAX(seq),0)+1,?,?,?,?,?,? FROM domain_event WHERE workspace_id=?').run(w,cmd.commandId,cmd.operation,entityId,entityVersion,Date.now(),boundedJson(payload),w);changed=true;eventCommand=cmd.commandId;
-    }):null;
+    },assessmentEnabled):null;
     const tx=Object.freeze({
      ...(academic?{academic}:{}),
      // Internal custody port; only core-owned opaque IDs and manifest hashes.
@@ -81,4 +89,6 @@ function openStoreInternal(file,academicEnabled){
 }
 const openStore=file=>openStoreInternal(file,false);
 const openAcademicStore=file=>openStoreInternal(file,true);
-module.exports={openStore,migrations,openAcademicStore,academicMigrations};
+// Explicit bounded P2 synthetic entry point; default P1 store remains v7.
+const openAssessmentStore=file=>openStoreInternal(file,true,true);
+module.exports={openStore,migrations,openAcademicStore,academicMigrations,openAssessmentStore,assessmentMigrations};

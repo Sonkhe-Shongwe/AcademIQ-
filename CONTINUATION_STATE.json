@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P2 portable next; P0/P1 bounded delivery closed)",
+      "title": "Working vertical slices (P2-M01 portable active; P0/P1 bounded delivery closed)",
       "prerequisites": [
         "A5 adopted; independently testable portable slices under ADR-024 and phased native P0 implementation/synthetic integration under ADR-026; applicable TG prerequisites retained",
         "P0 bounded delivery accepted EV-0110; ADR-027 exact installer execution/removal consumed. P1 portable under ADR-024 and bounded target follow-up under ADR-031; no irreversible native commitment, further installer execution, production data, deployment, release, paid services, global installation or private transfer; A7 separate.",
@@ -78,7 +78,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC-01 through AC-12 adopted; product 0/12 and foundation 0/4. Original 33 delivery checks adopted; P0 3/3 accepted EV-0110; P1 3/3 accepted EV-0129/0150 at bounded portable+target scope; 6/33 overall, packages closed 2/11. P2 portable next, not started. EX-01/02 exploratory; optional AI initially disabled. TG01-TG08 open. Scorecard owns earned credit."
+    "summary": "AC-01 through AC-12 adopted; product 0/12 and foundation 0/4. Original 33 delivery checks adopted; P0 3/3 accepted EV-0110; P1 3/3 accepted EV-0129/0150 at bounded portable+target scope; 6/33 overall, packages closed 2/11. P2 portable active, M01 foundation candidate EV-0151; no complete milestone or formal P2 credit. EX-01/02 exploratory; optional AI initially disabled. TG01-TG08 open. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -1478,6 +1478,21 @@
       "path": "docs/evidence/2026-12-11-EV-0150-p1-bounded-closure.md",
       "purpose": "EV-0150 independent bounded P1 closure adjudication of owner-observed FX-06 and retained source evidence",
       "status": "verified"
+    },
+    {
+      "path": "src/portable/core/assessment_records.cjs",
+      "purpose": "EV-0151 bounded P2 assessment foundation and evidence; integration pending",
+      "status": "implemented"
+    },
+    {
+      "path": "tests/portable/assessment_records.test.cjs",
+      "purpose": "EV-0151 bounded P2 assessment foundation and evidence; integration pending",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0151-p2-assessment-foundation.md",
+      "purpose": "EV-0151 bounded P2 assessment foundation and evidence; integration pending",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1486,10 +1501,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0150 owner-observed FX-06 complete: archive gen4, actual restart, restore/review gen5, M1/history preserved, keyboard/focus YES, immutable DB/FK/integrity and registered/pending custody true; sidecars absent before/after. EV-0146 native 36/36/build/252 selected dependencies, EV-0131 portable 95/95 retained. Independent evidence adjudication P1-C03 accepted; P1 3/3, 5/5 milestones; overall 6/33, closed 2/11.",
+    "evidenceSummary": "EV-0151 P2-M01 opt-in v8 assessment foundation candidate: isolated Node 22.16.0 SQLite port smoke passed against minimal injected fixtures; exact source blob a09e78618b976e68603d6fd979ba35612d22261a. Full integration and preview/withdrawal pending. P0/P1 prior acceptance retained, P2 0/5 complete and verified, 0/3 formal; overall 6/33.",
     "unexecutedChecks": [
-      "P2-M01 portable assessment domain, FX-07 and applicable TG05; P2 not started. No repeat P1 tests without material regression.",
-      "EV-0150 connector-equivalent structural validation, exact 34 native and 22 portable pins; owner-reported Windows execution and receipt, no independent local raw file inspection or native validator. Ordinary-user, keyboard-only window close and full accessibility unverified.",
+      "P2-M01 reviewed correction/withdrawal and full integration tests, safe v8 custody migration/recovery; M02 typed dates/personal targets then FX-07. No P1 Windows replay.",
+      "EV-0151 isolated port only; integrated dispatcher, migrations and regression suite not executed. Connector-equivalent state validation; no native validator or local owner inspection.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1511,7 +1526,8 @@
       "node tests/portable/restore_staging.test.cjs",
       "node tests/portable/academic_activation.test.cjs",
       "node tests/portable/academic_migration_interruption.test.cjs",
-      "node tests/portable/academic_migration_custody.test.cjs"
+      "node tests/portable/academic_migration_custody.test.cjs",
+      "node tests/portable/assessment_records.test.cjs"
     ],
     "checkedCriteria": [
       "P0-C01",
@@ -1558,6 +1574,12 @@
       "severity": "medium",
       "summary": "P1 5/5 bounded portable milestones verified; 3/3 original formal delivery checks accepted EV-0129/0150. Portable synthetic loopback and scoped source/revision/academic lifecycle, backup and migration custody limits retained. Windows fixed M1 elevated synthetic target, 36/36 native tests, actual restart/restore/review and guarded readback passed; no general native academic migration, native reminder delivery, broader accessibility, production use or ordinary-user proof. P0 native v2 unchanged.",
       "mitigation": "Retain all broader applicable TG/AC/F and later P2/P4/P5/P9/P10 obligations; no automatic full-gate or production credit. Preserve EV-0131, EV-0146 and EV-0150 evidence; do not replay unchanged tests. ADR-031 purpose fulfilled; P2 portable only under ADR-024."
+    },
+    {
+      "id": "AQ-P2-M01-CANDIDATE",
+      "severity": "high",
+      "summary": "Opt-in v8 assessment foundation only; unknown/date-only, registration/status/history. Reviewed correction/withdrawal, full integration, v8 custody backup/activation and migration interruption, renderer and M02 full typed times/targets pending. Dedicated assessment archive/reactivate unresolved by adopted commands.",
+      "mitigation": "Keep default P1 v7 and native sources unchanged; candidate synthetic only. Refuse non-v7 or custody-bearing upgrades; no owner/live data. Complete contract reconciliation and verification before broader integration or acceptance."
     }
   ],
   "blockers": [
@@ -1597,7 +1619,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "bd88856fadd23f07a1c5376bcaddb154dcae8092",
+      "remoteHeadSha": "26e100e2edfbf4daac0f115fe8ac42f4e543c6ee",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1606,7 +1628,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0150 P1 bounded closure accepted, 5/5 milestones and 3/3 checks, overall 6/33, closed 2/11. Begin P2-M01 portable assessment domain under existing ADR-024: read adopted P2 milestone catalogue, A5 physical model, command/request contracts and FX-07, inspect existing portable task/assessment and shared transaction boundaries, implement and verify first bounded milestone without changing P0/P1 or original criteria. Applicable TG05 retained. P2 not started at this checkpoint. No owner-local action now; preserve all prior evidence and artifacts, no redundant P1 build/test replay. No new native authority, installation, acquisition, production, irreversible commitment, deployment/release or A7.",
+  "nextAuthorizedAction": "EV-0151 P2-M01 candidate started: opt-in v8 assessment registration, scoped initial revision/status and explicit submission/reopen, isolated port smoke passed. Continue reviewed official correction and withdrawal using trusted preview, digest/version binding and transactional append-only history; reconcile archive command design gap without inventing requirements. Finish integrated dispatcher/schema tests and full custody migration strategy; M02 full typed deadlines/targets next. Keep default P1 v7 and native unchanged, synthetic only; no owner-local action, P1 Windows replay, acquisition/install, production, deployment/release or A7. P2 0/5 complete/verified, 0/3 formal, overall 6/33.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2183,6 +2205,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0150-p1-bounded-closure.md",
       "role": "EV-0150 P1 bounded closure, C03 accepted, P2 portable next"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0151-p2-assessment-foundation.md",
+      "role": "EV-0151 P2-M01 foundation candidate, isolated port smoke, integration pending"
     }
   ],
   "existingGovernance": {
@@ -2215,6 +2241,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "1191a65ab4c0701606b4ce75e0b16662779d1d8418a95dbf7e919e1bf5576edf"
+    "canonicalSha256": "bd32843065ef4029d5247f31f5a33e490c1b877931260112f60f1b864c2130b4"
   }
 }
