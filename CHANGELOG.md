@@ -535,3 +535,7 @@ Durable scoped correction/withdrawal previews and linked history, opt-in v9 migr
 ## 2026-12-11 | EV-0153 P2 integrated verification handoff
 
 Exact existing-runtime automated assessment and affected storage regression batch prepared; connector DNS/archive retrieval unavailable. No product changes or new credit. Owner-local execution pending.
+
+## 2026-12-11 | EV-0154 P2 permission fixture correction
+
+Owner observed storage guard 19/20; assessment 17/17 and SQLite 26/26 inferred from earlier suite gates. Correct child mask for two intentional public-directory fixtures; retain source, prior log and completed suites. No product change or new acceptance.

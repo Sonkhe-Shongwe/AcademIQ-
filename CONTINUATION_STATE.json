@@ -1513,6 +1513,16 @@
       "path": "docs/evidence/2026-12-11-EV-0153-p2-integrated-verification-handoff.md",
       "purpose": "EV-0153 pending integrated verification and environment limits",
       "status": "implemented"
+    },
+    {
+      "path": "research/probes/p2_portable/resume_assessment.py",
+      "purpose": "EV-0154 exact regression resume with child-only permission fixture correction",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0154-p2-permission-fixture-correction.md",
+      "purpose": "EV-0154 owner partial result and diagnosis",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1521,10 +1531,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0153 exact EV-0152 source pinned, 37 blobs, 18 suites, 344 expected checks. Connector DNS and archive retrieval unavailable; no actual integrated tests executed. Existing isolated 7/7 retained. P0/P1 acceptance unchanged, P2 0/5 complete/verified, 0/3 formal, overall 6/33.",
+    "evidenceSummary": "EV-0154 owner screenshots: storage guards 19/20, public directory expected exception missing, WSL exit 1. Earlier assessment 17/17 and SQLite 26/26 inferred from sequential gates. umask 077 masks mkdir 0755 to 0700; local POSIX smoke reproduced. Resume exact 37 pins, retain 43 after log reconciliation, rerun failed 20 and remaining 281, child mask 022 for two affected suites only. P2 0/5, 0/3; overall 6/33.",
     "unexecutedChecks": [
-      "EV-0153 owner-local automated portable integration batch pending; reconcile actual result, then P2 custody migration/recovery, archive inventory and renderer; M02 typed dates/targets then FX-07.",
-      "EV-0153 connector-equivalent state validation only; no independent local raw inspection, native validator or WSL execution. Full integrated evidence not yet obtained.",
+      "EV-0154 owner-local resume: reconcile original full log, rerun failed storage suite and 281 remaining checks, no replay of first two suites. Then P2 custody migration/recovery, archive inventory, renderer and M02.",
+      "EV-0154 independent POSIX permission primitive only; owner screenshots support partial result, full local log not independently inspected. Resume not Windows/WSL-executed; connector-equivalent state validation only.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1599,7 +1609,7 @@
       "id": "AQ-P2-M01-CANDIDATE",
       "severity": "high",
       "summary": "Opt-in v9 assessment candidate; registration/status/history and reviewed correction/withdrawal, unknown/date-only. Isolated 7/7 smoke; full dispatcher tests, v9 custody backup/activation/interruption, renderer and M02 full typed times/targets pending. Dedicated archive/reactivate unresolved; preview retention and later task/reminder impact need integration.",
-      "mitigation": "Keep P1 v7/native unchanged. Execute exact EV-0153 synthetic portable batch in existing WSL runtime, no setup replay. No owner/live data or custody-bearing v9 upgrade. Full P2 recovery and interface still required."
+      "mitigation": "Retain P1 v7/native. EV-0154 partial integrated run observed; resume exact synthetic source with per-suite mask correction, no product permission change. No owner/live data or custody-bearing v9 upgrade. Full P2 recovery and interface still required."
     }
   ],
   "blockers": [
@@ -1639,7 +1649,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "9b226f8a25d17ccf342dadb48a0d9fbc9a0535be",
+      "remoteHeadSha": "2daf3ce087dc42c062d0ee1c0faed40e5c7aa363",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1648,7 +1658,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0153 request indispensable automated owner-local run of pinned research/probes/p2_portable/verify_assessment.py in fresh .academiq-local/p2-portable/handoff-0153 Administrator PowerShell primary clone. Existing Ubuntu-24.04 non-root private companion and Node v22.16.0 only. Exact EV-0152 source 9b226f8a25d17ccf342dadb48a0d9fbc9a0535be, 37 pins, 18 suites, 344 expected checks. No new installation/acquisition or native replay. Preserve logs/snapshot, stop first actual failure, return result then reconcile. P2 custody-bearing v9 migration, archive contract reconciliation, renderer and M02 remain. P2 0/5 complete/verified, 0/3 formal, overall 6/33. No production, deployment/release or A7.",
+  "nextAuthorizedAction": "EV-0154 reconcile owner-observed storage guard 19/20 failure (public-directory fixture masked to private by umask 077); first 43 checks inferred passed. Request pinned research/probes/p2_portable/resume_assessment.py in fresh handoff-0154 Administrator PowerShell primary clone; reconcile original log, reuse exact existing WSL snapshot/runtime and 37 pins, private fresh QA subdir, child umask 022 only for storage_guards and file_custody, otherwise 077. Execute 301 checks including failed suite, retain 43 verified prior checks, expect 344 unique. No source changes, fetch, installs, ACL changes or P1 native replay. Preserve evidence and reconcile result. P2 0/5, 0/3, overall 6/33; custody/renderer/archive/M02 still pending. No production, deployment/release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2237,6 +2247,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0153-p2-integrated-verification-handoff.md",
       "role": "EV-0153 exact integrated verification handoff; no actual result yet"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0154-p2-permission-fixture-correction.md",
+      "role": "EV-0154 partial integrated run, permission fixture correction, continuation pending"
     }
   ],
   "existingGovernance": {
@@ -2269,6 +2283,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "c3db4bc64130c240f3cfe2f04374119d8635029c313bb47f76c4d14f82229868"
+    "canonicalSha256": "efe11803b274af859e525f37ecb8db6739ec05aff4263b3b45d9db69c4e579b9"
   }
 }
