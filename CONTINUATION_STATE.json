@@ -1433,6 +1433,16 @@
       "path": "docs/evidence/2026-12-11-EV-0145-p1-windows-readme-alias.md",
       "purpose": "EV-0145 upstream alias identification and strict verification correction; runtime pending",
       "status": "implemented"
+    },
+    {
+      "path": "research/probes/p1_native/diagnose_desktop_stop.py",
+      "purpose": "EV-0146 native pass/desktop stop reconciliation; diagnosis pending",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0146-p1-native-tests-pass-desktop-stop.md",
+      "purpose": "EV-0146 native pass/desktop stop reconciliation; diagnosis pending",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1441,10 +1451,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0145 owner screenshot: EV-0144 regular-file/EXISTING_README_DIFFERS stop before attempt 002; short-circuit does not prove byte difference. Upstream static_vcruntime 3.0.0 contains README.md and Readme.md. Corrected runner narrowly requires exact pinned archive, remaining physical inventory, samefile and equal hashes for both names. Local alias proof pending; 0/36 native tests executed. P1 5/5, formal 2/3, overall 5/33.",
+    "evidenceSummary": "EV-0146 owner screenshot attempt 002: exact README alias sameFile true/all hashes equal; graph/unpacked 252 desktop, 20 store, 11266 logical files; native tests 36/36 passed and desktop built. Window 1 keyboard-target DESKTOP_REMINDER stop, expected archive marker preceding assertion inferred from control flow. Read-only diagnosis pending, final rule state unknown. P1 5/5, formal 2/3, overall 5/33.",
     "unexecutedChecks": [
-      "P1-C03/FX-06 and applicable TG05 pending. EV-0145 corrected attempt 002 requires local Windows alias identical-byte/samefile proof and full 252-package verification; offline build, 36 tests, keyboard/custody evidence and adjudication remain.",
-      "EV-0145 connector-equivalent structural checks only; upstream listing corroborated, owner local samefile/hash proof and native validator/build/runtime pending. Prior owner observations retained.",
+      "P1-C03/FX-06 and applicable TG05 pending. EV-0146 owner observed graph/unpacked checks, offline build and all 36 tests pass; do not replay without material reason. Window 1 reminder readback stop; reconcile raw local evidence and complete actual keyboard journey/custody readback and independent adjudication.",
+      "EV-0146 connector-equivalent structural validation only. Owner screenshot supports native build/tests and desktop stop; exact local logs, binary digest, reminder rows and owner keyboard observations not independently reviewed. Native validator not executed.",
       "Remaining 28 original delivery checks; P0 three accepted EV-0110 and P1 two accepted EV-0129.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1511,7 +1521,7 @@
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
       "summary": "P1-M01 through M05 bounded portable verified, including owner-reported WSL browser journey 24/24 and HTTP 42/42. UI synthetic-only loopback; no authentication against other local processes or production use. Scoped revisions and synthetic candidates read-only, 20-row pages, period form maximum 99 active choices, narrow task/reminder lifecycle and archive limits 200 tasks/rules retained. Browser focus measured on skip link, narrow viewport checked on one page, not full accessibility audit. Bounded academic DB+blob backup and sealed restore verified EV-0126; bounded trusted writable activation, desired reminder generation fencing and v6-v7 SQLite migration interruption verified EV-0128; bounded offline v6 pre-migration DB+blob proof verified EV-0131; browser activation wiring, FX-06 Windows target follow-up, native integration, P2/P4/P5 behavior remain. P0 native v2 unchanged.",
-      "mitigation": "EV-0131 portable 95/95 and EV-0133 preflight retained. EV-0139 native source 36 tests uncompiled. Attempt 001 stopped on README spelling; two recovery wrappers stopped before writes/attempt 002. EV-0145 upstream case-only pair confirmed; local samefile and identical bytes must pass corrected runner. No cache modifications, P0/portable unchanged; P2 held."
+      "mitigation": "EV-0131 portable 95/95 and EV-0133 preflight retained. EV-0146 owner-observed native source compiled, 36/36 tests and desktop build passed. Window 1 DESKTOP_REMINDER stopped, owner confused; diagnose exact final state. No full FX-06 target proof or native notification delivery. P0/portable unchanged; P2 held."
     }
   ],
   "blockers": [
@@ -1529,7 +1539,7 @@
     },
     {
       "id": "AQ-P1-TARGET-AUTH",
-      "summary": "EV-0145 regular-file recovery stop reconciled; upstream README.md/Readme.md case-only pair identified. Exact local samefile/equal hashes and full dependency verification required before compile. Attempt 002, 36 tests, actual FX-06/applicable TG05 evidence remain.",
+      "summary": "EV-0146 attempt 002 owner-observed 252 package checks, 36/36 native tests and desktop build passed; Window 1 DESKTOP_REMINDER stop. Reconcile final rule/intent and action sequence, complete remaining keyboard/custody evidence and adjudicate C03. No repeat build/tests without material reason.",
       "severity": "high",
       "blockingTarget": "P1-C03 and P1 closure/P2 progression"
     }
@@ -1557,7 +1567,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "8ef489929f25ff0cb62b5a87ecf5e48b79dd967a",
+      "remoteHeadSha": "9db8d94f3054955858b1579842f04ff41c8c2d5c",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1566,7 +1576,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0145 reconcile EV-0144 regular-file/EXISTING_README_DIFFERS stop; upstream static_vcruntime 3.0.0 lists README.md and Readme.md. Run corrected pinned research/probes/p1_native/run_target.py --attempt 2 from verified EV-0145 containing commit in fresh handoff-0145 directory, Administrator PowerShell primary clone, no active Cargo/AcademIQ. No cache modification: require exact reviewed archive, 12 logical/11 physical files, sole missing spelling, all other exact bytes, guarded samefile and identical digests for both archive entries and accessible names. If distinct bytes or other mismatch stop; full 252 graph/inventory checks retained. Preserve attempt 001 and both prior wrappers. No installation, acquisition, production, deployment/release/A7 or P2. Reconcile result before retry. P1 5/5, formal 2/3, overall 5/33; 0/36 tests executed.",
+  "nextAuthorizedAction": "EV-0146 owner screenshot reconciled attempt 002: verified alias and graph/unpacked 252/20/11266, native tests 36/36 and desktop build passed; Window 1 DESKTOP_REMINDER stop. Request only pinned research/probes/p1_native/diagnose_desktop_stop.py from verified EV-0146 containing commit, Administrator PowerShell primary clone, no active application. Recheck retained failure receipt, build/test logs and binary hashes, emit synthetic action markers and rule/intent state. Preserve attempt 002; no compilation or repeated tests without material source change. Reconcile actual cause then reuse exact verified executable where safe with fresh fixture and simpler instructions. No acquisition/install, production, deployment/release/A7/P2. P1 5/5, formal 2/3, overall 5/33.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2123,6 +2133,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0145-p1-windows-readme-alias.md",
       "role": "EV-0145 second recovery stop, case-only pair upstream evidence, local proof pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0146-p1-native-tests-pass-desktop-stop.md",
+      "role": "EV-0146 owner observed 36 native tests/build pass, keyboard stop; read-only reconciliation pending"
     }
   ],
   "existingGovernance": {
@@ -2155,6 +2169,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "8e38de53376e86cf8d7cdb1c25a9522af469161486021cfe8beae59055a8febe"
+    "canonicalSha256": "716b987250295870518d3a720282d847bee9a95103783881dad987b7241d2995"
   }
 }

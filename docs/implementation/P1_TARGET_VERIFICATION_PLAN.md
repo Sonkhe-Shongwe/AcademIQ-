@@ -11,7 +11,7 @@ Authority: ADR-031, bounded P1 synthetic native development and target verificat
 - Actual keyboard journey on the Windows target: create/use synthetic module with completed work and pending desired reminder, archive, restart, restore same identity and history, review reminder explicitly; visible focus, accessible controls, safe suppression, no obsolete automatic schedule. Native delivery is a later obligation. An installed MSI/NSIS candidate is not required by FX-06 (portable+target), and installer execution remains held.
 - Prepare minimal source and verification plan against the real adapter, build with existing permitted tools and dependencies, then use one consolidated owner-local batch (Administrator PowerShell; project-owned ignored paths only). No user files, personal data, private transfer, paid services, deployment, distribution, release, A7, P2 or scope/denominator change. Any newly discovered actual constraint is reported rather than waived.
 
-## Current disposition (EV-0145)
+## Current disposition (EV-0146)
 
 ADR-031 grant EV-0130; portable prerequisite passed EV-0131 (95/95); reported read-only Windows preflight passed EV-0133 (9/9 artifacts, 252/252 cache archives). Do not replay either. EV-0132/0134 native schema, lifecycle and private store source prepared, EV-0136 adds fixed registered/pending custody and guarded reopening; EV-0137 adds DB+blob backup and sealed restore staging; EV-0138 adds writable activation and epoch/desired-generation fencing; EV-0139 adds desktop bridge and keyboard UI; 36 tests authored, no compile/runtime. EV-0140/0141 consolidates the pinned staging/graph/unpacked-source/build/test and keyboard runner; [owner handoff](P1_NATIVE_VERIFICATION_HANDOFF.md). [Native adapter design](../../src/native/p1_target/README.md) contains current source/staging boundary.
 
@@ -28,3 +28,6 @@ EV-0144: recovery stopped on DESTINATION_EXISTS. File-only inventory missed poss
 
 
 EV-0145: upstream confirms case-only README pair. Corrected runner requires exact local samefile and equal hashes for both names; no cache recovery or weakened byte checks. Attempt 002 pending. [Evidence](../evidence/2026-12-11-EV-0145-p1-windows-readme-alias.md).
+
+
+EV-0146: owner-observed 252/252 dependency proof, 36/36 native tests and desktop build pass. Window 1 DESKTOP_REMINDER stop; read-only state reconciliation pending. Do not repeat successful build/tests. [Evidence](../evidence/2026-12-11-EV-0146-p1-native-tests-pass-desktop-stop.md).

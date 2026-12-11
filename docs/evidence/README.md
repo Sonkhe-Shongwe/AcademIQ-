@@ -149,6 +149,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0143 | [Single missing README diagnosed; recovery prepared](2026-12-11-EV-0143-p1-readme-recovery.md) | 251/252 matching, no changed/extra files; exact recovery and attempt 002 pending |
 | EV-0144 | [README destination conflict](2026-12-11-EV-0144-p1-readme-destination-stop.md) | Recovery stopped; bounded occupant classification and preservation prepared, attempt 002 pending |
 | EV-0145 | [Windows case-only README alias correction](2026-12-11-EV-0145-p1-windows-readme-alias.md) | Upstream pair identified; strict identical-byte/samefile proof required; attempt 002 pending |
+| EV-0146 | [Native tests pass; desktop reminder stop](2026-12-11-EV-0146-p1-native-tests-pass-desktop-stop.md) | Owner-observed 36/36, build pass; manual journey/readback incomplete |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

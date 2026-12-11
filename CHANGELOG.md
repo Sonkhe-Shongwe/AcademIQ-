@@ -503,3 +503,7 @@ EV-0143 recovery stopped before write. Classify destination, preserve only ordin
 ## 2026-12-11 | EV-0145 Windows README alias correction
 
 Reconcile second recovery stop, verify public upstream case-only pair, require exact archive/physical inventory and samefile/identical bytes for both spellings before compilation. No cache modification or acceptance credit.
+
+## 2026-12-11 | EV-0146 native build/tests pass, desktop stop
+
+Owner-observed exact Windows alias and 252 dependency checks, 36/36 native tests, desktop build. Window 1 reminder readback failed; read-only diagnosis prepared. No repeat compilation/tests without material reason and no formal credit yet.
