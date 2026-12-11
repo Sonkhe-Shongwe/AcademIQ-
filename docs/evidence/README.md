@@ -129,6 +129,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0123 | [ADR-030 diagnostic-informed recovery](2026-12-11-EV-0123-p1-wsl-diagnostic-recovery.md) | Full owner diagnostic assessed; stale APT metadata, intact retained pins; narrow refresh and recovery prepared, no new runtime credit |
 | EV-0124 | [P1-M05 bounded portable browser verification](2026-12-11-EV-0124-p1-browser-verified.md) | Owner-reported HTTP 42/42 and browser 24/24, exact corrected source pins; P1 5/5, formal closure pending |
 | EV-0125 | [P1 academic recovery candidate](2026-12-11-EV-0125-p1-academic-recovery-prepared.md) | Audit and explicit v7 DB+blob backup/sealed restore source prepared; syntax checked, 20+43 runtime checks pending; no new credit |
+| EV-0126 | [P1 academic recovery verified](2026-12-11-EV-0126-p1-academic-recovery-verified.md) | Owner-reported 20/20 academic and 43/43 P0 recovery, seven source pins and exit 0; formal closure pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

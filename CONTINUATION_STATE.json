@@ -1232,6 +1232,11 @@
       "path": "docs/evidence/2026-12-11-EV-0125-p1-academic-recovery-prepared.md",
       "purpose": "P1 recovery audit and academic v7 backup/sealed restore source prepared; 20 new cases authored, runtime pending",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0126-p1-academic-recovery-verified.md",
+      "purpose": "Owner-reported EV-0125 academic DB+blob backup and sealed restore 20/20; P0 regression 43/43, seven exact source pins, exit 0",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1240,10 +1245,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0125: P1 recovery audit confirmed P0-only schema validation and sealed-only restore. Explicit academic v7 backup/restore entry points and registered-blob reconciliation prepared; 20 new tests and 43 existing P0 recovery regression checks pending. Three changed files syntax checked only. Prior EV-0124 5/5 (100%) bounded milestones and owner-reported 42/42 HTTP, 24/24 browser retained; formal P1 0/3, overall 3/33.",
+    "evidenceSummary": "EV-0126: owner-reported exact EV-0125 seven source pins, academic v7 backup/sealed restore 20/20 and P0 recovery regressions 43/43, total 63/63, exit 0. Node 22.16.0 SQLite 3.49.1 Linux. Bounded E04 and sealed E05 evidence verified; actual writable switch, migration interruption, epoch/reminder reconciliation and target follow-up pending. P1 5/5 (100%) bounded, formal P1 0/3 and overall 3/33 unchanged.",
     "unexecutedChecks": [
-      "P1-C01/02/03 remain unearned. EV-0125 academic v7 DB+blob backup and sealed restore suite 20 checks and P0 backup/staging 43 regressions pending; E05 actual writable activation, store epochs, migration interruption and reminder reconciliation, FX-06 supported-target follow-up remain. No native delivery or full P2/P4/P5 credit.",
-      "Connector source syntax and exact pins checked; disposable local runtime lacks exact source archive (Git DNS unavailable, public archive access failed). Owner-local WSL synthetic recovery batch needed; local raw data/revision and native state validator not independently accessed. Connector-equivalent structural checks EV-0125.",
+      "P1-C01/02/03 remain unearned pending closure adjudication. EV-0126 academic backup and sealed restore 63/63 passed; actual writable restore activation, store epoch and reminder reconciliation, migration interruption and FX-06 supported-target follow-up remain. No full TG05, P2/P4/P5 or native credit.",
+      "Owner-pasted runtime output with seven source-pin markers reconciled to exact published tree; raw owner log, local filesystem and native validator not independently accessed. Connector-equivalent structural checks EV-0126. Owner-local clone sync/dirty state unknown.",
       "Remaining 30 original delivery checks; P0 three bounded checks accepted EV-0110",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1304,8 +1309,8 @@
     {
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
-      "summary": "P1-M01 through M05 bounded portable verified, including owner-reported WSL browser journey 24/24 and HTTP 42/42. UI synthetic-only loopback; no authentication against other local processes or production use. Scoped revisions and synthetic candidates read-only, 20-row pages, period form maximum 99 active choices, narrow task/reminder lifecycle and archive limits 200 tasks/rules retained. Browser focus measured on skip link, narrow viewport checked on one page, not full accessibility audit. P1 complete DB+blob backup/restore and reconciliation, FX-06 Windows target follow-up, native integration, P2/P4/P5 behavior remain. P0 native v2 unchanged.",
-      "mitigation": "EV-0125 explicit v7 backup and sealed restore prepared, runtime proof outstanding. Bounded 32 MiB DB, 64 MiB total, 1000 custody operations/registered blobs and existing file limits. Use existing approved WSL synthetic runner, no installation replay. Actual writable switch, migration interruption, cross-epoch reminder reconciliation and target proof remain. No P2 progression before P1 closure."
+      "summary": "P1-M01 through M05 bounded portable verified, including owner-reported WSL browser journey 24/24 and HTTP 42/42. UI synthetic-only loopback; no authentication against other local processes or production use. Scoped revisions and synthetic candidates read-only, 20-row pages, period form maximum 99 active choices, narrow task/reminder lifecycle and archive limits 200 tasks/rules retained. Browser focus measured on skip link, narrow viewport checked on one page, not full accessibility audit. Bounded academic DB+blob backup and sealed restore verified EV-0126; actual writable activation, migration interruption, cross-epoch reminder reconciliation, FX-06 Windows target follow-up, native integration, P2/P4/P5 behavior remain. P0 native v2 unchanged.",
+      "mitigation": "EV-0126 academic v7 backup/sealed restore 20/20 and P0 recovery regression 43/43 passed per owner receipts. Bounded 32 MiB DB, 64 MiB total, 1000 custody operations/registered blobs and existing file limits. Next writable activation, migration interruption and cross-epoch desired reminder reconciliation in existing portable synthetic scope. No native scheduling or Windows target proof inferred; no P2 before P1 closure."
     }
   ],
   "blockers": [
@@ -1345,7 +1350,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "a23e4a4f9b5ec0c2092320b86f7a44dbeb702f4c",
+      "remoteHeadSha": "a590de7db754c8a29a8768b9f660e963b744f40e",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1354,7 +1359,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0125 P1 closure recovery candidate: explicit academic v7 DB+blob backup and sealed restore APIs, registered AVAILABLE blob must match verified reconciled custody object. 20 new runtime cases and 43 P0 regression cases authored/retained, unexecuted; three changed files syntax checked. Run one consolidated synthetic WSL batch in existing ADR-028/029/030 companion using exact containing-commit Git archive, private ext4 snapshot, pinned Node 22.16.0 and ignored log, Administrator PowerShell host/non-root Linux. No package install or browser rerun, no merge/reset or new active clone. Reconcile actual evidence and fix actual defects. Next E05 actual writable activation/epoch and reminder reconciliation, migration interruption, FX-06 target-specific authority and P1 adjudication; no P2 before closure. P1 5/5 bounded milestones, formal 0/3, overall 3/33 unchanged. No owner data, native commitment, deployment or A7 authority.",
+  "nextAuthorizedAction": "EV-0126 verified EV-0125 academic v7 DB+blob backup and sealed restore, owner-reported 20/20 plus 43/43 P0 regression, seven exact pins, exit 0. No replay. Next implement bounded portable writable restore activation and store epoch/desired reminder reconciliation under ADR-024, preserving sealed backups and complete old/new state; inspect existing native P0 activation design as reference only, preserve immutable schema and scoped commands. Test interruption before/after activation, stale epoch/receipt handling, durable reminder review without native scheduling, and remaining migration interruption proof. FX-06 supported-target follow-up and P1 adjudication remain; no P2 before closure. No owner action now, no new installations, native commitment, production data, deployment, release or A7 authority. P1 5/5 bounded, formal 0/3, overall 3/33.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1831,6 +1836,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0125-p1-academic-recovery-prepared.md",
       "role": "EV-0125 P1 closure recovery audit and bounded E04/sealed E05 implementation prepared; no new runtime credit"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0126-p1-academic-recovery-verified.md",
+      "role": "EV-0126 bounded academic recovery runtime verified; writable activation, migration interruption, epochs and reminder reconciliation still open"
     }
   ],
   "existingGovernance": {
@@ -1861,6 +1870,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "fa7f4266181ccc950f45c2abb431b072748a8cdfa068b3eb5666f12cafe865f7"
+    "canonicalSha256": "d0572ad8e5cf15cf60bebc7a81c6cfae103da783b269dc71ff7eaeacd243cd3c"
   }
 }

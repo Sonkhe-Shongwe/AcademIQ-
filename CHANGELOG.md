@@ -423,3 +423,7 @@ Owner-reported WSL readiness and exact two source fixes verified: same-origin re
 ## 2026-12-11 | EV-0125 academic recovery candidate
 
 Audit identified P0 v2-only backup validation and sealed-only restore. Explicit academic v7 backup and sealed staging/selection with registered blob checks authored; syntax only, 20 new and 43 P0 regression cases pending. P1 5/5 bounded, formal 3/33 unchanged. R0.
+
+## 2026-12-11 | EV-0126 academic recovery verified
+
+Owner-reported exact 63/63 WSL recovery checks: 20 academic v7 backup/sealed restore, 22 P0 backup and 21 P0 sealed restore regressions. All seven source pins reconciled. No source changes; P1 5/5 bounded, formal 3/33 unchanged. Writable activation, migration and reminder reconciliation/target proof remain. R0.
