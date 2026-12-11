@@ -77,7 +77,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC-01 through AC-12 adopted; product 0/12 and foundation 0/4. Original 33 delivery checks adopted; bounded P0 accepted 3/3, 3/33 overall. P1-M01/M02/M03/M04 portable verified (4/5); full P1-C01/02/03 unearned. EX-01/02 exploratory; optional AI initially disabled. TG01-TG08 open. Scorecard owns earned credit."
+    "summary": "AC-01 through AC-12 adopted; product 0/12 and foundation 0/4. Original 33 delivery checks adopted; bounded P0 accepted 3/3, 3/33 overall. P1-M01/M02/M03/M04/M05 bounded portable verified (5/5); full P1-C01/02/03 unearned. EX-01/02 exploratory; optional AI initially disabled. TG01-TG08 open. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -1222,6 +1222,11 @@
       "path": "research/probes/p1_wsl/recover_003.py",
       "purpose": "Guarded refreshed APT recovery, separate browser readiness and exact test stages; authored, execution pending",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0124-p1-browser-verified.md",
+      "purpose": "Owner-reported WSL readiness, exact origin/label candidate, 42/42 HTTP and 24/24 browser, bounded M05 milestone verified",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1230,10 +1235,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0123: owner-supplied full diagnostic reports 94.56/95.46-day update/security index mtime age, current remote indexes HTTP 200, three old archive URLs 404, dpkg audit clean, no four approved packages installed, five missing libraries; retained source 8/8 and archives 6/6 hashes matched. P1-WSL-002 failed; ADR-030 P1-WSL-003 prepared, execution pending. Prior 200/200 retained, P1 4/5 (80%), formal 3/33.",
+    "evidenceSummary": "EV-0124: owner-reported WSL readiness markers and embedded credits capture passed; candidate-004 four targeted origin checks and 42/42 HTTP, browser 4/24 before selector failure; candidate-005 exact corrected source pins, 42/42 HTTP and 24/24 browser (diagnostic-only instrumentation), exit 0. P1 bounded milestones 5/5 (100%), +20 pp; previous 158 core checks retained, not rerun. Formal P1 0/3 and overall 3/33 unchanged.",
     "unexecutedChecks": [
-      "P1-C01/02/03 remain unearned. P1-WSL-003 refreshed signed APT plan, install, browser launch/credits readiness and actual browser keyboard/focus/responsive tests pending. Full FX-04/05/06 journey, FX-06 target and applicable TG05 full recovery remain; P2/P4/P5 complete functionality/native delivery unearned.",
-      "Owner-supplied text diagnostic inspected; raw local files, local installation and native validator not independently accessed. Tracked local HEAD differs from fetched origin/main; preserve, no merge/reset. Connector-equivalent structural checks EV-0123.",
+      "P1-C01/02/03 remain unearned pending package adjudication, applicable TG05 complete P1 DB+blob backup/restore, migration/restore switch and reminder reconciliation, FX-06 supported-target follow-up. WSL portable browser journey verified, not native target proof. P2/P4/P5 complete functionality and native delivery unearned.",
+      "Owner-pasted runtime receipts and exact two corrected Git identities reconciled; original raw logs/installed local files not independently accessed; native state validator not executed. Connector-equivalent structural checks EV-0124. Local clone synchronization unknown; preserve previous artifacts.",
       "Remaining 30 original delivery checks; P0 three bounded checks accepted EV-0110",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1291,8 +1296,8 @@
     {
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
-      "summary": "P1-M01/M02/M03/M04 verified in isolated Linux portable SQLite. M05 expanded actual synthetic-only loopback UI, 42/42 HTTP. Read-only module-scoped revisions and synthetic candidates, bounded 20-record pages, period choice forms disabled when 100 active periods reached (safe 99 displayed), module task/reminder histories and explicit UTC desired-intent review. No renderer import/extraction or native delivery, no auth against other local processes, no production use. Task scope and archive 200-task/200-rule limits retained; full P1 backup/restore and registered-blob reconciliation remain. P0 native v2 unchanged. Browser policy denied loopback at EV-0118; expanded suite syntax checked only; actual keyboard/focus/responsive proof outstanding. Portable custody requires POSIX; not Windows-only.",
-      "mitigation": "ADR-030 limited signed APT metadata refresh and approved four libraries, separate browser readiness and exact test, preserve prior partial recovery. No new general system or global install authority. WSL is not Windows target acceptance; preserve TG05/full recovery and later package obligations."
+      "summary": "P1-M01 through M05 bounded portable verified, including owner-reported WSL browser journey 24/24 and HTTP 42/42. UI synthetic-only loopback; no authentication against other local processes or production use. Scoped revisions and synthetic candidates read-only, 20-row pages, period form maximum 99 active choices, narrow task/reminder lifecycle and archive limits 200 tasks/rules retained. Browser focus measured on skip link, narrow viewport checked on one page, not full accessibility audit. P1 complete DB+blob backup/restore and reconciliation, FX-06 Windows target follow-up, native integration, P2/P4/P5 behavior remain. P0 native v2 unchanged.",
+      "mitigation": "Retain completed WSL setup and all private evidence; no installation replay. Audit original P1 closure criteria and implement only remaining applicable portable TG05 recovery proofs. WSL does not establish Windows target acceptance. No denominator change, native commitment or P2 progression before P1 closure."
     }
   ],
   "blockers": [
@@ -1307,27 +1312,9 @@
       "summary": "A7 integrated acceptance and release require separate authority; native commitments remain held",
       "severity": "high",
       "blockingTarget": "A7 and restricted platform work"
-    },
-    {
-      "id": "AQ-P1-BROWSER-ROUTE",
-      "summary": "Owner diagnostic confirms previous library transaction failed at stale archive URLs; all four packages absent and five unresolved libraries. ADR-030 scoped metadata refresh and recovery prepared, browser credits/launch and M05 tests unexecuted; chat runner policy restriction unchanged.",
-      "severity": "high",
-      "blockingTarget": "M05 keyboard/focus/responsive verification and sequential P1 closure"
     }
   ],
-  "interruptedOperation": {
-    "operationId": "P1-WSL-002",
-    "phase": "A6",
-    "package": "P1",
-    "startedAt": "2026-12-11",
-    "lastSafeStep": "Owner-supplied diagnostic: old archive URLs 404; no approved package installed, dpkg audit clean; previous browser stopped at ldd, recovery-002/ldd.txt retained. Eight source and six dependency archive hashes match.",
-    "pendingSteps": [
-      "ADR-030 P1-WSL-003 signed index refresh and approved package transaction",
-      "Independent browser readiness and embedded credits",
-      "Exact integrated browser test and evidence reconciliation"
-    ],
-    "resumeHint": "Use EV-0123 containing commit and recover_003.py; retain original archive and all old logs; use new recovery-003, no replay of setup or prior recovery."
-  },
+  "interruptedOperation": null,
   "branchOwnership": {
     "activeBranch": "main",
     "ownerAgent": "unassigned",
@@ -1350,7 +1337,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "e27afbc5fc7535799b329e5c5cac0c731e51ad47",
+      "remoteHeadSha": "a467fdb94b0030c36ce2cae7581665c440ff75ff",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1359,7 +1346,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0123 / ADR-030: P1-WSL-002 failed (APT 404, exit 100; subsequent browser mode stopped unresolved libs). Preserve all old artifacts. P1-WSL-003 PREPARED: Administrator PowerShell single script block fetch exact containing commit, archive/extract only recover_003.py into ignored workspace; verify Git blob and original source archive. Run libraries mode root in Ubuntu-24.04: signed APT update only, guarded exact four-package plan, download-only before no-download install, audit/status. Then readiness non-root (original archive/source and dependency pins, ldd, version, exact-build embedded credits, readiness marker), then tests non-root exact EV-0119 suite. Check exit and success marker after each stage; logs library-003.log, readiness-003.log, browser-003.log and new private recovery-003. Stop and reconcile failure; no replay, extra packages, policy bypass or upgrades. No owner data, native, deployment, release, A7; no P2 before P1 closure. Retain FX-06 target and TG05; P1 4/5 (80%), formal 3/33.",
+  "nextAuthorizedAction": "EV-0124: reconcile completed ADR-028/029/030 WSL setup and recovery; no replay or additional installation grant. P1-M05 bounded portable verified by owner-reported candidate-005 42/42 HTTP and 24/24 keyboard browser; exact source blobs reconciled, P1 5/5 (100%), +20 pp; formal 0/3, overall 3/33 unchanged. Next adjudicate original P1-C01/02/03 and applicable TG05 scope, inspect existing portable recovery APIs and implement/test only remaining P1 complete DB+blob backup/restore, migration/restore switch and reminder reconciliation predicates under ADR-024, then resolve FX-06 target-specific evidence/authority gap without weakening requirements. Use existing R0 tools and synthetic data; no native commitment, owner data, new install, deployment, A7 or P2 progression before P1 closure. No owner-local execution currently requested.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1828,6 +1815,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0123-p1-wsl-diagnostic-recovery.md",
       "role": "EV-0123 ADR-030 owner-approved limited index refresh and retained setup recovery; prior library failure reconciled from full diagnostic"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0124-p1-browser-verified.md",
+      "role": "EV-0124 P1-WSL-003 recovery completed, candidate-004/005 exact source fixes and passed portable keyboard journey; P1 closure prerequisites remain"
     }
   ],
   "existingGovernance": {
@@ -1858,6 +1849,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "7d2782a1ff4206ca4441e3407c1a0e4146f52f7e7ba4ef8807f1cf17bba79879"
+    "canonicalSha256": "615f8bab26c7d0e70381a0b5e7a9670b359a4a9c20d75071bb456d4392361553"
   }
 }

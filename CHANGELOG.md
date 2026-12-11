@@ -415,3 +415,7 @@ Owner-reported original setup reached downloaded browser, failed standalone noti
 ## 2026-12-11 | EV-0123 ADR-030 diagnostic-informed WSL recovery
 
 Full owner diagnostic supports stale APT indexes, clean dpkg and intact retained source/archive pins. Approved limited refresh and guarded four-package transaction, separate readiness and browser tests prepared; no execution/credit. P1 4/5, formal 3/33 unchanged; R0.
+
+## 2026-12-11 | EV-0124 M05 browser verification
+
+Owner-reported WSL readiness and exact two source fixes verified: same-origin referrer policy retains strict origin validation, explicit dropdown labels. HTTP 42/42 and browser 24/24, exit 0. P1 bounded milestones 5/5 (100%), +20 pp; formal 3/33 unchanged. TG05/target closure pending, no further setup replay.
