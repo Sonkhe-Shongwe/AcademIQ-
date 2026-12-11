@@ -1493,6 +1493,16 @@
       "path": "docs/evidence/2026-12-11-EV-0151-p2-assessment-foundation.md",
       "purpose": "EV-0151 bounded P2 assessment foundation and evidence; integration pending",
       "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/assessment_review.cjs",
+      "purpose": "EV-0152 scoped assessment review candidate; isolated smoke tested",
+      "status": "tested"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0152-p2-reviewed-assessment-changes.md",
+      "purpose": "EV-0152 reviewed change evidence and pending integration",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1501,10 +1511,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0151 P2-M01 opt-in v8 assessment foundation candidate: isolated Node 22.16.0 SQLite port smoke passed against minimal injected fixtures; exact source blob a09e78618b976e68603d6fd979ba35612d22261a. Full integration and preview/withdrawal pending. P0/P1 prior acceptance retained, P2 0/5 complete and verified, 0/3 formal; overall 6/33.",
+    "evidenceSummary": "EV-0152 P2-M01 reviewed correction/withdrawal candidate, opt-in v9. Actual isolated Node SQLite 7/7 smoke passed with exact helper/assessment source pins (see receipt); integrated dispatcher/migration/receipt tests not executed. P0/P1 prior acceptance retained, P2 0/5 complete/verified, 0/3 formal, overall 6/33.",
     "unexecutedChecks": [
-      "P2-M01 reviewed correction/withdrawal and full integration tests, safe v8 custody migration/recovery; M02 typed dates/personal targets then FX-07. No P1 Windows replay.",
-      "EV-0151 isolated port only; integrated dispatcher, migrations and regression suite not executed. Connector-equivalent state validation; no native validator or local owner inspection.",
+      "P2-M01 integrated dispatcher/schema/receipt tests, archive inventory reconciliation, renderer and safe v9 custody migration/recovery; M02 typed dates/targets then FX-07. No P1 Windows replay.",
+      "EV-0152 isolated port and migration smoke only; integration suite unexecuted. Connector-equivalent state validation; native validator and owner-local inspection not performed.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1578,8 +1588,8 @@
     {
       "id": "AQ-P2-M01-CANDIDATE",
       "severity": "high",
-      "summary": "Opt-in v8 assessment foundation only; unknown/date-only, registration/status/history. Reviewed correction/withdrawal, full integration, v8 custody backup/activation and migration interruption, renderer and M02 full typed times/targets pending. Dedicated assessment archive/reactivate unresolved by adopted commands.",
-      "mitigation": "Keep default P1 v7 and native sources unchanged; candidate synthetic only. Refuse non-v7 or custody-bearing upgrades; no owner/live data. Complete contract reconciliation and verification before broader integration or acceptance."
+      "summary": "Opt-in v9 assessment candidate; registration/status/history and reviewed correction/withdrawal, unknown/date-only. Isolated 7/7 smoke; full dispatcher tests, v9 custody backup/activation/interruption, renderer and M02 full typed times/targets pending. Dedicated archive/reactivate unresolved; preview retention and later task/reminder impact need integration.",
+      "mitigation": "Keep default P1 v7 and native unchanged; candidate synthetic only. Refuse non-v7/v8 or custody-bearing upgrades; no owner/live data. Preserve v8 migration, verify full integrated commands and custody before broader use. Do not reinterpret withdrawal as archive."
     }
   ],
   "blockers": [
@@ -1619,7 +1629,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "26e100e2edfbf4daac0f115fe8ac42f4e543c6ee",
+      "remoteHeadSha": "2c228b919d7e297a6ccd3556db7b292cb89d64d8",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1628,7 +1638,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0151 P2-M01 candidate started: opt-in v8 assessment registration, scoped initial revision/status and explicit submission/reopen, isolated port smoke passed. Continue reviewed official correction and withdrawal using trusted preview, digest/version binding and transactional append-only history; reconcile archive command design gap without inventing requirements. Finish integrated dispatcher/schema tests and full custody migration strategy; M02 full typed deadlines/targets next. Keep default P1 v7 and native unchanged, synthetic only; no owner-local action, P1 Windows replay, acquisition/install, production, deployment/release or A7. P2 0/5 complete/verified, 0/3 formal, overall 6/33.",
+  "nextAuthorizedAction": "EV-0152 P2-M01 durable scoped correction/withdrawal preview/confirmation and linked append-only history candidate, opt-in v9; isolated 7/7 smoke passed. Next resolve full integrated portable execution and verify real dispatcher receipts/rollback and migration; reconcile archive command inventory, v9 DB+blob custody/restore activation and interruption scope, then M02 typed dates/targets. Preserve default P1 v7/native and adopted requirements, synthetic only. No owner-local action now, no P1 Windows replay, acquisition/install, production, deployment/release or A7. P2 0/5 complete/verified, 0/3 formal; overall 6/33.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2209,6 +2219,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0151-p2-assessment-foundation.md",
       "role": "EV-0151 P2-M01 foundation candidate, isolated port smoke, integration pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0152-p2-reviewed-assessment-changes.md",
+      "role": "EV-0152 reviewed assessment change candidate and isolated smoke; integration pending"
     }
   ],
   "existingGovernance": {
@@ -2241,6 +2255,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "bd32843065ef4029d5247f31f5a33e490c1b877931260112f60f1b864c2130b4"
+    "canonicalSha256": "fec327e1f9e4600b241326a1b2a5659b427362696f0e0ae82e78fbf82f3fcbf7"
   }
 }

@@ -1,13 +1,15 @@
 "use strict";
 // P2-M01 candidate: manual or evidence-linked assessments, typed unknown/date-only facts.
 const {CommandError}=require('./command_boundary.cjs');
+const {reviewMigration,reviewPort,previewOperations,confirmationOperations,createAssessmentPreview}=require('./assessment_review.cjs');
 const fail=code=>{throw new CommandError(code);};
-const assessmentOperations=Object.freeze(['RegisterAssessment','RecordSubmission','ReopenAssessment']);
+const assessmentOperations=Object.freeze(['RegisterAssessment','RecordSubmission','ReopenAssessment',...confirmationOperations]);
 const assessmentMigration=`CREATE TABLE assessment(id TEXT PRIMARY KEY,workspace_id TEXT NOT NULL,module_id TEXT NOT NULL,version INTEGER NOT NULL CHECK(version BETWEEN 1 AND 2147483647),archived INTEGER NOT NULL CHECK(archived IN (0,1)),UNIQUE(id,module_id,workspace_id),UNIQUE(id,workspace_id),FOREIGN KEY(module_id,workspace_id) REFERENCES module_instance(id,workspace_id) ON DELETE RESTRICT) STRICT;
 CREATE TABLE assessment_revision(assessment_id TEXT NOT NULL,revision_no INTEGER NOT NULL CHECK(revision_no>0),module_id TEXT NOT NULL,workspace_id TEXT NOT NULL,title TEXT NOT NULL CHECK(length(trim(title)) BETWEEN 1 AND 160),kind TEXT NOT NULL CHECK(length(trim(kind)) BETWEEN 1 AND 40),weight_bp INTEGER CHECK(weight_bp BETWEEN 0 AND 10000),official_time_json TEXT NOT NULL CHECK(json_valid(official_time_json)),submission_details TEXT,origin TEXT NOT NULL CHECK(origin IN ('MANUAL','SOURCE')),evidence_id TEXT,change_id TEXT CHECK(change_id IS NULL),recorded_at_ms INTEGER NOT NULL,PRIMARY KEY(assessment_id,revision_no),FOREIGN KEY(assessment_id,module_id,workspace_id) REFERENCES assessment(id,module_id,workspace_id) ON DELETE RESTRICT,FOREIGN KEY(evidence_id,module_id,workspace_id) REFERENCES evidence_link(id,module_id,workspace_id) ON DELETE RESTRICT,CHECK((origin='MANUAL' AND evidence_id IS NULL) OR (origin='SOURCE' AND evidence_id IS NOT NULL))) STRICT;
 CREATE TABLE assessment_status_event(assessment_id TEXT NOT NULL,seq INTEGER NOT NULL CHECK(seq>0),workspace_id TEXT NOT NULL,state TEXT NOT NULL CHECK(state IN ('PENDING','SUBMITTED','COMPLETED','WITHDRAWN')),recorded_at_ms INTEGER NOT NULL,change_id TEXT CHECK(change_id IS NULL),module_id TEXT NOT NULL,PRIMARY KEY(assessment_id,seq),FOREIGN KEY(assessment_id,module_id,workspace_id) REFERENCES assessment(id,module_id,workspace_id) ON DELETE RESTRICT) STRICT;
 CREATE INDEX assessment_scope ON assessment(workspace_id,module_id,id);`;
-function assessmentPort({db,w,guard,modules,lifecycle,nextId,dates,record,read}){
+const assessmentReviewMigration=reviewMigration(assessmentMigration);
+function assessmentPort({db,w,guard,modules,lifecycle,nextId,dates,record,read,getVersion}){
  const assessment=k=>read('assessment',k);
  function required(k){const a=assessment(k);if(!a)fail('PERMISSION_DENIED');return a;}
  function scope(k){const m=modules.module(k);if(!m)fail('PERMISSION_DENIED');return [w,k,m.programme_id,...modules.memberships(k).map(p=>p.period_id)];}
@@ -16,9 +18,11 @@ function assessmentPort({db,w,guard,modules,lifecycle,nextId,dates,record,read})
  function page(after,limit){if(typeof after!=='string'||after.length>96||!Number.isInteger(limit)||limit<1||limit>100)fail('INVALID_INPUT');}
  function history(k,kind,after=0,limit=50){guard();required(k);if(!Number.isSafeInteger(after)||after<0||!Number.isInteger(limit)||limit<1||limit>100)fail('INVALID_INPUT');const table=kind==='revision'?'assessment_revision':kind==='status'?'assessment_status_event':null;if(!table)fail('INVALID_INPUT');const seq=kind==='revision'?'revision_no':'seq';return db.prepare(`SELECT * FROM ${table} WHERE workspace_id=? AND assessment_id=? AND ${seq}>? ORDER BY ${seq} LIMIT ?`).all(w,k,after,limit);}
  function details(p,m){if(!p.title.trim()||!p.kind.trim()||!['UNKNOWN','DATE_ONLY'].includes(p.officialTime.kind))fail('INVALID_INPUT');if(p.officialTime.kind==='DATE_ONLY')dates({startDate:p.officialTime.date,endDate:null,zone:null});if(p.origin==='MANUAL'){if(p.evidenceId!==null)fail('INVALID_INPUT');}else if(p.origin==='SOURCE'){if(!p.evidenceId||!db.prepare('SELECT 1 FROM evidence_link WHERE workspace_id=? AND module_id=? AND id=?').get(w,m,p.evidenceId))fail('PERMISSION_DENIED');}else fail('INVALID_INPUT');}
- function append(a,state,at){db.prepare('INSERT INTO assessment_status_event SELECT ?,COALESCE(MAX(seq),0)+1,?,?,?,NULL,? FROM assessment_status_event WHERE workspace_id=? AND assessment_id=?').run(a.id,w,state,at,a.module_id,w,a.id);}
- function affected(cmd){guard();const p=cmd.payload;if(cmd.operation==='RegisterAssessment')return scope(p.moduleId);const a=required(p.assessmentId);return [...scope(a.module_id),a.id];}
- function apply(cmd){guard();const p=cmd.payload,op=cmd.operation;affected(cmd);if(op==='RegisterAssessment'){
+ function append(a,state,at,changeId=null){db.prepare('INSERT INTO assessment_status_event SELECT ?,COALESCE(MAX(seq),0)+1,?,?,?,?,? FROM assessment_status_event WHERE workspace_id=? AND assessment_id=?').run(a.id,w,state,at,changeId,a.module_id,w,a.id);}
+ function appendRevision(a,d,changeId){db.prepare('INSERT INTO assessment_revision VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)').run(a.id,a.revision.revision_no+1,a.module_id,w,d.title,d.kind,d.weightBp,JSON.stringify(d.officialTime),d.submissionDetails,d.origin,d.evidenceId,changeId,Date.now());}
+ const review=reviewPort({db,w,guard,nextId,current,scope,active,details,getVersion});
+ function affected(cmd){guard();const p=cmd.payload;if(confirmationOperations.includes(cmd.operation))return review.affected(cmd);if(cmd.operation==='RegisterAssessment')return scope(p.moduleId);const a=required(p.assessmentId);return [...scope(a.module_id),a.id];}
+ function apply(cmd){guard();const p=cmd.payload,op=cmd.operation;affected(cmd);if(confirmationOperations.includes(op)){const r=review.accept(cmd,appendRevision,append);const after=current(r.id);record(cmd,r.id,after.version,{before:r.before,after,reviewId:r.reviewId,rationale:r.rationale});return r.id;}if(op==='RegisterAssessment'){
   active(p.moduleId);details(p.details,p.moduleId);const k=nextId(),d=p.details,at=Date.now();db.prepare('INSERT INTO assessment VALUES(?,?,?,1,0)').run(k,w,p.moduleId);db.prepare('INSERT INTO assessment_revision VALUES(?,1,?,?,?,?,?,?,?,?,?,NULL,?)').run(k,p.moduleId,w,d.title,d.kind,d.weightBp,JSON.stringify(d.officialTime),d.submissionDetails,d.origin,d.evidenceId,at);append(required(k),'PENDING',at);record(cmd,k,1,{before:null,after:current(k)});return k;
  }
  const a=current(p.assessmentId);active(a.module_id);if(a.archived)fail('CONFLICT');const prior=a.status.state;let state,at;
@@ -27,6 +31,6 @@ function assessmentPort({db,w,guard,modules,lifecycle,nextId,dates,record,read})
  else fail('PERMISSION_DENIED');
  if(a.version>=2147483647||db.prepare('UPDATE assessment SET version=version+1 WHERE workspace_id=? AND id=? AND version=?').run(w,a.id,cmd.expectedVersions[a.id]).changes!==1)fail('STALE_VERSION');append(a,state,at);record(cmd,a.id,a.version+1,{before:a,after:current(a.id),...(op==='ReopenAssessment'?{rationale:p.rationale}:{})});return a.id;
  }
- return Object.freeze({assessment,current,history,affected,apply,list(m,after='',limit=50){guard();scope(m);page(after,limit);return db.prepare('SELECT id FROM assessment WHERE workspace_id=? AND module_id=? AND id>? ORDER BY id LIMIT ?').all(w,m,after,limit).map(r=>current(r.id));}});
+ return Object.freeze({assessment,current,history,affected,apply,preview:review.preview,review:review.row,list(m,after='',limit=50){guard();scope(m);page(after,limit);return db.prepare('SELECT id FROM assessment WHERE workspace_id=? AND module_id=? AND id>? ORDER BY id LIMIT ?').all(w,m,after,limit).map(r=>current(r.id));}});
 }
-module.exports={assessmentMigration,assessmentOperations,assessmentPort};
+module.exports={assessmentMigration,assessmentReviewMigration,assessmentOperations,assessmentPort,previewOperations,createAssessmentPreview};

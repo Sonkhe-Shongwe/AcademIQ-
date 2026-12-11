@@ -6,7 +6,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {assertPrivateDatabase,assertSchema}=require('./storage_guards.cjs');
 const {migration:academicMigration,moduleMigration,sourceMigration,revisionMigration,workMigration,academicPort}=require('./academic_records.cjs');
-const {assessmentMigration}=require('./assessment_records.cjs');
+const {assessmentMigration,assessmentReviewMigration}=require('./assessment_records.cjs');
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const id=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(s);
 const integer=n=>Number.isSafeInteger(n)&&n>=1&&n<=2147483647;
@@ -21,7 +21,7 @@ CREATE TABLE custody_operation(id TEXT PRIMARY KEY,workspace_id TEXT NOT NULL RE
 CREATE INDEX custody_workspace ON custody_operation(workspace_id);`
 ]);
 const academicMigrations=Object.freeze([...migrations,academicMigration,moduleMigration,sourceMigration,revisionMigration,workMigration]);
-const assessmentMigrations=Object.freeze([...academicMigrations,assessmentMigration]);
+const assessmentMigrations=Object.freeze([...academicMigrations,assessmentMigration,assessmentReviewMigration]);
 const version=db=>db.prepare('PRAGMA user_version').get().user_version;
 function check(db){if(db.prepare('PRAGMA integrity_check').get().integrity_check!=='ok'||db.prepare('PRAGMA foreign_key_check').all().length)fail('DATABASE_INTEGRITY');}
 function ledger(db,v,migrations){const rows=db.prepare('SELECT version,checksum FROM schema_migration ORDER BY version').all();if(rows.length!==v||rows.some((r,i)=>r.version!==i+1||r.checksum!==hash(migrations[i])))fail('MIGRATION_LEDGER');}
@@ -44,10 +44,10 @@ function openStoreInternal(file,academicEnabled,assessmentEnabled=false){
  assertPrivateDatabase(file);
  const db=new DatabaseSync(file);let busy=false,closed=false;
  try{db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=1000;');if(assessmentEnabled&&version(db)>0&&version(db)<assessmentMigrations.length){
-  // Only a synthetic v7 store with no document custody can use this candidate upgrade.
-  // Complete pre-v8 database + blob backup/activation is a later required integration.
-  if(version(db)!==academicMigrations.length)fail('P2_UPGRADE_SCOPE');
-  ledger(db,version(db),academicMigrations);assertSchema(db,academicMigrations,version(db));
+  // Only synthetic v7/v8 stores without document custody may upgrade.
+  // Complete DB + blob backup/activation remains required before broader use.
+  if(![7,8].includes(version(db)))fail('P2_UPGRADE_SCOPE');
+  ledger(db,version(db),assessmentMigrations);assertSchema(db,assessmentMigrations,version(db));
   if(db.prepare('SELECT count(*) n FROM custody_operation').get().n||db.prepare('SELECT count(*) n FROM document_blob').get().n)fail('P2_CUSTODY_UPGRADE_REQUIRED');
  }migrate(db,file,migrationsForStore);db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;');}catch(e){db.close();throw e;}
  const available=()=>{if(closed||busy)fail('STORE_UNAVAILABLE');};

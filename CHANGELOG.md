@@ -527,3 +527,7 @@ Owner-observed corrected two-window target restart/restore/review and independen
 ## 2026-12-11 | EV-0151 P2 assessment foundation
 
 Opt-in v8 assessment identity, initial revision, explicit status history and scoped reads; isolated SQLite port smoke passed. Integrated tests, correction/withdrawal and full custody migration pending. P1 v7 default preserved; no formal or completed milestone credit.
+
+## 2026-12-11 | EV-0152 P2 reviewed assessment changes
+
+Durable scoped correction/withdrawal previews and linked history, opt-in v9 migration preserving v8. Isolated 7/7 smoke; full integration and custody pending. No milestone or formal credit.

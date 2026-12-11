@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-11: EV-0151 P2-M01 assessment foundation candidate prepared; isolated port smoke passed, integrated verification and correction/withdrawal pending. P0/P1 remain accepted. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
+Updated 2026-12-11: EV-0152 P2-M01 reviewed corrections/withdrawal candidate; isolated 7/7 smoke passed, full integration and custody pending. P0/P1 remain accepted. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
 
 ## Product development dashboard (primary)
 
@@ -24,7 +24,7 @@ Packages formally closed: 2/11 (18.2%). Original delivery checks earned: 6/33 (1
 
 ## Active P2 milestone evidence
 
-P2-M01: [EV-0151](evidence/2026-12-11-EV-0151-p2-assessment-foundation.md), opt-in assessment identity/revision/status foundation, isolated port smoke passed; integrated tests, reviewed correction/withdrawal and recovery scope pending. 0/5 complete/verified; no formal credit.
+P2-M01: [EV-0151](evidence/2026-12-11-EV-0151-p2-assessment-foundation.md), [EV-0152](evidence/2026-12-11-EV-0152-p2-reviewed-assessment-changes.md): opt-in v9 identity/revision/status plus reviewed correction/withdrawal; isolated 7/7 passed, integrated verification and recovery pending. 0/5 complete/verified; no formal credit.
 
 ## Completed P1 milestone evidence
 
@@ -51,10 +51,10 @@ Prior EV-0149: 5/5; current EV-0150: 5/5 (0 pp). Formal P1 2/3 to 3/3 (+33.3 pp)
 | A6 | In progress; bounded P0 and P1 accepted; P2 portable active |
 | A7 | Not started; separate authorization |
 
-| Metric | Prior EV-0150 | Current EV-0151 |
+| Metric | Prior EV-0151 | Current EV-0152 |
 | --- | ---: | ---: |
 | Accepted planning milestones | 5/8 (62.5%) | 5/8 (62.5%) |
-| P-series packages started | 2/11 (18.2%) | 3/11 (27.3%) |
+| P-series packages started | 3/11 (27.3%) | 3/11 (27.3%) |
 | P0 full delivery checks | 3/3 | 3/3 |
 | P1 formal delivery checks | 3/3 | 3/3 |
 | Full delivery checks | 6/33 | 6/33 |
@@ -109,6 +109,6 @@ Do not sum repeated suites or count source existence as runtime or acceptance. H
 
 ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. ADR-027 exact synthetic installer execution/removal completed and consumed; no irreversible stack selection, other installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 bounded closure achieved; ADR-028/029/030 WSL grants consumed EV-0124. ADR-031 authorizes only bounded P1 synthetic Windows follow-up; portable prerequisite EV-0131 and reported environment preflight EV-0133 satisfied. Exact graph/features/unpacked checks, native custody/recovery tests and FX-06 journey passed at bounded scope; ADR-031 purpose fulfilled. Broader TG05 retained. R0 additional expenditure.
 
-Next: complete P2-M01 reviewed correction/withdrawal, validate integrated command and migration scope; then M02 typed dates/targets. No owner-local or native action now.
+Next: integrated P2-M01 command/migration verification, custody and archive contract reconciliation; then M02 full typed dates/targets. No owner-local or native action now.
 
 Historical failures and superseded instructions remain in the [evidence register](evidence/README.md), [changelog](../CHANGELOG.md) and [pre-audit scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/308303a0bb613c6ea98afe2bcf8d702baa2a2618/docs/PROJECT_STATUS_CURRENT.md). EV-0133 local checkout reported clean at observation, not current independent custody or sync evidence; unpublished work remains unverified. Retired Claude alternative excluded. No historical evidence deleted.
