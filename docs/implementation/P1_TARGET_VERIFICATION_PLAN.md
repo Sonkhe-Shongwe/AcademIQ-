@@ -13,4 +13,4 @@ Authority: ADR-031, bounded P1 synthetic native development and target verificat
 
 ## Disposition
 
-EV-0130 authorized this bounded target path; EV-0131 satisfies its portable prerequisite. No target implementation, build or execution yet. P1-C01/C02 accepted; C03 portable pass only. Exact existing rights/toolchain preflight remains before build. P1 5/5 milestones, 2/3 formal, 5/33 overall; 1/11 packages closed. Full TG05 and wider product obligations remain open. No acceptance from approval.
+EV-0130 authorized this bounded target path; EV-0131 satisfies its portable prerequisite. EV-0132 prepares distinct native schema source and exact five DDL templates; no integrated target build or execution yet. P1-C01/C02 accepted; C03 portable pass only. Run pinned [read-only preflight](../../research/probes/p1_native/preflight.py) before build; see [adapter design](../../src/native/p1_target/README.md). P1 5/5 milestones, 2/3 formal, 5/33 overall; 1/11 packages closed. Full TG05 and wider product obligations remain open. No acceptance from approval.

@@ -447,3 +447,7 @@ Explicit v6 complete backup and offline migration route prepared; 10 new and 85 
 ## 2026-12-11 | EV-0131 portable migration custody verified
 
 Complete owner-uploaded 95/95 result (10 new, 85 affected regressions), 22 exact pins, exit 0. Bounded portable migration custody gap resolved. ADR-031 target preflight next; no new source or formal credit. P1 2/3, overall 5/33, R0.
+
+## 2026-12-11 | EV-0132 native schema and Windows preflight
+
+Five exact academic DDL templates (16 tables, 12 indexes) and isolated native v7 schema module authored; three tests unexecuted. Read-only existing Windows cache/toolchain preflight prepared, no build/install. P0 unchanged, formal P1 2/3 and overall 5/33. R0.
