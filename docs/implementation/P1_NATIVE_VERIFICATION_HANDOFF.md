@@ -1,5 +1,7 @@
 # P1 native target | consolidated owner handoff
 
+**EV-0148 current action:** Run pinned `research/probes/p1_native/finish_restart.py` from a new handoff-0148 directory. Two windows only: archive and close; reopen, restore and review, close. Keyboard navigation/actions, X for window close permitted; one truthful owner confirmation. No rebuild. Prior instructions superseded.
+
 **EV-0147 current action:** Diagnostic confirms extra successful actions advanced reminder generation from expected 4 to 8. Reuse the exact verified existing executable and 36/36 tests. Run only pinned `research/probes/p1_native/finish_keyboard.py` from verified EV-0147 containing commit in a fresh `.academiq-local/p1-native/handoff-0147/` directory, Administrator PowerShell primary clone, no running application. Three windows: archive only (cancel first), restore only, review only. Close after each. Confirm keyboard/focus/cancel truthfully. Preserve prior fixture/logs; no rebuild. [Evidence](../evidence/2026-12-11-EV-0147-p1-guided-keyboard-continuation.md). Earlier commands historical.
 
 **EV-0146 current action:** Attempt 002 passed 252/252 selected dependencies, 36/36 native tests and desktop build, then stopped at Window 1 DESKTOP_REMINDER. Do not repeat compilation or tests. Run only pinned `research/probes/p1_native/diagnose_desktop_stop.py` in Administrator PowerShell and reconcile readback before further desktop actions. [Evidence](../evidence/2026-12-11-EV-0146-p1-native-tests-pass-desktop-stop.md). Earlier commands historical.

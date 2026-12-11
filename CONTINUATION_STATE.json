@@ -1453,6 +1453,16 @@
       "path": "docs/evidence/2026-12-11-EV-0147-p1-guided-keyboard-continuation.md",
       "purpose": "EV-0147 guided keyboard continuation and diagnostic reconciliation; owner run pending",
       "status": "implemented"
+    },
+    {
+      "path": "research/probes/p1_native/finish_restart.py",
+      "purpose": "EV-0148 simplified restart verification; owner execution pending",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0148-p1-simplified-restart.md",
+      "purpose": "EV-0148 simplified restart verification; owner execution pending",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1461,10 +1471,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0147 owner diagnostic verified prior attempt 002 build/test hashes, 252/20/11266 graph/unpacked, 36/36 native tests; original desktop actions advanced reminder generation 3 to 8 with correct archive/restore/review observations and integrity/FK true. Extra actions explain gen4 assertion failure; no actual restart/focus/cancel proof yet. Guided three-window continuation prepared with existing executable. P1 5/5, formal 2/3, overall 5/33.",
+    "evidenceSummary": "EV-0148 owner screenshot guided stop EXTRA_OR_WRONG_ACTION; log START/STATUS gen3, archive gen4, restore gen4, review gen5, valid M1/history and close. Prior 36/36 native tests/build verified. Two-window restart proof pending; no formal credit.",
     "unexecutedChecks": [
-      "P1-C03/FX-06 and applicable TG05 pending. EV-0147 diagnostic reconciled extra successful actions; reuse exact existing binary, complete guided archive/cancel/close, restart/restore/close, restart/review/close with owner keyboard/focus confirmations and independent custody/readback. No build/test replay absent material change; independent adjudication remains.",
-      "EV-0147 connector-equivalent structural validation only; owner diagnostic screenshot supplies verified local hashes/state, guided runner not executed, native validator not run. No independent local inspection or ordinary-user proof.",
+      "P1-C03/FX-06 and applicable TG05 pending: EV-0148 two-window archive/restart/restore/review, keyboard navigation/focus confirmation and independent custody readback; no rebuild/test replay.",
+      "EV-0148 connector-equivalent structural validation only; owner log screenshot, no independent local inspection or new target execution. Ordinary-user and keyboard-only window close unverified.",
       "Remaining 28 original delivery checks; P0 three accepted EV-0110 and P1 two accepted EV-0129.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1531,7 +1541,7 @@
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
       "summary": "P1-M01 through M05 bounded portable verified, including owner-reported WSL browser journey 24/24 and HTTP 42/42. UI synthetic-only loopback; no authentication against other local processes or production use. Scoped revisions and synthetic candidates read-only, 20-row pages, period form maximum 99 active choices, narrow task/reminder lifecycle and archive limits 200 tasks/rules retained. Browser focus measured on skip link, narrow viewport checked on one page, not full accessibility audit. Bounded academic DB+blob backup and sealed restore verified EV-0126; bounded trusted writable activation, desired reminder generation fencing and v6-v7 SQLite migration interruption verified EV-0128; bounded offline v6 pre-migration DB+blob proof verified EV-0131; browser activation wiring, FX-06 Windows target follow-up, native integration, P2/P4/P5 behavior remain. P0 native v2 unchanged.",
-      "mitigation": "EV-0131 portable 95/95 and EV-0133 preflight retained. EV-0146 native 36/36 and build pass; EV-0147 owner diagnostic confirms valid extra actions, gen8. Guided exact executable keyboard/restart proof pending. No native notification delivery, P0/portable unchanged; P2 held."
+      "mitigation": "Prior portable 95/95 and native 36/36/build pass retained. EV-0148 guided lifecycle valid; two-window restart and keyboard/focus proof pending; no native delivery or ordinary-user proof."
     }
   ],
   "blockers": [
@@ -1549,7 +1559,7 @@
     },
     {
       "id": "AQ-P1-TARGET-AUTH",
-      "summary": "EV-0147 owner diagnostic verified build/test hashes and correct repeated lifecycle actions; gen8 explains gen4 readback stop. Remaining controlled keyboard/restart/cancel/focus and custody evidence then C03 adjudication. No build/test replay.",
+      "summary": "EV-0148 guided archive/restore/review valid within one process; remaining actual archived restart, keyboard/focus and custody evidence and C03 adjudication.",
       "severity": "high",
       "blockingTarget": "P1-C03 and P1 closure/P2 progression"
     }
@@ -1577,7 +1587,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "be0eb6b3db6a6590fb690de4800d3204b3e4897f",
+      "remoteHeadSha": "78b873a635368602ffef82e91826a48b0db3a212",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1586,7 +1596,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0147 owner diagnostic reconciles Window 1 extra successful archive/restore/review actions advancing generation 4 to 8. Reuse exact verified attempt 002 executable and 36/36 tests. Request only pinned research/probes/p1_native/finish_keyboard.py from verified EV-0147 containing commit in fresh handoff-0147 directory, Administrator PowerShell primary clone, no running application. Three explicit windows in new fx06-002 fixture: cancel then archive only/close, reopen restore only/close, reopen review only/close; owner keyboard/focus/cancel confirmation, exact action and independent DB/custody readback each. Preserve attempt 002 and all prior artifacts; no build/test replay, acquisition/install, production, deployment/release/A7/P2. Reconcile receipt before adjudication. P1 5/5, formal 2/3, overall 5/33.",
+  "nextAuthorizedAction": "EV-0148 reconcile guided stop: all three actions valid in same process, gen5. Request pinned research/probes/p1_native/finish_restart.py in fresh handoff-0148 directory, Administrator PowerShell primary clone; reuse verified executable, preserve prior fixtures/logs, fresh fx06-003. Two windows: archive and X close, reopen restore and review then X close. Keyboard navigation/actions and visible focus owner confirmation; X close permitted without keyboard-only close claim. Exact state transitions and custody readback. No rebuild, test replay, dependency acquisition, install, production, deployment/release/A7/P2. Reconcile receipt before C03 adjudication.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2151,6 +2161,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0147-p1-guided-keyboard-continuation.md",
       "role": "EV-0147 owner diagnostic verified repeated valid lifecycle actions; guided restart pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0148-p1-simplified-restart.md",
+      "role": "EV-0148 guided stop reconciled; remaining two-window restart proof"
     }
   ],
   "existingGovernance": {
@@ -2183,6 +2197,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "576e6f33c99f94a1b1380629770a6ddea488f616cbb5c745dd6b62e6008c2065"
+    "canonicalSha256": "9c0b4ccab4984ed2298c41948c19aa77f79ca2f3d1c654bd41933ecff6f32d5b"
   }
 }

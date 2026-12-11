@@ -511,3 +511,7 @@ Owner-observed exact Windows alias and 252 dependency checks, 36/36 native tests
 ## 2026-12-11 | EV-0147 guided keyboard continuation
 
 Owner diagnostic verified prior build/test hashes, extra valid desktop actions and generation 8. Three explicit windows using exact existing executable and fresh fixture prepared. No new acceptance or rebuild.
+
+## 2026-12-11 | EV-0148 simplified FX-06 restart
+
+Guided attempt valid archive/restore/review in one process. Two-window restart test prepared; preserve prior evidence and reuse native build/tests. No acceptance credit.

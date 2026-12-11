@@ -31,7 +31,7 @@
 
 - ADR-031 / EV-0130: bounded P1 synthetic Windows native development and verification for original FX-06 and applicable TG05 after successful portable migration custody proof and rights/toolchain preflight. Existing rights-cleared R0 dependencies only; preserve P0, no new installs/settings, production, irreversible platform commitment, deployment/release/A7, or P2 before closure. No automatic target/acceptance credit. [Target plan](implementation/P1_TARGET_VERIFICATION_PLAN.md).
 
-## Current disposition (EV-0147)
+## Current disposition (EV-0148)
 
 P0 accepted and ADR-027 consumed. ADR-028/029/030 setup/recovery grants consumed EV-0124; no replay. P1 5/5 bounded portable milestones, C01/C02 accepted EV-0129, C03/FX-06 Windows target pending. ADR-031 portable prerequisite EV-0131 and reported existing-environment preflight EV-0133 satisfied. Native schema/lifecycle/guarded store, fixed registered/pending custody, sealed backup/staging, writable activation and desktop candidate prepared EV-0132/0134/0136/0137/0138/0139, uncompiled; EV-0140/0141 consolidated runner prepared; execute only applicable deterministic staging/build and target evidence before adjudication. No new installer/dependency acquisition, irreversible commitment, production, deployment/release, A7 or P2 before closure. Live state owns execution, scorecard owns earned counts. Historical restrictions are superseded only by the exact later grants.
 
@@ -52,3 +52,6 @@ EV-0146: owner-observed native tests 36/36 and desktop build pass; Window 1 read
 
 
 EV-0147: extra actions explain Window 1 stop; guided remaining keyboard verification only, no rebuild. Holds unchanged.
+
+
+EV-0148: two-window remaining FX-06 journey, same original acceptance requirements; holds unchanged.
