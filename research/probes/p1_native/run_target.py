@@ -219,7 +219,9 @@ def verify_unpacked(archive, source, slug):
             need(rel not in expected and rel != ".cargo-ok", "ARCHIVE_DUPLICATE")
             expected[rel] = hashlib.file_digest(tar.extractfile(m), "sha256").hexdigest()
     actual = {}
-    for d, dirs, files in os.walk(source, followlinks=False):
+    def walk_error(e):
+        raise e
+    for d, dirs, files in os.walk(source, followlinks=False, onerror=walk_error):
         for n in dirs + files:
             plain(Path(d) / n)
         for n in files:
@@ -228,7 +230,29 @@ def verify_unpacked(archive, source, slug):
             if rel == ".cargo-ok":
                 continue  # Cargo-owned extraction marker only; not source.
             actual[rel] = digest(p)
-    need(actual == expected, "UNPACKED_SOURCE_MISMATCH: " + slug)
+    if actual != expected:
+        # EV-0145: the pinned archive has two case-only README names.
+        # Accept a Windows alias only when both names expose the exact same
+        # reviewed bytes, and the entire remaining inventory is exact.
+        a, b = "README.md", "Readme.md"
+        need(sys.platform == "win32" and slug == "static_vcruntime-3.0.0" and
+             digest(archive) == "ff7589a1859b09232522bb9edf076ca7fcf14ded96685d3fa629db73023ffbb7" and
+             len(expected) == 12 and len(actual) == 11 and
+             set(expected)-set(actual) == {a} and b in actual and
+             not (set(actual)-set(expected)) and
+             all(expected[k] == v for k,v in actual.items()),
+             "UNPACKED_SOURCE_MISMATCH: " + slug)
+        plain(source/a)
+        plain(source/b)
+        proof = {"package":slug,"missingSpelling":a,"enumeratedSpelling":b,
+                 "archiveReadmeUpperSha256":expected[a],"archiveReadmeMixedSha256":expected[b],
+                 "actualSha256":digest(source/a),"sameFile":os.path.samefile(source/a,source/b)}
+        print("P1_README_ALIAS_PROOF",json.dumps(proof,sort_keys=True),flush=True)
+        need(proof["sameFile"] and expected[a] == expected[b] == proof["actualSha256"] == digest(source/b),
+             "README_ALIAS_BYTES_OR_IDENTITY_DIFFER")
+        # All 12 archive members have verified accessible bytes; physical
+        # Windows inventory has 11 files. Record both denominators.
+        REPORT.setdefault("windowsReadmeAliases",[]).append(proof)
     return len(expected)
 
 def validate_graphs(root, probe, env):
@@ -388,6 +412,7 @@ def keyboard_journey(root, env, exe):
 
 def main(attempt):
     global LOGDIR
+    need(attempt == 2, "EV0145_ATTEMPT_002_ONLY")
     need(sys.platform == "win32" and ctypes.windll.shell32.IsUserAnAdmin(), "ELEVATED_WINDOWS_REQUIRED")
     need(sys.maxsize > 2**32 and 1 <= attempt <= 999, "X64_PYTHON_AND_ATTEMPT")
     repo = Path.cwd().absolute()
@@ -399,6 +424,17 @@ def main(attempt):
     probe = repo / ".academiq-local/p0-native"
     plain(probe)
     phase("staging")
+    # Reconcile prior stopped wrappers without touching their files.
+    local_p1 = repo / ".academiq-local/p1-native"
+    need(digest(local_p1/"target-001/logs/failure.json") == "6ecf6589edb3172fb7512c73237743d5fc60264a23d819d95835588655e43b4d",
+         "ATTEMPT001_FAILURE_RECEIPT_CHANGED")
+    for name in ("handoff-0143","handoff-0144"):
+        p = local_p1/name
+        plain(p)
+        need(not (p/"recovery-receipt.json").exists() and not (p/"preservation-intent.json").exists(),
+             "PRIOR_RECOVERY_MUTATION_RECONCILE")
+        raw = (p/"run_target.py").read_bytes()
+        need(blob(raw) == "f4c430cb9636495da44fca2c1850d2928130fa24","PRIOR_RUNNER_CHANGED")
     checkpoint(probe)
     local = repo / ".academiq-local"
     plain(local)

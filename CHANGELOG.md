@@ -499,3 +499,7 @@ Owner diagnostic confirms only static_vcruntime-3.0.0 README.md missing. Bounded
 ## 2026-12-11 | EV-0144 README destination conflict
 
 EV-0143 recovery stopped before write. Classify destination, preserve only ordinary empty directory without replacement, verify exact archive member and unchanged target runner. No runtime or acceptance credit.
+
+## 2026-12-11 | EV-0145 Windows README alias correction
+
+Reconcile second recovery stop, verify public upstream case-only pair, require exact archive/physical inventory and samefile/identical bytes for both spellings before compilation. No cache modification or acceptance credit.
