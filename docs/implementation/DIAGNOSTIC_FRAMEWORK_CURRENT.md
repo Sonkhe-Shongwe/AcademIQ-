@@ -23,48 +23,16 @@ Structured per-suite start record before launch; independent stdout/stderr, elap
 
 Diagnostic levels: environment, execution, application invariant, root cause and recovery. Record observed facts separately from hypotheses; classify based on evidence and record next action, not guessed root cause. Known hazards: child masks for intentional permission fixtures, closed SQLite immutable readback only if exclusive closed DB and no WAL/SHM/journal (verify hashes before/after), exact package path/inventory checks, independent test count verification, complete receipt capture from before launch. Never weaken application protections to satisfy a test.
 
-## Current EV-0167 disposition
+## Operational disposition (EV-0179)
 
-Immediate operational support objective fulfilled: actual owner-observed gated batch COMPLETE, 37 targeted local self-tests, 269 new product checks and 92 retained, 361/361 total at pinned revision. Original evidence remains private; no replay. Resume P2-M01 under ADR-024. D06 cloud held; generalized new-revision impact selection/runner, host deadline and process/capture limits remain backlog; no additional diagnostic feature work required as prerequisite. No formal product acceptance awarded. Earlier dispositions below historical.
+The EV-0156 temporary feature hold is fulfilled by [EV-0167](../evidence/2026-12-11-EV-0167-p2-regression-complete.md): 37 targeted local self-tests, 269 new product checks, 92 retained owner-attested checks, 361/361 at the pinned revision. The preflight, status and gated run are consumed. Their exact instructions and dispositions remain at [pre-audit policy](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/250fe3be2603d664fd05d82165037a85a93ba2c3/docs/implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md) and linked historical handoffs; do not replay them.
 
-### EV-0166 disposition
+[EV-0171](../evidence/2026-12-11-EV-0171-assessment-recovery-pass.md) verified recovery 123/123 at its source. [EV-0177](../evidence/2026-12-11-EV-0177-p2-m01-bounded-closure.md) reconciled HTTP 64/64 and browser 40/40 at the workspace source. Separating independent HTTP checks and reusing short private browser paths with selected session variables succeeded. The original browser closure cause was not isolated. Preserve the failures and original receipts. Results are owner-observed, not independent raw-log access; no product credit for framework work.
 
-Actual owner-observed status READY_FOR_OWNER_REVIEW, seven tool pins, 92 retained, 269 remaining, zero launches. Status and preflight consumed. New gated [run bridge](../../tools/diagnostics/run_bridge.py), 9/9 unit tests, 46/46 targeted combined; [run handoff](ADVF_RUN_HANDOFF.md) sole next owner action. Actual 37 self-tests and fresh binding must pass before remaining product execution. No automatic replay or feature hold removal. Prior disposition retained below.
+## Reusable support and outstanding limits
 
-### EV-0165 disposition
-
-REST bootstrap stopped before status launch; same bridge and status-0164 identity retained. [Corrected Git transport handoff](ADVF_STATUS_HANDOFF.md) is sole admitted owner action if no existing attempt. No REST retry, product tests or preflight replay. Actual Windows/WSL remains unverified.
-
-### EV-0164 disposition
-
-Full execute() synthetic companion 6/6 and [status-only bridge](../../tools/diagnostics/status_bridge.py) 9/9 unit tests. Actual Windows/WSL staging and receipt equality pending; [status handoff](ADVF_STATUS_HANDOFF.md) is sole admitted owner action. No product-run command. Targeted self-tests and bounded run dispatch required before actual remaining tests. Prior disposition retained below.
-
-### EV-0163 disposition
-
-Fixed [P2 batch library](../../tools/diagnostics/p2_batch.py) candidate uses real parser and bounded receipts; 10/10 synthetic Node integration checks after private intermediate directory correction (EV-0163). Exact snapshot, sequential receipts, fixed argv, private per-suite environment and conservative budget verified at isolated scope. Complete execute() admission, lock and import binding, host staging, real owner receipt and actual WSL not verified. No product CLI or execution authority yet; next complete and verify full integration. Prior disposition retained below.
-
-### EV-0162 disposition
-
-Bounded Linux capture and exclusive suite receipt libraries 19/19 new synthetic tests (EV-0162). Per-stream caps, same-group settlement and receipt reuse tested on non-root Linux only; actual WSL, escaped descendants, hard host deadline, complete source/tool/runtime binding, fixed batch runner and real core parser integration remain unverified. No product execution CLI yet. Prior EV-0161 disposition below retained for history.
-
-### EV-0161 disposition
-
-Owner confirmation resolves provenance at bounded owner-attested scope (EV-0161); 92 retained historical checks, 269 remaining. Machine chain absent. Admission planner (8/8 isolated synthetic tests) supplies plan only; full adapter still pending, including source/tool pin enforcement, live read-only receipt binding, environment, fixture/process/output custody and resume/report. No replay or product credit. Historical EV-0159 plan below retained.
-
-## Bounded work plan
-
-| ID | Deliverable | Status at EV-0159 |
-| --- | --- | --- |
-| D01 | Consolidated fail-fast/local/cloud policy and live routing | Adopted; documented |
-| D02 | Local preflight / source / permission / DB safety primitives | Pinned Windows/WSL preflight bridge candidate, synthetic tests passed; owner preflight pending |
-| D03 | Execution, error capture, structured receipts and shareable draft | Host/WSL preflight and exclusive receipts candidate tested; general execution CLI pending |
-| D04 | Recovery and change-aware selection | Receipt reuse, conservative registry, scheduling budget and legacy importer tested synthetically; real provenance and full environment binding pending |
-| D05 | Framework self-tests | 39/39 combined rerun EV-0159 (14.425s non-root Linux); Windows mocked, actual owner preflight pending |
-| D06 | Cloud integration | Held; separate approval, no activation |
-| D07 | Operational validation | Pending P2 legacy receipt reconciliation and remaining 14 suites; no replay of proven work |
-
-[Core](../../tools/diagnostics/core.py) and [self-tests](../../tools/diagnostics/test_core.py) use existing Python standard library only. Core remains a library; [POSIX controller](../../tools/diagnostics/local.py) adds doctor/plan/preflight CLI and batch API; [registry](../../tools/diagnostics/p2_registry.json) pins 18 suites and 37 source/test blobs. [Bridge](../../tools/diagnostics/bridge.py) provides narrow preflight entry point, tested synthetically, not yet owner-verified. Product execution CLI remains unavailable. The intended stable local entry point will expose doctor, preflight, quick/test, diagnose, resume, status/report and audit as incrementally supported commands; do not advertise commands that are not implemented. Per-suite timeout and launch admission (timeout plus five-second IO reserve) exist; no hard whole-host deadline. Known preflight failures receive exclusive receipts after safe directory creation. Conservative selection and legacy importer tested synthetically. Host capture after safe attempt creation implemented; early bootstrap failures remain console-only. Host/WSL deadline admission implemented without hard cross-platform termination guarantee; timeout means unknown process custody. Streaming log bounds, full environment binding, real legacy provenance and status/report/resume remain pending. Core requires trusted adapter to provide reviewed command, binding, exclusive fixture custody and stable private root. Test harness creates disposable synthetic folders; for future owner-local use adapter must set TMPDIR within approved private QA root. Do not run old EV-0155 handoff again.
-
-## Current P2 interruption
-
-EV-0153/0154 evidence supports 92 successful checks (29 direct, prior 63 inferred from sequential gates until actual logs reconciled); 269 planned checks not executed. EV-0155 owner screenshot shows SECOND_LOG_CHAIN before any further suite. Source inspection establishes EV-0154 printed P2_PRIOR_LOG_VERIFIED before opening its file, while EV-0155 requires it inside that file. Preserve all earlier raw logs and staging; do not fabricate the missing marker or alter old logs. Legacy import must independently validate original reports, sequence, source pins and provenance, record missing chain as a limitation and obtain owner observation if needed. Existing runner retired as live action. EV-0157 importer/controller synthetic checks passed; missing hash returns OWNER_PROVENANCE_REQUIRED. EV-0158 bridge self-tests passed (12/12). EV-0159 audit reran all 39 distinct framework tests together successfully; the historical owner operation was the [canonical preflight handoff](ADVF_PREFLIGHT_HANDOFF.md), not a new attempt. Reconcile sanitized result and provenance before remaining suites. No P2 feature work or new acceptance credit until reconciled. Do not replay prior attempts.
+- D01 policy adopted; D02 preflight, D03 bounded capture/receipts, D04 conservative binding/recovery, D05 self-tests and D07 immediate operational objective support the completed narrow runs. Do not infer a general runner or full environment/impact-selection guarantee. D06 cloud integration remains held.
+- [Core](../../tools/diagnostics/core.py), [local controller](../../tools/diagnostics/local.py), [bounded capture](../../tools/diagnostics/bounded.py), [suite receipts](../../tools/diagnostics/suite_receipt.py), [fixed registry](../../tools/diagnostics/p2_registry.json) and [batch library](../../tools/diagnostics/p2_batch.py) are existing primitives, not a mandate to rerun their historical suites. General new-revision selection, escaped-session containment, hard host deadlines and complete capture limits remain backlog.
+- Preserve the missing historical console/file marker limitation and original logs; EV-0161 owner confirmation resolved provenance only within its bounded scope. Do not fabricate a missing chain.
+- Future checks use the existing permitted primary-clone/private WSL custody, short temp/profile/cache/config paths, scoped environment, exact pins and affected suites. Independent HTTP paths must not depend on browser availability. Do not advertise unavailable general CLI modes. No new framework work without demonstrated product need, no installation or cloud activation.
+- [Completed workspace handoff](P2_WORKSPACE_VERIFICATION_HANDOFF.md) records environment guidance. [Live state](../../CONTINUATION_STATE.json) alone admits a new action. No current owner-local command.

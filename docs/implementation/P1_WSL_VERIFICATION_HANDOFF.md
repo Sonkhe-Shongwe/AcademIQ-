@@ -6,7 +6,7 @@ ADR-028/029/030 were one-time setup/recovery grants, consumed EV-0124. This is a
 
 - Initial setup stopped at browser notices; ADR-029 recovery stopped on stale archive indexes. ADR-030 limited signed-index refresh and approved four-package installation, readiness and embedded credits capture passed per owner receipts. Browser-003 legitimate form rejection and candidate-004 label mismatch retained; candidate-005 corrected same-origin referrer policy and explicit labels. [EV-0124](../evidence/2026-12-11-EV-0124-p1-browser-verified.md): 42/42 HTTP, 24/24 actual keyboard/browser, exit 0.
 - [EV-0126](../evidence/2026-12-11-EV-0126-p1-academic-recovery-verified.md): 63/63. [EV-0128](../evidence/2026-12-11-EV-0128-p1-writable-activation-verified.md): 27/27. [EV-0131](../evidence/2026-12-11-EV-0131-p1-migration-custody-verified.md): 95/95 including 85 affected regressions, 22 pins, exit 0.
-- C01/C02 accepted EV-0129; P1-C03 Windows target pending. Portable Linux WSL does not prove Windows native acceptance.
+- C01/C02 accepted EV-0129; P1-C03 subsequently accepted at bounded elevated Windows synthetic scope EV-0150. The portable Linux WSL result itself does not prove Windows native acceptance.
 
 ## Environment and custody
 

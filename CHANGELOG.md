@@ -635,3 +635,7 @@ Browser 40/40 and retained HTTP 64/64; workspace 104/104 owner-observed. Fixed M
 ## 2026-12-11 | EV-0178 typed official deadline candidate
 
 Typed deadline validation, DST unresolved states and reviewed local-time/zone entry on unchanged v9 schema. Seventeen isolated assertions passed, six new HTTP tests authored. Personal targets and target runtime verification pending; no formal acceptance change.
+
+## 2026-12-11 | EV-0179 repository documentation audit
+
+Consolidate active documentation, retire consumed command bodies to exact historical references, reconcile scorecard/risk/policy with EV-0178, verify structural references and unchanged acceptance. No product changes or physical deletion.

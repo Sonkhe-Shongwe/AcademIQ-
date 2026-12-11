@@ -29,7 +29,7 @@ The A-series governs lifecycle authority; P-series is the adopted 33-check deliv
 | P9 | Integration, performance, security and recovery | Applicable AC-01 through AC-12 |
 | P10 | Packaging, installation and release readiness | AC-06/07/08/10; TG08 |
 
-P0 bounded delivery accepted EV-0110 (9/9, 3/3); P1 bounded delivery accepted EV-0150 (5/5, 3/3). P2 portable M01 candidate under ADR-024; temporarily held for ADVF diagnostic reconciliation. P3-P10 not started. Current status and next action belong to the scorecard and live state; the fixed milestone catalogue is not a second task queue. Owner adopted A5 [blueprint](implementation/A5_IMPLEMENTATION_BLUEPRINT.md) and [delivery matrix](implementation/A5_DELIVERY_MATRIX.json) with 33 check identities under ADR-024 phased portable A6 grant. Exact empirical thresholds, conditional check disposition and applicable gate prerequisites remain outstanding. ADR-025 permits isolated native feasibility and ADR-026 permits phased native P0 implementation and synthetic integration; no A7 authority. P10 may span A7; release is separate. Map shared checks without double counting product credit. Optional AI and Explorer do not enlarge the 12-family denominator without explicit owner decision.
+P0 bounded delivery accepted EV-0110 (9/9, 3/3); P1 bounded delivery accepted EV-0150 (5/5, 3/3). P2 portable M01 verified at bounded scope EV-0177; M02 active under ADR-024. The EV-0156 diagnostic hold was fulfilled EV-0167. P3-P10 remain subject to the fixed sequence. Current status and next action belong to the scorecard and live state; the fixed milestone catalogue is not a second task queue. Owner adopted A5 [blueprint](implementation/A5_IMPLEMENTATION_BLUEPRINT.md) and [delivery matrix](implementation/A5_DELIVERY_MATRIX.json) with 33 check identities under ADR-024 phased portable A6 grant. Exact empirical thresholds, conditional check disposition and applicable gate prerequisites remain outstanding. ADR-025 permits isolated native feasibility and ADR-026 permits phased native P0 implementation and synthetic integration; no A7 authority. P10 may span A7; release is separate. Map shared checks without double counting product credit. Optional AI and Explorer do not enlarge the 12-family denominator without explicit owner decision.
 
 ## Reporting discipline
 
@@ -69,7 +69,7 @@ Dependencies: P0. Applicable gates: TG05. AC: AC-01, AC-05, AC-07. Formal closur
 
 ### P2: Tasks, assessments and overview (5 milestones)
 
-Dependencies: P1. Applicable gates: TG05. AC: AC-07, AC-09. Formal closure: P2-C01, P2-C02, P2-C03; see original fixture specifications. Status: M01 foundation candidate started EV-0151, 0/5 complete/verified and 0/3 formal; fixed reporting baseline, not new execution authority.
+Dependencies: P1. Applicable gates: TG05. AC: AC-07, AC-09. Formal closure: P2-C01, P2-C02, P2-C03; see original fixture specifications. Current milestone and earned counts: see [scorecard](PROJECT_STATUS_CURRENT.md). This fixed catalogue does not grant execution authority.
 
 | Milestone | Deliverable | Existing check / fixture trace | Completion evidence required |
 | --- | --- | --- | --- |

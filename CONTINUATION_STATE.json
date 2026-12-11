@@ -1710,6 +1710,11 @@
       "path": "docs/evidence/2026-12-11-EV-0178-typed-official-deadline-candidate.md",
       "purpose": "EV-0178 typed official deadline product increment and isolated time tests",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0179-repository-documentation-audit.md",
+      "purpose": "EV-0179 repository-wide documentation inventory and active-record cleanup evidence",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1718,7 +1723,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0178 17/17 isolated typed-time assertions passed in connector V8, six new HTTP cases authored (28 total pending); six CJS syntax parses. Original migration bytes unchanged. M01 104/104 and recovery 123/123 retained only at respective prior pins. M02 official date source candidate; independent target/migration/integration pending. P2 1/5, 0/3, overall 6/33.",
+    "evidenceSummary": "EV-0179 documentation only; EV-0178 17/17 isolated V8 assertions, six new HTTP cases (28 total pending), six syntax parses; original migrations unchanged at EV-0178. EV-0177 104/104 workspace and EV-0171 123/123 recovery retained at respective pins. M02 personal targets and exact runtime proof pending. P2 1/5, 0/3, overall 6/33. Connector-equivalent audit structural validation only.",
     "unexecutedChecks": [
       "EV-0178 M02 exact Node typed_time 17 checks, changed assessment core/HTTP/browser and relevant affected regression proof pending; independent personal targets, versioned custody-compatible migration and full FX-07/P2-C01 remain open. M01 historical verified scope preserved.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
@@ -1848,7 +1853,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "a71491b8c43dd1ee3473710e318fc0db0fad975e",
+      "remoteHeadSha": "250fe3be2603d664fd05d82165037a85a93ba2c3",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1857,7 +1862,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0178 first P2-M02 product increment: official typed deadline validation and manual registration/review editor authored on unchanged v9 schema, 17/17 isolated assertions with exact typed_time logic in connector V8 and minimal assert/CommandError stand-ins (not Node target execution); six new HTTP cases appended (28 total, unexecuted on changed source). Next implement adopted independent personal_target relation and SetPersonalTarget with append-only migration, version/receipt/domain history, clearable UNKNOWN, separate UI and status/official revision invariants. Review existing v9 backup/restore/upgrade/activation version-specific policies before any schema change; preserve historical v7-v9 profiles and direct custody-bearing upgrade refusal. Consolidate exact affected product verification after coherent increment using existing short-path browser layout and bounded tools, no new diagnostic framework or blanket replay. FX-07 full journey remains open, future assessment-linked reminder reconciliation not waived. P2 1/5 implemented and verified, formal 0/3, overall 6/33. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0179 documentation audit complete; latest product increment EV-0178. Continue P2-M02 independent personal_target relation and SetPersonalTarget: append-only migration, version/receipt/domain history, clearable UNKNOWN, separate UI, official revision/status independence. Review v9 backup/restore/upgrade/activation version policies before schema change; preserve v7-v9 profiles and direct custody-bearing upgrade refusal. EV-0178 typed official deadline source authored, 17/17 isolated V8 assertions, six added HTTP cases (28 total pending on changed source); exact Node and affected core/HTTP/browser proof pending. Consolidate affected verification after coherent increment using existing short-path browser layout and bounded tools; independent HTTP, no new framework or blanket replay. EV-0171 recovery 123/123 and EV-0177 workspace 104/104 retained at respective prior pins. Full FX-07/P2-C01, future assessment-linked reminder reconciliation remain open. P2 1/5 implemented/verified, 0/3 formal, overall 6/33. No owner-local command pending. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2546,6 +2551,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0178-typed-official-deadline-candidate.md",
       "role": "EV-0178 official time validation and UI; targets and target-runtime verification next"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0179-repository-documentation-audit.md",
+      "role": "EV-0179 documentation audit, consumed handoff cleanup and unchanged product routing"
     }
   ],
   "existingGovernance": {
@@ -2578,6 +2587,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "e02a2e0bb1e5d07b4e96d57dcdbbd8a425a925e6fbfd64d726e4da1c5e0c9402"
+    "canonicalSha256": "cb4fa3f10f9cc9d14a9cb675559e182317f8c853703f19ea01745a7a86d827f1"
   }
 }
