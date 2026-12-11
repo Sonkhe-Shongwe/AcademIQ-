@@ -1670,6 +1670,11 @@
       "path": "docs/evidence/2026-12-11-EV-0171-assessment-recovery-pass.md",
       "purpose": "EV-0171 owner-observed assessment recovery verification and lifecycle inventory reconciliation",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0172-assessment-workspace-candidate.md",
+      "purpose": "EV-0172 opt-in v9 assessment workspace candidate and isolated presentation evidence",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1678,9 +1683,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0171 owner-observed recovery COMPLETE: 1 smoke, 8/8 suites, 123/123 (28 new, 95 affected) at EV-0169 exact source, zero failed/remaining; 28 pins independently match current tree. Sum suite elapsed 10720ms; excludes overhead. Prior 361/361 EV-0167 remains historical; no additive counting of repeated 95. Lifecycle contract inventory reconciled, renderer pending. P2 0/5, 0/3, overall 6/33.",
+    "evidenceSummary": "EV-0172 opt-in v9 assessment workspace source candidate; exact assessment_ui.cjs evaluated with mocked read ports/preview operation names: 9/9 isolated assertions passed; four CJS syntax checks passed; 22 actual HTTP integration cases authored, unexecuted. EV-0171 123/123 recovery at EV-0169 exact source retained, core unchanged. Browser and full app proof pending. P2 0/5, 0/3, overall 6/33.",
     "unexecutedChecks": [
-      "EV-0171 targeted recovery verification complete at exact source, owner-observed. P2-M01 assessment renderer/application boundary, lifecycle/reminder impact reconciliation and targeted HTTP/browser proof pending; M02 typed dates/targets and other milestones remain open. No replay.",
+      "EV-0172 22 new assessment workspace HTTP integration cases, applicable P1 HTTP/browser regression and assessment browser keyboard journey pending; review C04.3 future reminder dependency and editor scope before M01 closure. EV-0171 recovery pass retained at its pinned revision; no replay.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1755,8 +1760,8 @@
     {
       "id": "AQ-P2-M01-CANDIDATE",
       "severity": "high",
-      "summary": "EV-0171 owner-observed 123/123 recovery pass (28 new, 95 affected), exact source pins verified; prior 361 historical. Adopted assessment command inventory reconciled; separate archive/reactivate not specified. Renderer/application integration and remaining lifecycle/reminder impact proof open, alongside M02.",
-      "mitigation": "Proceed with bounded opt-in v9 portable workspace integration; preserve default v7, reviewed withdrawal distinction and unknown fields. Verify affected HTTP/browser/core scope before M01 closure. No live data/native expansion or replay."
+      "summary": "EV-0171 recovery 123/123 owner-observed; EV-0172 opt-in v9 assessment workspace source authored, 9 isolated presentation assertions passed, 22 HTTP cases unexecuted. Manual unknown/date-only editor does not edit evidence-linked or unsupported precise facts; preview confirmation session-bound (durable review remains, new review after restart). Assessment-linked tasks/reminders not supported by current v7/v9 work schema; browser and lifecycle proof pending.",
+      "mitigation": "Verify exact affected HTTP/browser and relevant lifecycle scope using existing tools; preserve default v7, evidence provenance and reviewed withdrawal. No M02 expansion, native use or replay; distinguish future assessment-target reminder reconciliation from existing task-only behavior."
     },
     {
       "id": "AQ-ADVF-LOCAL",
@@ -1802,7 +1807,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "de5b02471169b882d3ca4cee848b59d2b0582c29",
+      "remoteHeadSha": "a7502a491bbd08f9437d2be03cc88baae9f1c905",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1811,7 +1816,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0171 owner-observed recovery-0170-001 COMPLETE, 1/1 smoke, 8/8 suites, 123/123 checks (28 new, 95 affected), zero failures/remaining; 28 source pins match exact EV-0169 revision 6b6135f55421bb03984d4a4fde8cfecf06f697fe and current tree. Recovery verification consumed, no replay. Lifecycle inventory reconciled against C04.1-C04.3, P2-M01 roadmap and adopted A5 assessment commands: register, reviewed correction, explicit submission/completion/reopen, reviewed withdrawal; SetPersonalTarget belongs M02. No separate assessment archive/reactivate command adopted; preserve archived field and parent lifecycle, do not conflate withdrawal with archive or invent commands. Next implement bounded opt-in v9 assessment renderer/application boundary integration in existing portable workspace (module assessment register, honest unknown/optional values, reviewed correction/withdrawal and explicit status controls/history, scoped permissions/version checks and accessible interactions); keep default v7 path and original P1 behavior, use synthetic fixtures only. Reconcile remaining lifecycle/reminder impact with adopted requirements, verify targeted HTTP/browser and relevant core checks before M01 closure. No M02 target/time expansion until applicable routing. P2 0/5, 0/3, overall 6/33. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0172 opt-in v9 assessment workspace candidate authored: module register/detail, optional weight/unknown/date-only facts, explicit submission/completion/reopen, separate trusted correction/withdrawal preview and signed confirmation, paginated revision/status history; default v7 workspace retained in source. Exact presentation module 9/9 isolated synthetic read-port assertions, four CJS files syntax parsed, 22 real HTTP integration checks authored/unexecuted (container GitHub DNS unavailable). Next review exact candidate, add bounded browser keyboard/user journey coverage, consolidate new 22 HTTP checks, directly affected existing P1 HTTP/browser and relevant core/lifecycle proof with exact pins and existing bounded tooling; no replay of unchanged recovery or diagnostic operations. Review preview session expiry and manual-only editor limitation; existing task/reminder schema prohibits assessment-linked targets (do not falsely cancel unrelated tasks or claim future reminder support); reconcile C04.3 at current scope and later dependency. Keep v7 default, no M02 target/time expansion, no live data, native expansion, CI, installations, paid services, private transfer, release or A7. P2 0/5, 0/3, overall 6/33.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2472,6 +2477,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0171-assessment-recovery-pass.md",
       "role": "EV-0171 123/123 targeted recovery checks; lifecycle command inventory; renderer next"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0172-assessment-workspace-candidate.md",
+      "role": "EV-0172 assessment workspace source, 9 isolated assertions, 22 HTTP cases pending"
     }
   ],
   "existingGovernance": {
@@ -2504,6 +2513,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "c56ba4a853a64d4e469074e96906786d3e41500261bd36fd6c43665e41c89926"
+    "canonicalSha256": "d3a5469c5b73bd383ab62995a273abe96add765c9aba78faa8de14024db6139e"
   }
 }

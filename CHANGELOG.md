@@ -607,3 +607,7 @@ Exact 28 source pins, existing bounded tools, eight suites/123 affected checks, 
 ## 2026-12-11 | EV-0171 assessment recovery verification
 
 Owner-observed 123/123 targeted recovery checks, zero remaining, one smoke and 28 source pins. Retire consumed handoff; assessment lifecycle command inventory reconciled, opt-in renderer next. No formal acceptance change.
+
+## 2026-12-11 | EV-0172 opt-in assessment workspace candidate
+
+Module assessment register, manual facts, explicit status, scoped trusted review and confirmation, and history in opt-in v9 workspace. Four syntax checks, nine isolated presentation assertions; 22 HTTP integration cases pending. No formal acceptance change.

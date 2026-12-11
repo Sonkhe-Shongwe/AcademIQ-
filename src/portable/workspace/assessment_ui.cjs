@@ -1,0 +1,88 @@
+"use strict";
+// P2-M01 synthetic portable presentation. All writes go through trusted commands.
+const {previewOperations}=require('../core/assessment_records.cjs');
+const mutations=['RegisterAssessment','RecordSubmission','ReopenAssessment','ConfirmOfficialCorrection','ConfirmWithdrawal'];
+const isAssessment=op=>mutations.includes(op)||previewOperations.includes(op);
+function scope(tx,w,m,id){
+ const a=tx.academic,r=a.module(m);
+ if(!r)throw Error('NOT_FOUND');
+ if(id!==undefined){const item=a.assessmentCurrent(id);if(item.module_id!==m)throw Error('NOT_FOUND');}
+ return Object.fromEntries([w,m,r.programme_id,...a.memberships(m).map(x=>x.period_id),...(id===undefined?[]:[id])].map(k=>[k,tx.getVersion(k)]));
+}
+function parseDetails(one){
+ const weight=one('weightBp'),date=one('officialDate');
+ if(weight!==''&&(!/^\d{1,5}$/.test(weight)||Number(weight)>10000))throw Error('INVALID_FORM');
+ return {title:one('assessmentTitle'),kind:one('assessmentKind'),weightBp:weight===''?null:Number(weight),officialTime:date===''?{kind:'UNKNOWN',original:null}:{kind:'DATE_ONLY',date,original:null},submissionDetails:one('submissionDetails')||null,origin:'MANUAL',evidenceId:null};
+}
+function command(action,c,one,checked,tx,w){
+ const a=tx.academic,m=c.moduleId,id=c.assessmentId;
+ if(!isAssessment(action)||!a.assessmentCurrent||!a.moduleActivity(m).active)throw Error('INVALID_FORM');
+ const expected=scope(tx,w,m,id);
+ if(action==='RegisterAssessment')return {payload:{moduleId:m,details:parseDetails(one)},expected};
+ if(id===undefined)throw Error('INVALID_FORM');
+ if(action==='RecordSubmission')return {payload:{assessmentId:id,state:c.state,recordedAtUtcMs:Date.now()},expected};
+ if(action==='ReopenAssessment'){
+  if(!checked('confirmed'))throw Error('INVALID_FORM');
+  return {payload:{assessmentId:id,rationale:one('rationale'),confirmed:true},expected};
+ }
+ if(action==='PreviewOfficialCorrection'||action==='PreviewWithdrawal'){
+  const payload={assessmentId:id,rationale:one('rationale')};
+  if(action==='PreviewOfficialCorrection')payload.details=parseDetails(one);
+  return {payload,expected,preview:true};
+ }
+ if(!checked('confirmed'))throw Error('INVALID_FORM');
+ const row=a.assessmentReview(c.previewId),impact=row?JSON.parse(row.impact_json):null;
+ if(!row||row.module_id!==m||impact.assessmentId!==id||impact.operation!==(action==='ConfirmWithdrawal'?'PreviewWithdrawal':'PreviewOfficialCorrection'))throw Error('INVALID_FORM');
+ // Use versions from the original trusted preview, never regenerate a newer approval.
+ return {payload:{previewId:c.previewId,previewDigest:c.previewDigest,confirmed:true},expected:c.expectedVersions};
+}
+function renderAssessments(a,q,ui,m,active){
+ const {esc,link,input,form}=ui;
+ const base=link('module',m.id),url=id=>base+'&assessment='+encodeURIComponent(id);
+ const section=(title,body)=>'<section><h2>'+esc(title)+'</h2>'+body+'</section>';
+ const text=s=>esc(s??'Unknown');
+ const dateLabel=t=>t.kind==='DATE_ONLY'?t.date+' (date only)':t.kind==='UNKNOWN'?'Unknown':t.kind==='INSTANT'?t.sourceDate+' '+t.sourceLocalTime+' '+t.zoneOrOffset:'Unresolved date/time';
+ const weight=n=>n===null?'Unknown':(n/100).toFixed(2).replace(/\.?0+$/,'')+'%';
+ const ul=rows=>rows.length?'<ul>'+rows.map(r=>'<li>'+r+'</li>').join('')+'</ul>':'<p class="muted">No records.</p>';
+ const details=(r=null)=>input('assessmentTitle','Assessment title',r?.title??'','text',true)+input('assessmentKind','Assessment type (assignment, exam, project, practical or other)',r?.kind??'','text',true)+input('weightBp','Weight in basis points (1500 = 15%; blank = unknown)',r?.weight_bp??'','number')+input('officialDate','Official date (date only; blank = unknown)',r?JSON.parse(r.official_time_json).date??'':'','date')+input('submissionDetails','Submission details (optional)',r?.submission_details??'')+'<small>Manual entry; personal target and planned work are separate and are not editable here.</small>';
+ const description=r=>'<dl><dt>Assessment type</dt><dd>'+text(r.kind)+'</dd><dt>Official due</dt><dd>'+esc(dateLabel(JSON.parse(r.official_time_json)))+'</dd><dt>Weight</dt><dd>'+esc(weight(r.weight_bp))+'</dd><dt>Submission details</dt><dd>'+text(r.submission_details)+'</dd><dt>Origin</dt><dd>'+esc(r.origin)+(r.evidence_id?' · '+esc(r.evidence_id):'')+'</dd></dl>';
+ const confirmation='<label><input type="checkbox" name="confirmed" value="yes" required> Confirm this action</label>';
+ const rationale=input('rationale','Reason (optional)');
+ const cursor=q.get('assessmentAfter')??'',list=a.assessmentsForModule(m.id,cursor,21),shown=list.slice(0,20);
+ let body=section('Assessments',ul(shown.map(x=>'<a href="'+esc(url(x.id))+'">'+esc(x.revision.title)+'</a> · '+esc(x.status.state)+' · '+esc(dateLabel(JSON.parse(x.revision.official_time_json)))+' · '+esc(weight(x.revision.weight_bp))))+(cursor?'<a href="'+esc(base)+'">First assessment page</a> ':'')+(list.length>20?'<a href="'+esc(base+'&assessmentAfter='+encodeURIComponent(shown.at(-1).id))+'">Next assessment page</a>':'')+(active?form('RegisterAssessment',{moduleId:m.id},details(),'Register assessment'):'<p>Assessment history is read-only while the module is inactive.</p>'));
+ if(!q.has('assessment'))return body;
+ const x=a.assessmentCurrent(q.get('assessment'));
+ if(x.module_id!==m.id)throw Error('NOT_FOUND');
+ const c={moduleId:m.id,assessmentId:x.id},state=x.status.state,editable=active&&!x.archived&&state!=='WITHDRAWN';
+ body+=section('Assessment: '+x.revision.title,description(x.revision)+'<p>Submission status: <strong>'+esc(state)+'</strong></p><p>Personal target: Not available in this milestone.</p>');
+ if(editable){
+  let actions='';
+  if(state==='PENDING')actions+=form('RecordSubmission',{...c,state:'SUBMITTED'},'','Record submission');
+  if(state==='PENDING'||state==='SUBMITTED')actions+=form('RecordSubmission',{...c,state:'COMPLETED'},'','Record completion');
+  if(state==='SUBMITTED'||state==='COMPLETED')actions+=form('ReopenAssessment',c,rationale+confirmation,'Reopen assessment');
+  // Never overwrite evidence-backed/unsupported precision via a manual-only editor.
+  const prior=JSON.parse(x.revision.official_time_json);
+  if(x.revision.origin==='MANUAL'&&['UNKNOWN','DATE_ONLY'].includes(prior.kind)&&prior.original===null)actions+=form('PreviewOfficialCorrection',c,details(x.revision)+rationale,'Review official correction');
+  else actions+='<p>Evidence-linked or higher-precision official facts are read-only in this bounded editor.</p>';
+  actions+=form('PreviewWithdrawal',c,rationale,'Review withdrawal');
+  body+=section('Manage assessment',actions);
+ }
+ function history(kind,key,seq,format){
+  const raw=q.get(key)??'0';if(!/^\d+$/.test(raw))throw Error('INVALID_FORM');const after=Number(raw),rr=a.assessmentHistory(x.id,kind,after,21),items=rr.slice(0,20);
+  return ul(items.map(format))+(after?'<a href="'+esc(url(x.id))+'">First history page</a> ':'')+(rr.length>20?'<a href="'+esc(url(x.id)+'&'+key+'='+items.at(-1)[seq])+'">Next '+esc(kind)+' history page</a>':'');
+ }
+ const review=id=>{if(!id)return '';const r=a.assessmentReview(id);if(!r)return '';const i=JSON.parse(r.impact_json);return ' · Review: '+esc(i.rationale||'No reason supplied');};
+ body+=section('Official revision history',history('revision','assessmentRevisions','revision_no',r=>'Revision '+r.revision_no+' · '+esc(r.title)+description(r)+review(r.change_id)));
+ body+=section('Submission status history',history('status','assessmentEvents','seq',r=>esc(r.state)+' · '+esc(new Date(r.recorded_at_ms).toISOString())+review(r.change_id)));
+ return body;
+}
+function renderReview(result,c,ui){
+ const {esc,link,form}=ui,i=result.impact,r=i.before.revision,old=JSON.parse(r.official_time_json),withdraw=i.operation==='PreviewWithdrawal';
+ const date=t=>t.kind==='DATE_ONLY'?t.date+' (date only)':t.kind==='UNKNOWN'?'Unknown':'Existing typed date/time';
+ const weight=n=>n===null?'Unknown':String(n/100)+'%';
+ const line=(label,b,a)=>'<dt>'+esc(label)+'</dt><dd>Before: '+esc(b??'Unknown')+' · After: '+esc(a??'Unknown')+'</dd>';
+ const d=i.details;
+ const changes=withdraw?line('Submission status',i.before.status.state,'WITHDRAWN'):line('Title',r.title,d.title)+line('Type',r.kind,d.kind)+line('Weight',weight(r.weight_bp),weight(d.weightBp))+line('Official due',date(old),date(d.officialTime))+line('Submission details',r.submission_details,d.submissionDetails)+line('Origin',r.origin,d.origin);
+ return '<h1>'+ (withdraw?'Review withdrawal':'Review official correction')+'</h1><p role="status">Preview only. No assessment facts or status have changed.</p><dl>'+changes+'</dl><p>Reason: '+esc(i.rationale||'No reason supplied')+'</p>'+(withdraw?'<p>History remains. Assessment-linked reminder delivery is not available in this milestone.</p>':'')+form(withdraw?'ConfirmWithdrawal':'ConfirmOfficialCorrection',{...c,previewId:result.previewId,previewDigest:result.previewDigest,expectedVersions:result.expectedVersions},'<label><input type="checkbox" name="confirmed" value="yes" required> Confirm reviewed change</label>',withdraw?'Confirm withdrawal':'Confirm official correction')+'<p><a href="'+esc(link('module',c.moduleId)+'&assessment='+encodeURIComponent(c.assessmentId))+'">Return without applying</a></p><small>Review confirmation is tied to this session and the exact preview versions. After a restart, create a fresh review.</small>';
+}
+module.exports={isAssessment,command,renderAssessments,renderReview};
