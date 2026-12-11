@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-11: EV-0169 v7/v8 copy upgrade and v9 activation source candidate; 28 new and 95 directly affected recovery checks pending. Prior 361/361 pinned evidence retained; no acceptance change.
+Updated 2026-12-11: EV-0170 fixed 123-check recovery handoff prepared; 28 new and 95 affected checks await owner-local execution. Prior 361/361 pinned evidence retained; formal acceptance unchanged.
 
 ## Product development dashboard (primary)
 
@@ -113,6 +113,6 @@ Do not sum repeated suites or count source existence as runtime or acceptance. H
 
 ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. ADR-027 exact synthetic installer execution/removal completed and consumed; no irreversible stack selection, other installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 bounded closure achieved; ADR-028/029/030 WSL grants consumed EV-0124. ADR-031 authorizes only bounded P1 synthetic Windows follow-up; portable prerequisite EV-0131 and reported environment preflight EV-0133 satisfied. Exact graph/features/unpacked checks, native custody/recovery tests and FX-06 journey passed at bounded scope; ADR-031 purpose fulfilled. Broader TG05 retained. R0 additional expenditure.
 
-Next: [EV-0169](evidence/2026-12-11-EV-0169-assessment-upgrade-activation.md) consolidate 123 affected checks at exact new pins with existing bounded tooling, then lifecycle and renderer reconciliation.
+Next: [EV-0170 recovery verification handoff](implementation/P2_RECOVERY_VERIFICATION_HANDOFF.md) once, then reconcile actual results and lifecycle/renderer work.
 
 Historical failures and superseded instructions remain in the [evidence register](evidence/README.md), [changelog](../CHANGELOG.md) and [pre-audit scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/308303a0bb613c6ea98afe2bcf8d702baa2a2618/docs/PROJECT_STATUS_CURRENT.md). EV-0133 local checkout reported clean at observation, not current independent custody or sync evidence; unpublished work remains unverified. Retired Claude alternative excluded. No historical evidence deleted.

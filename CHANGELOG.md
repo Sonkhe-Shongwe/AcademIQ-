@@ -599,3 +599,7 @@ Explicit v9 backup/validation and sealed restore staging, preserving P0/P1 profi
 ## 2026-12-11 | EV-0169 assessment upgrade and activation candidate
 
 Protected v7/v8 copy upgrade and explicit v9 writable activation, pending preview invalidation, profile isolation and prior custody preservation. 16 new cases authored; 123 affected checks pending. No product acceptance change.
+
+## 2026-12-11 | EV-0170 fixed recovery verification handoff
+
+Exact 28 source pins, existing bounded tools, eight suites/123 affected checks, one local synthetic smoke. Owner dispatch pending; no product change or acceptance credit.
