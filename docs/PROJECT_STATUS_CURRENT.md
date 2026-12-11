@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-11: EV-0180 independent personal target port candidate. P2 1/5 implemented and verified, 0/3 formal; no acceptance change.
+Updated 2026-12-11: EV-0181 v10 sealed recovery candidate. P2 1/5 implemented and verified, 0/3 formal; no acceptance change.
 
 ## Product development dashboard (primary)
 
@@ -27,7 +27,7 @@ Packages formally closed: 2/11 (18.2%). Original delivery checks earned: 6/33 (1
 | Milestone | Status | Decisive evidence / remaining work |
 | --- | --- | --- |
 | P2-M01 | Verified, bounded portable | [EV-0177](evidence/2026-12-11-EV-0177-p2-m01-bounded-closure.md): workspace 104/104 (22 assessment HTTP, 42 P1 HTTP, 16 assessment browser, 24 P1 browser); [EV-0171](evidence/2026-12-11-EV-0171-assessment-recovery-pass.md): recovery 123/123 at exact EV-0169 revision. Reviewed assessment facts/status/history and unknowns verified in tested scope. |
-| P2-M02 | In development | [EV-0178](evidence/2026-12-11-EV-0178-typed-official-deadline-candidate.md): typed official deadline candidate, 17/17 isolated V8 assertions, six added HTTP cases (28 total unexecuted on changed source). [EV-0180](evidence/2026-12-11-EV-0180-personal-target-port-candidate.md): separate target relation/port candidate; 12/12 isolated real SQLite probe with synthetic adapters. Active v10 admission, custody compatibility, dispatcher/UI, exact target runtime and full FX-07 remain open. |
+| P2-M02 | In development | [EV-0178](evidence/2026-12-11-EV-0178-typed-official-deadline-candidate.md): typed official deadline candidate, 17/17 isolated V8 assertions, six added HTTP cases (28 total unexecuted on changed source). [EV-0180](evidence/2026-12-11-EV-0180-personal-target-port-candidate.md): separate target relation/port candidate; 12/12 isolated real SQLite probe with synthetic adapters. [EV-0181](evidence/2026-12-11-EV-0181-personal-target-recovery-candidate.md): explicit v10 store/backup/staged upgrade/restore source; six new cases unexecuted. Writable activation, dispatcher/UI, exact affected runtime and full FX-07 remain open. |
 | P2-M03–M05 | Not started | Fixed roadmap objectives; no expansion or credit. |
 
 Prior EV-0167 regression 361/361 (92 retained owner-attested, 269 new owner-observed) applies to its own pinned source. EV-0171 and EV-0177 counts apply at their respective pins; changed EV-0178 source requires affected verification. Do not sum overlapping suites. Future assessment-linked reminder reconciliation, broader evidence-linked editing, session-bound review limitation and native/product acceptance remain open. P2-C01/FX-07 not earned.
@@ -80,6 +80,6 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: P2-M02 admit v10 through explicit compatible recovery profiles, integrate target command and UI, then targeted exact runtime proof. [Live state](../CONTINUATION_STATE.json) owns the action. No current owner-local command. Owner-local checkout, unpublished work, raw evidence and sync not independently verified; retired Claude alternative excluded.
+Next: P2-M02 v10 writable activation, integrate target command and UI, then targeted exact runtime proof. [Live state](../CONTINUATION_STATE.json) owns the action. No current owner-local command. Owner-local checkout, unpublished work, raw evidence and sync not independently verified; retired Claude alternative excluded.
 
-EV-0179 changed documentation only; EV-0180 adds an isolated, inactive source candidate. No requirement, authority or acceptance change. Historical evidence preserved.
+EV-0179 changed documentation only; EV-0180 added an isolated target candidate; EV-0181 adds v10 sealed recovery source. No requirement, authority or acceptance change. Historical evidence preserved.

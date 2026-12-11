@@ -1730,6 +1730,16 @@
       "path": "docs/evidence/2026-12-11-EV-0180-personal-target-port-candidate.md",
       "purpose": "EV-0180 exact isolated evidence and integration boundary",
       "status": "implemented"
+    },
+    {
+      "path": "tests/portable/personal_target_upgrade.test.cjs",
+      "purpose": "EV-0181 v10 sealed upgrade tests, unexecuted",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0181-personal-target-recovery-candidate.md",
+      "purpose": "EV-0181 sealed recovery source candidate and evidence",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1738,9 +1748,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0180 12/12 isolated Node SQLite target port probe (synthetic adapters); actual repository test and v10 admission/integration pending. EV-0178 17/17 isolated V8 assertions, 28 HTTP cases pending on changed source. EV-0177 104/104 workspace and EV-0171 123/123 recovery retained at respective pins. P2 1/5, 0/3; overall 6/33. No new earned credit.",
+    "evidenceSummary": "EV-0181 five exact CJS syntax parses; six authored upgrade cases unexecuted. EV-0180 12/12 isolated Node SQLite probe with synthetic adapters; EV-0178 17/17 isolated V8 assertions. EV-0177 104/104 workspace and EV-0171 123/123 recovery retained at respective pins. P2 1/5, 0/3; overall 6/33. No new earned credit.",
     "unexecutedChecks": [
-      "EV-0178 typed_time exact Node 17 checks and affected core/HTTP/browser (28 assessment HTTP cases); EV-0180 actual dependency target port test, v10 migration/custody, dispatcher/receipt/UI and full FX-07/P2-C01 pending. M01 historical scope preserved.",
+      "EV-0178 typed_time exact Node and affected HTTP/browser; EV-0180 actual dependency port test; EV-0181 six v10 upgrade cases, writable activation, dispatcher/receipt/UI, affected recovery regressions and full FX-07/P2-C01 pending. M01 historical scope preserved.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1827,8 +1837,8 @@
     {
       "id": "AQ-P2-M02-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0178 typed official deadlines authored, 17 isolated V8 assertions passed; target execution pending. EV-0180 separate personal_target relation/port candidate, 12 isolated real SQLite checks with synthetic adapters; inactive v10, actual command/receipt/recovery/UI and repository test not executed.",
-      "mitigation": "Integrate explicit compatible v10 profiles, keep v7-v9 exact, wire dispatcher and independent UI, then verify affected actual runtime. No native expansion, unsupported time inference or scope waiver."
+      "summary": "EV-0181 explicit v10 sealed recovery source candidate, six unexecuted new cases; EV-0178 typed official deadline and EV-0180 separate target port isolated evidence only. Writable activation, dispatcher and renderer outstanding.",
+      "mitigation": "Integrate v10 writable activation/command/UI, then verify affected runtime and FX-07; preserve prior profiles and boundaries."
     }
   ],
   "blockers": [
@@ -1868,7 +1878,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "7f4b4ffa3a96a40196b91b6e96fd5afd559dc54a",
+      "remoteHeadSha": "8423ccdf6679a11696ea82974468cc9ebfa33c00",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1877,7 +1887,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0180 isolated personal target relation/port candidate with 12/12 real Node SQLite probe using synthetic adapters; repository test uses actual dependencies and is unexecuted. Continue P2-M02: explicit v10 append-only admission preserving exact v7-v9 migrations, backup/staging/upgrade/activation profiles, direct custody-bearing upgrade refusal and review invalidation; integrate SetPersonalTarget command with existing dispatcher/domain event/receipt and separate UI. Candidate inactive until recovery compatibility. Then affected exact Node/core/HTTP/browser proof including EV-0178 official typed time, using existing successful short-path environment; no blanket replay. EV-0171 123/123 and EV-0177 104/104 retained at prior pins. FX-07/P2-C01 and future assessment-linked reminder reconciliation open. P2 1/5 implemented/verified, 0/3 formal, overall 6/33. No owner-local command pending. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0181 explicit v10 store, sealed v9-copy upgrade, backup and restore staging candidate; six new runtime cases unexecuted, five exact CJS syntax parses only. Continue P2-M02 explicit v10 writable activation (separate marker/journal profile, review invalidation, epoch/custody fences), integrate SetPersonalTarget through dispatcher and independent UI. Then affected exact Node/core/recovery/HTTP/browser proof including EV-0178 typed time and EV-0180 actual dependency port test, plus EV-0181 upgrade cases; reuse existing successful short-path private WSL environment. No blanket replay. EV-0171 123/123 and EV-0177 104/104 retained at prior pins. FX-07/P2-C01 and future assessment-linked reminder reconciliation open. P2 1/5 implemented/verified, 0/3 formal, overall 6/33. No owner-local command pending. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2574,6 +2584,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0180-personal-target-port-candidate.md",
       "role": "EV-0180 12/12 isolated Node SQLite checks using synthetic adapters; v10 admission pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0181-personal-target-recovery-candidate.md",
+      "role": "EV-0181 v10 sealed recovery candidate, no runtime or milestone credit"
     }
   ],
   "existingGovernance": {
@@ -2606,6 +2620,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "d598d183ca19615127f3ca01866055296f37452b88c968b5d8dc5cd2adb5edfa"
+    "canonicalSha256": "9fb4ed311ae7783a3474ce899ff372e56884c6123b79023705e525ad8c45cab3"
   }
 }
