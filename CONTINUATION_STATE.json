@@ -1795,6 +1795,21 @@
       "path": "docs/evidence/2026-12-11-EV-0186-p2-m02-bounded-closure.md",
       "purpose": "EV-0186 owner-observed 369/369 and bounded M02/FX-07 closure",
       "status": "verified"
+    },
+    {
+      "path": "src/portable/core/task_management.cjs",
+      "purpose": "EV-0187 inactive v11 migration and task accounting plans",
+      "status": "implemented"
+    },
+    {
+      "path": "tests/portable/task_management.test.cjs",
+      "purpose": "EV-0187 exact task management candidate test, complete runtime pending",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0187-task-split-storage-candidate.md",
+      "purpose": "EV-0187 isolated SQL and policy evidence, no milestone credit",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1803,9 +1818,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0186 owner-observed b185 50/50 browser, EV-0185 319/319 core/recovery/HTTP, 369/369 combined 20 suites; 46 exact source pins independently matched tested and current trees. P2-M02 verified bounded portable and FX-07/P2-C01 passed; P2 2/5, 1/3 formal; 7/33 overall, 2/11 packages closed.",
+    "evidenceSummary": "EV-0187 8/8 isolated Node SQLite task migration probes, 8/8 isolated policy source V8 tests; full repository test unexecuted, inactive candidate. EV-0186 369/369 exact prior pins, FX-07/P2-C01 passed. P2 2/5, 1/3; overall 7/33. No new earned credit.",
     "unexecutedChecks": [
-      "P2-M03/M04 original FX-08/P2-C02 task/subtask and dependency/history verification; P2-M05 FX-09/P2-C03 daily overview; later assessment-linked reminder reconciliation. EV-0186 369/369 consumed.",
+      "EV-0187 complete task_management.test.cjs 10 cases unexecuted; v11 recovery/admission, transaction port, scope/review, split/actual/priority/postpone/archive/restore, UI and FX-08/P2-C02; M04 dependencies/history and M05 FX-09/P2-C03 remain open. Earlier EV-0186 consumed.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 26 original delivery checks; P0 3/3, P1 3/3 and P2-C01 passed at bounded scope.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1895,6 +1910,12 @@
       "severity": "medium",
       "summary": "EV-0186 M02 and FX-07/P2-C01 verified bounded portable, 369/369 exact pins. Owner-observed terminal result, raw local receipts not independently inspected; date/time input uses browser fill after keyboard focus.",
       "mitigation": "Preserve evidence and opt-in profiles; broader keyboard input/accessibility, ordinary-user, production and later integration obligations remain. No replay."
+    },
+    {
+      "id": "AQ-P2-M03-CANDIDATE",
+      "severity": "medium",
+      "summary": "Inactive v11 task storage/accounting candidate; isolated SQL/policy tests only. Same-module hierarchy/cycle guards, transactional split, multi-ID receipt and review, archive/restore/reminder suppression and UI not integrated; objective relation future P7.",
+      "mitigation": "Admit explicit v11 sealed recovery profile preserving v7-v10, integrate trusted task commands and verify actual affected runtime and FX-08 without replaying prior evidence."
     }
   ],
   "blockers": [
@@ -1934,7 +1955,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "cb73bc12d7bd22f91a6b08599fc49429d8296489",
+      "remoteHeadSha": "a05b09167a9484c24703af3e7f69b54d6078e791",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1943,7 +1964,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0186 b185 owner-observed COMPLETE 50/50 browser; EV-0185 319/319 retained, 369/369 combined across 20 suites, exact 46 pins unchanged at EV-0183 source. M02 verified bounded portable, FX-07/P2-C01 passed. P2 2/5 implemented/verified, 1/3 formal, overall 7/33, 2/11 packages closed. Next P2-M03 task/subtask management under ADR-024: inspect existing task foundation and adopted FX-08/C02 contracts, implement gaps in create/edit, valid split totals and atomic invalid split refusal, priorities, postpone, archive/restore, separate estimate/actual; preserve M04 dependency/history and v7-v10 profile/recovery behavior. Correct hardcoded assessment fixture path when affected suite next changed; no historical replay or new diagnostic expansion. No owner-local command pending. Future assessment-linked reminder reconciliation remains open. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0187 P2-M03 inactive v11 task-family rebuild and pure split/edit/postpone/effort plans; exact SQL 8/8 real Node SQLite isolated probe with synthetic parent tables; 8/8 actual policy source V8 assertions with lightweight assert adapter. Full repository 10-case test unexecuted. Next explicit custody-safe v11 admission from sealed v10 (preserve v7-v10, direct refusal, backup/staging/activation), then task transaction port and reviewed impact, multi-ID receipts, archive/restore and reminder suppression, independent tasks/child scope, workspace UI. M04 dependency/history and FX-08/C02 open; objective links future P7, no silent scope change. EV-0186 369/369 prior pins and FX-07/C01 retained. P2 2/5 implemented/verified, 1/3 formal; 7/33, 2/11 packages closed. No owner-local command pending. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2664,6 +2685,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0186-p2-m02-bounded-closure.md",
       "role": "EV-0186 M02 verified and P2-C01/FX-07 passed; 369/369 exact portable checks"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0187-task-split-storage-candidate.md",
+      "role": "EV-0187 task split/storage candidate, isolated evidence only"
     }
   ],
   "existingGovernance": {
@@ -2696,6 +2721,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "4acfe52b383ad408dad81da5e0b7bf91e97a3d828173c925e8a96f2c3877f69b"
+    "canonicalSha256": "930e29db5448c26ee07d2913cca6261826dccefb29edb17d90af6bd3bc63d533"
   }
 }

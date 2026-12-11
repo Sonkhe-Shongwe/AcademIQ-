@@ -1,0 +1,38 @@
+"use strict";
+const assert=require('node:assert/strict'),{DatabaseSync}=require('node:sqlite');
+const {personalTargetMigrations}=require('../../src/portable/core/sqlite_store.cjs');
+const {taskManagementMigration,details,splitPlan,editPlan,postponePlan,effortPlan}=require('../../src/portable/core/task_management.cjs');
+const {assertSchema}=require('../../src/portable/core/storage_guards.cjs');
+let passed=0;const test=(n,f)=>{f();passed++;console.log('PASS '+n);};
+const unknown={kind:'UNKNOWN',original:null},date={kind:'DATE_ONLY',date:'2027-02-01',original:null};
+const t={id:'T1',workspace_id:'w',module_id:'m',assessment_id:null,objective_id:null,parent_id:null,title:'Task',remaining_minutes:120,priority:'HIGH',state:'OPEN',target_json:JSON.stringify(date),splittable:1,version:1};
+const parts=[{title:'Part A',remainingMinutes:45},{title:'Part B',remainingMinutes:75}];
+const d={moduleId:'m',assessmentId:null,objectiveId:null,parentId:null,title:'Edited',remainingMinutes:110,priority:'URGENT',target:unknown,splittable:true};
+const bad=(fn,code)=>assert.throws(fn,{code});
+test('FX-08 split conserves 120, inherits scope, leaves original untouched',()=>{const p=splitPlan(t,parts);assert.deepEqual(p.parent,{state:'SPLIT',remainingMinutes:0});assert.equal(p.parts.reduce((s,x)=>s+x.remainingMinutes,0),120);assert.deepEqual(p.parts.map(x=>[x.parentId,x.priority,x.splittable,x.target]),[['T1','HIGH',false,date],['T1','HIGH',false,date]]);assert.equal(t.remaining_minutes,120);assert.equal(t.state,'OPEN');});
+test('FX-08 invalid 45/80 and zero allocation rejected before writes',()=>{bad(()=>splitPlan(t,[parts[0],{title:'B',remainingMinutes:80}]),'INVALID_INPUT');bad(()=>splitPlan(t,[{title:'A',remainingMinutes:0},{title:'B',remainingMinutes:120}]),'INVALID_INPUT');});
+test('split guards parent state, existing children, indivisible work, version ceiling',()=>{for(const x of [{state:'COMPLETED'},{state:'ARCHIVED'},{state:'SPLIT'},{splittable:0}])bad(()=>splitPlan({...t,...x},parts),'CONFLICT');bad(()=>splitPlan(t,parts,['child']),'CONFLICT');bad(()=>splitPlan({...t,version:2147483647},parts),'STALE_VERSION');});
+test('split rejects blank titles, nonintegers and excessive parts',()=>{bad(()=>splitPlan(t,[{title:' ',remainingMinutes:45},parts[1]]),'INVALID_INPUT');bad(()=>splitPlan(t,[{title:'A',remainingMinutes:45.5},parts[1]]),'INVALID_INPUT');bad(()=>splitPlan(t,Array.from({length:51},()=>({title:'A',remainingMinutes:1}))),'INVALID_INPUT');});
+test('edit changes estimate and priority, not scope or state',()=>{assert.deepEqual(editPlan(t,d),{title:'Edited',remainingMinutes:110,priority:'URGENT',target:unknown,splittable:true});assert.equal(t.remaining_minutes,120);bad(()=>editPlan(t,{...d,moduleId:'other'}),'CONFLICT');bad(()=>editPlan(t,d,['child']),'CONFLICT');});
+test('optional independent task scope, linked module requirement and deferred objectives',()=>{assert.equal(details({...d,moduleId:null}).moduleId,null);bad(()=>details({...d,moduleId:null,assessmentId:'a'}),'INVALID_INPUT');bad(()=>details({...d,objectiveId:'o'}),'PERMISSION_DENIED');});
+test('typed postpone does not change estimate or official assessment',()=>{assert.deepEqual(postponePlan(t,unknown),{target:unknown});bad(()=>postponePlan(t,{kind:'DATE_ONLY',date:'2027-02-29',original:null}),'INVALID_INPUT');bad(()=>postponePlan({...t,state:'ARCHIVED'},date),'CONFLICT');assert.equal(t.remaining_minutes,120);});
+test('FX-08 effort 20 is separate from estimate and requires positive actual',()=>{assert.deepEqual(effortPlan(t,20,1800000000000),{kind:'EFFORT',actualMinutes:20,recordedAtUtcMs:1800000000000});assert.equal(t.remaining_minutes,120);bad(()=>effortPlan(t,0,0),'INVALID_INPUT');bad(()=>effortPlan(t,20,Infinity),'INVALID_INPUT');bad(()=>effortPlan({...t,state:'SPLIT'},20,0),'CONFLICT');});
+const db=new DatabaseSync(':memory:');
+const rows=name=>db.prepare('SELECT * FROM '+name+' ORDER BY 1,2').all();
+try{
+ db.exec('PRAGMA foreign_keys=ON');
+ for(const m of personalTargetMigrations)db.exec(m);
+ const w='w',m='m';
+ db.prepare('INSERT INTO workspace(id,name,zone,version) VALUES(?,?,?,1)').run(w,'Synthetic','UTC');
+ db.prepare('INSERT INTO programme VALUES(?,?,?,?,?,0,1)').run('q',w,'Programme',null,null);
+ db.prepare('INSERT INTO academic_period VALUES(?,?,?,?,?,?,?,0,1)').run('p',w,'q','Period',null,null,null);
+ db.prepare('INSERT INTO module_instance(id,workspace_id,programme_id,code,label,credits_milli,start_date,end_date,scope_known,archived,version) VALUES(?,?,?,?,?,NULL,NULL,NULL,0,0,1)').run(m,w,'q','M','Module');
+ db.prepare("INSERT INTO task VALUES(?,?,?,NULL,NULL,NULL,?,?,?,'OPEN',?,1,1)").run('T1',w,m,'Task',120,'HIGH',JSON.stringify(date));
+ db.prepare("INSERT INTO task_event VALUES(?,1,?,'CREATE',NULL,1,'{}')").run('T1',w);
+ db.prepare("INSERT INTO reminder_rule VALUES(?,?,'TASK',NULL,?,NULL,NULL,'{}',1,1)").run('R',w,'T1');
+ db.prepare("INSERT INTO reminder_intent VALUES('O',1,?,'R','SCHEDULED',1000,1,NULL)").run(w);
+ const family=['task','task_event','reminder_rule','reminder_intent'];const before=Object.fromEntries(family.map(n=>[n,rows(n)]));
+ test('v11 task-family migration preserves every legacy row and foreign key',()=>{db.exec('BEGIN IMMEDIATE');try{db.exec(taskManagementMigration);assert.equal(db.prepare('PRAGMA foreign_key_check').all().length,0);assertSchema(db,[...personalTargetMigrations,taskManagementMigration],11);for(const n of family)assert.deepEqual(rows(n),before[n]);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}assert.equal(db.prepare("SELECT count(*) n FROM sqlite_schema WHERE name LIKE '_v11_%'").get().n,0);});
+ test('independent and child task rows, invalid parent and nullable association refusal',()=>{const insert=db.prepare("INSERT INTO task VALUES(?,?,?,?,NULL,?,? ,?,?,'OPEN',?,0,1)");const add=(k,module,assessment,parent)=>insert.run(k,w,module,assessment,parent,k,45,'NORMAL',JSON.stringify(unknown));add('T2',null,null,null);add('T3',m,null,'T1');assert.equal(db.prepare("SELECT parent_id FROM task WHERE id='T3'").get().parent_id,'T1');assert.throws(()=>add('bad',m,null,'missing'));assert.throws(()=>add('bad',null,'a',null));assert.throws(()=>add('bad',m,null,'bad'));assert.equal(db.prepare('PRAGMA foreign_key_check').all().length,0);});
+}finally{db.close();}
+console.log('P2_TASK_MANAGEMENT_PASSED '+passed);

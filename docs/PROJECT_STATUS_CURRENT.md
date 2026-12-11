@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-11: EV-0186 P2-M02 verified, FX-07/P2-C01 passed at bounded portable scope; P2 2/5 implemented and verified, 1/3 formal.
+Updated 2026-12-11: EV-0187 P2-M03 task storage/accounting candidate; EV-0186 bounded closure retained. P2 2/5 implemented and verified, 1/3 formal.
 
 ## Product development dashboard (primary)
 
@@ -10,7 +10,7 @@ P0-M09 closed at bounded delivery scope; P1-M01/M02/M03/M04/M05 verified at boun
 | --- | --- | ---: | ---: | ---: | --- |
 | P0 | Desktop foundation and database | 9/9 (100%) | 9/9 (100%) | 3/3 | Accepted; bounded elevated synthetic delivery |
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
-| P2 | Tasks, assessments and overview | 2/5 (40%) | 2/5 (40%) | 1/3 | M01/M02 verified bounded portable; M03 next |
+| P2 | Tasks, assessments and overview | 2/5 (40%) | 2/5 (40%) | 1/3 | M01/M02 verified bounded portable; M03 in progress |
 | P3 | Calendar and replanning | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
@@ -28,7 +28,7 @@ Packages formally closed: 2/11 (18.2%). Original delivery checks earned: 7/33 (2
 | --- | --- | --- |
 | P2-M01 | Verified, bounded portable | [EV-0177](evidence/2026-12-11-EV-0177-p2-m01-bounded-closure.md): workspace 104/104 (22 assessment HTTP, 42 P1 HTTP, 16 assessment browser, 24 P1 browser); [EV-0171](evidence/2026-12-11-EV-0171-assessment-recovery-pass.md): recovery 123/123 at exact EV-0169 revision. Reviewed assessment facts/status/history and unknowns verified in tested scope. |
 | P2-M02 | Verified, bounded portable | [EV-0186](evidence/2026-12-11-EV-0186-p2-m02-bounded-closure.md): 369/369 at 46 exact pins; 240 core/recovery, 79 HTTP, 50 browser; typed official dates and separate personal targets, explicit review/withdrawal, persistent history and v10 recovery. Original FX-07/P2-C01 passed. EV-0183/0184/0185 preserve preparation, inventory stop and core/HTTP recovery. |
-| P2-M03 | Next | Task/subtask management, original FX-08/P2-C02; no earned credit yet. |
+| P2-M03 | In development | [EV-0187](evidence/2026-12-11-EV-0187-task-split-storage-candidate.md): inactive v11 task-family migration and split/edit/postpone/effort plans; 8 isolated SQLite and 8 isolated policy checks passed. Full-schema suite, custody admission, mutations/receipts and UI pending; FX-08 open. |
 | P2-M04–M05 | Not started | Fixed roadmap objectives; no expansion or credit. |
 
 Prior EV-0167 regression 361/361 (92 retained owner-attested, 269 new owner-observed) applies to its own pinned source. EV-0171 and EV-0177 counts apply at their respective pins; changed EV-0178 source requires affected verification. Do not sum overlapping suites. Future assessment-linked reminder reconciliation, broader evidence-linked editing, session-bound review limitation and native/product acceptance remain open. P2-C01/FX-07 passed at bounded portable scope EV-0186; P2-C02/03 outstanding.
@@ -81,6 +81,6 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: P2-M03 task/subtask management, inspect existing foundation and implement remaining FX-08/P2-C02 gaps under ADR-024. [Live state](../CONTINUATION_STATE.json) owns the action. No owner-local command pending. Owner-local checkout, unpublished work, raw evidence and sync not independently verified; retired Claude alternative excluded.
+Next: P2-M03 explicit v11 custody-safe recovery/admission, then task transaction and UI integration under ADR-024. [Live state](../CONTINUATION_STATE.json) owns the action. No owner-local command pending. Owner-local checkout, unpublished work, raw evidence and sync not independently verified; retired Claude alternative excluded.
 
-EV-0179 changed documentation only; EV-0180 added an isolated target candidate; EV-0181 added v10 sealed recovery source; EV-0182 adds v10 writable activation, dispatcher and UI candidate; EV-0183 added targeted tests and handoff; EV-0184 recorded observed stop and bounded continuation; EV-0185 recorded 319/319 and browser handoff; EV-0186 records bounded M02/FX-07/C01 closure (no new product source, requirement or authority change). Historical evidence preserved.
+EV-0179 changed documentation only; EV-0180 added an isolated target candidate; EV-0181 added v10 sealed recovery source; EV-0182 adds v10 writable activation, dispatcher and UI candidate; EV-0183 added targeted tests and handoff; EV-0184 recorded observed stop and bounded continuation; EV-0185 recorded 319/319 and browser handoff; EV-0186 records bounded M02/FX-07/C01 closure; EV-0187 adds inactive v11 migration and task accounting plans, no earned credit. Historical evidence preserved.
