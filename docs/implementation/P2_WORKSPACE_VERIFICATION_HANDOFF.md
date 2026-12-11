@@ -1,60 +1,67 @@
-# P2 | EV-0173 assessment workspace verification handoff
+# P2 | EV-0174 read-only browser smoke diagnosis
 
-Use only while admitted by live state. Administrator PowerShell in primary clone, no concurrent AcademIQ build/test. Exact EV-0172 product source plus new pinned browser test. Existing Node/Playwright/Chrome only. No checkout, setup replay, installation, live data, upload or old batch replay. Checks completed recovery receipts, 28 source pins and existing runtime/tools, runs two smokes then four targeted suites. Run workspace-0173-001 once. If either attempt exists stop and reconcile; never overwrite or retry blindly.
+EV-0173 attempt consumed. Do not rerun. Historical original command preserved at [EV-0173 exact revision](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ec499d6785628625296eb3a27b2d9ec5427cbce6/docs/implementation/P2_WORKSPACE_VERIFICATION_HANDOFF.md). From Administrator PowerShell in primary clone, execute only the following read-only diagnostic. No browser launch or product tests, no writes or installs. Send the resulting JSON only; logs remain private. If STOP, preserve evidence and report.
 
 ```powershell
 & {
-    $bootstrap = @'
-import ctypes, hashlib, os, subprocess, sys
+    $diagnostic = @'
+import hashlib,json,os,re,sys
 from pathlib import Path
 
-repo = Path.cwd().absolute()
-folder = repo / '.academiq-local/diagnostics'
-runner = folder / 'workspace_bridge.py'
-pin = '88af0e85bca0f6ae33df9822754fb0355a0a61dd'
-commit = 'ea154e324d4f1d0620320d06f9a3f4617b2cb9a1'
+def need(ok,code):
+    if not ok: raise RuntimeError(code)
 
-def need(ok, code):
-    if not ok:
-        raise RuntimeError(code)
+def read(p,cap):
+    need(all(not q.is_symlink() for q in (p,*p.parents)) and p.is_file() and p.stat().st_size<=cap,'UNSAFE_RECEIPT')
+    with p.open('rb') as f: b=f.read(cap+1)
+    need(len(b)<=cap,'RECEIPT_LIMIT')
+    return b
 
-def git(*args, timeout=10):
-    return subprocess.run(['git', *args], cwd=repo,
-        env={**os.environ, 'GIT_TERMINAL_PROMPT':'0'},
-        capture_output=True, timeout=timeout)
-
-def blob(raw):
-    return hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+def sha(b): return hashlib.sha256(b).hexdigest()
 
 try:
-    need(ctypes.windll.shell32.IsUserAnAdmin(), 'ADMIN_REQUIRED')
-    for p in (folder, *folder.parents):
-        need(not p.is_symlink() and not getattr(p.lstat(), 'st_file_attributes', 0) & 0x400, 'REPARSE_REFUSED')
-    need(folder.is_dir(), 'DIAGNOSTICS_REQUIRED')
-    need(not os.path.lexists(folder/'workspace-0173-001'), 'EXISTING_RUN_ATTEMPT')
-    top = git('rev-parse', '--show-toplevel')
-    origin = git('config', '--get', 'remote.origin.url')
-    need(top.returncode == origin.returncode == 0 and Path(top.stdout.decode().strip()).resolve() == repo.resolve(), 'PRIMARY_REPO')
-    need(origin.stdout.decode().strip().rstrip('/').removesuffix('.git') in ('https://github.com/Sonkhe-Shongwe/AcademIQ-', 'git@github.com:Sonkhe-Shongwe/AcademIQ-', 'ssh://git@github.com/Sonkhe-Shongwe/AcademIQ-'), 'REPO_IDENTITY')
-    need(git('check-ignore', '-q', '.academiq-local/diagnostics/workspace_bridge.py').returncode == 0, 'WORKSPACE_NOT_IGNORED')
-    if not os.path.lexists(runner):
-        if git('cat-file', '-e', commit+'^{commit}').returncode or git('cat-file', '-e', pin+'^{blob}').returncode:
-            need(git('fetch', '--no-tags', '--no-recurse-submodules', 'origin', 'main', timeout=30).returncode == 0, 'GIT_FETCH_FAILED')
-        got = git('cat-file', 'blob', pin)
-        need(got.returncode == 0 and blob(got.stdout) == pin, 'BLOB_PIN_MISMATCH')
-        with runner.open('xb') as f:
-            f.write(got.stdout)
-            f.flush()
-            os.fsync(f.fileno())
-    need(not runner.is_symlink() and not getattr(runner.lstat(), 'st_file_attributes', 0) & 0x400 and runner.is_file(), 'BRIDGE_PATH')
-    need(blob(runner.read_bytes()) == pin, 'BRIDGE_PIN_MISMATCH')
-except Exception as exc:
-    print('BOOTSTRAP_STOP', str(exc) if type(exc) is RuntimeError else type(exc).__name__)
+    need(sys.platform=='linux' and os.getuid()!=0,'NONROOT_REQUIRED')
+    work=Path.home()/'.academiq-p1-verification/qa/workspace-0173-001'
+    for p in (work,work.parent,work.parent.parent):
+        need(p.is_dir() and not p.is_symlink() and p.stat().st_uid==os.getuid() and p.stat().st_mode&0o777==0o700,'PRIVATE_WORKSPACE')
+    expected={'status':'STOP','stage':'SELFTEST','code':'BROWSER_SMOKE_FAILED'}
+    need(json.loads(read(work/'result.json',65536))==expected,'ATTEMPT_MISMATCH')
+    need(not os.path.lexists(work/'attempts'),'PRODUCT_ATTEMPTS_PRESENT')
+    a=work/'selftest/browser/attempts/browser_smoke'
+    r=json.loads(read(a/'result.json',65536))
+    start=read(a/'started.json',65536)
+    out=read(a/'stdout.log',2097152)
+    err=read(a/'stderr.log',2097152)
+    need(r['startedSha256']==sha(start) and r['stdoutSha256']==sha(out) and r['stderrSha256']==sha(err),'RECEIPT_HASH_MISMATCH')
+    c=r['capture'];p=r['proof']
+    need(c['stdoutBytes']==len(out) and c['stderrBytes']==len(err),'RECEIPT_SIZE_MISMATCH')
+    need(json.loads(start)['spec']=={'id':'browser_smoke','expected':1,'marker':'BROWSER_SMOKE','mask':63,'timeout':30},'SMOKE_IDENTITY')
+    capture={'PROCESS_COMPLETE','PROCESS_FAILED','TIMEOUT','OUTPUT_LIMIT','DESCENDANT_ACTIVE','PROCESS_CUSTODY_UNKNOWN','EXECUTION_ERROR','INTERRUPTED'}
+    proof=capture|{'PASS','REPORT_INVALID','COUNT_REVIEW','TEST_FAILED'}
+    need(c['status'] in capture and p['status'] in proof and type(c['elapsedMs']) is int and (c['exitCode'] is None or type(c['exitCode']) is int),'RECEIPT_SCHEMA')
+    log=err.decode('utf-8','replace').lower()
+    patterns={
+       'IMPORT_ERROR':r'modulenotfounderror|importerror',
+       'TARGET_CLOSED':r'targetclosederror|target page, context or browser has been closed',
+       'SANDBOX':r'no usable sandbox|sandbox.*(?:failed|denied|error)|namespace.*(?:failed|denied)',
+       'SHARED_LIBRARY':r'error while loading shared libraries|missing dependencies',
+       'PERMISSION':r'permission denied|operation not permitted|permissionerror',
+       'TEMP_OR_PROFILE':r'file name too long|path too long|singletonlock|processsingleton|user data directory|failed to create.*(?:directory|file|socket)|bind.*(?:socket|address)|devtoolsactiveport',
+       'TIMEOUT':r'timeouterror|timeout.*exceeded',
+       'DRIVER_CLOSED':r'connection closed|driver.*(?:failed|closed)|broken pipe',
+       'DISPLAY':r'missing x server|\\$display|cannot open display',
+       'MEMORY':r'out of memory|cannot allocate memory|enomem',
+       'ASSERTION':r'assertionerror',
+       'EXECUTABLE':r'executable doesn.t exist|enoent|failed to launch'
+    }
+    print(json.dumps({'status':'DIAGNOSED_RECEIPT','capture':c['status'],'proof':p['status'],'exitCode':c['exitCode'],'elapsedMs':c['elapsedMs'],'passLine':b'PASS browser smoke' in out.splitlines(),'completionMarker':b'BROWSER_SMOKE 1' in out.splitlines(),'stderrBytes':len(err),'indicators':[k for k,v in patterns.items() if re.search(v,log)],'productLaunched':0,'receiptHashesMatch':True},sort_keys=True))
+except Exception as e:
+    code=str(e) if type(e) is RuntimeError and re.fullmatch('[A-Z_]+',str(e)) else 'RECEIPT_READ_FAILED'
+    print(json.dumps({'status':'STOP','code':code}))
     sys.exit(1)
-sys.exit(subprocess.call([sys.executable, '-I', '-S', '-B', str(runner), 'run'], cwd=repo))
 '@
-    $bootstrap | python -I -S -B -
+    $diagnostic | wsl.exe -d Ubuntu-24.04 -- python3 -I -S -B -
 }
 ```
 
-Expected success (not observed): COMPLETE, source ea154e324d4f1d0620320d06f9a3f4617b2cb9a1, sourcePins 28, selfTests 2, launched 4, passed 104, remainingChecks 0 and ordered PASS rows (22, 42, 16, 24). BUDGET_CHECKPOINT, COUNT_REVIEW_REQUIRED, SUITE_STOP or STOP require review. Send full allowlisted JSON or screenshot only; never raw logs. Host 420s scheduling, WSL up to 320s, batch scheduling 240s, individual suites 60/90s. No hard cross-platform deadline or escaped browser descendant containment guarantee. If timeout or process custody uncertain, do not rerun; preserve evidence and report. No automatic milestone acceptance. See [EV-0173](../evidence/2026-12-11-EV-0173-assessment-workspace-verification-handoff.md).
+Expected diagnostic status DIAGNOSED_RECEIPT, not a product PASS. Capture and proof may differ; indicator matches are clues only. [EV-0174](../evidence/2026-12-11-EV-0174-browser-smoke-stop.md).

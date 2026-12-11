@@ -615,3 +615,7 @@ Module assessment register, manual facts, explicit status, scoped trusted review
 ## 2026-12-11 | EV-0173 assessment workspace verification handoff
 
 Sixteen new browser assertions, 104 fixed product checks and two smoke checks prepared using existing bounded receipt tools and browser installation. Actual owner-local verification pending; no product source or acceptance change.
+
+## 2026-12-11 | EV-0174 browser smoke stop
+
+Owner-observed SELFTEST stop; no product checks launched. Retire failed attempt and route read-only receipt diagnosis; no product or acceptance change.
