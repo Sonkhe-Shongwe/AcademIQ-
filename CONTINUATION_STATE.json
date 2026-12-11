@@ -1630,6 +1630,16 @@
       "path": "docs/evidence/2026-12-11-EV-0165-status-bootstrap-transport.md",
       "purpose": "EV-0165 bootstrap transport failure and bounded correction evidence",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0166-status-pass-and-run-handoff.md",
+      "purpose": "EV-0166 owner-observed status pass and bounded run dispatch verification",
+      "status": "verified"
+    },
+    {
+      "path": "docs/implementation/ADVF_RUN_HANDOFF.md",
+      "purpose": "Exact gated run-0166-001 owner-local handoff",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1638,10 +1648,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0165 owner screenshot reports REST rate limit before bridge creation/launch; no new status/product result. Local synthetic Git fetch/cat-file exact bridge pin and no checkout verified, not a new framework test. EV-0164 91 distinct tests retained, 92 historical owner-attested, 269 outstanding. P2 0/5, 0/3, overall 6/33.",
+    "evidenceSummary": "EV-0166 owner-observed status READY_FOR_OWNER_REVIEW, retained 92, remaining 269, launched 0, 7 pins; corrected Git transport and actual Windows/WSL status binding reported passed. Combined non-root Linux targeted run 46/46 in 10.701s (37 existing + 9 new), 100 distinct tests across separate runs. New run bridge host/WSL path not independently executed. No actual product execution. P2 0/5, 0/3, overall 6/33.",
     "unexecutedChecks": [
-      "EV-0165 corrected Git-transport bootstrap for same status-0164 operation; owner status still pending. Verify no existing attempt; no preflight replay, product tests or acceptance.",
-      "91 distinct framework tests across separate runs. Full execute() uses exact five dependency modules and synthetic registry/log/source fixtures; status bridge unit tests do not exercise actual host/WSL dispatch. No hard host deadline or escaped-session containment. Connector-equivalent structural validation only.",
+      "EV-0166 exact owner-local run-0166-001 pending; targeted 37 owner-local self-tests and real batch rebind before any of 269 product checks; reconcile actual result, no status/preflight replay.",
+      "100 distinct framework tests across separate runs; 46/46 targeted combined EV-0166. New run bridge unit-level validation verified; actual dispatch and product batch pending. Host/self-test output cap after buffering; no hard cross-platform process custody guarantee. Connector-equivalent state validation only.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1721,8 +1731,8 @@
     {
       "id": "AQ-ADVF-LOCAL",
       "severity": "high",
-      "summary": "EV-0165 REST bootstrap blocked by rate limit before status launch; Git transport alternative verified only in synthetic local repo. EV-0164 actual Windows/WSL staging, strict imports and real receipt equality remain pending; 91 distinct synthetic tests, 92 owner-attested retained, 269 outstanding.",
-      "mitigation": "Use corrected handoff only if no existing status attempt, exact bridge pin, no checkout, no REST. Review actual status and verify targeted self-tests and bounded run dispatch before product tests. No preflight replay, CI or raw transfer."
+      "summary": "EV-0166 actual owner-observed Windows/WSL status and receipt binding pass; no product launch. New bounded run dispatch 9/9 unit tests, combined targeted 46/46; real run/self-tests pending. 92 retained, 269 outstanding. Hard cross-platform termination, session-escaping containment and host/self-test streaming cap unverified.",
+      "mitigation": "Run exact handoff once only; validate both status receipts and exact pins, 37 owner-local targeted self-tests, fresh batch binding before remaining suites. Stop/reconcile any failure or budget checkpoint. No status/preflight replay, CI or raw transfer."
     }
   ],
   "blockers": [
@@ -1762,7 +1772,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "0598238dc6c4c2f9d7e0bd500ee29c833b150664",
+      "remoteHeadSha": "5fe6619b069aef92238508dea0b1c2de3d3c3641",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1771,7 +1781,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0165 owner screenshot shows EV-0164 bootstrap stopped at unauthenticated GitHub REST API rate limit before bridge creation/launch. Same bridge pin and status-0164 identity retained; no product or WSL status execution observed. Next corrected Git-transport bootstrap in docs/implementation/ADVF_STATUS_HANDOFF.md, exact existing bridge; verify no existing attempt before dispatch, no REST, no checkout, no replay. Git fetch only if needed, 30s bound; synthetic local Git byte extraction passed, actual Windows/network not verified. If existing attempt or failure report sanitized result; no blind retry. Actual owner status, targeted self-tests and bounded run dispatch pending before 269 product checks. 92 owner-attested retained, 91 distinct framework tests retained, P2 hold and other boundaries unchanged.",
+  "nextAuthorizedAction": "EV-0166 owner screenshot confirms corrected Git bootstrap and status-0164 READY_FOR_OWNER_REVIEW, retained 92, remaining 269, launched 0, 7 tool pins. Status consumed; do not replay. Exact run bridge and nine new validator/admission unit tests published; combined 46/46 (37 prior targeted, 9 new), 100 distinct across separate runs. Next sole owner-local action: docs/implementation/ADVF_RUN_HANDOFF.md, run-0166-001, Administrator PowerShell primary clone, no concurrent AcademIQ build/test. Existing status receipts and exact seven staged tools revalidated; 37 targeted owner-local self-tests must pass before fixed batch execute rebinds original evidence and launches remaining suites only (180s scheduling budget). One attempt, no replay; if existing attempt, stop/failure/timeout/budget checkpoint report allowlisted result for reconciliation. No repeat preflight/status/92 retained checks. P2 feature hold pending actual product results, no CI, installations, native expansion, private transfer, production, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2408,6 +2418,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0165-status-bootstrap-transport.md",
       "role": "EV-0165 REST rate limit before status launch; Git transport correction"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0166-status-pass-and-run-handoff.md",
+      "role": "EV-0166 actual status passed; gated run bridge unit verification and first product batch pending"
     }
   ],
   "existingGovernance": {
@@ -2440,6 +2454,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "8150f1e4e5f3ef6c65e1576f9e55ff7bd054676f0cc9aa87a694f102068fe34d"
+    "canonicalSha256": "39d8f778b51a0f95d2340309b6141dfd898a7fda17c6fae1c92d1870d4f0ac4d"
   }
 }

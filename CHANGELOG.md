@@ -583,3 +583,7 @@ Full synthetic execution 6/6, status bridge 9/9 unit; exact status-only handoff 
 ## 2026-12-11 | EV-0165 status bootstrap transport correction
 
 REST rate limit stopped before bridge launch; use pinned Git object extraction with bounded fetch if missing. Same status identity, no product credit or replay.
+
+## 2026-12-11 | EV-0166 owner status pass and gated first product batch
+
+Owner status READY_FOR_OWNER_REVIEW; no product launch. Nine new dispatch checks, 46/46 targeted combined. Exact first batch handoff gates remaining suites on 37 local self-tests and fresh binding. No acceptance change.

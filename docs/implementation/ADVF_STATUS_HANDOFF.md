@@ -1,6 +1,6 @@
-# ADVF | EV-0164 status-only handoff, EV-0165 transport correction
+# ADVF | Historical EV-0164 status handoff (consumed EV-0166)
 
-Use only while admitted by live state. EV-0165 reconciled REST bootstrap failure before bridge launch; do not retry REST. No active AcademIQ build/test. Administrator PowerShell in existing primary clone. No original preflight replay, product tests, checkout reset, installation or upload. If an attempt exists on either host or WSL do not replay; report existing allowlisted receipt or unresolved state. The unchanged bridge refuses existing WSL status-0164 or runner-0163. Bootstrap uses Git objects and a bounded fetch only if missing. Existing bridge never overwritten.
+**Consumed:** EV-0166 owner-observed READY_FOR_OWNER_REVIEW. Do not execute again. Use [first gated product batch](ADVF_RUN_HANDOFF.md) only while admitted by live state. Historical instructions below retained for evidence. EV-0165 reconciled REST bootstrap failure before bridge launch; do not retry REST. No active AcademIQ build/test. Administrator PowerShell in existing primary clone. No original preflight replay, product tests, checkout reset, installation or upload. If an attempt exists on either host or WSL do not replay; report existing allowlisted receipt or unresolved state. The unchanged bridge refuses existing WSL status-0164 or runner-0163. Bootstrap uses Git objects and a bounded fetch only if missing. Existing bridge never overwritten.
 
 ```powershell
 & {
