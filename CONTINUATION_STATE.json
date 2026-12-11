@@ -37,7 +37,8 @@
       "prerequisites": [
         "A5 adopted; independently testable portable slices under ADR-024 and phased native P0 implementation/synthetic integration under ADR-026; applicable TG prerequisites retained",
         "P0 bounded delivery accepted EV-0110; ADR-027 exact installer execution/removal consumed. P1 portable only under ADR-024; no irreversible native commitment, further installer execution, production data, deployment, release, paid services, global installation or private transfer; A7 separate.",
-        "Exact verified R0 project-scoped dependencies and rights preflight before build; permanent workspace; no production data"
+        "Exact verified R0 project-scoped dependencies and rights preflight before build; permanent workspace; no production data",
+        "ADR-028: explicit one-time P1-WSL-001 project-scoped Ubuntu-24.04 verification setup and synthetic browser run authorized. Pinned Node/wheels/official browser revision only, private ext4 execution companion and ignored primary-clone logs; no system libraries installation, global changes, policy bypass, production or native grant. Stop and reconcile failures; no replay without reconciliation."
       ],
       "authorizationRequired": false
     },
@@ -1184,6 +1185,21 @@
       "path": "docs/evidence/2026-12-11-EV-0120-p1-browser-route-blocker.md",
       "purpose": "P1 browser route diagnostic, exact nine local source/test pins matched, environment restriction unchanged; no new runtime assertions or credit",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0121-p1-wsl-setup-grant.md",
+      "purpose": "Explicit ADR-028 owner grant and PREPARED P1-WSL-001 operation, no execution/acceptance credit",
+      "status": "verified"
+    },
+    {
+      "path": "docs/implementation/P1_WSL_VERIFICATION_HANDOFF.md",
+      "purpose": "Pinned one-time WSL synthetic verification setup handoff; owner-local result pending",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p1_wsl/prepare.py",
+      "purpose": "Project-scoped dependency setup and browser test runner; authored, not executed",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1192,10 +1208,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0120 diagnostic only: nine retained workspace/core/browser/HTTP fixture source identities matched EV-0119; managed Chromium policy remains, no suitable installed alternative observed. Browser not retried. Prior 42/42 HTTP and 158/158 core regression retained; zero new runtime assertions, P1 4/5 (80%), formal 3/33 unchanged.",
+    "evidenceSummary": "EV-0121: owner reports existing WSL2 Ubuntu and Ubuntu-24.04; Ubuntu-24.04 Python 3.12.3/ext4, Node, Playwright and browser absent in reported diagnostic. ADR-028 approved narrow project-scoped setup; P1-WSL-001 PREPARED, no local execution observed. Prior EV-0119 42/42 HTTP, 158/158 regression retained; P1 4/5 (80%), formal 3/33 unchanged.",
     "unexecutedChecks": [
-      "P1-C01/02/03 remain unearned. M05 actual browser keyboard, visible focus and responsive rendering proof blocked pending permitted existing POSIX execution route. EV-0118 administrator denial; EV-0119 expanded browser suite unexecuted. Full FX-04/05/06 journey, FX-06 target follow-up and applicable TG05 adjudication incl. complete P1 backup/restore and migration/restore switch/reminder reconciliation remain. P5 import/extraction, P2/P4 full functionality/native delivery unearned.",
-      "Current owner-local revision/hooks/custody and native validator not independently verified; connector-equivalent structural checks EV-0120.",
+      "P1-C01/02/03 remain unearned. Owner-local P1-WSL-001 setup and actual browser keyboard/focus/responsive run pending; no system package permission. Full FX-04/05/06 journey, FX-06 target follow-up and applicable TG05 complete P1 backup/restore and switch/reminder reconciliation remain; P2/P4/P5 complete functionality and native delivery unearned.",
+      "Owner-local executable setup, primary clone revision/hooks/custody and native validator not independently verified; connector-equivalent structural checks EV-0121.",
       "Remaining 30 original delivery checks; P0 three bounded checks accepted EV-0110",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1254,7 +1270,7 @@
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
       "summary": "P1-M01/M02/M03/M04 verified in isolated Linux portable SQLite. M05 expanded actual synthetic-only loopback UI, 42/42 HTTP. Read-only module-scoped revisions and synthetic candidates, bounded 20-record pages, period choice forms disabled when 100 active periods reached (safe 99 displayed), module task/reminder histories and explicit UTC desired-intent review. No renderer import/extraction or native delivery, no auth against other local processes, no production use. Task scope and archive 200-task/200-rule limits retained; full P1 backup/restore and registered-blob reconciliation remain. P0 native v2 unchanged. Browser policy denied loopback at EV-0118; expanded suite syntax checked only; actual keyboard/focus/responsive proof outstanding. Portable custody requires POSIX; not Windows-only.",
-      "mitigation": "EV-0120 confirms blocked runner; obtain existing WSL inventory by read-only Administrator PowerShell preflight or separately approved permitted POSIX route. No policy bypass, new install, production transfer or native work. Resolve actual browser defects and applicable TG05, preserve P2/P4/P5 and full recovery. Keep counts unchanged until evidence passes."
+      "mitigation": "ADR-028 owner-approved scoped WSL setup; exact public distribution pins and notices, private ext4 companion, no second clone or user documents; verify runtime and permitted browser operation, stop and reconcile failure. System libraries require separate review/approval. Preserve TG05/full recovery and P2/P4/P5/native obligations. WSL is not Windows target acceptance."
     }
   ],
   "blockers": [
@@ -1272,7 +1288,7 @@
     },
     {
       "id": "AQ-P1-BROWSER-ROUTE",
-      "summary": "Managed Chromium denied loopback at EV-0118; EV-0120 read-only inspection confirms managed policy persists and no suitable alternative installed browser is observed. Chat browser connector is read-only; Windows-only portable custody unsupported. A permitted existing POSIX browser runner is not established.",
+      "summary": "Chat runner Chromium administrative restriction remains; owner reports WSL2 Ubuntu-24.04 and ext4/Python, but Node/Playwright/browser missing. ADR-028 one-time scoped setup authorized; P1-WSL-001 prepared, execution and suitability not yet evidenced. No global or system package permission.",
       "severity": "high",
       "blockingTarget": "M05 keyboard/focus/responsive verification and sequential P1 closure"
     }
@@ -1300,7 +1316,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "22bc7575722bbea5ff3d2db7f6e6febd6b130e17",
+      "remoteHeadSha": "824bdd12ec53dcff0bf69faddd130c1e86a0c774",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1309,7 +1325,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0120 browser route diagnostic: no new runtime credit, P1 4/5 (80%), prior 200/200 retained. Owner read-only environment preflight in Administrator PowerShell: wsl --list --verbose; report whether an existing distribution is present, no installation or policy change. If present, inventory already installed POSIX Node, Python, Playwright and permitted Chromium, private filesystem/custody and R0 rights before any run. If absent or unsuitable, seek explicit owner-approved alternative verification route, not a scope waiver or an installation instruction. Once permitted route verified, run exact EV-0119 browser suite, correct actual failures and adjudicate FX-04/05/06, target obligations and applicable TG05 unchanged. No P2 progression before P1 closure under sequential direction. No owner data, native, deployment, A7 or further installer authority.",
+  "nextAuthorizedAction": "EV-0121 / ADR-028: P1-WSL-001 PREPARED, owner-approved one-time project-scoped verification setup in existing Ubuntu-24.04. Owner runs pinned containing-commit archive and research/probes/p1_wsl/prepare.py from Administrator PowerShell primary clone per docs/implementation/P1_WSL_VERIFICATION_HANDOFF.md; capture setup-001.log in ignored .academiq-local/p1-wsl. Exact source, dependency hashes and private POSIX companion; no sudo, apt, global pip/npm, install-deps, system/WSL/policy changes. Stop at first failure, retain partial companion/archive/log; reconcile before retry. If browser succeeds reconcile actual evidence, fix actual failures within ADR-024, adjudicate FX-04/05/06 and TG05 without weakening criteria. No Windows target proof inferred, no P2 before P1 closure. Prior P1 4/5 (80%), formal 3/33. No owner data, native, deployment, release, A7 or additional installer authority.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1766,6 +1782,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0120-p1-browser-route-blocker.md",
       "role": "EV-0120 browser verification route blocked; owner read-only existing WSL preflight requested; no installation or acceptance authority"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0121-p1-wsl-setup-grant.md",
+      "role": "EV-0121 ADR-028 owner approves one-time project-scoped Ubuntu-24.04 dependency setup and synthetic verification only"
     }
   ],
   "existingGovernance": {
@@ -1796,6 +1816,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "0b70c3a38996a09791d6018aeb3851060895fc3e2a5dfdd00e42126adfa5464a"
+    "canonicalSha256": "68429ed47efe7bed3573272b0f08e587edde77071c5b36662199215d91d72813"
   }
 }

@@ -124,6 +124,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0118 | [P1-M05 partial workspace HTTP slice](2026-12-11-EV-0118-p1-workspace-http-slice.md) | 19/19 new, 158/158 regression; browser blocked before first page, P1 4/5 unchanged |
 | EV-0119 | [P1-M05 expanded workspace controls](2026-12-11-EV-0119-p1-workspace-controls.md) | 42/42 HTTP (23 new), 158/158 regression; browser outstanding; P1 4/5 unchanged |
 | EV-0120 | [P1 browser route diagnostic](2026-12-11-EV-0120-p1-browser-route-blocker.md) | Documentation-only; nine pins matched, browser restriction unchanged; owner read-only preflight, no new runtime or milestone credit |
+| EV-0121 | [ADR-028 P1 WSL setup grant](2026-12-11-EV-0121-p1-wsl-setup-grant.md) | Owner-approved one-time project-scoped setup prepared; no execution or milestone credit |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

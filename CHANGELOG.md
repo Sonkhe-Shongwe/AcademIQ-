@@ -403,3 +403,7 @@ Programme/period/module edits and lifecycle, scoped revision/candidate display, 
 ## 2026-12-11 | EV-0120 P1 browser route diagnostic
 
 Nine retained source/test pins matched; existing managed-browser restriction remains. No retry or bypass, no new runtime tests. P1 4/5, formal 3/33 unchanged; read-only existing WSL preflight requested, no installation or native authority. R0.
+
+## 2026-12-11 | EV-0121 ADR-028 scoped WSL verification setup
+
+Owner approval recorded; pinned dependency preparation and handoff authored, owner execution pending. Existing WSL2 Ubuntu-24.04 Python/ext4, missing runtime/browser packages. No system install or policy change. P1 4/5, formal 3/33 unchanged; R0.
