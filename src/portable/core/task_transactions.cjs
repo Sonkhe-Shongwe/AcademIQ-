@@ -1,15 +1,16 @@
 "use strict";
-// Explicit v11 trusted transaction port. All mutations run inside the existing
+// Explicit v11/v12 trusted transaction port. All mutations run inside the existing
 // dispatcher transaction with exactly one domain event and atomic receipt.
 const {createHash}=require('node:crypto');
 const {CommandError}=require('./command_boundary.cjs');
 const {details,splitPlan,editPlan,postponePlan,effortPlan,taskManagementOperations}=require('./task_management.cjs');
+const {dependencyPlan,reopenPlan}=require('./task_dependency.cjs');
 const fail=code=>{throw new CommandError(code);};
 const max=2147483647;
 const hash=o=>createHash('sha256').update(JSON.stringify(o)).digest('hex');
 const unique=xs=>[...new Set(xs)];
 const managedOperations=Object.freeze(['CreateTask','CompleteTask',...taskManagementOperations]);
-function taskTransactionPort({db,w,guard,read,modules,lifecycle,nextId,record,task,rulesFor,latest,suppress,intent}){
+function taskTransactionPort({db,w,guard,read,modules,lifecycle,nextId,record,task,rulesFor,latest,suppress,intent,taskDependencies=false}){
  function children(k){const rows=db.prepare('SELECT * FROM task WHERE workspace_id=? AND parent_id=? ORDER BY id LIMIT 201').all(w,k);if(rows.length>200)fail('RESOURCE_LIMIT');return rows;}
  function rules(k){const rows=rulesFor(k);if(rows.length>200)fail('RESOURCE_LIMIT');return rows;}
  function required(k){const t=task(k);if(!t)fail('PERMISSION_DENIED');return t;}
@@ -34,8 +35,18 @@ function taskTransactionPort({db,w,guard,read,modules,lifecycle,nextId,record,ta
  }
  const rowFor=p=>({id:null,module_id:p.moduleId,assessment_id:p.assessmentId,objective_id:p.objectiveId,parent_id:p.parentId});
  function creation(p){details(p);const t=rowFor(p);assertActive(t);if(t.parent_id!==null&&children(t.parent_id).length>=200)fail('RESOURCE_LIMIT');return t;}
+ function incident(k){return db.prepare('SELECT 1 AS present FROM task_dependency WHERE workspace_id=? AND (predecessor_id=? OR successor_id=?) LIMIT 1').get(w,k,k);}
+ function dependencyList(k,after='',limit=50){
+  guard();if(!taskDependencies)fail('PERMISSION_DENIED');scope(required(k));
+  if(typeof after!=='string'||after.length>96||!Number.isInteger(limit)||limit<1||limit>100)fail('INVALID_INPUT');
+  return db.prepare('SELECT predecessor_id,successor_id,CASE WHEN predecessor_id=? THEN successor_id ELSE predecessor_id END AS other_id FROM task_dependency WHERE workspace_id=? AND (predecessor_id=? OR successor_id=?) AND (CASE WHEN predecessor_id=? THEN successor_id ELSE predecessor_id END)>? ORDER BY other_id LIMIT ?').all(k,w,k,k,k,after,limit);
+ }
+ function endpoints(p){if(!taskDependencies)fail('PERMISSION_DENIED');return [required(p.predecessorId),required(p.successorId)];}
+ function dependencyAffected(p){const pair=endpoints(p);return unique(pair.flatMap(t=>[...scope(t),t.id,...rules(t.id).filter(r=>r.enabled).map(r=>r.id)]));}
  function affected(cmd){
   guard();const p=cmd.payload,op=cmd.operation;
+  if(op==='SetDependency')return dependencyAffected(p);
+  if(op==='ReopenTask'&&!taskDependencies)fail('PERMISSION_DENIED');
   if(op==='CreateTask')return scope(creation(p));
   const t=required(op==='ConfigureReminder'?p.target.taskId:p.taskId),ids=[...scope(t),t.id];
   if(op==='ConfigureReminder'){if(p.target.kind!=='TASK')fail('PERMISSION_DENIED');if(p.ruleId!==null){const r=read('reminder_rule',p.ruleId);if(!r||r.task_id!==t.id)fail('PERMISSION_DENIED');ids.push(r.id);}}
@@ -45,6 +56,7 @@ function taskTransactionPort({db,w,guard,read,modules,lifecycle,nextId,record,ta
  function impact(op,k,parts=null){
   guard();const t=required(k),c=children(k),r=rules(k).map(x=>({rule:x,intent:latest(x.id)}));
   assertActive(t,{archive:op==='ArchiveTask'});
+  if(taskDependencies&&['SplitTask','ArchiveTask'].includes(op)&&incident(k))fail('CONFLICT');
   if(op==='SplitTask')splitPlan(t,parts,c);
   else if(op==='ArchiveTask'){if(!['OPEN','COMPLETED','SPLIT'].includes(t.state)||c.some(x=>x.state!=='ARCHIVED'))fail('CONFLICT');}
   else fail('INVALID_INPUT');
@@ -72,8 +84,30 @@ function taskTransactionPort({db,w,guard,read,modules,lifecycle,nextId,record,ta
   }return changed;
  }
  function review(cmd,t){const p=cmd.payload,v=impact(cmd.operation,t.id,cmd.operation==='SplitTask'?p.parts:null);if(p.confirmed!==true||v.digest!==p.reviewedImpactDigest)fail('STALE_VERSION');return v;}
+ function applyDependency(cmd){
+  const p=cmd.payload,[a,b]=endpoints(p);
+  if(p.action==='ADD'){assertActive(a);assertActive(b);}
+  const edges=db.prepare('SELECT workspace_id,predecessor_id,successor_id FROM task_dependency WHERE workspace_id=? ORDER BY predecessor_id,successor_id LIMIT 10001').all(w);
+  const plan=dependencyPlan(w,p,a,b,edges);
+  if(plan.action==='ADD'&&(children(a.id).length||children(b.id).length))fail('CONFLICT');
+  const statement=plan.action==='ADD'?'INSERT INTO task_dependency(workspace_id,predecessor_id,successor_id) VALUES(?,?,?)':'DELETE FROM task_dependency WHERE workspace_id=? AND predecessor_id=? AND successor_id=?';
+  if(db.prepare(statement).run(w,a.id,b.id).changes!==1)fail('CONFLICT');
+  const reminders=[],at=Date.now(),kind=plan.action==='ADD'?'DEPENDENCY_ADD':'DEPENDENCY_REMOVE';
+  for(const t of [a,b]){
+   update(cmd,t,'state=state');
+   // Removal is available for retained inactive edges, but never reactivates
+   // a reminder on archived/withdrawn work or inactive module membership.
+   let active=t.state==='OPEN';
+   if(active){try{assertActive(t);}catch(e){if(e.code!=='CONFLICT')throw e;active=false;}}
+   reminders.push(...refresh(cmd,t,!active));
+   append(t.id,kind,{predecessorId:a.id,successorId:b.id},null,at);
+  }
+  record(cmd,b.id,b.version+1,{dependency:plan,endpoints:[a.id,b.id],history:{kind,recordedAtUtcMs:at},reminders});
+  return [a.id,b.id];
+ }
  function apply(cmd){
   guard();const p=cmd.payload,op=cmd.operation;affected(cmd);
+  if(op==='SetDependency')return applyDependency(cmd);
   if(op==='CreateTask'){creation(p);const k=insert(p);record(cmd,k,1,{before:null,after:task(k)});return k;}
   const t=required(p.taskId),c=children(t.id);assertActive(t,{archive:op==='ArchiveTask'});
   let ids=[t.id],changed=[],kind,payload={},actual=null,at=Date.now();
@@ -89,6 +123,9 @@ function taskTransactionPort({db,w,guard,read,modules,lifecycle,nextId,record,ta
    const e=effortPlan(t,p.actualMinutes,p.recordedAtUtcMs);update(cmd,t,'state=state');changed=refresh(cmd,t,t.state!=='OPEN');kind=e.kind;actual=e.actualMinutes;at=e.recordedAtUtcMs;payload={remainingMinutes:t.remaining_minutes};
   }else if(op==='CompleteTask'){
    if(t.state!=='OPEN'||c.length)fail('CONFLICT');update(cmd,t,"state='COMPLETED',remaining_minutes=0");changed=refresh(cmd,t,true);kind='COMPLETE';payload={state:'COMPLETED',priorRemainingMinutes:t.remaining_minutes};
+  }else if(op==='ReopenTask'){
+   if(!taskDependencies)fail('PERMISSION_DENIED');const x=reopenPlan(t,p.remainingMinutes,c);
+   update(cmd,t,"state='OPEN',remaining_minutes=?",[x.remainingMinutes]);changed=refresh(cmd,t,true);kind=x.kind;payload={priorState:x.priorState,remainingMinutes:x.remainingMinutes};
   }else if(op==='ArchiveTask'){
    review(cmd,t);update(cmd,t,"state='ARCHIVED'");changed=refresh(cmd,t,true);kind='ARCHIVE';payload={priorState:t.state,priorRemainingMinutes:t.remaining_minutes};
   }else if(op==='RestoreTask'){
@@ -101,6 +138,6 @@ function taskTransactionPort({db,w,guard,read,modules,lifecycle,nextId,record,ta
   append(t.id,kind,payload,actual,at);record(cmd,t.id,t.version+1,{before:t,after:task(t.id),history:{kind,...payload,actualMinutes:actual,recordedAtUtcMs:at},reminders:changed});return ids.length===1?t.id:ids;
  }
  function list(moduleId=null,after='',limit=50){guard();if(typeof after!=='string'||after.length>96||!Number.isInteger(limit)||limit<1||limit>100)fail('INVALID_INPUT');if(moduleId!==null&&!modules.module(moduleId))fail('PERMISSION_DENIED');return db.prepare('SELECT * FROM task WHERE workspace_id=? AND module_id IS ? AND id>? ORDER BY id LIMIT ?').all(w,moduleId,after,limit);}
- return Object.freeze({affected,apply,impact,list,assertActive});
+ return Object.freeze({affected,apply,impact,list,assertActive,...(taskDependencies?{dependencyList}: {})});
 }
 module.exports={taskTransactionPort,managedOperations};

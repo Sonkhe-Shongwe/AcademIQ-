@@ -67,4 +67,5 @@ function reopenPlan(t,remainingMinutes,children=[]){
  // or change assessment submission. The trusted port must enforce these.
  return Object.freeze({state:'OPEN',remainingMinutes,kind:'REOPEN',priorState:'COMPLETED'});
 }
-module.exports={dependencyMigration,dependencyPlan,reopenPlan};
+const taskDependencyOperations=Object.freeze(['SetDependency','ReopenTask']);
+module.exports={dependencyMigration,dependencyPlan,reopenPlan,taskDependencyOperations};

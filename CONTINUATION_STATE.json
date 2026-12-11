@@ -1940,6 +1940,11 @@
       "path": "tests/portable/task_dependency_upgrade.test.cjs",
       "purpose": "v12 custody-bearing recovery and profile-isolation test candidate; full execution pending",
       "status": "implemented"
+    },
+    {
+      "path": "tests/portable/task_dependency_transactions.test.cjs",
+      "purpose": "v12 dependency/reopen transaction regression test source; runtime pending",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1948,7 +1953,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0199 409/409 owner-observed M03 checks (255 core/recovery, 90 HTTP, 64 browser), 53 pins reconciled. EV-0200 14/14 isolated V8 policy; EV-0201 9/9 isolated SQLite, six syntax parses, ten recovery tests unexecuted. M04 source candidate; P2 3/5, 1/3 formal, overall 7/33 unchanged.",
+    "evidenceSummary": "EV-0199 409/409 owner-observed M03 checks, 53 pins reconciled. EV-0200 14/14 isolated policy; EV-0201 9/9 isolated SQL, 10 recovery cases pending; EV-0202 7/7 isolated transaction-port checks, 11 runtime cases pending. M04 candidate, P2 3/5, 1/3 formal, 7/33 overall unchanged.",
     "unexecutedChecks": [
       "P2-M04 dependency validation, reopen/completion history and repeat semantics; combined FX-08/P2-C02 pending, M05 FX-09/P2-C03 open. EV-0199 M03 consumed 409/409.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
@@ -2085,7 +2090,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "6b26f428f62dfd415fd83fc68f58a10da006713b",
+      "remoteHeadSha": "ed37e3814c1c3a43669550f57865706071e39c29",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -2094,7 +2099,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0201 explicit v12 storage/recovery source candidate; exact additive SQL 9/9 isolated Node SQLite, 10 full recovery cases unexecuted; EV-0200 14/14 policy and EV-0199 409/409 prior pins retained. P2 3/5 implemented/verified, 1/3 formal, 7/33 overall, 2/11 packages closed. Next under ADR-024: trusted v12 SetDependency/ReopenTask registration and transaction integration (endpoint scope/version/receipt, persistent DAG, append-only events, split/archive guards, reminder fencing and independent assessment/effort), then UI and bounded affected verification before FX-08/P2-C02 adjudication. No owner-local action pending; no live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0202 trusted v12 SetDependency/ReopenTask transaction candidate, 7/7 isolated V8 synthetic port checks, 11 full runtime cases unexecuted; EV-0201 10 recovery cases pending, earlier exact evidence retained. P2 3/5 implemented/verified, 1/3 formal, 7/33 overall, 2/11 packages closed. Next under ADR-024: explicit v12 portable workspace profile and task UI (scoped dependency read/add/remove, explicit cross-module confirmation, reopen remaining estimate, history), then fixed affected verification for FX-08/P2-C02. Preserve v11 defaults and review/reminder/receipt/custody safeguards. No owner-local action pending; no live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2875,6 +2880,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0201-p2-m04-recovery-profile.md",
       "role": "EV-0201 v12 recovery candidate; 9 isolated SQL checks, 10 full recovery cases unexecuted"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0202-p2-m04-trusted-transactions.md",
+      "role": "EV-0202 7 isolated transaction-port checks; 11 integrated cases unexecuted; workspace next"
     }
   ],
   "existingGovernance": {
@@ -2907,6 +2916,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "dfd59fd5a254ea7a39651b45d0d48330e5735af5cf59250c4fac67510970959d"
+    "canonicalSha256": "6ce67f26c70aeeb5f1dcb8762ab4c7f2daa7259b7720fe941bb9e6028b179beb"
   }
 }

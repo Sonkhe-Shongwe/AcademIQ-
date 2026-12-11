@@ -133,7 +133,7 @@ function openControllerInternal({root:base,generations:gens,workspaceId:w,bounda
   current(){available();return publicSelection(selected);},
   // Read callback is trusted synchronous core code, never a renderer API.
   read(epoch,f){return run(epoch,()=>store.transaction(w,f));},
-  execute(epoch,raw){return run(epoch,()=>createDispatcher({boundary,store,digest:hash,handlers:handlers(!!assessment,assessment===10||assessment===11||assessment===12,assessment===11||assessment===12)}).execute(raw,ctx));},
+  execute(epoch,raw){return run(epoch,()=>createDispatcher({boundary,store,digest:hash,handlers:handlers(!!assessment,assessment===10||assessment===11||assessment===12,assessment===11||assessment===12,assessment===12)}).execute(raw,ctx));},
   activate({operationId:op,expected,target,replacementConfirmed}){
    available();if(replacementConfirmed!==true||!id(op)||!id(target?.generation)||!digest(target?.manifestSha256))fail('RESTORE_CONFIRMATION');
    const rows=history(j,w,assessment),prior=rows.find(r=>r.operationId===op);

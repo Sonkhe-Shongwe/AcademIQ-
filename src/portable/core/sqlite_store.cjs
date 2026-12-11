@@ -73,7 +73,7 @@ function openStoreInternal(file,academicEnabled,assessmentEnabled=false,personal
      const expected=cmd.expectedVersions[w];if(changed||!integer(expected)||expected===2147483647)fail('INVALID_VERSION');
      if(db.prepare('UPDATE workspace SET version=version+1 WHERE id=? AND version=?').run(w,expected).changes!==1)fail('STALE_VERSION');
      db.prepare('INSERT INTO domain_event SELECT ?,COALESCE(MAX(seq),0)+1,?,?,?,?,?,? FROM domain_event WHERE workspace_id=?').run(w,cmd.commandId,cmd.operation,entityId,entityVersion,Date.now(),boundedJson(payload),w);changed=true;eventCommand=cmd.commandId;
-    },assessmentEnabled,personalTargets,taskManagement):null;
+    },assessmentEnabled,personalTargets,taskManagement,taskDependencies):null;
     const tx=Object.freeze({
      ...(academic?{academic}:{}),
      // Internal custody port; only core-owned opaque IDs and manifest hashes.
