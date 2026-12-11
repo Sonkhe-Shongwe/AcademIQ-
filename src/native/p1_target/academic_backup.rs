@@ -2,6 +2,8 @@
 //! Trusted synthetic caller only; no writable activation or epoch selection.
 use super::*;
 use std::collections::BTreeSet;
+#[path = "academic_activation.rs"]
+pub(in super::super) mod academic_activation;
 const DB_MAX:usize=32*1024*1024;
 const SNAP:&str="snapshot.sqlite";
 const META:&str="manifest.json";

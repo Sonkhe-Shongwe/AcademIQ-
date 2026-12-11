@@ -1323,6 +1323,16 @@
       "path": "docs/evidence/2026-12-11-EV-0137-p1-native-backup-staging-candidate.md",
       "purpose": "EV-0137 source and verification limits; no acceptance",
       "status": "implemented"
+    },
+    {
+      "path": "src/native/p1_target/academic_activation.rs",
+      "purpose": "EV-0138 bounded native writable activation source candidate; runtime unverified",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0138-p1-native-activation-candidate.md",
+      "purpose": "EV-0138 source and verification limits; no acceptance",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1331,10 +1341,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0137 source candidate: guarded academic DB+four payload backup, 21-table typed snapshot comparison, exact manifest/seal validation, isolated sealed restore staging. Eight new tests authored, 27 total uncompiled/unexecuted. EV-0131 portable 95/95, EV-0133 owner-reported preflight retained. P1 milestones 5/5, formal 2/3, P0 3/3, overall 5/33. No new runtime/credit.",
+    "evidenceSummary": "EV-0138 source candidate: writable restoration from sealed generation, preserved prior backup, exclusive cooperative lease, chained epoch journal, epoch-bound commands/reviews, receipt-backed reminder high-water cancellation. Seven new tests authored, 34 total uncompiled/unexecuted. EV-0131 portable 95/95 and EV-0133 owner-reported preflight retained. P1 5/5, formal 2/3, P0 3/3, overall 5/33. No new runtime/credit.",
     "unexecutedChecks": [
-      "P1-C03/FX-06 and applicable TG05 pending. 27 authored native tests (3 schema, 8 lifecycle, 3 private store, 5 custody, 8 backup/staging) uncompiled. Complete writable restore activation/epoch and desired-generation fencing, narrow desktop bridge, actual keyboard journey, exact graph/features and unpacked source checks before offline locked build.",
-      "EV-0137 connector-equivalent structural/static checks only; native validator, Rust build, Windows runtime and owner-local inspection unexecuted. Prior EV-0135 evidence limitations retained.",
+      "P1-C03/FX-06 and applicable TG05 pending. 34 authored native tests (3 schema, 9 lifecycle, 3 private store, 5 custody, 8 backup/staging, 6 activation) uncompiled. Complete narrow desktop bridge, actual keyboard journey, exact graph/features and unpacked source checks before offline locked build.",
+      "EV-0138 connector-equivalent structural/static checks only; native validator, Rust build, Windows runtime and owner-local inspection unexecuted. Prior EV-0135 evidence limitations retained.",
       "Remaining 28 original delivery checks; P0 three accepted EV-0110 and P1 two accepted EV-0129.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1401,7 +1411,7 @@
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
       "summary": "P1-M01 through M05 bounded portable verified, including owner-reported WSL browser journey 24/24 and HTTP 42/42. UI synthetic-only loopback; no authentication against other local processes or production use. Scoped revisions and synthetic candidates read-only, 20-row pages, period form maximum 99 active choices, narrow task/reminder lifecycle and archive limits 200 tasks/rules retained. Browser focus measured on skip link, narrow viewport checked on one page, not full accessibility audit. Bounded academic DB+blob backup and sealed restore verified EV-0126; bounded trusted writable activation, desired reminder generation fencing and v6-v7 SQLite migration interruption verified EV-0128; bounded offline v6 pre-migration DB+blob proof verified EV-0131; browser activation wiring, FX-06 Windows target follow-up, native integration, P2/P4/P5 behavior remain. P0 native v2 unchanged.",
-      "mitigation": "EV-0131 portable 95/95 and EV-0133 owner-reported preflight retained. EV-0134/0136/0137 native fixed M1 lifecycle, guarded private SQLite adapter, registered/pending custody and sealed backup/staging authored, 27 tests pending. Exact fixture only, trusted serialized caller, incomplete setup fails closed, no writable restore/epoch fence or desktop integration yet. P0 and portable source unchanged; no installation, native delivery or P2 before C03."
+      "mitigation": "EV-0131 portable 95/95 and EV-0133 owner-reported preflight retained. EV-0134/0136/0137/0138 native fixed M1 lifecycle, guarded SQLite, registered/pending custody, sealed backup/staging and writable activation source authored, 34 tests pending. Cooperative single controller, fixed synthetic scope, no native delivery, desktop integration or target proof yet. P0 and portable unchanged; no installation or P2 before C03."
     }
   ],
   "blockers": [
@@ -1419,7 +1429,7 @@
     },
     {
       "id": "AQ-P1-TARGET-AUTH",
-      "summary": "EV-0133 reported preflight passed; EV-0134/0136/0137 bounded native v7 lifecycle, private store, registered/pending custody and sealed backup/staging authored, uncompiled. Complete writable restore activation and epoch/desired-generation fencing, desktop bridge, exact graph/unpacked cache validation, offline compilation and FX-06/applicable TG05 target execution remain.",
+      "summary": "EV-0133 reported preflight passed; EV-0134/0136/0137/0138 bounded native v7 lifecycle, custody, backup/staging and writable activation source authored, uncompiled. Desktop bridge, exact graph/unpacked cache validation, offline compilation and actual FX-06/applicable TG05 target execution remain.",
       "severity": "high",
       "blockingTarget": "P1-C03 and P1 closure/P2 progression"
     }
@@ -1447,7 +1457,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "b87c7c59471434deee9419463b10e97c9c0db364",
+      "remoteHeadSha": "dda909d8fd3b86c4573a26c9c253f6f17f17ef93",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1456,7 +1466,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0137 native academic DB+blob backup and sealed restore staging candidate prepared. Under ADR-031 complete writable restoration from sealed generation with durable selected epoch/desired reminder generation fencing and preserved prior active state, then narrow Tauri desktop bridge and FX-06 keyboard journey. Preserve P0/portable source, existing artifacts, pending custody and failed setup/bundles. Prepare distinct deterministic staged candidate; exact selected graph/features and unpacked cache validation before offline locked compile. Consolidate indispensable local build/runtime after candidate ready; no replay EV-0133 or portable suites. No new dependency acquisition/installation, production, irreversible commitment, deployment/release/A7 or P2. P1 5/5 bounded milestones, formal 2/3, overall 5/33. No owner action requested.",
+  "nextAuthorizedAction": "EV-0138 native writable restoration and epoch/reminder fencing candidate prepared. Under ADR-031 complete narrow Tauri desktop bridge and FX-06 keyboard archive/restart/restore/review journey, using trusted controller and fixed synthetic paths. Preserve P0/portable, existing artifacts, pending custody and failed setup/bundles. Prepare deterministic separate staged candidate; exact selected graph/features and unpacked cache validation before offline locked compile. Consolidate indispensable local build/runtime after source ready; no replay EV-0133 or portable suites. No new dependencies/installation, production, irreversible commitment, deployment/release/A7 or P2. P1 5/5 bounded milestones, formal 2/3, overall 5/33. No owner action requested.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1981,6 +1991,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0137-p1-native-backup-staging-candidate.md",
       "role": "EV-0137 guarded backup and sealed staging candidate, eight unexecuted tests; writable activation and target pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0138-p1-native-activation-candidate.md",
+      "role": "EV-0138 writable activation and epoch/reminder fence candidate, seven unexecuted tests; desktop and target pending"
     }
   ],
   "existingGovernance": {
@@ -2013,6 +2027,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "a7e4532430164d1ae500b71ba4a287fcf82f13ff09db242c80939fe85fdb022e"
+    "canonicalSha256": "2a22e4f10ab50a076529f43d16b959c1c316474878e084154bdc3f80f25a338d"
   }
 }

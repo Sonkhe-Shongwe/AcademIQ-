@@ -471,3 +471,7 @@ Fixed synthetic registered/pending custody, source/revision linkage and guarded 
 ## 2026-12-11 | EV-0137 P1 native backup/staging candidate
 
 Guarded database and four custody payload backup, full table comparison, sealed validation and isolated restore staging authored; eight new tests, 27 pending. Writable activation/epoch fencing and desktop journey remain. No P0 edits, runtime, formal credit or authority change.
+
+## 2026-12-11 | EV-0138 P1 native writable activation candidate
+
+Separate writable restoration, preserved prior active backup, chained selected epochs, stale review/command fencing and receipt-backed reminder cancellation authored; seven new tests, 34 pending. Desktop journey and target verification remain. No P0 edits, runtime or formal credit.

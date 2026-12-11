@@ -7,6 +7,7 @@ pub use crate::academic_lifecycle::{Action,View,AcademicReceipt};
 mod academic_custody;
 use academic_custody::academic_backup;
 pub use academic_backup::AcademicBackupReceipt;
+pub use academic_backup::academic_activation::{AcademicController,AcademicSelection};
 
 pub struct AcademicStore {
     db: Connection,

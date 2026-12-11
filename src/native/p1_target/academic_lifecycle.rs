@@ -110,9 +110,8 @@ pub(super) fn view(db:&Connection)->StoreResult<View> {
         "SELECT occurrence_id,generation,desired_state,trigger_utc_ms,target_version
         FROM reminder_intent WHERE workspace_id=? AND rule_id=? ORDER BY generation DESC LIMIT 1",
         params![W,RULE],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?)))?;
-    let count:i64=db.query_row("SELECT count(*) FROM reminder_intent",[],|r|r.get(0))?;
-    let good:i64=db.query_row("SELECT count(*) FROM reminder_intent WHERE workspace_id=? AND rule_id=? AND occurrence_id=? AND generation BETWEEN 1 AND ? AND target_version=? AND native_ref IS NULL AND ((generation%2=1 AND desired_state='SCHEDULED' AND trigger_utc_ms=?) OR (generation%2=0 AND desired_state='CANCELLED' AND trigger_utc_ms IS NULL))",params![W,RULE,occurrence(),generation,tv,TRIGGER],|r|r.get(0))?;
-    if occ!=occurrence() || generation!=rv || count!=generation || good!=count || target!=tv
+    verify_intent_history(db,tv)?;
+    if occ!=occurrence() || generation!=rv || target!=tv
         || (enabled==1 && (state!="SCHEDULED" || trigger!=Some(TRIGGER) || archived!=0))
         || (enabled==0 && (state!="CANCELLED" || trigger.is_some())) {
         return guard("FIXTURE_REMINDER");
@@ -124,6 +123,48 @@ pub(super) fn view(db:&Connection)->StoreResult<View> {
         reminder_generation:generation,reminder_enabled:enabled==1,review_digest})
 }
 
+// Ordinary intents must alternate and increment by one. A restore-only
+// cancellation may skip generations or repeat cancellation, but must have
+// the matching atomic receipt/event. Never rewrite prior intent rows.
+fn verify_intent_history(db:&Connection,tv:i64)->StoreResult<()> {
+    let mut stmt=db.prepare("SELECT occurrence_id,workspace_id,rule_id,generation,desired_state,trigger_utc_ms,target_version,native_ref FROM reminder_intent ORDER BY generation")?;
+    let mut rows=stmt.query([])?;
+    let mut prev=0i64;let mut prior=String::new();let mut restores=0i64;
+    while let Some(row)=rows.next()? {
+        let (o,w,r,g,st,t,v,n):(String,String,String,i64,String,Option<i64>,i64,Option<String>)=(row.get(0)?,row.get(1)?,row.get(2)?,row.get(3)?,row.get(4)?,row.get(5)?,row.get(6)?,row.get(7)?);
+        if o!=occurrence()||w!=W||r!=RULE||g<=prev||v!=tv||n.is_some()||
+            !((st=="SCHEDULED"&&t==Some(TRIGGER))||(st=="CANCELLED"&&t.is_none())){return guard("FIXTURE_REMINDER");}
+        let proof:i64=db.query_row("SELECT count(*) FROM domain_event e JOIN operation_receipt r ON r.workspace_id=e.workspace_id AND r.command_id=e.command_id WHERE e.workspace_id=? AND e.event_kind='RestoreStoreReview' AND r.operation='RestoreStoreReview' AND e.entity_id=? AND e.version=? AND json_extract(e.payload_json,'$.previousGeneration')=? AND json_extract(e.payload_json,'$.desiredGeneration')=? AND json_extract(e.payload_json,'$.highWater')>=? AND json_extract(e.payload_json,'$.highWater')+1=? AND json_extract(r.result_json,'$.resultVersions.reminder-M1')=? AND json_extract(r.result_json,'$.commandId')=r.command_id",
+            params![W,RULE,g,prev,g,prev,g,g],|r|r.get(0))?;
+        if prev==0 {
+            if g!=1||st!="SCHEDULED"||proof!=0{return guard("FIXTURE_REMINDER");}
+        }else if proof==1&&st=="CANCELLED"{restores+=1;}
+        else if proof!=0||g!=prev+1||st==prior{return guard("FIXTURE_REMINDER");}
+        prev=g;prior=st;
+    }
+    let total:i64=db.query_row("SELECT count(*) FROM domain_event WHERE event_kind='RestoreStoreReview'",[],|r|r.get(0))?;
+    let receipts:i64=db.query_row("SELECT count(*) FROM operation_receipt WHERE operation='RestoreStoreReview'",[],|r|r.get(0))?;
+    if prev==0||total!=restores||receipts!=restores{return guard("FIXTURE_REMINDER");}Ok(())
+}
+pub(super) fn fence_restore(db:&mut Connection,command:&str,high:i64,now:i64)->StoreResult<i64>{
+    fk_on(db)?;
+    if !valid_id(command)||!command.starts_with("restore-")||high<0||now<0{return guard("INVALID_INPUT");}
+    let tx=db.transaction_with_behavior(TransactionBehavior::Immediate)?;
+    let before=view(&tx)?;
+    let water=high.max(before.reminder_generation);
+    if water>=MAX_VERSION||before.workspace_version>=MAX_VERSION{return guard("STALE_VERSION");}
+    let next=water+1;
+    changed(tx.execute("UPDATE reminder_rule SET enabled=0,version=? WHERE workspace_id=? AND id=? AND version=?",params![next,W,RULE,before.reminder_generation])?)?;
+    tx.execute("INSERT INTO reminder_intent VALUES(?,?,?,?,'CANCELLED',NULL,(SELECT version FROM task WHERE workspace_id=? AND id='pending-M1'),NULL)",params![occurrence(),next,W,RULE,W])?;
+    changed(tx.execute("UPDATE workspace SET version=version+1 WHERE id=? AND version=?",params![W,before.workspace_version])?)?;
+    let payload:String=tx.query_row("SELECT json_object('previousGeneration',?,'highWater',?,'desiredGeneration',?)",params![before.reminder_generation,water,next],|r|r.get(0))?;
+    let result:String=tx.query_row("SELECT json_object('commandId',?,'recordIds',json_array(?),'resultVersions',json_object(?,?,?,?),'warnings',json_array(),'pendingExternalOperations',json_array())",params![command,RULE,W,before.workspace_version+1,RULE,next],|r|r.get(0))?;
+    tx.execute("INSERT INTO operation_receipt VALUES(?,?,?,?,?,?)",params![W,command,"RestoreStoreReview",digest(&payload),result,now])?;
+    tx.execute("INSERT INTO domain_event SELECT ?,COALESCE(MAX(seq),0)+1,?,?,?,?,?,? FROM domain_event WHERE workspace_id=?",params![W,command,"RestoreStoreReview",RULE,next,now,payload,W])?;
+    let after=view(&tx)?;
+    if after.reminder_enabled||after.reminder_generation!=next{return guard("ACTIVATION_REMINDER");}
+    verify_academic(&tx)?;tx.commit()?;Ok(next)
+}
 fn changed(n:usize)->StoreResult<()> { if n==1 {Ok(())}else{guard("STALE_VERSION")} }
 
 pub(super) fn execute(db:&mut Connection,id:&str,action:Action,review:&str,confirmed:bool,now:i64)->StoreResult<AcademicReceipt>{
@@ -205,6 +246,16 @@ mod tests {
     }
     fn counts(db:&Connection)->(i64,i64){
         db.query_row("SELECT (SELECT count(*) FROM operation_receipt),(SELECT count(*) FROM domain_event)",[],|r|Ok((r.get(0)?,r.get(1)?))).unwrap()
+    }
+    #[test] fn restore_fence_preserves_history_and_requires_review(){
+        let mut db=ready();run(&mut db,"archive",Action::Archive);
+        assert_eq!(fence_restore(&mut db,"restore-one",9,3).unwrap(),10);
+        let v=view(&db).unwrap();assert!(v.archived);assert_eq!(v.pending_reminders,0);
+        assert_eq!(db.query_row("SELECT count(*) FROM reminder_intent",[],|r|r.get::<_,i64>(0)).unwrap(),3);
+        run(&mut db,"restore",Action::Restore);run(&mut db,"review",Action::ReviewReminder);
+        assert_eq!(view(&db).unwrap().reminder_generation,11);
+        db.execute("UPDATE domain_event SET payload_json='{}' WHERE event_kind='RestoreStoreReview'",[]).unwrap();
+        assert!(view(&db).is_err());
     }
     #[test] fn seed_has_completed_history_and_pending_work() {
         let db=ready();let v=view(&db).unwrap();
