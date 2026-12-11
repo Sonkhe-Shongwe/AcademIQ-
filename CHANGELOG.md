@@ -467,3 +467,7 @@ Consolidated current P1 Windows routing, consumed grants, portable/native handof
 ## 2026-12-11 | EV-0136 P1 native custody candidate
 
 Fixed synthetic registered/pending custody, source/revision linkage and guarded restart checks authored; five new native tests, 19 total pending. DB+blob recovery/epoch fencing and target desktop journey remain. No P0 edits, runtime execution, formal credit, authority or scope change.
+
+## 2026-12-11 | EV-0137 P1 native backup/staging candidate
+
+Guarded database and four custody payload backup, full table comparison, sealed validation and isolated restore staging authored; eight new tests, 27 pending. Writable activation/epoch fencing and desktop journey remain. No P0 edits, runtime, formal credit or authority change.

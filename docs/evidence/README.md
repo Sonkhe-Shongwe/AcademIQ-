@@ -140,6 +140,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0134 | [Native academic lifecycle candidate](2026-12-11-EV-0134-p1-native-lifecycle-candidate.md) | Bounded FX-06 transaction and Windows guarded store source, 11 new tests unexecuted, no runtime credit |
 | EV-0135 | [Documentation audit and continuity reconciliation](2026-12-11-EV-0135-documentation-audit.md) | Current routing, scope and evidence consolidated; 33 fixture joins, 36 appropriate-revision pins; no source or earned-credit change |
 | EV-0136 | [Native registered/pending custody candidate](2026-12-11-EV-0136-p1-native-custody-candidate.md) | Five new Windows tests authored, 19 total unexecuted; no runtime or earned-credit change |
+| EV-0137 | [Native academic backup and sealed staging candidate](2026-12-11-EV-0137-p1-native-backup-staging-candidate.md) | Eight new native tests authored, 27 total unexecuted; no runtime or earned-credit change |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

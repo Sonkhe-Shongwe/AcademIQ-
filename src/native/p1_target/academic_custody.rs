@@ -4,6 +4,8 @@
 //! workspace identity and removal of unused helpers. No general import API,
 //! automatic pending promotion, backup, restore activation or power-loss claim.
 use super::*;
+#[path = "academic_backup.rs"]
+pub(super) mod academic_backup;
 use rusqlite::params;
 use sha2::{Digest, Sha256};
 use std::{fs, io::{Read, Write}};

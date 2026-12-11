@@ -5,6 +5,8 @@ use crate::{academic_schema,academic_lifecycle};
 pub use crate::academic_lifecycle::{Action,View,AcademicReceipt};
 #[path = "academic_custody.rs"]
 mod academic_custody;
+use academic_custody::academic_backup;
+pub use academic_backup::AcademicBackupReceipt;
 
 pub struct AcademicStore {
     db: Connection,
@@ -52,6 +54,11 @@ impl AcademicStore {
     }
     // Trusted synthetic fixture preparation only; never a renderer command.
     pub fn seed_synthetic_custody(&mut self,now:i64)->StoreResult<()>{academic_custody::seed(self,now)}
+    // Trusted synthetic core only; not a renderer path API.
+    pub fn create_backup(&mut self,root:&Path,k:&str)->StoreResult<AcademicBackupReceipt>{academic_backup::create_backup(self,root,k)}
+    pub fn validate_backup(path:&Path)->StoreResult<AcademicBackupReceipt>{academic_backup::validate_backup(path)}
+    pub fn stage_restore(bundle:&Path,root:&Path,k:&str)->StoreResult<AcademicBackupReceipt>{academic_backup::stage_restore(bundle,root,k)}
+    pub fn validate_generation(path:&Path)->StoreResult<AcademicBackupReceipt>{academic_backup::validate_generation(path)}
     pub fn view(&mut self)->StoreResult<View>{
         self.guarded(|db|{
             let tx=db.transaction_with_behavior(crate::TransactionBehavior::Deferred)?;

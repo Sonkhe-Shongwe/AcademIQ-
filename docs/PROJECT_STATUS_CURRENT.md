@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-11: EV-0136 native custody source candidate. P1 bounded portable milestones verified 5/5; C01/C02 accepted, C03 Windows target pending. EV-0131 portable custody 95/95, EV-0133 reported Windows preflight passed, EV-0134/0136 native schema/lifecycle/private store and fixed registered/pending custody candidate uncompiled (19 tests authored). [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
+Updated 2026-12-11: EV-0137 native backup and sealed restore staging source candidate. P1 bounded portable milestones verified 5/5; C01/C02 accepted, C03 Windows target pending. EV-0131 portable custody 95/95, EV-0133 reported Windows preflight passed, EV-0134/0136/0137 native schema/lifecycle/private store, registered/pending custody and sealed backup/staging candidate uncompiled (27 tests authored). [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
 
 ## Product development dashboard (primary)
 
@@ -32,7 +32,7 @@ Packages formally closed: 1/11. Original delivery checks earned: 5/33 (15.2%). N
 | P1-M04 | Verified | [EV-0116](evidence/2026-12-10-EV-0116-p1-academic-lifecycle-slice.md), [EV-0117](evidence/2026-12-11-EV-0117-p1-work-lifecycle.md): 17/17 restore/history, 16/16 actual task/reminder lifecycle; desired intent only, no native delivery |
 | P1-M05 | Verified | [EV-0124](evidence/2026-12-11-EV-0124-p1-browser-verified.md): 42/42 HTTP, 24/24 owner-reported actual WSL keyboard/browser journey; exact source pins matched; target follow-up outstanding; migration custody verified EV-0131 |
 
-Prior EV-0135: 5/5; current EV-0136: 5/5 (0 pp). Formal P1 2/3 unchanged. Five additional native custody tests authored, no compilation/runtime or new earned credit.
+Prior EV-0136: 5/5; current EV-0137: 5/5 (0 pp). Formal P1 2/3 unchanged. Eight additional native backup/staging tests authored, no compilation/runtime or new earned credit.
 
 ## Lifecycle and delivery (governance)
 
@@ -47,7 +47,7 @@ Prior EV-0135: 5/5; current EV-0136: 5/5 (0 pp). Formal P1 2/3 unchanged. Five a
 | A6 | In progress; bounded P0 accepted, P1-M01/M02/M03/M04/M05 bounded portable verified |
 | A7 | Not started; separate authorization |
 
-| Metric | Prior EV-0135 | Current EV-0136 |
+| Metric | Prior EV-0136 | Current EV-0137 |
 | --- | ---: | ---: |
 | Accepted planning milestones | 5/8 (62.5%) | 5/8 (62.5%) |
 | P-series packages started | 2/11 (18.2%) | 2/11 (18.2%) |
