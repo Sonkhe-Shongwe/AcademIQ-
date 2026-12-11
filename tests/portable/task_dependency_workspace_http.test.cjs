@@ -52,6 +52,25 @@ async function main(){
   check('reopen persists explicit remaining estimate and history',r.status===200&&task(a).state==='OPEN'&&task(a).remaining_minutes===45&&r.html.includes('Actual effort: 20 minutes')&&r.html.includes('REOPEN'));
   await stop();await start();r=await view(a);
   check('restart preserves graph and reopening history',r.status===200&&r.html.includes('REOPEN')&&task(a).remaining_minutes===45&&edges()[0].predecessor_id===b);
+  // Two distinct module scopes; use the same signed forms as a real user.
+  let g=await get(origin);g=await submit(g.html,'Create programme',{label:'Synthetic programme',institution:'',qualification:''});assert.equal(g.status,200);
+  const programme=query('SELECT id FROM programme')[0].id,programmeURL=origin+'/?programme='+programme;
+  g=await submit(g.html,'Create period',{label:'Year',startDate:'',endDate:'',zone:''});assert.equal(g.status,200);
+  const period=query('SELECT id FROM academic_period')[0].id;
+  for(const label of ['Module A','Module B']){
+   g=await get(programmeURL);g=await submit(g.html,'Register module',{label,code:'',creditsMilli:'',startDate:'',endDate:'',homePeriodId:period});assert.equal(g.status,200);
+  }
+  const mods=query('SELECT id,label FROM module_instance ORDER BY label'),ma=mods[0].id,mb=mods[1].id;
+  const createLinked=async(m,title)=>{const p=await get(moduleURL(m));const result=await submit(p.html,'Create task',{...fields(title),taskAssessment:''});assert.equal(result.status,200);return rows().find(x=>x.title===title).id;};
+  const la=await createLinked(ma,'Module task A'),lb=await createLinked(mb,'Module task B');
+  const crossURL=moduleURL(ma)+'&task='+la+'&depScope='+mb;
+  r=await get(crossURL);
+  check('cross-module task selector requires explicit confirmation',r.status===200&&r.html.includes('Confirm dependency across task scopes')&&r.html.includes('Module task B'));
+  const crossBefore=snapshot(),crossTicket=ticket(r.html,'Add dependency');
+  const unconfirmed=await post(crossTicket,{dependencyTask:lb,dependencyDirection:'AFTER'});
+  check('cross-module missing confirmation rejects without effects',unconfirmed.status===400&&snapshot()===crossBefore);
+  r=await post(crossTicket,{dependencyTask:lb,dependencyDirection:'AFTER',crossModuleConfirmed:'yes'});
+  check('confirmed cross-module edge visible from both endpoints',r.status===200&&r.html.includes('Remove dependency: Module task B')&&edges().some(e=>e.predecessor_id===la&&e.successor_id===lb)&&(await get(moduleURL(mb)+'&task='+lb)).html.includes('Prerequisite: '));
   await stop();const legacy=path.join(root,'legacy.sqlite');app=openWorkspace(legacy,{assessment:true,personalTargets:true,taskManagement:true});origin=await app.listen();r=await get(origin+'/?work=1');r=await submit(r.html,'Create task',fields('Legacy'));
   check('v11 interface does not expose v12 operations',r.status===200&&!r.html.includes('Dependency task scope')&&!r.html.includes('Reopen task'));
   console.log('P2_TASK_DEPENDENCY_WORKSPACE_HTTP_PASSED '+passed);
