@@ -29,7 +29,7 @@ The A-series governs lifecycle authority; P-series is the adopted 33-check deliv
 | P9 | Integration, performance, security and recovery | Applicable AC-01 through AC-12 |
 | P10 | Packaging, installation and release readiness | AC-06/07/08/10; TG08 |
 
-P0 bounded delivery accepted EV-0110 (9/9, 3/3); P1 next under existing portable authority, remaining packages not started. Owner adopted A5 [blueprint](implementation/A5_IMPLEMENTATION_BLUEPRINT.md) and [delivery matrix](implementation/A5_DELIVERY_MATRIX.json) with 33 check identities under ADR-024 phased portable A6 grant. Exact empirical thresholds, conditional check disposition and applicable gate prerequisites remain outstanding. ADR-025 permits isolated native feasibility and ADR-026 permits phased native P0 implementation and synthetic integration; no A7 authority. P10 may span A7; release is separate. Map shared checks without double counting product credit. Optional AI and Explorer do not enlarge the 12-family denominator without explicit owner decision.
+P0 bounded delivery accepted EV-0110 (9/9, 3/3); P1 portable milestones verified and C01/C02 accepted EV-0129. C03 Windows follow-up active under ADR-031; P2-P10 not started. Owner adopted A5 [blueprint](implementation/A5_IMPLEMENTATION_BLUEPRINT.md) and [delivery matrix](implementation/A5_DELIVERY_MATRIX.json) with 33 check identities under ADR-024 phased portable A6 grant. Exact empirical thresholds, conditional check disposition and applicable gate prerequisites remain outstanding. ADR-025 permits isolated native feasibility and ADR-026 permits phased native P0 implementation and synthetic integration; no A7 authority. P10 may span A7; release is separate. Map shared checks without double counting product credit. Optional AI and Explorer do not enlarge the 12-family denominator without explicit owner decision.
 
 ## Reporting discipline
 
@@ -57,7 +57,7 @@ Retain the exact EV-0074 P0-M01 through P0-M09 objectives and traces in the scor
 
 ### P1: Academic workspace (5 milestones)
 
-Dependencies: P0. Applicable gates: TG05. AC: AC-01, AC-05, AC-07. Formal closure: P1-C01, P1-C02, P1-C03; see original fixture specifications. Status: active portable package; M01/M02/M03/M04 verified EV-0112/0113/0115/0117; M05 verified EV-0124 at bounded portable scope; 5/5 milestones, C01/C02 individually accepted EV-0129 (2/3), C03 and applicable TG05/target follow-up pending. This catalogue is a fixed reporting baseline, not new execution authority.
+Dependencies: P0. Applicable gates: TG05. AC: AC-01, AC-05, AC-07. Formal closure: P1-C01, P1-C02, P1-C03; see original fixture specifications. Status: active P1; M01/M02/M03/M04 verified EV-0112/0113/0115/0117, M05 EV-0124 at bounded portable scope; 5/5 milestones, C01/C02 accepted EV-0129 (2/3), portable recovery/custody verified EV-0126/0128/0131. C03 and applicable TG05 Windows target follow-up pending under ADR-031; see current target plan and live state. This catalogue is a fixed reporting baseline, not new execution authority.
 
 | Milestone | Deliverable | Existing check / fixture trace | Completion evidence required |
 | --- | --- | --- | --- |

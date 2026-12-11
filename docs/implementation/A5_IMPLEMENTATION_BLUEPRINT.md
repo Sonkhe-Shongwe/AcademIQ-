@@ -1,6 +1,6 @@
 # A5 | Implementation blueprint (working baseline v0.1)
 
-Status: accepted by owner under ADR-024 (2026-12-10); phased portable A6 authorized subject to applicable prerequisites; ADR-026 subsequently admits phased native P0 source and synthetic integration, not final stack selection. Historical draft sections below are retained as planning evidence, not live authority. A4 was accepted on 2026-12-09. Adopted design source: [3c093c3](https://github.com/Sonkhe-Shongwe/AcademIQ-/commit/3c093c3cd7904f81f8635a12707c1c1c35ed3882), verified owner report 44/44, source 120/120, [EV-0026](../evidence/2026-12-09-A4-corrected-browser-verification.md). No new production tests or runtime gates closed. Original prototype remains historical; do not revive retired alternatives.
+Status: accepted by owner under ADR-024 (2026-12-10); phased portable A6 authorized subject to applicable prerequisites; ADR-026 subsequently admits phased native P0 source and synthetic integration, ADR-031 bounded P1 synthetic Windows follow-up; neither is final stack selection. Historical draft sections below are retained as planning evidence, not live authority. A4 was accepted on 2026-12-09. Adopted design source: [3c093c3](https://github.com/Sonkhe-Shongwe/AcademIQ-/commit/3c093c3cd7904f81f8635a12707c1c1c35ed3882), verified owner report 44/44, source 120/120, [EV-0026](../evidence/2026-12-09-A4-corrected-browser-verification.md). No new production tests or runtime gates closed. Original prototype remains historical; do not revive retired alternatives.
 
 ## 1. Outcomes and architecture boundary
 
@@ -78,4 +78,4 @@ ADR-022 adopted and ADR-023 grants isolated A2/A5 synthetic probes using existin
 
 ## Adoption (ADR-024)
 
-Owner adopted A5 blueprint and authorized phased portable A6. Original 33 check IDs retained; gate prerequisites and thresholds unresolved; native commitments and A7 held. Earlier proposed/pending status historical. At EV-0037 P0 was underway with no full delivery credit (historical). EV-0110 subsequently closed bounded P0; P1 portable next. [EV-0037](../evidence/2026-12-10-A6-P0-command-boundary.md).
+Owner adopted A5 blueprint and authorized phased portable A6. Original 33 check IDs retained; gate prerequisites and thresholds unresolved; native commitments and A7 held. Earlier proposed/pending status historical. At EV-0037 P0 was underway with no full delivery credit (historical). EV-0110 subsequently closed bounded P0; EV-0129 accepted the two original portable P1 checks, with C03 Windows target follow-up under ADR-031. Current status belongs in the scorecard. [EV-0037](../evidence/2026-12-10-A6-P0-command-boundary.md).

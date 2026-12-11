@@ -459,3 +459,7 @@ Owner-reported nine preserved artifact pins, 252 selected cache archive checks, 
 ## 2026-12-11 | EV-0134 native academic lifecycle candidate
 
 Fixed synthetic FX-06 transaction path and guarded Windows store adapter authored. Archive, restore, explicit desired reminder review, scoped state digest and atomic receipt/event. 11 new tests plus prior three schema tests unexecuted; no Rust build or target execution. P0 and portable unchanged; P1 formal 2/3, overall 5/33, R0.
+
+## 2026-12-11 | EV-0135 documentation audit and continuity reconciliation
+
+Consolidated current P1 Windows routing, consumed grants, portable/native handoffs, scorecard, risk and acceptance guidance. All 33 original fixture/check joins and five earned passes retained; 36 receipt pins reconciled at appropriate revision. Historical evidence preserved, uncertain raw hash/probe claims excluded. No application/test source changes, runtime execution, authority expansion or earned credit; P1 2/3, overall 5/33, R0.

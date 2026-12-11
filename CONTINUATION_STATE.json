@@ -38,10 +38,10 @@
         "A5 adopted; independently testable portable slices under ADR-024 and phased native P0 implementation/synthetic integration under ADR-026; applicable TG prerequisites retained",
         "P0 bounded delivery accepted EV-0110; ADR-027 exact installer execution/removal consumed. P1 portable under ADR-024 and bounded target follow-up under ADR-031; no irreversible native commitment, further installer execution, production data, deployment, release, paid services, global installation or private transfer; A7 separate.",
         "Exact verified R0 project-scoped dependencies and rights preflight before build; permanent workspace; no production data",
-        "ADR-028: explicit one-time P1-WSL-001 project-scoped Ubuntu-24.04 verification setup and synthetic browser run authorized. Pinned Node/wheels/official browser revision only, private ext4 execution companion and ignored primary-clone logs; no system libraries installation, global changes, policy bypass, production or native grant. Stop and reconcile failures; no replay without reconciliation.",
-        "ADR-029: explicit narrow Ubuntu-24.04 system-library installation grant for libnspr4, libnss3, libasound2t64 and necessary libasound2-data. P1-WSL-002 only; APT simulation, approved signed Ubuntu repository candidates, exact versions, no unrelated configuration, upgrades or removals. Root only for this library transaction; browser tests non-root. Preserve all other restrictions and partial artifacts.",
-        "ADR-030: owner-approved APT metadata refresh within existing Ubuntu-24.04 and resumed four-package ADR-029 grant, P1-WSL-003 only. No unrelated upgrades/removals, repository configuration, extra packages or redownload of toolchain. Refresh signed indexes, guard exact candidate plan, download before install, separate readiness and tests, preserve prior failed evidence. Root only for approved APT stage.",
-        "ADR-031: owner approves bounded synthetic P1 Windows native development and target verification for original FX-06 and applicable TG05 only, conditional on portable migration custody verification. Existing rights-cleared R0 dependencies and tools, preserve P0 and owner data, no installation, settings changes, additional dependency acquisition without separate applicable authority, production commitment, deployment, release, A7 or P2. Administrator PowerShell for owner-local steps."
+        "ADR-028: explicit one-time P1-WSL-001 project-scoped Ubuntu-24.04 verification setup and synthetic browser run authorized. Pinned Node/wheels/official browser revision only, private ext4 execution companion and ignored primary-clone logs; no system libraries installation, global changes, policy bypass, production or native grant. Stop and reconcile failures; no replay without reconciliation. Historical one-time grant consumed EV-0124; no replay.",
+        "ADR-029: explicit narrow Ubuntu-24.04 system-library installation grant for libnspr4, libnss3, libasound2t64 and necessary libasound2-data. P1-WSL-002 only; APT simulation, approved signed Ubuntu repository candidates, exact versions, no unrelated configuration, upgrades or removals. Root only for this library transaction; browser tests non-root. Preserve all other restrictions and partial artifacts. Historical one-time grant consumed EV-0124; no replay.",
+        "ADR-030: owner-approved APT metadata refresh within existing Ubuntu-24.04 and resumed four-package ADR-029 grant, P1-WSL-003 only. No unrelated upgrades/removals, repository configuration, extra packages or redownload of toolchain. Refresh signed indexes, guard exact candidate plan, download before install, separate readiness and tests, preserve prior failed evidence. Root only for approved APT stage. Historical one-time grant consumed EV-0124; no replay.",
+        "ADR-031: owner approves bounded synthetic P1 Windows native development and target verification for original FX-06 and applicable TG05 only, conditional on portable migration custody verification. Existing rights-cleared R0 dependencies and tools, preserve P0 and owner data, no installation, settings changes, additional dependency acquisition without separate applicable authority, production commitment, deployment, release, A7 or P2. Administrator PowerShell for owner-local steps. Portable prerequisite passed EV-0131; existing environment preflight passed per owner EV-0133. Exact selected graph/features and unpacked source checks remain before build."
       ],
       "authorizationRequired": false
     },
@@ -1298,6 +1298,11 @@
       "path": "docs/evidence/2026-12-11-EV-0134-p1-native-lifecycle-candidate.md",
       "purpose": "Bounded native FX-06 transaction and Windows private store candidate, 11 new tests authored, runtime pending",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0135-documentation-audit.md",
+      "purpose": "Documentation-only P1 audit, current routing, authority, evidence and acceptance reconciliation; historical records preserved",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1306,10 +1311,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0134: bounded native FX-06 lifecycle and Windows guarded store source authored, fixed M1 fixture, stale review/confirmation and receipt replay, archive suppression and explicit reminder review. Eight lifecycle and three Windows adapter tests authored; prior three schema tests pending, 14 total. Static source review and isolated SQLite JSON key probe only; no Rust compile/product runtime. P0/portable source pins unchanged. P1 5/5 milestones, formal 2/3, overall 5/33.",
+    "evidenceSummary": "EV-0135 documentary audit only: current records reconciled, original 33 check/fixture identities and five passes matched, 35 current source/test/contract/runner pins matched and one historical README pin matched at its original commit. P1 5/5 bounded portable milestones, 2/3 formal; P0 3/3; overall 5/33; 14 native tests authored/unexecuted. EV-0131 portable recovery and EV-0133 owner-reported preflight retained; no runtime execution or credit.",
     "unexecutedChecks": [
       "P1-C03/FX-06 Windows target and applicable TG05 evidence pending. EV-0134 8 lifecycle + 3 guarded store tests, prior 3 schema tests unexecuted; no staged Rust build yet. Complete Windows registered/pending document custody and DB+blob recovery with epoch fencing, narrow desktop bridge and actual keyboard journey, selected graph/features and unpacked source validation before offline locked build.",
-      "Static review of new source against exact native guard/schema and portable lifecycle; isolated SQLite 3.46.1 JSON path primitive passed, not the product runtime. Rust compiler not present in disposable container. Native validator not executed; connector-equivalent checks EV-0134; owner-local state not re-read after EV-0133.",
+      "EV-0135 connector-equivalent structural audit; no native validator, Rust build, runtime or owner-local inspection. EV-0133 older local HEAD clean at observation only. EV-0123 raw report hash and EV-0134 isolated SQLite primitive result are not independently reproducible from retained evidence inspected here; neither is used for acceptance.",
       "Remaining 28 original delivery checks; P0 three accepted EV-0110 and P1 two accepted EV-0129.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1352,7 +1357,7 @@
       "id": "AQ-A2-DEBT",
       "severity": "high",
       "summary": "TG01-TG08 runtime and rights gates outstanding; A2 conditional only.",
-      "mitigation": "Retain gates; phased portable A6 and native P0 source/integration under ADR-026 with applicable TG prerequisites. No irreversible production-native choice or release acceptance without evidence and authority."
+      "mitigation": "Retain applicable gate prerequisites; ADR-024 phased portable, ADR-026 closed bounded native P0, ADR-031 bounded synthetic P1 Windows follow-up. No irreversible native or release commitment without evidence and authority."
     },
     {
       "id": "AQ-EOS-RUNTIME",
@@ -1370,7 +1375,7 @@
       "id": "AQ-P0-TARGET-RESIDUALS",
       "severity": "medium",
       "summary": "Bounded elevated synthetic P0 passes; ordinary-user compatibility, general long-path support, actual specialist workloads, full cold/warm statistics, version-to-version installer upgrade and final rights remain unverified.",
-      "mitigation": "Preserve applicable TG01/05/07/08, AC/F and existing P9/P10 obligations; no claim of production native readiness or redistribution. Administrator-only owner workflow retained. P1 portable only under ADR-024; new native authority separate."
+      "mitigation": "Preserve applicable TG01/05/07/08, AC/F and existing P9/P10 obligations; no production readiness/redistribution claim. Administrator-only owner workflow retained. Preserve P0 artifacts and v2 source; ADR-031 grants only separate P1 synthetic target work."
     },
     {
       "id": "AQ-P1-M01-PORTABLE",
@@ -1382,7 +1387,7 @@
   "blockers": [
     {
       "id": "AQ-TG",
-      "summary": "TG01-TG08 outstanding; ADR-024 portable A6 and ADR-026 phased native P0 synthetic implementation permitted; full production-native acceptance/irreversible commitments blocked pending applicable evidence and authority",
+      "summary": "TG01-TG08 remain open; ADR-024 portable A6, closed bounded native P0 under ADR-026 and bounded P1 synthetic Windows follow-up under ADR-031 allowed with applicable evidence. Full production-native acceptance/irreversible commitments blocked.",
       "severity": "high",
       "blockingTarget": "Applicable native, dependency, integration and acceptance commitments"
     },
@@ -1422,7 +1427,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "21d99da25cf4a3b753a77aab303f54318180fe73",
+      "remoteHeadSha": "e7e355d060d3f8e5eca8540540b16109df7688d2",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1431,7 +1436,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0134 native bounded fixed synthetic FX-06 lifecycle and guarded Windows store candidate prepared, 11 new tests plus prior 3 schema tests unexecuted. Next implement relevant Windows private registered document/pending stage custody and complete academic backup/restore/epoch fencing using existing P0 guard/custody/recovery as reference; preserve actual guard checks and P0 source. Then narrow Tauri desktop bridge and keyboard journey, deterministic distinct staged candidate with exact pinned source, verify actual selected graph/features and unpacked cache before offline locked compile. Consolidate indispensable local build/runtime after complete candidate ready; no replay EV-0133 or portable suites. ADR-031 only; no dependency acquisition/installation, production data, irreversible commitment, deployment/release/A7 or P2. P1 5/5 bounded, formal 2/3, overall 5/33. No owner-local action requested now.",
+  "nextAuthorizedAction": "EV-0135 documentation-only audit complete; resume EV-0134 next action. Under ADR-031 implement bounded Windows private registered document/pending stage custody and complete academic DB+blob recovery/epoch fencing using existing P0 guards/recovery as reference, then narrow Tauri desktop bridge and FX-06 keyboard journey. Preserve P0/portable source and existing artifacts. Prepare distinct deterministic staged candidate; exact selected graph/features and unpacked cache validation before offline locked compile. Consolidate indispensable local build/runtime after candidate ready; no replay EV-0133 or portable suites. No new dependency acquisition/installation, production, irreversible commitment, deployment/release/A7 or P2. P1 5/5 bounded milestones, formal 2/3, overall 5/33. No owner action requested.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1944,6 +1949,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0134-p1-native-lifecycle-candidate.md",
       "role": "EV-0134 fixed synthetic native academic lifecycle and guarded Windows adapter authored, no native compilation or target credit"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0135-documentation-audit.md",
+      "role": "EV-0135 document audit; no source, runtime, requirement, acceptance or authority change"
     }
   ],
   "existingGovernance": {
@@ -1964,16 +1973,18 @@
     "migratedFromSchemaVersion": "academiq-pilotodin-continuation:2"
   },
   "environmentSnapshot": {
-    "capturedAt": "2026-12-09",
-    "os": "Owner reports Windows 11 x64; remote migration via GitHub connector",
-    "shell": "Owner-local not inspected",
+    "capturedAt": "2026-12-11",
+    "os": "Owner-reported EV-0133 Windows 10.0.26300 x64; WSL Ubuntu-24.04 portable companion per EV-0124/0131; current local state not independently inspected",
+    "shell": "Administrator PowerShell mandatory for owner-local host actions; non-root WSL tests; one-time APT root grant consumed. Connector route for current audit.",
     "tools": {
-      "Engineering-OS": "0.6.3 reported installed; AcademIQ activation pending"
+      "Engineering-OS": "0.6.3 reported installed; AcademIQ activation pending",
+      "Windows target": "EV-0133 owner-reported Rust/Cargo 1.99.1, x64 MSVC 14.51.36231, SDK 10.0.26100.0, WebView2 machine registration 158.0.4370.61, Python 3.12.3; 252 cached archives verified per owner; actual build/launch pending",
+      "Portable companion": "EV-0124/0131 Node 22.16.0, SQLite 3.49.1, Python 3.12.3, Playwright 1.57.0, Chromium 143.0.7499.4; setup grants consumed"
     },
     "ecosystemCounts": {}
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "2a80492aef3888e9135101583d401972a5bd7a445ca961779571ce38749f7adf"
+    "canonicalSha256": "80d78c2ab1f92cbf6880e7f44b3473b9b04aaad6c3d0075a846705aa48896c50"
   }
 }

@@ -1,6 +1,6 @@
 # AcademIQ | Decision register
 
-**Current decision:** ADR-024 governs phased portable A6; ADR-022/023 remain applicable to external runtime and isolated feasibility. Earlier proposals and time-bounded grants are historical; read later explicit decisions and native state. No implicit extension to native/release authority.
+**Current decision:** ADR-024 governs phased portable A6; bounded native P0 under ADR-026 is closed, ADR-027 installer authority consumed, ADR-028/029/030 WSL setup grants consumed EV-0124. ADR-031 narrowly authorizes P1 synthetic Windows follow-up, portable prerequisite and reported environment preflight satisfied EV-0131/0133. ADR-022/023 retain their applicable runtime/feasibility scope. Read native state for live routing. No new installation, production-native/release authority or P2 before P1 closure.
 
 | ID | Decision | Status |
 | --- | --- | --- |
