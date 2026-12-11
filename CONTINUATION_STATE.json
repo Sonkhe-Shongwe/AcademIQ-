@@ -1242,6 +1242,11 @@
       "path": "docs/evidence/2026-12-11-EV-0127-p1-writable-activation-prepared.md",
       "purpose": "P1 writable activation and v6-v7 migration interruption candidate, 27 runtime checks prepared, syntax and isolated lease probe only",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0128-p1-writable-activation-verified.md",
+      "purpose": "Owner-reported exact EV-0127 activation 22/22 and migration interruption 5/5, seven pins and exit 0",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1250,10 +1255,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0127: writable academic activation controller and 22 activation plus 5 migration interruption tests authored; syntax checked, isolated SQLite competing-connection lease and reacquisition probe passed, exact product runtime not executed. EV-0126 recovery 63/63 retained. P1 5/5 (100%) bounded milestones, formal P1 0/3, overall 3/33.",
+    "evidenceSummary": "EV-0128: owner-reported exact seven pins; writable activation 22/22 and v6-v7 migration interruption 5/5, total 27/27 exit 0. EV-0126 63/63 retained, 90 checks across two batches including 43 P0 regressions. P1 5/5 bounded milestones, formal P1 0/3, overall 3/33 unchanged. Target, integration and applicable TG05 adjudication remain.",
     "unexecutedChecks": [
-      "P1-C01/02/03 remain unearned. EV-0127 22 activation and 5 migration interruption assertions pending; broader runtime integration, full pre-migration DB+blob recovery, native scheduler/worker/target follow-up and applicable TG05 adjudication remain. No full P2/P4/P5 or native credit.",
-      "Connector syntax and exact Git pins checked; isolated local Node SQLite lease probe passed, exact full repository runtime not executed. Owner WSL synthetic batch required. Raw owner-local data/revision and native state validator not independently accessed. Connector-equivalent structural checks EV-0127.",
+      "P1-C01/02/03 formal adjudication remains. EV-0128 bounded writable activation, desired reminder generation fencing and v6-v7 migration interruption passed; browser/native activation wiring, full pre-migration DB+blob proof, native scheduler/worker reconciliation and FX-06 supported-target follow-up are not established. Evaluate applicable P1 scope against original TG05/fixtures; no full gate or native credit.",
+      "Owner-pasted output with seven pin markers reconciled to exact published tree; raw local logs/files and native validator not independently accessed. Connector-equivalent structural checks EV-0128; local synchronization and dirty state unknown.",
       "Remaining 30 original delivery checks; P0 three bounded checks accepted EV-0110",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1316,8 +1321,8 @@
     {
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
-      "summary": "P1-M01 through M05 bounded portable verified, including owner-reported WSL browser journey 24/24 and HTTP 42/42. UI synthetic-only loopback; no authentication against other local processes or production use. Scoped revisions and synthetic candidates read-only, 20-row pages, period form maximum 99 active choices, narrow task/reminder lifecycle and archive limits 200 tasks/rules retained. Browser focus measured on skip link, narrow viewport checked on one page, not full accessibility audit. Bounded academic DB+blob backup and sealed restore verified EV-0126; actual writable activation, migration interruption, cross-epoch reminder reconciliation, FX-06 Windows target follow-up, native integration, P2/P4/P5 behavior remain. P0 native v2 unchanged.",
-      "mitigation": "EV-0127 writable academic controller and migration interruption tests prepared, runtime pending. Bounded private trusted POSIX root, single-controller SQLite lease, 100 epochs/1000 occurrence high-water rows; existing backup limits retained. Epoch supplied by trusted caller; no browser/native wiring or protection against arbitrary same-UID direct database access. No actual native reconciliation, worker quiescence, full pre-migration blob proof or power-loss claim. Existing WSL runner only, no install."
+      "summary": "P1-M01 through M05 bounded portable verified, including owner-reported WSL browser journey 24/24 and HTTP 42/42. UI synthetic-only loopback; no authentication against other local processes or production use. Scoped revisions and synthetic candidates read-only, 20-row pages, period form maximum 99 active choices, narrow task/reminder lifecycle and archive limits 200 tasks/rules retained. Browser focus measured on skip link, narrow viewport checked on one page, not full accessibility audit. Bounded academic DB+blob backup and sealed restore verified EV-0126; bounded trusted writable activation, desired reminder generation fencing and v6-v7 SQLite migration interruption verified EV-0128; full pre-migration DB+blob recovery, browser activation wiring, FX-06 Windows target follow-up, native integration, P2/P4/P5 behavior remain. P0 native v2 unchanged.",
+      "mitigation": "EV-0128 activation 22/22 and migration interruption 5/5 passed per owner output; existing backup limits, private POSIX root, single-controller lease, 100 epochs/1000 occurrence high-water rows remain. Trusted caller supplies epoch; no native scheduler calls, worker quiescence, same-UID adversary protection, full migration blob proof or power-loss claim. Audit applicable closure predicates before further implementation. No new installation or P2 progression before P1 closure."
     }
   ],
   "blockers": [
@@ -1357,7 +1362,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "ae1ba2e242440dda7af7f86bc156fa3ca012ad7b",
+      "remoteHeadSha": "a23afec51222b45ec764bbd606ac4027312fcc54",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1366,7 +1371,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0127: execute exact containing-commit synthetic WSL batch 22 academic activation + 5 v6-v7 migration interruption tests, using existing pinned Node 22.16.0 and ignored archive/log, Administrator PowerShell and non-root Linux companion. No installation, merge/reset or replay of prior suites. Reconcile actual results; fix actual defects, then assess P1-C01/02/03 and applicable TG05/FX-06 supported-target authority. New trusted controller is not wired into browser or native runtime, no scheduler/worker or full pre-migration blob migration proof. P1 5/5 bounded, formal 0/3, overall 3/33. No production, native commitment, deployment, release, A7 or P2 progression before P1 closure.",
+  "nextAuthorizedAction": "EV-0128 reconciles EV-0127 22/22 writable academic activation and 5/5 migration interruption, seven exact pins, exit 0. No replay. Next perform original P1-C01/02/03, FX-04/05/06 and applicable TG05 E01-E05 closure audit against exact receipts; identify minimum remaining portable integration/pre-migration custody proof and supported-target authority. Implement only actual in-scope gaps, consolidate indispensable local checks, present any native/target authority decision separately without inferring approval. Preserve all original criteria and denominators; no P2 before P1 closure. No additional installation, production data, deployment, release, A7 or native commitment. P1 5/5 bounded, formal 0/3, overall 3/33. No owner execution requested now.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1851,6 +1856,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0127-p1-writable-activation-prepared.md",
       "role": "EV-0127 bounded portable E05 writable activation/epoch and migration candidate, runtime pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0128-p1-writable-activation-verified.md",
+      "role": "EV-0128 bounded portable writable activation, epoch/reminder reconciliation and v6-v7 migration interruption verified; package closure audit remains"
     }
   ],
   "existingGovernance": {
@@ -1881,6 +1890,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "7203a27a1b45ae4579b38623f66529d447eb5fdf1615d76564ada0159bc7c537"
+    "canonicalSha256": "73a6eb3af7c4bc329c50323030239414df69857e12733f41b524106455dcff54"
   }
 }

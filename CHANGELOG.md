@@ -431,3 +431,7 @@ Owner-reported exact 63/63 WSL recovery checks: 20 academic v7 backup/sealed res
 ## 2026-12-11 | EV-0127 writable activation candidate
 
 Trusted portable academic writable restore controller, external epoch journal, pre-switch backup and desired reminder review fencing authored. 22 activation and five migration interruption checks pending, syntax and isolated SQLite lease probe passed. No native integration or formal credit. R0.
+
+## 2026-12-11 | EV-0128 writable activation verified
+
+Owner-reported exact 27/27 activation and migration interruption checks, seven source pins and exit 0. Previous 63/63 recovery retained. No product source changes, P1 5/5 bounded, formal 3/33 unchanged. Original closure audit next; target and integration limitations retained. R0.
