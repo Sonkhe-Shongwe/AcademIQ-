@@ -427,3 +427,7 @@ Audit identified P0 v2-only backup validation and sealed-only restore. Explicit 
 ## 2026-12-11 | EV-0126 academic recovery verified
 
 Owner-reported exact 63/63 WSL recovery checks: 20 academic v7 backup/sealed restore, 22 P0 backup and 21 P0 sealed restore regressions. All seven source pins reconciled. No source changes; P1 5/5 bounded, formal 3/33 unchanged. Writable activation, migration and reminder reconciliation/target proof remain. R0.
+
+## 2026-12-11 | EV-0127 writable activation candidate
+
+Trusted portable academic writable restore controller, external epoch journal, pre-switch backup and desired reminder review fencing authored. 22 activation and five migration interruption checks pending, syntax and isolated SQLite lease probe passed. No native integration or formal credit. R0.

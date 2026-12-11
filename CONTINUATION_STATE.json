@@ -1237,6 +1237,11 @@
       "path": "docs/evidence/2026-12-11-EV-0126-p1-academic-recovery-verified.md",
       "purpose": "Owner-reported EV-0125 academic DB+blob backup and sealed restore 20/20; P0 regression 43/43, seven exact source pins, exit 0",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0127-p1-writable-activation-prepared.md",
+      "purpose": "P1 writable activation and v6-v7 migration interruption candidate, 27 runtime checks prepared, syntax and isolated lease probe only",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1245,10 +1250,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0126: owner-reported exact EV-0125 seven source pins, academic v7 backup/sealed restore 20/20 and P0 recovery regressions 43/43, total 63/63, exit 0. Node 22.16.0 SQLite 3.49.1 Linux. Bounded E04 and sealed E05 evidence verified; actual writable switch, migration interruption, epoch/reminder reconciliation and target follow-up pending. P1 5/5 (100%) bounded, formal P1 0/3 and overall 3/33 unchanged.",
+    "evidenceSummary": "EV-0127: writable academic activation controller and 22 activation plus 5 migration interruption tests authored; syntax checked, isolated SQLite competing-connection lease and reacquisition probe passed, exact product runtime not executed. EV-0126 recovery 63/63 retained. P1 5/5 (100%) bounded milestones, formal P1 0/3, overall 3/33.",
     "unexecutedChecks": [
-      "P1-C01/02/03 remain unearned pending closure adjudication. EV-0126 academic backup and sealed restore 63/63 passed; actual writable restore activation, store epoch and reminder reconciliation, migration interruption and FX-06 supported-target follow-up remain. No full TG05, P2/P4/P5 or native credit.",
-      "Owner-pasted runtime output with seven source-pin markers reconciled to exact published tree; raw owner log, local filesystem and native validator not independently accessed. Connector-equivalent structural checks EV-0126. Owner-local clone sync/dirty state unknown.",
+      "P1-C01/02/03 remain unearned. EV-0127 22 activation and 5 migration interruption assertions pending; broader runtime integration, full pre-migration DB+blob recovery, native scheduler/worker/target follow-up and applicable TG05 adjudication remain. No full P2/P4/P5 or native credit.",
+      "Connector syntax and exact Git pins checked; isolated local Node SQLite lease probe passed, exact full repository runtime not executed. Owner WSL synthetic batch required. Raw owner-local data/revision and native state validator not independently accessed. Connector-equivalent structural checks EV-0127.",
       "Remaining 30 original delivery checks; P0 three bounded checks accepted EV-0110",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1267,7 +1272,9 @@
       "python tests/portable/workspace_browser.py",
       "node tests/portable/academic_backup.test.cjs",
       "node tests/portable/private_backup.test.cjs",
-      "node tests/portable/restore_staging.test.cjs"
+      "node tests/portable/restore_staging.test.cjs",
+      "node tests/portable/academic_activation.test.cjs",
+      "node tests/portable/academic_migration_interruption.test.cjs"
     ],
     "checkedCriteria": [
       "P0-C01",
@@ -1310,7 +1317,7 @@
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
       "summary": "P1-M01 through M05 bounded portable verified, including owner-reported WSL browser journey 24/24 and HTTP 42/42. UI synthetic-only loopback; no authentication against other local processes or production use. Scoped revisions and synthetic candidates read-only, 20-row pages, period form maximum 99 active choices, narrow task/reminder lifecycle and archive limits 200 tasks/rules retained. Browser focus measured on skip link, narrow viewport checked on one page, not full accessibility audit. Bounded academic DB+blob backup and sealed restore verified EV-0126; actual writable activation, migration interruption, cross-epoch reminder reconciliation, FX-06 Windows target follow-up, native integration, P2/P4/P5 behavior remain. P0 native v2 unchanged.",
-      "mitigation": "EV-0126 academic v7 backup/sealed restore 20/20 and P0 recovery regression 43/43 passed per owner receipts. Bounded 32 MiB DB, 64 MiB total, 1000 custody operations/registered blobs and existing file limits. Next writable activation, migration interruption and cross-epoch desired reminder reconciliation in existing portable synthetic scope. No native scheduling or Windows target proof inferred; no P2 before P1 closure."
+      "mitigation": "EV-0127 writable academic controller and migration interruption tests prepared, runtime pending. Bounded private trusted POSIX root, single-controller SQLite lease, 100 epochs/1000 occurrence high-water rows; existing backup limits retained. Epoch supplied by trusted caller; no browser/native wiring or protection against arbitrary same-UID direct database access. No actual native reconciliation, worker quiescence, full pre-migration blob proof or power-loss claim. Existing WSL runner only, no install."
     }
   ],
   "blockers": [
@@ -1350,7 +1357,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "a590de7db754c8a29a8768b9f660e963b744f40e",
+      "remoteHeadSha": "ae1ba2e242440dda7af7f86bc156fa3ca012ad7b",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1359,7 +1366,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0126 verified EV-0125 academic v7 DB+blob backup and sealed restore, owner-reported 20/20 plus 43/43 P0 regression, seven exact pins, exit 0. No replay. Next implement bounded portable writable restore activation and store epoch/desired reminder reconciliation under ADR-024, preserving sealed backups and complete old/new state; inspect existing native P0 activation design as reference only, preserve immutable schema and scoped commands. Test interruption before/after activation, stale epoch/receipt handling, durable reminder review without native scheduling, and remaining migration interruption proof. FX-06 supported-target follow-up and P1 adjudication remain; no P2 before closure. No owner action now, no new installations, native commitment, production data, deployment, release or A7 authority. P1 5/5 bounded, formal 0/3, overall 3/33.",
+  "nextAuthorizedAction": "EV-0127: execute exact containing-commit synthetic WSL batch 22 academic activation + 5 v6-v7 migration interruption tests, using existing pinned Node 22.16.0 and ignored archive/log, Administrator PowerShell and non-root Linux companion. No installation, merge/reset or replay of prior suites. Reconcile actual results; fix actual defects, then assess P1-C01/02/03 and applicable TG05/FX-06 supported-target authority. New trusted controller is not wired into browser or native runtime, no scheduler/worker or full pre-migration blob migration proof. P1 5/5 bounded, formal 0/3, overall 3/33. No production, native commitment, deployment, release, A7 or P2 progression before P1 closure.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1840,6 +1847,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0126-p1-academic-recovery-verified.md",
       "role": "EV-0126 bounded academic recovery runtime verified; writable activation, migration interruption, epochs and reminder reconciliation still open"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0127-p1-writable-activation-prepared.md",
+      "role": "EV-0127 bounded portable E05 writable activation/epoch and migration candidate, runtime pending"
     }
   ],
   "existingGovernance": {
@@ -1870,6 +1881,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "d0572ad8e5cf15cf60bebc7a81c6cfae103da783b269dc71ff7eaeacd243cd3c"
+    "canonicalSha256": "7203a27a1b45ae4579b38623f66529d447eb5fdf1615d76564ada0159bc7c537"
   }
 }
