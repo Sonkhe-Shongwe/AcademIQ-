@@ -491,3 +491,7 @@ Separate all locked provenance checks from selected Windows rights-review checks
 ## 2026-12-11 | EV-0142 target attempt 001 stopped
 
 Owner screenshot shows static_vcruntime-3.0.0 unpacked source mismatch before compilation. Preserve attempt and cache; read-only full selected inventory diagnosis prepared, no retry or acceptance credit.
+
+## 2026-12-11 | EV-0143 single missing README diagnosis
+
+Owner diagnostic confirms only static_vcruntime-3.0.0 README.md missing. Bounded verified archive recovery plus unchanged attempt 002 wrapper prepared. No native test or acceptance credit.

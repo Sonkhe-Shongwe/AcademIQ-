@@ -1,5 +1,7 @@
 # P1 native target | consolidated owner handoff
 
+**EV-0143 current action:** Attempt 001 diagnostic isolated one missing README.md in static_vcruntime-3.0.0. Use the pinned recovery wrapper `research/probes/p1_native/recover_readme_and_run.py` in a new `.academiq-local/p1-native/handoff-0143/` directory from the verified EV-0143 containing commit. It restores exactly the missing reviewed file and launches unchanged runner attempt 002 only after verification. The original commands below are historical. No retry if any new failure. [Evidence](../evidence/2026-12-11-EV-0143-p1-readme-recovery.md).
+
 **STOP EV-0142:** Attempt 001 stopped before compile on unpacked static_vcruntime-3.0.0. The original commands below are historical; do not repeat them. Run only the pinned read-only diagnostic in [EV-0142](../evidence/2026-12-11-EV-0142-p1-target-attempt001-stop.md), return the mismatch/error/summary lines, and reconcile before any new attempt.
 
 ADR-031, EV-0140 with EV-0141 pre-execution correction. This batch is bounded synthetic FX-06 and applicable TG05 only. It is not a release, installation or A7 grant. Prior EV-0133 preflight and portable suites are not replayed. Use only the existing primary clone, Administrator PowerShell and already installed tools. No reset, merge, cleanup, downloads of dependencies, or P0 executable rebuild. Fetch Git source only. Run once; retain any partial result and reconcile before another attempt.

@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-11: EV-0142 target attempt 001 stopped before compilation on unpacked source mismatch; diagnosis pending. P1 bounded portable milestones verified 5/5; C01/C02 accepted, C03 Windows target pending. EV-0131 portable custody 95/95, EV-0133 reported Windows preflight passed, EV-0134/0136/0137/0138/0139 native schema/lifecycle/private store, custody, backup/staging, writable activation and desktop bridge candidate uncompiled (36 tests authored). [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
+Updated 2026-12-11: EV-0143 owner diagnostic isolated missing README; guarded recovery and attempt 002 pending. P1 bounded portable milestones verified 5/5; C01/C02 accepted, C03 Windows target pending. EV-0131 portable custody 95/95, EV-0133 reported Windows preflight passed, EV-0134/0136/0137/0138/0139 native schema/lifecycle/private store, custody, backup/staging, writable activation and desktop bridge candidate uncompiled (36 tests authored). [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
 
 ## Product development dashboard (primary)
 
@@ -32,7 +32,7 @@ Packages formally closed: 1/11. Original delivery checks earned: 5/33 (15.2%). N
 | P1-M04 | Verified | [EV-0116](evidence/2026-12-10-EV-0116-p1-academic-lifecycle-slice.md), [EV-0117](evidence/2026-12-11-EV-0117-p1-work-lifecycle.md): 17/17 restore/history, 16/16 actual task/reminder lifecycle; desired intent only, no native delivery |
 | P1-M05 | Verified | [EV-0124](evidence/2026-12-11-EV-0124-p1-browser-verified.md): 42/42 HTTP, 24/24 owner-reported actual WSL keyboard/browser journey; exact source pins matched; target follow-up outstanding; migration custody verified EV-0131 |
 
-Prior EV-0141: 5/5; current EV-0142: 5/5 (0 pp). Formal P1 2/3 unchanged. Attempt 001 stopped before compilation on unpacked static_vcruntime-3.0.0; 0/36 native tests executed, no new earned credit.
+Prior EV-0142: 5/5; current EV-0143: 5/5 (0 pp). Formal P1 2/3 unchanged. Diagnostic 251/252 exact, one missing README; 0/36 native tests executed.
 
 ## Lifecycle and delivery (governance)
 
@@ -47,7 +47,7 @@ Prior EV-0141: 5/5; current EV-0142: 5/5 (0 pp). Formal P1 2/3 unchanged. Attemp
 | A6 | In progress; bounded P0 accepted, P1-M01/M02/M03/M04/M05 bounded portable verified |
 | A7 | Not started; separate authorization |
 
-| Metric | Prior EV-0141 | Current EV-0142 |
+| Metric | Prior EV-0142 | Current EV-0143 |
 | --- | ---: | ---: |
 | Accepted planning milestones | 5/8 (62.5%) | 5/8 (62.5%) |
 | P-series packages started | 2/11 (18.2%) | 2/11 (18.2%) |
