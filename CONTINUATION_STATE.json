@@ -1268,6 +1268,11 @@
       "path": "research/probes/p1_wsl/verify_migration_custody.py",
       "purpose": "Pinned non-root WSL migration custody verification runner, 95 planned checks",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0131-p1-migration-custody-verified.md",
+      "purpose": "EV-0130 migration custody 10/10 and affected recovery regressions 85/85, owner-uploaded complete output, 22 pins reconciled",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1276,10 +1281,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0130: ADR-031 limited P1 target grant adopted, exact pre-v7 DB+blob backup profile and explicit offline migration wrapper prepared, 10 new tests + 85 affected regressions pending. Three JS files syntax checked, isolated read-only VACUUM INTO probe passed; no product runtime execution. P1 5/5 bounded milestones, formal 2/3, overall 5/33.",
+    "evidenceSummary": "EV-0131: owner-uploaded EV-0130 migration custody 10/10 and 85/85 affected regressions, total 95/95 exit 0; 22 exact source pins reconciled. Bounded offline v6 complete pre-migration DB+blob proof verified, ADR-031 portable prerequisite satisfied. P1 5/5 milestones, formal 2/3, overall 5/33; Windows target pending.",
     "unexecutedChecks": [
-      "P1-C03/FX-06 supported-target follow-up and applicable TG05 evidence pending. EV-0130 10 v6 custody migration checks and 85 affected recovery regressions pending. ADR-031 target plan conditional on successful portable batch and exact rights/toolchain preflight; no new native source or execution yet. Full later product obligations retained.",
-      "Three changed JS files syntax compiled; local read-only SQLite VACUUM INTO primitive passed, no exact full product runtime execution. Owner local raw data/files and native validator not independently accessed. Connector-equivalent structural checks EV-0130; local synchronization/dirty status unknown.",
+      "P1-C03/FX-06 Windows target and applicable TG05 native adapter evidence pending. EV-0131 portable migration custody 95/95 passed; no new native source, build or target execution yet. ADR-031 requires exact existing rights/toolchain/cache preflight before build; later full product obligations retained.",
+      "Complete owner-uploaded clipboard output inspected and SHA256 recorded; 22 reported pin markers reconciled against pinned runner and published tree. Local filesystem/installed toolchain and native state validator not independently accessed; owner-local sync/dirty status unknown. Connector-equivalent structural checks EV-0131.",
       "Remaining 28 original delivery checks; P0 three accepted EV-0110 and P1 two accepted EV-0129.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1345,8 +1350,8 @@
     {
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
-      "summary": "P1-M01 through M05 bounded portable verified, including owner-reported WSL browser journey 24/24 and HTTP 42/42. UI synthetic-only loopback; no authentication against other local processes or production use. Scoped revisions and synthetic candidates read-only, 20-row pages, period form maximum 99 active choices, narrow task/reminder lifecycle and archive limits 200 tasks/rules retained. Browser focus measured on skip link, narrow viewport checked on one page, not full accessibility audit. Bounded academic DB+blob backup and sealed restore verified EV-0126; bounded trusted writable activation, desired reminder generation fencing and v6-v7 SQLite migration interruption verified EV-0128; full pre-migration DB+blob recovery, browser activation wiring, FX-06 Windows target follow-up, native integration, P2/P4/P5 behavior remain. P0 native v2 unchanged.",
-      "mitigation": "EV-0130 explicit offline v6 pre-migration complete backup and migration wrapper authored, ten new tests plus 85 regressions pending. Requires serialized DB and custody writers; not automatic startup integration or general v6 restore API. ADR-031 permits narrow Windows synthetic target work conditional on portable proof and rights/toolchain preflight; no actual target implementation or execution yet. No P2 until C03 adjudicated."
+      "summary": "P1-M01 through M05 bounded portable verified, including owner-reported WSL browser journey 24/24 and HTTP 42/42. UI synthetic-only loopback; no authentication against other local processes or production use. Scoped revisions and synthetic candidates read-only, 20-row pages, period form maximum 99 active choices, narrow task/reminder lifecycle and archive limits 200 tasks/rules retained. Browser focus measured on skip link, narrow viewport checked on one page, not full accessibility audit. Bounded academic DB+blob backup and sealed restore verified EV-0126; bounded trusted writable activation, desired reminder generation fencing and v6-v7 SQLite migration interruption verified EV-0128; bounded offline v6 pre-migration DB+blob proof verified EV-0131; browser activation wiring, FX-06 Windows target follow-up, native integration, P2/P4/P5 behavior remain. P0 native v2 unchanged.",
+      "mitigation": "EV-0131 v6 complete pre-migration backup and offline migration wrapper 10/10, affected recovery regressions 85/85 passed. Serialized DB/custody writers required; no automatic startup integration or generic v6 restore API. ADR-031 portable prerequisite satisfied, exact existing native rights/toolchain preflight and synthetic target development/verification next. No new installs or P2 before C03 adjudicated."
     }
   ],
   "blockers": [
@@ -1364,7 +1369,7 @@
     },
     {
       "id": "AQ-P1-TARGET-AUTH",
-      "summary": "ADR-031 grants bounded P1 Windows synthetic target development/verification conditional on portable custody verification. FX-06 supported Windows evidence and applicable TG05 target adapter evidence not yet executed; preserve all installation, production and release holds.",
+      "summary": "ADR-031 bounded P1 Windows synthetic grant active for preflight; portable prerequisite verified EV-0131. Exact existing rights/toolchain preflight, native implementation and FX-06/applicable TG05 Windows evidence remain. No installation, production or release authority.",
       "severity": "high",
       "blockingTarget": "P1-C03 and P1 closure/P2 progression"
     }
@@ -1392,7 +1397,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "c732371b5ddfcc7e5d890fe9eecbf4afa8fd82dd",
+      "remoteHeadSha": "75f0a77cd3d62eddc127420867abe3b87cd0e4ee",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1401,7 +1406,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0130: execute exact containing-commit WSL migration-008 batch via research/probes/p1_wsl/verify_migration_custody.py, 10 new migration custody tests and 85 affected backup/staging/activation regressions, 22 exact source pins. Existing Node 22.16.0, private non-root companion, ignored archive/log, Administrator PowerShell. No install or replay of unrelated suites. Reconcile actual results then under ADR-031 bounded P1 synthetic Windows target grant inspect native P0 adapter and rights/toolchain cache, implement minimal distinct target candidate and prepare exact FX-06 and relevant TG05 target evidence per docs/implementation/P1_TARGET_VERIFICATION_PLAN.md; no new dependencies/installation, production data, irreversible commitment, release or A7. Do not infer C03 pass or start P2 before closure. P1 5/5 milestones, 2/3 formal, overall 5/33. Preserve failed artifacts.",
+  "nextAuthorizedAction": "EV-0131: migration-008 exact 95/95 (10 new, 85 affected regressions), 22 source pins, exit 0; ADR-031 portable prerequisite satisfied. Do not replay. Next inspect accepted native P0 guard/store/desktop and existing exact Cargo locks/rights receipts, design minimal distinct P1 native candidate per docs/implementation/P1_TARGET_VERIFICATION_PLAN.md, verify existing Windows toolchain/cache/WebView2 availability via scoped read-only preflight before build. Preserve accepted P0 artifacts and owner data. Only existing rights-cleared R0 dependencies; no new installations/settings, production data, irreversible commitment, deployment, release or A7. Execute actual FX-06 and applicable target recovery proof before C03 adjudication/P2. P1 5/5 milestones, formal 2/3, overall 5/33. No owner-local action requested in this receipt.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1898,6 +1903,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0130-p1-migration-custody-target-grant.md",
       "role": "EV-0130 owner grants narrow P1 synthetic Windows target development and verification, no installs or A7; migration custody candidate prepared"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0131-p1-migration-custody-verified.md",
+      "role": "EV-0131 bounded portable v6-v7 migration custody proof verified, ADR-031 portable prerequisite satisfied; target preflight next"
     }
   ],
   "existingGovernance": {
@@ -1928,6 +1937,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "a041c8262c56c5887f687866b50b202b26c5a577fdad6ddc973989406ec3b544"
+    "canonicalSha256": "5dec3261ed05a0d0fcba9957a88b554a497049cb38ccb33fd31a54a2033bcd4e"
   }
 }

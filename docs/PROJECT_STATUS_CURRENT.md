@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-11: EV-0130 migration custody candidate prepared, 10 new + 85 affected recovery regression checks pending; ADR-031 bounded P1 target grant. P1 5/5 milestones, 2/3 formal; P0 9/9, 3/3; 5/33 overall. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
+Updated 2026-12-11: EV-0131 migration custody 10/10 and affected recovery regressions 85/85, total 95/95; ADR-031 portable prerequisite satisfied, Windows target preflight next. P1 5/5 milestones, 2/3 formal; P0 9/9, 3/3; 5/33 overall. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
 
 ## Product development dashboard (primary)
 
@@ -30,9 +30,9 @@ Packages formally closed: 1/11. Original delivery checks earned: 5/33 (15.2%). N
 | P1-M02 | Verified | [EV-0113](evidence/2026-12-10-EV-0113-p1-module-membership-portable.md): 30/30 new, year and repeated modules, membership and archive guards |
 | P1-M03 | Verified | [EV-0114](evidence/2026-12-10-EV-0114-p1-workspace-source-slice.md), [EV-0115](evidence/2026-12-10-EV-0115-p1-scoped-revision-identity.md): 17/17 navigation/source links, 19/19 scoped revision and fixture candidate isolation; P5 import/extraction remains open |
 | P1-M04 | Verified | [EV-0116](evidence/2026-12-10-EV-0116-p1-academic-lifecycle-slice.md), [EV-0117](evidence/2026-12-11-EV-0117-p1-work-lifecycle.md): 17/17 restore/history, 16/16 actual task/reminder lifecycle; desired intent only, no native delivery |
-| P1-M05 | Verified | [EV-0124](evidence/2026-12-11-EV-0124-p1-browser-verified.md): 42/42 HTTP, 24/24 owner-reported actual WSL keyboard/browser journey; exact source pins matched; target follow-up and migration custody proof outstanding |
+| P1-M05 | Verified | [EV-0124](evidence/2026-12-11-EV-0124-p1-browser-verified.md): 42/42 HTTP, 24/24 owner-reported actual WSL keyboard/browser journey; exact source pins matched; target follow-up outstanding; migration custody verified EV-0131 |
 
-Prior EV-0129: 5/5; current EV-0130: 5/5 (0 pp). Formal 2/3 unchanged; FX-06 portable pass, target pending. Migration custody candidate unverified; ADR-031 bounded target grant conditional on portable proof and preflight.
+Prior EV-0130: 5/5; current EV-0131: 5/5 (0 pp). Formal 2/3 unchanged; portable migration custody verified 95/95. FX-06 target pending; ADR-031 existing rights/toolchain preflight next.
 
 ## Lifecycle and delivery (governance)
 
@@ -47,7 +47,7 @@ Prior EV-0129: 5/5; current EV-0130: 5/5 (0 pp). Formal 2/3 unchanged; FX-06 por
 | A6 | In progress; bounded P0 accepted, P1-M01/M02/M03/M04/M05 bounded portable verified |
 | A7 | Not started; separate authorization |
 
-| Metric | Prior EV-0129 | Current EV-0130 |
+| Metric | Prior EV-0130 | Current EV-0131 |
 | --- | ---: | ---: |
 | Accepted planning milestones | 5/8 (62.5%) | 5/8 (62.5%) |
 | P-series packages started | 2/11 (18.2%) | 2/11 (18.2%) |
@@ -97,6 +97,7 @@ EV-0077: M07 writable activation sub-slice passed 10/10. Both milestone numerato
 | P1-M01 portable | 33/33 new; 26/26 P0 store regression | [EV-0112](evidence/2026-12-10-EV-0112-p1-programme-period-portable.md); Linux Node/SQLite, not native or full FX-04 |
 | P1 academic recovery | 20/20 new; 43/43 P0 regression | [EV-0126](evidence/2026-12-11-EV-0126-p1-academic-recovery-verified.md); owner-reported exact WSL batch, sealed restore not writable activation |
 | P1 writable activation and migration | 22/22 + 5/5 | [EV-0128](evidence/2026-12-11-EV-0128-p1-writable-activation-verified.md); exact owner-reported WSL batch; trusted controller, desired reminder fencing and v6-v7 SQLite interruption only |
+| P1 migration custody | 10/10 new; 85/85 affected recovery regression | [EV-0131](evidence/2026-12-11-EV-0131-p1-migration-custody-verified.md); complete owner-uploaded output; 22 pins, exit 0 |
 | P0 portable | 206/206 | [EV-0045](evidence/2026-12-10-A6-P0-foundation-readiness.md), eight suites, 62 request schemas; POSIX startup/custody/backup/sealed restore selection; no live activation |
 | Native Windows store | 116/116 (100%; 0 change vs 026; 7 ignored) | [EV-0094](evidence/2026-12-10-EV-0094-m09-regression-pass-staging-resume.md); fixture 027 14/14 pins, 26/26 markers, new test executable receipt |
 | Native Windows real restart | 1/1 (100%; 0.25s) | EV-0092 same fixture, prior log and executable receipts match |
@@ -124,6 +125,6 @@ Do not sum suites or count repeated runs as new assertions. Historical source ch
 
 ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. ADR-027 exact synthetic installer execution/removal completed and consumed; no irreversible stack selection, other installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 bounded closure achieved; next portable P1 only, applicable TG05 retained. R0 additional expenditure.
 
-Next: execute EV-0130 95-check migration custody batch, then bounded ADR-031 P1 Windows target follow-up per [plan](implementation/P1_TARGET_VERIFICATION_PLAN.md), subject to exact preflight. No new install or P2 before P1 closure.
+Next: bounded ADR-031 P1 Windows target preflight and distinct synthetic implementation per [plan](implementation/P1_TARGET_VERIFICATION_PLAN.md). EV-0131 portable prerequisite passed; no new install or P2 before closure.
 
 Historical failures and superseded instructions remain in the [evidence register](evidence/README.md), [changelog](../CHANGELOG.md) and [pre-audit scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/308303a0bb613c6ea98afe2bcf8d702baa2a2618/docs/PROJECT_STATUS_CURRENT.md). Local unpublished work unknown; retired Claude alternative excluded. No historical evidence deleted.

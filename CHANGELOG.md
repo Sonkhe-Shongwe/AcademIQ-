@@ -443,3 +443,7 @@ Independent review of exact retained evidence earns original portable P1-C01/C02
 ## 2026-12-11 | EV-0130 migration custody candidate and target grant
 
 Explicit v6 complete backup and offline migration route prepared; 10 new and 85 affected regression checks pending. ADR-031 narrowly authorizes synthetic P1 Windows target development/verification following portable pass and preflight; no native changes or execution, no installer or release. P1 2/3, overall 5/33 unchanged. R0.
+
+## 2026-12-11 | EV-0131 portable migration custody verified
+
+Complete owner-uploaded 95/95 result (10 new, 85 affected regressions), 22 exact pins, exit 0. Bounded portable migration custody gap resolved. ADR-031 target preflight next; no new source or formal credit. P1 2/3, overall 5/33, R0.
