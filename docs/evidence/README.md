@@ -198,6 +198,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0192 | [M03 core/HTTP pass](2026-12-11-EV-0192-p2-m03-core-http-pass.md) | 345/345 owner-observed, 64 browser-only checks next |
 | EV-0193 | [M03 browser suite stop](2026-12-11-EV-0193-p2-m03-browser-suite-stop.md) | First browser suite process failed, read-only receipt diagnosis pending |
 | EV-0194 | [M03 browser locator correction](2026-12-11-EV-0194-task-browser-locator-correction.md) | Verified traceback and reproduced locator issue; corrected browser-only handoff 64 pending |
+| EV-0195 | [Browser bootstrap parser correction](2026-12-11-EV-0195-browser-bootstrap-parser-correction.md) | b194 bootstrap STOP; regex reproduced and corrected; b195 64 pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

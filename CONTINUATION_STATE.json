@@ -1890,6 +1890,16 @@
       "path": "docs/evidence/2026-12-11-EV-0194-task-browser-locator-correction.md",
       "purpose": "EV-0194 diagnostic and isolated locator reproduction evidence",
       "status": "verified"
+    },
+    {
+      "path": "tools/diagnostics/p2_m03_browser_recovery.py",
+      "purpose": "EV-0195 corrected browser bootstrap parser candidate",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0195-browser-bootstrap-parser-correction.md",
+      "purpose": "EV-0195 owner-observed stop and isolated parser reproduction",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1898,9 +1908,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0194 owner-observed diagnostic verified hashes and pinpointed Priority locator timeout; isolated Chromium reproduction 0 exact-label matches, 1 scoped selector and keyboard HIGH success. Test-only correction, new full browser run unexecuted. EV-0192 345/345 retained; 64 browser outstanding.",
+    "evidenceSummary": "EV-0195 b194 bootstrap STOP, no browser result; synthetic Python regex probe reproduced over-escape and corrected matching, 53 EV-0194 pins unchanged. m191 345/345 retained, 64 browser pending. No new credit.",
     "unexecutedChecks": [
-      "EV-0194 corrected b194 browser-only 64 checks, m191 345/345 retained; b191 consumed. M03 closure, M04 reopen/dependency/history and FX-08/P2-C02; M05 FX-09/P2-C03.",
+      "EV-0195 b195 browser-only 64 checks; m191 retained, b191/b194 consumed; M03 closure, M04 reopen/dependency/history and FX-08/P2-C02; M05 FX-09/P2-C03.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 26 original delivery checks; P0 3/3, P1 3/3 and P2-C01 passed at bounded scope.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1994,8 +2004,8 @@
     {
       "id": "AQ-P2-M03-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0194 nested select locator timeout isolated and corrected; full browser batch pending. 345/345 core/HTTP retained. Association moves, objective P7 and M04 pending.",
-      "mitigation": "Execute only corrected b194, preserve failed b191, verify prior receipts without replay and reconcile actual results."
+      "summary": "EV-0195 b194 bootstrap parser defect corrected; corrected browser test still unexecuted; 345/345 retained, 64 pending. Association moves, objective P7 and M04 pending.",
+      "mitigation": "Run only b195 with original receipt gates and parser self-test; park if further failure."
     }
   ],
   "blockers": [
@@ -2035,7 +2045,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "f085db9bde2f513a421702c9641efc77885a6f58",
+      "remoteHeadSha": "1207c051412ee1e0fcf3165485c9554a81557bbd",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -2044,7 +2054,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0194 b191 diagnostic hashes verified, 1 partial PASS, TimeoutError 5000ms traceback 108/78/68/31, exact Priority nested select label locator reproduced in isolated Chromium. First causal correction: only test locators taskPriority/taskAssessment changed, 14 checks unchanged, product pins unchanged. m191 345/345 retained. Execute new b194 browser-only once via tools/diagnostics/p2_m03_browser_resume.py blob 188639c9d0e123f05da836d47339804c7b17eaa4, corrected test blob 3485b9dafe394d5721ab6dc68a94dd0f12993e35, exact EV-0194 containing commit, docs/implementation/P2_M03_VERIFICATION_HANDOFF.md. Verify prior receipts and failed receipt/source; no core replay, 64 browser checks. No blind retry; reconcile screenshot. P2 2/5 verified, 1/3 formal, 7/33 overall, M03 closure and M04/FX-08/C02 open. No installation, CI, live data, native expansion, paid service, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0195 b194 owner-observed STOP BOOTSTRAP FAILURE_CAUSE_CHANGED rows empty; over-escaped Python traceback regex reproduced and corrected with positive/negative synthetic parser checks. No product or test changes, 53 pins unchanged, m191 345/345 retained. Execute b195 browser-only once via tools/diagnostics/p2_m03_browser_recovery.py blob 2740099440c0f52699dfff37501236d6eb4306ab, containing commit, docs/implementation/P2_M03_VERIFICATION_HANDOFF.md; validate b194 STOP and absence of WSL attempt plus prior receipts, 64 checks. Both prior browser commands consumed. Bounded second correction in verification sequence; if further failure, park for evidence review, no blind retry. P2 2/5, 1/3 formal, 7/33 overall, M03 and M04/FX-08/C02 pending. No installations, CI, live data, native expansion, paid service, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2797,6 +2807,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0194-task-browser-locator-correction.md",
       "role": "EV-0194 causal browser locator correction, no new acceptance credit"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0195-browser-bootstrap-parser-correction.md",
+      "role": "EV-0195 bootstrap stop and parser correction; no new acceptance credit"
     }
   ],
   "existingGovernance": {
@@ -2829,6 +2843,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "a5502801683c3c3075a72173d35226415ebe6cef38012aff99dbcc19edca8932"
+    "canonicalSha256": "5a159f09d2b29d51504161cb9daf8f69058ccb60f076d534dda3ce1a6e115a03"
   }
 }
