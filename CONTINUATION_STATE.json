@@ -1288,6 +1288,11 @@
       "path": "research/probes/p1_native/preflight.py",
       "purpose": "Read-only Windows toolchain and prior selected dependency/cache verification",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0133-p1-native-preflight-verified.md",
+      "purpose": "Owner-reported pinned Windows preflight pass: nine prior artifacts, 252 selected cached archive identities, installed toolchain and registration",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1296,10 +1301,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0132: reviewed native v2 guard/store, prior 252 selected dependency identities, exact P0 lock/review/package evidence and FX-06. Five native v3-v7 DDL blobs compared byte-for-byte to verified portable templates (16 tables, 12 indexes); schema adapter and three tests authored, preflight runner prepared. No Rust/Python runtime execution or target credit. EV-0131 95/95 retained; P1 5/5 milestones, formal 2/3, overall 5/33.",
+    "evidenceSummary": "EV-0133: owner-pasted EV-0132 pinned preflight passed, nine artifact markers, 252 selected cached archive checks, x64 Rust/MSVC/SDK and WebView2 registration, elevated, exit 0. Old local HEAD reported clean, pinned archive workflow retained. No native product compile or runtime evidence; EV-0131 95/95 retained. P1 5/5 milestones, formal 2/3, overall 5/33.",
     "unexecutedChecks": [
-      "P1-C03/FX-06 Windows target and applicable TG05 target evidence pending. EV-0132 read-only local preflight of nine exact prior artifacts, 252 selected cached archives, pinned Rust/MSVC/SDK and WebView2 registration pending. New v7 adapter not integrated or compiled; three native schema tests unexecuted. Full later product obligations retained.",
-      "Five exact DDL templates independently compared against current pinned portable source; native Rust and Python runner statically authored/reviewed, not compiled or executed. Owner-local cache/toolchain, dirty state, raw files and native validator not independently accessed. Connector-equivalent structural checks EV-0132.",
+      "P1-C03/FX-06 Windows target and applicable TG05 evidence pending. EV-0133 preflight passed per owner; new native v7 adapter not integrated or compiled, three native schema tests unexecuted. Need scoped operations/custody/recovery and desktop journey, exact offline selected graph/features and unpacked cache checks before compilation. Full later product obligations retained.",
+      "Owner-pasted preflight markers reconciled with exact published runner and nine declared pins, not independent local artifact-byte or toolchain verification. Local HEAD e356bf482dd112c293c403e9419f62a960cb9c87 reported tracked/untracked clean at observation only; not synchronized to main. Native validator not run; connector-equivalent structural checks EV-0133.",
       "Remaining 28 original delivery checks; P0 three accepted EV-0110 and P1 two accepted EV-0129.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1366,7 +1371,7 @@
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
       "summary": "P1-M01 through M05 bounded portable verified, including owner-reported WSL browser journey 24/24 and HTTP 42/42. UI synthetic-only loopback; no authentication against other local processes or production use. Scoped revisions and synthetic candidates read-only, 20-row pages, period form maximum 99 active choices, narrow task/reminder lifecycle and archive limits 200 tasks/rules retained. Browser focus measured on skip link, narrow viewport checked on one page, not full accessibility audit. Bounded academic DB+blob backup and sealed restore verified EV-0126; bounded trusted writable activation, desired reminder generation fencing and v6-v7 SQLite migration interruption verified EV-0128; bounded offline v6 pre-migration DB+blob proof verified EV-0131; browser activation wiring, FX-06 Windows target follow-up, native integration, P2/P4/P5 behavior remain. P0 native v2 unchanged.",
-      "mitigation": "EV-0131 95/95 portable recovery retained. EV-0132 native v7 schema candidate prepared, exact templates 5/5 match; no native runtime evidence or target integration. Existing Windows rights/toolchain/cache preflight pending; native caller must reuse protected private root/owner scope and sidecar safeguards; no portable POSIX guard weakening or P0 upgrade. No new install or P2 before C03 adjudicated."
+      "mitigation": "EV-0131 portable 95/95 retained; EV-0132 exact native schema templates 5/5, three tests authored/unexecuted; EV-0133 reported Windows existing toolchain/cache preflight passed. Need actual native integration, graph/unpacked source verification, compile and target runtime; preserve P0 and guard boundaries. No new installation or P2 before C03 adjudicated."
     }
   ],
   "blockers": [
@@ -1384,7 +1389,7 @@
     },
     {
       "id": "AQ-P1-TARGET-AUTH",
-      "summary": "ADR-031 bounded Windows synthetic work authorized; EV-0131 portable prerequisite passed. EV-0132 native v7 schema candidate prepared. Read-only existing local rights/toolchain/cache preflight pending; native implementation, compilation and FX-06/applicable TG05 target evidence pending.",
+      "summary": "ADR-031 bounded Windows synthetic development authorized; EV-0131 portable prerequisite and EV-0133 reported existing toolchain/cache preflight passed. Actual academic native operations/custody integration, exact selected graph and unpacked cache verification, offline locked compilation and FX-06/applicable TG05 target execution remain.",
       "severity": "high",
       "blockingTarget": "P1-C03 and P1 closure/P2 progression"
     }
@@ -1412,7 +1417,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "696cb373f79556883f67cdc16617ae53359e765a",
+      "remoteHeadSha": "ebd7d45566ae2445323c17052f5c816770a2d2f3",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1421,7 +1426,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0132: run read-only exact preflight research/probes/p1_native/preflight.py from pinned containing commit in Administrator PowerShell primary clone; stage only runner in new ignored directory, preserve all old artifacts, no checkout/reset, no build, Cargo resolution, new dependency, installation, settings change, app launch or owner data. Reconcile nine prior artifact pins, 252 cached archive identities and toolchain/SDK/WebView2 registration/space/dirty-state evidence. On pass implement bounded native academic store/operations and target recovery/keyboard journey on distinct P1 staged store/desktop under ADR-031, using exact DDL templates and existing guards; verify actual selected graph/features and unpacked cache before offline locked compile. No new install/production/release/A7/P2. P1 5/5 bounded, formal 2/3, overall 5/33.",
+  "nextAuthorizedAction": "EV-0133: owner-reported exact EV-0132 Windows preflight passed, nine preserved artifact pins and 252 reviewed cached archives, pinned Rust 1.99.1 MSVC x64, SDK and WebView2 registration, elevated, exit 0. No preflight replay. Under ADR-031 implement minimal bounded native v7 academic operations, private custody/recovery, epoch/desired reminder safeguards and desktop keyboard FX-06 journey on separate staged P1 store/desktop with distinct executable/identifier/output, existing P0 untouched. Preserve exact prior lock/cache, verify actual selected dependency graph/features and unpacked source integrity before offline locked compile; no new dependency/download/install, production data, settings change, irreversible commitment, deployment, release, A7 or P2. Consolidate indispensable local execution after candidate and runner ready. P1 5/5 bounded milestones, formal 2/3, overall 5/33. No owner action requested now.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1926,6 +1931,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0132-p1-native-schema-preflight.md",
       "role": "EV-0132 P1 native v7 schema candidate and scoped preflight; no native compilation/runtime or acceptance yet"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0133-p1-native-preflight-verified.md",
+      "role": "EV-0133 existing Windows toolchain and prior cache preflight passed per owner output, native candidate implementation next"
     }
   ],
   "existingGovernance": {
@@ -1956,6 +1965,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "4be2e9a326b3574502eeb3c30005f4f941f54e46e0a458b132aeabc48195bdd1"
+    "canonicalSha256": "462f9c5d7944f4c242403128737fb2c63d24d94d270da5f2b0ff1a4e8739c2c7"
   }
 }

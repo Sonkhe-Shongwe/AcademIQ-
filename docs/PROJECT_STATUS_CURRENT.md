@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-11: EV-0132 exact native academic schema candidate prepared; Windows read-only preflight pending. EV-0131 portable 95/95 retained. P1 5/5 milestones, 2/3 formal; P0 9/9, 3/3; 5/33 overall. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
+Updated 2026-12-11: EV-0133 Windows read-only preflight passed per owner; nine prior artifacts and 252 cached archives, installed toolchain/registration confirmed. Native integration/compile and FX-06 pending. P1 5/5 milestones, 2/3 formal; P0 9/9, 3/3; 5/33 overall. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
 
 ## Product development dashboard (primary)
 
@@ -32,7 +32,7 @@ Packages formally closed: 1/11. Original delivery checks earned: 5/33 (15.2%). N
 | P1-M04 | Verified | [EV-0116](evidence/2026-12-10-EV-0116-p1-academic-lifecycle-slice.md), [EV-0117](evidence/2026-12-11-EV-0117-p1-work-lifecycle.md): 17/17 restore/history, 16/16 actual task/reminder lifecycle; desired intent only, no native delivery |
 | P1-M05 | Verified | [EV-0124](evidence/2026-12-11-EV-0124-p1-browser-verified.md): 42/42 HTTP, 24/24 owner-reported actual WSL keyboard/browser journey; exact source pins matched; target follow-up outstanding; migration custody verified EV-0131 |
 
-Prior EV-0131: 5/5; current EV-0132: 5/5 (0 pp). Formal 2/3 unchanged. Native schema templates 5/5 exact matches, three tests authored/unexecuted, preflight pending.
+Prior EV-0132: 5/5; current EV-0133: 5/5 (0 pp). Formal 2/3 unchanged. Windows preflight passed; native schema candidate remains uncompiled, target runtime pending.
 
 ## Lifecycle and delivery (governance)
 
@@ -47,7 +47,7 @@ Prior EV-0131: 5/5; current EV-0132: 5/5 (0 pp). Formal 2/3 unchanged. Native sc
 | A6 | In progress; bounded P0 accepted, P1-M01/M02/M03/M04/M05 bounded portable verified |
 | A7 | Not started; separate authorization |
 
-| Metric | Prior EV-0131 | Current EV-0132 |
+| Metric | Prior EV-0132 | Current EV-0133 |
 | --- | ---: | ---: |
 | Accepted planning milestones | 5/8 (62.5%) | 5/8 (62.5%) |
 | P-series packages started | 2/11 (18.2%) | 2/11 (18.2%) |
@@ -125,6 +125,6 @@ Do not sum suites or count repeated runs as new assertions. Historical source ch
 
 ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. ADR-027 exact synthetic installer execution/removal completed and consumed; no irreversible stack selection, other installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 bounded closure achieved; next portable P1 only, applicable TG05 retained. R0 additional expenditure.
 
-Next: run EV-0132 pinned read-only Windows preflight; then bounded ADR-031 native operations/custody and FX-06 target verification. No new install or P2 before closure.
+Next: bounded ADR-031 native academic operations/custody and desktop integration, exact graph/unpacked cache verification, offline locked build and FX-06 target evidence. EV-0133 preflight passed; no new install or P2 before closure.
 
 Historical failures and superseded instructions remain in the [evidence register](evidence/README.md), [changelog](../CHANGELOG.md) and [pre-audit scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/308303a0bb613c6ea98afe2bcf8d702baa2a2618/docs/PROJECT_STATUS_CURRENT.md). Local unpublished work unknown; retired Claude alternative excluded. No historical evidence deleted.
