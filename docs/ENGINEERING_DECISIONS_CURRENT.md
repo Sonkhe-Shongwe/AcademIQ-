@@ -1,6 +1,6 @@
 # AcademIQ | Decision register
 
-**Current decision:** ADR-024 governs phased portable A6; bounded native P0 under ADR-026 is closed, ADR-027 installer authority consumed, ADR-028/029/030 WSL setup grants consumed EV-0124. ADR-031 narrowly authorizes P1 synthetic Windows follow-up, portable prerequisite and reported environment preflight satisfied EV-0131/0133. ADR-022/023 retain their applicable runtime/feasibility scope. Read native state for live routing. No new installation, production-native/release authority or P2 before P1 closure.
+**Current decision:** ADR-024 governs phased portable A6. Bounded P0/P1 closed EV-0110/0150; ADR-027 and ADR-028/029/030 consumed, ADR-031 purpose fulfilled. ADR-022/023 retain applicable runtime/feasibility scope. EV-0156 owner-approved local-first diagnostic support and temporary P2 feature hold are governed by [ADVF policy](implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md). Read native state for live routing. No new installation, CI activation, native expansion, production, release or A7 authority.
 
 | ID | Decision | Status |
 | --- | --- | --- |

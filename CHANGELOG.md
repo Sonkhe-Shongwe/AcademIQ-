@@ -555,3 +555,7 @@ POSIX doctor/plan/preflight, bounded batch API, exact P2 registry and legacy imp
 ## 2026-12-11 | EV-0158 diagnostic bridge
 
 Narrow Windows/WSL preflight bridge with fixed pins, deadlines, exclusive receipts and allowlisted output; 12/12 synthetic bridge tests, owner preflight pending. No product execution or CI activation.
+
+## 2026-12-11 | EV-0159 diagnostic consolidation audit
+
+Correct stale P1/P2 live routing, consolidate exact preflight handoff, review residual risks, verify 39/39 combined diagnostic self-tests (14.425s); no application or acceptance changes, no new owner execution.

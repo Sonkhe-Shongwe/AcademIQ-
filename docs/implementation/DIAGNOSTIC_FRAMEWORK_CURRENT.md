@@ -25,13 +25,13 @@ Diagnostic levels: environment, execution, application invariant, root cause and
 
 ## Bounded work plan
 
-| ID | Deliverable | Status at EV-0158 |
+| ID | Deliverable | Status at EV-0159 |
 | --- | --- | --- |
 | D01 | Consolidated fail-fast/local/cloud policy and live routing | Adopted; documented |
 | D02 | Local preflight / source / permission / DB safety primitives | Pinned Windows/WSL preflight bridge candidate, synthetic tests passed; owner preflight pending |
 | D03 | Execution, error capture, structured receipts and shareable draft | Host/WSL preflight and exclusive receipts candidate tested; general execution CLI pending |
 | D04 | Recovery and change-aware selection | Receipt reuse, conservative registry, scheduling budget and legacy importer tested synthetically; real provenance and full environment binding pending |
-| D05 | Framework self-tests | 39 distinct cumulative self-tests (27 prior, 12 bridge); mocked Windows and synthetic POSIX subprocesses; actual preflight pending |
+| D05 | Framework self-tests | 39/39 combined rerun EV-0159 (14.425s non-root Linux); Windows mocked, actual owner preflight pending |
 | D06 | Cloud integration | Held; separate approval, no activation |
 | D07 | Operational validation | Pending P2 legacy receipt reconciliation and remaining 14 suites; no replay of proven work |
 
@@ -39,4 +39,4 @@ Diagnostic levels: environment, execution, application invariant, root cause and
 
 ## Current P2 interruption
 
-EV-0153/0154 evidence supports 92 successful checks (29 direct, prior 63 inferred from sequential gates until actual logs reconciled); 269 planned checks not executed. EV-0155 owner screenshot shows SECOND_LOG_CHAIN before any further suite. Source inspection establishes EV-0154 printed P2_PRIOR_LOG_VERIFIED before opening its file, while EV-0155 requires it inside that file. Preserve all earlier raw logs and staging; do not fabricate the missing marker or alter old logs. Legacy import must independently validate original reports, sequence, source pins and provenance, record missing chain as a limitation and obtain owner observation if needed. Existing runner retired as live action. EV-0157 importer/controller synthetic checks passed; missing hash returns OWNER_PROVENANCE_REQUIRED. EV-0158 bridge self-tests passed (12/12). Next one bounded owner-local preflight from Administrator PowerShell, exact pinned bridge, no product tests, then reconcile sanitized result and provenance before remaining suites. No P2 feature work or new acceptance credit until reconciled. Do not replay prior attempts.
+EV-0153/0154 evidence supports 92 successful checks (29 direct, prior 63 inferred from sequential gates until actual logs reconciled); 269 planned checks not executed. EV-0155 owner screenshot shows SECOND_LOG_CHAIN before any further suite. Source inspection establishes EV-0154 printed P2_PRIOR_LOG_VERIFIED before opening its file, while EV-0155 requires it inside that file. Preserve all earlier raw logs and staging; do not fabricate the missing marker or alter old logs. Legacy import must independently validate original reports, sequence, source pins and provenance, record missing chain as a limitation and obtain owner observation if needed. Existing runner retired as live action. EV-0157 importer/controller synthetic checks passed; missing hash returns OWNER_PROVENANCE_REQUIRED. EV-0158 bridge self-tests passed (12/12). EV-0159 audit reran all 39 distinct framework tests together successfully; the only admitted owner operation remains the [canonical preflight handoff](ADVF_PREFLIGHT_HANDOFF.md), not a new attempt. Reconcile sanitized result and provenance before remaining suites. No P2 feature work or new acceptance credit until reconciled. Do not replay prior attempts.

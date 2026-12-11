@@ -13,7 +13,7 @@ Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live
 - [Privacy and custody](SECURITY_PRIVACY_AND_DATA_CUSTODY.md), [validation strategy](VALIDATION_STRATEGY.md), [risk register](RISK_REGISTER.md)
 - [Closed P0 evidence and handoff](implementation/P0_TARGET_VERIFICATION_HANDOFF.md), [permanent workspace policy](implementation/LOCAL_WORKSPACE_CURRENT.md) — closure evidence, next-work routing and evidence recovery
 - [Native store](../src/native/p0_store/README.md), [integrated desktop](../src/native/p0_desktop/README.md), [portable core](../src/portable/README.md) — source contracts and evidence
-- [Diagnostic and verification framework](implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md) (active engineering support; local-first, no CI activation).
+- [Diagnostic and verification framework](implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md) (active engineering support; local-first, no CI activation); [canonical preflight handoff](implementation/ADVF_PREFLIGHT_HANDOFF.md).
 - **Closed P1:** [Windows target plan](implementation/P1_TARGET_VERIFICATION_PLAN.md), [native academic adapter](../src/native/p1_target/README.md), [completed WSL verification handoff](implementation/P1_WSL_VERIFICATION_HANDOFF.md).
 - [Historical P0 native adapter design](implementation/P0_NATIVE_ADAPTER_PROPOSAL.md), [historical feasibility probe](implementation/P0_NATIVE_PROBE_PLAN.md)
 

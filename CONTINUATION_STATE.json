@@ -35,13 +35,10 @@
       "phase": "A6",
       "title": "Working vertical slices (P2-M01 candidate; temporary local diagnostic support hold)",
       "prerequisites": [
-        "A5 adopted; independently testable portable slices under ADR-024 and phased native P0 implementation/synthetic integration under ADR-026; applicable TG prerequisites retained",
-        "P0 bounded delivery accepted EV-0110; ADR-027 exact installer execution/removal consumed. P1 portable under ADR-024 and bounded target follow-up under ADR-031; no irreversible native commitment, further installer execution, production data, deployment, release, paid services, global installation or private transfer; A7 separate.",
-        "Exact verified R0 project-scoped dependencies and rights preflight before build; permanent workspace; no production data",
-        "ADR-028: explicit one-time P1-WSL-001 project-scoped Ubuntu-24.04 verification setup and synthetic browser run authorized. Pinned Node/wheels/official browser revision only, private ext4 execution companion and ignored primary-clone logs; no system libraries installation, global changes, policy bypass, production or native grant. Stop and reconcile failures; no replay without reconciliation. Historical one-time grant consumed EV-0124; no replay.",
-        "ADR-029: explicit narrow Ubuntu-24.04 system-library installation grant for libnspr4, libnss3, libasound2t64 and necessary libasound2-data. P1-WSL-002 only; APT simulation, approved signed Ubuntu repository candidates, exact versions, no unrelated configuration, upgrades or removals. Root only for this library transaction; browser tests non-root. Preserve all other restrictions and partial artifacts. Historical one-time grant consumed EV-0124; no replay.",
-        "ADR-030: owner-approved APT metadata refresh within existing Ubuntu-24.04 and resumed four-package ADR-029 grant, P1-WSL-003 only. No unrelated upgrades/removals, repository configuration, extra packages or redownload of toolchain. Refresh signed indexes, guard exact candidate plan, download before install, separate readiness and tests, preserve prior failed evidence. Root only for approved APT stage. Historical one-time grant consumed EV-0124; no replay.",
-        "ADR-031: owner approves bounded synthetic P1 Windows native development and target verification for original FX-06 and applicable TG05 only, conditional on portable migration custody verification. Existing rights-cleared R0 dependencies and tools, preserve P0 and owner data, no installation, settings changes, additional dependency acquisition without separate applicable authority, production commitment, deployment, release, A7 or P2. Administrator PowerShell for owner-local steps. Portable prerequisite passed EV-0131; existing environment preflight passed per owner EV-0133. Exact selected graph/features and unpacked source checks remain before build. Bounded target purpose fulfilled EV-0150; no replay or extension. P2 portable admitted under existing ADR-024 after P1 closure."
+        "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
+        "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
+        "ADR-027 exact installer grant and ADR-028/029/030 one-time WSL setup, APT and recovery grants consumed; ADR-031 bounded FX-06 target purpose fulfilled. No replay or extension. Full original clauses retained in docs/ENGINEERING_DECISIONS_CURRENT.md, docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md and EV-0158 parent state; no alteration of approval boundaries.",
+        "EV-0156 temporary P2 feature hold for lean ADVF support; no CI activation. EV-0158 exact preflight only until result and provenance adjudicated; no remaining P2 tests until execution adapter ready."
       ],
       "authorizationRequired": false
     },
@@ -1588,6 +1585,16 @@
       "path": "docs/evidence/2026-12-11-EV-0158-diagnostic-bridge.md",
       "purpose": "EV-0158 bridge verification and owner preflight handoff",
       "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/ADVF_PREFLIGHT_HANDOFF.md",
+      "purpose": "EV-0159 canonical unchanged EV-0158 bounded preflight handoff",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0159-diagnostic-consolidation-audit.md",
+      "purpose": "EV-0159 combined 39-test verification and consolidation audit",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -1596,10 +1603,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0158 ADVF bridge 12/12 synthetic tests passed in 2.423s (mocked Windows, real POSIX child processes with stub modules/controller); exact source pins matched. Prior 27 core/controller tests retained (39 distinct cumulative). Actual Windows/WSL preflight and legacy provenance pending; candidate 92 prior P2 checks, 269 planned pending. P2 0/5, 0/3, overall 6/33.",
+    "evidenceSummary": "EV-0159 complete repository inventory (422 parent blobs), current-document consolidation, combined exact diagnostic Python files 39/39 passed in 14.425s non-root Linux. Same checks, no extra product credit. Actual EV-0158 preflight and provenance pending; 92 prior candidate, 269 planned remaining. P2 hold; 0/5, 0/3, overall 6/33.",
     "unexecutedChecks": [
-      "EV-0158 indispensable owner-local bounded preflight only, exact bridge pin, Administrator PowerShell primary clone and existing non-root WSL. Review result and legacy provenance before product execution adapter/finalized remaining 269 P2 checks. P2 feature hold retained.",
-      "EV-0158 synthetic bridge tests only; actual Windows/NTFS/WSL, owner logs and local provenance unverified. No hard cross-platform timeout guarantee, streaming output cap, complete runtime binding or execution CLI. Connector-equivalent validation only.",
+      "EV-0159 canonical docs/implementation/ADVF_PREFLIGHT_HANDOFF.md retains EV-0158 exact owner-local preflight (no new attempt). Review result/provenance and finalize execution adapter before remaining 269 P2 checks; feature hold retained.",
+      "Combined 39 synthetic tests passed, Windows mocked; real owner Windows/WSL, NTFS/ACL, owner log provenance, full runtime binding, process custody, streaming output caps and product execution CLI remain unverified. Connector-equivalent state validation; no native validator or product execution.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1679,8 +1686,8 @@
     {
       "id": "AQ-ADVF-LOCAL",
       "severity": "high",
-      "summary": "EV-0158 narrow preflight bridge candidate, 12/12 synthetic tests plus 27 prior core/controller. Real Windows/WSL and owner legacy provenance, full environment binding, hard cross-platform process deadline, streaming log bounds, resume/report execution wiring pending. No automatic remote receipt access.",
-      "mitigation": "One exact pinned bounded owner-local preflight, no product tests or retries until reviewed; timeout process custody unknown. Preserve prior logs and attempts; no CI activation or raw upload."
+      "summary": "EV-0159 39/39 combined exact diagnostic self-tests; actual owner preflight and prior-log provenance, complete runtime binding, hard cross-platform deadline/process custody, bounded streaming logs and execution/status/resume/report wiring pending. No automatic remote receipt access.",
+      "mitigation": "Use canonical ADVF preflight handoff, same exact EV-0158 attempt; inspect existing result if present, no retry or product execution until reviewed. Preserve logs; no CI activation or raw transfer."
     }
   ],
   "blockers": [
@@ -1720,7 +1727,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "0952b8006c2e8400d2df7371bc9afeaa33bdc1d9",
+      "remoteHeadSha": "ae425ea7f6070a65c53be453ccad10b41f652d3a",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1729,7 +1736,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0158 run one bounded owner-local ADVF preflight only (Administrator PowerShell in verified primary clone, no active AcademIQ test/build). Bootstrap exact tools/diagnostics/bridge.py blob ebbbcece751b5b7ddc7caefd33b254f11dfc0cb8 under ignored .academiq-local/diagnostics/bridge.py; verify bytes, never overwrite unknown source, run python -B bridge.py preflight. Fixed preflight-0158 host/WSL attempt, no replay. Five pinned EV-0157 files, existing runtime; one bounded source fetch only if commit missing, no checkout change. Report allowlisted JSON result or stage/code; keep raw logs local. Actual 27 self-tests, 37 source pins and legacy 92 candidate counts require review/provenance. No remaining 269 product checks until adjudicated and execution adapter ready. P2 hold remains; 0/5, 0/3, overall 6/33. No installation, CI activation, private upload, production, native expansion, deployment/release or A7.",
+  "nextAuthorizedAction": "EV-0159 audit complete; pending EV-0158 bounded owner-local preflight only via docs/implementation/ADVF_PREFLIGHT_HANDOFF.md. Administrator PowerShell in verified primary clone, no active AcademIQ build/test; exact bridge blob ebbbcece751b5b7ddc7caefd33b254f11dfc0cb8, same fixed preflight-0158 identity. If already attempted, report existing allowlisted receipt or unresolved state, do not rerun. No remaining 269 product tests until result/provenance reviewed and execution adapter ready. 39/39 synthetic framework self-tests; 92 prior candidate checks; P2 feature hold, 0/5, 0/3, overall 6/33. No CI activation, install, private transfer, native expansion, production, deployment/release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2338,6 +2345,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0158-diagnostic-bridge.md",
       "role": "EV-0158 exact bridge candidate synthetic tests and bounded owner preflight"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0159-diagnostic-consolidation-audit.md",
+      "role": "EV-0159 current-document and diagnostic verification audit"
     }
   ],
   "existingGovernance": {
@@ -2363,13 +2374,13 @@
     "shell": "Administrator PowerShell mandatory for owner-local host actions; non-root WSL tests; one-time APT root grant consumed. Connector route for current audit.",
     "tools": {
       "Engineering-OS": "0.6.3 reported installed; AcademIQ activation pending",
-      "Windows target": "EV-0133 owner-reported Rust/Cargo 1.99.1, x64 MSVC 14.51.36231, SDK 10.0.26100.0, WebView2 machine registration 158.0.4370.61, Python 3.12.3; 252 cached archives verified per owner; actual build/launch pending",
+      "Windows target": "EV-0133 owner-reported Rust/Cargo 1.99.1, x64 MSVC 14.51.36231, SDK 10.0.26100.0, WebView2 machine registration 158.0.4370.61, Python 3.12.3; 252 cached archives verified per owner; bounded native build/tests and actual launch/restart passed EV-0146/0150. Current local environment unverified.",
       "Portable companion": "EV-0124/0131 Node 22.16.0, SQLite 3.49.1, Python 3.12.3, Playwright 1.57.0, Chromium 143.0.7499.4; setup grants consumed"
     },
     "ecosystemCounts": {}
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "31ab7e165deb38bda04393a045c1c4aa335d9396b4fdc3ff83b4ed1734aa57ba"
+    "canonicalSha256": "30d38530dcaee35e51ffd6b04df8d3a68c7a1208501a0e674c479d4570401d33"
   }
 }

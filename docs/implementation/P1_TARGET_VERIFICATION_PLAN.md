@@ -1,6 +1,6 @@
-# P1 Windows target follow-up | current plan
+# P1 Windows target follow-up | closed historical plan
 
-Authority: ADR-031, bounded P1 synthetic native development and target verification to satisfy original FX-06 and applicable TG05 target evidence. This is not a production stack decision or release. Prerequisite satisfied EV-0131: portable v6 migration custody batch 95/95, 22 pins, exit 0; P0 bounded acceptance retained. No P0 installation replay.
+Historical authority (purpose fulfilled EV-0150; no replay): ADR-031, bounded P1 synthetic native development and target verification to satisfy original FX-06 and applicable TG05 target evidence. This is not a production stack decision or release. Prerequisite satisfied EV-0131: portable v6 migration custody batch 95/95, 22 pins, exit 0; P0 bounded acceptance retained. No P0 installation replay.
 
 ## Minimal scope
 
