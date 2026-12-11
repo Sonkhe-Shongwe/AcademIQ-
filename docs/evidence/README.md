@@ -167,6 +167,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0161 | [Diagnostic provenance and admission](2026-12-11-EV-0161-diagnostic-provenance-admission.md) | Owner-attested 92 retained; 8/8 admission tests; execution pending |
 | EV-0162 | [Bounded capture and suite receipts](2026-12-11-EV-0162-diagnostic-bounded-receipts.md) | 19/19 new synthetic tests; fixed runner pending; no product credit |
 | EV-0163 | [Fixed batch library candidate](2026-12-11-EV-0163-diagnostic-fixed-batch.md) | 10/10 new synthetic Node integration tests; complete execute and host staging pending |
+| EV-0164 | [Full synthetic execute and status handoff](2026-12-11-EV-0164-diagnostic-status-handoff.md) | 6/6 integration, 9/9 unit; owner status pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
