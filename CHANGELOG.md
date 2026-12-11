@@ -611,3 +611,7 @@ Owner-observed 123/123 targeted recovery checks, zero remaining, one smoke and 2
 ## 2026-12-11 | EV-0172 opt-in assessment workspace candidate
 
 Module assessment register, manual facts, explicit status, scoped trusted review and confirmation, and history in opt-in v9 workspace. Four syntax checks, nine isolated presentation assertions; 22 HTTP integration cases pending. No formal acceptance change.
+
+## 2026-12-11 | EV-0173 assessment workspace verification handoff
+
+Sixteen new browser assertions, 104 fixed product checks and two smoke checks prepared using existing bounded receipt tools and browser installation. Actual owner-local verification pending; no product source or acceptance change.

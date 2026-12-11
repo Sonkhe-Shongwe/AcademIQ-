@@ -1675,6 +1675,16 @@
       "path": "docs/evidence/2026-12-11-EV-0172-assessment-workspace-candidate.md",
       "purpose": "EV-0172 opt-in v9 assessment workspace candidate and isolated presentation evidence",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0173-assessment-workspace-verification-handoff.md",
+      "purpose": "EV-0173 assessment browser journey and fixed verification scope",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P2_WORKSPACE_VERIFICATION_HANDOFF.md",
+      "purpose": "Exact single-attempt workspace verification handoff",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1683,9 +1693,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0172 opt-in v9 assessment workspace source candidate; exact assessment_ui.cjs evaluated with mocked read ports/preview operation names: 9/9 isolated assertions passed; four CJS syntax checks passed; 22 actual HTTP integration cases authored, unexecuted. EV-0171 123/123 recovery at EV-0169 exact source retained, core unchanged. Browser and full app proof pending. P2 0/5, 0/3, overall 6/33.",
+    "evidenceSummary": "EV-0173 authored 16 browser assertions and fixed mixed-runtime handoff, 28 source/test pins and four suites/104 product checks pending; 2 required smoke checks. Static inventory and code review only; container GitHub DNS resolution failed again, no exact Python syntax/full runtime or browser proof. EV-0172 nine isolated presentation checks and EV-0171 recovery 123/123 retained at respective source. P2 0/5, 0/3, overall 6/33.",
     "unexecutedChecks": [
-      "EV-0172 22 new assessment workspace HTTP integration cases, applicable P1 HTTP/browser regression and assessment browser keyboard journey pending; review C04.3 future reminder dependency and editor scope before M01 closure. EV-0171 recovery pass retained at its pinned revision; no replay.",
+      "EV-0173 workspace-0173-001 single owner-local handoff: 2 smoke checks, 38 new HTTP/browser assertions, 66 affected P1 HTTP/browser regressions pending. Review M01 closure and C04.3 remaining future dependency after exact evidence; no replay.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1760,8 +1770,8 @@
     {
       "id": "AQ-P2-M01-CANDIDATE",
       "severity": "high",
-      "summary": "EV-0171 recovery 123/123 owner-observed; EV-0172 opt-in v9 assessment workspace source authored, 9 isolated presentation assertions passed, 22 HTTP cases unexecuted. Manual unknown/date-only editor does not edit evidence-linked or unsupported precise facts; preview confirmation session-bound (durable review remains, new review after restart). Assessment-linked tasks/reminders not supported by current v7/v9 work schema; browser and lifecycle proof pending.",
-      "mitigation": "Verify exact affected HTTP/browser and relevant lifecycle scope using existing tools; preserve default v7, evidence provenance and reviewed withdrawal. No M02 expansion, native use or replay; distinguish future assessment-target reminder reconciliation from existing task-only behavior."
+      "summary": "EV-0171 recovery 123/123 owner-observed; EV-0172 workspace source and 9 isolated presentation assertions; EV-0173 104 product checks and two smoke checks prepared, unexecuted. Manual-only editor, session-bound review confirmation, assessment-linked tasks/reminders unsupported by current schema. Browser and remaining lifecycle proof open.",
+      "mitigation": "Use exact one-time handoff, reconcile actual results; no previous batch replay or new setup. Test unrelated task reminder noninterference without claiming future assessment-target support. Preserve v7 default, evidence provenance and reviewed withdrawal; review M01 closure after proof."
     },
     {
       "id": "AQ-ADVF-LOCAL",
@@ -1807,7 +1817,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "a7502a491bbd08f9437d2be03cc88baae9f1c905",
+      "remoteHeadSha": "ea154e324d4f1d0620320d06f9a3f4617b2cb9a1",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1816,7 +1826,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0172 opt-in v9 assessment workspace candidate authored: module register/detail, optional weight/unknown/date-only facts, explicit submission/completion/reopen, separate trusted correction/withdrawal preview and signed confirmation, paginated revision/status history; default v7 workspace retained in source. Exact presentation module 9/9 isolated synthetic read-port assertions, four CJS files syntax parsed, 22 real HTTP integration checks authored/unexecuted (container GitHub DNS unavailable). Next review exact candidate, add bounded browser keyboard/user journey coverage, consolidate new 22 HTTP checks, directly affected existing P1 HTTP/browser and relevant core/lifecycle proof with exact pins and existing bounded tooling; no replay of unchanged recovery or diagnostic operations. Review preview session expiry and manual-only editor limitation; existing task/reminder schema prohibits assessment-linked targets (do not falsely cancel unrelated tasks or claim future reminder support); reconcile C04.3 at current scope and later dependency. Keep v7 default, no M02 target/time expansion, no live data, native expansion, CI, installations, paid services, private transfer, release or A7. P2 0/5, 0/3, overall 6/33.",
+  "nextAuthorizedAction": "EV-0173 bounded assessment workspace verification handoff prepared: exact EV-0172 product revision ea154e324d4f1d0620320d06f9a3f4617b2cb9a1 plus new browser test blob 0e8750217404a1e905b570f73d38eb926775c416; 28 pins, four suites/104 product checks (22 assessment HTTP, 16 assessment browser, 42 existing P1 HTTP, 24 existing P1 browser), two smoke checks required. Next sole owner-local action docs/implementation/P2_WORKSPACE_VERIFICATION_HANDOFF.md once, workspace-0173-001, Administrator PowerShell primary clone, no concurrent AcademIQ work. Exact existing recovery receipts and runtime/tool pins, private non-root WSL fixtures, browser historical digest/readiness and package versions, existing bounded capture and receipts; no setup replay, installs or old regression replay. New browser and adapter statically reviewed, actual execution pending; stop/reconcile first failure/timeout/budget checkpoint. Current scope task-only reminder noninterference test added; C04.3 assessment-target reminder reconciliation future dependency remains, no waiver. After fresh HTTP/browser proof review remaining M01 closure requirements; no M02 time/target expansion until applicable routing. P2 0/5, 0/3, overall 6/33; no live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2481,6 +2491,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0172-assessment-workspace-candidate.md",
       "role": "EV-0172 assessment workspace source, 9 isolated assertions, 22 HTTP cases pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0173-assessment-workspace-verification-handoff.md",
+      "role": "EV-0173 16 new browser cases and 104-check consolidated handoff pending"
     }
   ],
   "existingGovernance": {
@@ -2513,6 +2527,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "d3a5469c5b73bd383ab62995a273abe96add765c9aba78faa8de14024db6139e"
+    "canonicalSha256": "b5e00c64eb60ff7e3a91ed08ab577ae5341a3cc181eee12a1a79588a7a289136"
   }
 }
