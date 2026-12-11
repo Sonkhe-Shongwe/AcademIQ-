@@ -206,6 +206,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0200 | [M04 dependency and reopen policy candidate](2026-12-12-EV-0200-p2-m04-dependency-policy.md) | 14/14 isolated V8 policy checks; storage/transaction/UI integration pending |
 | EV-0201 | [M04 v12 recovery profile candidate](2026-12-12-EV-0201-p2-m04-recovery-profile.md) | 9/9 isolated SQLite checks, 10 unexecuted recovery cases; transaction/UI pending |
 | EV-0202 | [M04 trusted transactions](2026-12-12-EV-0202-p2-m04-trusted-transactions.md) | 7/7 isolated port checks; 11 runtime cases unexecuted, UI pending |
+| EV-0203 | [M04 dependency workspace candidate](2026-12-12-EV-0203-p2-m04-workspace-candidate.md) | 9/9 isolated UI checks; HTTP/browser and affected verification pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

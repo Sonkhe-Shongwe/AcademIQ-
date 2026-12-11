@@ -1,8 +1,9 @@
 "use strict";
 // Explicit v11 task presentation. No direct database access or external delivery.
 const {fromLocal,labelTime}=require('../core/typed_time.cjs');
+const dependencyUI=require('./dependency_ui.cjs');
 const ops=['CreateTask','EditTask','CompleteTask','PostponeTask','RecordTaskEffort','ReviewTaskSplit','SplitTask','ReviewTaskArchive','ArchiveTask','RestoreTask'];
-const isTask=op=>ops.includes(op);
+const isTask=(op,dependencies=false)=>ops.includes(op)||dependencies&&dependencyUI.isDependency(op);
 const base=m=>m===null?'/?work=1':'/?module='+encodeURIComponent(m);
 const url=(m,k)=>base(m)+(k?'&task='+encodeURIComponent(k):'');
 function number(s){if(!/^\d+$/.test(s)||!Number.isSafeInteger(Number(s)))throw Error('INVALID_FORM');return Number(s);}
@@ -12,7 +13,7 @@ function splitParts(s){
  return rows.map(row=>{const i=row.indexOf(':');if(i<1)throw Error('INVALID_FORM');return {title:row.slice(i+1).trim(),remainingMinutes:number(row.slice(0,i).trim())};});
 }
 function command(action,c,one,checked,a){
- if(!a.taskList||!isTask(action))throw Error('INVALID_FORM');
+ if(!a.taskList||!isTask(action,!!a.taskDependencyList))throw Error('INVALID_FORM');
  const m=c.moduleId;if(m!==null&&!a.module(m))throw Error('NOT_FOUND');
  const t=c.taskId===undefined?null:a.task(c.taskId);
  if(c.taskId!==undefined&&(!t||t.module_id!==m))throw Error('NOT_FOUND');
@@ -27,6 +28,7 @@ function command(action,c,one,checked,a){
  }
  if(!t)throw Error('INVALID_FORM');
  const taskId=t.id,where=url(m,taskId);
+ if(dependencyUI.isDependency(action))return dependencyUI.command(action,c,one,checked,a,t,where);
  if(action==='EditTask')return {payload:{taskId,details:fields(association(t),JSON.parse(t.target_json))},where};
  if(action==='PostponeTask')return {payload:{taskId,target:target()},where};
  if(action==='RecordTaskEffort')return {payload:{taskId,actualMinutes:number(one('actualMinutes')),recordedAtUtcMs:Date.now()},where};
@@ -67,16 +69,17 @@ function renderTasks(a,q,ui,m,active=true){
  if(t.assessment_id!==null){const x=a.assessmentCurrent(t.assessment_id);eligible=eligible&&!x.archived&&x.status.state!=='WITHDRAWN';}
  eligible=eligible&&ancestry;
  body+=section('Task: '+t.title,'<p>State: <strong>'+esc(t.state)+'</strong></p><p>Remaining estimate: '+t.remaining_minutes+' minutes</p><p>Priority: '+esc(t.priority)+'</p><p>Target: '+esc(labelTime(value))+'</p>'+(t.parent_id?'<p>Parent: <a href="'+esc(url(mid,t.parent_id))+'">'+esc(a.task(t.parent_id)?.title??t.parent_id)+'</a></p>':'')+(t.assessment_id?'<p>Linked assessment: <a href="'+esc(b+'&assessment='+encodeURIComponent(t.assessment_id))+'">'+esc(a.assessmentCurrent(t.assessment_id).revision.title)+'</a></p>':'')+'<small>Actual effort is independent of the remaining estimate. Completing a task does not submit an assessment.</small>');
+ if(ui.taskDependencies)body+=dependencyUI.render(a,q,ui,t,eligible,where,url);
  if(eligible&&t.state==='OPEN'){
   body+=section('Edit task',form('EditTask',c,fields(t),'Save task'));
   if(value.original===null&&value.reason!=='INVALID_SOURCE')body+=section('Postpone or change target',form('PostponeTask',c,time(value),'Save task target'));
   else body+=section('Task target','<p>Original-source target is read-only in this editor.</p>');
-  if(t.splittable)body+=section('Split workload',form('ReviewTaskSplit',c,'<label>Subtasks (one per line, minutes: title)<textarea name="parts" rows="4" required placeholder="45: Study theory&#10;75: Practise"></textarea></label><small>Allocate exactly '+t.remaining_minutes+' minutes. Review before applying.</small>','Review task split'));
+  if(t.splittable&&(!ui.taskDependencies||!a.taskDependencyList(t.id,'',1).length))body+=section('Split workload',form('ReviewTaskSplit',c,'<label>Subtasks (one per line, minutes: title)<textarea name="parts" rows="4" required placeholder="45: Study theory&#10;75: Practise"></textarea></label><small>Allocate exactly '+t.remaining_minutes+' minutes. Review before applying.</small>','Review task split'));
   body+=section('Completion',form('CompleteTask',c,'','Complete task'));
  }
  if(eligible&&t.state==='SPLIT')body+=section('Add separate subtask',form('CreateTask',{moduleId:mid,parentId:t.id},fields()+time(null)+'<small>This adds new work, rather than reallocating the original split.</small>','Add subtask'));
  if(eligible&&['OPEN','COMPLETED'].includes(t.state))body+=section('Actual effort',form('RecordTaskEffort',c,input('actualMinutes','Actual minutes','','number',true),'Record effort'));
- if(active&&ancestry&&t.state!=='ARCHIVED'){let ok=true;try{a.taskImpact('ArchiveTask',t.id);}catch(e){if(!['CONFLICT','RESOURCE_LIMIT'].includes(e.code))throw e;ok=false;}body+=section('Archive',ok?form('ReviewTaskArchive',c,'','Review task archive'):'<p>Archive unavailable until child tasks are archived.</p>');}
+ if(active&&ancestry&&t.state!=='ARCHIVED'){let ok=true;try{a.taskImpact('ArchiveTask',t.id);}catch(e){if(!['CONFLICT','RESOURCE_LIMIT'].includes(e.code))throw e;ok=false;}body+=section('Archive',ok?form('ReviewTaskArchive',c,'','Review task archive'):(ui.taskDependencies?'<p>Archive unavailable until attached dependencies are removed and child tasks are archived.</p>':'<p>Archive unavailable until child tasks are archived.</p>'));}
  if(eligible&&t.state==='ARCHIVED')body+=section('Restore',form('RestoreTask',c,'<p>Reminders remain disabled until explicitly reviewed.</p>','Restore task'));
  body+=section('Task history: '+t.title,page('taskEvents',(x,n)=>a.taskHistory(t.id,x,n),e=>esc(e.kind)+(e.actual_minutes===null?'':' · Actual effort: '+e.actual_minutes+' minutes'),where,true,'seq'));
  const rules=(x,n)=>a.workspaceRead('rules',t.id,x,n);
