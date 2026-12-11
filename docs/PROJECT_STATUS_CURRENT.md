@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-11: EV-0124 M05 bounded portable browser 24/24 and HTTP 42/42, exact tested source fixes reconciled; P1 5/5 (100%) implemented and verified, formal closure pending. P0 9/9, 3/3; 3/33 overall. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
+Updated 2026-12-11: EV-0125 academic v7 backup/sealed restore candidate prepared, 20 new and 43 P0 regression checks pending. P1 remains 5/5 (100%) bounded milestones, formal closure pending. P0 9/9, 3/3; 3/33 overall. [Live state](../CONTINUATION_STATE.json) owns routing; this scorecard owns earned counts.
 
 ## Product development dashboard (primary)
 
@@ -32,7 +32,7 @@ Packages formally closed: 1/11. Original delivery checks earned: 3/33 (9.1%). No
 | P1-M04 | Verified | [EV-0116](evidence/2026-12-10-EV-0116-p1-academic-lifecycle-slice.md), [EV-0117](evidence/2026-12-11-EV-0117-p1-work-lifecycle.md): 17/17 restore/history, 16/16 actual task/reminder lifecycle; desired intent only, no native delivery |
 | P1-M05 | Verified | [EV-0124](evidence/2026-12-11-EV-0124-p1-browser-verified.md): 42/42 HTTP, 24/24 owner-reported actual WSL keyboard/browser journey; exact source pins matched; target and full recovery outstanding |
 
-Prior EV-0123: 4/5; current EV-0124: 5/5 (+20 pp each). FX-04/05/06 bounded portable predicates passed, package adjudication outstanding; no formal check earned. No native P1, full TG05 or A7 acceptance.
+Prior EV-0124: 5/5; current EV-0125: 5/5 (0 pp). FX-04/05/06 bounded portable predicates passed, package adjudication outstanding; no formal check earned. No native P1, full TG05 or A7 acceptance.
 
 ## Lifecycle and delivery (governance)
 
@@ -47,7 +47,7 @@ Prior EV-0123: 4/5; current EV-0124: 5/5 (+20 pp each). FX-04/05/06 bounded port
 | A6 | In progress; bounded P0 accepted, P1-M01/M02/M03/M04/M05 bounded portable verified |
 | A7 | Not started; separate authorization |
 
-| Metric | Prior EV-0123 | Current EV-0124 |
+| Metric | Prior EV-0124 | Current EV-0125 |
 | --- | ---: | ---: |
 | Accepted planning milestones | 5/8 (62.5%) | 5/8 (62.5%) |
 | P-series packages started | 2/11 (18.2%) | 2/11 (18.2%) |
@@ -57,7 +57,7 @@ Prior EV-0123: 4/5; current EV-0124: 5/5 (+20 pp each). FX-04/05/06 bounded port
 | Foundation F-01–04 | 0/4 | 0/4 |
 | Technical gates TG01–08 | 0/8 | 0/8 |
 
-EV-0110 closure earned +100 pp P0 and +9.1 pp overall delivery (historical); EV-0111 through EV-0124 change no formal counts. AC/F/TG and planning unchanged. 37 full technical experiment groups incomplete. [Adopted delivery matrix](implementation/A5_DELIVERY_MATRIX.json) and [acceptance criteria](ACCEPTANCE_CRITERIA.md) retain original identities, conditional P8 disposition, EX-01/02 exploratory, F-01 identity/governance, F-02 startup/recovery/checkpoint, F-03 privacy/isolation, F-04 validator/migration readiness.
+EV-0110 closure earned +100 pp P0 and +9.1 pp overall delivery (historical); EV-0111 through EV-0125 change no formal counts. AC/F/TG and planning unchanged. 37 full technical experiment groups incomplete. [Adopted delivery matrix](implementation/A5_DELIVERY_MATRIX.json) and [acceptance criteria](ACCEPTANCE_CRITERIA.md) retain original identities, conditional P8 disposition, EX-01/02 exploratory, F-01 identity/governance, F-02 startup/recovery/checkpoint, F-03 privacy/isolation, F-04 validator/migration readiness.
 
 ## Historical indicative source coverage (not earned acceptance)
 
@@ -121,6 +121,6 @@ Do not sum suites or count repeated runs as new assertions. Historical source ch
 
 ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. ADR-027 exact synthetic installer execution/removal completed and consumed; no irreversible stack selection, other installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 bounded closure achieved; next portable P1 only, applicable TG05 retained. R0 additional expenditure.
 
-Next: reconcile original P1 closure checks and applicable TG05 complete DB+blob recovery, switch/reminder reconciliation and FX-06 target follow-up. Bounded portable milestones 5/5; no new install or native authority; no P2 before P1 closure.
+Next: execute EV-0125 academic backup/sealed restore 20 new and 43 P0 regression checks in existing WSL synthetic runner; then remaining writable restore, migration interruption, epoch/reminder reconciliation and FX-06 target. No new install or native authority; no P2 before P1 closure.
 
 Historical failures and superseded instructions remain in the [evidence register](evidence/README.md), [changelog](../CHANGELOG.md) and [pre-audit scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/308303a0bb613c6ea98afe2bcf8d702baa2a2618/docs/PROJECT_STATUS_CURRENT.md). Local unpublished work unknown; retired Claude alternative excluded. No historical evidence deleted.

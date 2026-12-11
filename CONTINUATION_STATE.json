@@ -1227,6 +1227,11 @@
       "path": "docs/evidence/2026-12-11-EV-0124-p1-browser-verified.md",
       "purpose": "Owner-reported WSL readiness, exact origin/label candidate, 42/42 HTTP and 24/24 browser, bounded M05 milestone verified",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0125-p1-academic-recovery-prepared.md",
+      "purpose": "P1 recovery audit and academic v7 backup/sealed restore source prepared; 20 new cases authored, runtime pending",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1235,10 +1240,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0124: owner-reported WSL readiness markers and embedded credits capture passed; candidate-004 four targeted origin checks and 42/42 HTTP, browser 4/24 before selector failure; candidate-005 exact corrected source pins, 42/42 HTTP and 24/24 browser (diagnostic-only instrumentation), exit 0. P1 bounded milestones 5/5 (100%), +20 pp; previous 158 core checks retained, not rerun. Formal P1 0/3 and overall 3/33 unchanged.",
+    "evidenceSummary": "EV-0125: P1 recovery audit confirmed P0-only schema validation and sealed-only restore. Explicit academic v7 backup/restore entry points and registered-blob reconciliation prepared; 20 new tests and 43 existing P0 recovery regression checks pending. Three changed files syntax checked only. Prior EV-0124 5/5 (100%) bounded milestones and owner-reported 42/42 HTTP, 24/24 browser retained; formal P1 0/3, overall 3/33.",
     "unexecutedChecks": [
-      "P1-C01/02/03 remain unearned pending package adjudication, applicable TG05 complete P1 DB+blob backup/restore, migration/restore switch and reminder reconciliation, FX-06 supported-target follow-up. WSL portable browser journey verified, not native target proof. P2/P4/P5 complete functionality and native delivery unearned.",
-      "Owner-pasted runtime receipts and exact two corrected Git identities reconciled; original raw logs/installed local files not independently accessed; native state validator not executed. Connector-equivalent structural checks EV-0124. Local clone synchronization unknown; preserve previous artifacts.",
+      "P1-C01/02/03 remain unearned. EV-0125 academic v7 DB+blob backup and sealed restore suite 20 checks and P0 backup/staging 43 regressions pending; E05 actual writable activation, store epochs, migration interruption and reminder reconciliation, FX-06 supported-target follow-up remain. No native delivery or full P2/P4/P5 credit.",
+      "Connector source syntax and exact pins checked; disposable local runtime lacks exact source archive (Git DNS unavailable, public archive access failed). Owner-local WSL synthetic recovery batch needed; local raw data/revision and native state validator not independently accessed. Connector-equivalent structural checks EV-0125.",
       "Remaining 30 original delivery checks; P0 three bounded checks accepted EV-0110",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1254,7 +1259,10 @@
       "node tests/portable/academic_lifecycle.test.cjs",
       "node tests/portable/work_lifecycle.test.cjs",
       "python tests/portable/workspace_http.py",
-      "python tests/portable/workspace_browser.py"
+      "python tests/portable/workspace_browser.py",
+      "node tests/portable/academic_backup.test.cjs",
+      "node tests/portable/private_backup.test.cjs",
+      "node tests/portable/restore_staging.test.cjs"
     ],
     "checkedCriteria": [
       "P0-C01",
@@ -1297,7 +1305,7 @@
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
       "summary": "P1-M01 through M05 bounded portable verified, including owner-reported WSL browser journey 24/24 and HTTP 42/42. UI synthetic-only loopback; no authentication against other local processes or production use. Scoped revisions and synthetic candidates read-only, 20-row pages, period form maximum 99 active choices, narrow task/reminder lifecycle and archive limits 200 tasks/rules retained. Browser focus measured on skip link, narrow viewport checked on one page, not full accessibility audit. P1 complete DB+blob backup/restore and reconciliation, FX-06 Windows target follow-up, native integration, P2/P4/P5 behavior remain. P0 native v2 unchanged.",
-      "mitigation": "Retain completed WSL setup and all private evidence; no installation replay. Audit original P1 closure criteria and implement only remaining applicable portable TG05 recovery proofs. WSL does not establish Windows target acceptance. No denominator change, native commitment or P2 progression before P1 closure."
+      "mitigation": "EV-0125 explicit v7 backup and sealed restore prepared, runtime proof outstanding. Bounded 32 MiB DB, 64 MiB total, 1000 custody operations/registered blobs and existing file limits. Use existing approved WSL synthetic runner, no installation replay. Actual writable switch, migration interruption, cross-epoch reminder reconciliation and target proof remain. No P2 progression before P1 closure."
     }
   ],
   "blockers": [
@@ -1337,7 +1345,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "a467fdb94b0030c36ce2cae7581665c440ff75ff",
+      "remoteHeadSha": "a23e4a4f9b5ec0c2092320b86f7a44dbeb702f4c",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1346,7 +1354,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0124: reconcile completed ADR-028/029/030 WSL setup and recovery; no replay or additional installation grant. P1-M05 bounded portable verified by owner-reported candidate-005 42/42 HTTP and 24/24 keyboard browser; exact source blobs reconciled, P1 5/5 (100%), +20 pp; formal 0/3, overall 3/33 unchanged. Next adjudicate original P1-C01/02/03 and applicable TG05 scope, inspect existing portable recovery APIs and implement/test only remaining P1 complete DB+blob backup/restore, migration/restore switch and reminder reconciliation predicates under ADR-024, then resolve FX-06 target-specific evidence/authority gap without weakening requirements. Use existing R0 tools and synthetic data; no native commitment, owner data, new install, deployment, A7 or P2 progression before P1 closure. No owner-local execution currently requested.",
+  "nextAuthorizedAction": "EV-0125 P1 closure recovery candidate: explicit academic v7 DB+blob backup and sealed restore APIs, registered AVAILABLE blob must match verified reconciled custody object. 20 new runtime cases and 43 P0 regression cases authored/retained, unexecuted; three changed files syntax checked. Run one consolidated synthetic WSL batch in existing ADR-028/029/030 companion using exact containing-commit Git archive, private ext4 snapshot, pinned Node 22.16.0 and ignored log, Administrator PowerShell host/non-root Linux. No package install or browser rerun, no merge/reset or new active clone. Reconcile actual evidence and fix actual defects. Next E05 actual writable activation/epoch and reminder reconciliation, migration interruption, FX-06 target-specific authority and P1 adjudication; no P2 before closure. P1 5/5 bounded milestones, formal 0/3, overall 3/33 unchanged. No owner data, native commitment, deployment or A7 authority.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1819,6 +1827,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0124-p1-browser-verified.md",
       "role": "EV-0124 P1-WSL-003 recovery completed, candidate-004/005 exact source fixes and passed portable keyboard journey; P1 closure prerequisites remain"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0125-p1-academic-recovery-prepared.md",
+      "role": "EV-0125 P1 closure recovery audit and bounded E04/sealed E05 implementation prepared; no new runtime credit"
     }
   ],
   "existingGovernance": {
@@ -1849,6 +1861,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "615f8bab26c7d0e70381a0b5e7a9670b359a4a9c20d75071bb456d4392361553"
+    "canonicalSha256": "fa7f4266181ccc950f45c2abb431b072748a8cdfa068b3eb5666f12cafe865f7"
   }
 }

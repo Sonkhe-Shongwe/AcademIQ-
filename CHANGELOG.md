@@ -419,3 +419,7 @@ Full owner diagnostic supports stale APT indexes, clean dpkg and intact retained
 ## 2026-12-11 | EV-0124 M05 browser verification
 
 Owner-reported WSL readiness and exact two source fixes verified: same-origin referrer policy retains strict origin validation, explicit dropdown labels. HTTP 42/42 and browser 24/24, exit 0. P1 bounded milestones 5/5 (100%), +20 pp; formal 3/33 unchanged. TG05/target closure pending, no further setup replay.
+
+## 2026-12-11 | EV-0125 academic recovery candidate
+
+Audit identified P0 v2-only backup validation and sealed-only restore. Explicit academic v7 backup and sealed staging/selection with registered blob checks authored; syntax only, 20 new and 43 P0 regression cases pending. P1 5/5 bounded, formal 3/33 unchanged. R0.
