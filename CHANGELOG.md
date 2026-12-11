@@ -411,3 +411,7 @@ Owner approval recorded; pinned dependency preparation and handoff authored, own
 ## 2026-12-11 | EV-0122 ADR-029 WSL library recovery
 
 Owner-reported original setup reached downloaded browser, failed standalone notices gate; missing runtime libs diagnosed. Approved limited Ubuntu libraries and embedded credits recovery prepared, not executed. P1 4/5, formal 3/33 unchanged; R0.
+
+## 2026-12-11 | EV-0123 ADR-030 diagnostic-informed WSL recovery
+
+Full owner diagnostic supports stale APT indexes, clean dpkg and intact retained source/archive pins. Approved limited refresh and guarded four-package transaction, separate readiness and browser tests prepared; no execution/credit. P1 4/5, formal 3/33 unchanged; R0.

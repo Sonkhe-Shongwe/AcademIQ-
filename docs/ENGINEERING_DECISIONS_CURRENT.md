@@ -96,3 +96,7 @@ Owner expressly approves setup within existing Ubuntu-24.04 for synthetic verifi
 ## ADR-029 | Scoped Ubuntu browser library recovery (adopted 2026-12-11)
 
 Owner expressly approves the necessary Ubuntu-24.04 system library installation only: libnspr4, libnss3, libasound2t64 and necessary direct libasound2-data. Guard signed Ubuntu APT transaction by simulation and version pins, no upgrades/removals/unrelated packages, config or repos. Root only for this transaction, browser non-root. P1-WSL-001 partial retained; P1-WSL-002 recovery prepared, no replay or redownload. Embedded exact-build browser credits replace overly narrow standalone notices gate, not full release rights audit. All other ADR-028 restrictions and original criteria retained. [EV-0122](evidence/2026-12-11-EV-0122-p1-wsl-library-recovery-grant.md).
+
+## ADR-030 | Diagnostic-informed APT refresh and recovery (adopted 2026-12-11)
+
+Owner approves narrow refresh of signed indexes in existing Ubuntu-24.04 and resumed ADR-029 four-package grant after diagnostic. P1-WSL-003 only; no repository changes, unrelated packages, upgrades/removals, toolchain replay or broader system approval. Preview fresh exact version plan, acquire archives before install, check package state, separate readiness and exact tests, single gated host block. Preserve prior failure logs and partial setup; no native/production/release/A7 authority or criterion changes. [EV-0123](evidence/2026-12-11-EV-0123-p1-wsl-diagnostic-recovery.md).

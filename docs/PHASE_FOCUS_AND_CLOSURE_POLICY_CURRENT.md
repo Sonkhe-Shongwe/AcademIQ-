@@ -26,3 +26,5 @@
 - ADR-028 / EV-0121 (2026-12-11): narrow owner-approved one-time project-scoped Ubuntu-24.04 synthetic P1 verification setup with exact public toolchain pins, private POSIX companion and ignored primary-clone evidence; no system/global installation, policy/WSL changes, native, production, release or A7 grant. No acceptance criterion or denominator change. P1-WSL-001 prepared, outcome pending. [Handoff](implementation/P1_WSL_VERIFICATION_HANDOFF.md).
 
 - ADR-029 / EV-0122: narrow owner-approved Ubuntu-24.04 system-library transaction (libnspr4/libnss3/libasound2t64 and required libasound2-data only); preview/version pins, no upgrades/removals/unrelated packages. P1-WSL-002 partial setup recovery; no broader installation/policy/native or A7 authority. Outcome pending, no acceptance credit.
+
+- ADR-030 / EV-0123: scoped signed APT index refresh and continued four-package grant for P1-WSL-003; no repository configuration changes, upgrades, unrelated packages or policy bypass. Readiness/test evidence separate; outcome pending, no acceptance credit.
