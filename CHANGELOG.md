@@ -479,3 +479,7 @@ Separate writable restoration, preserved prior active backup, chained selected e
 ## 2026-12-11 | EV-0139 P1 native desktop candidate
 
 Fixed guarded desktop fixture facade, separate Tauri bridge, four allowed commands, explicit keyboard confirmation and persistent state readback authored. Two new native tests, 36 pending. Deterministic staging/build and target keyboard evidence remain. No P0 edits, runtime or formal credit.
+
+## 2026-12-11 | EV-0140 P1 consolidated native target runner
+
+Pinned deterministic P1 staging, reviewed graph/unpacked-source validation, offline locked native tests/build and two-window keyboard evidence runner authored. Owner handoff prepared. 36 tests pending, no source/runtime or formal credit change.

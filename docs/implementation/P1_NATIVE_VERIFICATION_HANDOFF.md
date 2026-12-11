@@ -1,0 +1,28 @@
+# P1 native target | consolidated owner handoff
+
+ADR-031, EV-0140. This batch is bounded synthetic FX-06 and applicable TG05 only. It is not a release, installation or A7 grant. Prior EV-0133 preflight and portable suites are not replayed. Use only the existing primary clone, Administrator PowerShell and already installed tools. No reset, merge, cleanup, downloads of dependencies, or P0 executable rebuild. Fetch Git source only. Run once; retain any partial result and reconcile before another attempt.
+
+## Start
+
+The continuation response supplies the verified containing commit for the runner. In the primary-clone root, with no active AcademIQ/Cargo operation, use Administrator PowerShell:
+
+```powershell
+git fetch origin main
+if ($LASTEXITCODE -ne 0) { throw 'Fetch failed' }
+$rev = '<verified EV-0140 containing commit>'
+$dir = '.academiq-local/p1-native/handoff-0140'
+if (Test-Path -LiteralPath $dir) { throw 'Existing handoff; reconcile first' }
+New-Item -ItemType Directory -Path $dir -ErrorAction Stop | Out-Null
+$runner = Join-Path $dir 'run_target.py'
+git show "${rev}:research/probes/p1_native/run_target.py" | Set-Content -LiteralPath $runner -Encoding UTF8
+if ($LASTEXITCODE -ne 0) { throw 'Runner retrieval failed' }
+python $runner --attempt 1
+```
+
+The script independently pins the exact EV-0139 source commit f44affe30cbd2af0fa727bf125cebdd5f8064fb8, verifies 34 Git blob identities, stages separate store and integrated crates, copies exact existing locks and tracked icon, and records SHA256 for every staged input. The reviewed desktop graph/features must match all 252 selected packages. Standalone store graph must match the 20 reviewed packages, exact store lock, and features must be a subset of the approved integrated graph. Full unpacked file inventory and hashes are compared against exact reviewed crate archives (only Cargo extraction marker excluded). Any discrepancy stops before build; no repair or fetch. Metadata can use the existing Cargo cache; no new dependency acquisition. P0 input pins rechecked before/after build. Separate P1 target directory; no P0 test replay. Two jobs, offline locked, exact pre-existing Rust toolchain.
+
+The 36 P1 tests are selected from the compiled library test executable by academic module prefix, with exact discovered inventory and harness summary; all original P0 tests are filtered out. Raw artifact and test logs preserved. Desktop build uses the same reviewed dependency graph, four allowed commands and inactive bundle. The runner launches two actual Windows desktop processes; follow its printed keyboard-only directions, including cancel, archive, close, restart, restore, explicit reminder review. Type YES only if the relevant visual/focus/accessibility and keyboard checks really passed. Otherwise type NO. Native markers, read-only schema/integrity/FK, module and custody checks remain independent of the owner observations. Reported elevation is not ordinary-user proof.
+
+## Evidence and stop
+
+Return the terminal `P1_TARGET_BATCH_OBSERVED` summary and exit result, or `P1_TARGET_STOP` stage/code. Raw logs, source pins, fixture database and failure receipt stay in ignored `.academiq-local/p1-native/target-001/`. No deletion, blind retry, or public raw data. If a desktop process times out, close only that candidate normally, then report. P1-C03 remains unearned until independent adjudication; a partial pass does not close it. This runner has been authored and structurally reviewed, not executed on Windows.
