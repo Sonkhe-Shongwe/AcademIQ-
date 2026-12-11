@@ -1,0 +1,24 @@
+"use strict";
+const assert=require('node:assert/strict');
+const {fromLocal,validateTime,labelTime}=require('../../src/portable/core/typed_time.cjs');
+let passed=0;
+function test(name,f){f();passed++;console.log('PASS '+name);}
+const bad=f=>assert.throws(f,{code:'INVALID_INPUT'});
+test('unknown without fabricated date',()=>{assert.deepEqual(fromLocal(''),{kind:'UNKNOWN',original:null});validateTime(fromLocal(''));});
+test('date only preserves precision',()=>{const t=fromLocal('2027-02-01');assert.deepEqual(t,{kind:'DATE_ONLY',date:'2027-02-01',original:null});assert.equal(labelTime(t),'2027-02-01 (date only)');validateTime(t);});
+test('Gregorian leap rules',()=>{validateTime(fromLocal('2000-02-29'));bad(()=>fromLocal('1900-02-29'));bad(()=>fromLocal('2027-02-29'));bad(()=>fromLocal('0000-01-01'));});
+test('Johannesburg FX-07 UTC normalization',()=>{const t=fromLocal('2027-02-02','09:00','Africa/Johannesburg');assert.equal(t.kind,'INSTANT');assert.equal(new Date(t.utcMs).toISOString(),'2027-02-02T07:00:00.000Z');validateTime(t);assert.match(labelTime(t),/Africa\/Johannesburg.*07:00:00/);});
+test('explicit offset and day rollover',()=>{const t=fromLocal('2027-02-02','01:00','+05:30');assert.equal(new Date(t.utcMs).toISOString(),'2027-02-01T19:30:00.000Z');validateTime(t);});
+test('zero explicit UTC and negative offset',()=>{assert.equal(fromLocal('2027-02-02','09:00','Z').utcMs,Date.parse('2027-02-02T09:00:00Z'));assert.equal(fromLocal('2027-02-02','09:00','-03:30').utcMs,Date.parse('2027-02-02T12:30:00Z'));});
+test('unknown zone retains local facts without UTC',()=>{const t=fromLocal('2027-02-02','09:00');assert.equal(t.reason,'UNKNOWN_ZONE');assert.equal(t.zoneIfKnown,null);assert.ok(!('utcMs'in t));validateTime(t);});
+test('DST fold remains unresolved',()=>{const t=fromLocal('2027-11-07','01:30','America/New_York');assert.equal(t.reason,'AMBIGUOUS');assert.ok(!('utcMs'in t));validateTime(t);});
+test('DST gap remains unresolved',()=>{const t=fromLocal('2027-03-14','02:30','America/New_York');assert.equal(t.reason,'NONEXISTENT');assert.ok(!('utcMs'in t));validateTime(t);});
+test('half-hour transition remains ambiguous',()=>{const t=fromLocal('2027-04-04','01:45','Australia/Lord_Howe');assert.equal(t.reason,'AMBIGUOUS');validateTime(t);});
+test('winter and summer offsets are date-specific',()=>{assert.equal(fromLocal('2027-01-02','09:00','America/New_York').utcMs,Date.parse('2027-01-02T14:00:00Z'));assert.equal(fromLocal('2027-07-02','09:00','America/New_York').utcMs,Date.parse('2027-07-02T13:00:00Z'));});
+test('invalid zone and offset refused',()=>{for(const z of ['Invalid/Zone','+25:00','-00:00','+02:60'])bad(()=>fromLocal('2027-02-02','09:00',z));});
+test('inconsistent field combinations refused',()=>{bad(()=>fromLocal('','09:00','Z'));bad(()=>fromLocal('2027-02-02','','Z'));bad(()=>fromLocal('2027-02-02','24:00','Z'));});
+test('forged UTC rejected',()=>{const t=fromLocal('2027-02-02','09:00','Africa/Johannesburg');bad(()=>validateTime({...t,utcMs:t.utcMs+3600000}));});
+test('forged unresolved reasons rejected',()=>{const t=fromLocal('2027-02-02','09:00');bad(()=>validateTime({...t,zoneIfKnown:'Z'}));bad(()=>validateTime({...t,reason:'AMBIGUOUS',zoneIfKnown:'Africa/Johannesburg'}));bad(()=>validateTime({...t,reason:'NONEXISTENT',zoneIfKnown:'Z'}));});
+test('ambiguous instant cannot silently select occurrence',()=>{bad(()=>validateTime({kind:'INSTANT',sourceDate:'2027-11-07',sourceLocalTime:'01:30',zoneOrOffset:'America/New_York',utcMs:Date.parse('2027-11-07T05:30:00Z'),original:null}));});
+test('original source retained and invalid source requires explanation',()=>{const t={kind:'LOCAL_UNRESOLVED',date:'2027-02-02',localTime:'09:00',zoneIfKnown:null,original:'Conflicting source text',reason:'INVALID_SOURCE'};validateTime(t);bad(()=>validateTime({...t,original:null}));assert.equal(fromLocal('2027-02-02','','','Source date').original,'Source date');});
+console.log('P2_TYPED_TIME_PASSED '+passed);

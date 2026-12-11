@@ -32,7 +32,7 @@ function openWorkspace(file,{assessment=false}={}){
   return html(render(a,q,{esc,link,input,options,form:formFor(v),assessment}));
  });}
  function html(body){return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AcademIQ | Academic workspace</title><style>'+css+'</style><a class="skip" href="#main">Skip to content</a><header><strong>AcademIQ</strong> · Academic workspace</header><main id="main" tabindex="-1">'+body+'</main></html>';}
- function command(form){const t=verify(form.get('ticket')??''),c=t.context,action=t.action,one=k=>{const a=form.getAll(k);if(a.length!==1)throw Error('INVALID_FORM');return a[0];};let payload,where='/',previewRequest=false;const expected=store.transaction(w,tx=>{
+ function command(form){const t=verify(form.get('ticket')??''),c=t.context,action=t.action,one=(k,optional=false)=>{const a=form.getAll(k);if(optional&&a.length===0)return '';if(a.length!==1)throw Error('INVALID_FORM');return a[0];};let payload,where='/',previewRequest=false;const expected=store.transaction(w,tx=>{
   if(tx.getVersion(w)!==t.version)throw Error('STALE_VERSION');const a=tx.academic;
   const checked=k=>{const v=form.getAll(k);if(v.length>1||v.length===1&&v[0]!=='yes')throw Error('INVALID_FORM');return v.length===1;};
   const numeric=k=>{const v=one(k);if(!/^[0-9]+$/.test(v))throw Error('INVALID_FORM');return Number(v);};

@@ -1,6 +1,7 @@
 "use strict";
 // P2-M01 synthetic portable presentation. All writes go through trusted commands.
 const {previewOperations}=require('../core/assessment_records.cjs');
+const {fromLocal,labelTime}=require('../core/typed_time.cjs');
 const mutations=['RegisterAssessment','RecordSubmission','ReopenAssessment','ConfirmOfficialCorrection','ConfirmWithdrawal'];
 const isAssessment=op=>mutations.includes(op)||previewOperations.includes(op);
 function scope(tx,w,m,id){
@@ -12,7 +13,7 @@ function scope(tx,w,m,id){
 function parseDetails(one){
  const weight=one('weightBp'),date=one('officialDate');
  if(weight!==''&&(!/^\d{1,5}$/.test(weight)||Number(weight)>10000))throw Error('INVALID_FORM');
- return {title:one('assessmentTitle'),kind:one('assessmentKind'),weightBp:weight===''?null:Number(weight),officialTime:date===''?{kind:'UNKNOWN',original:null}:{kind:'DATE_ONLY',date,original:null},submissionDetails:one('submissionDetails')||null,origin:'MANUAL',evidenceId:null};
+ return {title:one('assessmentTitle'),kind:one('assessmentKind'),weightBp:weight===''?null:Number(weight),officialTime:fromLocal(date,one('officialLocalTime',true),one('officialZone',true)),submissionDetails:one('submissionDetails')||null,origin:'MANUAL',evidenceId:null};
 }
 function command(action,c,one,checked,tx,w){
  const a=tx.academic,m=c.moduleId,id=c.assessmentId;
@@ -41,10 +42,11 @@ function renderAssessments(a,q,ui,m,active){
  const base=link('module',m.id),url=id=>base+'&assessment='+encodeURIComponent(id);
  const section=(title,body)=>'<section><h2>'+esc(title)+'</h2>'+body+'</section>';
  const text=s=>esc(s??'Unknown');
- const dateLabel=t=>t.kind==='DATE_ONLY'?t.date+' (date only)':t.kind==='UNKNOWN'?'Unknown':t.kind==='INSTANT'?t.sourceDate+' '+t.sourceLocalTime+' '+t.zoneOrOffset:'Unresolved date/time';
+ const dateLabel=labelTime;
+ const timeFields=t=>input('officialDate','Official date (blank = unknown)',t?.date??t?.sourceDate??'','date')+input('officialLocalTime','Official local time (optional)',t?.localTime??t?.sourceLocalTime??'','time')+input('officialZone','Official time zone or UTC offset (optional)',t?.zoneIfKnown??t?.zoneOrOffset??'')+'<small>Leave time blank for a date-only deadline. A local time without a known zone, or one in a daylight-saving gap or overlap, remains unresolved. Use an IANA zone such as Africa/Johannesburg or an explicit offset such as +02:00.</small>';
  const weight=n=>n===null?'Unknown':(n/100).toFixed(2).replace(/\.?0+$/,'')+'%';
  const ul=rows=>rows.length?'<ul>'+rows.map(r=>'<li>'+r+'</li>').join('')+'</ul>':'<p class="muted">No records.</p>';
- const details=(r=null)=>input('assessmentTitle','Assessment title',r?.title??'','text',true)+input('assessmentKind','Assessment type (assignment, exam, project, practical or other)',r?.kind??'','text',true)+input('weightBp','Weight in basis points (1500 = 15%; blank = unknown)',r?.weight_bp??'','number')+input('officialDate','Official date (date only; blank = unknown)',r?JSON.parse(r.official_time_json).date??'':'','date')+input('submissionDetails','Submission details (optional)',r?.submission_details??'')+'<small>Manual entry; personal target and planned work are separate and are not editable here.</small>';
+ const details=(r=null)=>input('assessmentTitle','Assessment title',r?.title??'','text',true)+input('assessmentKind','Assessment type (assignment, exam, project, practical or other)',r?.kind??'','text',true)+input('weightBp','Weight in basis points (1500 = 15%; blank = unknown)',r?.weight_bp??'','number')+timeFields(r?JSON.parse(r.official_time_json):null)+input('submissionDetails','Submission details (optional)',r?.submission_details??'')+'<small>Manual entry; personal target and planned work are separate and are not editable here.</small>';
  const description=r=>'<dl><dt>Assessment type</dt><dd>'+text(r.kind)+'</dd><dt>Official due</dt><dd>'+esc(dateLabel(JSON.parse(r.official_time_json)))+'</dd><dt>Weight</dt><dd>'+esc(weight(r.weight_bp))+'</dd><dt>Submission details</dt><dd>'+text(r.submission_details)+'</dd><dt>Origin</dt><dd>'+esc(r.origin)+(r.evidence_id?' · '+esc(r.evidence_id):'')+'</dd></dl>';
  const confirmation='<label><input type="checkbox" name="confirmed" value="yes" required> Confirm this action</label>';
  const rationale=input('rationale','Reason (optional)');
@@ -62,8 +64,8 @@ function renderAssessments(a,q,ui,m,active){
   if(state==='SUBMITTED'||state==='COMPLETED')actions+=form('ReopenAssessment',c,rationale+confirmation,'Reopen assessment');
   // Never overwrite evidence-backed/unsupported precision via a manual-only editor.
   const prior=JSON.parse(x.revision.official_time_json);
-  if(x.revision.origin==='MANUAL'&&['UNKNOWN','DATE_ONLY'].includes(prior.kind)&&prior.original===null)actions+=form('PreviewOfficialCorrection',c,details(x.revision)+rationale,'Review official correction');
-  else actions+='<p>Evidence-linked or higher-precision official facts are read-only in this bounded editor.</p>';
+  if(x.revision.origin==='MANUAL'&&prior.original===null&&prior.reason!=='INVALID_SOURCE')actions+=form('PreviewOfficialCorrection',c,details(x.revision)+rationale,'Review official correction');
+  else actions+='<p>Evidence-linked or original-source facts are read-only in this bounded editor.</p>';
   actions+=form('PreviewWithdrawal',c,rationale,'Review withdrawal');
   body+=section('Manage assessment',actions);
  }
@@ -78,7 +80,7 @@ function renderAssessments(a,q,ui,m,active){
 }
 function renderReview(result,c,ui){
  const {esc,link,form}=ui,i=result.impact,r=i.before.revision,old=JSON.parse(r.official_time_json),withdraw=i.operation==='PreviewWithdrawal';
- const date=t=>t.kind==='DATE_ONLY'?t.date+' (date only)':t.kind==='UNKNOWN'?'Unknown':'Existing typed date/time';
+ const date=labelTime;
  const weight=n=>n===null?'Unknown':String(n/100)+'%';
  const line=(label,b,a)=>'<dt>'+esc(label)+'</dt><dd>Before: '+esc(b??'Unknown')+' · After: '+esc(a??'Unknown')+'</dd>';
  const d=i.details;

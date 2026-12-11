@@ -31,3 +31,7 @@ Historical source-stage details, exact test commands, limits, failures and super
 ## P2-M01 opt-in workspace candidate (EV-0172)
 
 The existing loopback workspace supports an explicit synthetic `--assessment` flag (default v7 unchanged). Module-scoped assessment register/history, manual unknown/date-only entry, explicit status actions and reviewed correction/withdrawal are authored. Evidence-linked or unsupported precise correction is read-only; confirmation is session-bound. Personal targets and assessment-linked reminders are not implemented here. Nine isolated presentation assertions passed; EV-0176 owner-observed HTTP 64/64 (22 new, 42 affected); EV-0177 browser 40/40 passed, combined workspace 104/104; bounded M01 verified, M02 next. See [EV-0172](../../docs/evidence/2026-12-11-EV-0172-assessment-workspace-candidate.md). No live data or release.
+
+## P2-M02 official deadline candidate (EV-0178)
+
+Typed unknown/date-only/unresolved/instant deadlines, IANA/offset normalization and reviewed manual date/time correction are authored on unchanged v9 schema. 17 isolated connector V8 assertions passed; exact Node and affected HTTP/browser proof pending. Independent personal targets not yet implemented. See [EV-0178](../../docs/evidence/2026-12-11-EV-0178-typed-official-deadline-candidate.md).

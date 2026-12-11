@@ -631,3 +631,7 @@ Reconcile owner browser diagnostic. Separate HTTP from browser prerequisites usi
 ## 2026-12-11 | EV-0177 P2-M01 bounded milestone closure
 
 Browser 40/40 and retained HTTP 64/64; workspace 104/104 owner-observed. Fixed M01 verified, P2 1/5 implemented/verified; formal 0/3 unchanged. M02 next. No product changes.
+
+## 2026-12-11 | EV-0178 typed official deadline candidate
+
+Typed deadline validation, DST unresolved states and reviewed local-time/zone entry on unchanged v9 schema. Seventeen isolated assertions passed, six new HTTP tests authored. Personal targets and target runtime verification pending; no formal acceptance change.

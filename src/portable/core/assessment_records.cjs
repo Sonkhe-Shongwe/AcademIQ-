@@ -1,6 +1,7 @@
 "use strict";
 // P2-M01 candidate: manual or evidence-linked assessments, typed unknown/date-only facts.
 const {CommandError}=require('./command_boundary.cjs');
+const {validateTime}=require('./typed_time.cjs');
 const {reviewMigration,reviewPort,previewOperations,confirmationOperations,createAssessmentPreview}=require('./assessment_review.cjs');
 const fail=code=>{throw new CommandError(code);};
 const assessmentOperations=Object.freeze(['RegisterAssessment','RecordSubmission','ReopenAssessment',...confirmationOperations]);
@@ -17,7 +18,7 @@ function assessmentPort({db,w,guard,modules,lifecycle,nextId,dates,record,read,g
  function current(k){guard();const a=required(k);const revision=db.prepare('SELECT * FROM assessment_revision WHERE workspace_id=? AND assessment_id=? ORDER BY revision_no DESC LIMIT 1').get(w,k);const status=db.prepare('SELECT * FROM assessment_status_event WHERE workspace_id=? AND assessment_id=? ORDER BY seq DESC LIMIT 1').get(w,k);if(!revision||!status)fail('CONFLICT');return {...a,revision,status};}
  function page(after,limit){if(typeof after!=='string'||after.length>96||!Number.isInteger(limit)||limit<1||limit>100)fail('INVALID_INPUT');}
  function history(k,kind,after=0,limit=50){guard();required(k);if(!Number.isSafeInteger(after)||after<0||!Number.isInteger(limit)||limit<1||limit>100)fail('INVALID_INPUT');const table=kind==='revision'?'assessment_revision':kind==='status'?'assessment_status_event':null;if(!table)fail('INVALID_INPUT');const seq=kind==='revision'?'revision_no':'seq';return db.prepare(`SELECT * FROM ${table} WHERE workspace_id=? AND assessment_id=? AND ${seq}>? ORDER BY ${seq} LIMIT ?`).all(w,k,after,limit);}
- function details(p,m){if(!p.title.trim()||!p.kind.trim()||!['UNKNOWN','DATE_ONLY'].includes(p.officialTime.kind))fail('INVALID_INPUT');if(p.officialTime.kind==='DATE_ONLY')dates({startDate:p.officialTime.date,endDate:null,zone:null});if(p.origin==='MANUAL'){if(p.evidenceId!==null)fail('INVALID_INPUT');}else if(p.origin==='SOURCE'){if(!p.evidenceId||!db.prepare('SELECT 1 FROM evidence_link WHERE workspace_id=? AND module_id=? AND id=?').get(w,m,p.evidenceId))fail('PERMISSION_DENIED');}else fail('INVALID_INPUT');}
+ function details(p,m){if(!p.title.trim()||!p.kind.trim())fail('INVALID_INPUT');validateTime(p.officialTime);if(p.origin==='MANUAL'){if(p.evidenceId!==null)fail('INVALID_INPUT');}else if(p.origin==='SOURCE'){if(!p.evidenceId||!db.prepare('SELECT 1 FROM evidence_link WHERE workspace_id=? AND module_id=? AND id=?').get(w,m,p.evidenceId))fail('PERMISSION_DENIED');}else fail('INVALID_INPUT');}
  function append(a,state,at,changeId=null){db.prepare('INSERT INTO assessment_status_event SELECT ?,COALESCE(MAX(seq),0)+1,?,?,?,?,? FROM assessment_status_event WHERE workspace_id=? AND assessment_id=?').run(a.id,w,state,at,changeId,a.module_id,w,a.id);}
  function appendRevision(a,d,changeId){db.prepare('INSERT INTO assessment_revision VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)').run(a.id,a.revision.revision_no+1,a.module_id,w,d.title,d.kind,d.weightBp,JSON.stringify(d.officialTime),d.submissionDetails,d.origin,d.evidenceId,changeId,Date.now());}
  const review=reviewPort({db,w,guard,nextId,current,scope,active,details,getVersion});

@@ -1705,6 +1705,11 @@
       "path": "docs/evidence/2026-12-11-EV-0177-p2-m01-bounded-closure.md",
       "purpose": "EV-0177 browser verification and bounded P2-M01 milestone closure",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0178-typed-official-deadline-candidate.md",
+      "purpose": "EV-0178 typed official deadline product increment and isolated time tests",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1713,9 +1718,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0177 40/40 browser owner-observed, 64/64 HTTP retained (104/104 workspace total at same 28 pins); one browser smoke, 17597ms sum suite elapsed, zero failures. EV-0171 recovery 123/123 exact pins retained. P2-M01 fixed bounded milestone verified; 1/5 implemented/verified (20%), formal 0/3, overall 6/33. C04.3 future assessment-linked reminder integration and FX-07 M02 obligations remain.",
+    "evidenceSummary": "EV-0178 17/17 isolated typed-time assertions passed in connector V8, six new HTTP cases authored (28 total pending); six CJS syntax parses. Original migration bytes unchanged. M01 104/104 and recovery 123/123 retained only at respective prior pins. M02 official date source candidate; independent target/migration/integration pending. P2 1/5, 0/3, overall 6/33.",
     "unexecutedChecks": [
-      "EV-0177 P2-M01 bounded milestone verified; next M02 typed official dates and independent personal targets, full FX-07/P2-C01 pending. Future assessment-linked reminder reconciliation remains required at applicable integration; broader P2 and native obligations open. No replay.",
+      "EV-0178 M02 exact Node typed_time 17 checks, changed assessment core/HTTP/browser and relevant affected regression proof pending; independent personal targets, versioned custody-compatible migration and full FX-07/P2-C01 remain open. M01 historical verified scope preserved.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1798,6 +1803,12 @@
       "severity": "high",
       "summary": "EV-0167 actual owner-observed gated dispatch complete: 37/37 targeted local self-tests, 269/269 new checks, 92 retained, 361/361 at pinned candidate. Immediate operational purpose fulfilled; generalized new-revision runner/impact selection, hard cross-platform termination, escaped-session containment and host/self-test streaming caps not established.",
       "mitigation": "Retain historical private evidence; no replay. Use lean bounded affected-scope checks on new revisions, fresh binding and review on changed source. No further diagnostic expansion as a prerequisite; no CI or raw transfer."
+    },
+    {
+      "id": "AQ-P2-M02-CANDIDATE",
+      "severity": "medium",
+      "summary": "EV-0178 typed official deadlines authored; 17 isolated V8 assertions passed, target Node/HTTP/browser execution pending. Zone resolution uses bounded minute sampling of ICU offsets and round-trip validation; not exhaustive historical/future tzdata qualification. Independent personal_target and migration not yet implemented.",
+      "mitigation": "Implement separate adopted target relation/command with preserved migration history and custody-safe recovery, then verify exact Node and affected integrated product paths. No native expansion, unsupported time inference or scope waiver."
     }
   ],
   "blockers": [
@@ -1837,7 +1848,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "e23282a20007ea5070f050017a936a7a1f34a52a",
+      "remoteHeadSha": "a71491b8c43dd1ee3473710e318fc0db0fad975e",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1846,7 +1857,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0177 b176 owner-observed COMPLETE, 40/40 browser (16 assessment 7392ms, 24 P1 10205ms), 1 smoke, 28 pins, 64 HTTP retained; all 104 workspace checks reconciled. Both workspace and recovery pin inventories match live tree; no replay. Bounded portable P2-M01 verified/closed against fixed roadmap row (create/edit/status, reviewed withdrawal history, optional weights and honest unknowns), P2 1/5 implemented and verified (20%, +20pp), P2-C01/FX-07 not yet earned; C04.3 current task-only noninterference verified, future assessment-linked reminder reconciliation still required when applicable, not waived. Manual-only evidence-backed correction limitation and session-bound preview noted. Next P2-M02 official dates and personal targets under existing ADR-024: inspect adopted C04.2, typed time and SetPersonalTarget contracts and FX-07; implement bounded core and user-facing typed date-only/zoned due date and independent personal target with exact UTC normalization, version/history and status independence; preserve v7 default and immutable migration history, verify smallest affected functional increment before expansion. Use existing successful short browser path/session configuration and existing bounded tools if required; no new framework or repetitive batches. Formal P2 0/3, overall 6/33. No live data, native expansion, CI, installations, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0178 first P2-M02 product increment: official typed deadline validation and manual registration/review editor authored on unchanged v9 schema, 17/17 isolated assertions with exact typed_time logic in connector V8 and minimal assert/CommandError stand-ins (not Node target execution); six new HTTP cases appended (28 total, unexecuted on changed source). Next implement adopted independent personal_target relation and SetPersonalTarget with append-only migration, version/receipt/domain history, clearable UNKNOWN, separate UI and status/official revision invariants. Review existing v9 backup/restore/upgrade/activation version-specific policies before any schema change; preserve historical v7-v9 profiles and direct custody-bearing upgrade refusal. Consolidate exact affected product verification after coherent increment using existing short-path browser layout and bounded tools, no new diagnostic framework or blanket replay. FX-07 full journey remains open, future assessment-linked reminder reconciliation not waived. P2 1/5 implemented and verified, formal 0/3, overall 6/33. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2531,6 +2542,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0177-p2-m01-bounded-closure.md",
       "role": "EV-0177 104/104 workspace, bounded M01 closure, M02 next"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0178-typed-official-deadline-candidate.md",
+      "role": "EV-0178 official time validation and UI; targets and target-runtime verification next"
     }
   ],
   "existingGovernance": {
@@ -2563,6 +2578,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "6129f5dd9c51448058256c2315ca10dadfe21f0e8b3360e23ea4fcd3cea0d87e"
+    "canonicalSha256": "e02a2e0bb1e5d07b4e96d57dcdbbd8a425a925e6fbfd64d726e4da1c5e0c9402"
   }
 }

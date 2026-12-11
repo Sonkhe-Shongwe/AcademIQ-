@@ -82,6 +82,24 @@ async function main(){
   await stop();await start(true);
   r=await get(assessmentURL(m,id));
   check('restart retains withdrawn assessment and revision history',r.status===200&&r.html.includes('WITHDRAWN')&&r.html.includes('Revision 2')&&current(id).state==='WITHDRAWN');
+  // M02 typed official time, using the other still-active module.
+  const typed=(title,date,time,zone)=>({...facts(title,'',date),officialLocalTime:time,officialZone:zone});
+  const official=k=>JSON.parse(query('SELECT official_time_json FROM assessment_revision WHERE assessment_id=? ORDER BY revision_no DESC LIMIT 1',k)[0].official_time_json);
+  r=await get(moduleURL(n));r=await submit(r.html,'Register assessment',typed('Zoned deadline','2027-02-02','09:00','Africa/Johannesburg'));
+  const zoned=query("SELECT assessment_id id FROM assessment_revision WHERE title='Zoned deadline'")[0].id;
+  check('zoned official deadline persists source and FX-07 UTC',r.status===200&&official(zoned).utcMs===Date.parse('2027-02-02T07:00:00Z')&&official(zoned).zoneOrOffset==='Africa/Johannesburg'&&r.html.includes('2027-02-02T07:00:00.000Z')&&current(zoned).state==='PENDING');
+  r=await get(moduleURL(n));const beforeCount=query('SELECT count(*) n FROM assessment')[0].n;
+  check('invalid zone cannot register assessment',(await submit(r.html,'Register assessment',typed('Invalid zone','2027-02-02','09:00','Invalid/Zone'))).status===400&&query('SELECT count(*) n FROM assessment')[0].n===beforeCount);
+  r=await get(moduleURL(n));r=await submit(r.html,'Register assessment',typed('Unresolved deadline','2027-03-14','02:30','America/New_York'));
+  const unresolved=query("SELECT assessment_id id FROM assessment_revision WHERE title='Unresolved deadline'")[0].id;
+  check('DST gap persists unresolved source without fabricated UTC',r.status===200&&official(unresolved).reason==='NONEXISTENT'&&!('utcMs' in official(unresolved))&&r.html.includes('unresolved: nonexistent'));
+  r=await get(assessmentURL(n,zoned));const original=official(zoned);
+  r=await submit(r.html,'Review official correction',{...typed('Zoned deadline','2027-02-02','10:00','Africa/Johannesburg'),rationale:'Synthetic time correction'});
+  check('zoned correction preview displays both exact instants before mutation',r.status===200&&r.html.includes('2027-02-02T07:00:00.000Z')&&r.html.includes('2027-02-02T08:00:00.000Z')&&JSON.stringify(official(zoned))===JSON.stringify(original));
+  r=await submit(r.html,'Confirm official correction',{confirmed:'yes'});
+  check('confirmed zoned correction preserves original revision and status',r.status===200&&official(zoned).utcMs===Date.parse('2027-02-02T08:00:00Z')&&current(zoned).state==='PENDING'&&query('SELECT official_time_json FROM assessment_revision WHERE assessment_id=? ORDER BY revision_no',zoned).length===2&&r.html.includes('2027-02-02T07:00:00.000Z'));
+  await stop();await start(true);r=await get(assessmentURL(n,zoned));
+  check('restart retains exact zoned deadline and revision history',r.status===200&&r.html.includes('2027-02-02T08:00:00.000Z')&&r.html.includes('2027-02-02T07:00:00.000Z')&&official(unresolved).reason==='NONEXISTENT');
   check('database integrity and foreign keys',query('PRAGMA integrity_check')[0].integrity_check==='ok'&&query('PRAGMA foreign_key_check').length===0);
   console.log('P2_ASSESSMENT_HTTP_PASSED '+passed);
  }finally{await stop();}
