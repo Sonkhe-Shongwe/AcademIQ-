@@ -579,3 +579,7 @@ Fixed Node batch loop, real parser, exact snapshot, exclusive fixtures and seque
 ## 2026-12-11 | EV-0164 synthetic execute and status-only handoff
 
 Full synthetic execution 6/6, status bridge 9/9 unit; exact status-only handoff prepared. Actual owner dispatch and product tests pending; no product acceptance change.
+
+## 2026-12-11 | EV-0165 status bootstrap transport correction
+
+REST rate limit stopped before bridge launch; use pinned Git object extraction with bounded fetch if missing. Same status identity, no product credit or replay.

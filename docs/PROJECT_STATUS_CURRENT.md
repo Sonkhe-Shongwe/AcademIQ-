@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-11: EV-0164 full execute synthetic integration 6/6 and status bridge unit tests 9/9; 91 distinct framework checks across separate runs. Actual owner status pending; 92 historical retained, 269 outstanding; P2 hold and acceptance unchanged.
+Updated 2026-12-11: EV-0165 REST bootstrap rate limit before status launch; corrected Git transport, actual owner status pending. 91 distinct framework tests, 92 historical retained, 269 outstanding; P2 hold and acceptance unchanged.
 
 ## Product development dashboard (primary)
 

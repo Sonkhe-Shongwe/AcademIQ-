@@ -23,7 +23,11 @@ Structured per-suite start record before launch; independent stdout/stderr, elap
 
 Diagnostic levels: environment, execution, application invariant, root cause and recovery. Record observed facts separately from hypotheses; classify based on evidence and record next action, not guessed root cause. Known hazards: child masks for intentional permission fixtures, closed SQLite immutable readback only if exclusive closed DB and no WAL/SHM/journal (verify hashes before/after), exact package path/inventory checks, independent test count verification, complete receipt capture from before launch. Never weaken application protections to satisfy a test.
 
-## Current EV-0164 disposition
+## Current EV-0165 disposition
+
+REST bootstrap stopped before status launch; same bridge and status-0164 identity retained. [Corrected Git transport handoff](ADVF_STATUS_HANDOFF.md) is sole admitted owner action if no existing attempt. No REST retry, product tests or preflight replay. Actual Windows/WSL remains unverified.
+
+### EV-0164 disposition
 
 Full execute() synthetic companion 6/6 and [status-only bridge](../../tools/diagnostics/status_bridge.py) 9/9 unit tests. Actual Windows/WSL staging and receipt equality pending; [status handoff](ADVF_STATUS_HANDOFF.md) is sole admitted owner action. No product-run command. Targeted self-tests and bounded run dispatch required before actual remaining tests. Prior disposition retained below.
 

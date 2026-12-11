@@ -1625,6 +1625,11 @@
       "path": "docs/implementation/ADVF_STATUS_HANDOFF.md",
       "purpose": "Exact status-only owner-local handoff; not product execution",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0165-status-bootstrap-transport.md",
+      "purpose": "EV-0165 bootstrap transport failure and bounded correction evidence",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1633,9 +1638,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0164 full execute() 6/6 synthetic companion integration tests in 12.822s non-root Linux Python 3.13.5/Node 22.16.0; status-only bridge 9/9 unit tests in 0.006s. Prior 76 distinct retained (91 across separate runs). Synthetic 269 outputs not product evidence. Actual status-0164 Windows/WSL dispatch and receipt binding pending; 92 historical owner-attested, 269 outstanding. P2 0/5, 0/3, overall 6/33.",
+    "evidenceSummary": "EV-0165 owner screenshot reports REST rate limit before bridge creation/launch; no new status/product result. Local synthetic Git fetch/cat-file exact bridge pin and no checkout verified, not a new framework test. EV-0164 91 distinct tests retained, 92 historical owner-attested, 269 outstanding. P2 0/5, 0/3, overall 6/33.",
     "unexecutedChecks": [
-      "EV-0164 bounded owner-local status-only handoff pending; actual receipt binding and Windows/WSL staging, targeted self-tests and bounded run dispatch required before 269 product checks. No preflight replay.",
+      "EV-0165 corrected Git-transport bootstrap for same status-0164 operation; owner status still pending. Verify no existing attempt; no preflight replay, product tests or acceptance.",
       "91 distinct framework tests across separate runs. Full execute() uses exact five dependency modules and synthetic registry/log/source fixtures; status bridge unit tests do not exercise actual host/WSL dispatch. No hard host deadline or escaped-session containment. Connector-equivalent structural validation only.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1716,8 +1721,8 @@
     {
       "id": "AQ-ADVF-LOCAL",
       "severity": "high",
-      "summary": "EV-0164 full execute() synthetic companion 6/6; status-only bridge 9/9 unit tests. Actual Windows/WSL staging, strict import dispatch and real receipt equality pending. Host output cap checked after capture, hard host deadline and escaped-session containment not established. 92 owner-attested retained, 269 actual outstanding.",
-      "mitigation": "Use exact status-0164 handoff once; inspect existing result if attempted. No product execution until status, targeted self-tests and bounded run dispatch verified. No preflight replay, CI or raw transfer."
+      "summary": "EV-0165 REST bootstrap blocked by rate limit before status launch; Git transport alternative verified only in synthetic local repo. EV-0164 actual Windows/WSL staging, strict imports and real receipt equality remain pending; 91 distinct synthetic tests, 92 owner-attested retained, 269 outstanding.",
+      "mitigation": "Use corrected handoff only if no existing status attempt, exact bridge pin, no checkout, no REST. Review actual status and verify targeted self-tests and bounded run dispatch before product tests. No preflight replay, CI or raw transfer."
     }
   ],
   "blockers": [
@@ -1757,7 +1762,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "fa51c9e5912ab43e60aac35086d09781c3c49724",
+      "remoteHeadSha": "0598238dc6c4c2f9d7e0bd500ee29c833b150664",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1766,7 +1771,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0164 full execute() synthetic companion integration 6/6, status bridge unit tests 9/9; 91 distinct framework checks across separate runs. Owner-attested 92 historical retained; 269 actual product checks outstanding. Next exact owner-local status-only handoff docs/implementation/ADVF_STATUS_HANDOFF.md, bridge pin 3e68b55ec13d0310fb38039f02bdd0a7087ad261, fixed status-0164 identity, Administrator PowerShell in primary clone, no active AcademIQ build/test. If attempt exists report existing allowlisted receipt or unresolved state; no replay. Actual Windows/WSL dispatch and real receipt binding pending; status does not launch product tests. After review verify targeted owner-local self-tests and bounded run dispatch before product execution. No preflight replay, P2 feature work, CI, installations, native expansion, production, release or A7.",
+  "nextAuthorizedAction": "EV-0165 owner screenshot shows EV-0164 bootstrap stopped at unauthenticated GitHub REST API rate limit before bridge creation/launch. Same bridge pin and status-0164 identity retained; no product or WSL status execution observed. Next corrected Git-transport bootstrap in docs/implementation/ADVF_STATUS_HANDOFF.md, exact existing bridge; verify no existing attempt before dispatch, no REST, no checkout, no replay. Git fetch only if needed, 30s bound; synthetic local Git byte extraction passed, actual Windows/network not verified. If existing attempt or failure report sanitized result; no blind retry. Actual owner status, targeted self-tests and bounded run dispatch pending before 269 product checks. 92 owner-attested retained, 91 distinct framework tests retained, P2 hold and other boundaries unchanged.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2399,6 +2404,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0164-diagnostic-status-handoff.md",
       "role": "EV-0164 6/6 full execute synthetic and 9/9 status bridge unit tests; owner status pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0165-status-bootstrap-transport.md",
+      "role": "EV-0165 REST rate limit before status launch; Git transport correction"
     }
   ],
   "existingGovernance": {
@@ -2431,6 +2440,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "9e87b948d0921ba21e10f6c20148b4963aadb0e5424a5051a392dbacfce988d2"
+    "canonicalSha256": "8150f1e4e5f3ef6c65e1576f9e55ff7bd054676f0cc9aa87a694f102068fe34d"
   }
 }
