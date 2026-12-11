@@ -1523,6 +1523,16 @@
       "path": "docs/evidence/2026-12-11-EV-0154-p2-permission-fixture-correction.md",
       "purpose": "EV-0154 owner partial result and diagnosis",
       "status": "implemented"
+    },
+    {
+      "path": "research/probes/p2_portable/finish_regression.py",
+      "purpose": "EV-0155 exact remaining regression continuation with count reconciliation",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0155-p2-test-count-reconciliation.md",
+      "purpose": "EV-0155 owner result and audited test inventory",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1531,10 +1541,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0154 owner screenshots: storage guards 19/20, public directory expected exception missing, WSL exit 1. Earlier assessment 17/17 and SQLite 26/26 inferred from sequential gates. umask 077 masks mkdir 0755 to 0700; local POSIX smoke reproduced. Resume exact 37 pins, retain 43 after log reconciliation, rerun failed 20 and remaining 281, child mask 022 for two affected suites only. P2 0/5, 0/3; overall 6/33.",
+    "evidenceSummary": "EV-0155 owner screenshot response integration 29/29, runner PASS_COUNT_MISMATCH (expected 12). Earlier assessment 17/17, SQLite 26/26, corrected storage guards 20/20 inferred from sequential gates. 92 successful checks; audited remaining inventory, correct total 361, 269 remain in 14 suites. Full log reconciliation and continuation pending; P2 0/5, 0/3, overall 6/33.",
     "unexecutedChecks": [
-      "EV-0154 owner-local resume: reconcile original full log, rerun failed storage suite and 281 remaining checks, no replay of first two suites. Then P2 custody migration/recovery, archive inventory, renderer and M02.",
-      "EV-0154 independent POSIX permission primitive only; owner screenshots support partial result, full local log not independently inspected. Resume not Windows/WSL-executed; connector-equivalent state validation only.",
+      "EV-0155 owner-local continuation: verify both previous logs, retain 92, run remaining 269 checks in 14 suites. Then P2 custody migration/recovery, archive inventory, renderer and M02.",
+      "EV-0155 source audit and connector-equivalent state validation only; owner screenshot supports response 29/29, prior full logs not independently inspected. Continuation not executed.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1609,7 +1619,7 @@
       "id": "AQ-P2-M01-CANDIDATE",
       "severity": "high",
       "summary": "Opt-in v9 assessment candidate; registration/status/history and reviewed correction/withdrawal, unknown/date-only. Isolated 7/7 smoke; full dispatcher tests, v9 custody backup/activation/interruption, renderer and M02 full typed times/targets pending. Dedicated archive/reactivate unresolved; preview retention and later task/reminder impact need integration.",
-      "mitigation": "Retain P1 v7/native. EV-0154 partial integrated run observed; resume exact synthetic source with per-suite mask correction, no product permission change. No owner/live data or custody-bearing v9 upgrade. Full P2 recovery and interface still required."
+      "mitigation": "Retain P1 v7/native. EV-0155 corrected integrated count inventory, retain completed 92 checks after log reconciliation, run remaining 269 exact synthetic source. No owner/live data or custody-bearing v9 upgrade. Full P2 recovery and interface still required."
     }
   ],
   "blockers": [
@@ -1649,7 +1659,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "2daf3ce087dc42c062d0ee1c0faed40e5c7aa363",
+      "remoteHeadSha": "8a55b173613667ed0f48b90be3f188e45a4db71b",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1658,7 +1668,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0154 reconcile owner-observed storage guard 19/20 failure (public-directory fixture masked to private by umask 077); first 43 checks inferred passed. Request pinned research/probes/p2_portable/resume_assessment.py in fresh handoff-0154 Administrator PowerShell primary clone; reconcile original log, reuse exact existing WSL snapshot/runtime and 37 pins, private fresh QA subdir, child umask 022 only for storage_guards and file_custody, otherwise 077. Execute 301 checks including failed suite, retain 43 verified prior checks, expect 344 unique. No source changes, fetch, installs, ACL changes or P1 native replay. Preserve evidence and reconcile result. P2 0/5, 0/3, overall 6/33; custody/renderer/archive/M02 still pending. No production, deployment/release or A7.",
+  "nextAuthorizedAction": "EV-0155 reconcile response integration 29/29 with runner undercount of 17 helper cases. Request pinned research/probes/p2_portable/finish_regression.py in fresh handoff-0155 Administrator PowerShell primary clone; verify both prior logs and exact existing 37-pin WSL snapshot/runtime, retain 92, run only remaining 14 suites (269 expected). Corrected total 361. Child mask 022 only for file_custody, otherwise 077. Actual test failure stops; count discrepancy records without interrupting remaining independent suites, requires final reconciliation. No source changes, fetch, installation, ACL changes, native replay, production, deployment/release or A7. P2 0/5, 0/3, overall 6/33. Custody/renderer/archive/M02 still pending.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2251,6 +2261,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0154-p2-permission-fixture-correction.md",
       "role": "EV-0154 partial integrated run, permission fixture correction, continuation pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0155-p2-test-count-reconciliation.md",
+      "role": "EV-0155 response integration pass and count reconciliation"
     }
   ],
   "existingGovernance": {
@@ -2283,6 +2297,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "efe11803b274af859e525f37ecb8db6739ec05aff4263b3b45d9db69c4e579b9"
+    "canonicalSha256": "0756d0c703dd9ba4d6cd0e31f96fa6af9d5151e4d0ad33ed61b43a7bb341b038"
   }
 }

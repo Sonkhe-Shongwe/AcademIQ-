@@ -539,3 +539,7 @@ Exact existing-runtime automated assessment and affected storage regression batc
 ## 2026-12-11 | EV-0154 P2 permission fixture correction
 
 Owner observed storage guard 19/20; assessment 17/17 and SQLite 26/26 inferred from earlier suite gates. Correct child mask for two intentional public-directory fixtures; retain source, prior log and completed suites. No product change or new acceptance.
+
+## 2026-12-11 | EV-0155 P2 count reconciliation
+
+Response integration 29/29, original runner omitted 17 helper cases. Retain four suites, verify both logs, run remaining 14 only. No product or test source changes; no acceptance credit.
