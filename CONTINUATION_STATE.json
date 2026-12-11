@@ -1553,6 +1553,26 @@
       "path": "docs/evidence/2026-12-11-EV-0156-diagnostic-foundation.md",
       "purpose": "EV-0156 diagnostic evidence and P2 interruption",
       "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/local.py",
+      "purpose": "EV-0157 POSIX diagnostic controller and legacy importer",
+      "status": "tested"
+    },
+    {
+      "path": "tools/diagnostics/test_local.py",
+      "purpose": "EV-0157 13 synthetic controller self-tests",
+      "status": "tested"
+    },
+    {
+      "path": "tools/diagnostics/p2_registry.json",
+      "purpose": "EV-0157 exact P2 source and test registry",
+      "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0157-diagnostic-controller.md",
+      "purpose": "EV-0157 diagnostic controller evidence; real preflight pending",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1561,10 +1581,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0156 EV-0155 owner screenshot SECOND_LOG_CHAIN before new suite; old runner printed marker outside log. Prior 92 successful observed/inferred, 269 pending. Owner-approved ADVF local-first policy and temporary P2 feature hold. Actual non-root Linux Python 3.13.5 core 14/14 self-tests in 7.451s, exact source pins in evidence. Adapter/legacy import pending. No product credit; P2 0/5, 0/3, overall 6/33.",
+    "evidenceSummary": "EV-0157 ADVF POSIX controller/legacy importer 27/27 synthetic tests passed in 12.433s (13 new +14 core), exact tested blobs and registry 37 pins/18 suites/361 planned checks verified. Missing legacy chain requires provenance, not auto credit. P2 feature hold retained; 92 observed/inferred prior successes, 269 planned pending. P2 0/5, 0/3, overall 6/33.",
     "unexecutedChecks": [
-      "EV-0156 ADVF local adapter/registry, whole-job time budget, preflight receipt capture, legacy log importer and stable CLI; self-test prior failure cases then reconcile P2 remaining 269 checks. P2 feature hold until safe operational resumption. Custody/renderer/archive/M02 pending.",
-      "EV-0156 core POSIX synthetic tests only, not full Windows/WSL adapter or product evidence. Prior local logs not independently inspected. Connector-equivalent structural checks; native validator pending.",
+      "EV-0157 next narrow Windows host bridge, fixed staged tool/registry pins, safe WSL preflight integration, host failure receipts and actual legacy provenance reconciliation; then remaining 269 planned P2 checks in bounded batches. P2 feature hold retained.",
+      "EV-0157 synthetic POSIX controller tests; doctor runtime probe mocked, separate actual container Node runtime confirmed; real owner logs/WSL not inspected. Hard whole-host-job timeout, bounded logs, complete runtime/env binding and product execution CLI pending. Connector-equivalent validation only.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1644,8 +1664,8 @@
     {
       "id": "AQ-ADVF-LOCAL",
       "severity": "high",
-      "summary": "EV-0156 initial POSIX diagnostic core passes 14 synthetic self-tests, but no operational Windows/WSL adapter, stable CLI, complete legacy import, aggregate time budget or change-aware selection. No live terminal or automatic remote receipt access.",
-      "mitigation": "Hold P2 feature work; complete lean local adapter and self-test before issuing one bounded owner-local diagnostic action. Preserve logs, no legacy runner replay, no CI activation or raw public transfer."
+      "summary": "EV-0157 core/controller 27/27 synthetic tests; registry pinned, doctor/plan/preflight and batch API candidate, legacy missing hash flagged. Windows host adapter, real owner log/runtime/fixture provenance, full environment binding, hard aggregate deadline, bounded logs and status/report/resume wiring pending. No automatic remote receipt access.",
+      "mitigation": "Retain P2 feature hold. Build and test narrow host/WSL bridge before one bounded owner-local preflight; preserve prior logs, no fabricated marker or blind replay; no CI activation or raw upload."
     }
   ],
   "blockers": [
@@ -1685,7 +1705,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "2c0337844b355f9d25c767789d9d8070a40fb262",
+      "remoteHeadSha": "728eef6b0a2442580c83b693df0a2894a7e00fc9",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1694,7 +1714,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0156 owner-approved ADVF support: P2 features temporarily held, legacy EV-0155 runner retired after SECOND_LOG_CHAIN; do not replay or alter logs. D01 policy adopted, initial POSIX core 14/14 synthetic self-tests. Next implement lean trusted Windows host/non-root WSL adapter with stable CLI, exact registry/runtime binding, full preflight failure receipt, bounded aggregate execution and tested legacy report import without fabricated marker; use conservative affected-suite selection. Self-test before owner action, reconcile original 92 observed/inferred and remaining 269 P2 checks in small bounded batches. No owner-local action yet. No CI activation, private upload, installation/acquisition, native expansion, production, deployment/release or A7. P2 0/5, 0/3, overall 6/33. See docs/implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md.",
+  "nextAuthorizedAction": "EV-0157 ADVF local controller and P2 registry candidate: 27/27 synthetic self-tests, 37 exact pins, 18 suites/361 expected checks; legacy importer returns candidate 92 and OWNER_PROVENANCE_REQUIRED without missing hash. P2 feature hold remains. Next implement and test narrow Windows Administrator host/non-root WSL bridge, exact staged core/controller/registry/self-test pins, stable entry point, safe private QA/receipt custody, bounded host preflight with complete failure capture and provenance handling. No product execution until actual preflight and prior evidence reviewed. No owner-local action yet. Remaining 269 planned P2 checks; no old runner replay, CI activation, private upload, installation/acquisition, native expansion, production, deployment/release or A7. P2 0/5, 0/3, overall 6/33.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2295,6 +2315,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0156-diagnostic-foundation.md",
       "role": "EV-0156 owner-approved diagnostic support, exact core self-tests and pending P2 reconciliation"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0157-diagnostic-controller.md",
+      "role": "EV-0157 controller/legacy synthetic tests and pinned registry; host integration pending"
     }
   ],
   "existingGovernance": {
@@ -2327,6 +2351,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "6d367e0cf0b7e784fc13428b7e671e33875eeac76e60293ef7c094773ada6372"
+    "canonicalSha256": "2981b7c3b79d7d971ad9247b1f37dfbe973cb51a0a4509cd6edaa4a81d4390d8"
   }
 }

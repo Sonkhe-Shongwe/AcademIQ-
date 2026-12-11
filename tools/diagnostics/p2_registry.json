@@ -1,0 +1,170 @@
+{
+  "source": "9b226f8a25d17ccf342dadb48a0d9fbc9a0535be",
+  "pins": {
+    "docs/implementation/A5_REQUEST_SCHEMAS.json": "174369efb65a1a9f9f7856ca37ed7d25c44272aa",
+    "src/portable/core/academic_activation.cjs": "d6ec40d1b75a468e6178fefddf2a346e510b7915",
+    "src/portable/core/academic_lifecycle.cjs": "821c6de406a9670821f3f345499a7d73e1b15ed8",
+    "src/portable/core/academic_records.cjs": "dff835f14d52114891832b10fdbc18f646bf3456",
+    "src/portable/core/assessment_records.cjs": "9a99ae4f7a4806b379995d3dec5ceebe891c651b",
+    "src/portable/core/assessment_review.cjs": "b1b906afa33b1a88602d58438dab20308f6a419a",
+    "src/portable/core/command_boundary.cjs": "5cde9a273f2e689ee1350404b359c0c14c3af408",
+    "src/portable/core/file_custody.cjs": "dc5879b4c0ecde9390638ce644cc1cbdb9542351",
+    "src/portable/core/foundation_runtime.cjs": "883274169d443ee7bf56238beb6e1894ebe6b4b9",
+    "src/portable/core/migration_custody.cjs": "7b957785f43edcaf0ebbafa470c888e2bf0157a6",
+    "src/portable/core/module_records.cjs": "fa0aa5b9eeae2f4eba791b097a72c5e0d010dbcc",
+    "src/portable/core/private_backup.cjs": "6c6be165d8deecd572ddb9413ad068f90d0ba57f",
+    "src/portable/core/restore_staging.cjs": "b21ea90ebe634c2a22b8c4b80f38e83d797ee30b",
+    "src/portable/core/revision_records.cjs": "5087ec2a891e9f482a9dbdd01347cd0b96e6c720",
+    "src/portable/core/source_records.cjs": "20e07565ea31e54d9164a0ff478fd0e76994400f",
+    "src/portable/core/sqlite_store.cjs": "311cf6fe8b522f75dd4edb1088a93c97f6508542",
+    "src/portable/core/storage_guards.cjs": "3e8a19a4c78e7b10c8c435b07a6f4a239d4dd6e0",
+    "src/portable/core/work_lifecycle.cjs": "8188bd186f2e735f4f88a2d988c37f64f94355f9",
+    "src/portable/core/workspace_reads.cjs": "f57c603076fdf94b62a8c88a4a11c5fd769c999f",
+    "tests/portable/academic_activation.test.cjs": "682b620aff50363c8f0a1d379aeeec7b86fbcd42",
+    "tests/portable/academic_backup.test.cjs": "a546530b261408249152f0cd5df4be07a52928e0",
+    "tests/portable/academic_lifecycle.test.cjs": "0f6537bf07901a365d27dbbced142c8d81db8ccc",
+    "tests/portable/academic_migration_custody.test.cjs": "843543b408adeefb3828770c8bf2d69fb55df272",
+    "tests/portable/academic_migration_interruption.test.cjs": "e1f75522a23953f5528887bc009d7be079bde2da",
+    "tests/portable/academic_records.test.cjs": "acac34c6c93e3b57c85281a54cfba19944890986",
+    "tests/portable/assessment_records.test.cjs": "df498713f574de1e4b28a67ae8b285614f36c89b",
+    "tests/portable/file_custody.test.cjs": "de0a2ab9cd20580e45bac0da9fcda72e2f036a9c",
+    "tests/portable/foundation_readiness.test.cjs": "ba0950335f5953a103b1b90442d52136a58dc630",
+    "tests/portable/module_records.test.cjs": "51a1d6f80809d9781fd2b089dd680c4dc200c3dd",
+    "tests/portable/private_backup.test.cjs": "85df571e1f59e6f3f7483b468c9f69bd08be286d",
+    "tests/portable/response_integration.test.cjs": "8df93639e7bad6f0aff59036854f244a1b882938",
+    "tests/portable/restore_staging.test.cjs": "19deeef937675f0d7d500e853e10a4201fb47a1d",
+    "tests/portable/revision_records.test.cjs": "fde9c5803d9afc5419bdcbe3a693c709b4944773",
+    "tests/portable/source_records.test.cjs": "32ff31b26486090221bcd7e07aa94bbb864df3c2",
+    "tests/portable/sqlite_store.test.cjs": "682284d1dcdd4991766279972173f60a2f010d50",
+    "tests/portable/storage_guards.test.cjs": "3b5bb53547e00f908b4625644f0ec59fdfe9084d",
+    "tests/portable/work_lifecycle.test.cjs": "f5aaf040f831a86d4798e9e86d4be76a3b853f05"
+  },
+  "suites": [
+    {
+      "id": "assessment_records",
+      "expected": 17,
+      "marker": "P2_ASSESSMENT_FOUNDATION_PASSED",
+      "mask": 63,
+      "timeout": 60
+    },
+    {
+      "id": "sqlite_store",
+      "expected": 26,
+      "marker": "",
+      "mask": 63,
+      "timeout": 60
+    },
+    {
+      "id": "storage_guards",
+      "expected": 20,
+      "marker": "",
+      "mask": 18,
+      "timeout": 60
+    },
+    {
+      "id": "response_integration",
+      "expected": 29,
+      "marker": "",
+      "mask": 63,
+      "timeout": 60
+    },
+    {
+      "id": "academic_records",
+      "expected": 33,
+      "marker": "P1_M01_PORTABLE_PASSED",
+      "mask": 63,
+      "timeout": 60
+    },
+    {
+      "id": "module_records",
+      "expected": 30,
+      "marker": "P1_M02_PORTABLE_PASSED",
+      "mask": 63,
+      "timeout": 60
+    },
+    {
+      "id": "source_records",
+      "expected": 17,
+      "marker": "P1_M03_SOURCE_SLICE_PASSED",
+      "mask": 63,
+      "timeout": 60
+    },
+    {
+      "id": "revision_records",
+      "expected": 19,
+      "marker": "P1_M03_REVISION_PASSED",
+      "mask": 63,
+      "timeout": 60
+    },
+    {
+      "id": "work_lifecycle",
+      "expected": 16,
+      "marker": "P1_M04_WORK_LIFECYCLE_PASSED",
+      "mask": 63,
+      "timeout": 60
+    },
+    {
+      "id": "academic_lifecycle",
+      "expected": 17,
+      "marker": "P1_M04_LIFECYCLE_SLICE_PASSED",
+      "mask": 63,
+      "timeout": 60
+    },
+    {
+      "id": "academic_migration_interruption",
+      "expected": 5,
+      "marker": "P1_MIGRATION_INTERRUPTION_PASSED",
+      "mask": 63,
+      "timeout": 60
+    },
+    {
+      "id": "academic_migration_custody",
+      "expected": 10,
+      "marker": "P1_MIGRATION_CUSTODY_PASSED",
+      "mask": 63,
+      "timeout": 60
+    },
+    {
+      "id": "academic_backup",
+      "expected": 20,
+      "marker": "P1_ACADEMIC_BACKUP_PASSED",
+      "mask": 63,
+      "timeout": 60
+    },
+    {
+      "id": "academic_activation",
+      "expected": 22,
+      "marker": "P1_ACADEMIC_ACTIVATION_PASSED",
+      "mask": 63,
+      "timeout": 60
+    },
+    {
+      "id": "private_backup",
+      "expected": 22,
+      "marker": "",
+      "mask": 63,
+      "timeout": 60
+    },
+    {
+      "id": "restore_staging",
+      "expected": 21,
+      "marker": "",
+      "mask": 63,
+      "timeout": 60
+    },
+    {
+      "id": "file_custody",
+      "expected": 22,
+      "marker": "",
+      "mask": 18,
+      "timeout": 60
+    },
+    {
+      "id": "foundation_readiness",
+      "expected": 15,
+      "marker": "",
+      "mask": 63,
+      "timeout": 60
+    }
+  ]
+}

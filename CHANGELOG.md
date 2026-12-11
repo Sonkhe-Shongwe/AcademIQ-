@@ -547,3 +547,7 @@ Response integration 29/29, original runner omitted 17 helper cases. Retain four
 ## 2026-12-11 | EV-0156 diagnostic foundation
 
 Owner approves local-first diagnostic framework, bounded execution and five-minute default CI ceiling. P2 feature hold; retire broken legacy handoff. Initial POSIX core 14/14 self-tests passed, adapter/import pending. No CI activation or product credit.
+
+## 2026-12-11 | EV-0157 diagnostic controller
+
+POSIX doctor/plan/preflight, bounded batch API, exact P2 registry and legacy importer; 27/27 synthetic self-tests. Missing chain explicit provenance limitation; host bridge and real preflight pending. No CI or product credit.
