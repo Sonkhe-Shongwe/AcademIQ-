@@ -455,3 +455,7 @@ Five exact academic DDL templates (16 tables, 12 indexes) and isolated native v7
 ## 2026-12-11 | EV-0133 Windows preflight passed
 
 Owner-reported nine preserved artifact pins, 252 selected cache archive checks, installed Rust/MSVC/SDK and WebView2 registration, elevation and exit 0. Native academic integration and actual compile/runtime pending. No product source changes or new formal credit; P1 2/3, overall 5/33, R0.
+
+## 2026-12-11 | EV-0134 native academic lifecycle candidate
+
+Fixed synthetic FX-06 transaction path and guarded Windows store adapter authored. Archive, restore, explicit desired reminder review, scoped state digest and atomic receipt/event. 11 new tests plus prior three schema tests unexecuted; no Rust build or target execution. P0 and portable unchanged; P1 formal 2/3, overall 5/33, R0.

@@ -137,6 +137,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0131 | [Migration custody verified](2026-12-11-EV-0131-p1-migration-custody-verified.md) | Owner-uploaded 10/10 new and 85/85 affected regressions, 22 pins, exit 0; Windows target preflight next |
 | EV-0132 | [Native schema candidate and preflight](2026-12-11-EV-0132-p1-native-schema-preflight.md) | Five exact DDL templates and Rust schema adapter prepared, read-only preflight pending; no runtime or formal credit |
 | EV-0133 | [Windows preflight passed](2026-12-11-EV-0133-p1-native-preflight-verified.md) | Owner-reported nine preserved artifact checks, 252 archive checks, installed toolchain and WebView2 registration; native implementation/compile pending |
+| EV-0134 | [Native academic lifecycle candidate](2026-12-11-EV-0134-p1-native-lifecycle-candidate.md) | Bounded FX-06 transaction and Windows guarded store source, 11 new tests unexecuted, no runtime credit |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
