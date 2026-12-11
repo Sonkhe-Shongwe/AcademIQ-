@@ -1835,6 +1835,21 @@
       "path": "docs/evidence/2026-12-11-EV-0189-task-transaction-candidate.md",
       "purpose": "EV-0189 source evidence and limitations",
       "status": "implemented"
+    },
+    {
+      "path": "src/portable/workspace/task_ui.cjs",
+      "purpose": "EV-0190 explicit v11 task workspace UI candidate",
+      "status": "implemented"
+    },
+    {
+      "path": "tests/portable/task_workspace_http.test.cjs",
+      "purpose": "EV-0190 v11 task HTTP tests, unexecuted",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0190-task-workspace-candidate.md",
+      "purpose": "EV-0190 isolated UI verification and limitations",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1843,9 +1858,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0189 6 exact CJS syntax parses, 9 new transaction cases unexecuted. EV-0188 recovery 9 and EV-0187 full 10 unexecuted, earlier isolated evidence retained. EV-0186 369/369 at prior pins; P2 2/5, 1/3; 7/33 overall. No earned credit.",
+    "evidenceSummary": "EV-0190 4 CJS syntax parses, 7 isolated UI assertions, 11 HTTP cases authored/unexecuted. EV-0187 10, EV-0188 9, EV-0189 9 runtime cases unexecuted; EV-0186 369/369 exact prior pins. P2 2/5, 1/3; 7/33 overall. No new credit.",
     "unexecutedChecks": [
-      "EV-0187 10-case, EV-0188 9 recovery cases, EV-0189 9 task transaction cases, explicit v11 UI and affected regressions; M04 reopen/dependency/history and FX-08/P2-C02, M05 FX-09/P2-C03 open.",
+      "EV-0187 10-case storage, EV-0188 9 recovery, EV-0189 9 transactions, EV-0190 11 HTTP cases; targeted v11 keyboard-browser and affected regressions; M04 reopen/dependency/history and FX-08/P2-C02, M05 FX-09/P2-C03 open.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 26 original delivery checks; P0 3/3, P1 3/3 and P2-C01 passed at bounded scope.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1939,8 +1954,8 @@
     {
       "id": "AQ-P2-M03-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0189 explicit v11 task port source, syntax only. Review/atomic split/effort/archive/restore/reminder reconciliation integrated in source, actual transaction/recovery/UI proof pending. Objective relation P7; association moves and M04 reopen/dependencies pending.",
-      "mitigation": "Review candidate, integrate workspace UI and verify exact affected runtime, preserve scope and original FX-08 requirements."
+      "summary": "EV-0190 v11 UI source and isolated parser/render checks, actual runtime pending. Manual editor preserves original-source targets; first 100 assessment choices bounded; association moves, objective relation P7 and M04 reopen/dependencies pending.",
+      "mitigation": "Prepare targeted browser journey, audit fixtures and verify exact affected runtime, preserve existing profiles and original acceptance."
     }
   ],
   "blockers": [
@@ -1980,7 +1995,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "d0a4ffcead07530e426570d12ade7f2fe7993b8a",
+      "remoteHeadSha": "a7ced9d98a9ab43e05f08f1cab5e2d15c5358b7a",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1989,7 +2004,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0189 explicit v11 task transaction/impact/receipt source candidate: scoped independent/linked/child create, edit, reviewed split, complete, postpone, effort, archive/restore and reminder generation reconciliation; 6 CJS syntax parses, 9 new runtime cases unexecuted. Continue P2-M03 review task port source/runtime gaps, explicit v11 workspace UI, then affected exact Node/recovery/HTTP/browser proof (EV-0187 10, EV-0188 9, EV-0189 9 plus affected regressions). M04 reopen/dependency/history and FX-08/C02 open. EV-0186 369/369 prior pins retained; affected shared regressions required. P2 2/5 implemented/verified, 1/3 formal, 7/33 overall, 2/11 packages closed. No owner-local command pending. No live data, native expansion, CI, installs, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0190 explicit v11 task workspace UI (--tasks), independent/module/assessment-linked task forms, signed session review split/archive, priority/target/actual/restore and reminders. 4 CJS syntax parses, 7 isolated UI/parser assertions, 11 HTTP cases unexecuted. Continue P2-M03 targeted keyboard-browser journey, audit exact EV-0187/0188/0189/0190 test fixtures (including source-path isolation) and consolidated affected Node/recovery/HTTP/browser verification. No blanket replay. M04 reopen/dependency/history and FX-08/C02 remain open. EV-0186 369/369 prior pins retained, affected shared regression proof required. P2 2/5 implemented/verified, 1/3 formal, 7/33 overall, 2/11 packages closed. No owner-local command pending. No live data, native expansion, CI, installs, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2722,6 +2737,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0189-task-transaction-candidate.md",
       "role": "EV-0189 task transaction/impact/receipt candidate; no runtime credit"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0190-task-workspace-candidate.md",
+      "role": "EV-0190 v11 task workspace candidate, no milestone credit"
     }
   ],
   "existingGovernance": {
@@ -2754,6 +2773,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "86eceb06e70ba1a9c36248b49f1a7522729cf027ece1c9ea7c032e8e49c0c5e4"
+    "canonicalSha256": "8af4af58c582c15e576e7b99b2e33d78999ef6a4ecba883faa37040307504b98"
   }
 }
