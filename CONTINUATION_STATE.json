@@ -1418,6 +1418,16 @@
       "path": "docs/evidence/2026-12-11-EV-0143-p1-readme-recovery.md",
       "purpose": "EV-0143 diagnosis reconciliation and bounded recovery; execution pending",
       "status": "implemented"
+    },
+    {
+      "path": "research/probes/p1_native/reconcile_readme_occupant_and_run.py",
+      "purpose": "EV-0144 destination conflict reconciliation and bounded correction; execution pending",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0144-p1-readme-destination-stop.md",
+      "purpose": "EV-0144 destination conflict reconciliation and bounded correction; execution pending",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1426,10 +1436,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0143 owner diagnostic: 252 selected dependencies scanned, 251 matching, 1 mismatching, 0 errors; static_vcruntime-3.0.0 missing only README.md (11/12), no changed/extra files. Attempt 001 stopped before compile; exact reviewed archive recovery wrapper and unchanged attempt 002 prepared. 0/36 native tests executed. EV-0131 portable 95/95, EV-0133 reported preflight retained. P1 5/5, formal 2/3, overall 5/33.",
+    "evidenceSummary": "EV-0144 owner screenshot: EV-0143 recovery stopped at DESTINATION_EXISTS after missing-only comparison, before README write/attempt 002. File-only inventory can omit empty directories; occupant type unconfirmed. Corrected conditional classification/preservation wrapper prepared. EV-0143 251/252 matching; 0/36 native tests executed. P1 5/5, formal 2/3, overall 5/33.",
     "unexecutedChecks": [
-      "P1-C03/FX-06 and applicable TG05 pending. EV-0143 owner-local exclusive README recovery and attempt 002 required; full dependency verification, offline build, 36 native tests, keyboard journey/custody readback and independent adjudication.",
-      "EV-0143 connector-equivalent structural validation only. Owner diagnostic screenshot supports exact missing-file inventory and hashes, no independent local bytes or recovery execution. Native validator, Rust build and Windows target execution unverified.",
+      "P1-C03/FX-06 and applicable TG05 pending. EV-0144 classify README occupant, preserve only ordinary empty directory if applicable, restore/verify exact bytes and run unchanged attempt 002. Full selected graph/cache verification, compilation, 36 tests and keyboard/custody evidence remain.",
+      "EV-0144 connector-equivalent structural validation only. Owner screenshot supports destination stop; local occupant type and recovery execution unverified. Native validator, Rust build and Windows target execution pending.",
       "Remaining 28 original delivery checks; P0 three accepted EV-0110 and P1 two accepted EV-0129.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1496,7 +1506,7 @@
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
       "summary": "P1-M01 through M05 bounded portable verified, including owner-reported WSL browser journey 24/24 and HTTP 42/42. UI synthetic-only loopback; no authentication against other local processes or production use. Scoped revisions and synthetic candidates read-only, 20-row pages, period form maximum 99 active choices, narrow task/reminder lifecycle and archive limits 200 tasks/rules retained. Browser focus measured on skip link, narrow viewport checked on one page, not full accessibility audit. Bounded academic DB+blob backup and sealed restore verified EV-0126; bounded trusted writable activation, desired reminder generation fencing and v6-v7 SQLite migration interruption verified EV-0128; bounded offline v6 pre-migration DB+blob proof verified EV-0131; browser activation wiring, FX-06 Windows target follow-up, native integration, P2/P4/P5 behavior remain. P0 native v2 unchanged.",
-      "mitigation": "EV-0131 portable 95/95 and EV-0133 reported preflight retained. EV-0139 native source, 36 tests uncompiled; attempt 001 stopped on one missing README, diagnosed EV-0143. Exclusive verified restoration and attempt 002 pending; no native delivery or target proof. P0/portable unchanged; P2 held."
+      "mitigation": "EV-0131 portable 95/95 and EV-0133 preflight retained. EV-0139 native source, 36 tests uncompiled; EV-0143 missing README diagnosis; EV-0144 recovery stopped on occupied destination before attempt 002. Bounded classification/preservation wrapper pending. No native delivery/target proof, P0/portable unchanged; P2 held."
     }
   ],
   "blockers": [
@@ -1514,7 +1524,7 @@
     },
     {
       "id": "AQ-P1-TARGET-AUTH",
-      "summary": "EV-0143 diagnostic 251/252 matching, static_vcruntime-3.0.0 missing README only; guarded recovery and attempt 002 pending. Full graph/unpacked verification, offline compile, 36 tests, actual FX-06/applicable TG05 evidence and C03 decision remain.",
+      "summary": "EV-0144 recovery stopped DESTINATION_EXISTS after exact missing-only inventory. Occupant type unconfirmed; conditional preservation/recovery wrapper prepared, attempt 002 not started. Full dependency verification, offline compile, 36 tests and FX-06/applicable TG05 evidence remain.",
       "severity": "high",
       "blockingTarget": "P1-C03 and P1 closure/P2 progression"
     }
@@ -1542,7 +1552,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "71cfb93310287564d68696a6c1ed40fb76893dad",
+      "remoteHeadSha": "d16df14d5a9770799b9b254cb0b5438ce9b5a893",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1551,7 +1561,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0143 owner diagnostic reconciled: static_vcruntime-3.0.0 missing only README.md, 251/252 matching, 0 errors. Request indispensable Administrator PowerShell owner-local run of pinned research/probes/p1_native/recover_readme_and_run.py from verified EV-0143 containing commit in new handoff-0143 directory. Exclusive restore of existing verified archive member only; verify 12/12 then invoke unchanged EV-0141 runner attempt 002. Full 252 package verification remains. Preserve prior cache/artifacts and attempt 001; no overwrite, deletion, extra acquisition/installation, preflight/portable replay, production, deployment/release/A7 or P2. Reconcile result before any retry. P1 5/5, formal 2/3, overall 5/33; 0/36 native tests executed.",
+  "nextAuthorizedAction": "EV-0144 owner screenshot reconciled EV-0143 recovery stop DESTINATION_EXISTS before write/attempt 002. Request only pinned research/probes/p1_native/reconcile_readme_occupant_and_run.py from verified EV-0144 containing commit in new handoff-0144 directory, Administrator PowerShell primary clone, no active Cargo/AcademIQ process. Classify occupant; preserve only verified ordinary empty directory by non-replacing same-volume rename, retain already exact file or exclusively restore missing reviewed README; refuse unexpected state. Verify exact 12 files, invoke unchanged EV-0141 attempt 002 with full 252 checks. Preserve all prior artifacts/attempts; no deletion, overwrite, dependency acquisition/install, production/release/A7/P2. Reconcile result before retry. P1 5/5, formal 2/3, overall 5/33; 0/36 native tests executed.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2100,6 +2110,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0143-p1-readme-recovery.md",
       "role": "EV-0143 owner diagnostic, single missing README; recovery and attempt 002 pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0144-p1-readme-destination-stop.md",
+      "role": "EV-0144 owner screenshot recovery stop; conditional occupant preservation pending"
     }
   ],
   "existingGovernance": {
@@ -2132,6 +2146,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "9a5a6255749510eb172ed8a34852605a32f12e368b0764632f7e50d4a38b2d50"
+    "canonicalSha256": "3179da0d87ca2a48f70bad85b4d9ec24dddc806d46dfdf9dbd54ed658d7181a2"
   }
 }

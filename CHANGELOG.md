@@ -495,3 +495,7 @@ Owner screenshot shows static_vcruntime-3.0.0 unpacked source mismatch before co
 ## 2026-12-11 | EV-0143 single missing README diagnosis
 
 Owner diagnostic confirms only static_vcruntime-3.0.0 README.md missing. Bounded verified archive recovery plus unchanged attempt 002 wrapper prepared. No native test or acceptance credit.
+
+## 2026-12-11 | EV-0144 README destination conflict
+
+EV-0143 recovery stopped before write. Classify destination, preserve only ordinary empty directory without replacement, verify exact archive member and unchanged target runner. No runtime or acceptance credit.
