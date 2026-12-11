@@ -183,6 +183,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0177 | [P2-M01 bounded closure](2026-12-11-EV-0177-p2-m01-bounded-closure.md) | 104/104 workspace; M01 verified; P2 1/5 |
 | EV-0178 | [Typed official deadline candidate](2026-12-11-EV-0178-typed-official-deadline-candidate.md) | 17 isolated assertions; target runtime and personal targets pending |
 | EV-0179 | [Repository documentation audit](2026-12-11-EV-0179-repository-documentation-audit.md) | Current docs cleaned; historical evidence retained; no acceptance change |
+| EV-0180 | [Personal target port candidate](2026-12-11-EV-0180-personal-target-port-candidate.md) | 12/12 isolated SQLite probe with synthetic adapters; v10 admission and integration pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

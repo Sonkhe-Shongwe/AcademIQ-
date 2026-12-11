@@ -1715,6 +1715,21 @@
       "path": "docs/evidence/2026-12-11-EV-0179-repository-documentation-audit.md",
       "purpose": "EV-0179 repository-wide documentation inventory and active-record cleanup evidence",
       "status": "verified"
+    },
+    {
+      "path": "src/portable/core/personal_target.cjs",
+      "purpose": "EV-0180 inactive v10 personal target relation and port candidate",
+      "status": "implemented"
+    },
+    {
+      "path": "tests/portable/personal_target.test.cjs",
+      "purpose": "Target port isolated SQLite test source; actual dependencies unexecuted",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0180-personal-target-port-candidate.md",
+      "purpose": "EV-0180 exact isolated evidence and integration boundary",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1723,9 +1738,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0179 documentation only; EV-0178 17/17 isolated V8 assertions, six new HTTP cases (28 total pending), six syntax parses; original migrations unchanged at EV-0178. EV-0177 104/104 workspace and EV-0171 123/123 recovery retained at respective pins. M02 personal targets and exact runtime proof pending. P2 1/5, 0/3, overall 6/33. Connector-equivalent audit structural validation only.",
+    "evidenceSummary": "EV-0180 12/12 isolated Node SQLite target port probe (synthetic adapters); actual repository test and v10 admission/integration pending. EV-0178 17/17 isolated V8 assertions, 28 HTTP cases pending on changed source. EV-0177 104/104 workspace and EV-0171 123/123 recovery retained at respective pins. P2 1/5, 0/3; overall 6/33. No new earned credit.",
     "unexecutedChecks": [
-      "EV-0178 M02 exact Node typed_time 17 checks, changed assessment core/HTTP/browser and relevant affected regression proof pending; independent personal targets, versioned custody-compatible migration and full FX-07/P2-C01 remain open. M01 historical verified scope preserved.",
+      "EV-0178 typed_time exact Node 17 checks and affected core/HTTP/browser (28 assessment HTTP cases); EV-0180 actual dependency target port test, v10 migration/custody, dispatcher/receipt/UI and full FX-07/P2-C01 pending. M01 historical scope preserved.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1812,8 +1827,8 @@
     {
       "id": "AQ-P2-M02-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0178 typed official deadlines authored; 17 isolated V8 assertions passed, target Node/HTTP/browser execution pending. Zone resolution uses bounded minute sampling of ICU offsets and round-trip validation; not exhaustive historical/future tzdata qualification. Independent personal_target and migration not yet implemented.",
-      "mitigation": "Implement separate adopted target relation/command with preserved migration history and custody-safe recovery, then verify exact Node and affected integrated product paths. No native expansion, unsupported time inference or scope waiver."
+      "summary": "EV-0178 typed official deadlines authored, 17 isolated V8 assertions passed; target execution pending. EV-0180 separate personal_target relation/port candidate, 12 isolated real SQLite checks with synthetic adapters; inactive v10, actual command/receipt/recovery/UI and repository test not executed.",
+      "mitigation": "Integrate explicit compatible v10 profiles, keep v7-v9 exact, wire dispatcher and independent UI, then verify affected actual runtime. No native expansion, unsupported time inference or scope waiver."
     }
   ],
   "blockers": [
@@ -1853,7 +1868,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "250fe3be2603d664fd05d82165037a85a93ba2c3",
+      "remoteHeadSha": "7f4b4ffa3a96a40196b91b6e96fd5afd559dc54a",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1862,7 +1877,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0179 documentation audit complete; latest product increment EV-0178. Continue P2-M02 independent personal_target relation and SetPersonalTarget: append-only migration, version/receipt/domain history, clearable UNKNOWN, separate UI, official revision/status independence. Review v9 backup/restore/upgrade/activation version policies before schema change; preserve v7-v9 profiles and direct custody-bearing upgrade refusal. EV-0178 typed official deadline source authored, 17/17 isolated V8 assertions, six added HTTP cases (28 total pending on changed source); exact Node and affected core/HTTP/browser proof pending. Consolidate affected verification after coherent increment using existing short-path browser layout and bounded tools; independent HTTP, no new framework or blanket replay. EV-0171 recovery 123/123 and EV-0177 workspace 104/104 retained at respective prior pins. Full FX-07/P2-C01, future assessment-linked reminder reconciliation remain open. P2 1/5 implemented/verified, 0/3 formal, overall 6/33. No owner-local command pending. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0180 isolated personal target relation/port candidate with 12/12 real Node SQLite probe using synthetic adapters; repository test uses actual dependencies and is unexecuted. Continue P2-M02: explicit v10 append-only admission preserving exact v7-v9 migrations, backup/staging/upgrade/activation profiles, direct custody-bearing upgrade refusal and review invalidation; integrate SetPersonalTarget command with existing dispatcher/domain event/receipt and separate UI. Candidate inactive until recovery compatibility. Then affected exact Node/core/HTTP/browser proof including EV-0178 official typed time, using existing successful short-path environment; no blanket replay. EV-0171 123/123 and EV-0177 104/104 retained at prior pins. FX-07/P2-C01 and future assessment-linked reminder reconciliation open. P2 1/5 implemented/verified, 0/3 formal, overall 6/33. No owner-local command pending. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2555,6 +2570,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0179-repository-documentation-audit.md",
       "role": "EV-0179 documentation audit, consumed handoff cleanup and unchanged product routing"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0180-personal-target-port-candidate.md",
+      "role": "EV-0180 12/12 isolated Node SQLite checks using synthetic adapters; v10 admission pending"
     }
   ],
   "existingGovernance": {
@@ -2587,6 +2606,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "cb4fa3f10f9cc9d14a9cb675559e182317f8c853703f19ea01745a7a86d827f1"
+    "canonicalSha256": "d598d183ca19615127f3ca01866055296f37452b88c968b5d8dc5cd2adb5edfa"
   }
 }
