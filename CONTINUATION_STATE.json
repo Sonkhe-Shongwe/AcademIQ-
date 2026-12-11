@@ -1810,6 +1810,16 @@
       "path": "docs/evidence/2026-12-11-EV-0187-task-split-storage-candidate.md",
       "purpose": "EV-0187 isolated SQL and policy evidence, no milestone credit",
       "status": "verified"
+    },
+    {
+      "path": "tests/portable/task_management_upgrade.test.cjs",
+      "purpose": "EV-0188 v11 recovery and activation test candidate, unexecuted",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0188-task-recovery-profile-candidate.md",
+      "purpose": "EV-0188 v11 recovery source candidate and verification scope",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1818,9 +1828,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0187 8/8 isolated Node SQLite task migration probes, 8/8 isolated policy source V8 tests; full repository test unexecuted, inactive candidate. EV-0186 369/369 exact prior pins, FX-07/P2-C01 passed. P2 2/5, 1/3; overall 7/33. No new earned credit.",
+    "evidenceSummary": "EV-0188 6 exact CJS syntax parses and unchanged prior migration declarations; 9 authored v11 recovery cases unexecuted. EV-0187 8 isolated SQLite and 8 isolated policy cases retained at own scope; EV-0186 369/369 prior pins, FX-07/C01 passed. P2 2/5, 1/3; 7/33 overall; no new credit.",
     "unexecutedChecks": [
-      "EV-0187 complete task_management.test.cjs 10 cases unexecuted; v11 recovery/admission, transaction port, scope/review, split/actual/priority/postpone/archive/restore, UI and FX-08/P2-C02; M04 dependencies/history and M05 FX-09/P2-C03 remain open. Earlier EV-0186 consumed.",
+      "EV-0187 10-case task_management suite, EV-0188 nine v11 recovery/activation cases, trusted task mutation/impact/receipts, UI and affected regressions; FX-08/P2-C02, M04 dependencies/history and M05 FX-09/P2-C03 open. EV-0186 consumed at prior pins.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 26 original delivery checks; P0 3/3, P1 3/3 and P2-C01 passed at bounded scope.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1914,8 +1924,8 @@
     {
       "id": "AQ-P2-M03-CANDIDATE",
       "severity": "medium",
-      "summary": "Inactive v11 task storage/accounting candidate; isolated SQL/policy tests only. Same-module hierarchy/cycle guards, transactional split, multi-ID receipt and review, archive/restore/reminder suppression and UI not integrated; objective relation future P7.",
-      "mitigation": "Admit explicit v11 sealed recovery profile preserving v7-v10, integrate trusted task commands and verify actual affected runtime and FX-08 without replaying prior evidence."
+      "summary": "EV-0188 explicit v11 recovery/activation source, new task commands not admitted; 9 exact recovery tests unexecuted. EV-0187 isolated storage/plans only; scoped hierarchy, reviewed transactional split, multi-ID receipts, archive/restore/reminder suppression and UI pending.",
+      "mitigation": "Integrate trusted task port and UI, verify exact affected runtime including v11 custody and existing profile regressions, preserve FX-08 and later curriculum obligations."
     }
   ],
   "blockers": [
@@ -1955,7 +1965,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "a05b09167a9484c24703af3e7f69b54d6078e791",
+      "remoteHeadSha": "ece990ae0ad33300e6725bf0ec185443f3016d45",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1964,7 +1974,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0187 P2-M03 inactive v11 task-family rebuild and pure split/edit/postpone/effort plans; exact SQL 8/8 real Node SQLite isolated probe with synthetic parent tables; 8/8 actual policy source V8 assertions with lightweight assert adapter. Full repository 10-case test unexecuted. Next explicit custody-safe v11 admission from sealed v10 (preserve v7-v10, direct refusal, backup/staging/activation), then task transaction port and reviewed impact, multi-ID receipts, archive/restore and reminder suppression, independent tasks/child scope, workspace UI. M04 dependency/history and FX-08/C02 open; objective links future P7, no silent scope change. EV-0186 369/369 prior pins and FX-07/C01 retained. P2 2/5 implemented/verified, 1/3 formal; 7/33, 2/11 packages closed. No owner-local command pending. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0188 explicit v11 sealed v10-copy upgrade, backup/staging and writable activation profile source; 6 CJS syntax parses and exact prior migration declarations unchanged, 9 new recovery/activation cases unexecuted. New task operations remain disabled, v10 commands retained. Continue P2-M03 trusted task transaction/impact port, reviewed split and multi-ID receipts, scoped create/edit/postpone/effort, archive/restore and reminder suppression, independent/child scope; then explicit v11 UI and affected exact Node/recovery/HTTP/browser verification. EV-0187 full 10-case suite pending; M04 dependency/history and FX-08/C02 open. EV-0186 369/369 prior pins and FX-07/C01 retained, affected shared regressions required. P2 2/5 implemented/verified, 1/3 formal; 7/33 overall. No owner-local command pending. No live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2689,6 +2699,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0187-task-split-storage-candidate.md",
       "role": "EV-0187 task split/storage candidate, isolated evidence only"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0188-task-recovery-profile-candidate.md",
+      "role": "EV-0188 explicit v11 recovery profile candidate, no runtime or milestone credit"
     }
   ],
   "existingGovernance": {
@@ -2721,6 +2735,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "930e29db5448c26ee07d2913cca6261826dccefb29edb17d90af6bd3bc63d533"
+    "canonicalSha256": "b261dfd61d96023559dd01a2451c7777550a611e1d6326f05ba3efce1481c591"
   }
 }

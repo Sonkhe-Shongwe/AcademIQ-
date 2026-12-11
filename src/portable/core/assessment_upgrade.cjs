@@ -3,10 +3,10 @@
 // Serialized custody writers; no selection, live activation or auto retry.
 const fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto'),{DatabaseSync}=require('node:sqlite');
-const {assessmentMigrations,openAssessmentStore,personalTargetMigrations,openPersonalTargetStore}=require('./sqlite_store.cjs');
+const {assessmentMigrations,openAssessmentStore,personalTargetMigrations,openPersonalTargetStore,taskManagementMigrations,openTaskManagementStore}=require('./sqlite_store.cjs');
 const {assertSchema,assertPrivateDatabase}=require('./storage_guards.cjs');
 const {fileIO:{privateDir,syncDir,writeNew,read}}=require('./file_custody.cjs');
-const {validateAcademicBackup,validatePreV9Backup,createAssessmentBackup,validateAssessmentBackup,createPersonalTargetBackup,validatePersonalTargetBackup,backupIO:{root,exact,names}}=require('./private_backup.cjs');
+const {validateAcademicBackup,validatePreV9Backup,createAssessmentBackup,validateAssessmentBackup,createPersonalTargetBackup,validatePersonalTargetBackup,createTaskManagementBackup,validateTaskManagementBackup,backupIO:{root,exact,names}}=require('./private_backup.cjs');
 const hash=b=>createHash('sha256').update(b).digest('hex'),json=o=>Buffer.from(JSON.stringify(o));
 const id=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(s);
 const digest=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
@@ -14,11 +14,11 @@ const fail=s=>{throw Error(s);};
 const mkdir=p=>{fs.mkdirSync(p,{mode:0o700});syncDir(path.dirname(p));privateDir(p);};
 function scope({bundle,root:base,workspaceId:w,operationId:k,priorVersion:v,priorDigest:d},targetVersion){
  root(bundle);root(base);
- if(!id(w)||!id(k)||!(targetVersion===10?[9]:[7,8]).includes(v)||!digest(d)||base===bundle||base.startsWith(bundle+path.sep)||bundle.startsWith(base+path.sep))fail('ASSESSMENT_UPGRADE_SCOPE');
+ if(!id(w)||!id(k)||!(targetVersion===11?[10]:targetVersion===10?[9]:[7,8]).includes(v)||!digest(d)||base===bundle||base.startsWith(bundle+path.sep)||bundle.startsWith(base+path.sep))fail('ASSESSMENT_UPGRADE_SCOPE');
  return path.join(base,'upgrade-'+k);
 }
 function prior(q){
- const p=(q.priorVersion===9?validateAssessmentBackup:q.priorVersion===7?validateAcademicBackup:validatePreV9Backup)(q.bundle,q.workspaceId);
+ const p=(q.priorVersion===10?validatePersonalTargetBackup:q.priorVersion===9?validateAssessmentBackup:q.priorVersion===7?validateAcademicBackup:validatePreV9Backup)(q.bundle,q.workspaceId);
  if(p.manifestSha256!==q.priorDigest)fail('ASSESSMENT_UPGRADE_PRIOR');
  return p;
 }
@@ -32,7 +32,7 @@ function checked(db,v,w,migrations){
  if(db.prepare('PRAGMA integrity_check').all().some(r=>r.integrity_check!=='ok')||db.prepare('PRAGMA foreign_key_check').all().length)fail('DATABASE_INTEGRITY');
 }
 function migrateCopy(file,v,w,targetVersion){
- const migrations=targetVersion===10?personalTargetMigrations:assessmentMigrations;
+ const migrations=targetVersion===11?taskManagementMigrations:targetVersion===10?personalTargetMigrations:assessmentMigrations;
  assertPrivateDatabase(file);
  const db=new DatabaseSync(file);let begun=false;
  try{
@@ -57,7 +57,7 @@ function validateUpgrade(q,targetVersion){
  const dir=scope(q,targetVersion),p=prior(q);
  privateDir(dir);exact(names(dir),['working','sealed','complete.json']);
  const sealed=path.join(dir,'sealed');privateDir(sealed);exact(names(sealed),['backup-'+q.operationId]);
- const out=(targetVersion===10?validatePersonalTargetBackup:validateAssessmentBackup)(path.join(sealed,'backup-'+q.operationId),q.workspaceId);
+ const out=(targetVersion===11?validateTaskManagementBackup:targetVersion===10?validatePersonalTargetBackup:validateAssessmentBackup)(path.join(sealed,'backup-'+q.operationId),q.workspaceId);
  const result=receipt(q,p,out);
  if(!read(path.join(dir,'complete.json'),2048).equals(json(result)))fail('ASSESSMENT_UPGRADE_RECEIPT');
  const original=manifest(q.bundle,p),target=manifest(path.join(sealed,'backup-'+q.operationId),out);
@@ -85,8 +85,8 @@ function stageUpgrade(q,targetVersion){
  migrateCopy(file,q.priorVersion,q.workspaceId,targetVersion);
  // Direct open is now the exact target version, so the existing custody-bearing upgrade guard
  // is not relaxed. The source and prior complete bundle are never opened writable.
- const store=(targetVersion===10?openPersonalTargetStore:openAssessmentStore)(file);let out;
- try{out=(targetVersion===10?createPersonalTargetBackup:createAssessmentBackup)(store,cust,sealed,q.workspaceId,q.operationId);}finally{store.close();}
+ const store=(targetVersion===11?openTaskManagementStore:targetVersion===10?openPersonalTargetStore:openAssessmentStore)(file);let out;
+ try{out=(targetVersion===11?createTaskManagementBackup:targetVersion===10?createPersonalTargetBackup:createAssessmentBackup)(store,cust,sealed,q.workspaceId,q.operationId);}finally{store.close();}
  const target=manifest(path.join(sealed,'backup-'+q.operationId),out);
  if(!json(m.files).equals(json(target.files)))fail('ASSESSMENT_UPGRADE_CUSTODY');
  prior(q);writeNew(path.join(dir,'complete.json'),json(receipt(q,p,out)));
@@ -94,4 +94,5 @@ function stageUpgrade(q,targetVersion){
 }
 const stageAssessmentUpgrade=q=>stageUpgrade(q,9),validateAssessmentUpgrade=q=>validateUpgrade(q,9);
 const stagePersonalTargetUpgrade=q=>stageUpgrade(q,10),validatePersonalTargetUpgrade=q=>validateUpgrade(q,10);
-module.exports={stageAssessmentUpgrade,validateAssessmentUpgrade,stagePersonalTargetUpgrade,validatePersonalTargetUpgrade};
+const stageTaskManagementUpgrade=q=>stageUpgrade(q,11),validateTaskManagementUpgrade=q=>validateUpgrade(q,11);
+module.exports={stageAssessmentUpgrade,validateAssessmentUpgrade,stagePersonalTargetUpgrade,validatePersonalTargetUpgrade,stageTaskManagementUpgrade,validateTaskManagementUpgrade};
