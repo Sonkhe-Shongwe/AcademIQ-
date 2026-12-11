@@ -3,6 +3,8 @@
 use super::*;
 use crate::{academic_schema,academic_lifecycle};
 pub use crate::academic_lifecycle::{Action,View,AcademicReceipt};
+#[path = "academic_custody.rs"]
+mod academic_custody;
 
 pub struct AcademicStore {
     db: Connection,
@@ -37,16 +39,19 @@ impl AcademicStore {
         academic_schema::verify_academic(&db)?;
         academic_lifecycle::view(&db)?;
         root.verify_database_family()?;
+        academic_custody::verify_if_present(&root,&db)?;
         Ok(Self{db,root,blocked:false})
     }
     fn guarded<T>(&mut self,f:impl FnOnce(&mut Connection)->StoreResult<T>)->StoreResult<T>{
         if self.blocked{return guard("CUSTODY_RECONCILE_REQUIRED");}
         let _scope=OwnerScope::enter()?;
-        if let Err(e)=self.root.verify_database_family(){self.blocked=true;return Err(e);}
+        if let Err(e)=self.root.verify_database_family().and_then(|_|academic_custody::verify_if_present(&self.root,&self.db)){self.blocked=true;return Err(e);}
         let out=f(&mut self.db);
-        if self.root.verify_database_family().is_err(){self.blocked=true;return guard("CUSTODY_RECONCILE_REQUIRED");}
+        if self.root.verify_database_family().and_then(|_|academic_custody::verify_if_present(&self.root,&self.db)).is_err(){self.blocked=true;return guard("CUSTODY_RECONCILE_REQUIRED");}
         out
     }
+    // Trusted synthetic fixture preparation only; never a renderer command.
+    pub fn seed_synthetic_custody(&mut self,now:i64)->StoreResult<()>{academic_custody::seed(self,now)}
     pub fn view(&mut self)->StoreResult<View>{
         self.guarded(|db|{
             let tx=db.transaction_with_behavior(crate::TransactionBehavior::Deferred)?;
@@ -60,7 +65,7 @@ impl AcademicStore {
     pub fn close(self)->StoreResult<()>{
         let _scope=OwnerScope::enter()?;
         let Self{db,root,blocked}=self;
-        let before=root.verify_database_family();
+        let before=root.verify_database_family().and_then(|_|academic_custody::verify_if_present(&root,&db));
         db.close().map_err(|(_db,e)|StoreError::Sql(e))?;
         root.verify_database_family()?;
         if blocked||before.is_err(){return guard("CUSTODY_RECONCILE_REQUIRED");}

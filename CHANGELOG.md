@@ -463,3 +463,7 @@ Fixed synthetic FX-06 transaction path and guarded Windows store adapter authore
 ## 2026-12-11 | EV-0135 documentation audit and continuity reconciliation
 
 Consolidated current P1 Windows routing, consumed grants, portable/native handoffs, scorecard, risk and acceptance guidance. All 33 original fixture/check joins and five earned passes retained; 36 receipt pins reconciled at appropriate revision. Historical evidence preserved, uncertain raw hash/probe claims excluded. No application/test source changes, runtime execution, authority expansion or earned credit; P1 2/3, overall 5/33, R0.
+
+## 2026-12-11 | EV-0136 P1 native custody candidate
+
+Fixed synthetic registered/pending custody, source/revision linkage and guarded restart checks authored; five new native tests, 19 total pending. DB+blob recovery/epoch fencing and target desktop journey remain. No P0 edits, runtime execution, formal credit, authority or scope change.
