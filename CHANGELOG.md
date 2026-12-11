@@ -507,3 +507,7 @@ Reconcile second recovery stop, verify public upstream case-only pair, require e
 ## 2026-12-11 | EV-0146 native build/tests pass, desktop stop
 
 Owner-observed exact Windows alias and 252 dependency checks, 36/36 native tests, desktop build. Window 1 reminder readback failed; read-only diagnosis prepared. No repeat compilation/tests without material reason and no formal credit yet.
+
+## 2026-12-11 | EV-0147 guided keyboard continuation
+
+Owner diagnostic verified prior build/test hashes, extra valid desktop actions and generation 8. Three explicit windows using exact existing executable and fresh fixture prepared. No new acceptance or rebuild.
