@@ -1,0 +1,13 @@
+{
+  "identifier": "academic-main",
+  "description": "Fixed synthetic FX-06 status and confirmed academic lifecycle only",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "allow-academic-status",
+    "allow-academic-archive",
+    "allow-academic-restore",
+    "allow-academic-review-reminder"
+  ]
+}

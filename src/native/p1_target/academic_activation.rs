@@ -189,6 +189,66 @@ impl AcademicController{
     }
     pub fn close(mut self)->StoreResult<()>{if let Some(s)=self.active.take(){s.close()?;}Ok(())}
 }
+
+// Fixed trusted desktop fixture: initial setup only, no automatic repair or
+// reseeding. A successful startup thereafter is a guarded read/reopen.
+const DESKTOP_READY:&str="desktop-ready.rec";
+const DESKTOP_MARKER:&[u8]=b"AcademIQ FX06 synthetic desktop v1";
+#[derive(Clone,Debug)]
+pub struct DesktopView{pub epoch:u32,pub view:View}
+fn desktop_clock()->StoreResult<i64>{
+    let elapsed=std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_err(|_|StoreError::Guard("INVALID_CLOCK"))?;
+    i64::try_from(elapsed.as_millis()).map_err(|_|StoreError::Guard("INVALID_CLOCK"))
+}
+fn desktop_root(fixture:&Path,initialize:bool)->StoreResult<PrivateRoot>{
+    let p=fixture.join("academic-private");
+    let missing=match fs::symlink_metadata(&p){Ok(_)=>false,Err(e) if e.kind()==std::io::ErrorKind::NotFound=>true,Err(_)=>return guard("DESKTOP_FIXTURE_PATH")};
+    if !missing{
+        let _scope=OwnerScope::enter()?;
+        let root=PrivateRoot::open(&p)?;
+        if required(&root,DESKTOP_READY,1024)?!=DESKTOP_MARKER{return guard("DESKTOP_FIXTURE_INCOMPLETE");}
+        return Ok(root);
+    }
+    if !initialize{return guard("DESKTOP_FIXTURE_INCOMPLETE");}
+    let root={let _scope=OwnerScope::enter()?;PrivateRoot::create_new(&p)?};
+    let base=p.join("active");let gens=p.join("generations");let backups=p.join("backups");
+    {let _scope=OwnerScope::enter()?;for path in [&base,&gens,&backups]{PrivateRoot::create_new(path)?;}}
+    let now=desktop_clock()?;
+    let mut s=AcademicStore::create_new(&p.join("source"),now)?;
+    s.seed_synthetic_custody(now)?;
+    let proof=s.create_backup(&backups,"initial")?;s.close()?;
+    if stage_restore(&backups.join("backup-initial"),&gens,"initial")?!=proof{return guard("DESKTOP_FIXTURE_PROOF");}
+    let mut c=AcademicController::open(&base,&gens,true)?;
+    let chosen=c.activate("initial",None,"initial",&proof,true,now)?;
+    let initial=c.view(chosen.epoch)?;
+    // The initial synthetic fixture requires a future pending reminder for
+    // FX-06. This one trusted setup action is not a restored reminder replay.
+    c.execute(chosen.epoch,"fixture-initial-review",Action::ReviewReminder,&initial.review_digest,true,now)?;
+    let v=c.view(chosen.epoch)?;
+    if v.module_id!="M1"||v.archived||v.completed_history!=1||v.active_work!=1||v.pending_reminders!=1{return guard("DESKTOP_FIXTURE_STATE");}
+    c.close()?;
+    {let _scope=OwnerScope::enter()?;write_new(&root,DESKTOP_READY,DESKTOP_MARKER)?;}
+    Ok(root)
+}
+pub fn desktop_status(fixture:&Path,initialize:bool)->StoreResult<DesktopView>{
+    let root=desktop_root(fixture,initialize)?;
+    let mut c=AcademicController::open(&root.path.join("active"),&root.path.join("generations"),false)?;
+    let epoch=c.current()?.ok_or(StoreError::Guard("DESKTOP_FIXTURE_INCOMPLETE"))?.epoch;
+    let v=c.view(epoch)?;c.close()?;Ok(DesktopView{epoch,view:v})
+}
+pub fn desktop_action(fixture:&Path,epoch:u32,action:Action,review:&str,confirmed:bool)->StoreResult<DesktopView>{
+    if !confirmed||review.len()!=129{return guard("INVALID_INPUT");}
+    let root=desktop_root(fixture,false)?;
+    let mut c=AcademicController::open(&root.path.join("active"),&root.path.join("generations"),false)?;
+    let action_name=match action{Action::Archive=>"archive",Action::Restore=>"restore",Action::ReviewReminder=>"review"};
+    // Deterministic request identity: same reviewed action replays; different
+    // review or epoch cannot be silently replayed against another state.
+    let id=hash(format!("{action_name}|{review}").as_bytes());
+    let result=c.execute(epoch,&id,action,review,confirmed,desktop_clock()?);
+    let view=match result{Ok(_)=>c.view(epoch),Err(e)=>Err(e)};
+    c.close()?;Ok(DesktopView{epoch,view:view?})
+}
+
 #[cfg(test)]
 mod tests{
     use super::*;
@@ -262,6 +322,26 @@ mod tests{
         if point==1{assert_eq!(c.current().unwrap(),Some(one.clone()));assert!(base.join("journal").join(intent_name("two")).is_file());
             c.activate("retry",Some(&one),"two",&b,true,6).unwrap();}
         assert_eq!(c.current().unwrap().unwrap().epoch,2);assert!(c.view(2).unwrap().archived);assert_eq!(c.view(2).unwrap().pending_reminders,0);c.close().unwrap();
+    }
+    #[test] fn desktop_reopen_archive_restore_review(){
+        let p=path("p1-desktop-facade");PrivateRoot::create_new(&p).unwrap();
+        let v=desktop_status(&p,true).unwrap();assert_eq!((v.epoch,v.view.pending_reminders,v.view.completed_history),(1,1,1));
+        assert!(desktop_action(&p,v.epoch,Action::Archive,&v.view.review_digest,false).is_err());
+        let a=desktop_action(&p,v.epoch,Action::Archive,&v.view.review_digest,true).unwrap();
+        assert!(a.view.archived);assert_eq!((a.view.active_work,a.view.pending_reminders),(0,0));
+        assert_eq!(desktop_status(&p,true).unwrap().view,a.view);
+        let r=desktop_action(&p,a.epoch,Action::Restore,&a.view.review_digest,true).unwrap();
+        assert_eq!((r.view.module_id,r.view.completed_history,r.view.pending_reminders),("M1",1,0));
+        let d=desktop_action(&p,r.epoch,Action::ReviewReminder,&r.view.review_digest,true).unwrap();
+        assert_eq!(d.view.pending_reminders,1);assert!(d.view.reminder_generation>r.view.reminder_generation);
+        assert_eq!(desktop_status(&p,true).unwrap().view,d.view);
+        assert_eq!(desktop_action(&p,r.epoch,Action::ReviewReminder,&r.view.review_digest,true).unwrap().view,d.view);
+    }
+    #[test] fn desktop_partial_setup_is_not_reseeded(){
+        let p=path("p1-desktop-partial");PrivateRoot::create_new(&p).unwrap();
+        PrivateRoot::create_new(&p.join("academic-private")).unwrap();
+        assert!(desktop_status(&p,true).is_err());
+        assert!(!p.join("academic-private").join("source").exists());
     }
     #[test] fn abrupt_precommit(){abrupt("pre",1);}
     #[test] fn abrupt_postcommit(){abrupt("post",2);}

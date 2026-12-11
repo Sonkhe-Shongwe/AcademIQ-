@@ -475,3 +475,7 @@ Guarded database and four custody payload backup, full table comparison, sealed 
 ## 2026-12-11 | EV-0138 P1 native writable activation candidate
 
 Separate writable restoration, preserved prior active backup, chained selected epochs, stale review/command fencing and receipt-backed reminder cancellation authored; seven new tests, 34 pending. Desktop journey and target verification remain. No P0 edits, runtime or formal credit.
+
+## 2026-12-11 | EV-0139 P1 native desktop candidate
+
+Fixed guarded desktop fixture facade, separate Tauri bridge, four allowed commands, explicit keyboard confirmation and persistent state readback authored. Two new native tests, 36 pending. Deterministic staging/build and target keyboard evidence remain. No P0 edits, runtime or formal credit.
