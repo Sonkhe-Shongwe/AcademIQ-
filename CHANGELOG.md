@@ -603,3 +603,7 @@ Protected v7/v8 copy upgrade and explicit v9 writable activation, pending previe
 ## 2026-12-11 | EV-0170 fixed recovery verification handoff
 
 Exact 28 source pins, existing bounded tools, eight suites/123 affected checks, one local synthetic smoke. Owner dispatch pending; no product change or acceptance credit.
+
+## 2026-12-11 | EV-0171 assessment recovery verification
+
+Owner-observed 123/123 targeted recovery checks, zero remaining, one smoke and 28 source pins. Retire consumed handoff; assessment lifecycle command inventory reconciled, opt-in renderer next. No formal acceptance change.

@@ -1,6 +1,6 @@
-# P2 | EV-0170 recovery verification handoff
+# P2 | Historical EV-0170 recovery verification handoff (consumed EV-0171)
 
-Use only while admitted by live state. Administrator PowerShell in the primary clone, no other AcademIQ build/test running. Exact EV-0169 revision; no checkout, installation, live data, upload or preflight/status/old batch replay. This stages a private synthetic fixture, checks prior receipt/tool/runtime pins, runs one smoke, then only eight targeted suites. Run recovery-0170-001 once. If either attempt exists, stop and reconcile; never overwrite or retry blindly.
+**Consumed:** EV-0171 owner-observed COMPLETE, 123/123 and zero remaining. Do not execute again. Historical instructions below retained for evidence. Administrator PowerShell in the primary clone, no other AcademIQ build/test running. Exact EV-0169 revision; no checkout, installation, live data, upload or preflight/status/old batch replay. This stages a private synthetic fixture, checks prior receipt/tool/runtime pins, runs one smoke, then only eight targeted suites. Run recovery-0170-001 once. If either attempt exists, stop and reconcile; never overwrite or retry blindly.
 
 ```powershell
 & {

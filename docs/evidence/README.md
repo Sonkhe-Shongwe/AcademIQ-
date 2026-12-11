@@ -174,6 +174,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0168 | [Assessment custody backup and staging candidate](2026-12-11-EV-0168-assessment-custody-backup-staging.md) | v9 source candidate, 12 tests pending, isolated SQLite probe passed |
 | EV-0169 | [Assessment upgrade and activation candidate](2026-12-11-EV-0169-assessment-upgrade-activation.md) | Source only; 123 affected checks pending |
 | EV-0170 | [Recovery verification handoff](2026-12-11-EV-0170-recovery-verification-handoff.md) | Fixed 123 checks, actual owner-local execution pending |
+| EV-0171 | [Assessment recovery pass](2026-12-11-EV-0171-assessment-recovery-pass.md) | 123/123 owner-observed; lifecycle inventory; renderer next |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
