@@ -1573,6 +1573,21 @@
       "path": "docs/evidence/2026-12-11-EV-0157-diagnostic-controller.md",
       "purpose": "EV-0157 diagnostic controller evidence; real preflight pending",
       "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/bridge.py",
+      "purpose": "EV-0158 narrow Windows/WSL preflight bridge candidate",
+      "status": "tested"
+    },
+    {
+      "path": "tools/diagnostics/test_bridge.py",
+      "purpose": "EV-0158 twelve synthetic bridge self-tests",
+      "status": "tested"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0158-diagnostic-bridge.md",
+      "purpose": "EV-0158 bridge verification and owner preflight handoff",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1581,10 +1596,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0157 ADVF POSIX controller/legacy importer 27/27 synthetic tests passed in 12.433s (13 new +14 core), exact tested blobs and registry 37 pins/18 suites/361 planned checks verified. Missing legacy chain requires provenance, not auto credit. P2 feature hold retained; 92 observed/inferred prior successes, 269 planned pending. P2 0/5, 0/3, overall 6/33.",
+    "evidenceSummary": "EV-0158 ADVF bridge 12/12 synthetic tests passed in 2.423s (mocked Windows, real POSIX child processes with stub modules/controller); exact source pins matched. Prior 27 core/controller tests retained (39 distinct cumulative). Actual Windows/WSL preflight and legacy provenance pending; candidate 92 prior P2 checks, 269 planned pending. P2 0/5, 0/3, overall 6/33.",
     "unexecutedChecks": [
-      "EV-0157 next narrow Windows host bridge, fixed staged tool/registry pins, safe WSL preflight integration, host failure receipts and actual legacy provenance reconciliation; then remaining 269 planned P2 checks in bounded batches. P2 feature hold retained.",
-      "EV-0157 synthetic POSIX controller tests; doctor runtime probe mocked, separate actual container Node runtime confirmed; real owner logs/WSL not inspected. Hard whole-host-job timeout, bounded logs, complete runtime/env binding and product execution CLI pending. Connector-equivalent validation only.",
+      "EV-0158 indispensable owner-local bounded preflight only, exact bridge pin, Administrator PowerShell primary clone and existing non-root WSL. Review result and legacy provenance before product execution adapter/finalized remaining 269 P2 checks. P2 feature hold retained.",
+      "EV-0158 synthetic bridge tests only; actual Windows/NTFS/WSL, owner logs and local provenance unverified. No hard cross-platform timeout guarantee, streaming output cap, complete runtime binding or execution CLI. Connector-equivalent validation only.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1664,8 +1679,8 @@
     {
       "id": "AQ-ADVF-LOCAL",
       "severity": "high",
-      "summary": "EV-0157 core/controller 27/27 synthetic tests; registry pinned, doctor/plan/preflight and batch API candidate, legacy missing hash flagged. Windows host adapter, real owner log/runtime/fixture provenance, full environment binding, hard aggregate deadline, bounded logs and status/report/resume wiring pending. No automatic remote receipt access.",
-      "mitigation": "Retain P2 feature hold. Build and test narrow host/WSL bridge before one bounded owner-local preflight; preserve prior logs, no fabricated marker or blind replay; no CI activation or raw upload."
+      "summary": "EV-0158 narrow preflight bridge candidate, 12/12 synthetic tests plus 27 prior core/controller. Real Windows/WSL and owner legacy provenance, full environment binding, hard cross-platform process deadline, streaming log bounds, resume/report execution wiring pending. No automatic remote receipt access.",
+      "mitigation": "One exact pinned bounded owner-local preflight, no product tests or retries until reviewed; timeout process custody unknown. Preserve prior logs and attempts; no CI activation or raw upload."
     }
   ],
   "blockers": [
@@ -1705,7 +1720,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "728eef6b0a2442580c83b693df0a2894a7e00fc9",
+      "remoteHeadSha": "0952b8006c2e8400d2df7371bc9afeaa33bdc1d9",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1714,7 +1729,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0157 ADVF local controller and P2 registry candidate: 27/27 synthetic self-tests, 37 exact pins, 18 suites/361 expected checks; legacy importer returns candidate 92 and OWNER_PROVENANCE_REQUIRED without missing hash. P2 feature hold remains. Next implement and test narrow Windows Administrator host/non-root WSL bridge, exact staged core/controller/registry/self-test pins, stable entry point, safe private QA/receipt custody, bounded host preflight with complete failure capture and provenance handling. No product execution until actual preflight and prior evidence reviewed. No owner-local action yet. Remaining 269 planned P2 checks; no old runner replay, CI activation, private upload, installation/acquisition, native expansion, production, deployment/release or A7. P2 0/5, 0/3, overall 6/33.",
+  "nextAuthorizedAction": "EV-0158 run one bounded owner-local ADVF preflight only (Administrator PowerShell in verified primary clone, no active AcademIQ test/build). Bootstrap exact tools/diagnostics/bridge.py blob ebbbcece751b5b7ddc7caefd33b254f11dfc0cb8 under ignored .academiq-local/diagnostics/bridge.py; verify bytes, never overwrite unknown source, run python -B bridge.py preflight. Fixed preflight-0158 host/WSL attempt, no replay. Five pinned EV-0157 files, existing runtime; one bounded source fetch only if commit missing, no checkout change. Report allowlisted JSON result or stage/code; keep raw logs local. Actual 27 self-tests, 37 source pins and legacy 92 candidate counts require review/provenance. No remaining 269 product checks until adjudicated and execution adapter ready. P2 hold remains; 0/5, 0/3, overall 6/33. No installation, CI activation, private upload, production, native expansion, deployment/release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2319,6 +2334,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0157-diagnostic-controller.md",
       "role": "EV-0157 controller/legacy synthetic tests and pinned registry; host integration pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0158-diagnostic-bridge.md",
+      "role": "EV-0158 exact bridge candidate synthetic tests and bounded owner preflight"
     }
   ],
   "existingGovernance": {
@@ -2351,6 +2370,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "2981b7c3b79d7d971ad9247b1f37dfbe973cb51a0a4509cd6edaa4a81d4390d8"
+    "canonicalSha256": "31ab7e165deb38bda04393a045c1c4aa335d9396b4fdc3ff83b4ed1734aa57ba"
   }
 }

@@ -551,3 +551,7 @@ Owner approves local-first diagnostic framework, bounded execution and five-minu
 ## 2026-12-11 | EV-0157 diagnostic controller
 
 POSIX doctor/plan/preflight, bounded batch API, exact P2 registry and legacy importer; 27/27 synthetic self-tests. Missing chain explicit provenance limitation; host bridge and real preflight pending. No CI or product credit.
+
+## 2026-12-11 | EV-0158 diagnostic bridge
+
+Narrow Windows/WSL preflight bridge with fixed pins, deadlines, exclusive receipts and allowlisted output; 12/12 synthetic bridge tests, owner preflight pending. No product execution or CI activation.

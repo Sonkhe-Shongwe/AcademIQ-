@@ -39,4 +39,4 @@ ADR-028/029/030 WSL setup grants consumed; preserve private companion and all nu
 
 ## Diagnostic framework EV-0156
 
-Follow [diagnostic policy](DIAGNOSTIC_FRAMEWORK_CURRENT.md). Proposed stable ignored .academiq-local/diagnostics/ host records and existing private WSL companion diagnostics subdirectory; no new workspace created on owner machine yet. Earlier handoff-0153/0154/0155 logs, source and fixtures remain untouched. No owner TEMP or separate clone; adapter must set synthetic QA TMPDIR to approved private root. No raw evidence publication or automatic transfer.
+Follow [diagnostic policy](DIAGNOSTIC_FRAMEWORK_CURRENT.md). EV-0158 bridge uses stable ignored .academiq-local/diagnostics/ host records and existing private WSL companion diagnostics/preflight-0158. Owner preflight pending; no new workspace created on owner machine by connector. Use exact bootstrap, exclusive attempt records, no cleanup or replay. Earlier handoff-0153/0154/0155 logs, source and fixtures remain untouched. No owner TEMP or separate clone; adapter must set synthetic QA TMPDIR to approved private root. No raw evidence publication or automatic transfer.
