@@ -2,7 +2,7 @@
 // Explicit P0 and P1 private directory bundles; trusted core, serialized custody writers only.
 const fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto'),{DatabaseSync}=require('node:sqlite');
-const {migrations,academicMigrations}=require('./sqlite_store.cjs'),{assertSchema,assertPrivateDatabase}=require('./storage_guards.cjs');
+const {migrations,academicMigrations,assessmentMigrations}=require('./sqlite_store.cjs'),{assertSchema,assertPrivateDatabase}=require('./storage_guards.cjs');
 const {MAX,fileIO:{privateDir,syncDir,writeNew,read}}=require('./file_custody.cjs');
 const DB_MAX=32*1024*1024,TOTAL=64*1024*1024,MANIFEST=512*1024;
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -13,7 +13,7 @@ const json=o=>Buffer.from(JSON.stringify(o));
 function root(p){if(typeof p!=='string'||!path.isAbsolute(p)||p!==path.resolve(p)||typeof process.getuid!=='function')fail('PRIVATE_CUSTODY_UNVERIFIED');privateDir(p);}
 function names(p){const a=fs.readdirSync(p).sort();if(a.length>3004)fail('BACKUP_LIMIT');return a;}
 function exact(actual,expected){if(JSON.stringify(actual)!==JSON.stringify([...expected].sort()))fail('BACKUP_INVENTORY');}
-function snapshot(file,w,academic){const schema=academic===6?academicMigrations.slice(0,6):academic?academicMigrations:migrations;const db=new DatabaseSync(file,{readOnly:true});try{
+function snapshot(file,w,academic){const schema=academic===9?assessmentMigrations:academic===6?academicMigrations.slice(0,6):academic?academicMigrations:migrations;const db=new DatabaseSync(file,{readOnly:true});try{
  const v=db.prepare('PRAGMA user_version').get().user_version;if(v!==schema.length)fail('BACKUP_SCHEMA');assertSchema(db,schema,v);
  if(db.prepare('PRAGMA integrity_check').all().some(r=>r.integrity_check!=='ok')||db.prepare('PRAGMA foreign_key_check').all().length)fail('DATABASE_INTEGRITY');
  const ledger=db.prepare('SELECT version,checksum FROM schema_migration ORDER BY version').all();if(ledger.length!==v||ledger.some((r,i)=>r.version!==i+1||r.checksum!==hash(schema[i])))fail('MIGRATION_LEDGER');
@@ -24,8 +24,20 @@ function snapshot(file,w,academic){const schema=academic===6?academicMigrations.
  }finally{db.close();}}
 function manifest(b,r,w){if(!id(r.id)||r.workspace_id!==w||r.kind!=='FILE_PROMOTION'||r.private_manifest_key!==r.id||!digest(r.manifest_digest)||hash(b)!==r.manifest_digest)fail('BACKUP_CUSTODY');
  const m=JSON.parse(b);if(m.version!==1||m.workspaceId!==w||m.operationId!==r.id||!digest(m.sha256)||!Number.isSafeInteger(m.byteLength)||m.byteLength<1||m.byteLength>MAX||!json({version:1,workspaceId:w,operationId:r.id,sha256:m.sha256,byteLength:m.byteLength}).equals(b))fail('BACKUP_CUSTODY');return m;}
+// v9 sealed snapshots must be closed, rollback-journal format, and sidecar-free.
+// Caller still serializes all writers; not a defence against a hostile same UID.
+function closedAssessmentSnapshot(file,raw){
+ if(raw.length<100||!raw.subarray(0,16).equals(Buffer.from('SQLite format 3\0'))||raw[18]!==1||raw[19]!==1)fail('ASSESSMENT_SNAPSHOT_FORMAT');
+ for(const suffix of ['-wal','-shm','-journal']){
+  try{fs.lstatSync(file+suffix);}catch(e){if(e.code==='ENOENT')continue;throw e;}
+  fail('ASSESSMENT_SNAPSHOT_SIDECAR');
+ }
+}
 function inventory(dir,w,source,copy=true,academic=false){
- const db=read(path.join(dir,'snapshot.sqlite'),DB_MAX),{version,rows,registered}=snapshot(path.join(dir,'snapshot.sqlite'),w,academic),entries=[],seen=new Set();let total=db.length;
+ const file=path.join(dir,'snapshot.sqlite'),db=read(file,DB_MAX);
+ if(academic===9)closedAssessmentSnapshot(file,db);
+ const {version,rows,registered}=snapshot(file,w,academic),entries=[],seen=new Set();let total=db.length;
+ if(academic===9){const after=read(file,DB_MAX);closedAssessmentSnapshot(file,after);if(!db.equals(after))fail('ASSESSMENT_SNAPSHOT_CHANGED');}
  function add(name,b){if(seen.has(name))return;total+=b.length;if(total>TOTAL)fail('BACKUP_LIMIT');seen.add(name);if(source&&copy)writeNew(path.join(dir,name),b);entries.push({name,sha256:hash(b),byteLength:b.length});}
  function get(name,folder,original,max){return read(source?path.join(source,folder,original):path.join(dir,name),max);}
  const expected={manifests:[],stages:[],blobs:new Set()};
@@ -64,6 +76,10 @@ const validateBackup=(dir,w)=>validate(dir,w,false);
 const createAcademicBackup=(s,c,b,w,k)=>create(s,c,b,w,k,true);
 const validateAcademicBackup=(dir,w)=>validate(dir,w,true);
 const academicInventory=(dir,w,source,copy=true)=>inventory(dir,w,source,copy,true);
+// Explicit opt-in v9 only; P0/P1 public wrappers retain their exact profiles.
+const createAssessmentBackup=(s,c,b,w,k)=>create(s,c,b,w,k,9);
+const validateAssessmentBackup=(dir,w)=>validate(dir,w,9);
+const assessmentInventory=(dir,w,source,copy=true)=>inventory(dir,w,source,copy,9);
 // Explicit offline v6 profile. Caller must serialize all DB/custody writers.
 // Does not mutate the source database, migrate it or admit v6 into v7 restore.
 function createPreV7Backup(file,custodyRoot,backupRoot,w,k){
@@ -83,4 +99,4 @@ function createPreV7Backup(file,custodyRoot,backupRoot,w,k){
  }finally{db.close();}
 }
 const validatePreV7Backup=(dir,w)=>validate(dir,w,6);
-module.exports={createBackup,validateBackup,createAcademicBackup,validateAcademicBackup,createPreV7Backup,validatePreV7Backup,backupIO:Object.freeze({inventory,academicInventory,root,names,exact})};
+module.exports={createBackup,validateBackup,createAcademicBackup,validateAcademicBackup,createPreV7Backup,validatePreV7Backup,createAssessmentBackup,validateAssessmentBackup,backupIO:Object.freeze({inventory,academicInventory,assessmentInventory,root,names,exact})};

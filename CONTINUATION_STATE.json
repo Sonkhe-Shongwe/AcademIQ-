@@ -1645,6 +1645,11 @@
       "path": "docs/evidence/2026-12-11-EV-0167-p2-regression-complete.md",
       "purpose": "EV-0167 owner-observed complete pinned P2 regression and diagnostic hold disposition",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0168-assessment-custody-backup-staging.md",
+      "purpose": "EV-0168 v9 backup and sealed staging candidate and verification limits",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1653,9 +1658,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0167 owner screenshot run-0166-001 COMPLETE; 37/37 targeted owner-local self-tests, 14/14 newly launched suites, 269/269 new checks, zero failed/remaining, 92 historical retained, 361/361 total at pinned portable source 9b226f8a25d17ccf342dadb48a0d9fbc9a0535be. All rows matched registry; summed suite elapsed 9062ms, not end-to-end. 100 distinct framework checks retained; repeat 37 not additive. Diagnostic hold fulfilled; P2-M01 candidate remains incomplete, 0/5, 0/3, overall 6/33.",
+    "evidenceSummary": "EV-0168 v9 explicit backup and sealed restore staging candidate, three CJS files syntax parsed in connector; 12 new integration cases authored/unexecuted. Actual isolated non-root Node 22.16.0 WAL source VACUUM INTO produced rollback-format snapshot, sidecar-free unchanged readback; not integrated product evidence. EV-0167 361/361 retained at exact prior pinned candidate, 100 distinct framework checks. P2 0/5, 0/3; overall 6/33.",
     "unexecutedChecks": [
-      "P2-M01 remaining assessment-specific v9 DB+blob backup/restore/activation, interrupted upgrade, lifecycle inventory and required integration; M02 typed official dates/personal targets and remaining P2 scope. EV-0167 regression complete at prior exact pinned revision, no replay.",
+      "EV-0168 12 assessment custody tests authored, unexecuted; affected P0/P1 backup/restore regressions, v9 custody-bearing upgrade, writable activation and interruption safeguards pending. Prior EV-0167 source evidence retained; no replay of consumed command. M01 lifecycle inventory, M02 typed dates/targets and remaining P2 open.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1730,8 +1735,8 @@
     {
       "id": "AQ-P2-M01-CANDIDATE",
       "severity": "high",
-      "summary": "Opt-in v9 assessment candidate; registration/status/history and reviewed correction/withdrawal, unknown/date-only. EV-0167 pinned integrated regression 361/361 (92 owner-attested historical + 269 new owner-observed), no milestone closure. v9 custody backup/activation/interruption, renderer and M02 full typed times/targets pending. Dedicated archive/reactivate unresolved; preview retention and later task/reminder impact need integration.",
-      "mitigation": "Resume P2-M01 under ADR-024 after EV-0167 diagnostic hold fulfillment. Complete v9 custody and reconcile lifecycle inventory against adopted requirements, preserve P1 v7/native and prior migration strings. No owner/live data, native replay or broader acceptance credit."
+      "summary": "EV-0168 v9 explicit DB+blob backup and sealed restore staging source candidate, 12 integration cases unexecuted; syntax only plus isolated SQLite closed-snapshot feasibility. EV-0167 361/361 prior pinned regression preserved, not new revision evidence. Custody-bearing upgrade/writable activation, interrupted recovery and preview invalidation remain open, alongside assessment archive inventory, renderer and M02.",
+      "mitigation": "Complete staged v9 migration and activation safely before consolidating affected-scope verification. Keep historical v2/v7 defaults, original migrations, prior custody and distinction between withdrawal and archive; no owner/live data or native expansion."
     },
     {
       "id": "AQ-ADVF-LOCAL",
@@ -1777,7 +1782,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "15903321c241e87258bb52715dad0722986e4e4e",
+      "remoteHeadSha": "d27c75f9dbfdda37b4f96d1f173f46de9f160710",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1786,7 +1791,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0167 owner-observed run-0166-001 COMPLETE: 37/37 targeted local framework checks, 14/14 new suites, 269/269 new product checks, 92 retained owner-attested historical, 361/361 total at exact pinned portable candidate 9b226f8a25d17ccf342dadb48a0d9fbc9a0535be. Reconciled exact registry; temporary EV-0156 diagnostic hold fulfilled at immediate operational scope; resume P2-M01 under existing ADR-024, no further diagnostic expansion as prerequisite. Next implement and verify P2 v9 assessment-specific DB+blob custody strategy (backup/restore/activation and interrupted upgrade) while preserving v2/v7 defaults and exact historical migrations. Reconcile assessment lifecycle/CRUD archive inventory against adopted requirements without inventing commands; retain withdrawal distinction. M02 typed dates/targets, renderer and other P2 work remain open. Use bounded affected-scope verification only; no replay of preflight, status, run-0166-001 or unchanged 361 checks. New revisions require fresh applicable evidence. No live data, native expansion, installations, CI, paid services, release or A7; formal counts unchanged.",
+  "nextAuthorizedAction": "EV-0168 explicit v9 assessment backup/validation and sealed restore staging candidate authored; 12 targeted integration tests authored, not executed; syntax parsed, isolated Node 22.16.0 VACUUM INTO closed-snapshot readback probe passed. Existing P0/P1 wrappers and v1-v9 migration strings retained; v9 writable activation and custody-bearing upgrade remain blocked. Next implement bounded staged v7/v8 to v9 upgrade preserving prior complete DB+blob bundle, interrupted upgrade/activation safeguards and preview invalidation at actual activation, then consolidate affected-scope verification using exact source pins and owner-local WSL only if necessary. Reconcile assessment archive lifecycle inventory against adopted requirements without inventing commands. No replay of EV-0167 361 checks at prior source; fresh applicable evidence needed. P2 0/5, 0/3, overall 6/33; no diagnostic expansion prerequisite, live data, native expansion, CI, installs, paid services, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2431,6 +2436,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0167-p2-regression-complete.md",
       "role": "EV-0167 361/361 pinned regression reconciled; immediate diagnostic hold fulfilled; resume P2-M01"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0168-assessment-custody-backup-staging.md",
+      "role": "EV-0168 explicit v9 backup/staging source and unexecuted targeted cases; isolated SQLite probe only"
     }
   ],
   "existingGovernance": {
@@ -2463,6 +2472,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "3c83cc6bb3f7536ac919b764bc387f9d360eb5247cd42ad2974b156aca36fde8"
+    "canonicalSha256": "f58ce88e6e7548fa1b47672ebb916ef0505ea969690e1326e7cc0263a3c37a64"
   }
 }

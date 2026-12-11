@@ -591,3 +591,7 @@ Owner status READY_FOR_OWNER_REVIEW; no product launch. Nine new dispatch checks
 ## 2026-12-11 | EV-0167 regression complete and P2 resumption
 
 Owner-observed 37 local framework self-tests, 269/269 new product checks and zero remaining; 361/361 total at pinned candidate with 92 historical retained. Immediate diagnostic hold fulfilled; P2-M01 portable work resumes. No formal acceptance change or replay.
+
+## 2026-12-11 | EV-0168 assessment custody backup and staging candidate
+
+Explicit v9 backup/validation and sealed restore staging, preserving P0/P1 profiles. Closed snapshot guard; 12 targeted cases authored, syntax parsed, isolated SQLite feasibility probe passed. Runtime integration, custody-bearing upgrade and writable activation pending; no acceptance change.
