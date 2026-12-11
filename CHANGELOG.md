@@ -487,3 +487,7 @@ Pinned deterministic P1 staging, reviewed graph/unpacked-source validation, offl
 ## 2026-12-11 | EV-0141 runner lock-scope correction
 
 Separate all locked provenance checks from selected Windows rights-review checks before owner execution. Exact locks, selected graph/features, cache guards and attempt 001 retained. No runtime or formal credit.
+
+## 2026-12-11 | EV-0142 target attempt 001 stopped
+
+Owner screenshot shows static_vcruntime-3.0.0 unpacked source mismatch before compilation. Preserve attempt and cache; read-only full selected inventory diagnosis prepared, no retry or acceptance credit.

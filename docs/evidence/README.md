@@ -145,6 +145,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0139 | [Native academic desktop candidate](2026-12-11-EV-0139-p1-native-desktop-candidate.md) | Four allowed commands, keyboard UI, two new native tests; 36 total unexecuted; no earned-credit change |
 | EV-0140 | [Consolidated native target runner](2026-12-11-EV-0140-p1-native-target-runner.md) | Pinned runner and owner handoff prepared; 36 tests pending, no new credit |
 | EV-0141 | [Runner lock-scope correction](2026-12-11-EV-0141-p1-runner-lock-scope-correction.md) | Pre-execution correction only; owner attempt 001 pending, no earned credit |
+| EV-0142 | [Target attempt 001 stopped](2026-12-11-EV-0142-p1-target-attempt001-stop.md) | Owner-observed unpacked source mismatch, read-only diagnostic prepared; no tests executed |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
