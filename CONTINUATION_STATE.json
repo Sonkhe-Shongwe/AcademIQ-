@@ -1393,6 +1393,11 @@
       "path": "docs/evidence/2026-12-11-EV-0140-p1-native-target-runner.md",
       "purpose": "EV-0140 consolidated target runner/handoff/evidence; runtime unverified",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0141-p1-runner-lock-scope-correction.md",
+      "purpose": "EV-0141 pre-execution runner correction evidence; no acceptance",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1401,10 +1406,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0140 consolidated target runner prepared: pins EV-0139 source/34 blobs, exact reviewed locks and desktop graph/features, unpacked source verification, separate offline native tests/build and actual keyboard/restart evidence. 36 native tests unchanged, uncompiled/unexecuted. EV-0131 portable 95/95 and EV-0133 owner-reported preflight retained. P1 5/5, formal 2/3, overall 5/33. No new runtime/credit.",
+    "evidenceSummary": "EV-0140/0141 consolidated target runner prepared: pins EV-0139 source/34 blobs, exact reviewed locks and desktop graph/features, unpacked source verification, separate offline native tests/build and actual keyboard/restart evidence. 36 native tests unchanged, uncompiled/unexecuted. EV-0131 portable 95/95 and EV-0133 owner-reported preflight retained. P1 5/5, formal 2/3, overall 5/33. No new runtime/credit. EV-0141 corrects pre-execution all-lock versus selected-rights scope; no owner run observed.",
     "unexecutedChecks": [
-      "P1-C03/FX-06 and applicable TG05 pending. EV-0140 runner authored; owner-local attempt 001 must execute exact staging, graph/features/unpacked sources, offline locked compilation, all 36 P1 tests, actual Windows keyboard close/relaunch journey and applicable custody readback. Independent adjudication after receipt.",
-      "EV-0140 connector-equivalent structural checks only; native validator, Python runner, Rust build, Windows runtime and owner-local inspection unexecuted. Prior EV-0135 evidence limitations retained.",
+      "P1-C03/FX-06 and applicable TG05 pending. EV-0140/0141 runner authored; owner-local attempt 001 must execute exact staging, graph/features/unpacked sources, offline locked compilation, all 36 P1 tests, actual Windows keyboard close/relaunch journey and applicable custody readback. Independent adjudication after receipt.",
+      "EV-0141 connector-equivalent structural checks only; native validator, Python runner, Rust build, Windows runtime and owner-local inspection unexecuted. Prior EV-0135 evidence limitations retained.",
       "Remaining 28 original delivery checks; P0 three accepted EV-0110 and P1 two accepted EV-0129.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
@@ -1471,7 +1476,7 @@
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
       "summary": "P1-M01 through M05 bounded portable verified, including owner-reported WSL browser journey 24/24 and HTTP 42/42. UI synthetic-only loopback; no authentication against other local processes or production use. Scoped revisions and synthetic candidates read-only, 20-row pages, period form maximum 99 active choices, narrow task/reminder lifecycle and archive limits 200 tasks/rules retained. Browser focus measured on skip link, narrow viewport checked on one page, not full accessibility audit. Bounded academic DB+blob backup and sealed restore verified EV-0126; bounded trusted writable activation, desired reminder generation fencing and v6-v7 SQLite migration interruption verified EV-0128; bounded offline v6 pre-migration DB+blob proof verified EV-0131; browser activation wiring, FX-06 Windows target follow-up, native integration, P2/P4/P5 behavior remain. P0 native v2 unchanged.",
-      "mitigation": "EV-0131 portable 95/95 and EV-0133 owner-reported preflight retained. EV-0134/0136/0137/0138/0139 native source, 36 tests unexecuted; EV-0140 consolidated target runner prepared. Await owner-local attempt 001 and reconcile. Fixed synthetic cooperative controller, no native delivery or target proof yet. P0/portable unchanged; no installation or P2 before C03."
+      "mitigation": "EV-0131 portable 95/95 and EV-0133 owner-reported preflight retained. EV-0134/0136/0137/0138/0139 native source, 36 tests unexecuted; EV-0140/0141 consolidated target runner prepared. Await owner-local attempt 001 and reconcile. Fixed synthetic cooperative controller, no native delivery or target proof yet. P0/portable unchanged; no installation or P2 before C03."
     }
   ],
   "blockers": [
@@ -1489,7 +1494,7 @@
     },
     {
       "id": "AQ-P1-TARGET-AUTH",
-      "summary": "EV-0133 reported preflight passed; EV-0139 bounded native source uncompiled; EV-0140 pinned target runner/handoff prepared. Owner-local exact graph/unpacked cache validation, offline compilation, 36 native tests, actual FX-06/applicable TG05 target execution and C03 adjudication remain.",
+      "summary": "EV-0133 reported preflight passed; EV-0139 bounded native source uncompiled; EV-0140/0141 pinned target runner/handoff prepared. Owner-local exact graph/unpacked cache validation, offline compilation, 36 native tests, actual FX-06/applicable TG05 target execution and C03 adjudication remain.",
       "severity": "high",
       "blockingTarget": "P1-C03 and P1 closure/P2 progression"
     }
@@ -1517,7 +1522,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "f44affe30cbd2af0fa727bf125cebdd5f8064fb8",
+      "remoteHeadSha": "1d273021bbb78bb47504f1c3ac9f9046682c025f",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1526,7 +1531,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0140 consolidated P1 native Windows runner and owner handoff prepared. Request indispensable owner-local attempt 001 via Administrator PowerShell in primary clone, fetch pinned Git source only and execute research/probes/p1_native/run_target.py --attempt 1 from verified EV-0140 containing commit. Reconcile exact observed summary or stop before retry; preserve raw local logs/fixtures, P0/portable and prior evidence. No replay EV-0133 or portable/P0 tests, no new dependencies/installation, production, irreversible commitment, deployment/release/A7 or P2. P1 5/5 bounded milestones, formal 2/3, overall 5/33. Independent C03 adjudication only after sufficient target evidence.",
+  "nextAuthorizedAction": "EV-0140/0141 consolidated P1 native Windows runner and owner handoff prepared. Request indispensable owner-local attempt 001 via Administrator PowerShell in primary clone, fetch pinned Git source only and execute research/probes/p1_native/run_target.py --attempt 1 from verified EV-0141 containing commit. Reconcile exact observed summary or stop before retry; preserve raw local logs/fixtures, P0/portable and prior evidence. No replay EV-0133 or portable/P0 tests, no new dependencies/installation, production, irreversible commitment, deployment/release/A7 or P2. P1 5/5 bounded milestones, formal 2/3, overall 5/33. Independent C03 adjudication only after sufficient target evidence.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2063,6 +2068,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0140-p1-native-target-runner.md",
       "role": "EV-0140 pinned consolidated target runner; owner-local batch pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0141-p1-runner-lock-scope-correction.md",
+      "role": "EV-0141 pre-execution selected-vs-locked scope correction, owner attempt 001 pending"
     }
   ],
   "existingGovernance": {
@@ -2095,6 +2104,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "e41b80d7d9bf34db1277c9604e6a296065cf6b75363c7674975c9dc4209b3b99"
+    "canonicalSha256": "db4982c06fb27d58f905ca1b4e53c13af2e9ff9936e784e99176b8d2e44d375f"
   }
 }

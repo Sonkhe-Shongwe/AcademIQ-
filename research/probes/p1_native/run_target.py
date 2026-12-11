@@ -251,10 +251,16 @@ def validate_graphs(root, probe, env):
     store, desk = root / "store", root / "integrated"
     sl = lock_records(store / "Cargo.lock", {sk})
     dl = lock_records(desk / "Cargo.lock", {sk, dk})
-    need(all(approved.get(k) == v for k, v in sl.items()) and all(approved.get(k) == v for k, v in dl.items()), "LOCK_REVIEW_MISMATCH")
+    # A lock also contains inactive, other-platform records. Compare those
+    # to the exact prior lock union; rights review applies to selected nodes.
+    prior_base = lock_records(probe / "Cargo.lock", {("academiq-p0-native-probe", "0.1.0")})
+    prior_store = lock_records(probe / "store/Cargo.lock", {sk})
+    need(all(prior_base.get(k, v) == v for k, v in prior_store.items()), "PRIOR_LOCK_CONFLICT")
+    known = prior_base | prior_store
+    need(sl == prior_store and all(known.get(k) == v for k, v in dl.items()), "LOCK_PROVENANCE_MISMATCH")
     dg = graph(metadata(desk, env, LOGDIR / "desktop-metadata.json"), {dk: desk / "Cargo.toml", sk: store / "Cargo.toml"}, dk)
     sg = graph(metadata(store, env, LOGDIR / "store-metadata.json"), {sk: store / "Cargo.toml"}, sk)
-    need({k: (dl.get(k), f) for k, (f, _) in dg.items()} == reference, "DESKTOP_GRAPH_FEATURE_MISMATCH")
+    need({k: (dl.get(k), f) for k, (f, _) in dg.items()} == reference and all(approved.get(k) == dl[k] for k in dg), "DESKTOP_GRAPH_FEATURE_MISMATCH")
     need(set(sg) == set(reviewed_b) and all(sl.get(k) == reviewed_b[k] and k in reference and set(f) <= set(reference[k][1]) for k, (f, _) in sg.items()), "STORE_GRAPH_FEATURE_MISMATCH")
     cache = probe / ".cargo-home/registry"
     checked, file_count = {}, 0

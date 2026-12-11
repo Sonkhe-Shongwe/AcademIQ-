@@ -483,3 +483,7 @@ Fixed guarded desktop fixture facade, separate Tauri bridge, four allowed comman
 ## 2026-12-11 | EV-0140 P1 consolidated native target runner
 
 Pinned deterministic P1 staging, reviewed graph/unpacked-source validation, offline locked native tests/build and two-window keyboard evidence runner authored. Owner handoff prepared. 36 tests pending, no source/runtime or formal credit change.
+
+## 2026-12-11 | EV-0141 runner lock-scope correction
+
+Separate all locked provenance checks from selected Windows rights-review checks before owner execution. Exact locks, selected graph/features, cache guards and attempt 001 retained. No runtime or formal credit.
