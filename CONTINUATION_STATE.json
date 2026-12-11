@@ -1650,6 +1650,11 @@
       "path": "docs/evidence/2026-12-11-EV-0168-assessment-custody-backup-staging.md",
       "purpose": "EV-0168 v9 backup and sealed staging candidate and verification limits",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0169-assessment-upgrade-activation.md",
+      "purpose": "EV-0169 staged assessment upgrade and writable activation candidate, targeted verification inventory",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1658,9 +1663,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0168 v9 explicit backup and sealed restore staging candidate, three CJS files syntax parsed in connector; 12 new integration cases authored/unexecuted. Actual isolated non-root Node 22.16.0 WAL source VACUUM INTO produced rollback-format snapshot, sidecar-free unchanged readback; not integrated product evidence. EV-0167 361/361 retained at exact prior pinned candidate, 100 distinct framework checks. P2 0/5, 0/3; overall 6/33.",
+    "evidenceSummary": "EV-0169 staged v7/v8 custody-bearing copy upgrade and explicit v9 activation candidate authored; five files syntax parsed, 16 new cases unexecuted (28 total new including EV-0168). Five directly affected legacy recovery suites 95 checks pending on changed revision, 123 targeted total. Prior EV-0167 361/361 at pinned source retained, not new evidence. P2 0/5, 0/3; overall 6/33.",
     "unexecutedChecks": [
-      "EV-0168 12 assessment custody tests authored, unexecuted; affected P0/P1 backup/restore regressions, v9 custody-bearing upgrade, writable activation and interruption safeguards pending. Prior EV-0167 source evidence retained; no replay of consumed command. M01 lifecycle inventory, M02 typed dates/targets and remaining P2 open.",
+      "EV-0169 28 new assessment recovery checks and 95 directly affected legacy recovery checks pending exact-source owner-local verification. Source-only upgrade and activation; no closure credit. Remaining assessment lifecycle/renderer, M02 and other P2 work open.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 27 original delivery checks; P0 3/3 and P1 3/3 accepted.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -1735,8 +1740,8 @@
     {
       "id": "AQ-P2-M01-CANDIDATE",
       "severity": "high",
-      "summary": "EV-0168 v9 explicit DB+blob backup and sealed restore staging source candidate, 12 integration cases unexecuted; syntax only plus isolated SQLite closed-snapshot feasibility. EV-0167 361/361 prior pinned regression preserved, not new revision evidence. Custody-bearing upgrade/writable activation, interrupted recovery and preview invalidation remain open, alongside assessment archive inventory, renderer and M02.",
-      "mitigation": "Complete staged v9 migration and activation safely before consolidating affected-scope verification. Keep historical v2/v7 defaults, original migrations, prior custody and distinction between withdrawal and archive; no owner/live data or native expansion."
+      "summary": "EV-0169 explicit v9 backup/sealed staging, v7/v8 copy upgrade and writable activation source candidates; 28 new cases and 95 affected legacy checks pending actual runtime. P1 profiles and migration SQL preserved in source. EV-0167 361/361 historical pinned evidence retained. Assessment archive inventory, renderer and M02 remain open.",
+      "mitigation": "Verify 123 affected checks using existing bounded tooling, reconcile failures and source pins; preserve originals, no live data or native expansion. Then reconcile lifecycle and renderer against adopted contracts without inventing commands."
     },
     {
       "id": "AQ-ADVF-LOCAL",
@@ -1782,7 +1787,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "d27c75f9dbfdda37b4f96d1f173f46de9f160710",
+      "remoteHeadSha": "05efbee3519ecf57446537e0aa4dd56aeec04213",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1791,7 +1796,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0168 explicit v9 assessment backup/validation and sealed restore staging candidate authored; 12 targeted integration tests authored, not executed; syntax parsed, isolated Node 22.16.0 VACUUM INTO closed-snapshot readback probe passed. Existing P0/P1 wrappers and v1-v9 migration strings retained; v9 writable activation and custody-bearing upgrade remain blocked. Next implement bounded staged v7/v8 to v9 upgrade preserving prior complete DB+blob bundle, interrupted upgrade/activation safeguards and preview invalidation at actual activation, then consolidate affected-scope verification using exact source pins and owner-local WSL only if necessary. Reconcile assessment archive lifecycle inventory against adopted requirements without inventing commands. No replay of EV-0167 361 checks at prior source; fresh applicable evidence needed. P2 0/5, 0/3, overall 6/33; no diagnostic expansion prerequisite, live data, native expansion, CI, installs, paid services, release or A7.",
+  "nextAuthorizedAction": "EV-0169 explicit v7/v8 verified-bundle copy upgrade to v9 and dedicated v9 writable activation candidate authored, 8 upgrade + 8 activation cases added to 12 custody cases. Five new/modified CJS files syntax parsed; full runtime not executed (container GitHub DNS unavailable). Next consolidate exact-source owner-local WSL verification using existing bounded capture, receipt and fixed batch primitives; no generalized framework expansion. Target 8 suites/123 checks: assessment_custody 12, assessment_upgrade 8, assessment_activation 8, academic_migration_custody 10, academic_backup 20, academic_activation 22, private_backup 22, restore_staging 21. Verify complete dependencies, exact pins and runtime, exclusive attempt identity, private fixtures, bounded budget; stop and reconcile first decisive failure. No replay of historical EV-0167 361 checks. After fresh affected evidence reconcile assessment archive/CRUD lifecycle and renderer integration against adopted contracts, then M01 closure; M02 and other milestones open. P2 0/5, 0/3, overall 6/33; no live data, native expansion, CI, installations, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2440,6 +2445,10 @@
     {
       "path": "docs/evidence/2026-12-11-EV-0168-assessment-custody-backup-staging.md",
       "role": "EV-0168 explicit v9 backup/staging source and unexecuted targeted cases; isolated SQLite probe only"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0169-assessment-upgrade-activation.md",
+      "role": "EV-0169 source-only recovery candidate, 123 affected checks pending"
     }
   ],
   "existingGovernance": {
@@ -2472,6 +2481,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "f58ce88e6e7548fa1b47672ebb916ef0505ea969690e1326e7cc0263a3c37a64"
+    "canonicalSha256": "1538148414d7f869746d0a63caaa7b00ebd03900de09068e685f187772aa08ba"
   }
 }

@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-11: EV-0168 explicit v9 backup and sealed restore candidate authored; 12 targeted tests pending, isolated SQLite closed-snapshot probe passed. EV-0167 361/361 retained at prior pinned source; P2 milestone and formal acceptance unchanged.
+Updated 2026-12-11: EV-0169 v7/v8 copy upgrade and v9 activation source candidate; 28 new and 95 directly affected recovery checks pending. Prior 361/361 pinned evidence retained; no acceptance change.
 
 ## Product development dashboard (primary)
 
@@ -28,7 +28,7 @@ Packages formally closed: 2/11 (18.2%). Original delivery checks earned: 6/33 (1
 
 ## Active P2 milestone evidence
 
-P2-M01: [EV-0151](evidence/2026-12-11-EV-0151-p2-assessment-foundation.md), [EV-0152](evidence/2026-12-11-EV-0152-p2-reviewed-assessment-changes.md), [EV-0155](evidence/2026-12-11-EV-0155-p2-test-count-reconciliation.md): opt-in v9 candidate; 361/361 pinned integrated/regression checks reconciled EV-0167 (92 historical owner-attested EV-0161 plus 269 new owner-observed); [EV-0168](evidence/2026-12-11-EV-0168-assessment-custody-backup-staging.md) v9 backup/sealed staging candidate authored, 12 tests pending; migration, activation and other milestone obligations open. 0/5 complete/verified; no formal credit.
+P2-M01: [EV-0151](evidence/2026-12-11-EV-0151-p2-assessment-foundation.md), [EV-0152](evidence/2026-12-11-EV-0152-p2-reviewed-assessment-changes.md), [EV-0155](evidence/2026-12-11-EV-0155-p2-test-count-reconciliation.md): opt-in v9 candidate; 361/361 pinned integrated/regression checks reconciled EV-0167 (92 historical owner-attested EV-0161 plus 269 new owner-observed); [EV-0168](evidence/2026-12-11-EV-0168-assessment-custody-backup-staging.md) v9 backup/sealed staging candidate authored; [EV-0169](evidence/2026-12-11-EV-0169-assessment-upgrade-activation.md) staged upgrade and writable activation candidate, 123 targeted checks pending; lifecycle and renderer open. 0/5 complete/verified; no formal credit.
 
 ## Completed P1 milestone evidence
 
@@ -113,6 +113,6 @@ Do not sum repeated suites or count source existence as runtime or acceptance. H
 
 ADR-024/025/026 permit phased portable and native P0 work, isolated synthetic integration and verified R0 project-scoped dependencies. ADR-027 exact synthetic installer execution/removal completed and consumed; no irreversible stack selection, other installer execution, production data, global installation, paid services, deployment, release, private transfer, P1 deferral or A7. P0 bounded closure achieved; ADR-028/029/030 WSL grants consumed EV-0124. ADR-031 authorizes only bounded P1 synthetic Windows follow-up; portable prerequisite EV-0131 and reported environment preflight EV-0133 satisfied. Exact graph/features/unpacked checks, native custody/recovery tests and FX-06 journey passed at bounded scope; ADR-031 purpose fulfilled. Broader TG05 retained. R0 additional expenditure.
 
-Next: [EV-0168](evidence/2026-12-11-EV-0168-assessment-custody-backup-staging.md) staged assessment custody migration and writable activation, then consolidated affected verification and lifecycle inventory reconciliation.
+Next: [EV-0169](evidence/2026-12-11-EV-0169-assessment-upgrade-activation.md) consolidate 123 affected checks at exact new pins with existing bounded tooling, then lifecycle and renderer reconciliation.
 
 Historical failures and superseded instructions remain in the [evidence register](evidence/README.md), [changelog](../CHANGELOG.md) and [pre-audit scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/308303a0bb613c6ea98afe2bcf8d702baa2a2618/docs/PROJECT_STATUS_CURRENT.md). EV-0133 local checkout reported clean at observation, not current independent custody or sync evidence; unpublished work remains unverified. Retired Claude alternative excluded. No historical evidence deleted.

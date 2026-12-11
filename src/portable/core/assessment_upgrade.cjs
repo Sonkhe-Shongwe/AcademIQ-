@@ -1,0 +1,94 @@
+"use strict";
+// Trusted offline upgrade of a verified prior bundle, never the original store.
+// Serialized custody writers; no selection, live activation or auto retry.
+const fs=require('node:fs'),path=require('node:path');
+const {createHash}=require('node:crypto'),{DatabaseSync}=require('node:sqlite');
+const {assessmentMigrations,openAssessmentStore}=require('./sqlite_store.cjs');
+const {assertSchema,assertPrivateDatabase}=require('./storage_guards.cjs');
+const {fileIO:{privateDir,syncDir,writeNew,read}}=require('./file_custody.cjs');
+const {validateAcademicBackup,validatePreV9Backup,createAssessmentBackup,validateAssessmentBackup,backupIO:{root,exact,names}}=require('./private_backup.cjs');
+const hash=b=>createHash('sha256').update(b).digest('hex'),json=o=>Buffer.from(JSON.stringify(o));
+const id=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(s);
+const digest=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
+const fail=s=>{throw Error(s);};
+const mkdir=p=>{fs.mkdirSync(p,{mode:0o700});syncDir(path.dirname(p));privateDir(p);};
+function scope({bundle,root:base,workspaceId:w,operationId:k,priorVersion:v,priorDigest:d}){
+ root(bundle);root(base);
+ if(!id(w)||!id(k)||![7,8].includes(v)||!digest(d)||base===bundle||base.startsWith(bundle+path.sep)||bundle.startsWith(base+path.sep))fail('ASSESSMENT_UPGRADE_SCOPE');
+ return path.join(base,'upgrade-'+k);
+}
+function prior(q){
+ const p=(q.priorVersion===7?validateAcademicBackup:validatePreV9Backup)(q.bundle,q.workspaceId);
+ if(p.manifestSha256!==q.priorDigest)fail('ASSESSMENT_UPGRADE_PRIOR');
+ return p;
+}
+function checked(db,v,w){
+ if(db.prepare('PRAGMA user_version').get().user_version!==v)fail('ASSESSMENT_UPGRADE_SCHEMA');
+ assertSchema(db,assessmentMigrations,v);
+ const ledger=db.prepare('SELECT version,checksum FROM schema_migration ORDER BY version').all();
+ if(ledger.length!==v||ledger.some((r,i)=>r.version!==i+1||r.checksum!==hash(assessmentMigrations[i])))fail('MIGRATION_LEDGER');
+ const ws=db.prepare('SELECT id FROM workspace LIMIT 2').all();
+ if(ws.length!==1||ws[0].id!==w)fail('BACKUP_SCOPE');
+ if(db.prepare('PRAGMA integrity_check').all().some(r=>r.integrity_check!=='ok')||db.prepare('PRAGMA foreign_key_check').all().length)fail('DATABASE_INTEGRITY');
+}
+function migrateCopy(file,v,w){
+ assertPrivateDatabase(file);
+ const db=new DatabaseSync(file);let begun=false;
+ try{
+  db.exec('PRAGMA foreign_keys=ON; PRAGMA synchronous=FULL; BEGIN IMMEDIATE');begun=true;
+  checked(db,v,w);
+  for(let i=v;i<9;i++){
+   db.exec(assessmentMigrations[i]);
+   db.prepare('INSERT INTO schema_migration VALUES(?,?,?)').run(i+1,hash(assessmentMigrations[i]),Date.now());
+   db.exec('PRAGMA user_version='+String(i+1));
+   checked(db,i+1,w);
+  }
+  db.exec('COMMIT');begun=false;
+ }catch(e){if(begun)db.exec('ROLLBACK');throw e;}finally{db.close();}
+}
+function manifest(bundle,proof){
+ const b=read(path.join(bundle,'manifest.json'),512*1024);
+ if(hash(b)!==proof.manifestSha256)fail('ASSESSMENT_UPGRADE_PRIOR');
+ return JSON.parse(b);
+}
+function receipt(q,p,out){return {version:1,workspaceId:q.workspaceId,operationId:q.operationId,priorVersion:p.schemaVersion,priorDigest:p.manifestSha256,targetVersion:9,targetDigest:out.manifestSha256};}
+function validateAssessmentUpgrade(q){
+ const dir=scope(q),p=prior(q);
+ privateDir(dir);exact(names(dir),['working','sealed','complete.json']);
+ const sealed=path.join(dir,'sealed');privateDir(sealed);exact(names(sealed),['backup-'+q.operationId]);
+ const out=validateAssessmentBackup(path.join(sealed,'backup-'+q.operationId),q.workspaceId);
+ const result=receipt(q,p,out);
+ if(!read(path.join(dir,'complete.json'),2048).equals(json(result)))fail('ASSESSMENT_UPGRADE_RECEIPT');
+ const original=manifest(q.bundle,p),target=manifest(path.join(sealed,'backup-'+q.operationId),out);
+ if(!json(original.files).equals(json(target.files)))fail('ASSESSMENT_UPGRADE_CUSTODY');
+ return Object.freeze(result);
+}
+function stageAssessmentUpgrade(q){
+ const dir=scope(q),p=prior(q),m=manifest(q.bundle,p);
+ // Exclusive operation identity: interrupted directories are never reused.
+ mkdir(dir);const working=path.join(dir,'working'),sealed=path.join(dir,'sealed');mkdir(working);mkdir(sealed);
+ const cust=path.join(working,'custody'),base=path.join(cust,q.workspaceId);
+ mkdir(cust);mkdir(base);for(const n of ['manifests','stages','blobs'])mkdir(path.join(base,n));
+ function copy(e,to,max){
+  const b=read(path.join(q.bundle,e.name),max);
+  if(b.length!==e.byteLength||hash(b)!==e.sha256)fail('ASSESSMENT_UPGRADE_COPY');
+  writeNew(to,b);return b;
+ }
+ const file=path.join(working,'snapshot.sqlite'),raw=copy(m.database,file,32*1024*1024);
+ if(raw.length<100||raw[18]!==1||raw[19]!==1)fail('ASSESSMENT_SNAPSHOT_FORMAT');
+ for(const e of m.files){
+  const n=e.name.startsWith('m-')?'manifests':e.name.startsWith('s-')?'stages':'blobs';
+  copy(e,path.join(base,n,e.name.slice(2)),8*1024*1024);
+ }
+ prior(q);
+ migrateCopy(file,q.priorVersion,q.workspaceId);
+ // Direct open is now v9, so the existing custody-bearing upgrade guard
+ // is not relaxed. The source and prior complete bundle are never opened writable.
+ const store=openAssessmentStore(file);let out;
+ try{out=createAssessmentBackup(store,cust,sealed,q.workspaceId,q.operationId);}finally{store.close();}
+ const target=manifest(path.join(sealed,'backup-'+q.operationId),out);
+ if(!json(m.files).equals(json(target.files)))fail('ASSESSMENT_UPGRADE_CUSTODY');
+ prior(q);writeNew(path.join(dir,'complete.json'),json(receipt(q,p,out)));
+ return validateAssessmentUpgrade(q);
+}
+module.exports={stageAssessmentUpgrade,validateAssessmentUpgrade};

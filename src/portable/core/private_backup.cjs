@@ -13,7 +13,7 @@ const json=o=>Buffer.from(JSON.stringify(o));
 function root(p){if(typeof p!=='string'||!path.isAbsolute(p)||p!==path.resolve(p)||typeof process.getuid!=='function')fail('PRIVATE_CUSTODY_UNVERIFIED');privateDir(p);}
 function names(p){const a=fs.readdirSync(p).sort();if(a.length>3004)fail('BACKUP_LIMIT');return a;}
 function exact(actual,expected){if(JSON.stringify(actual)!==JSON.stringify([...expected].sort()))fail('BACKUP_INVENTORY');}
-function snapshot(file,w,academic){const schema=academic===9?assessmentMigrations:academic===6?academicMigrations.slice(0,6):academic?academicMigrations:migrations;const db=new DatabaseSync(file,{readOnly:true});try{
+function snapshot(file,w,academic){const schema=academic===9?assessmentMigrations:academic===8?assessmentMigrations.slice(0,8):academic===6?academicMigrations.slice(0,6):academic?academicMigrations:migrations;const db=new DatabaseSync(file,{readOnly:true});try{
  const v=db.prepare('PRAGMA user_version').get().user_version;if(v!==schema.length)fail('BACKUP_SCHEMA');assertSchema(db,schema,v);
  if(db.prepare('PRAGMA integrity_check').all().some(r=>r.integrity_check!=='ok')||db.prepare('PRAGMA foreign_key_check').all().length)fail('DATABASE_INTEGRITY');
  const ledger=db.prepare('SELECT version,checksum FROM schema_migration ORDER BY version').all();if(ledger.length!==v||ledger.some((r,i)=>r.version!==i+1||r.checksum!==hash(schema[i])))fail('MIGRATION_LEDGER');
@@ -35,9 +35,9 @@ function closedAssessmentSnapshot(file,raw){
 }
 function inventory(dir,w,source,copy=true,academic=false){
  const file=path.join(dir,'snapshot.sqlite'),db=read(file,DB_MAX);
- if(academic===9)closedAssessmentSnapshot(file,db);
+ if(academic===9||academic===8)closedAssessmentSnapshot(file,db);
  const {version,rows,registered}=snapshot(file,w,academic),entries=[],seen=new Set();let total=db.length;
- if(academic===9){const after=read(file,DB_MAX);closedAssessmentSnapshot(file,after);if(!db.equals(after))fail('ASSESSMENT_SNAPSHOT_CHANGED');}
+ if(academic===9||academic===8){const after=read(file,DB_MAX);closedAssessmentSnapshot(file,after);if(!db.equals(after))fail('ASSESSMENT_SNAPSHOT_CHANGED');}
  function add(name,b){if(seen.has(name))return;total+=b.length;if(total>TOTAL)fail('BACKUP_LIMIT');seen.add(name);if(source&&copy)writeNew(path.join(dir,name),b);entries.push({name,sha256:hash(b),byteLength:b.length});}
  function get(name,folder,original,max){return read(source?path.join(source,folder,original):path.join(dir,name),max);}
  const expected={manifests:[],stages:[],blobs:new Set()};
@@ -82,21 +82,25 @@ const validateAssessmentBackup=(dir,w)=>validate(dir,w,9);
 const assessmentInventory=(dir,w,source,copy=true)=>inventory(dir,w,source,copy,9);
 // Explicit offline v6 profile. Caller must serialize all DB/custody writers.
 // Does not mutate the source database, migrate it or admit v6 into v7 restore.
-function createPreV7Backup(file,custodyRoot,backupRoot,w,k){
+function createOfflineBackup(file,custodyRoot,backupRoot,w,k,profile){
  assertPrivateDatabase(file);if(!fs.existsSync(file))fail('BACKUP_SCHEMA');
  const db=new DatabaseSync(file,{readOnly:true});
  try{
-  snapshot(file,w,6);
+  snapshot(file,w,profile);
   const adapter={withSnapshot(scope,dest,callback){
-   if(scope!==w||db.prepare('PRAGMA user_version').get().user_version!==6)fail('BACKUP_SCHEMA');
+   if(scope!==w||db.prepare('PRAGMA user_version').get().user_version!==profile)fail('BACKUP_SCHEMA');
    if(db.prepare('PRAGMA page_count').get().page_count*db.prepare('PRAGMA page_size').get().page_size>DB_MAX)fail('SNAPSHOT_LIMIT');
    assertPrivateDatabase(dest);if(fs.existsSync(dest))fail('SNAPSHOT_EXISTS');
    db.prepare('VACUUM INTO ?').run(dest);fs.chmodSync(dest,0o600);
    const fd=fs.openSync(dest,'r');try{fs.fsyncSync(fd);}finally{fs.closeSync(fd);}
    return callback();
   }};
-  return create(adapter,custodyRoot,backupRoot,w,k,6);
+  return create(adapter,custodyRoot,backupRoot,w,k,profile);
  }finally{db.close();}
 }
+const createPreV7Backup=(f,c,b,w,k)=>createOfflineBackup(f,c,b,w,k,6);
 const validatePreV7Backup=(dir,w)=>validate(dir,w,6);
-module.exports={createBackup,validateBackup,createAcademicBackup,validateAcademicBackup,createPreV7Backup,validatePreV7Backup,createAssessmentBackup,validateAssessmentBackup,backupIO:Object.freeze({inventory,academicInventory,assessmentInventory,root,names,exact})};
+// Explicit offline v8 prior-custody profile; never admitted to ordinary restore.
+const createPreV9Backup=(f,c,b,w,k)=>createOfflineBackup(f,c,b,w,k,8);
+const validatePreV9Backup=(dir,w)=>validate(dir,w,8);
+module.exports={createBackup,validateBackup,createAcademicBackup,validateAcademicBackup,createPreV7Backup,validatePreV7Backup,createPreV9Backup,validatePreV9Backup,createAssessmentBackup,validateAssessmentBackup,backupIO:Object.freeze({inventory,academicInventory,assessmentInventory,root,names,exact})};

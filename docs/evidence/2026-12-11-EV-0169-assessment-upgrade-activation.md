@@ -1,0 +1,18 @@
+# EV-0169 | Assessment copy upgrade and writable activation candidate
+
+Expected parent 05efbee3519ecf57446537e0aa4dd56aeec04213. ADR-024 P2-M01 synthetic portable only. No runtime acceptance, native expansion or live data.
+
+[Assessment upgrade](../../src/portable/core/assessment_upgrade.cjs) admits an exact prior complete v7/v8 DB+blob backup and expected digest, copies to an exclusive private operation directory, verifies bytes, applies immutable migration SQL to the copy in one SQLite transaction with exact schema/ledger/FK/integrity checks, creates a verified v9 bundle and publishes an exclusive completion receipt binding the prior and target digests. Custody inventory must remain identical. Source is never opened writable; incomplete operation identities are not reused. The existing direct custody-bearing upgrade refusal and sqlite_store migration strings are unchanged. [Private backup](../../src/portable/core/private_backup.cjs) adds explicit offline v8 prior backup validation while retaining v6/v7 and P0 defaults. The output is sealed backup, not automatic startup or selection.
+
+[Activation](../../src/portable/core/academic_activation.cjs) adds an explicit v9 controller with profile/workspace marker, distinct journal record version, v9 generation validation, prior writable backup, existing exclusive lease and epoch fencing. Restored DRAFT/READY_FOR_REVIEW change sets become STALE with incremented version in the same reconciliation transaction, while accepted history is retained. Existing reminder review/high-water suppression preserved; no native delivery. Sealed input remains unchanged. Legacy controller retains v7 profile and rejects v9 root. No claim of power-loss guarantee or hostile same-UID isolation.
+
+Eight new upgrade cases and eight activation cases authored, not executed. Cover exact prior/target profile, complete historical rows and custody, direct refusal, wrong digest, interrupted copy completion, no overwrite, lease, preview invalidation, durable mutation replay, before/after journal commit interruption, prior writable backup and profile separation. Five exact new/modified CJS files syntax parsed by JavaScript Function compiler. Actual full integration unavailable: container git ls-remote failed GitHub DNS resolution; Node 22.16.0 present but no complete checkout. No new runtime test credit.
+
+Exact blobs:
+- src/portable/core/private_backup.cjs: 65f1d6068937ffd7e10575aa52af375012334ed1
+- src/portable/core/assessment_upgrade.cjs: ab97118166633b69684eb4b24433a11e141c711d
+- src/portable/core/academic_activation.cjs: da0f3afc6d34f8fbee1411c550f88523160ea40b
+- tests/portable/assessment_activation.test.cjs: 23f7ce6e80b234f0a9ee2d043f864abecfa454ef
+- tests/portable/assessment_upgrade.test.cjs: baef437975f14b08d42b635206564fe8a2f8c9a6
+
+Next targeted verification inventory: 12 assessment_custody, 8 assessment_upgrade, 8 assessment_activation, 10 academic_migration_custody, 20 academic_backup, 22 academic_activation, 22 private_backup, 21 restore_staging = 123 checks in 8 suites (28 new, 95 legacy). Static import inspection identifies the five directly affected legacy suites; other prior suites have no identified dependency on changed recovery modules. Verify exact dependencies and runtime before launch; reconcile first failure; use existing bounded primitives, no new diagnostic expansion or replay of EV-0167. The 361 historical results remain pinned to their prior revision. No claim that current code has passed. After verification reconcile lifecycle and renderer work. P2 0/5, 0/3, overall 6/33 (18.2%), 2/11 closed, R0. Connector-equivalent state validation only.

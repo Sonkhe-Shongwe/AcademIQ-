@@ -3,11 +3,11 @@
 // native scheduler, worker process integration or power-loss claim.
 const fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto'),{DatabaseSync}=require('node:sqlite');
-const {openAcademicStore,academicMigrations}=require('./sqlite_store.cjs');
+const {openAcademicStore,academicMigrations,openAssessmentStore,assessmentMigrations}=require('./sqlite_store.cjs');
 const {assertPrivateDatabase}=require('./storage_guards.cjs');
 const {openCustody,fileIO:{privateDir,syncDir,writeNew,read}}=require('./file_custody.cjs');
-const {createAcademicBackup,validateAcademicBackup,backupIO:{academicInventory,root,names}}=require('./private_backup.cjs');
-const {validateAcademicGeneration}=require('./restore_staging.cjs');
+const {createAcademicBackup,validateAcademicBackup,createAssessmentBackup,validateAssessmentBackup,backupIO:{academicInventory,assessmentInventory,root,names}}=require('./private_backup.cjs');
+const {validateAcademicGeneration,validateAssessmentGeneration}=require('./restore_staging.cjs');
 const {createDispatcher}=require('./command_boundary.cjs');
 const {handlers}=require('./academic_records.cjs');
 const hash=b=>createHash('sha256').update(b).digest('hex'),json=o=>Buffer.from(JSON.stringify(o));
@@ -26,36 +26,37 @@ function water(rows){if(!Array.isArray(rows)||rows.length>MAX_RULES)fail('ACTIVA
 function merge(m,rows){for(const [k,n] of water(rows))m.set(k,Math.max(m.get(k)||0,n));if(m.size>MAX_RULES)fail('ACTIVATION_RULE_LIMIT');return m;}
 function readWater(db,w){const rows=db.prepare('SELECT occurrence_id,MAX(generation) AS generation FROM reminder_intent WHERE workspace_id=? GROUP BY occurrence_id ORDER BY occurrence_id LIMIT 1001').all(w).map(r=>[r.occurrence_id,r.generation]);water(rows);return rows;}
 function databaseWater(file,w){const db=new DatabaseSync(file,{readOnly:true});try{return readWater(db,w);}finally{db.close();}}
-function record(w,epoch,op,prior,target,backup,high){return {version:1,workspaceId:w,epoch,operationId:op,priorDigest:prior?hash(json(prior)):null,generation:target.generation,manifestSha256:target.manifestSha256,preservedDigest:backup,highWater:high};}
-function history(j,w){const all=names(j);if(all.length>1000||all.some(n=>!/^commit-\d{4}\.json$|^intent-[A-Za-z0-9][A-Za-z0-9_-]{0,95}\.json$/.test(n)))fail('ACTIVATION_JOURNAL');
+function record(w,epoch,op,prior,target,backup,high,assessment=false){return {version:assessment?2:1,workspaceId:w,epoch,operationId:op,priorDigest:prior?hash(json(prior)):null,generation:target.generation,manifestSha256:target.manifestSha256,preservedDigest:backup,highWater:high};}
+function history(j,w,assessment=false){const all=names(j);if(all.length>1000||all.some(n=>!/^commit-\d{4}\.json$|^intent-[A-Za-z0-9][A-Za-z0-9_-]{0,95}\.json$/.test(n)))fail('ACTIVATION_JOURNAL');
  const files=all.filter(n=>n.startsWith('commit-')),rows=[],ops=new Set();if(files.length>MAX_EPOCH)fail('ACTIVATION_LIMIT');
  for(const [i,n] of files.entries()){
   if(n!=='commit-'+String(i+1).padStart(4,'0')+'.json')fail('ACTIVATION_JOURNAL');
   const b=read(path.join(j,n),RECORD_MAX),r=JSON.parse(b),prior=rows.at(-1);
   if(!id(r.operationId)||ops.has(r.operationId)||!id(r.generation)||!digest(r.manifestSha256)||r.generation===prior?.generation||(i? !digest(r.preservedDigest):r.preservedDigest!==null))fail('ACTIVATION_JOURNAL');
   water(r.highWater);if(prior)for(const [k,n] of prior.highWater)if((new Map(r.highWater).get(k)||0)<n)fail('ACTIVATION_WATER');
-  if(!b.equals(json(record(w,i+1,r.operationId,prior,r,r.preservedDigest,r.highWater))))fail('ACTIVATION_JOURNAL');
+  if(!b.equals(json(record(w,i+1,r.operationId,prior,r,r.preservedDigest,r.highWater,assessment))))fail('ACTIVATION_JOURNAL');
   ops.add(r.operationId);rows.push(r);
  }return rows;
 }
-function verifyLive(store,dir,w){
+function verifyLive(store,dir,w,assessment=false){
  // Snapshot under the existing trusted lease; verify the live inventory without
  // writing into the sealed generation. Only delete a generated successful probe.
  const temp=fs.mkdtempSync(path.join(dir,'.verify-'));
- const out=store.withSnapshot(w,path.join(temp,'snapshot.sqlite'),()=>{academicInventory(temp,w,path.join(dir,'custody',w),false);return databaseWater(path.join(temp,'snapshot.sqlite'),w);});
+ const out=store.withSnapshot(w,path.join(temp,'snapshot.sqlite'),()=>{(assessment?assessmentInventory:academicInventory)(temp,w,path.join(dir,'custody',w),false);return databaseWater(path.join(temp,'snapshot.sqlite'),w);});
  fs.rmSync(temp,{recursive:true});return out;
 }
-function copyCandidate(gens,dir,w,target){
- const proof=validateAcademicGeneration(gens,w,target.generation);
+function copyCandidate(gens,dir,w,target,assessment=false){
+ const validate=assessment?validateAssessmentGeneration:validateAcademicGeneration,inventory=assessment?assessmentInventory:academicInventory;
+ const proof=validate(gens,w,target.generation);
  if(!same(proof,target))fail('SELECTION_DIGEST');
  const source=path.join(gens,'generation-'+target.generation),m=JSON.parse(read(path.join(source,'manifest.json'),RECORD_MAX));
  mkdir(dir);const cust=path.join(dir,'custody'),base=path.join(cust,w);mkdir(cust);mkdir(base);for(const n of ['manifests','stages','blobs'])mkdir(path.join(base,n));
  function copy(e,from,to,max){const b=read(from,max);if(b.length!==e.byteLength||hash(b)!==e.sha256)fail('ACTIVATION_COPY');writeNew(to,b);}
  copy(m.database,path.join(source,'snapshot.sqlite'),path.join(dir,'snapshot.sqlite'),32*1024*1024);
  for(const e of m.files){const n=e.name.startsWith('m-')?'manifests':e.name.startsWith('s-')?'stages':'blobs',f=e.name.slice(2);copy(e,path.join(source,'custody',w,n,f),path.join(base,n,f),8*1024*1024);}
- if(!same(academicInventory(dir,w,base,false),m)||!same(validateAcademicGeneration(gens,w,target.generation),proof))fail('ACTIVATION_COPY');
+ if(!same(inventory(dir,w,base,false),m)||!same(validate(gens,w,target.generation),proof))fail('ACTIVATION_COPY');
 }
-function reconcile(file,w,op,high){
+function reconcile(file,w,op,high,assessment=false){
  // Internal trusted transaction on a fresh, non-active candidate. Preserve
  // prior history and fence desired generations above every observed old epoch.
  // All native_ref values are NULL by immutable v7 schema; no native calls.
@@ -74,7 +75,13 @@ function reconcile(file,w,op,high){
    high.set(k,n+1);changed.push(r.id);
   }
   const ws=db.prepare('SELECT version FROM workspace WHERE id=?').get(w);if(!ws||ws.version>=LIMIT)fail('ACTIVATION_VERSION');
-  const commandId='restore-'+hash(json([w,op])),event='RestoreStoreReview',payload={operationId:op,disabledRules:changed.length};
+  let invalidated=0;
+  if(assessment){
+   const reviews=db.prepare("SELECT id,version FROM change_set WHERE workspace_id=? AND state IN ('DRAFT','READY_FOR_REVIEW') ORDER BY id LIMIT 1001").all(w);
+   if(reviews.length>1000||reviews.some(r=>r.version>=LIMIT))fail('ACTIVATION_REVIEW_LIMIT');
+   for(const r of reviews){if(db.prepare("UPDATE change_set SET state='STALE',version=version+1 WHERE workspace_id=? AND id=? AND version=?").run(w,r.id,r.version).changes!==1)fail('ACTIVATION_REVIEW');invalidated++;}
+  }
+  const commandId='restore-'+hash(json([w,op])),event='RestoreStoreReview',payload={operationId:op,disabledRules:changed.length,...(assessment?{invalidatedReviews:invalidated}:{})};
   db.prepare('UPDATE workspace SET version=version+1 WHERE id=?').run(w);
   const result={commandId,recordIds:[w],resultVersions:{[w]:ws.version+1},warnings:[],pendingExternalOperations:[]};
   db.prepare('INSERT INTO operation_receipt VALUES(?,?,?,?,?,?)').run(w,commandId,event,hash(json(payload)),JSON.stringify(result),Date.now());
@@ -83,7 +90,8 @@ function reconcile(file,w,op,high){
   db.exec('COMMIT');begun=false;
  }catch(e){if(begun)db.exec('ROLLBACK');throw e;}finally{db.close();}
 }
-function openController({root:base,generations:gens,workspaceId:w,boundary,enabledOperations}){
+function openControllerInternal({root:base,generations:gens,workspaceId:w,boundary,enabledOperations},assessment){
+ const validateGeneration=assessment?validateAssessmentGeneration:validateAcademicGeneration,validateBackup=assessment?validateAssessmentBackup:validateAcademicBackup,createBackup=assessment?createAssessmentBackup:createAcademicBackup,openStore=assessment?openAssessmentStore:openAcademicStore,schema=assessment?assessmentMigrations:academicMigrations;
  root(base);root(gens);if(!id(w)||base===gens||base.startsWith(gens+path.sep)||gens.startsWith(base+path.sep)||!Array.isArray(enabledOperations)||!boundary)fail('ACTIVATION_SCOPE');
  // A separate SQLite RESERVED writer lock is held for controller lifetime.
  // All admitted operations use this facade; arbitrary direct opens are outside
@@ -98,20 +106,26 @@ function openController({root:base,generations:gens,workspaceId:w,boundary,enabl
  function openActive(r){
   const dir=active(r);privateDir(dir);for(const n of ['custody',path.join('custody',w),...['manifests','stages','blobs'].map(n=>path.join('custody',w,n))])privateDir(path.join(dir,n));
   if(!read(path.join(dir,'binding.json'),RECORD_MAX).equals(json(r)))fail('ACTIVATION_BINDING');
-  if(!same(validateAcademicGeneration(gens,w,r.generation),{generation:r.generation,manifestSha256:r.manifestSha256}))fail('SELECTION_DIGEST');
-  if(r.preservedDigest&&validateAcademicBackup(path.join(preserved,'backup-'+r.operationId),w).manifestSha256!==r.preservedDigest)fail('ACTIVATION_BACKUP');
+  if(!same(validateGeneration(gens,w,r.generation),{generation:r.generation,manifestSha256:r.manifestSha256}))fail('SELECTION_DIGEST');
+  if(r.preservedDigest&&validateBackup(path.join(preserved,'backup-'+r.operationId),w).manifestSha256!==r.preservedDigest)fail('ACTIVATION_BACKUP');
   const file=path.join(dir,'snapshot.sqlite');assertPrivateDatabase(file);if(!exists(file))fail('ACTIVATION_INCOMPLETE');
-  const check=new DatabaseSync(file,{readOnly:true});try{if(check.prepare('PRAGMA user_version').get().user_version!==academicMigrations.length)fail('ACTIVATION_SCHEMA');}finally{check.close();}
-  const s=openAcademicStore(file);try{
-   const currentWater=water(verifyLive(s,dir,w)),baseline=water(r.highWater);
+  const check=new DatabaseSync(file,{readOnly:true});try{if(check.prepare('PRAGMA user_version').get().user_version!==schema.length)fail('ACTIVATION_SCHEMA');}finally{check.close();}
+  const s=openStore(file);try{
+   const currentWater=water(verifyLive(s,dir,w,assessment)),baseline=water(r.highWater);
    for(const [k,n] of currentWater)if(n<(baseline.get(k)||0))fail('ACTIVATION_WATER');
    const commandId='restore-'+hash(json([w,r.operationId]));
    s.transaction(w,tx=>{const receipt=tx.readReceipt(commandId);if(!receipt||receipt.result.commandId!==commandId||receipt.result.recordIds?.[0]!==w||!Number.isInteger(receipt.result.resultVersions?.[w])||receipt.result.resultVersions[w]>tx.getVersion(w))fail('ACTIVATION_RECEIPT');});
    return s;
   }catch(e){s.close();throw e;}
  }
- try{j=child(path.join(base,'journal'));preserved=child(path.join(base,'preserved'));selected=history(j,w).at(-1)||null;if(selected)store=openActive(selected);}catch(e){release();throw e;}
- function available(){if(closed||busy||!locked)fail('ACTIVATION_UNAVAILABLE');const actual=history(j,w).at(-1)||null;if(!same(actual,selected)||!!store!==!!selected)fail('ACTIVATION_REOPEN_REQUIRED');}
+ try{
+  const marker=path.join(base,'assessment-profile.json'),profile=json({schemaVersion:9,workspaceId:w});
+  if(assessment){
+   if(exists(marker)){if(!read(marker,1024).equals(profile))fail('ACTIVATION_PROFILE');}
+   else {if(names(base).some(n=>!['lease.sqlite','lease.sqlite-journal','lease.sqlite-wal','lease.sqlite-shm'].includes(n)))fail('ACTIVATION_PROFILE');writeNew(marker,profile);}
+  }else if(exists(marker))fail('ACTIVATION_PROFILE');
+  j=child(path.join(base,'journal'));preserved=child(path.join(base,'preserved'));selected=history(j,w,assessment).at(-1)||null;if(selected)store=openActive(selected);}catch(e){release();throw e;}
+ function available(){if(closed||busy||!locked)fail('ACTIVATION_UNAVAILABLE');const actual=history(j,w,assessment).at(-1)||null;if(!same(actual,selected)||!!store!==!!selected)fail('ACTIVATION_REOPEN_REQUIRED');}
  function at(epoch){available();if(!selected||epoch!==selected.epoch)fail('STALE_STORE_EPOCH');}
  function run(epoch,f){at(epoch);busy=true;try{return f();}finally{busy=false;}}
  const ctx=Object.freeze({workspaceId:w,enabledOperations:Object.freeze([...enabledOperations])});
@@ -119,19 +133,19 @@ function openController({root:base,generations:gens,workspaceId:w,boundary,enabl
   current(){available();return publicSelection(selected);},
   // Read callback is trusted synchronous core code, never a renderer API.
   read(epoch,f){return run(epoch,()=>store.transaction(w,f));},
-  execute(epoch,raw){return run(epoch,()=>createDispatcher({boundary,store,digest:hash,handlers:handlers()}).execute(raw,ctx));},
+  execute(epoch,raw){return run(epoch,()=>createDispatcher({boundary,store,digest:hash,handlers:handlers(assessment)}).execute(raw,ctx));},
   activate({operationId:op,expected,target,replacementConfirmed}){
    available();if(replacementConfirmed!==true||!id(op)||!id(target?.generation)||!digest(target?.manifestSha256))fail('RESTORE_CONFIRMATION');
-   const rows=history(j,w),prior=rows.find(r=>r.operationId===op);
+   const rows=history(j,w,assessment),prior=rows.find(r=>r.operationId===op);
    if(prior){if(!same(publicSelection(rows[prior.epoch-2]||null),expected)||!same({generation:prior.generation,manifestSha256:prior.manifestSha256},target))fail('ACTIVATION_MISMATCH');if(prior.epoch!==selected?.epoch)fail('STALE_STORE_EPOCH');return publicSelection(selected);}
    if(!same(expected,publicSelection(selected))||target.generation===selected?.generation)fail('STALE_SELECTION');
    if(rows.length>=MAX_EPOCH)fail('ACTIVATION_LIMIT');
    busy=true;try{
     const high=water(selected?.highWater||[]);let backup=null;
-    if(store){const proof=createAcademicBackup(store,path.join(active(selected),'custody'),preserved,w,op);backup=proof.manifestSha256;merge(high,databaseWater(path.join(preserved,'backup-'+op,'snapshot.sqlite'),w));}
-    const dir=path.join(base,'active-'+op);copyCandidate(gens,dir,w,target);
-    reconcile(path.join(dir,'snapshot.sqlite'),w,op,high);
-    const rec=record(w,rows.length+1,op,selected,target,backup,canonicalWater(high));
+    if(store){const proof=createBackup(store,path.join(active(selected),'custody'),preserved,w,op);backup=proof.manifestSha256;merge(high,databaseWater(path.join(preserved,'backup-'+op,'snapshot.sqlite'),w));}
+    const dir=path.join(base,'active-'+op);copyCandidate(gens,dir,w,target,assessment);
+    reconcile(path.join(dir,'snapshot.sqlite'),w,op,high,assessment);
+    const rec=record(w,rows.length+1,op,selected,target,backup,canonicalWater(high),assessment);
     const b=json(rec);if(b.length>RECORD_MAX)fail('ACTIVATION_LIMIT');
     writeNew(path.join(dir,'binding.json'),b);
     openActive(rec).close();
@@ -145,4 +159,6 @@ function openController({root:base,generations:gens,workspaceId:w,boundary,enabl
   close(){if(closed||busy)fail('ACTIVATION_UNAVAILABLE');try{if(store)store.close();}finally{store=null;closed=true;release();}}
  });
 }
-module.exports={openController};
+const openController=q=>openControllerInternal(q,false);
+const openAssessmentController=q=>openControllerInternal(q,true);
+module.exports={openController,openAssessmentController};

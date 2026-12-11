@@ -172,6 +172,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0166 | [Status pass and gated run handoff](2026-12-11-EV-0166-status-pass-and-run-handoff.md) | Owner status observed; 46/46 targeted, first product batch pending |
 | EV-0167 | [Pinned P2 regression complete](2026-12-11-EV-0167-p2-regression-complete.md) | 269/269 new; 361/361 total; immediate diagnostic hold fulfilled |
 | EV-0168 | [Assessment custody backup and staging candidate](2026-12-11-EV-0168-assessment-custody-backup-staging.md) | v9 source candidate, 12 tests pending, isolated SQLite probe passed |
+| EV-0169 | [Assessment upgrade and activation candidate](2026-12-11-EV-0169-assessment-upgrade-activation.md) | Source only; 123 affected checks pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

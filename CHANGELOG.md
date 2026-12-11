@@ -595,3 +595,7 @@ Owner-observed 37 local framework self-tests, 269/269 new product checks and zer
 ## 2026-12-11 | EV-0168 assessment custody backup and staging candidate
 
 Explicit v9 backup/validation and sealed restore staging, preserving P0/P1 profiles. Closed snapshot guard; 12 targeted cases authored, syntax parsed, isolated SQLite feasibility probe passed. Runtime integration, custody-bearing upgrade and writable activation pending; no acceptance change.
+
+## 2026-12-11 | EV-0169 assessment upgrade and activation candidate
+
+Protected v7/v8 copy upgrade and explicit v9 writable activation, pending preview invalidation, profile isolation and prior custody preservation. 16 new cases authored; 123 affected checks pending. No product acceptance change.
