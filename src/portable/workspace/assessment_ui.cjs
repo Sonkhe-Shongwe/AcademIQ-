@@ -2,7 +2,7 @@
 // P2-M01 synthetic portable presentation. All writes go through trusted commands.
 const {previewOperations}=require('../core/assessment_records.cjs');
 const {fromLocal,labelTime}=require('../core/typed_time.cjs');
-const mutations=['RegisterAssessment','RecordSubmission','ReopenAssessment','ConfirmOfficialCorrection','ConfirmWithdrawal'];
+const mutations=['RegisterAssessment','RecordSubmission','ReopenAssessment','ConfirmOfficialCorrection','ConfirmWithdrawal','SetPersonalTarget'];
 const isAssessment=op=>mutations.includes(op)||previewOperations.includes(op);
 function scope(tx,w,m,id){
  const a=tx.academic,r=a.module(m);
@@ -21,6 +21,7 @@ function command(action,c,one,checked,tx,w){
  const expected=scope(tx,w,m,id);
  if(action==='RegisterAssessment')return {payload:{moduleId:m,details:parseDetails(one)},expected};
  if(id===undefined)throw Error('INVALID_FORM');
+ if(action==='SetPersonalTarget'){if(!a.personalTarget)throw Error('INVALID_FORM');return {payload:{assessmentId:id,value:fromLocal(one('targetDate'),one('targetLocalTime'),one('targetZone'))},expected};}
  if(action==='RecordSubmission')return {payload:{assessmentId:id,state:c.state,recordedAtUtcMs:Date.now()},expected};
  if(action==='ReopenAssessment'){
   if(!checked('confirmed'))throw Error('INVALID_FORM');
@@ -48,6 +49,7 @@ function renderAssessments(a,q,ui,m,active){
  const ul=rows=>rows.length?'<ul>'+rows.map(r=>'<li>'+r+'</li>').join('')+'</ul>':'<p class="muted">No records.</p>';
  const details=(r=null)=>input('assessmentTitle','Assessment title',r?.title??'','text',true)+input('assessmentKind','Assessment type (assignment, exam, project, practical or other)',r?.kind??'','text',true)+input('weightBp','Weight in basis points (1500 = 15%; blank = unknown)',r?.weight_bp??'','number')+timeFields(r?JSON.parse(r.official_time_json):null)+input('submissionDetails','Submission details (optional)',r?.submission_details??'')+'<small>Manual entry; personal target and planned work are separate and are not editable here.</small>';
  const description=r=>'<dl><dt>Assessment type</dt><dd>'+text(r.kind)+'</dd><dt>Official due</dt><dd>'+esc(dateLabel(JSON.parse(r.official_time_json)))+'</dd><dt>Weight</dt><dd>'+esc(weight(r.weight_bp))+'</dd><dt>Submission details</dt><dd>'+text(r.submission_details)+'</dd><dt>Origin</dt><dd>'+esc(r.origin)+(r.evidence_id?' · '+esc(r.evidence_id):'')+'</dd></dl>';
+ const targetFields=t=>input('targetDate','Personal target date (blank = clear)',t?.date??t?.sourceDate??'','date')+input('targetLocalTime','Personal target local time (optional)',t?.localTime??t?.sourceLocalTime??'','time')+input('targetZone','Personal target time zone or UTC offset (optional)',t?.zoneIfKnown??t?.zoneOrOffset??'')+'<small>Personal planning only; does not change the official due date or submission status. Clear all fields to remove the target.</small>';
  const confirmation='<label><input type="checkbox" name="confirmed" value="yes" required> Confirm this action</label>';
  const rationale=input('rationale','Reason (optional)');
  const cursor=q.get('assessmentAfter')??'',list=a.assessmentsForModule(m.id,cursor,21),shown=list.slice(0,20);
@@ -56,7 +58,9 @@ function renderAssessments(a,q,ui,m,active){
  const x=a.assessmentCurrent(q.get('assessment'));
  if(x.module_id!==m.id)throw Error('NOT_FOUND');
  const c={moduleId:m.id,assessmentId:x.id},state=x.status.state,editable=active&&!x.archived&&state!=='WITHDRAWN';
- body+=section('Assessment: '+x.revision.title,description(x.revision)+'<p>Submission status: <strong>'+esc(state)+'</strong></p><p>Personal target: Not available in this milestone.</p>');
+ const target=a.personalTarget?a.personalTarget(x.id):null,value=target?JSON.parse(target.value_json):null;
+ body+=section('Assessment: '+x.revision.title,description(x.revision)+'<p>Submission status: <strong>'+esc(state)+'</strong></p><p>Personal target: '+(a.personalTarget?esc(value?dateLabel(value):'Unknown'):'Not available in this milestone.')+'</p>');
+ if(a.personalTarget&&editable)body+=section('Personal planning target',form('SetPersonalTarget',c,targetFields(value),'Save personal target'));
  if(editable){
   let actions='';
   if(state==='PENDING')actions+=form('RecordSubmission',{...c,state:'SUBMITTED'},'','Record submission');

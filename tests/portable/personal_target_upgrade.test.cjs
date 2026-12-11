@@ -6,15 +6,17 @@ const {openAcademicStore,openAssessmentStore,assessmentMigrations,openPersonalTa
 const {openCustody}=require('../../src/portable/core/file_custody.cjs');
 const {openRevisionRegistry}=require('../../src/portable/core/revision_records.cjs');
 const {createBoundary,createDispatcher}=require('../../src/portable/core/command_boundary.cjs');
-const {handlers,operations,p2Operations}=require('../../src/portable/core/academic_records.cjs');
+const {handlers,operations,p2Operations,p2TargetOperations}=require('../../src/portable/core/academic_records.cjs');
 const {createAcademicBackup,validateAcademicBackup,createPreV9Backup,validatePreV9Backup,validateAssessmentBackup,createAssessmentBackup,validatePersonalTargetBackup}=require('../../src/portable/core/private_backup.cjs');
 const {stageAssessmentUpgrade,validateAssessmentUpgrade,stagePersonalTargetUpgrade,validatePersonalTargetUpgrade}=require('../../src/portable/core/assessment_upgrade.cjs');
 const {stageAssessmentRestore,validateAssessmentGeneration,stagePersonalTargetRestore,validatePersonalTargetGeneration}=require('../../src/portable/core/restore_staging.cjs');
+const {openPersonalTargetController,openAssessmentController}=require('../../src/portable/core/academic_activation.cjs');
+const {createAssessmentPreview}=require('../../src/portable/core/assessment_records.cjs');
 const boundary=createBoundary(require('../../docs/implementation/A5_REQUEST_SCHEMAS.json')),hash=b=>createHash('sha256').update(b).digest('hex');
 const qaRoot=process.env.ACADEMIQ_QA_ROOT||path.resolve(__dirname,'../../.academiq-local/p2-portable');fs.mkdirSync(qaRoot,{recursive:true,mode:0o700});
 const dir=fs.mkdtempSync(path.join(qaRoot,'aq-p2-target-upgrade-')),file=path.join(dir,'live.sqlite'),cust=path.join(dir,'custody'),back=path.join(dir,'backups'),work=path.join(dir,'upgrades'),rest=path.join(dir,'restores'),w='workspace',ctx={workspaceId:w,enabledOperations:p2Operations};
 for(const p of [cust,back,work,rest])fs.mkdirSync(p,{mode:0o700});
-let store=openAssessmentStore(file),seq=0,passed=0;
+let store=openAssessmentStore(file),controller=null,seq=0,passed=0;
 const test=(n,f)=>{f();passed++;console.log('PASS '+n);};
 const read=f=>store.transaction(w,tx=>f(tx.academic,tx));
 const make=(operation,payload,keys=[])=>{const expectedVersions=read((a,tx)=>Object.fromEntries([...new Set([w,...keys])].map(k=>[k,tx.getVersion(k)])));return createDispatcher({boundary,store,digest:hash,handlers:handlers(true)}).execute(JSON.stringify({contractVersion:1,workspaceId:w,commandId:'cmd-'+(++seq),operation,expectedVersions,payload}),ctx).recordIds[0];};
@@ -33,6 +35,7 @@ try{
  const expectedVersions=read((a,tx)=>Object.fromEntries([w,s,m,q,p].map(k=>[k,tx.getVersion(k)])));
  registry.register({commandId:'revision-'+(++seq),sourceId:s,moduleId:m,custodyId:'A',effectiveDate:null,expectedVersions});
  const id=make('RegisterAssessment',{moduleId:m,details:{title:'Existing assessment',kind:'Assignment',weightBp:null,officialTime:{kind:'DATE_ONLY',date:'2027-02-01',original:null},submissionDetails:null,origin:'MANUAL',evidenceId:null}},[q,p,m]);
+ const all=[q,p,m,id],pendingReview=createAssessmentPreview({boundary,store}).execute(JSON.stringify({contractVersion:1,workspaceId:w,commandId:'preview-'+(++seq),operation:'PreviewWithdrawal',expectedVersions:read((a,t)=>Object.fromEntries([w,...all].map(k=>[k,t.getVersion(k)]))),payload:{assessmentId:id,rationale:'Synthetic withdrawal'}}),ctx);
  const old=createAssessmentBackup(store,cust,back,w,'V9'),oldRows=rows(path.join(bundle('V9'),'snapshot.sqlite'));store.close();store=null;
  const request=req('V10',9,old);let upgraded;
  test('exact v9 prefix and explicit v10 profile',()=>{assert.equal(assessmentMigrations.length,9);assert.equal(personalTargetMigrations.length,10);assert.deepEqual(personalTargetMigrations.slice(0,9),assessmentMigrations);});
@@ -41,5 +44,19 @@ try{
  test('cross-profile backup rejection and explicit sealed restore',()=>{assert.throws(()=>validateAssessmentBackup(target('V10'),w),/BACKUP_SCHEMA/);assert.throws(()=>validatePersonalTargetBackup(bundle('V9'),w),/BACKUP_SCHEMA/);const g=stagePersonalTargetRestore(target('V10'),rest,w,'V10');assert.deepEqual(validatePersonalTargetGeneration(rest,w,'V10'),g);assert.throws(()=>validateAssessmentGeneration(rest,w,'V10'),/BACKUP_SCHEMA/);});
  test('wrong prior digest and duplicate identity refused',()=>{assert.throws(()=>stagePersonalTargetUpgrade({...req('Wrong',9,old),priorDigest:'0'.repeat(64)}),/ASSESSMENT_UPGRADE_PRIOR/);assert.throws(()=>stagePersonalTargetUpgrade(request),/EEXIST/);assert.deepEqual(validatePersonalTargetUpgrade(request),upgraded);});
  test('interruption before completion leaves prior intact and no admitted result',()=>{const q=req('Interrupted',9,old);const code="const fs=require('node:fs'),open=fs.openSync;fs.openSync=function(p,...a){if(String(p).endsWith('/upgrade-Interrupted/complete.json'))process.exit(17);return open.call(this,p,...a)};require(process.argv[1]).stagePersonalTargetUpgrade(JSON.parse(process.argv[2]))";const r=spawnSync(process.execPath,['-e',code,require.resolve('../../src/portable/core/assessment_upgrade.cjs'),JSON.stringify(q)],{timeout:20000,encoding:'utf8'});if(r.error)throw r.error;assert.equal(r.status,17,r.stderr);assert.throws(()=>validatePersonalTargetUpgrade(q),/BACKUP_INVENTORY/);assert.throws(()=>stagePersonalTargetUpgrade(q),/EEXIST/);assert.deepEqual(validateAssessmentBackup(bundle('V9'),w),old);assert.deepEqual(rows(file),oldRows);});
+ const live=path.join(dir,'live');fs.mkdirSync(live,{mode:0o700});
+ const config={root:live,generations:rest,workspaceId:w,boundary,enabledOperations:p2TargetOperations};
+ const first=validatePersonalTargetGeneration(rest,w,'V10');
+ const activate=(op,expected,target)=>controller.activate({operationId:op,expected,target,replacementConfirmed:true});
+ let selection,receipt,c;
+ const day={kind:'DATE_ONLY',date:'2027-01-30',original:null},unknown={kind:'UNKNOWN',original:null};
+ const command=(value)=>({contractVersion:1,workspaceId:w,commandId:'target-'+(++seq),operation:'SetPersonalTarget',payload:{assessmentId:id,value},expectedVersions:controller.read(1,t=>Object.fromEntries([w,...all].map(k=>[k,t.getVersion(k)])))});
+ const execute=cmd=>controller.execute(1,JSON.stringify(cmd));
+ test('v9 operation set and handlers remain isolated',()=>{assert.ok(!p2Operations.includes('SetPersonalTarget'));assert.equal(handlers(true).SetPersonalTarget,undefined);assert.ok(p2TargetOperations.includes('SetPersonalTarget'));assert.ok(handlers(true,true).SetPersonalTarget);});
+ test('v10 activation invalidates pending review and binds profile',()=>{controller=openPersonalTargetController(config);selection=activate('First',null,first);assert.equal(selection.epoch,1);assert.equal(controller.read(1,t=>t.academic.assessmentReview(pendingReview.previewId)).state,'STALE');assert.equal(controller.read(1,t=>t.academic.personalTarget(id)),null);controller.close();controller=null;assert.throws(()=>openAssessmentController(config),/ACTIVATION_PROFILE/);controller=openPersonalTargetController(config);});
+ test('target mutation and atomic receipt leave official revision and status unchanged',()=>{const before=controller.read(1,t=>t.academic.assessmentCurrent(id));c=command(day);receipt=execute(c);assert.deepEqual(execute(c),receipt);const after=controller.read(1,t=>({a:t.academic.assessmentCurrent(id),target:t.academic.personalTarget(id),receipt:t.readReceipt(c.commandId)}));assert.equal(after.target.version,1);assert.deepEqual(JSON.parse(after.target.value_json),day);assert.deepEqual(after.a.revision,before.revision);assert.deepEqual(after.a.status,before.status);assert.deepEqual(after.receipt.result,receipt);assert.equal(after.a.version,before.version+1);});
+ test('stale edit and invalid date refuse atomically; clear increments target version',()=>{const stale=command(unknown);assert.throws(()=>execute(command({kind:'DATE_ONLY',date:'2027-02-29',original:null})),{code:'INVALID_INPUT'});execute(command(unknown));assert.throws(()=>execute(stale),{code:'STALE_VERSION'});const t=controller.read(1,x=>x.academic.personalTarget(id));assert.equal(t.version,2);assert.deepEqual(JSON.parse(t.value_json),unknown);});
+ test('restart preserves cleared target, history and prior receipt',()=>{controller.close();controller=openPersonalTargetController(config);assert.equal(controller.read(1,t=>t.academic.personalTarget(id)).version,2);assert.deepEqual(execute(c),receipt);const current=rows(path.join(live,'active-First','snapshot.sqlite'));const events=current.domain_event.filter(e=>e.event_kind==='SetPersonalTarget').map(e=>JSON.parse(e.payload_json));assert.equal(events.length,2);assert.equal(events[0].before,null);assert.equal(events[1].before.version,1);assert.equal(events[1].after.version,2);assert.deepEqual(rows(path.join(target('V10'),'snapshot.sqlite')).personal_target,[]);});
+ test('replacement preserves live target in v10 backup and fences old epoch',()=>{const next=stagePersonalTargetRestore(target('V10'),rest,w,'Second');const second=activate('Second',selection,next);assert.equal(second.epoch,2);assert.throws(()=>controller.read(1,()=>null),/STALE_STORE_EPOCH/);const saved=path.join(live,'preserved','backup-Second');assert.equal(validatePersonalTargetBackup(saved,w).schemaVersion,10);assert.equal(rows(path.join(saved,'snapshot.sqlite')).personal_target[0].version,2);assert.equal(controller.read(2,t=>t.academic.personalTarget(id)),null);assert.deepEqual(validateAssessmentBackup(bundle('V9'),w),old);});
  console.log('P2_PERSONAL_TARGET_UPGRADE_PASSED '+passed);
-}finally{if(store)store.close();}
+}finally{if(controller)controller.close();if(store)store.close();}
