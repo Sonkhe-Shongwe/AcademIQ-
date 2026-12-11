@@ -201,6 +201,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0195 | [Browser bootstrap parser correction](2026-12-11-EV-0195-browser-bootstrap-parser-correction.md) | b194 bootstrap STOP; regex reproduced and corrected; b195 64 pending |
 | EV-0196 | [Browser staging custody stop](2026-12-11-EV-0196-browser-staging-custody-stop.md) | b195 staging timeout; route suspended; read-only custody diagnosis |
 | EV-0197 | [WSL staging cause reconciliation](2026-12-12-EV-0197-wsl-staging-cause-reconciliation.md) | Pinned test present, timeout isolated to WSL mapping; readiness only |
+| EV-0198 | [Browser readiness reconciled](2026-12-12-EV-0198-browser-readiness-reconciled.md) | Readiness observed 11.375s; bounded b198 browser-only pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

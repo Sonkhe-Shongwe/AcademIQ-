@@ -1910,6 +1910,16 @@
       "path": "docs/evidence/2026-12-12-EV-0197-wsl-staging-cause-reconciliation.md",
       "purpose": "EV-0197 owner-observed staging cause and process inspection reconciliation",
       "status": "verified"
+    },
+    {
+      "path": "tools/diagnostics/p2_m03_browser_ready.py",
+      "purpose": "EV-0198 simplified browser-only staging continuation, unexecuted",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0198-browser-readiness-reconciled.md",
+      "purpose": "EV-0198 readiness evidence and bounded continuation",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1918,9 +1928,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0197 owner-observed pinned staged test and host receipt match, zero scoped Windows candidates, distro not listed running; b195 timeout isolated to wslpath; underlying cause and private inventory pending. Readiness-only probe admitted; browser parked. 345/345 retained, 64 outstanding; no earned credit.",
+    "evidenceSummary": "EV-0198 owner-observed WSL readiness succeeded 11.375s, mapping true, b195 WSL absent, prior receipt presence and scoped zero processes. Simplified staging parser four isolated cases; full runner unexecuted. m191 345/345 retained, 64 browser pending; no earned credit.",
     "unexecutedChecks": [
-      "EV-0197 one bounded WSL readiness observation; browser execution parked, 64 outstanding. M03 and dependent M04/FX-08/P2-C02 held; M05 FX-09/C03 open.",
+      "EV-0198 b198 one browser-only attempt 64 checks, m191 retained; M03 closure, dependent M04 reopen/dependencies/history and FX-08/P2-C02, M05 FX-09/C03 open.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 26 original delivery checks; P0 3/3, P1 3/3 and P2-C01 passed at bounded scope.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -2014,8 +2024,8 @@
     {
       "id": "AQ-P2-M03-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0197 b195 timeout isolated to WSL mapping invocation; no matching Windows processes observed, distro not listed running. WSL readiness and private inventory unresolved. 345/345 retained; 64 pending.",
-      "mitigation": "One bounded readiness-only probe, no tests or retry; review before new browser authority."
+      "summary": "EV-0198 WSL readiness observed, b195 WSL attempt absent, no scoped residual processes at inspection. Browser journey remains unexecuted after locator correction; 345/345 retained, 64 pending.",
+      "mitigation": "One bounded b198 browser-only continuation, preserve prior evidence, park on any stop."
     }
   ],
   "blockers": [
@@ -2033,7 +2043,7 @@
     },
     {
       "id": "AQ-P2-M03-BROWSER-CUSTODY",
-      "summary": "EV-0197 b195 timeout isolated to WSL mapping; no matching Windows processes at inspection and distro not listed running. Browser route parked, WSL readiness/private inventory unresolved.",
+      "summary": "EV-0198 interrupted b195 custody reconciled within observed scope; WSL readiness observed. Browser evidence still outstanding; one bounded b198 continuation pending, M03 closure and dependent M04 held.",
       "severity": "high",
       "blockingTarget": "P2-M03 browser verification and closure; dependent M04 and FX-08/C02"
     }
@@ -2061,7 +2071,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "08f2ddefeaff379153278cf99e71add1923878ec",
+      "remoteHeadSha": "1927fe39b1eab691c92ff85320b63c8cc7ca3260",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -2070,7 +2080,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0197 owner-observed host receipt MATCH, staged test PIN_MATCH, Windows scoped/Git/WSL/unreadable counts zero, Ubuntu-24.04 NOT_LISTED_RUNNING. Exact b195 source isolates timed-out invocation to wslpath after Git staging; underlying startup/mapping/budget cause unproven, no matching residual processes at observation only, private Linux inventory not inspected. Browser route parked, all test commands consumed. Admit only one separate WSL readiness observation per docs/implementation/P2_M03_VERIFICATION_HANDOFF.md: existing distro start with 30s host bound, nonroot private 0700 root, 5s inner wslpath, mapped repository/b195 host receipt presence, m191/b191 private receipt presence, b195 WSL attempt existence and scoped process counts. No tests or new staging/writes. Syntax checked snippets only; actual readiness pending. If timeout or unknown stop, no retry. Review before any new browser execution authority. m191 345/345 retained, 64 browser outstanding; M03/M04 held, P2 2/5, 1/3 formal, 7/33 overall. No installations, CI, live data, native expansion, paid service, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0198 EV-0197 readiness owner-observed OBSERVED exit 0 elapsed 11375ms, mapping true, b195 WSL absent, m191/b191 receipts present, scoped candidates/unreadable zero. Staging custody reconciled within observed scope, startup latency plausible not measured separately. One new b198 browser-only attempt under existing ADR-024 after review: tools/diagnostics/p2_m03_browser_ready.py blob 2033525febdb26253cfbe51ba3b4387c915db500, exact containing commit, docs/implementation/P2_M03_VERIFICATION_HANDOFF.md. 53 unchanged pins, one Git tree query, reuse b195 pinned corrected test, separate 30s WSL_MAPPING, original receipt gates and b195 absence check. m191 345/345 retained, no core replay; b191/b194/b195 consumed. 64 checks 4 suites, no automatic retry; park on any stop. P2 2/5 verified, 1/3 formal, 7/33 overall; M03 closure and dependent M04/FX-08/C02 held. No installations, CI, live data, native expansion, paid service, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2835,6 +2845,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0197-wsl-staging-cause-reconciliation.md",
       "role": "EV-0197 WSL mapping timeout isolated; separate readiness only"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0198-browser-readiness-reconciled.md",
+      "role": "EV-0198 readiness reconciliation, browser-only continuation, no acceptance credit"
     }
   ],
   "existingGovernance": {
@@ -2867,6 +2881,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "246230362f1ec56f0153917bb5a7aab3a2f8c809a76346f0c706cdac94e5580c"
+    "canonicalSha256": "e327ac04a61f6e33e92cf428c7e9e756fcd651274fcd9cf025d165ae1d2fd54e"
   }
 }
