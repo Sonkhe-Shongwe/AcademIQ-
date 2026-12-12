@@ -639,3 +639,7 @@ Typed deadline validation, DST unresolved states and reviewed local-time/zone en
 ## 2026-12-11 | EV-0179 repository documentation audit
 
 Consolidate active documentation, retire consumed command bodies to exact historical references, reconcile scorecard/risk/policy with EV-0178, verify structural references and unchanged acceptance. No product changes or physical deletion.
+
+## 2026-12-12 | EV-0271 P4 typed reminder trigger resolver
+
+Pure non-session trigger resolver, 20/20 actual isolated Node at exact blobs. No public command admission, migration change, native dispatch or earned milestone credit. Trusted target projection, transactional lifecycle and full-store verification pending.

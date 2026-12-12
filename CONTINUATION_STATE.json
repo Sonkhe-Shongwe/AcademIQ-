@@ -79,7 +79,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. P4-M01 active; EV-0267 13/13 actual isolated outbox, EV-0269 v15 storage candidate 14 isolated lineage checks, EV-0270 target union 9/9 actual isolated SQLite; full-store pending, 0/5 milestones, 0/3 formal. TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. P4-M01 active; EV-0267 13/13 actual isolated outbox, EV-0269 v15 storage candidate 14 isolated lineage checks, EV-0270 target union 9/9 actual isolated SQLite; EV-0271 typed trigger resolver 20/20 isolated Node; full-store and command integration pending, 0/5 milestones, 0/3 formal. TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -489,6 +489,16 @@
       "path": "tests/portable/reminder_targets.test.cjs",
       "purpose": "EV-0270 actual SQLite target-union/combined migration projection, 9/9",
       "status": "tested"
+    },
+    {
+      "path": "src/portable/core/reminder_trigger.cjs",
+      "purpose": "EV-0271 pure internal non-session typed trigger resolver; 20 actual isolated Node cases; scoped projection and command integration pending",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_trigger.test.cjs",
+      "purpose": "EV-0271 actual isolated resolver suite, 20/20 at exact blobs",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -497,7 +507,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0270 P4-M01 target-union/outbox combined v15 candidate 9/9 actual isolated SQLite, exact three tested pins; full-store runtime unexecuted. EV-0269 14/14 isolated lineage doubles, 11 full-store cases authored; EV-0267 13/13 actual isolated retained. P3 bounded accepted; 12/33 checks, 4/11 packages; P4 0/5, 0/3; full TG/AC/F open.",
+    "evidenceSummary": "EV-0271 pure typed resolver 20/20 actual isolated Node, two exact blobs; trusted projection, commands and full-store runtime pending. EV-0270 9/9 actual isolated SQLite, EV-0269 14/14 lineage doubles and 11 authored full-store cases, EV-0267 13/13 retained at exact pins. P3 bounded accepted; 12/33 checks, 4/11 packages; P4 0/5, 0/3; full TG/AC/F open.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -615,8 +625,8 @@
     {
       "id": "AQ-P4-M01-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0267 13/13 actual isolated SQLite; EV-0269 v15 storage/sealed recovery candidate, 14 isolated lineage; EV-0270 target union 9/9 actual isolated SQLite. Full-store, new commands, lifecycle/epoch and native delivery unverified. Session FK RESTRICT vs generated deletion reproduced.",
-      "mitigation": "Complete typed trigger and non-session command/lifecycle; preserve session history and P3 feasibility before session admission, resolve trusted epoch fence, batch actual full-store and affected checks. M02 cancellation fence before adapter; native held."
+      "summary": "EV-0267 13/13 actual isolated SQLite; EV-0269 v15 storage/sealed recovery candidate, 14 isolated lineage; EV-0270 target union 9/9 actual isolated SQLite; EV-0271 typed trigger resolver 20/20 actual isolated Node. Trusted projection, full-store, new commands, lifecycle/epoch and native delivery unverified. Session FK RESTRICT vs generated deletion reproduced.",
+      "mitigation": "Build scoped validated target projection and non-session command/lifecycle; preserve session history and P3 feasibility before session admission, resolve trusted epoch fence, batch actual full-store and affected checks. M02 cancellation fence before adapter; native held."
     }
   ],
   "blockers": [
@@ -656,7 +666,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "1b77102d8fae50a5663073d366562319247e6dbf",
+      "remoteHeadSha": "4907d34007788d8c8f77b5836e1acbd20b12a74e",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -665,7 +675,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0270 P4-M01 widened unactivated v15 target-union storage, 9/9 actual isolated SQLite, exact tested target/test/outbox pins; original v1–14 unchanged, v15 candidate digest changed. All four target shapes represented, no new command admission. Next trusted typed trigger resolver and non-session ConfigureReminder/CancelReminder/AcknowledgeReminder command/lifecycle path; resolve reproduced session FK RESTRICT vs generated deletion and epoch high-water per docs/implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md, obtain applicable disposition if contract change required. Keep session command and active restore held until safe. Full-store tests authored/unexecuted, batch affected checks after coherent integration. M02 cancellation uncertainty fence before adapter, native FX-14 held. P4 0/5, 0/3; 12/33 overall, 4/11 closed. No owner-local action pending; no P3 replay. R0 ADR-024; no installs, native expansion, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0271 P4-M01 pure non-session typed trigger resolver 20/20 actual isolated Node at exact source/test blobs; v15 target-union/outbox candidate retained, migration prefix unchanged, no command admission. Next build trusted scoped projection from exact stored validated official/task time and lifecycle, then non-session ConfigureReminder/CancelReminder/AcknowledgeReminder transactional command/lifecycle path. Resolve session FK RESTRICT vs generated deletion and epoch high-water per docs/implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md, obtain applicable disposition if contract change required. Keep session command and active restore held until safe. Eleven full-store cases authored/unexecuted; batch affected checks after coherent integration. M02 cancellation uncertainty fence before adapter, native FX-14 held. P4 0/5, 0/3; 12/33 overall, 4/11 closed. No owner-local action pending; no P3 replay. R0 ADR-024; no installs, native expansion, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -738,6 +748,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0270-p4-reminder-target-union.md",
       "role": "EV-0270 target-union storage candidate, actual SQLite 9/9 and reproduced session FK lifecycle conflict"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0271-p4-reminder-trigger-resolver.md",
+      "role": "EV-0271 20/20 actual isolated Node typed trigger resolver; trusted projection and command integration pending"
     }
   ],
   "existingGovernance": {
@@ -770,6 +784,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "c83ab123ea6d8c120eb14975b32bef1ef8969881eb3e9db3a5bd9bca031682ad"
+    "canonicalSha256": "e24452261685a6a6ca1e83b362f85ad61c39cf0a3395cfa582c914029d5d700e"
   }
 }

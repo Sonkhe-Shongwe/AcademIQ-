@@ -274,6 +274,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0268 | [Documentation health maintenance](2026-12-12-EV-0268-documentation-health-maintenance.md) | Current routing/acceptance synchronized; exact state archived; no product credit |
 | EV-0269 | [P4 v15 storage profile](2026-12-12-EV-0269-p4-v15-storage-profile.md) | Explicit v15 sealed profile candidate, 14 isolated lineage, 11 runtime checks authored |
 | EV-0270 | [P4 reminder target union](2026-12-12-EV-0270-p4-reminder-target-union.md) | 9/9 actual isolated SQLite; all four storage shapes; session lifecycle conflict reproduced |
+| EV-0271 | [P4 typed reminder trigger resolver](2026-12-12-EV-0271-p4-reminder-trigger-resolver.md) | 20/20 actual isolated Node; trusted projection and command integration pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
