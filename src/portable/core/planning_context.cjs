@@ -54,6 +54,9 @@ function cutoff(task,assessment){
  // semantics are confirmed; unknown official dates are retained as facts.
  return {taskId:task.id,latestEndUtcMs:exact.length?Math.min(...exact.map(x=>x.utcMs)):null,exact,issues};
 }
+const trustedContexts=new WeakSet();
+function sealContext(value){const out=freeze(value);trustedContexts.add(out);return out;}
+function isTrustedContext(value){return trustedContexts.has(value);}
 function buildContext(snapshot,request,{digest,shouldCancel=()=>false}={}){
  if(!snapshot||!id(snapshot.workspaceId)||!version(snapshot.workspaceVersion)||typeof digest!=='function'||typeof shouldCancel!=='function')fail('INVALID_INPUT');
  if(!request||!['INITIAL','MISSED','CHANGED_AVAILABILITY','CHANGED_ESTIMATE','ACADEMIC_CHANGE'].includes(request.reason))fail('INVALID_INPUT');
@@ -93,11 +96,16 @@ function buildContext(snapshot,request,{digest,shouldCancel=()=>false}={}){
   const due=new Map();for(const a of input.snapshot.deadlines){tick();if(!id(a.assessmentId)||due.has(a.assessmentId))fail('CONFLICT');due.set(a.assessmentId,a);}
   const cutoffs=[];for(const t of input.snapshot.tasks){tick();if(t.eligible)cutoffs.push(cutoff(t,due.get(t.assessmentId)));}
   const availability=union(available),commitments=union(blocked),free=subtract(availability,commitments);
-  check();return freeze({status:unresolved.length?'UNKNOWN':'READY',reason:unresolved.length?'UNRESOLVED_RECURRENCE':null,inputDigest,input,availability,commitments,free,unresolved,cutoffs,metrics});
+  check();return sealContext({status:unresolved.length?'UNKNOWN':'READY',reason:unresolved.length?'UNRESOLVED_RECURRENCE':null,inputDigest,input,availability,commitments,free,unresolved,cutoffs,metrics});
  }catch(e){
   if(!['RESOURCE_LIMIT','CANCELLED'].includes(e.code))throw e;
   // No partially expanded calendar can be mistaken for complete capacity.
-  return freeze({status:'UNKNOWN',reason:e.code,inputDigest,input,availability:[],commitments:[],free:[],unresolved:[],cutoffs:[],metrics});
+  return sealContext({status:'UNKNOWN',reason:e.code,inputDigest,input,availability:[],commitments:[],free:[],unresolved:[],cutoffs:[],metrics});
  }
 }
-module.exports={buildContext,canonical,union,subtract};
+// Core production adapter; test-only callers may inject a digest explicitly.
+function buildCoreContext(snapshot,request,options={}){
+ const {createHash}=require('node:crypto');
+ return buildContext(snapshot,request,{shouldCancel:options.shouldCancel,digest:s=>createHash('sha256').update(s,'utf8').digest('hex')});
+}
+module.exports={buildContext,buildCoreContext,isTrustedContext,canonical,union,subtract};

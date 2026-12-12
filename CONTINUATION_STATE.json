@@ -451,6 +451,16 @@
       "path": "tests/portable/planning_context.test.cjs",
       "purpose": "EV-0234 15 isolated context checks",
       "status": "tested"
+    },
+    {
+      "path": "src/portable/core/planning_validator.cjs",
+      "purpose": "EV-0235 independent candidate hard-constraint validator",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/planning_validator.test.cjs",
+      "purpose": "EV-0235 26 isolated validator cases",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -459,7 +469,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0234 15/15 new isolated context checks and 21/21 affected input checks rerun; 43 other isolated retained, 79 distinct. 18 actual SQLite cases authored unexecuted. P3 0/5, 0/3; 9/33 overall, 3/11 closed.",
+    "evidenceSummary": "EV-0235 26/26 new isolated validator and 15/15 context rerun; 64 earlier retained, 105 distinct. 18 SQLite cases authored unexecuted. P3 0/5, 0/3; 9/33 overall, 3/11 closed.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 24 original delivery checks; P0/P1/P2 3/3 each accepted at bounded scope.",
@@ -603,7 +613,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "10bc0b164c05f8f64f29dddd6c73c1a73637db8c",
+      "remoteHeadSha": "4f70aaa11bcd0c8feb743193ed3b52844da1e62a",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -612,7 +622,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0234 bounded canonical scheduling context candidate; finite horizon/digest port/capacity/cutoff uncertainty/aggregate budget. Next P3-M02 independent FX-10 validator with exact candidate DTO, immutable protected baseline, dependency and deadline checks, truthful partial/UNKNOWN; resolve cutoff/overnight and production digest contract within adopted scope, then consolidated actual SQLite/affected regressions before M03. P3 0/5 implemented/verified, 0/3 formal, 9/33 overall, 3/11 closed. ADR-024 TG04; no owner-local action pending yet. R0; no native replay/expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0235 independent FX-10 validator candidate, 26 isolated checks. Next harden aggregate validator complexity, exact UTF-8 and cutoff/overnight semantics; consolidate actual SQLite/Node SHA-256/affected regression verification before M01/M02 acceptance and M03 allocation. P3 0/5 implemented/verified, 0/3 formal, 9/33 overall, 3/11 closed. ADR-024 TG04, no owner-local action issued yet. R0; no native replay/expansion, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -713,6 +723,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0234-p3-bounded-context.md",
       "role": "EV-0234 bounded canonical scheduling context and recurrence resource controls"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0235-p3-independent-validator.md",
+      "role": "EV-0235 independent FX-10 candidate validator, isolated tests and remaining integration risks"
     }
   ],
   "existingGovernance": {
@@ -745,6 +759,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "53c203460970c0e8b2a5e0080ac32399fe717c26834d04e56e55e10ba3d3f5ef"
+    "canonicalSha256": "1dcb695721f5eb97813fd41f85c5121e19c76d7586fedbfbe1673d5cc48a019e"
   }
 }
