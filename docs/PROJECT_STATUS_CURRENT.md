@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-12: EV-0227 P3-M01 planning inputs candidate; no new earned acceptance.
+Updated 2026-12-12: EV-0228 P3-M01 planning storage/deadline candidate; no new earned acceptance.
 
 ## Product development dashboard (primary)
 
@@ -11,7 +11,7 @@ P0/P1/P2 accepted at bounded scope. P3-M01 started; see [fixed milestones](DEVEL
 | P0 | Desktop foundation and database | 9/9 (100%) | 9/9 (100%) | 3/3 | Accepted; bounded elevated synthetic delivery |
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P2 | Tasks, assessments and overview | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
-| P3 | Calendar and replanning | 0/5 (0%) | 0/5 (0%) | 0/3 | M01 partial input candidate |
+| P3 | Calendar and replanning | 0/5 (0%) | 0/5 (0%) | 0/3 | M01 partial input/storage candidate |
 | P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P6 | Academic updates and revisions | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
@@ -24,7 +24,7 @@ Packages formally closed: 3/11 (27.3%). Original delivery checks earned: 9/33 (2
 
 ## Active P3 milestone evidence
 
-P3-M01: [EV-0227](evidence/2026-12-12-EV-0227-p3-planning-inputs.md) pure availability/commitment recurrence and workload projection, 21/21 isolated V8 checks; durable input transactions, recovery, official/personal deadline acquisition and integration outstanding. No formal credit.
+P3-M01: [EV-0227](evidence/2026-12-12-EV-0227-p3-planning-inputs.md) pure availability/commitment recurrence and workload projection, 21/21 isolated V8 checks; [EV-0228](evidence/2026-12-12-EV-0228-p3-planning-storage-candidate.md) inactive SQL/transaction port and typed official/personal deadline codec, 16/16 isolated checks. Explicit v13 storage/recovery, protected-work inputs, dispatcher and durable read integration outstanding. No formal credit.
 
 ## Completed P2 milestone evidence
 
@@ -86,7 +86,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: P3-M01 additive portable storage/recovery and trusted planning input transactions/read projection; then FX-10 independent validator. No owner-local command pending; P2 closed, native grants consumed.
+Next: P3-M01 explicit v13 portable store and sealed recovery, dispatcher/ID namespace and protected-work integration, actual SQLite tests; then FX-10 independent validator. No owner-local command pending; P2 closed, native grants consumed.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

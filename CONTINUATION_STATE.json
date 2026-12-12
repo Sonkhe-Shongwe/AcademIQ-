@@ -401,6 +401,16 @@
       "path": "tests/portable/planning_inputs.test.cjs",
       "purpose": "P3-M01 exact isolated policy checks",
       "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/planning_storage.cjs",
+      "purpose": "EV-0228 inactive additive planning input SQL, scoped transaction port and deadline projection candidate",
+      "status": "implemented"
+    },
+    {
+      "path": "tests/portable/planning_storage.test.cjs",
+      "purpose": "EV-0228 exact isolated planning codec/deadline checks",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -409,7 +419,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0223 P2 bounded closure retained; EV-0227 P3-M01 pure input candidate, 21/21 isolated V8 tests. No durable integration or formal credit. P3 0/5, 0/3; 9/33 overall, 3/11 closed.",
+    "evidenceSummary": "EV-0223 P2 bounded closure; EV-0227 21/21 isolated input checks retained; EV-0228 16/16 isolated planning storage codec/deadline checks, inactive SQL/port candidate. No durable integration or new formal credit. P3 0/5, 0/3; 9/33 overall, 3/11 closed.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 24 original delivery checks; P0/P1/P2 3/3 each accepted at bounded scope.",
@@ -553,7 +563,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "002b0784e30e48576229378f8a76f157b2eb3734",
+      "remoteHeadSha": "36c333859de732e9fef17f8c3c7def1d415373d3",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -562,7 +572,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0227 P3-M01 partial pure availability/commitment and workload inputs, 21/21 isolated V8 checks. Next explicit additive portable storage/recovery profile, scoped trusted SetAvailability/SetCommitment transactions and planning read projection including authoritative official/personal typed deadlines; preserve v7–v12 profiles and locks/receipt rules. Then independent FX-10 validator. P3 0/5 implemented/verified, 0/3 formal, 9/33 overall, 3/11 closed. ADR-024 bounded portable, applicable TG04. No owner-local action pending. R0; no native replay/expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0228 P3-M01 partial inactive availability/commitment SQL and scoped transaction/read candidate, 16/16 isolated codec/deadline checks; EV-0227 21 retained. Next explicit v13 store/backup/restore/staged upgrade profile, ID namespace and dispatcher integration, durable protected-work inputs and actual SQLite tests; then independent FX-10 validator. P3 0/5 implemented/verified, 0/3 formal, 9/33 overall, 3/11 closed. ADR-024 bounded portable, applicable TG04. No owner-local action pending. R0; no native replay/expansion, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -635,6 +645,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0227-p3-planning-inputs.md",
       "role": "EV-0227 P3-M01 isolated planning input candidate"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0228-p3-planning-storage-candidate.md",
+      "role": "EV-0228 inactive planning persistence and typed deadline candidate; 16/16 isolated checks"
     }
   ],
   "existingGovernance": {
@@ -667,6 +681,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "557207fff1ed061787f7c68663d84e618ca6828125cbb2f555665657a3ce1f4a"
+    "canonicalSha256": "8d7d477ce5cd9a807ab39a286e94da8a5ffa6207849b63d73264131ba8bac4ec"
   }
 }

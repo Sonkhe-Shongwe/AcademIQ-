@@ -1,0 +1,28 @@
+"use strict";
+const assert=require('node:assert/strict');
+const p=require('../../src/portable/core/planning_storage.cjs');
+const w='W',r={kind:'WEEKLY',zone:'UTC',weekdays:[1],startLocal:'09:00',endLocal:'11:00',fromDate:'2027-02-01',untilDate:null,excludedDates:['2027-02-08'],dstPolicy:'REQUIRE_RESOLUTION'};
+const rule={ruleId:'R',recurrence:r,active:true};
+const stored={id:'R',workspace_id:w,version:2,zone:'UTC',active:1,recurrence_json:p.encode(rule).recurrenceJson,exceptions_json:p.encode(rule).exceptionsJson};
+const date={kind:'DATE_ONLY',date:'2027-02-10',original:null},unknown={kind:'UNKNOWN',original:null};
+const a={id:'A',workspace_id:w,module_id:'M',version:3,archived:0,revision:{workspace_id:w,assessment_id:'A',module_id:'M',revision_no:2,official_time_json:JSON.stringify(date)},status:{workspace_id:w,assessment_id:'A',state:'PENDING'},personalTarget:null};
+const target={workspace_id:w,assessment_id:'A',version:1,value_json:JSON.stringify(unknown)};
+const err=(fn,code='CONFLICT')=>assert.throws(fn,e=>e.code===code);
+let n=0;function check(name,fn){fn();n++;console.log('PASS '+name);}
+check('weekly exception roundtrip',()=>assert.deepEqual(p.decodeRow(w,'availability',stored),{...rule,version:2}));
+check('once cannot silently carry exceptions',()=>err(()=>p.decodeRow(w,'availability',{...stored,recurrence_json:JSON.stringify({kind:'ONCE',interval:{startUtcMs:1,endUtcMs:2,zone:'UTC'}})})));
+check('stored zone mismatch rejected',()=>err(()=>p.decodeRow(w,'availability',{...stored,zone:'Africa/Johannesburg'})));
+check('cross workspace rule rejected',()=>err(()=>p.decodeRow(w,'availability',{...stored,workspace_id:'X'})));
+check('duplicate exception representation rejected',()=>err(()=>p.decodeRow(w,'availability',{...stored,recurrence_json:JSON.stringify(r)})));
+check('commitment label and inactive retained',()=>assert.deepEqual(p.decodeRow(w,'commitment',{...stored,label:'Class',active:0}),{commitmentId:'R',recurrence:r,label:'Class',active:false,version:2}));
+check('official date only and absent personal target distinct',()=>assert.deepEqual(p.deadlineProjection(w,[a]),[{assessmentId:'A',moduleId:'M',assessmentVersion:3,officialRevision:2,official:date,personalTarget:null,personalTargetVersion:null}]));
+check('explicit unknown personal target does not change official',()=>{const d=p.deadlineProjection(w,[{...a,personalTarget:target}])[0];assert.deepEqual(d.official,date);assert.deepEqual(d.personalTarget,unknown);assert.equal(d.personalTargetVersion,1);});
+check('submitted and withdrawn assessments excluded',()=>{for(const state of ['SUBMITTED','WITHDRAWN'])assert.equal(p.deadlineProjection(w,[{...a,status:{...a.status,state}}]).length,0);});
+check('archived assessment excluded',()=>assert.equal(p.deadlineProjection(w,[{...a,archived:1}]).length,0));
+check('cross workspace and stale foreign IDs refused',()=>{err(()=>p.deadlineProjection(w,[{...a,workspace_id:'X'}]));err(()=>p.deadlineProjection(w,[{...a,revision:{...a.revision,assessment_id:'B'}}]));err(()=>p.deadlineProjection(w,[{...a,personalTarget:{...target,assessment_id:'B'}}]));});
+check('duplicate assessment identity rejected',()=>err(()=>p.deadlineProjection(w,[a,a])));
+check('invalid stored time refused',()=>err(()=>p.deadlineProjection(w,[{...a,revision:{...a.revision,official_time_json:'{"kind":"DATE_ONLY","date":"2027-02-30","original":null}'}}]),'INVALID_INPUT'));
+check('missing personal projection not silently absent',()=>err(()=>p.deadlineProjection(w,[{...a,personalTarget:undefined}])));
+check('projection leaves input unchanged',()=>{const input=[{...a,personalTarget:target}],before=JSON.stringify(input);p.deadlineProjection(w,input);assert.equal(JSON.stringify(input),before);});
+check('bounded projection refuses truncation',()=>err(()=>p.deadlineProjection(w,Array(1001).fill(a)),'RESOURCE_LIMIT'));
+console.log('P3_STORAGE_POLICY_CHECKS_PASSED '+n);
