@@ -289,6 +289,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0283 | [P4 session retirement](2026-12-12-EV-0283-p4-session-retirement.md) | Isolated v16 actual store 7/7 and 177/177 affected regressions; public session command, remaining lifecycle, custody and epoch pending |
 | EV-0284 | [P4 session direct lifecycle](2026-12-12-EV-0284-p4-session-direct-lifecycle.md) | 12/12 actual v16 store, 151/151 regressions; linked lifecycle, admission, custody and epoch pending |
 | EV-0285 | [P4 linked session reminders](2026-12-12-EV-0285-p4-linked-session-reminders.md) | 8/8 actual v16 store, 191/191 affected regressions; command admission, custody and epoch pending |
+| EV-0286 | [P4 internal SESSION command candidate](2026-12-12-EV-0286-p4-session-command-candidate.md) | 9/9 isolated SQLite +14/14 legacy command checks; default denial preserved, actual admission held |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

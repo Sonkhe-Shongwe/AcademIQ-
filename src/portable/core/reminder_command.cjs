@@ -1,5 +1,5 @@
 "use strict";
-// Internal v15 candidate only. Invoke inside the existing trusted transaction.
+// Internal reminder candidate. SESSION remains denied unless a trusted projection is explicitly supplied.
 // No public handler registration or native operation issuance here.
 const {createHash}=require('node:crypto');
 const {CommandError}=require('./command_boundary.cjs');
@@ -14,12 +14,18 @@ function projectTime(raw){
  let t;try{t=JSON.parse(raw);validateTime(t);}catch{fail('INVALID_INPUT');}
  return Object.freeze(t.kind==='INSTANT'?{kind:t.kind,utcMs:t.utcMs}:{kind:t.kind});
 }
-function reminderCommandPort({db,w,guard,work,assessments,lifecycle,nextId,record,now=Date.now}){
+function reminderCommandPort({db,w,guard,work,assessments,lifecycle,nextId,record,now=Date.now,sessionProjection=null}){
  const rule=k=>db.prepare('SELECT * FROM reminder_rule WHERE workspace_id=? AND id=?').get(w,k);
  const latest=k=>db.prepare('SELECT * FROM reminder_intent WHERE workspace_id=? AND rule_id=? ORDER BY generation DESC LIMIT 1').get(w,k);
  function scoped(ids,k){if(!Array.isArray(ids)||!ids.includes(w)||!ids.includes(k)||ids.some(x=>!id(x)))fail('PERMISSION_DENIED');return [...new Set(ids)];}
  function project(target){
-  guard();if(target?.kind==='SESSION')fail('PERMISSION_DENIED');
+  guard();if(target?.kind==='SESSION'){
+   if(typeof sessionProjection!=='function')fail('PERMISSION_DENIED');
+   if(!exact(target,['kind','sessionId'])||!id(target.sessionId))fail('INVALID_INPUT');
+   const t=sessionProjection(target);
+   if(!t||!version(t.targetVersion)||typeof t.targetActive!=='boolean'||JSON.stringify(t.columns)!==JSON.stringify(['SESSION',null,null,target.sessionId,null]))fail('CONFLICT');
+   return {...t,scope:scoped(t.scope,target.sessionId)};
+  }
   if(target?.kind==='CUSTOM'){
    if(!exact(target,['kind','label'])||typeof target.label!=='string'||!target.label.trim()||Array.from(target.label).length>160)fail('INVALID_INPUT');
    // Custom label identity is immutable, so its target revision is 1.
@@ -39,7 +45,7 @@ function reminderCommandPort({db,w,guard,work,assessments,lifecycle,nextId,recor
   }
   fail('INVALID_INPUT');
  }
- function targetOf(r){if(r.target_kind==='TASK')return {kind:'TASK',taskId:r.task_id};if(r.target_kind==='ASSESSMENT')return {kind:'ASSESSMENT',assessmentId:r.assessment_id};if(r.target_kind==='CUSTOM')return {kind:'CUSTOM',label:r.custom_label};fail('PERMISSION_DENIED');}
+ function targetOf(r){if(r.target_kind==='TASK')return {kind:'TASK',taskId:r.task_id};if(r.target_kind==='ASSESSMENT')return {kind:'ASSESSMENT',assessmentId:r.assessment_id};if(r.target_kind==='SESSION'&&typeof sessionProjection==='function')return {kind:'SESSION',sessionId:r.session_id};if(r.target_kind==='CUSTOM')return {kind:'CUSTOM',label:r.custom_label};fail('PERMISSION_DENIED');}
  function required(k){if(!id(k))fail('INVALID_INPUT');const r=rule(k);if(!r)fail('PERMISSION_DENIED');return r;}
  function selected(cmd){
   guard();if(cmd.workspaceId!==w)fail('PERMISSION_DENIED');const p=cmd.payload;
@@ -73,7 +79,7 @@ function reminderCommandPort({db,w,guard,work,assessments,lifecycle,nextId,recor
  function apply(cmd){
   const {t,r,i}=selected(cmd),p=cmd.payload,op=cmd.operation;let k=r?.id;
   if(op==='ConfigureReminder'){
-   const d=resolveReminderTrigger({targetKind:p.target.kind,targetActive:t.targetActive,event:t.event,policy:p.policy,enabled:p.enabled,nowUtcMs:now()});if(!d.ok)fail(d.code);
+   const d=resolveReminderTrigger({targetKind:p.target.kind,targetActive:t.targetActive,event:t.event,policy:p.policy,enabled:p.enabled,nowUtcMs:now()},typeof sessionProjection==='function');if(!d.ok)fail(d.code);
    if(r)advance(cmd,r,JSON.stringify(p.policy),p.enabled);
    else{k=nextId();db.prepare('INSERT INTO reminder_rule VALUES(?,?,?,?,?,?,?,?,?,1)').run(k,w,...t.columns,JSON.stringify(p.policy),Number(p.enabled));}
    const after=required(k),generation=intent(after,t,d.desiredState,d.triggerUtcMs);record(cmd,k,after.version,{before:r,after,intent:generation});return k;

@@ -699,3 +699,7 @@ Trusted v16 session projection and direct manual/event reconciliation; 12/12 act
 ## 2026-12-12 | EV-0285 P4 linked session reminders
 
 Linked task/assessment/module session reminder lifecycle and review; 8/8 actual v16 store, 191/191 affected regressions. Public SESSION command, remaining replan/manual scope, sealed custody and epoch pending. No milestone/formal credit.
+
+## 2026-12-12 | EV-0286 P4 internal SESSION command candidate
+
+Explicit opt-in internal port, 9/9 isolated SQLite plus 14/14 existing command checks. Default denial preserved; actual v16 admission, sealed custody and epoch pending. No milestone/formal credit.

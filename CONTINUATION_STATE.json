@@ -79,7 +79,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. EV-0282 fixed-store worker 253/253, EV-0283 retirement 184/184, EV-0284 direct session lifecycle 163/163. EV-0285 linked task, assessment and module session reminder lifecycle and reviewed impact: 8/8 actual v16 store, 191/191 affected regressions. Public SESSION command, sealed v16 custody and active restore epoch remain open. P4 0/5 milestones, 0/3 formal; TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. EV-0285 actual linked session lifecycle and review 199/199 historical; EV-0286 23/23 isolated command checks, internal opt-in only. Actual SESSION admission, sealed v16 custody and active restore epoch open. P4 0/5 milestones, 0/3 formal; TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -502,7 +502,7 @@
     },
     {
       "path": "src/portable/core/reminder_command.cjs",
-      "purpose": "EV-0272 internal v15 non-session target projection and configure/cancel/acknowledge command candidate; isolated SQLite 14/14; lifecycle and dispatcher admission held",
+      "purpose": "EV-0286 internal SESSION opt-in command candidate, 9/9 isolated SQLite +14/14 retained command regressions, default denial and public admission hold preserved.",
       "status": "tested"
     },
     {
@@ -609,6 +609,11 @@
       "path": "tests/portable/session_linked_reminder_store.test.cjs",
       "purpose": "EV-0285 eight actual v16 store cases with seeded session rules, exact scope, atomic suppression and review binding.",
       "status": "tested"
+    },
+    {
+      "path": "tests/portable/session_reminder_command.test.cjs",
+      "purpose": "EV-0286 nine isolated SQLite command-port cases with exact migration/outbox and projection/record/transaction doubles; no full-store proof.",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -617,7 +622,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0285 linked task, assessment and module session reminder lifecycle and reviewed impact: 8/8 actual v16 store, 191/191 affected regressions. Public SESSION command, sealed v16 custody and active restore epoch remain open. 199/199 total current checks; historical counts not added. P4 0/5, 0/3; overall 12/33, 4/11 closed.",
+    "evidenceSummary": "EV-0286 internal SESSION opt-in port, 9/9 actual isolated SQLite + 14/14 existing non-session command regression (23/23 total current scope). Projection/event/transaction and CommandError doubles; full-store source acquisition blocked; no public admission. EV-0285 actual 199/199 historical retained, not summed. P4 0/5, 0/3; overall 12/33, 4/11 closed.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -735,8 +740,8 @@
     {
       "id": "AQ-P4-M01-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0285 linked task, assessment and module session reminder lifecycle and reviewed impact: 8/8 actual v16 store, 191/191 affected regressions. Public SESSION command, sealed v16 custody and active restore epoch remain open. Cross-process lease and native adapter finality unverified.",
-      "mitigation": "Complete explicit scoped SESSION command admission and review replan impact with exact version fences, sealed v16 migration/backup/restore staging and active restore epoch fencing. Preserve original FX-13/14/15 and native hold."
+      "summary": "EV-0286 internal SESSION opt-in tested only in isolated SQLite; public admission remains denied. Full application source unavailable to agent runtime (direct Git DNS failed; no archive recovered). Sealed v16 custody, active restore epoch, cross-process lease and native finality unverified.",
+      "mitigation": "Recover exact public source tree and verify real v16 dispatcher/receipt/target lifecycle before admission; retain legacy denial and test replan/manual scopes, retirement, sealed custody and epoch. Preserve FX-13/14/15 and native hold."
     }
   ],
   "blockers": [
@@ -776,7 +781,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "728c6d223ab91dec806bed25139d47fd9c56a593",
+      "remoteHeadSha": "e63cc1a47eb1cb339a6772cdc298517e148207a7",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -785,7 +790,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0285 linked session lifecycle and task/assessment/module reviewed impact verified, 8/8 actual v16 store and 191/191 affected regressions. Next review remaining replan/manual scope and implement explicit scoped SESSION ConfigureReminder/CancelReminder/AcknowledgeReminder admission only in v16; verify actual command/receipt/target lifecycle including retirement, deny legacy profiles. Seal v16 migration/backup/restore staging and implement active restore epoch; preserve v1-v15 migration prefix. P4-M01/M02 remain open, 0/5, 0/3; overall 12/33, 4/11 closed. No owner-local action pending. R0 ADR-024; native FX-14, installs, CI, private data, paid services, release and A7 held.",
+  "nextAuthorizedAction": "EV-0286 internal SESSION command-port candidate 9/9 actual isolated SQLite and 14/14 legacy command regressions. Public SESSION admission remains held. Replan workspace invalidation and manual prior scope reviewed in pinned source only. Recover exact public source tree in permitted isolated runtime, wire trusted sessionReminderProjection only into explicit v16 after targeted actual command/receipt/lifecycle tests, adapt existing held-denial v16 fixture to actual admission, verify legacy profiles, stale plan/manual scopes, retirement and restart. Then sealed v16 migration/backup/restore staging and active restore epoch. Preserve v1-v15 migration prefix. P4-M01/M02 open, 0/5, 0/3; overall 12/33, 4/11 closed. R0 ADR-024; native FX-14, installs, CI, private data, paid services, release and A7 held.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -918,6 +923,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0285-p4-linked-session-reminders.md",
       "role": "EV-0285 linked task, assessment and module session reminder lifecycle and reviewed impact: 8/8 actual v16 store, 191/191 affected regressions. Public SESSION command, sealed v16 custody and active restore epoch remain open."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0286-p4-session-command-candidate.md",
+      "role": "EV-0286 internal SESSION opt-in port, 9/9 actual isolated SQLite + 14/14 existing non-session command regression (23/23 total current scope). Projection/event/transaction and CommandError doubles; full-store source acquisition blocked; no public admission. EV-0285 actual 199/199 historical retained, not summed. P4 0/5, 0/3; overall 12/33, 4/11 closed."
     }
   ],
   "existingGovernance": {
@@ -950,6 +959,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "a88d138a78cd36226f933db45ff183678e6570e4c5510167bb60b1f17e83b7b2"
+    "canonicalSha256": "ed48f18ea1269aff8aba053ce57a261c556d825100ff4aa7de3356e31386003c"
   }
 }
