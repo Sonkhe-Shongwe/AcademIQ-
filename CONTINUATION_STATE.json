@@ -2119,7 +2119,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0211 490/490 +14 retained, EV-0217 13/13 native and build, 39 pins. EV-0220 old failure.json STOP window-1 OSError reconciled from owner inventory; corrected keyboard attempt pending. P2 5/5 portable, 2/3 formal, 8/33 overall.",
+    "evidenceSummary": "EV-0211 490/490 +14 retained, EV-0217 13/13 native and build. EV-0221 owner-observed real Windows UI and first-window machine/readback pass; second observation predicate stopped. No full target credit; P2 5/5 portable, 2/3 formal, 8/33 overall.",
     "unexecutedChecks": [
       "FX-09/P2-C03 combined portable+target: portable complete EV-0211, ADR-032 target authorized EV-0212; target implementation and evidence pending.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
@@ -2263,7 +2263,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "3dee95f139dc3162c3d14b1f840e99a8df4c1c70",
+      "remoteHeadSha": "52d245529e83e4521dcce1a604dad8084bc07913",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -2272,7 +2272,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0220 owner diagnostic identifies legitimate EV-0217 failure.json STOP/window-1/OSError, profile only, no desktop process. Run corrected noninteractive same-binary journey via research/probes/p2_native/finish_keyboard_reconciled.py per docs/implementation/P2_NATIVE_VERIFICATION_HANDOFF.md at exact containing revision in Administrator PowerShell. Preserve old receipt, validate exact binding and process state; new fx09-003/evidence-0220; machine COMPLETE and separate owner keyboard confirmation required. No replay/rebuild/deletion. P2 5/5 portable, 2/3 formal, 8/33 overall. ADR-032 bounded R0, no installs/new dependencies/settings, live data, CI, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0221 EV-0220 first actual Windows window machine checks passed including immutable readback; second window STOP DESKTOP_OBSERVATION_OR_REFRESH. Preserve first pass and existing files. Owner-local read-only selected desktop-2.log markers per docs/implementation/P2_NATIVE_VERIFICATION_HANDOFF.md and separate truthful keyboard confirmation, then narrow remaining restart proof. No rebuild/full replay/deletion. P2 5/5 portable, 2/3 formal, 8/33 overall. ADR-032 bounded R0, no installs/new dependencies/settings, live data, CI, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -3129,6 +3129,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0220-p2-keyboard-reconciled.md",
       "role": "EV-0220 failure receipt reconciled; corrected same-binary keyboard handoff"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0221-p2-keyboard-partial-pass.md",
+      "role": "EV-0221 owner-observed Windows first-window partial pass and second-window stop"
     }
   ],
   "existingGovernance": {
@@ -3161,6 +3165,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "f7cfeb63d6ba5b9dda1c897db1b8307263c8062925e6189c265de21d5c7648d2"
+    "canonicalSha256": "29a5e214268fbd2bd63921791294b98e1209c11d1ebadf73b5bf7e4969badb8c"
   }
 }
