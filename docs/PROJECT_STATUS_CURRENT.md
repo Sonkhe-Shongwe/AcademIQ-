@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-12: EV-0240 M03 deterministic baseline candidate.
+Updated 2026-12-12: EV-0241 M03 bounded scheduling strategy comparison.
 
 ## Product development dashboard (primary)
 
@@ -28,7 +28,7 @@ Packages formally closed: 3/11 (27.3%). Original delivery checks earned: 10/33 (
 | --- | --- | --- |
 | P3-M01 | Verified, bounded portable | [EV-0239](evidence/2026-12-12-EV-0239-p3-m01-m02-bounded-closure.md): typed scheduling inputs, workload, protected records, v13/v14 SQLite migration/recovery/consistency, exact overnight split and canonical SHA-256 context. |
 | P3-M02 | Verified, bounded portable; original FX-10/P3-C01 passed | EV-0239: 30/30 independent validator; 133 planning and 349 affected regression checks, 482/482 across 30 suites, 69 pins. m237 124 retained + m238 358 new. |
-| P3-M03 | Partial candidate | [EV-0240](evidence/2026-12-12-EV-0240-p3-baseline-allocation.md): deterministic allocation, explicit internal preference/buffer, conservative cutoff, 70 isolated checks; FX-11 90/30/UNKNOWN candidate passed isolated. Actual runtime, comparison and broader TG04 remain. |
+| P3-M03 | Partial candidate | [EV-0240](evidence/2026-12-12-EV-0240-p3-baseline-allocation.md): deterministic allocation, explicit internal preference/buffer, conservative cutoff, 70 isolated checks; FX-11 90/30/UNKNOWN candidate passed isolated. [EV-0241](evidence/2026-12-12-EV-0241-p3-bounded-scheduling-comparison.md) four strategies, 36 isolated checks (17 new), 1/5/10 module and fallback evidence. Actual focused Node runtime, benchmark and broader TG04 remain. |
 
 [EV-0227–0238 chronology](evidence/README.md) retains source, isolated checks, failed fixture and correction. No full TG04, performance, integrated UI or product acceptance credit. Reviewed cutoff/preference and broader integration remain outstanding.
 
@@ -92,7 +92,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: EV-0240 M03 allocator hardening, TG04 representative fixtures/comparison/scale/timeout and affected actual runtime before FX-11 closure. [M01/M02 runtime handoff](implementation/P3_M01_M02_VERIFICATION_HANDOFF.md) consumed; no owner-local action pending. P2 closed, native grants consumed.
+Next: EV-0241 focused actual Node and same-input benchmark before M03/FX-11 bounded closure. [M01/M02 runtime handoff](implementation/P3_M01_M02_VERIFICATION_HANDOFF.md) consumed; no owner-local action pending. P2 closed, native grants consumed.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

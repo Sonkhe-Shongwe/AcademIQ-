@@ -9,9 +9,10 @@ const within=(i,h)=>i.startUtcMs>=h.startUtcMs&&i.endUtcMs<=h.endUtcMs;
 const overlap=(a,b)=>a.startUtcMs<b.endUtcMs&&b.startUtcMs<a.endUtcMs;
 const result=(status,reason,candidate,validation,steps)=>Object.freeze({status,reason,candidate,validation,steps});
 const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){for(const y of Object.values(x))freeze(y);Object.freeze(x);}return x;};
-function allocate(context,{maxSteps=MAX_STEPS,shouldCancel=()=>false}={}){
+const STRATEGIES=Object.freeze(['PRIORITY_FIRST','DEADLINE_FIRST','CONTIGUOUS_FIRST','EARLIEST_SLOT']);
+function allocate(context,{maxSteps=MAX_STEPS,shouldCancel=()=>false,strategy='PRIORITY_FIRST'}={}){
  let steps=0,interrupted=null;
- if(!isTrustedContext(context)||!Number.isSafeInteger(maxSteps)||maxSteps<0||maxSteps>MAX_STEPS||typeof shouldCancel!=='function')return result('UNKNOWN','INVALID_INPUT',null,null,steps);
+ if(!isTrustedContext(context)||!STRATEGIES.includes(strategy)||!Number.isSafeInteger(maxSteps)||maxSteps<0||maxSteps>MAX_STEPS||typeof shouldCancel!=='function')return result('UNKNOWN','INVALID_INPUT',null,null,steps);
  if(context.status!=='READY')return result('UNKNOWN',context.reason,null,null,steps);
  const {snapshot,horizon,preferences}=context.input,buffer=(preferences?.bufferMinutes??0)*MIN;
  const tick=()=>{if(interrupted)return false;if(shouldCancel()){interrupted='CANCELLED';return false;}if(steps>=maxSteps){interrupted='RESOURCE_LIMIT';return false;}steps++;return true;};
@@ -29,9 +30,11 @@ function allocate(context,{maxSteps=MAX_STEPS,shouldCancel=()=>false}={}){
   }
  }
  let free=subtract(context.allocationFree,union(reserved));
- const preferred=preferences?.preferredWindows??[],reasons=new Map();
+ const preferred=strategy==='EARLIEST_SLOT'?[]:preferences?.preferredWindows??[],reasons=new Map();
  // Binary heap: prioritize ready DAG nodes, earliest exact cutoff, then stable ID.
- const compare=(a,b)=>(priority[tasks.get(a).priority]-priority[tasks.get(b).priority])||((cutoffs.get(a)?.latestEndUtcMs??Infinity)-(cutoffs.get(b)?.latestEndUtcMs??Infinity))||byId(a,b);
+ const rank=(a,b)=>priority[tasks.get(a).priority]-priority[tasks.get(b).priority];
+ const due=(a,b)=>(cutoffs.get(a)?.latestEndUtcMs??Infinity)-(cutoffs.get(b)?.latestEndUtcMs??Infinity);
+ const compare=(a,b)=>(strategy==='DEADLINE_FIRST'?(due(a,b)||rank(a,b)):strategy==='CONTIGUOUS_FIRST'?(Number(tasks.get(a).splittable)-Number(tasks.get(b).splittable)||rank(a,b)||due(a,b)):(rank(a,b)||due(a,b)))||byId(a,b);
  const heap=[];
  function push(k){heap.push(k);let i=heap.length-1;while(i){const p=(i-1)>>1;if(compare(heap[p],k)<=0)break;heap[i]=heap[p];i=p;}heap[i]=k;}
  function pop(){const k=heap[0],last=heap.pop();if(heap.length){let i=0;while(i*2+1<heap.length){let j=i*2+1;if(j+1<heap.length&&compare(heap[j+1],heap[j])<0)j++;if(compare(heap[j],last)>=0)break;heap[i]=heap[j];i=j;}heap[i]=last;}return k;}
@@ -58,6 +61,7 @@ function allocate(context,{maxSteps=MAX_STEPS,shouldCancel=()=>false}={}){
   return best??fallback;
  }
  function reserve(i){
+  if(shouldCancel()){interrupted='CANCELLED';return false;}
   if(free.length>maxSteps-steps){interrupted='RESOURCE_LIMIT';return false;}
   steps+=free.length;
   free=subtract(free,[{startUtcMs:i.startUtcMs-buffer,endUtcMs:i.endUtcMs+buffer}]);return true;
@@ -101,4 +105,4 @@ function allocate(context,{maxSteps=MAX_STEPS,shouldCancel=()=>false}={}){
  if(validation.violations.length||validation.status==='INVALID'||validation.status==='UNKNOWN'&&!interrupted)return result('UNKNOWN','VALIDATION_REJECTED',null,validation,steps);
  return result(candidate.solverStatus,interrupted,freeze(candidate),validation,steps);
 }
-module.exports={allocate};
+module.exports={allocate,STRATEGIES};

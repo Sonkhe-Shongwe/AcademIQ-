@@ -33,4 +33,6 @@ test('invalid protected conflict produces no candidate',()=>{const s=protect(p()
 test('untrusted and unresolved context no candidate',()=>{assert.equal(allocate({...context()}).candidate,null);assert.equal(allocate(context(p(),{shouldCancel:()=>true})).candidate,null);});
 test('provisional IDs avoid historical ID collisions',()=>{const s=protect(p(),session('Candidate1',-30,0,null,{state:'COMPLETED'}));const r=run(s);assert.equal(new Set(r.candidate.sessions.map(s=>s.id)).size,r.candidate.sessions.length);});
 test('one five ten module synthetic baseline cases',()=>{for(const k of [1,5,10]){const s=p();s.tasks=Array.from({length:k},(_,j)=>task('T'+j,Math.floor(120/k),{moduleId:'M'+j}));const r=run(s);assert.equal(r.status,'FEASIBLE');assert.equal(mins(r),k*Math.floor(120/k));}});
+test('unknown strategy refuses allocation',()=>{assert.equal(run(p(),{},{strategy:'OPTIMAL'}).candidate,null);});
+test('all alternatives preserve lock and independently validate',()=>{for(const strategy of ['PRIORITY_FIRST','DEADLINE_FIRST','CONTIGUOUS_FIRST','EARLIEST_SLOT']){const s=protect(p(),session('L',45,75));const r=run(s,{},{strategy});assert.equal(r.status,'FEASIBLE');assert.equal(mins(r),90);assert.deepEqual(r.candidate.sessions.find(x=>x.id==='L'),s.sessions[0]);}});
 console.log('P3_ALLOCATOR_CHECKS_PASSED '+n);
