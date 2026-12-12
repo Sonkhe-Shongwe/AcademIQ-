@@ -10,6 +10,7 @@ const {createAcademicBackup,validateAcademicBackup,createAssessmentBackup,valida
 const {validateAcademicGeneration,validateAssessmentGeneration,validatePersonalTargetGeneration,validateTaskManagementGeneration,validateTaskDependencyGeneration,validatePlanningGeneration,validateWorkloadGeneration}=require('./restore_staging.cjs');
 const {createDispatcher}=require('./command_boundary.cjs');
 const {handlers}=require('./academic_records.cjs');
+const {invalidateProposedPlans}=require('./planning_consistency.cjs');
 const hash=b=>createHash('sha256').update(b).digest('hex'),json=o=>Buffer.from(JSON.stringify(o));
 const id=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(s);
 const digest=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
@@ -81,7 +82,8 @@ function reconcile(file,w,op,high,assessment=false){
    if(reviews.length>1000||reviews.some(r=>r.version>=LIMIT))fail('ACTIVATION_REVIEW_LIMIT');
    for(const r of reviews){if(db.prepare("UPDATE change_set SET state='STALE',version=version+1 WHERE workspace_id=? AND id=? AND version=?").run(w,r.id,r.version).changes!==1)fail('ACTIVATION_REVIEW');invalidated++;}
   }
-  const commandId='restore-'+hash(json([w,op])),event='RestoreStoreReview',payload={operationId:op,disabledRules:changed.length,...(assessment?{invalidatedReviews:invalidated}:{})};
+  const invalidatedPlans=assessment===14?invalidateProposedPlans(db,w):0;
+  const commandId='restore-'+hash(json([w,op])),event='RestoreStoreReview',payload={operationId:op,disabledRules:changed.length,...(assessment?{invalidatedReviews:invalidated}:{}),...(assessment===14?{invalidatedPlans}:{})};
   db.prepare('UPDATE workspace SET version=version+1 WHERE id=?').run(w);
   const result={commandId,recordIds:[w],resultVersions:{[w]:ws.version+1},warnings:[],pendingExternalOperations:[]};
   db.prepare('INSERT INTO operation_receipt VALUES(?,?,?,?,?,?)').run(w,commandId,event,hash(json(payload)),JSON.stringify(result),Date.now());

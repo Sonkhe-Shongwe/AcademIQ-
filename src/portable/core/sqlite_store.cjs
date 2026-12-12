@@ -9,6 +9,7 @@ const {migration:academicMigration,moduleMigration,sourceMigration,revisionMigra
 const {assessmentMigration,assessmentReviewMigration}=require('./assessment_records.cjs');
 const {personalTargetMigration}=require('./personal_target.cjs');
 const {taskManagementMigration}=require('./task_management.cjs');
+const {invalidateProposedPlans}=require('./planning_consistency.cjs');
 const {planningWorkloadMigration}=require('./planning_workload.cjs');
 const {planningInputMigration}=require('./planning_storage.cjs');
 const {dependencyMigration}=require('./task_dependency.cjs');
@@ -75,10 +76,12 @@ function openStoreInternal(file,academicEnabled,assessmentEnabled=false,personal
   transaction(w,callback){available();if(!id(w)||typeof callback!=='function')fail('INVALID_SCOPE');busy=true;let live=true,started=false,changed=false,receipt=null,eventCommand=null;
    const guard=()=>{if(!live)fail('TRANSACTION_CLOSED');};
    try{db.exec('BEGIN IMMEDIATE');started=true;if(!workspace(w))fail('UNKNOWN_WORKSPACE');
+    const invalidate=()=>workloadEnabled?invalidateProposedPlans(db,w):0;
     const academic=academicEnabled?academicPort(db,w,guard,(cmd,entityId,entityVersion,payload)=>{
      const expected=cmd.expectedVersions[w];if(changed||!integer(expected)||expected===2147483647)fail('INVALID_VERSION');
      if(db.prepare('UPDATE workspace SET version=version+1 WHERE id=? AND version=?').run(w,expected).changes!==1)fail('STALE_VERSION');
-     db.prepare('INSERT INTO domain_event SELECT ?,COALESCE(MAX(seq),0)+1,?,?,?,?,?,? FROM domain_event WHERE workspace_id=?').run(w,cmd.commandId,cmd.operation,entityId,entityVersion,Date.now(),boundedJson(payload),w);changed=true;eventCommand=cmd.commandId;
+     const invalidatedPlans=invalidate();
+     db.prepare('INSERT INTO domain_event SELECT ?,COALESCE(MAX(seq),0)+1,?,?,?,?,?,? FROM domain_event WHERE workspace_id=?').run(w,cmd.commandId,cmd.operation,entityId,entityVersion,Date.now(),boundedJson(invalidatedPlans?{...payload,invalidatedPlans}:payload),w);changed=true;eventCommand=cmd.commandId;
     },assessmentEnabled,personalTargets,taskManagement,taskDependencies,planningEnabled,workloadEnabled):null;
     const tx=Object.freeze({
      ...(academic?{academic}:{}),
@@ -90,7 +93,7 @@ function openStoreInternal(file,academicEnabled,assessmentEnabled=false,personal
      getVersion(k){guard();return k===w?workspace(w).version:academic?.getVersion(k);},
      readReceipt(k){guard();if(!id(k))fail('INVALID_COMMAND');const r=db.prepare('SELECT request_digest,result_json FROM operation_receipt WHERE workspace_id=? AND command_id=?').get(w,k);return r?{digest:r.request_digest,result:JSON.parse(r.result_json)}:null;},
      writeReceipt(k,r){guard();if(receipt||!id(k)||!id(r?.operation)||typeof r.digest!=='string'||!/^[a-f0-9]{64}$/.test(r.digest))fail('INVALID_RECEIPT');db.prepare('INSERT INTO operation_receipt VALUES(?,?,?,?,?,?)').run(w,k,r.operation,r.digest,boundedJson(r.result),Date.now());receipt=k;},
-     updateWorkspace(expected,name,zone){guard();validateWorkspace(w,name,zone);if(changed||!integer(expected)||expected===2147483647)fail('INVALID_VERSION');if(db.prepare('UPDATE workspace SET name=?,zone=?,version=version+1 WHERE id=? AND version=?').run(name,zone,w,expected).changes!==1)fail('STALE_VERSION');changed=true;},
+     updateWorkspace(expected,name,zone){guard();validateWorkspace(w,name,zone);if(changed||!integer(expected)||expected===2147483647)fail('INVALID_VERSION');if(db.prepare('UPDATE workspace SET name=?,zone=?,version=version+1 WHERE id=? AND version=?').run(name,zone,w,expected).changes!==1)fail('STALE_VERSION');invalidate();changed=true;},
      appendEvent(k,kind,payload){guard();if(!changed||!id(k)||!id(kind)||eventCommand)fail('INVALID_EVENT');db.prepare('INSERT INTO domain_event SELECT ?,COALESCE(MAX(seq),0)+1,?,?,?,?,?,? FROM domain_event WHERE workspace_id=?').run(w,k,kind,w,workspace(w).version,Date.now(),boundedJson(payload),w);eventCommand=k;}
     });
     const out=callback(tx);if(out&&typeof out.then==='function')fail('ASYNC_TRANSACTION');if(changed&&(!receipt||eventCommand!==receipt))fail('MISSING_ATOMIC_RECEIPT_EVENT');db.exec('COMMIT');started=false;return out;
