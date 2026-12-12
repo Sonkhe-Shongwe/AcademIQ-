@@ -2086,6 +2086,16 @@
       "path": "src/native/p2_target/desktop_decode.test.cjs",
       "purpose": "ADR-032 FX-09 desktop candidate; target runtime pending",
       "status": "implemented"
+    },
+    {
+      "path": "research/probes/p2_native/build_target.py",
+      "purpose": "ADR-032 target-001 offline build/test handoff; owner execution pending",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P2_NATIVE_VERIFICATION_HANDOFF.md",
+      "purpose": "ADR-032 target-001 offline build/test handoff; owner execution pending",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -2094,7 +2104,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0211 portable 490/490 + 14 retained, 67 pins. ADR-032 approved; EV-0213/0214 schema/fixture/projection/store, EV-0215 desktop, 5/5 isolated decoder checks; 13 native tests uncompiled/unexecuted. P2 5/5 portable, 2/3 formal, 8/33 overall.",
+    "evidenceSummary": "EV-0211 portable 490/490 +14 retained, 67 pins. EV-0215 5/5 isolated decoder checks. EV-0216 39 pinned target inputs, bounded build and 13 tests pending. P2 5/5 portable, 2/3 formal, 8/33 overall.",
     "unexecutedChecks": [
       "FX-09/P2-C03 combined portable+target: portable complete EV-0211, ADR-032 target authorized EV-0212; target implementation and evidence pending.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
@@ -2238,7 +2248,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "0397d458b47e677173aa27ae0df2485ee1579422",
+      "remoteHeadSha": "0e2c80fbdd3ddc37c9db9adb1b8ebd1466dbeeed",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -2247,7 +2257,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0215 ADR-032 native FX-09 desktop candidate, 5/5 isolated decoder checks, 13 native tests authored/uncompiled. Next audit complete target source and fixture, exact integrated lock/source/cache/rights preflight and bounded offline Windows native/keyboard verification preparation using prior proven primitives; actual elevated target restart and applicable TG05 proof required. P2 5/5 portable, 2/3 formal, 8/33 overall. Preserve P0/P1; no installs/new dependencies/settings, live data, CI, paid services, private transfer, native reminder delivery, release or A7. No owner-local command pending.",
+  "nextAuthorizedAction": "EV-0216 ADR-032 owner-local target-001 offline compilation and 13 native tests (12 store +1 desktop), 39 exact tracked pins, SQL preflight and reviewed graph/rights checks; run only research/probes/p2_native/build_target.py per docs/implementation/P2_NATIVE_VERIFICATION_HANDOFF.md at exact containing revision from Administrator PowerShell in primary clone. No launch until receipt review. Preserve STOP, no replay or repair. P2 5/5 portable, 2/3 formal, 8/33 overall. FX-09 actual keyboard/restart/readback remains pending. Preserve P0/P1; no installs/new dependencies/settings, live data, CI, paid services, private transfer, native reminder delivery, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -3084,6 +3094,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0215-p2-native-desktop.md",
       "role": "EV-0215 bounded native desktop candidate; isolated decoder checks"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0216-p2-target-build-handoff.md",
+      "role": "EV-0216 bounded native build/test handoff; actual execution pending"
     }
   ],
   "existingGovernance": {
@@ -3116,6 +3130,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "5fa17076cd3dde10d1da9ed37c44685d64f2801d1cbc00a8a1a3b08b628bcd2f"
+    "canonicalSha256": "08a67b8b1392938caf86318cadf98b82cbf0bf07ea0f09f28217703402cdc692"
   }
 }
