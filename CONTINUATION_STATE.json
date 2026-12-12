@@ -579,37 +579,37 @@
     },
     {
       "path": "src/portable/core/planning_manual_sessions.cjs",
-      "purpose": "EV-0253 trusted PlaceSession and LockSession; independent validation, 11 isolated policy/dispatch checks, actual runtime pending",
-      "status": "tested"
+      "purpose": "EV-0257 owner-observed core/HTTP runtime verified at exact m256 pin; browser stage pending",
+      "status": "verified"
     },
     {
       "path": "tests/portable/planning_manual_sessions.test.cjs",
-      "purpose": "EV-0253 11 isolated manual placement/lock policy and dispatcher tests",
-      "status": "tested"
+      "purpose": "EV-0257 owner-observed core/HTTP runtime verified at exact m256 pin; browser stage pending",
+      "status": "verified"
     },
     {
       "path": "tests/portable/planning_manual_sessions_store.test.cjs",
-      "purpose": "EV-0253 five authored actual v14 manual placement/lock, restart, rollback, proposal and event tests; syntax only, unexecuted",
-      "status": "implemented"
+      "purpose": "EV-0257 owner-observed core/HTTP runtime verified at exact m256 pin; browser stage pending",
+      "status": "verified"
     },
     {
       "path": "src/portable/workspace/calendar_ui.cjs",
-      "purpose": "EV-0254 bounded calendar presentation and form mapping, 10 isolated checks; EV-0255 capacity and range presentation, real runtime pending",
+      "purpose": "EV-0254 bounded calendar presentation and form mapping, 10 isolated checks; EV-0255 capacity and range presentation, real runtime pending; EV-0257 m256 core/HTTP passed at current pin, browser stage pending",
       "status": "tested"
     },
     {
       "path": "tests/portable/calendar_workspace_ui.test.cjs",
-      "purpose": "EV-0254 ten isolated calendar UI and parser checks; EV-0255 capacity and range presentation, real runtime pending",
-      "status": "tested"
+      "purpose": "EV-0257 owner-observed core/HTTP runtime verified at exact m256 pin; browser stage pending",
+      "status": "verified"
     },
     {
       "path": "tests/portable/calendar_workspace_http.test.cjs",
-      "purpose": "EV-0254 twelve authored actual loopback v14 HTTP/SQLite cases; syntax checked only",
-      "status": "implemented"
+      "purpose": "EV-0257 owner-observed core/HTTP runtime verified at exact m256 pin; browser stage pending",
+      "status": "verified"
     },
     {
       "path": "src/portable/workspace/calendar_capacity.cjs",
-      "purpose": "EV-0255 read-only trusted context capacity projection; isolated tests",
+      "purpose": "EV-0255 read-only trusted context capacity projection; isolated tests; EV-0257 m256 core/HTTP passed at current pin, browser stage pending",
       "status": "tested"
     },
     {
@@ -629,7 +629,7 @@
     },
     {
       "path": "docs/implementation/P3_M05_VERIFICATION_HANDOFF.md",
-      "purpose": "EV-0256 M05 owner runtime instructions and receipt reconciliation",
+      "purpose": "EV-0257 m256 complete; original b256 handoff pending",
       "status": "implemented"
     }
   ],
@@ -639,7 +639,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0252 580/580 owner-observed at historical pins, M04/FX-12 bounded verified. EV-0253 manual 11 isolated; EV-0255 UI 13 isolated. EV-0256 new JS syntax/marker counts and browser marker inventory checked; m256 462 planned core/HTTP, b256 93 planned browser, 105 pins, no new actual results. Preference proposal not adopted. P3 4/5, 3/3 formal, overall 12/33, packages 3/11; M05/TG04 open.",
+    "evidenceSummary": "EV-0257 m256 COMPLETE 462/462 across 32 core/HTTP suites, 105 exact pins owner-observed, including manual store 5/5 and calendar HTTP 12/12. b256 93/7 pending. EV-0252 historical bounded M04/FX-12 retained. P3 4/5 verified, 3/3 formal; overall 12/33, 3/11 closed; M05/TG04 open.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -786,7 +786,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "8ca807b022a1b010cba954bbbffb634d010eddd0",
+      "remoteHeadSha": "d29d0d8f08a6bdbf4c32bf4dd137366fe3e0030c",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -795,7 +795,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0256 P3-M05 owner-local one-use runtime handoff pending: m256 core-http 462 checks/32 suites, then b256 browser 93 checks/7 suites only after complete reconciled m256 receipt; 105 exact source/test pins, 555 scheduled total. Preserve stops, no blind replay. Reconcile sanitized receipts and adjudicate original integrated journey, not full TG04/native acceptance. Preference contract proposal docs/implementation/P3_PREFERENCE_CONTRACT_PROPOSAL.md remains pending explicit disposition before schema admission; same-day cutoff unresolved. P3 4/5 verified, 3/3 formal, 12/33 overall, 3/11 closed. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0257 m256 COMPLETE 462/462 owner-observed, 32 suites/105 exact pins, consumed no replay. Next b256 browser 93 checks/7 suites using original EV-0256 revision d29d0d8f08a6bdbf4c32bf4dd137366fe3e0030c and existing p3_m05_handoff.py, reconcile m256 receipts read-only first; preserve stops. Adjudicate M05 original journey, not full TG04/native acceptance. Preference contract proposal pending explicit disposition before admission; same-day cutoff unresolved. P3 4/5 verified, 3/3 formal, 12/33 overall, 3/11 closed. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -984,6 +984,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0256-p3-m05-runtime-handoff.md",
       "role": "EV-0256 static fixture audit and bounded 555-check core/HTTP/browser handoff"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0257-p3-m05-core-http-pass.md",
+      "role": "EV-0257 m256 owner-observed 462/462 core/HTTP, 105 exact pins, b256 pending"
     }
   ],
   "existingGovernance": {
@@ -1016,6 +1020,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "a569e55a99e449f50b3ec49145b702bbbb69e7ae2069edce582ee97eec49a70b"
+    "canonicalSha256": "662570d006db72c83b120d8be32b2426706ceb6d5df77cbe9f3c2bc38ba4b686"
   }
 }
