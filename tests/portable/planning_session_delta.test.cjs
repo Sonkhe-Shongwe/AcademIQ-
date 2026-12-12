@@ -1,0 +1,21 @@
+"use strict";
+const test=require('node:test'),assert=require('node:assert/strict');
+const {buildSessionDelta}=require('../../src/portable/core/planning_session_delta.cjs');
+const M=60000,horizon={startUtcMs:0,endUtcMs:180*M,zone:'UTC'};
+const session=(id,start,extra={})=>({id,moduleId:'M1',taskId:'T1',planId:'OldPlan',interval:{startUtcMs:start*M,endUtcMs:(start+30)*M,zone:'UTC'},locked:false,state:'PLANNED',version:2,...extra});
+const proposed=(id,start)=>session(id,start,{planId:null,version:1});
+const run=(baseline,candidate,historySessionIds=[])=>buildSessionDelta({baseline,candidate,horizon,historySessionIds});
+test('FX-12 completed, locked and missed survive; movable replacement staged',()=>{
+ const a=session('S1',0,{state:'COMPLETED'}),b=session('S2',60,{locked:true}),c=session('S3',120,{state:'MISSED'}),d=session('S4',90),n=proposed('Candidate1',30);
+ const r=run([a,b,c,d],[a,b,c,n],['S1','S3']);assert.deepEqual(r,{status:'READY',retainedIds:['S1','S2','S3'],remove:[{id:'S4',expectedVersion:2}],insert:[n]});
+});
+test('identical regenerated session retains original ID and version',()=>{const a=session('S1',30);assert.deepEqual(run([a],[proposed('Candidate1',30)]),{status:'READY',retainedIds:['S1'],remove:[],insert:[]});});
+test('task-linked manual allocation is preserved on semantic match',()=>{const a=session('S1',30,{planId:null});assert.deepEqual(run([a],[proposed('Candidate1',30)]).retainedIds,['S1']);});
+test('manual session cannot be dropped or shifted automatically',()=>{const a=session('S1',30,{planId:null});assert.equal(run([a],[]).reason,'PROTECTED_SESSION_REMOVAL');assert.equal(run([a],[proposed('Candidate1',60)]).reason,'PROTECTED_SESSION_REMOVAL');});
+test('reopened session history cannot be dropped or shifted',()=>{const a=session('S1',30);assert.equal(run([a],[],['S1']).reason,'PROTECTED_SESSION_REMOVAL');assert.equal(run([a],[proposed('Candidate1',60)],['S1']).reason,'PROTECTED_SESSION_REMOVAL');});
+test('reopened exact allocation keeps immutable event lineage',()=>{const a=session('S1',30);assert.deepEqual(run([a],[proposed('Candidate1',30)],['S1']).retainedIds,['S1']);});
+test('protected rows cannot disappear',()=>{for(const a of [session('S1',0,{locked:true}),session('S1',0,{state:'COMPLETED'}),session('S1',0,{state:'MISSED'}),session('S1',0,{taskId:null}),session('S1',180)])assert.equal(run([a],[]).reason,'PROTECTED_SESSION_REMOVAL');});
+test('existing ID cannot be rewritten even if movable',()=>{const a=session('S1',0);assert.equal(run([a],[session('S1',30)]).reason,'EXISTING_SESSION_CHANGED');});
+test('forged new lineage and out-of-horizon insert rejected',()=>{for(const n of [session('Candidate1',30),{...proposed('Candidate1',30),locked:true},proposed('Candidate1',180)])assert.equal(run([], [n]).reason,'INVALID_NEW_SESSION');});
+test('duplicate identities and bad event references rejected',()=>{const a=session('S1',0);assert.equal(run([a,a],[]).reason,'INVALID_SESSION');assert.equal(run([],[],['Missing']).reason,'INVALID_HISTORY');assert.equal(run([a],[a],['S1','S1']).reason,'INVALID_HISTORY');});
+test('bounded results and detached insertion DTO',()=>{const n=proposed('Candidate1',0),r=run([], [n]);n.interval.startUtcMs=123;assert.equal(r.insert[0].interval.startUtcMs,0);assert.ok(Object.isFrozen(r.insert[0].interval));assert.equal(run([],Array(10001).fill(n)).reason,'RESOURCE_LIMIT');});

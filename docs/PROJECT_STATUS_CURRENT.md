@@ -1,17 +1,17 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-12: EV-0243 bounded portable P3-M03 and FX-11 closure.
+Updated 2026-12-12: EV-0244 isolated P3-M04 session write-set candidate; EV-0243 bounded M03/FX-11 closure retained.
 
 ## Product development dashboard (primary)
 
-P0/P1/P2 accepted at bounded scope. P3-M01/M02/M03 verified, M04 next; see [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
+P0/P1/P2 accepted at bounded scope. P3-M01/M02/M03 verified, M04 active; see [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
 
 | Package | Deliverable | Implemented milestones | Verified milestones | Formal checks | Closure |
 | --- | --- | ---: | ---: | ---: | --- |
 | P0 | Desktop foundation and database | 9/9 (100%) | 9/9 (100%) | 3/3 | Accepted; bounded elevated synthetic delivery |
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P2 | Tasks, assessments and overview | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
-| P3 | Calendar and replanning | 3/5 (60%) | 3/5 (60%) | 2/3 | M01/M02/M03 and FX-10/11 bounded portable verified; M04 next |
+| P3 | Calendar and replanning | 3/5 (60%) | 3/5 (60%) | 2/3 | M01/M02/M03 and FX-10/11 bounded portable verified; M04 active |
 | P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P6 | Academic updates and revisions | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
@@ -29,7 +29,7 @@ Packages formally closed: 3/11 (27.3%). Original delivery checks earned: 11/33 (
 | P3-M01 | Verified, bounded portable | [EV-0239](evidence/2026-12-12-EV-0239-p3-m01-m02-bounded-closure.md): typed scheduling inputs, workload, protected records, v13/v14 SQLite migration/recovery/consistency, exact overnight split and canonical SHA-256 context. |
 | P3-M02 | Verified, bounded portable; original FX-10/P3-C01 passed | EV-0239: 30/30 independent validator; 133 planning and 349 affected regression checks, 482/482 across 30 suites, 69 pins. m237 124 retained + m238 358 new. |
 | P3-M03 | Verified, bounded portable; original FX-11/P3-C02 passed | [EV-0243](evidence/2026-12-12-EV-0243-p3-m03-bounded-closure.md): 96/96 actual checks, 13 pins, six paired benchmark workloads; 90 allocated/30 shortfall/UNKNOWN verified. Comparison max 29.456 ms, sampled incremental private max 10952704 bytes (lower bound). Full TG04 remains open. |
-| P3-M04 | Next | Preview/reject/accept and replan, atomic version/digest fences and session lifecycle, preserve protected and official facts; FX-12. |
+| P3-M04 | Active; isolated candidate tested | [EV-0244](evidence/2026-12-12-EV-0244-p3-m04-session-delta.md): 11/11 isolated session write-set tests. Context/history protection, preview/reject/accept, atomic version/digest fences, session lifecycle and FX-12 remain open. |
 
 [EV-0227–0238 chronology](evidence/README.md) retains source, isolated checks, failed fixture and correction. No full TG04, performance, integrated UI or product acceptance credit. Reviewed cutoff/preference and broader integration remain outstanding.
 
@@ -93,7 +93,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: P3-M04 / FX-12 trusted proposal lifecycle and atomic validated apply/replan; [M03 runtime handoff](implementation/P3_M03_VERIFICATION_HANDOFF.md) consumed, no owner-local action pending. [M01/M02 runtime handoff](implementation/P3_M01_M02_VERIFICATION_HANDOFF.md) consumed; P2 closed, native grants consumed.
+Next: P3-M04 / FX-12 integrate manual/history protection and trusted proposal lifecycle with atomic validated apply/replan; [M03 runtime handoff](implementation/P3_M03_VERIFICATION_HANDOFF.md) consumed, no owner-local action pending. [M01/M02 runtime handoff](implementation/P3_M01_M02_VERIFICATION_HANDOFF.md) consumed; P2 closed, native grants consumed.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

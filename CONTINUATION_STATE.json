@@ -76,7 +76,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC-01 through AC-12 adopted; product 0/12 and foundation 0/4. Original 33 delivery checks adopted; P0 3/3 accepted EV-0110, P1 3/3 accepted EV-0129/0150, P2 3/3 accepted EV-0186/0206/0223 at bounded portable+target scope. P2 M01-M05 5/5 verified portable. Overall 9/33, packages closed 3/11. P3 portable next. EX-01/02 exploratory; optional AI initially disabled. TG01-TG08 open. Scorecard owns earned credit."
+    "summary": "AC-01 through AC-12 adopted; product 0/12 and foundation 0/4. Original 33 delivery checks adopted; P0 3/3 accepted EV-0110, P1 3/3 accepted EV-0129/0150, P2 3/3 accepted EV-0186/0206/0223 at bounded portable+target scope. P2 M01-M05 5/5 verified portable. P3 M01-M03 verified bounded portable EV-0239/0243, P3-C01/C02 passed. Overall 11/33, packages closed 3/11. P3-M04 active. EX-01/02 exploratory; optional AI initially disabled. TG01-TG08 open. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -516,6 +516,16 @@
       "path": "docs/implementation/P3_M03_VERIFICATION_HANDOFF.md",
       "purpose": "EV-0242 M03 owner-local handoff",
       "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/planning_session_delta.cjs",
+      "purpose": "EV-0244 isolated trusted write-set candidate; no SQL/admission",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/planning_session_delta.test.cjs",
+      "purpose": "EV-0244 11/11 isolated synthetic Node checks",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -524,7 +534,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0243 m242 COMPLETE 96/96 owner-supplied, 6 suites, 13 exact pins, 6 paired benchmarks; max comparison call 29.456 ms, peak RSS 102780928 bytes, sampled incremental private max 10952704 bytes lower bound. M03/FX-11 bounded verified, P3 3/5, 2/3; 11/33 overall, 3/11 closed. TG04 remains open.",
+    "evidenceSummary": "EV-0243 m242 COMPLETE 96/96 owner-supplied, 6 suites, 13 exact pins, 6 paired benchmarks; max comparison call 29.456 ms, peak RSS 102780928 bytes, sampled incremental private max 10952704 bytes lower bound. M03/FX-11 bounded verified, P3 3/5, 2/3; 11/33 overall, 3/11 closed. TG04 remains open. EV-0244: 11/11 actual isolated Node 22.16.0 synthetic session-delta tests at exact source/test bytes; not integrated, FX-12 open.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 22 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11 accepted at bounded scope.",
@@ -670,7 +680,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "bd3b2f1365d389cd344d6d5e5bfbe374855a77e8",
+      "remoteHeadSha": "cf1469c52d4be85061387efbe337d6680349091a",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -679,7 +689,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0243 P3-M03/FX-11/P3-C02 bounded portable verified; m242 consumed 96/96 owner-observed, 13 pins, six paired benchmarks. Next P3-M04/FX-12 trusted preview/reject/accept and missed-session replan lifecycle, version/digest and atomic write/receipt safety, independent revalidation, preserve completed/locked/official facts, reviewed cutoff/preference boundary; v14 recovery compatibility. P3 3/5 implemented/verified, 2/3 formal, 11/33 overall, 3/11 closed. Full TG04 and M05 open. No owner-local action pending. R0 ADR-024; no native replay/expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0244 P3-M04 active: isolated session delta 11/11; next incorporate trusted manual/history identity into context/allocator, preview/reject/accept lifecycle, fresh version/digest and independent revalidation, atomic scoped write/receipt and session event integration; reviewed cutoff/preference boundary, v14 recovery, FX-12 runtime. M05 and full TG04 open. P3 3/5 verified, 2/3 formal, 11/33 overall, 3/11 closed. No owner-local action pending. R0 ADR-024; no native replay/expansion, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -816,6 +826,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0243-p3-m03-bounded-closure.md",
       "role": "EV-0243 bounded M03/FX-11 closure and owner-observed paired runtime benchmarks"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0244-p3-m04-session-delta.md",
+      "role": "EV-0244 M04 session reconciliation candidate; 11/11 isolated, integration and FX-12 pending"
     }
   ],
   "existingGovernance": {
@@ -848,6 +862,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "183c83be51dcd2346cd9c6a8cc47d180229a1adacfe9081abb03e5535ab7b1bb"
+    "canonicalSha256": "85ab36e95e89764f2c165d0f2780b93a5856bc8c67e2baf56e173cb79fefce8b"
   }
 }
