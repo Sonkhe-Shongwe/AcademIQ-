@@ -544,7 +544,7 @@
     },
     {
       "path": "tests/portable/planning_proposals_store.test.cjs",
-      "purpose": "EV-0248 actual v14 proposal/event/FX-12, rollback, cutoff and recovery suite; 12 authored, syntax checked, not executed",
+      "purpose": "EV-0251 restore fixture workspace version correction; 12 actual cases, corrected syntax checked, runtime pending",
       "status": "implemented"
     },
     {
@@ -564,12 +564,17 @@
     },
     {
       "path": "docs/implementation/P3_M04_VERIFICATION_HANDOFF.md",
-      "purpose": "EV-0249 corrected one-use m249 runtime handoff; m248 consumed",
+      "purpose": "EV-0251 m251 selective owner runtime resume",
       "status": "implemented"
     },
     {
       "path": "tools/diagnostics/p3_m04_retry.py",
       "purpose": "EV-0249 corrected one-use m249 runtime runner; 580 checks pending",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p3_m04_resume.py",
+      "purpose": "EV-0251 one-use m251 selective resume, reconcile m249 37 retained and execute 543 pending",
       "status": "implemented"
     }
   ],
@@ -579,7 +584,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0250 m249 owner-observed 37/580 across four suites, all 82 pins matched; fifth planning_proposals_store PROCESS_FAILED exit 1, 543 uncredited. m248/m249 consumed. Read-only failure diagnostic pending; FX-12/M04 unverified. Prior EV-0243 bounded M03 retained; P3 3/5, 2/3 formal, overall 11/33, 3/11 packages.",
+    "evidenceSummary": "EV-0250 m249 37/580 owner-observed at 82 pins, fifth suite process failed. EV-0251 owner log tail localizes final restore assertion; source audit confirms fixture expects obsolete workspace version. Test-only correction syntax checked, m251 37 retained after receipt reconciliation, 543 pending/34 suites/82 pins. FX-12/M04 pending; P3 3/5, 2/3 formal; overall 11/33, packages 3/11.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 22 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11 accepted at bounded scope.",
@@ -725,7 +730,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "33767e7101e8fc6c6756c9f27e55309baefca55a",
+      "remoteHeadSha": "8dd3ec1459d09096948f1f596f183da976f664c3",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -734,7 +739,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0250 m249 consumed SUITE_STOP, 37/580 owner-observed exact-pin passes retained; planning_proposals_store PROCESS_FAILED exit 1, 543 uncredited. Obtain sanitized existing stdout/stderr tails read-only per P3_M04_VERIFICATION_HANDOFF.md, diagnose first cause before patch/new attempt; reconcile unaffected passing receipts, no blind replay. FX-12/M04 and M05 open; preferences/manual placement/locking remain open. P3 3/5 verified, 2/3 formal, 11/33 overall, 3/11 closed. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0251 m251 owner-local one-use selective M04 resume pending: reconcile original m249 receipts read-only (37 retained), execute 543 pending across 34 suites, 82 pins, six benchmark pairs. Corrected restore fixture expects activation workspace version +1, stale payload retained, no product source changes. Reconcile sanitized result; no blind replay. FX-12/M04 and M05 open; preference/manual placement/locking remain open. P3 3/5 verified, 2/3 formal, 11/33 overall, 3/11 closed. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -899,6 +904,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0250-p3-m04-runtime-stop.md",
       "role": "EV-0250 m249 owner-observed 37/580, actual SQLite integration process failure, diagnostic pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0251-p3-m04-restore-fixture-correction.md",
+      "role": "EV-0251 final restore fixture mismatch corrected, m251 selective resume pending"
     }
   ],
   "existingGovernance": {
@@ -931,6 +940,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "e7eabaff50da570e59fae81199553bfecaacb43db5f18e9d669a0863b67097bd"
+    "canonicalSha256": "9e82e1d43ee0c061842c56da0aa41fbdc706dc94be57ce93d7610bebdf734e25"
   }
 }

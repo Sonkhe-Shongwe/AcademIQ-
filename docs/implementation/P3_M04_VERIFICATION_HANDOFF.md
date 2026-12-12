@@ -1,10 +1,20 @@
-# P3-M04 | EV-0250 m249 stopped, read-only diagnostic pending
+# P3-M04 | EV-0251 selective runtime resume
 
-m249 consumed: 37/580 owner-observed passes in four suites, fifth planning_proposals_store PROCESS_FAILED exit 1, 543 uncredited. See [EV-0250](../evidence/2026-12-12-EV-0250-p3-m04-runtime-stop.md). Do not run m249 again. Retain previous 37 passes at exact pins. In existing Administrator PowerShell run read-only diagnostic:
+m249 stopped after 37/580 owner-observed complete checks. Final integration case has a definite incorrect restoration version expectation; corrected test only. See [EV-0251](../evidence/2026-12-12-EV-0251-p3-m04-restore-fixture-correction.md). New one-use m251 retains 37 through original receipt reconciliation, executes remaining 543 checks (34 suites), 82 exact pins, six benchmark pairs. No replay of m248 or m249. Existing private WSL and tools only.
+
+## Owner action
+Administrator PowerShell in existing primary clone; exact containing EV-0251 revision supplied in response.
 
 ```powershell
-wsl.exe -d Ubuntu-24.04 -- python3 -I -S -B -c "from pathlib import Path; p=Path.home()/'.academiq-p1-verification/qa/m249/attempts/planning_proposals_store'; print('STDOUT:'); print('\n'.join((p/'stdout.log').read_text(errors='replace').splitlines()[-8:])); print('STDERR:'); print('\n'.join((p/'stderr.log').read_text(errors='replace').splitlines()[-35:]))"
+$rev = 'REVISION'
+git fetch origin main
+if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
+$dir = Join-Path (Get-Location) '.academiq-local\diagnostics'
+$runner = Join-Path $dir 'p3_m04_resume.py'
+if (Test-Path $runner) { throw 'RUNNER_EXISTS' }
+python -c "import subprocess,sys; from pathlib import Path; b=subprocess.check_output(['git','show',sys.argv[1]+':tools/diagnostics/p3_m04_resume.py']); p=Path(sys.argv[2]); f=p.open('xb'); f.write(b); f.close()" $rev $runner
+if ($LASTEXITCODE -ne 0) { throw 'STAGING_FAILED' }
+python -I -S -B $runner core $rev
 ```
 
-Share only sanitized synthetic error/stack and last PASS lines. No new test execution or file modifications. Cause not yet known; no speculative patch. Previous handoff retained at 33767e7101e8fc6c6756c9f27e55309baefca55a.
-
+Expected COMPLETE, passed 543, retainedChecks 37, combinedPassed 580, remainingChecks 0. For clipboard after execution: Get-Content -Raw .academiq-local\diagnostics\m251\result.json | Set-Clipboard. Share only sanitized result, no raw logs. If stopped, preserve attempt and inspect first error, no rerun. Actual runner and corrected integration remain unexecuted by connector.
