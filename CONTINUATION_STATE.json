@@ -37,8 +37,8 @@
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
-        "ADR-027 exact installer grant and ADR-028/029/030 one-time WSL setup, APT and recovery grants consumed; ADR-031 bounded FX-06 target purpose fulfilled. No replay or extension. Full original clauses retained in docs/ENGINEERING_DECISIONS_CURRENT.md, docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md and EV-0158 parent state; no alteration of approval boundaries.",
-        "EV-0156 temporary hold fulfilled EV-0167: owner-observed 37 targeted self-tests and 269 new product checks passed; 92 retained at owner-attested provenance. Resume bounded portable P2 under ADR-024. No replay, no CI activation or broader authority.",
+        "ADR-027 exact installer grant and ADR-028/029/030 one-time WSL setup, APT and recovery grants consumed; ADR-031 bounded FX-06 and ADR-032 FX-09 purposes fulfilled. No replay or extension. Full original clauses retained in docs/ENGINEERING_DECISIONS_CURRENT.md, docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md and EV-0158 parent state; no alteration of approval boundaries.",
+        "EV-0156 temporary hold fulfilled EV-0167: owner-observed 37 targeted self-tests and 269 new product checks passed; 92 retained at owner-attested provenance. P2 subsequently accepted EV-0223; P3 portable under ADR-024. No replay, no CI activation or broader authority.",
         "EV-0223 P2 bounded closure accepted; ADR-032 target purpose fulfilled, no replay or extension. P3 portable ADR-024 only, retain applicable TG04 prerequisites and original FX-10/11/12. No installation, new native authority, production, release or A7."
       ],
       "authorizationRequired": false
@@ -188,16 +188,6 @@
   ],
   "artifacts": [
     {
-      "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
-      "purpose": "Exact historical predecessor manifest; no live authority",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-eos-migration.md",
-      "purpose": "Migration and authorization receipt",
-      "status": "implemented"
-    },
-    {
       "path": "docs/ARCHITECTURE.md",
       "purpose": "Provisional logical architecture baseline",
       "status": "accepted"
@@ -208,84 +198,9 @@
       "status": "proposed"
     },
     {
-      "path": "docs/design/DESIGN_SYSTEM.md",
-      "purpose": "Historical A4 design input; adopted preview under ADR-021 controls implementation design; provisional technology/features not independently adopted",
-      "status": "proposed"
-    },
-    {
-      "path": "docs/design/A4_UI_UX_SPECIFICATION.md",
-      "purpose": "Historical A4 design input; adopted preview under ADR-021 controls implementation design; provisional technology/features not independently adopted",
-      "status": "proposed"
-    },
-    {
-      "path": "design/prototype/README.md",
-      "purpose": "Historical original synthetic prototype; reported browser verification; comparison only",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-design-prototype.md",
-      "purpose": "A4 prototype and browser verification receipt",
-      "status": "implemented"
-    },
-    {
       "path": "design/prototype-next/README.md",
       "purpose": "Owner-adopted verified A4 design baseline; executable preview not production",
       "status": "accepted"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-chatgpt-refinement.md",
-      "purpose": "Takeover and candidate render/state checks",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-governance-reconciliation.md",
-      "purpose": "Owner-directed delivery and documentation reconciliation receipt",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-change-review-correctness.md",
-      "purpose": "A4.2 change-review correction and isolated browser evidence",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-build-first-triage.md",
-      "purpose": "A4 build-first daily triage and test source",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-planner-recovery.md",
-      "purpose": "Planner recovery refinement and isolated source verification",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-module-review.md",
-      "purpose": "Module workspace and source trust verification",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-manual-setup-tasks.md",
-      "purpose": "Manual setup and task lifecycle source verification",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-academic-lifecycle.md",
-      "purpose": "Academic setup and lifecycle source verification",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-closure-readiness.md",
-      "purpose": "A4 closure readiness and browser QA handoff",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-narrow-calendar-fix.md",
-      "purpose": "Owner browser QA failure and narrow calendar correction evidence",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-corrected-browser-verification.md",
-      "purpose": "Corrected integrated browser verification and adoption handoff",
-      "status": "verified"
     },
     {
       "path": "docs/implementation/A5_IMPLEMENTATION_BLUEPRINT.md",
@@ -296,11 +211,6 @@
       "path": "docs/implementation/A5_DELIVERY_MATRIX.json",
       "purpose": "Adopted 33 P-series check identities; conditional P8 disposition pending",
       "status": "accepted"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A5-adoption-and-blueprint-start.md",
-      "purpose": "A4 acceptance and A5 grant evidence",
-      "status": "verified"
     },
     {
       "path": "docs/implementation/A5_PHYSICAL_MODEL.json",
@@ -318,11 +228,6 @@
       "status": "proposed"
     },
     {
-      "path": "docs/evidence/2026-12-09-A5-B2-data-contracts.md",
-      "purpose": "B2 structural verification receipt",
-      "status": "verified"
-    },
-    {
       "path": "docs/implementation/A5_TECHNICAL_GATE_PLAN.json",
       "purpose": "Proposed technical gate experiment register",
       "status": "proposed"
@@ -331,11 +236,6 @@
       "path": "docs/implementation/A5_FEASIBILITY_AND_RESOURCE_PLAN.md",
       "purpose": "B3 feasibility, resource and rights decision plan",
       "status": "proposed"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A5-B3-gate-plan.md",
-      "purpose": "B3 structural and arithmetic evidence",
-      "status": "verified"
     },
     {
       "path": "docs/implementation/A5_REQUEST_SCHEMAS.json",
@@ -353,106 +253,6 @@
       "status": "proposed"
     },
     {
-      "path": "docs/evidence/2026-12-10-A5-B4-readiness.md",
-      "purpose": "B4 design and schema-shape evidence",
-      "status": "verified"
-    },
-    {
-      "path": "research/probes/ev0031_portable_probe.py",
-      "purpose": "Exact isolated portable synthetic probe source",
-      "status": "tested"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0031-probe-results.json",
-      "purpose": "Actual portable execution report",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A2-A5-portable-probes.md",
-      "purpose": "A2/A5 grant, ADR-022 adoption and partial feasibility evidence",
-      "status": "verified"
-    },
-    {
-      "path": "research/probes/ev0032_full_catalog_probe.py",
-      "purpose": "Exact isolated full catalog SQLite probe",
-      "status": "tested"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0032-probe-results.json",
-      "purpose": "Executed full catalog probe results",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A2-A5-full-catalog-recovery.md",
-      "purpose": "Full catalog and isolated recovery evidence",
-      "status": "verified"
-    },
-    {
-      "path": "research/probes/ev0033_schedule_probe.cjs",
-      "purpose": "Exact isolated scheduling and validator probe",
-      "status": "tested"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0033-probe-results.json",
-      "purpose": "Actual scheduling probe results",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A2-A5-schedule-validation.md",
-      "purpose": "Isolated TG04 feasibility evidence",
-      "status": "verified"
-    },
-    {
-      "path": "research/probes/ev0034_gold_corpus.json",
-      "purpose": "Frozen original synthetic page-text gold corpus",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/ev0034_extraction_probe.cjs",
-      "purpose": "Exact isolated page-text extraction probe",
-      "status": "tested"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0034-probe-results.json",
-      "purpose": "Actual extraction result and metrics",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A2-A5-extraction-corpus.md",
-      "purpose": "TG03 partial extraction feasibility evidence",
-      "status": "verified"
-    },
-    {
-      "path": "research/probes/ev0035_pdf_probe.py",
-      "purpose": "Exact executed synthetic PDF/worker probe",
-      "status": "tested"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0035-probe-results.json",
-      "purpose": "Actual PDF and worker probe results",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A2-A5-pdf-worker-feasibility.md",
-      "purpose": "TG03 partial PDF and worker feasibility evidence",
-      "status": "verified"
-    },
-    {
-      "path": "research/probes/ev0036_governance_probe.py",
-      "purpose": "Exact isolated Git recovery and package inventory probe",
-      "status": "tested"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0036-probe-results.json",
-      "purpose": "Actual Git recovery and dependency inventory plus connector checks",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A2-A5-governance-rights-readiness.md",
-      "purpose": "Governance and rights feasibility evidence",
-      "status": "verified"
-    },
-    {
       "path": "docs/implementation/A5_GATE_CONSOLIDATION.md",
       "purpose": "Consolidated gate residuals and proposed phased route",
       "status": "proposed"
@@ -463,29 +263,9 @@
       "status": "tested"
     },
     {
-      "path": "tests/portable/command_boundary.test.cjs",
-      "purpose": "Executable portable core source tests",
-      "status": "tested"
-    },
-    {
       "path": "src/portable/README.md",
       "purpose": "Portable core integration and limitations",
       "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0037-core-results.json",
-      "purpose": "Actual P0 source assertion result",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A6-P0-command-boundary.md",
-      "purpose": "A5 adoption, phased A6 authority and P0 implementation evidence",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0038-documentation-audit.md",
-      "purpose": "Repository-wide documentation audit and reconciliation evidence",
-      "status": "verified"
     },
     {
       "path": "src/portable/core/sqlite_store.cjs",
@@ -493,54 +273,9 @@
       "status": "tested"
     },
     {
-      "path": "tests/portable/sqlite_store.test.cjs",
-      "purpose": "Executed synthetic SQLite adapter and coordinator test suite",
-      "status": "tested"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0039-sqlite-results.json",
-      "purpose": "Actual P0 SQLite assertion results and source hashes",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A6-P0-sqlite-store.md",
-      "purpose": "P0 durable SQLite source evidence, dependency preflight and limitations",
-      "status": "verified"
-    },
-    {
       "path": "src/portable/core/storage_guards.cjs",
       "purpose": "Portable schema and private POSIX database path guards",
       "status": "tested"
-    },
-    {
-      "path": "tests/portable/storage_guards.test.cjs",
-      "purpose": "20 executed portable storage guard assertions",
-      "status": "tested"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0040-storage-guards-results.json",
-      "purpose": "EV-0040 result transcript and tested source hashes",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A6-P0-storage-guards.md",
-      "purpose": "P0 schema and storage hardening evidence and residual limits",
-      "status": "verified"
-    },
-    {
-      "path": "tests/portable/response_integration.test.cjs",
-      "purpose": "29 representative actual request-boundary/SQLite response and rollback assertions",
-      "status": "tested"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0041-response-integration-results.json",
-      "purpose": "EV-0041 observed results and exact source/schema pins",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A6-P0-response-integration.md",
-      "purpose": "P0 response integration evidence and limits",
-      "status": "verified"
     },
     {
       "path": "src/portable/core/file_custody.cjs",
@@ -548,39 +283,9 @@
       "status": "tested"
     },
     {
-      "path": "tests/portable/file_custody.test.cjs",
-      "purpose": "22 actual SQLite/filesystem custody assertions",
-      "status": "tested"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0042-file-custody-results.json",
-      "purpose": "EV-0042 observed results and source pins",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A6-P0-file-custody.md",
-      "purpose": "P0 private file custody evidence and limitations",
-      "status": "verified"
-    },
-    {
       "path": "src/portable/core/private_backup.cjs",
       "purpose": "Private consistent database/file backup creation and independent validation",
       "status": "tested"
-    },
-    {
-      "path": "tests/portable/private_backup.test.cjs",
-      "purpose": "22 actual SQLite/filesystem backup assertions",
-      "status": "tested"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0043-private-backup-results.json",
-      "purpose": "EV-0043 observed test results and source pins",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A6-P0-private-backup.md",
-      "purpose": "P0 backup verification evidence and limits",
-      "status": "verified"
     },
     {
       "path": "src/portable/core/restore_staging.cjs",
@@ -588,118 +293,8 @@
       "status": "tested"
     },
     {
-      "path": "tests/portable/restore_staging.test.cjs",
-      "purpose": "21 actual SQLite/filesystem restore assertions",
-      "status": "tested"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0044-restore-staging-results.json",
-      "purpose": "EV-0044 observed test results and exact source pins",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A6-P0-restore-staging.md",
-      "purpose": "P0 restore staging evidence and limitations",
-      "status": "verified"
-    },
-    {
       "path": "src/portable/core/foundation_runtime.cjs",
       "purpose": "Trusted portable POSIX startup and recovery status",
-      "status": "tested"
-    },
-    {
-      "path": "tests/portable/foundation_readiness.test.cjs",
-      "purpose": "15 startup and leaf-process readiness assertions",
-      "status": "tested"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0045-foundation-readiness-results.json",
-      "purpose": "EV-0045 observed results and source pins",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A6-P0-foundation-readiness.md",
-      "purpose": "P0 foundation readiness evidence and limits",
-      "status": "verified"
-    },
-    {
-      "path": "docs/implementation/P0_TARGET_VERIFICATION_HANDOFF.md",
-      "purpose": "Consolidated P0 target inventory and authority handoff",
-      "status": "proposed"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0046-owner-windows-preflight.md",
-      "purpose": "Sanitized owner-reported partial target preflight and closure priority",
-      "status": "proposed"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0047-windows-toolchain-candidate.md",
-      "purpose": "Sanitized exact owner toolchain inventory and independent ancestor verification",
-      "status": "verified"
-    },
-    {
-      "path": "docs/implementation/P0_NATIVE_PROBE_PLAN.md",
-      "purpose": "Proposed exact direct-pin isolated Windows native probe and authority sequence",
-      "status": "proposed"
-    },
-    {
-      "path": "research/probes/p0_native/README.md",
-      "purpose": "Authorized isolated native feasibility scaffold; compile pending",
-      "status": "proposed"
-    },
-    {
-      "path": "research/probes/p0_native/audit_dependencies.py",
-      "purpose": "Six synthetic crate audit tests passed; actual dependency audit pending",
-      "status": "tested"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0048-native-probe-preparation.md",
-      "purpose": "ADR-025 scope, prepared operation and observed source checks",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0048-native-probe-results.json",
-      "purpose": "Exact scaffold pins and pre-build audit/mock results",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0049-state-schema-correction.md",
-      "purpose": "Owner-reported native validator failure and verified connector-side correction",
-      "status": "verified"
-    },
-    {
-      "path": "research/probes/p0_native/check_lock.py",
-      "purpose": "Standalone pre-fetch lock validation; six synthetic tests",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p0_native/test_check_lock.py",
-      "purpose": "Six executed standalone lock checks",
-      "status": "tested"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0050-native-lock-resume.md",
-      "purpose": "Owner-reported native validation and lock resolution; quoting failure and correction",
-      "status": "verified"
-    },
-    {
-      "path": "research/probes/p0_native/export_review.py",
-      "purpose": "Targeted build-script and license exception evidence exporter; 4 synthetic checks",
-      "status": "tested"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0051-native-dependency-audit.md",
-      "purpose": "Independent lock/audit/license bundle reconciliation and remaining review",
-      "status": "verified"
-    },
-    {
-      "path": "research/probes/p0_native/migrate_workspace.py",
-      "purpose": "One-time verified workspace migration; five synthetic tests",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p0_native/test_migrate_workspace.py",
-      "purpose": "Five executed migration tests",
       "status": "tested"
     },
     {
@@ -708,573 +303,8 @@
       "status": "accepted"
     },
     {
-      "path": "docs/evidence/2026-12-10-EV-0052-permanent-local-workspace.md",
-      "purpose": "Owner-reported export success and workspace migration evidence",
-      "status": "verified"
-    },
-    {
-      "path": "research/probes/p0_native/build_probe.ps1",
-      "purpose": "Prepared permanent-workspace locked offline native debug build and optional launch",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0053-native-build-readiness.md",
-      "purpose": "Independent uploaded build-review reconciliation and bounded build readiness",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0054-native-build-and-bridge.md",
-      "purpose": "Owner-reported Windows build, rendered window and actual bridge pass",
-      "status": "verified"
-    },
-    {
-      "path": "research/probes/p0_native/measure_probe.ps1",
-      "purpose": "Prepared three-trial native debug resource pilot; Windows execution pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0055-native-exit-resource-pilot.md",
-      "purpose": "Owner screenshot executable hash and normal main-process exit",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0056-native-resource-pilot-result.md",
-      "purpose": "Independently inspected uploaded Windows log and partial resource report with limitations",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0056-resource-summary.json",
-      "purpose": "Sanitized measured native pilot summary and input hashes",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0057-resource-retry-lifecycle.md",
-      "purpose": "Verified uploaded resource retry and bounded lifecycle analysis",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0057-resource-retry-summary.json",
-      "purpose": "Sanitized three trial summary and input fingerprint",
-      "status": "verified"
-    },
-    {
-      "path": "research/probes/p0_native/diagnose_lifetime.ps1",
-      "purpose": "Targeted main process lifetime diagnostic; Windows execution pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0058-native-lifetime-result.md",
-      "purpose": "Verified uploaded 30-second lifetime result and limitations",
-      "status": "verified"
-    },
-    {
-      "path": "docs/implementation/P0_NATIVE_ADAPTER_PROPOSAL.md",
-      "purpose": "Owner-adopted phased native P0 implementation scope and sequence under ADR-026",
-      "status": "accepted"
-    },
-    {
       "path": "src/native/p0_store/README.md",
       "purpose": "Native store source and limitations",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p0_store/src/lib.rs",
-      "purpose": "Trusted native schema initialization/current verification; Rust tests pending",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p0_native/prepare_store.py",
-      "purpose": "Five tested synthetic dependency review checks; Windows Cargo preparation pending",
-      "status": "tested"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0059-native-store-start.md",
-      "purpose": "Native implementation grant, upstream preflight and executed SQL/utility evidence",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0059-native-store-results.json",
-      "purpose": "SQL projection and synthetic audit results with exact source pins",
-      "status": "verified"
-    },
-    {
-      "path": "research/probes/p0_native/test_store.py",
-      "purpose": "Offline locked native store test runner; target execution pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0060-native-store-review.md",
-      "purpose": "Independent native store review ZIP verification and bounded test readiness",
-      "status": "verified"
-    },
-    {
-      "path": "src/native/p0_store/src/transaction.rs",
-      "purpose": "Trusted synthetic transaction source and nine unexecuted native tests",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0061-native-store-tests-and-transactions.md",
-      "purpose": "Verified uploaded native schema log and transaction implementation handoff",
-      "status": "verified"
-    },
-    {
-      "path": "src/native/p0_store/src/upgrade.rs",
-      "purpose": "Synthetic backup-protected native migration source and nine pending tests",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0062-native-transaction-pass-and-migration.md",
-      "purpose": "Verified uploaded native transaction log and migration handoff",
-      "status": "verified"
-    },
-    {
-      "path": "src/native/p0_desktop/README.md",
-      "purpose": "Prepared integrated desktop synthetic source and scope",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p0_desktop/src/main.rs",
-      "purpose": "Prepared Tauri fixed SQLite command and lifecycle instrumentation; target build pending",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p0_desktop/frontend/probe.js",
-      "purpose": "Six executed mocked frontend checks, target IPC pending",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p0_native/integrate_probe.py",
-      "purpose": "Prepared combined offline build and two-launch persistence verification runner",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0063-native-migration-pass-desktop-integration.md",
-      "purpose": "Verified uploaded native migration test log and integration handoff",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0064-native-desktop-partial-results.md",
-      "purpose": "Verified two native integration run logs; remaining packet pending",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0065-integrated-pass-abrupt-exit.md",
-      "purpose": "Verified complete integrated desktop packet and abrupt-exit test handoff",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0066-documentation-audit.md",
-      "purpose": "EV-0066 current documentation cleanup, directive alignment and continuity optimization",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0067-abrupt-pass-private-path.md",
-      "purpose": "EV-0067 independently inspected Windows recovery test evidence and prepared private path/ACL slice",
-      "status": "verified"
-    },
-    {
-      "path": "src/native/p0_store/src/private_path.rs",
-      "purpose": "Native Windows trusted synthetic private directory/database family guard and ten tests; Windows execution pending",
-      "status": "proposed"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0068-private-path-inheritance-correction.md",
-      "purpose": "EV-0068 independently inspected 39/40 Windows suite and targeted inheritance fixture correction",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0069-private-path-pass-sqlite-custody.md",
-      "purpose": "EV-0069 verified private-path suite and actual private SQLite custody preparation",
-      "status": "verified"
-    },
-    {
-      "path": "src/native/p0_store/src/private_store.rs",
-      "purpose": "Native synthetic private SQLite creation/reopen, custody validation and ten integration tests; Windows execution pending",
-      "status": "proposed"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0070-sqlite-owner-correction.md",
-      "purpose": "EV-0070 source-matched partial Windows test evidence and targeted same-user default-owner correction",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0071-sqlite-pass-native-promotion.md",
-      "purpose": "EV-0071 source-matched 50/50 native test evidence and native staged-file promotion preparation",
-      "status": "verified"
-    },
-    {
-      "path": "src/native/p0_store/src/file_custody.rs",
-      "purpose": "Trusted synthetic Windows staged file promotion/reconciliation and ten tests; target execution pending",
-      "status": "proposed"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0072-native-promotion-pass-backup.md",
-      "purpose": "EV-0072 source-matched 60/60 native test evidence and private backup preparation",
-      "status": "verified"
-    },
-    {
-      "path": "src/native/p0_store/src/private_backup.rs",
-      "purpose": "Trusted synthetic Windows backup bundle, verified snapshot inventory and ten tests; target execution pending",
-      "status": "proposed"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0073-native-backup-pass-restore-staging.md",
-      "purpose": "EV-0073 source-matched 70/70 native test evidence and isolated restore staging preparation",
-      "status": "verified"
-    },
-    {
-      "path": "src/native/p0_store/src/restore_staging.rs",
-      "purpose": "Trusted synthetic Windows isolated restore generation, exact inventory verification and ten tests; target execution pending",
-      "status": "proposed"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0074-milestone-reporting.md",
-      "purpose": "EV-0074 supplementary native milestone reporting baseline; no new runtime or formal acceptance",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0075-restore-pass-selection.md",
-      "purpose": "EV-0075 source-matched 80/80 native test evidence and sealed selection preparation",
-      "status": "verified"
-    },
-    {
-      "path": "src/native/p0_store/src/restore_selection.rs",
-      "purpose": "Trusted synthetic sealed restore selection journal, epoch and cooperative lease, ten tests; execution pending",
-      "status": "proposed"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0076-selection-pass-activation.md",
-      "purpose": "EV-0076 source-matched 90/90 native test evidence and writable activation preparation",
-      "status": "verified"
-    },
-    {
-      "path": "src/native/p0_store/src/restore_activation.rs",
-      "purpose": "Trusted synthetic native writable restore activation, retained prior backup, epoch checks and cooperative work permits; ten tests unexecuted",
-      "status": "proposed"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0077-phase-closure-roadmap.md",
-      "purpose": "EV-0077 verified native activation result and owner-directed phase closure reporting audit",
-      "status": "verified"
-    },
-    {
-      "path": "src/native/p0_store/src/native_worker.rs",
-      "purpose": "Synthetic Windows Job Object worker lifecycle first slice, target execution pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0078-native-worker-lifecycle-prepared.md",
-      "purpose": "Owner resumption and prepared target operation",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0079-worker-tree-partial-pass.md",
-      "purpose": "Verified partial native worker result and prepared causal correction",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0080-worker-accounting-diagnostic.md",
-      "purpose": "Verified repeated partial worker result, documented accounting defect and second prepared correction",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0081-console-host-root-cause.md",
-      "purpose": "Independent diagnostic evidence and narrow authorized correction",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0082-detached-worker-pass.md",
-      "purpose": "Verified detached Rust worker correction and M07 milestone evidence",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0083-worker-crash-proof-prepared.md",
-      "purpose": "Prepared actual synthetic supervisor-death and fail-closed restart proof",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0084-worker-crash-pass-limit-proof.md",
-      "purpose": "EV-0084 fixture 019 107/107 and independently matched source hashes; limit proof prepared",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0085-worker-limits-pass-deadline.md",
-      "purpose": "EV-0085 fixture 020 109/109 and matched source hashes; unattended deadline prepared",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0086-worker-deadline-pass-settlement.md",
-      "purpose": "EV-0086 fixture 021 111/111 and matched source pins; settlement recovery prepared",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0087-settlement-scope-regression-fix.md",
-      "purpose": "EV-0087 fixture 022 failed 106/113; exact scope regression diagnosed and narrow correction prepared",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0088-settlement-pass-admission-recovery.md",
-      "purpose": "EV-0088 fixture 023 113/113; seven regressions resolved; prelaunch recovery prepared",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0089-prelaunch-pass-final-worker-recovery.md",
-      "purpose": "EV-0089 fixture 024 115/115 independently hashed; final bounded M08 recovery source implemented, target unverified",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0090-worker-final-batch-partial-failure.md",
-      "purpose": "EV-0090 fixture 025 114/116 failed; exact diagnostic evidence and read-only handoff",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0091-worker-memory-diagnosis.md",
-      "purpose": "EV-0091 both fixture 025 admission denials diagnosed; controlled unchanged-source rerun prepared",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0092-worker-milestone-closure.md",
-      "purpose": "EV-0092 fixture 026 116/116 and exact real restart 1/1; bounded M08 verified",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0093-integrated-desktop-source.md",
-      "purpose": "EV-0093 M09 desktop integration source and guarded verification prepared",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0094-m09-regression-pass-staging-resume.md",
-      "purpose": "EV-0094 fixture 027 native regression verified, desktop staging refusal and guarded resume",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0095-admin-runtime-pilot.md",
-      "purpose": "EV-0095 owner build screenshot and elevated pilot runner prepared",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0096-m09-process-exit-capture.md",
-      "purpose": "EV-0096 first elevated application journey evidence and exit capture correction",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0097-m09-integrated-pilot-pass.md",
-      "purpose": "EV-0097 integrated desktop elevated pilot pass, measured resource analysis and final acceptance preparation",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0098-p0-package-preparation.md",
-      "purpose": "EV-0098 guarded exact build package-only preparation and installer/tool inventory",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0099-package-pass-evidence-vault.md",
-      "purpose": "EV-0099 owner package pass screenshot and local evidence preservation preparation",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0100-documentation-audit.md",
-      "purpose": "EV-0100 documentation audit",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0101-snapshot-pass-nsis-preflight.md",
-      "purpose": "EV-0101 owner screenshot snapshot pass, upstream NSIS preflight; no binary inspection or formal acceptance",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0102-nsis-verified-compile-prepared.md",
-      "purpose": "EV-0102 owner-reported NSIS archive verification and compile-only operation preparation",
-      "status": "verified"
-    },
-    {
-      "path": "research/probes/p0_native/compile_p0_installer.py",
-      "purpose": "Guarded local installer compilation runner; target execution pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0103-installer-compiled-owner-review.md",
-      "purpose": "EV-0103 owner-reported compilation pass and outstanding owner decisions",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0104-installed-acceptance-grant.md",
-      "purpose": "EV-0104 owner approval and bounded acceptance plan",
-      "status": "verified"
-    },
-    {
-      "path": "research/probes/p0_native/accept_p0_installed.py",
-      "purpose": "Guarded installed acceptance batch; target execution pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0105-administrator-only-workflow.md",
-      "purpose": "Owner administrator-only workflow clarification and pre-installation refusal reconciliation",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0106-offline-route-reconciliation.md",
-      "purpose": "Pre-install offline route refusal, causal diagnosis and narrowly corrected runner",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0107-installed-startup-path-diagnosis.md",
-      "purpose": "EV-0107 installation pass, native startup failure and scoped resume",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0108-recovery-pass-measurement-retry.md",
-      "purpose": "Installed recovery marker and incomplete measurement reconciliation; bounded retry",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0109-installed-batch-pass.md",
-      "purpose": "Owner-reported installed batch pass, safe removal and closure trace",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0110-p0-bounded-closure.md",
-      "purpose": "P0 closure adjudication against original three bounded checks, exact observed metrics and residuals",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0111-p0-final-consolidation.md",
-      "purpose": "Final P0 documentation and repository structural health consolidation; closure evidence unchanged",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0112-p1-programme-period-portable.md",
-      "purpose": "P1-M01 portable programme/period implementation, exact source and contract projection, 33/33 new and 26/26 affected P0 regression",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0113-p1-module-membership-portable.md",
-      "purpose": "P1-M02 module and membership portable verification, 30/30 new, 33/33 M01 and 26/26 P0 regressions",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0114-p1-workspace-source-slice.md",
-      "purpose": "P1-M03 partial logical source associations and workspace projections: 17/17 new, 89/89 regression; duplicate import revisions outstanding",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0115-p1-scoped-revision-identity.md",
-      "purpose": "P1-M03 remaining scoped revision identity and candidate isolation; 19/19 new, 106/106 regression; bounded milestone verification",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0116-p1-academic-lifecycle-slice.md",
-      "purpose": "Partial P1-M04: restore all academic record kinds and history preservation; 17/17 new and 125/125 regressions; task/reminder suppression outstanding",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0117-p1-work-lifecycle.md",
-      "purpose": "P1-M04 remaining real persisted task/reminder lifecycle; 16/16 new and 142/142 regression; bounded portable milestone verified",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0118-p1-workspace-http-slice.md",
-      "purpose": "Partial P1-M05 real portable workspace HTTP/form/store slice: 19/19, 158/158 regression; Chromium policy blocked before keyboard checks",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0119-p1-workspace-controls.md",
-      "purpose": "P1-M05 expanded actual portable workspace controls, 42/42 HTTP including 23 new; 158/158 core regressions; browser unexecuted",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0120-p1-browser-route-blocker.md",
-      "purpose": "P1 browser route diagnostic, exact nine local source/test pins matched, environment restriction unchanged; no new runtime assertions or credit",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0121-p1-wsl-setup-grant.md",
-      "purpose": "Explicit ADR-028 owner grant and PREPARED P1-WSL-001 operation, no execution/acceptance credit",
-      "status": "verified"
-    },
-    {
-      "path": "docs/implementation/P1_WSL_VERIFICATION_HANDOFF.md",
-      "purpose": "Pinned one-time WSL synthetic verification setup handoff; owner-local result pending",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p1_wsl/prepare.py",
-      "purpose": "Project-scoped dependency setup and browser test runner; authored, not executed",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0122-p1-wsl-library-recovery-grant.md",
-      "purpose": "ADR-029 narrowly approved Ubuntu libraries and reconciled P1-WSL-001 reported failure; P1-WSL-002 prepared",
-      "status": "verified"
-    },
-    {
-      "path": "research/probes/p1_wsl/recover.py",
-      "purpose": "Guarded approved library install and retained-browser credits/test recovery runner; authored, execution pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0123-p1-wsl-diagnostic-recovery.md",
-      "purpose": "EV-0123 complete owner-supplied diagnostic assessment and approved APT index refresh, P1-WSL-003 prepared",
-      "status": "verified"
-    },
-    {
-      "path": "research/probes/p1_wsl/recover_003.py",
-      "purpose": "Guarded refreshed APT recovery, separate browser readiness and exact test stages; authored, execution pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0124-p1-browser-verified.md",
-      "purpose": "Owner-reported WSL readiness, exact origin/label candidate, 42/42 HTTP and 24/24 browser, bounded M05 milestone verified",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0125-p1-academic-recovery-prepared.md",
-      "purpose": "P1 recovery audit and academic v7 backup/sealed restore source prepared; 20 new cases authored, runtime pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0126-p1-academic-recovery-verified.md",
-      "purpose": "Owner-reported EV-0125 academic DB+blob backup and sealed restore 20/20; P0 regression 43/43, seven exact source pins, exit 0",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0127-p1-writable-activation-prepared.md",
-      "purpose": "P1 writable activation and v6-v7 migration interruption candidate, 27 runtime checks prepared, syntax and isolated lease probe only",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0128-p1-writable-activation-verified.md",
-      "purpose": "Owner-reported exact EV-0127 activation 22/22 and migration interruption 5/5, seven pins and exit 0",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0129-p1-closure-adjudication.md",
-      "purpose": "Independent P1 closure adjudication, two original portable checks passed; FX-06 target and remaining custody proof held",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0130-p1-migration-custody-target-grant.md",
-      "purpose": "ADR-031 bounded P1 native target grant and portable migration custody candidate; 10 new tests plus 85 affected regressions pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/implementation/P1_TARGET_VERIFICATION_PLAN.md",
-      "purpose": "Minimal P1 FX-06 Windows target plan, conditional on portable migration custody proof and exact preflight",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p1_wsl/verify_migration_custody.py",
-      "purpose": "Pinned non-root WSL migration custody verification runner, 95 planned checks",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0131-p1-migration-custody-verified.md",
-      "purpose": "EV-0130 migration custody 10/10 and affected recovery regressions 85/85, owner-uploaded complete output, 22 pins reconciled",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0132-p1-native-schema-preflight.md",
-      "purpose": "P1 native adapter audit, exact five academic DDL templates and schema candidate, read-only target preflight prepared",
       "status": "implemented"
     },
     {
@@ -1283,212 +313,7 @@
       "status": "implemented"
     },
     {
-      "path": "research/probes/p1_native/preflight.py",
-      "purpose": "Read-only Windows toolchain and prior selected dependency/cache verification",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0133-p1-native-preflight-verified.md",
-      "purpose": "Owner-reported pinned Windows preflight pass: nine prior artifacts, 252 selected cached archive identities, installed toolchain and registration",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0134-p1-native-lifecycle-candidate.md",
-      "purpose": "Bounded native FX-06 transaction and Windows private store candidate, 11 new tests authored, runtime pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0135-documentation-audit.md",
-      "purpose": "Documentation-only P1 audit, current routing, authority, evidence and acceptance reconciliation; historical records preserved",
-      "status": "verified"
-    },
-    {
-      "path": "src/native/p1_target/academic_custody.rs",
-      "purpose": "EV-0136 fixed registered/pending academic native custody source candidate; runtime unverified",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0136-p1-native-custody-candidate.md",
-      "purpose": "EV-0136 source candidate and verification limits; no new acceptance",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p1_target/academic_backup.rs",
-      "purpose": "EV-0137 bounded academic backup and sealed restore staging source candidate; runtime unverified",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0137-p1-native-backup-staging-candidate.md",
-      "purpose": "EV-0137 source and verification limits; no acceptance",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p1_target/academic_activation.rs",
-      "purpose": "EV-0138 bounded native writable activation source candidate; runtime unverified",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0138-p1-native-activation-candidate.md",
-      "purpose": "EV-0138 source and verification limits; no acceptance",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p1_target/desktop/src/main.rs",
-      "purpose": "EV-0139 bounded native desktop candidate; runtime unverified",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p1_target/desktop/frontend/index.html",
-      "purpose": "EV-0139 bounded native desktop candidate; runtime unverified",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p1_target/desktop/frontend/workspace.js",
-      "purpose": "EV-0139 bounded native desktop candidate; runtime unverified",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p1_target/desktop/frontend/workspace.css",
-      "purpose": "EV-0139 bounded native desktop candidate; runtime unverified",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p1_target/desktop/Cargo.toml",
-      "purpose": "EV-0139 bounded native desktop candidate; runtime unverified",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p1_target/desktop/build.rs",
-      "purpose": "EV-0139 bounded native desktop candidate; runtime unverified",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p1_target/desktop/tauri.conf.json",
-      "purpose": "EV-0139 bounded native desktop candidate; runtime unverified",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p1_target/desktop/capabilities/academic-main.json",
-      "purpose": "EV-0139 bounded native desktop candidate; runtime unverified",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0139-p1-native-desktop-candidate.md",
-      "purpose": "EV-0139 source and verification limits; no acceptance",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p1_native/run_target.py",
-      "purpose": "EV-0140 consolidated target runner/handoff/evidence; runtime unverified",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/implementation/P1_NATIVE_VERIFICATION_HANDOFF.md",
-      "purpose": "EV-0140 consolidated target runner/handoff/evidence; runtime unverified",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0140-p1-native-target-runner.md",
-      "purpose": "EV-0140 consolidated target runner/handoff/evidence; runtime unverified",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0141-p1-runner-lock-scope-correction.md",
-      "purpose": "EV-0141 pre-execution runner correction evidence; no acceptance",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p1_native/diagnose_unpacked.py",
-      "purpose": "EV-0142 attempt 001 reconciliation and read-only diagnostic; runtime pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0142-p1-target-attempt001-stop.md",
-      "purpose": "EV-0142 attempt 001 reconciliation and read-only diagnostic; runtime pending",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p1_native/recover_readme_and_run.py",
-      "purpose": "EV-0143 diagnosis reconciliation and bounded recovery; execution pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0143-p1-readme-recovery.md",
-      "purpose": "EV-0143 diagnosis reconciliation and bounded recovery; execution pending",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p1_native/reconcile_readme_occupant_and_run.py",
-      "purpose": "EV-0144 destination conflict reconciliation and bounded correction; execution pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0144-p1-readme-destination-stop.md",
-      "purpose": "EV-0144 destination conflict reconciliation and bounded correction; execution pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0145-p1-windows-readme-alias.md",
-      "purpose": "EV-0145 upstream alias identification and strict verification correction; runtime pending",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p1_native/diagnose_desktop_stop.py",
-      "purpose": "EV-0146 native pass/desktop stop reconciliation; diagnosis pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0146-p1-native-tests-pass-desktop-stop.md",
-      "purpose": "EV-0146 native pass/desktop stop reconciliation; diagnosis pending",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p1_native/finish_keyboard.py",
-      "purpose": "EV-0147 guided keyboard continuation and diagnostic reconciliation; owner run pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0147-p1-guided-keyboard-continuation.md",
-      "purpose": "EV-0147 guided keyboard continuation and diagnostic reconciliation; owner run pending",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p1_native/finish_restart.py",
-      "purpose": "EV-0148 simplified restart verification; owner execution pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0148-p1-simplified-restart.md",
-      "purpose": "EV-0148 simplified restart verification; owner execution pending",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p1_native/finish_restart_immutable.py",
-      "purpose": "EV-0149 non-mutating restart readback correction and evidence; Windows pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0149-p1-restart-readback-correction.md",
-      "purpose": "EV-0149 non-mutating restart readback correction and evidence; Windows pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0150-p1-bounded-closure.md",
-      "purpose": "EV-0150 independent bounded P1 closure adjudication of owner-observed FX-06 and retained source evidence",
-      "status": "verified"
-    },
-    {
       "path": "src/portable/core/assessment_records.cjs",
-      "purpose": "EV-0151 bounded P2 assessment foundation and evidence; integration pending",
-      "status": "implemented"
-    },
-    {
-      "path": "tests/portable/assessment_records.test.cjs",
-      "purpose": "EV-0151 bounded P2 assessment foundation and evidence; integration pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0151-p2-assessment-foundation.md",
       "purpose": "EV-0151 bounded P2 assessment foundation and evidence; integration pending",
       "status": "implemented"
     },
@@ -1498,189 +323,9 @@
       "status": "tested"
     },
     {
-      "path": "docs/evidence/2026-12-11-EV-0152-p2-reviewed-assessment-changes.md",
-      "purpose": "EV-0152 reviewed change evidence and pending integration",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p2_portable/verify_assessment.py",
-      "purpose": "EV-0153 automated exact portable verification handoff; owner execution pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0153-p2-integrated-verification-handoff.md",
-      "purpose": "EV-0153 pending integrated verification and environment limits",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p2_portable/resume_assessment.py",
-      "purpose": "EV-0154 exact regression resume with child-only permission fixture correction",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0154-p2-permission-fixture-correction.md",
-      "purpose": "EV-0154 owner partial result and diagnosis",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p2_portable/finish_regression.py",
-      "purpose": "EV-0155 exact remaining regression continuation with count reconciliation",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0155-p2-test-count-reconciliation.md",
-      "purpose": "EV-0155 owner result and audited test inventory",
-      "status": "implemented"
-    },
-    {
       "path": "docs/implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md",
       "purpose": "EV-0156 canonical diagnostic framework policy",
       "status": "accepted"
-    },
-    {
-      "path": "tools/diagnostics/core.py",
-      "purpose": "EV-0156 POSIX local evidence and execution core",
-      "status": "tested"
-    },
-    {
-      "path": "tools/diagnostics/test_core.py",
-      "purpose": "EV-0156 14 synthetic diagnostic self-tests",
-      "status": "tested"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0156-diagnostic-foundation.md",
-      "purpose": "EV-0156 diagnostic evidence and P2 interruption",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/local.py",
-      "purpose": "EV-0157 POSIX diagnostic controller and legacy importer",
-      "status": "tested"
-    },
-    {
-      "path": "tools/diagnostics/test_local.py",
-      "purpose": "EV-0157 13 synthetic controller self-tests",
-      "status": "tested"
-    },
-    {
-      "path": "tools/diagnostics/p2_registry.json",
-      "purpose": "EV-0157 exact P2 source and test registry",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0157-diagnostic-controller.md",
-      "purpose": "EV-0157 diagnostic controller evidence; real preflight pending",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/bridge.py",
-      "purpose": "EV-0158 narrow Windows/WSL preflight bridge candidate",
-      "status": "tested"
-    },
-    {
-      "path": "tools/diagnostics/test_bridge.py",
-      "purpose": "EV-0158 twelve synthetic bridge self-tests",
-      "status": "tested"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0158-diagnostic-bridge.md",
-      "purpose": "EV-0158 bridge verification and owner preflight handoff",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/implementation/ADVF_PREFLIGHT_HANDOFF.md",
-      "purpose": "EV-0159 canonical unchanged EV-0158 bounded preflight handoff",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0159-diagnostic-consolidation-audit.md",
-      "purpose": "EV-0159 combined 39-test verification and consolidation audit",
-      "status": "tested"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0160-diagnostic-preflight-observed.md",
-      "purpose": "EV-0160 owner-observed preflight result and pending provenance boundary",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0161-diagnostic-provenance-admission.md",
-      "purpose": "EV-0161 owner provenance confirmation and isolated admission planning verification",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0162-diagnostic-bounded-receipts.md",
-      "purpose": "EV-0162 bounded capture and suite receipt synthetic verification",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0163-diagnostic-fixed-batch.md",
-      "purpose": "EV-0163 fixed P2 batch library and synthetic integration verification",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0164-diagnostic-status-handoff.md",
-      "purpose": "EV-0164 full execute synthetic verification and status-only handoff",
-      "status": "verified"
-    },
-    {
-      "path": "docs/implementation/ADVF_STATUS_HANDOFF.md",
-      "purpose": "Exact status-only owner-local handoff; not product execution",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0165-status-bootstrap-transport.md",
-      "purpose": "EV-0165 bootstrap transport failure and bounded correction evidence",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0166-status-pass-and-run-handoff.md",
-      "purpose": "EV-0166 owner-observed status pass and bounded run dispatch verification",
-      "status": "verified"
-    },
-    {
-      "path": "docs/implementation/ADVF_RUN_HANDOFF.md",
-      "purpose": "Exact gated run-0166-001 owner-local handoff",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0167-p2-regression-complete.md",
-      "purpose": "EV-0167 owner-observed complete pinned P2 regression and diagnostic hold disposition",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0168-assessment-custody-backup-staging.md",
-      "purpose": "EV-0168 v9 backup and sealed staging candidate and verification limits",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0169-assessment-upgrade-activation.md",
-      "purpose": "EV-0169 staged assessment upgrade and writable activation candidate, targeted verification inventory",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0170-recovery-verification-handoff.md",
-      "purpose": "EV-0170 targeted recovery verification routing and isolated validation evidence",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/implementation/P2_RECOVERY_VERIFICATION_HANDOFF.md",
-      "purpose": "Exact single-attempt owner-local recovery verification handoff",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0171-assessment-recovery-pass.md",
-      "purpose": "EV-0171 owner-observed assessment recovery verification and lifecycle inventory reconciliation",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0172-assessment-workspace-candidate.md",
-      "purpose": "EV-0172 opt-in v9 assessment workspace candidate and isolated presentation evidence",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0173-assessment-workspace-verification-handoff.md",
-      "purpose": "EV-0173 assessment browser journey and fixed verification scope",
-      "status": "implemented"
     },
     {
       "path": "docs/implementation/P2_WORKSPACE_VERIFICATION_HANDOFF.md",
@@ -1688,113 +333,8 @@
       "status": "implemented"
     },
     {
-      "path": "docs/evidence/2026-12-11-EV-0174-browser-smoke-stop.md",
-      "purpose": "EV-0174 owner-observed browser smoke stop and read-only diagnostic routing",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0175-independent-http-verification.md",
-      "purpose": "EV-0175 owner diagnostic reconciliation and independent HTTP routing",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0176-http-pass-browser-correction.md",
-      "purpose": "EV-0176 HTTP pass and bounded browser-only correction",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0177-p2-m01-bounded-closure.md",
-      "purpose": "EV-0177 browser verification and bounded P2-M01 milestone closure",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0178-typed-official-deadline-candidate.md",
-      "purpose": "EV-0178 typed official deadline product increment and isolated time tests",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0179-repository-documentation-audit.md",
-      "purpose": "EV-0179 repository-wide documentation inventory and active-record cleanup evidence",
-      "status": "verified"
-    },
-    {
       "path": "src/portable/core/personal_target.cjs",
       "purpose": "Explicit v10 personal target port verified EV-0186 bounded portable",
-      "status": "verified"
-    },
-    {
-      "path": "tests/portable/personal_target.test.cjs",
-      "purpose": "Target port isolated SQLite test source; exact runtime passed EV-0185/0186",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0180-personal-target-port-candidate.md",
-      "purpose": "EV-0180 exact isolated evidence and integration boundary",
-      "status": "implemented"
-    },
-    {
-      "path": "tests/portable/personal_target_upgrade.test.cjs",
-      "purpose": "EV-0181 v10 sealed upgrade tests; exact runtime passed EV-0185/0186",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0181-personal-target-recovery-candidate.md",
-      "purpose": "EV-0181 sealed recovery source candidate and evidence",
-      "status": "implemented"
-    },
-    {
-      "path": "tests/portable/personal_target_workspace_http.test.cjs",
-      "purpose": "EV-0182 v10 FX-07 HTTP tests; exact runtime passed EV-0185/0186",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0182-personal-target-integration-candidate.md",
-      "purpose": "EV-0182 personal target integration source and isolated verification boundary",
-      "status": "implemented"
-    },
-    {
-      "path": "tests/portable/personal_target_workspace_browser.py",
-      "purpose": "EV-0183 v10 FX-07 browser journey; exact runtime passed EV-0185/0186",
-      "status": "verified"
-    },
-    {
-      "path": "tools/diagnostics/p2_m02_handoff.py",
-      "purpose": "EV-0183 fixed affected verification handoff, unexecuted",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/implementation/P2_M02_VERIFICATION_HANDOFF.md",
-      "purpose": "EV-0183 stage 1 owner-local verification instructions",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0183-p2-m02-verification-handoff.md",
-      "purpose": "EV-0183 preparation evidence, no runtime proof",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/p2_m02_resume.py",
-      "purpose": "EV-0184 bounded remaining-only verification candidate",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0184-p2-m02-source-inventory-stop.md",
-      "purpose": "EV-0184 owner-observed stop and guarded recovery evidence",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/p2_m02_browser.py",
-      "purpose": "EV-0185 browser-only verification candidate",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0185-p2-m02-core-http-pass.md",
-      "purpose": "EV-0185 owner-observed core/recovery/HTTP pass evidence",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0186-p2-m02-bounded-closure.md",
-      "purpose": "EV-0186 owner-observed 369/369 and bounded M02/FX-07 closure",
       "status": "verified"
     },
     {
@@ -1803,128 +343,13 @@
       "status": "verified"
     },
     {
-      "path": "tests/portable/task_management.test.cjs",
-      "purpose": "EV-0199 bounded portable verification; task_management.test.cjs",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0187-task-split-storage-candidate.md",
-      "purpose": "EV-0187 isolated SQL and policy evidence, no milestone credit",
-      "status": "verified"
-    },
-    {
-      "path": "tests/portable/task_management_upgrade.test.cjs",
-      "purpose": "EV-0199 bounded portable verification; task_management_upgrade.test.cjs",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0188-task-recovery-profile-candidate.md",
-      "purpose": "EV-0188 v11 recovery source candidate and verification scope",
-      "status": "implemented"
-    },
-    {
       "path": "src/portable/core/task_transactions.cjs",
       "purpose": "EV-0199 bounded portable verification; task_transactions.cjs",
       "status": "verified"
     },
     {
-      "path": "tests/portable/task_transactions.test.cjs",
-      "purpose": "EV-0199 bounded portable verification; task_transactions.test.cjs",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0189-task-transaction-candidate.md",
-      "purpose": "EV-0189 source evidence and limitations",
-      "status": "implemented"
-    },
-    {
       "path": "src/portable/workspace/task_ui.cjs",
       "purpose": "EV-0199 bounded portable verification; task_ui.cjs",
-      "status": "verified"
-    },
-    {
-      "path": "tests/portable/task_workspace_http.test.cjs",
-      "purpose": "EV-0199 bounded portable verification; task_workspace_http.test.cjs",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0190-task-workspace-candidate.md",
-      "purpose": "EV-0190 isolated UI verification and limitations",
-      "status": "implemented"
-    },
-    {
-      "path": "tests/portable/task_workspace_browser.py",
-      "purpose": "EV-0199 bounded portable verification; task_workspace_browser.py",
-      "status": "verified"
-    },
-    {
-      "path": "tools/diagnostics/p2_m03_handoff.py",
-      "purpose": "EV-0191 fixed affected verification handoff, unexecuted",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/implementation/P2_M03_VERIFICATION_HANDOFF.md",
-      "purpose": "EV-0191 staged owner-local verification instructions",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0191-p2-m03-verification-handoff.md",
-      "purpose": "EV-0191 preparation evidence and limitations",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0192-p2-m03-core-http-pass.md",
-      "purpose": "EV-0192 owner-observed core/HTTP pass",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0193-p2-m03-browser-suite-stop.md",
-      "purpose": "EV-0193 owner-observed browser suite stop",
-      "status": "verified"
-    },
-    {
-      "path": "tools/diagnostics/p2_m03_browser_resume.py",
-      "purpose": "EV-0194 browser-only causal correction runner, unexecuted",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0194-task-browser-locator-correction.md",
-      "purpose": "EV-0194 diagnostic and isolated locator reproduction evidence",
-      "status": "verified"
-    },
-    {
-      "path": "tools/diagnostics/p2_m03_browser_recovery.py",
-      "purpose": "EV-0195 corrected browser bootstrap parser candidate",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0195-browser-bootstrap-parser-correction.md",
-      "purpose": "EV-0195 owner-observed stop and isolated parser reproduction",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0196-browser-staging-custody-stop.md",
-      "purpose": "EV-0196 owner-observed staging stop and exact runner audit",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0197-wsl-staging-cause-reconciliation.md",
-      "purpose": "EV-0197 owner-observed staging cause and process inspection reconciliation",
-      "status": "verified"
-    },
-    {
-      "path": "tools/diagnostics/p2_m03_browser_ready.py",
-      "purpose": "EV-0199 bounded portable verification; p2_m03_browser_ready.py",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0198-browser-readiness-reconciled.md",
-      "purpose": "EV-0198 readiness evidence and bounded continuation",
-      "status": "verified"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0199-p2-m03-bounded-closure.md",
-      "purpose": "EV-0199 bounded M03 closure, 409 owner-observed checks",
       "status": "verified"
     },
     {
@@ -1933,43 +358,8 @@
       "status": "implemented"
     },
     {
-      "path": "tests/portable/task_dependency.test.cjs",
-      "purpose": "Isolated M04 policy regression tests; actual Node integration pending",
-      "status": "implemented"
-    },
-    {
-      "path": "tests/portable/task_dependency_upgrade.test.cjs",
-      "purpose": "v12 custody-bearing recovery and profile-isolation test candidate; owner-observed pass EV-0206",
-      "status": "implemented"
-    },
-    {
-      "path": "tests/portable/task_dependency_transactions.test.cjs",
-      "purpose": "v12 dependency/reopen transaction regression test source; owner-observed pass EV-0206",
-      "status": "implemented"
-    },
-    {
       "path": "src/portable/workspace/dependency_ui.cjs",
       "purpose": "v12 dependency and reopening task presentation candidate",
-      "status": "implemented"
-    },
-    {
-      "path": "tests/portable/task_dependency_workspace_http.test.cjs",
-      "purpose": "v12 dependency workspace HTTP regression source; owner-observed pass EV-0206",
-      "status": "implemented"
-    },
-    {
-      "path": "tests/portable/task_dependency_workspace_browser.py",
-      "purpose": "v12 keyboard dependency workspace regression source; owner-observed pass EV-0206",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/p2_m04_handoff.py",
-      "purpose": "Consumed fixed M04 runner; 465/465 owner-observed",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/implementation/P2_M04_VERIFICATION_HANDOFF.md",
-      "purpose": "Completed M04 owner-local verification handoff; no replay",
       "status": "implemented"
     },
     {
@@ -1978,38 +368,8 @@
       "status": "implemented"
     },
     {
-      "path": "tests/portable/daily_overview.test.cjs",
-      "purpose": "M05 portable test source; owner-observed pass EV-0211",
-      "status": "implemented"
-    },
-    {
       "path": "src/portable/workspace/overview_ui.cjs",
       "purpose": "v12 read-only overview presentation candidate",
-      "status": "implemented"
-    },
-    {
-      "path": "tests/portable/daily_overview_ui.test.cjs",
-      "purpose": "M05 portable test source; owner-observed pass EV-0211",
-      "status": "implemented"
-    },
-    {
-      "path": "tests/portable/daily_overview_store.test.cjs",
-      "purpose": "M05 portable test source; owner-observed pass EV-0211",
-      "status": "implemented"
-    },
-    {
-      "path": "tests/portable/daily_overview_workspace_http.test.cjs",
-      "purpose": "M05 portable test source; owner-observed pass EV-0211",
-      "status": "implemented"
-    },
-    {
-      "path": "tests/portable/daily_overview_workspace_browser.py",
-      "purpose": "M05 portable test source; owner-observed pass EV-0211",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/p2_m05_handoff.py",
-      "purpose": "Consumed M05 runner; 490/490 owner-observed",
       "status": "implemented"
     },
     {
@@ -2018,78 +378,8 @@
       "status": "implemented"
     },
     {
-      "path": "docs/implementation/P2_TARGET_VERIFICATION_PLAN.md",
-      "purpose": "ADR-032 bounded FX-09 target plan",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p2_target/fx09_schema.rs",
-      "purpose": "ADR-032 bounded FX-09 target source; runtime pending",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p2_target/migration_pins.json",
-      "purpose": "ADR-032 bounded FX-09 target source; runtime pending",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p2_target/fx09_fixture.rs",
-      "purpose": "ADR-032 bounded FX-09 target source; runtime pending",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p2_target/fixture.sql",
-      "purpose": "ADR-032 bounded FX-09 target source; runtime pending",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p2_target/overview.sql",
-      "purpose": "ADR-032 bounded FX-09 target source; runtime pending",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p2_target/fx09_overview.rs",
-      "purpose": "ADR-032 bounded FX-09 target source; runtime pending",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p2_target/fx09_private.rs",
-      "purpose": "ADR-032 bounded FX-09 target source; runtime pending",
-      "status": "implemented"
-    },
-    {
       "path": "src/native/p2_target/README.md",
       "purpose": "ADR-032 bounded FX-09 target source; runtime pending",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p2_target/desktop/src/main.rs",
-      "purpose": "ADR-032 FX-09 desktop candidate; target runtime pending",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p2_target/desktop/Cargo.toml",
-      "purpose": "ADR-032 FX-09 desktop candidate; target runtime pending",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p2_target/desktop/frontend/index.html",
-      "purpose": "ADR-032 FX-09 desktop candidate; target runtime pending",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p2_target/desktop/frontend/workspace.js",
-      "purpose": "ADR-032 FX-09 desktop candidate; target runtime pending",
-      "status": "implemented"
-    },
-    {
-      "path": "src/native/p2_target/desktop_decode.test.cjs",
-      "purpose": "ADR-032 FX-09 desktop candidate; target runtime pending",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p2_native/build_target.py",
-      "purpose": "ADR-032 target-001 offline build/test handoff; owner execution pending",
       "status": "implemented"
     },
     {
@@ -2098,23 +388,8 @@
       "status": "implemented"
     },
     {
-      "path": "research/probes/p2_native/finish_keyboard.py",
-      "purpose": "Interrupted EV-0217 keyboard readiness runner; historical only, no replay",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p2_native/finish_keyboard_noninteractive.py",
-      "purpose": "EV-0218 stopped at prior evidence guard; preserve, no replay",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p2_native/finish_keyboard_reconciled.py",
-      "purpose": "Reconciled FX-09 keyboard runner; runtime pending",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p2_native/finish_reopen_only.py",
-      "purpose": "Consumed EV-0222 extra-refresh runner; STOP retained, no replay",
+      "path": "docs/evidence/history/2026-12-12-EV-0223-continuation.json",
+      "purpose": "Exact historical EV-0223 state with all original artifact metadata and roles; no executable authority",
       "status": "implemented"
     }
   ],
@@ -2124,7 +399,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0223 original FX-09 accepted: 490/490 portable +14 retained, 13/13 native build tests, actual Windows launch/restart, matched post-second immutable readback, owner manual keyboard confirmation. Extra per-launch refresh STOPs retained, no third post-readback. P2 3/3, overall 9/33, 3/11 packages closed.",
+    "evidenceSummary": "EV-0223 P2 FX-09 accepted from 490 newly executed +14 retained portable checks, 13/13 native and restart/readback plus owner manual confirmation. Surplus refresh STOPs retained. P0/P1/P2 9/33 formal, 3/11 closed. EV-0224 documentation only; no credit change.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 24 original delivery checks; P0/P1/P2 3/3 each accepted at bounded scope.",
@@ -2174,7 +449,7 @@
       "id": "AQ-A2-DEBT",
       "severity": "high",
       "summary": "TG01-TG08 runtime and rights gates outstanding; A2 conditional only.",
-      "mitigation": "Retain applicable gate prerequisites; ADR-024 phased portable, ADR-026 closed bounded native P0, ADR-031 bounded synthetic P1 Windows follow-up. No irreversible native or release commitment without evidence and authority."
+      "mitigation": "Retain applicable gate prerequisites; ADR-024 phased portable, ADR-026 closed bounded native P0, ADR-031/032 bounded synthetic P1/P2 Windows follow-ups fulfilled. No irreversible native or release commitment without evidence and authority."
     },
     {
       "id": "AQ-EOS-RUNTIME",
@@ -2198,7 +473,7 @@
       "id": "AQ-P1-M01-PORTABLE",
       "severity": "medium",
       "summary": "P1 5/5 bounded portable milestones verified; 3/3 original formal delivery checks accepted EV-0129/0150. Portable synthetic loopback and scoped source/revision/academic lifecycle, backup and migration custody limits retained. Windows fixed M1 elevated synthetic target, 36/36 native tests, actual restart/restore/review and guarded readback passed; no general native academic migration, native reminder delivery, broader accessibility, production use or ordinary-user proof. P0 native v2 unchanged.",
-      "mitigation": "Retain all broader applicable TG/AC/F and later P2/P4/P5/P9/P10 obligations; no automatic full-gate or production credit. Preserve EV-0131, EV-0146 and EV-0150 evidence; do not replay unchanged tests. ADR-031 purpose fulfilled; P2 portable only under ADR-024."
+      "mitigation": "Retain all broader applicable TG/AC/F and later P2/P4/P5/P9/P10 obligations; no automatic full-gate or production credit. Preserve EV-0131, EV-0146 and EV-0150 evidence; do not replay unchanged tests. ADR-031 purpose fulfilled; P2 subsequently accepted EV-0223; P3 portable under ADR-024."
     },
     {
       "id": "AQ-P2-M01-CANDIDATE",
@@ -2221,8 +496,8 @@
     {
       "id": "AQ-P2-M03-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0199 M03 verified bounded portable, 409/409 owner-observed. Full FX-08/P2-C02 awaits M04; raw local receipts not independently inspected. Association moves, objective P7, broader accessibility/native/ordinary-user and later integration obligations retained.",
-      "mitigation": "Preserve pinned evidence; implement M04 under original contracts and verify affected paths. No replay or broadened acceptance."
+      "summary": "EV-0199 M03 verified bounded portable, 409/409 owner-observed. FX-08/P2-C02 subsequently accepted EV-0206; raw local receipts not independently inspected. Association moves, objective P7, broader accessibility/native/ordinary-user and later integration obligations retained.",
+      "mitigation": "Preserve pinned evidence; broader association, P7, accessibility, ordinary-user and integration obligations remain. No replay."
     },
     {
       "id": "AQ-P2-TARGET-RESIDUALS",
@@ -2234,7 +509,7 @@
   "blockers": [
     {
       "id": "AQ-TG",
-      "summary": "TG01-TG08 remain open; ADR-024 portable A6, closed bounded native P0 under ADR-026 and bounded P1 synthetic Windows follow-up under ADR-031 allowed with applicable evidence. Full production-native acceptance/irreversible commitments blocked.",
+      "summary": "TG01-TG08 remain open; ADR-024 portable A6, closed bounded native P0 under ADR-026 and bounded P1/P2 synthetic Windows follow-ups under ADR-031/032 fulfilled; applicable evidence retained. Full production-native acceptance/irreversible commitments blocked.",
       "severity": "high",
       "blockingTarget": "Applicable native, dependency, integration and acceptance commitments"
     },
@@ -2268,7 +543,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "1be22b6e796b2d6182fdf1f11414383887a6fa3b",
+      "remoteHeadSha": "ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -2277,7 +552,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0223 P2 bounded closure accepted: 5/5 portable milestones, 3/3 formal, 9/33 overall, 3/11 packages closed. Original FX-09 satisfied by combined evidence; surplus refresh STOPs retained, no replay. ADR-032 fulfilled. Advance P3-M01 availability and scheduling inputs under ADR-024, inspect adopted scheduling contracts, request schemas, storage and applicable TG04 prerequisites, implement minimal portable inputs and verify affected paths before FX-10 validator. P3 0/5 and 0/3, no credit yet. No owner-local action pending. R0; no new native work, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0224 core documentation synchronized and exact historical state archived. Complete authorized documentation maintenance of technical READMEs, consumed P2 handoffs, risk/gate consolidation and re-audit, then P3-M01 under ADR-024 with applicable TG04. P2 accepted EV-0223, 9/33 overall, 3/11 closed. P3 0/5, 0/3. No owner-local action pending. R0; no native replay/expansion, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2288,864 +563,56 @@
       "role": "Migration mapping and authority preservation"
     },
     {
-      "path": "docs/evidence/2026-12-09-A4-eos-migration.md",
-      "role": "Authorization and migration receipt"
-    },
-    {
-      "path": "docs/PROJECT_STATUS_CURRENT.md",
-      "role": "Earned acceptance scorecard"
-    },
-    {
-      "path": "docs/DEVELOPMENT_ROADMAP.md",
-      "role": "A0-A7 roadmap"
-    },
-    {
-      "path": "docs/RISK_REGISTER.md",
-      "role": "R-01-R-11 and gate risks"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A3-architecture.md",
-      "role": "Prior architecture receipt"
-    },
-    {
-      "path": "docs/research/A2_4_CONSOLIDATED_TECHNOLOGY_RECOMMENDATION_2026-12-09.md",
-      "role": "Conditional stack and runtime gates"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-design-prototype.md",
-      "role": "A4 prototype and browser QA receipt"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-chatgpt-refinement.md",
-      "role": "ChatGPT assumes lead delivery; original prototype preserved; local Antigravity custody unknown"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-governance-reconciliation.md",
-      "role": "ChatGPT lead, Claude retirement, phase reporting and owner-local custody limitations"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-change-review-correctness.md",
-      "role": "A4.2 isolated change-review correctness verification; no phase closure"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-build-first-triage.md",
-      "role": "EV-0019 isolated checks; browser suite pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-planner-recovery.md",
-      "role": "EV-0020 planner synthetic source checks"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-module-review.md",
-      "role": "EV-0021 module workspace source-only checks"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-manual-setup-tasks.md",
-      "role": "EV-0022 manual setup and tasks; no acceptance credit"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-academic-lifecycle.md",
-      "role": "EV-0023 academic setup source checks; no acceptance credit"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-closure-readiness.md",
-      "role": "EV-0024 source verification; integrated browser pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-narrow-calendar-fix.md",
-      "role": "EV-0025 owner-reported browser results, isolated Chromium correction; full rerun pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A4-corrected-browser-verification.md",
-      "role": "EV-0026 owner-reported 44/44 corrected browser checks; adoption pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A5-adoption-and-blueprint-start.md",
-      "role": "EV-0027 explicit A4 acceptance and A5 authority only"
-    },
-    {
-      "path": "docs/evidence/2026-12-09-A5-B2-data-contracts.md",
-      "role": "EV-0028 B2 design structural evidence; no runtime credit"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A5-B3-gate-plan.md",
-      "role": "EV-0029 B3 planning evidence; no runtime gate closure"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A5-B4-readiness.md",
-      "role": "EV-0030 all four blueprint drafts completed; runtime evidence and formal approval pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A2-A5-portable-probes.md",
-      "role": "EV-0031 explicit owner grant and actual reduced portable probe evidence"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A2-A5-full-catalog-recovery.md",
-      "role": "EV-0032 actual full catalog/partial recovery evidence"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A2-A5-schedule-validation.md",
-      "role": "EV-0033 actual isolated scheduling and validator evidence"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A2-A5-extraction-corpus.md",
-      "role": "EV-0034 actual synthetic page-text corpus evidence"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A2-A5-pdf-worker-feasibility.md",
-      "role": "EV-0035 actual PDF/table and child process evidence"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A2-A5-governance-rights-readiness.md",
-      "role": "EV-0036 connector equivalent and actual local Git recovery evidence; no gate closure"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A6-P0-command-boundary.md",
-      "role": "EV-0037 explicit A5 adoption and phased A6 grant plus portable source evidence"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0038-documentation-audit.md",
-      "role": "EV-0038 documentation-only audit; source and acceptance unchanged"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A6-P0-sqlite-store.md",
-      "role": "EV-0039 portable real SQLite source verification; 26 new assertions, 51 original regression; no gate closure"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A6-P0-storage-guards.md",
-      "role": "EV-0040 20/20 storage guard source assertions; 26/26 SQLite regression; no full acceptance"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A6-P0-response-integration.md",
-      "role": "EV-0041 29/29 new response integration assertions and 77/77 regression; no formal acceptance"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A6-P0-file-custody.md",
-      "role": "EV-0042 22/22 new file custody assertions; historical prior tests not rerun; no formal acceptance"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A6-P0-private-backup.md",
-      "role": "EV-0043 22/22 new private backup assertions and 148/148 regression; no formal acceptance"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A6-P0-restore-staging.md",
-      "role": "EV-0044 21/21 new restore assertions and 170/170 regression; no formal acceptance"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-A6-P0-foundation-readiness.md",
-      "role": "EV-0045 15/15 new startup assertions and 191/191 regression; no formal acceptance"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0046-owner-windows-preflight.md",
-      "role": "Owner direction P0 closure first; partial Windows availability evidence, no formal acceptance"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0047-windows-toolchain-candidate.md",
-      "role": "Owner-reported Windows toolchain, verified reported local ancestor, proposed Tauri evaluation; no formal credit"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0048-native-probe-preparation.md",
-      "role": "ADR-025 bounded native feasibility authorization; 11 pre-build checks, no native execution or formal acceptance"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0049-state-schema-correction.md",
-      "role": "EV-0049 native structural validator rejected four drafted status values; corrected without schema change"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0050-native-lock-resume.md",
-      "role": "EV-0050 native validator passed at parent, lock resolution reported, quote failure corrected; no formal credit"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0051-native-dependency-audit.md",
-      "role": "EV-0051 verified uploaded dependency evidence; 246 selected records, 157 texts; build pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0052-permanent-local-workspace.md",
-      "role": "EV-0052 owner workspace decision, review export reported, synthetic migration tests; no formal credit"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0053-native-build-readiness.md",
-      "role": "EV-0053 uploaded review verified, first local build prepared under ADR-025; no formal acceptance"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0054-native-build-and-bridge.md",
-      "role": "EV-0054 owner screenshots show first native build and narrow bridge pass; no full acceptance"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0055-native-exit-resource-pilot.md",
-      "role": "EV-0055 owner exit evidence; preliminary resource pilot prepared"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0056-native-resource-pilot-result.md",
-      "role": "EV-0056 uploaded native build log and partial resource result; owner offline keyboard yes; early exit retained"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0057-resource-retry-lifecycle.md",
-      "role": "EV-0057 resource retry observed; repeated early exit; targeted diagnostic prepared"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0058-native-lifetime-result.md",
-      "role": "EV-0058 lifetime test did not reproduce early exit; exit measurements inconclusive; adapter grant proposed"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0059-native-store-start.md",
-      "role": "EV-0059 owner grant ADR-026; native schema source and 13/5 checks; Rust execution pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0060-native-store-review.md",
-      "role": "EV-0060 20 selected dependency records and 102 exported hashes reconciled; first Rust test prepared"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0061-native-store-tests-and-transactions.md",
-      "role": "EV-0061 native Windows schema 10/10; nine transaction tests prepared"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0062-native-transaction-pass-and-migration.md",
-      "role": "EV-0062 native Windows schema and transaction 19/19; nine upgrade tests prepared"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0063-native-migration-pass-desktop-integration.md",
-      "role": "EV-0063 native Windows 28/28; integrated desktop source and six mocked checks; target pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0064-native-desktop-partial-results.md",
-      "role": "EV-0064 partial desktop integration result; two sessions and three successful invocations; JSON/build log pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0065-integrated-pass-abrupt-exit.md",
-      "role": "EV-0065 integrated 2/2 native journeys, 252/252 dependency identities, two new abrupt exit tests prepared"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0066-documentation-audit.md",
-      "role": "EV-0066 documentation-only audit; prior source evidence and next runtime action unchanged"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0067-abrupt-pass-private-path.md",
-      "role": "EV-0067 native 30/30, pre/post commit abrupt exits verified; ten new private-path tests unexecuted"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0068-private-path-inheritance-correction.md",
-      "role": "EV-0068 partial pass; original failure retained and one test-only correction prepared"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0069-private-path-pass-sqlite-custody.md",
-      "role": "EV-0069 private-path full pass and ten actual SQLite custody tests unexecuted"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0070-sqlite-owner-correction.md",
-      "role": "EV-0070 seven ACL_OWNER failures; scoped duplicate-token correction pending target execution"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0071-sqlite-pass-native-promotion.md",
-      "role": "EV-0071 private SQLite full pass, promotion and restart reconciliation tests prepared"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0072-native-promotion-pass-backup.md",
-      "role": "EV-0072 native file promotion full pass, private backup tests prepared"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0073-native-backup-pass-restore-staging.md",
-      "role": "EV-0073 private backup full pass, isolated restore staging tests prepared"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0074-milestone-reporting.md",
-      "role": "EV-0074 reporting refinement; 80-test native isolated restore action unchanged"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0075-restore-pass-selection.md",
-      "role": "EV-0075 isolated restore verified, P0-M06 earned, M07 sealed selection partial"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0076-selection-pass-activation.md",
-      "role": "EV-0076 sealed selection verified, writable activation prepared; M07 partial"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0077-phase-closure-roadmap.md",
-      "role": "EV-0077 100/100 verified, P-series closure catalogue and development pause"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0078-native-worker-lifecycle-prepared.md",
-      "role": "EV-0078 owner resumption; first synthetic worker batch prepared, no target execution or acceptance"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0079-worker-tree-partial-pass.md",
-      "role": "EV-0079 105/106 target, 14/14 source hashes; descendant failure and first targeted correction"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0080-worker-accounting-diagnostic.md",
-      "role": "EV-0080 repeated 105/106, 14/14 hashes, accounting diagnostic and second causal correction"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0081-console-host-root-cause.md",
-      "role": "EV-0081 fixture 016 and D5 console-host root cause; Rust correction pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0082-detached-worker-pass.md",
-      "role": "EV-0082 fixture 018 106/106, actual quiescence, M07 earned"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0083-worker-crash-proof-prepared.md",
-      "role": "EV-0083 real supervisor-death test prepared, target pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0084-worker-crash-pass-limit-proof.md",
-      "role": "EV-0084 reconciled real supervisor death; actual cap tests prepared, no formal acceptance"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0085-worker-limits-pass-deadline.md",
-      "role": "EV-0085 reconciled actual cap tests; watchdog prepared, no formal acceptance"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0086-worker-deadline-pass-settlement.md",
-      "role": "EV-0086 reconciled watchdog; nonce-bound durable reaping receipt recovery prepared, no formal acceptance"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0087-settlement-scope-regression-fix.md",
-      "role": "EV-0087 failed batch reconciled; nested impersonation correction prepared; no formal acceptance"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0088-settlement-pass-admission-recovery.md",
-      "role": "EV-0088 corrected settlement proof; prelaunch barrier recovery prepared"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0089-prelaunch-pass-final-worker-recovery.md",
-      "role": "EV-0089 owner resumed milestone-first; prelaunch pass and positive reset recovery route prepared"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0090-worker-final-batch-partial-failure.md",
-      "role": "EV-0090 standard worker batch reconciled failed, child diagnostic evidence required"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0091-worker-memory-diagnosis.md",
-      "role": "EV-0091 child log screenshot resolved diagnostic hold; memory guard preserved"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0092-worker-milestone-closure.md",
-      "role": "EV-0092 M08 closure evidence and M09 integration handoff"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0093-integrated-desktop-source.md",
-      "role": "EV-0093 integrated private desktop source and target handoff"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0094-m09-regression-pass-staging-resume.md",
-      "role": "EV-0094 AQ-P0-M09-001 partial outcome, exact receipt reuse, AQ-P0-M09-002 prepared"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0095-admin-runtime-pilot.md",
-      "role": "EV-0095 owner standard Administrator workflow reaffirmed; pilot prepared"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0096-m09-process-exit-capture.md",
-      "role": "EV-0096 AQ-P0-M09-003 partial reconciled; exact-handle measurement correction prepared"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0097-m09-integrated-pilot-pass.md",
-      "role": "EV-0097 AQ-P0-M09-004 reconciled pass, final acceptance preparation"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0098-p0-package-preparation.md",
-      "role": "EV-0098 AQ-P0-M09-005 prepared final acceptance package preflight"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0099-package-pass-evidence-vault.md",
-      "role": "EV-0099 package pass and evidence custody correction"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0100-documentation-audit.md",
-      "role": "EV-0100 consolidated current records, prior history retained"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0101-snapshot-pass-nsis-preflight.md",
-      "role": "EV-0101 owner-reported snapshot 001 and exact compiler candidate upstream pin; acquisition unexecuted"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0102-nsis-verified-compile-prepared.md",
-      "role": "EV-0102 original download failure and corrected archive inventory; compile-only action prepared"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0103-installer-compiled-owner-review.md",
-      "role": "EV-0103 compile pass receipt; installation and threshold review hold retained"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0104-installed-acceptance-grant.md",
-      "role": "ADR-027 explicit owner approval, original checks retained; prepared installed batch"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0105-administrator-only-workflow.md",
-      "role": "EV-0105 owner explicitly mandates all local commands in Administrator PowerShell; runner correction and residual evidence boundary"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0106-offline-route-reconciliation.md",
-      "role": "EV-0106 retained default route on disconnected Wi-Fi; offline classifier correction and retained evidence boundary"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0107-installed-startup-path-diagnosis.md",
-      "role": "Installed acceptance interruption reconciled; path hypothesis and bounded resume"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0108-recovery-pass-measurement-retry.md",
-      "role": "EV-0108 successful short-root native journey marker, missing measurement evidence and preserved retry"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0109-installed-batch-pass.md",
-      "role": "EV-0109 consumed installed acceptance execution; preserve results, final adjudication only"
-    },
-    {
       "path": "docs/evidence/2026-12-10-EV-0110-p0-bounded-closure.md",
       "role": "EV-0110 P0 bounded acceptance and P1 portable routing, no scope or denominator change"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0111-p0-final-consolidation.md",
-      "role": "EV-0111 final closed-package audit and P1 routing; no new product evidence or authority"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0112-p1-programme-period-portable.md",
-      "role": "EV-0112 verified bounded P1-M01; P1-M02 portable next, no formal check or authority change"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0113-p1-module-membership-portable.md",
-      "role": "EV-0113 reconciled staged M02, year modules and FX-04 portable behavior; M03 next"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0114-p1-workspace-source-slice.md",
-      "role": "EV-0114 partial M03; source links and navigation verified, scoped import revision evidence outstanding"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0115-p1-scoped-revision-identity.md",
-      "role": "EV-0115 M03 verified at bounded portable scope; P5 and formal checks remain open, M04 next"
-    },
-    {
-      "path": "docs/evidence/2026-12-10-EV-0116-p1-academic-lifecycle-slice.md",
-      "role": "EV-0116 bounded restore and historical continuity slice; M04 remains partial pending task/reminder lifecycle proof"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0117-p1-work-lifecycle.md",
-      "role": "EV-0117 bounded M04 verified; M05 integrated portable workspace next; no native delivery or P2/P4 milestone credit"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0118-p1-workspace-http-slice.md",
-      "role": "EV-0118 partial M05, 4/5 unchanged; actual browser journey blocked by environment, not passed"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0119-p1-workspace-controls.md",
-      "role": "EV-0119 M05 expanded controls verified in HTTP, browser still outstanding; no milestone/formal increment"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0120-p1-browser-route-blocker.md",
-      "role": "EV-0120 browser verification route blocked; owner read-only existing WSL preflight requested; no installation or acceptance authority"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0121-p1-wsl-setup-grant.md",
-      "role": "EV-0121 ADR-028 owner approves one-time project-scoped Ubuntu-24.04 dependency setup and synthetic verification only"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0122-p1-wsl-library-recovery-grant.md",
-      "role": "EV-0122 ADR-029 owner grant limited to Ubuntu browser libraries and needed direct dependency; P1-WSL-001 partial retained, P1-WSL-002 prepared"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0123-p1-wsl-diagnostic-recovery.md",
-      "role": "EV-0123 ADR-030 owner-approved limited index refresh and retained setup recovery; prior library failure reconciled from full diagnostic"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0124-p1-browser-verified.md",
-      "role": "EV-0124 P1-WSL-003 recovery completed, candidate-004/005 exact source fixes and passed portable keyboard journey; P1 closure prerequisites remain"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0125-p1-academic-recovery-prepared.md",
-      "role": "EV-0125 P1 closure recovery audit and bounded E04/sealed E05 implementation prepared; no new runtime credit"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0126-p1-academic-recovery-verified.md",
-      "role": "EV-0126 bounded academic recovery runtime verified; writable activation, migration interruption, epochs and reminder reconciliation still open"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0127-p1-writable-activation-prepared.md",
-      "role": "EV-0127 bounded portable E05 writable activation/epoch and migration candidate, runtime pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0128-p1-writable-activation-verified.md",
-      "role": "EV-0128 bounded portable writable activation, epoch/reminder reconciliation and v6-v7 migration interruption verified; package closure audit remains"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0129-p1-closure-adjudication.md",
-      "role": "EV-0129 adjudicates P1-C01/C02 from exact retained runtime evidence; C03 target pending; no scope change"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0130-p1-migration-custody-target-grant.md",
-      "role": "EV-0130 owner grants narrow P1 synthetic Windows target development and verification, no installs or A7; migration custody candidate prepared"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0131-p1-migration-custody-verified.md",
-      "role": "EV-0131 bounded portable v6-v7 migration custody proof verified, ADR-031 portable prerequisite satisfied; target preflight next"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0132-p1-native-schema-preflight.md",
-      "role": "EV-0132 P1 native v7 schema candidate and scoped preflight; no native compilation/runtime or acceptance yet"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0133-p1-native-preflight-verified.md",
-      "role": "EV-0133 existing Windows toolchain and prior cache preflight passed per owner output, native candidate implementation next"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0134-p1-native-lifecycle-candidate.md",
-      "role": "EV-0134 fixed synthetic native academic lifecycle and guarded Windows adapter authored, no native compilation or target credit"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0135-documentation-audit.md",
-      "role": "EV-0135 document audit; no source, runtime, requirement, acceptance or authority change"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0136-p1-native-custody-candidate.md",
-      "role": "EV-0136 fixed synthetic registered/pending custody and five unexecuted tests; recovery/epoch and target pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0137-p1-native-backup-staging-candidate.md",
-      "role": "EV-0137 guarded backup and sealed staging candidate, eight unexecuted tests; writable activation and target pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0138-p1-native-activation-candidate.md",
-      "role": "EV-0138 writable activation and epoch/reminder fence candidate, seven unexecuted tests; desktop and target pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0139-p1-native-desktop-candidate.md",
-      "role": "EV-0139 desktop facade and keyboard UI, two unexecuted tests; staging and target pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0140-p1-native-target-runner.md",
-      "role": "EV-0140 pinned consolidated target runner; owner-local batch pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0141-p1-runner-lock-scope-correction.md",
-      "role": "EV-0141 pre-execution selected-vs-locked scope correction, owner attempt 001 pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0142-p1-target-attempt001-stop.md",
-      "role": "EV-0142 owner screenshot terminal stop, preserved attempt and read-only diagnostic pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0143-p1-readme-recovery.md",
-      "role": "EV-0143 owner diagnostic, single missing README; recovery and attempt 002 pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0144-p1-readme-destination-stop.md",
-      "role": "EV-0144 owner screenshot recovery stop; conditional occupant preservation pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0145-p1-windows-readme-alias.md",
-      "role": "EV-0145 second recovery stop, case-only pair upstream evidence, local proof pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0146-p1-native-tests-pass-desktop-stop.md",
-      "role": "EV-0146 owner observed 36 native tests/build pass, keyboard stop; read-only reconciliation pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0147-p1-guided-keyboard-continuation.md",
-      "role": "EV-0147 owner diagnostic verified repeated valid lifecycle actions; guided restart pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0148-p1-simplified-restart.md",
-      "role": "EV-0148 guided stop reconciled; remaining two-window restart proof"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0149-p1-restart-readback-correction.md",
-      "role": "EV-0149 restart ownership failure and verification correction; actual restart pending"
     },
     {
       "path": "docs/evidence/2026-12-11-EV-0150-p1-bounded-closure.md",
       "role": "EV-0150 P1 bounded closure, C03 accepted, P2 portable next"
     },
     {
-      "path": "docs/evidence/2026-12-11-EV-0151-p2-assessment-foundation.md",
-      "role": "EV-0151 P2-M01 foundation candidate, isolated port smoke, integration pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0152-p2-reviewed-assessment-changes.md",
-      "role": "EV-0152 reviewed assessment change candidate and isolated smoke; integration pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0153-p2-integrated-verification-handoff.md",
-      "role": "EV-0153 exact integrated verification handoff; no actual result yet"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0154-p2-permission-fixture-correction.md",
-      "role": "EV-0154 partial integrated run, permission fixture correction, continuation pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0155-p2-test-count-reconciliation.md",
-      "role": "EV-0155 response integration pass and count reconciliation"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0156-diagnostic-foundation.md",
-      "role": "EV-0156 owner-approved diagnostic support, exact core self-tests and pending P2 reconciliation"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0157-diagnostic-controller.md",
-      "role": "EV-0157 controller/legacy synthetic tests and pinned registry; host integration pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0158-diagnostic-bridge.md",
-      "role": "EV-0158 exact bridge candidate synthetic tests and bounded owner preflight"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0159-diagnostic-consolidation-audit.md",
-      "role": "EV-0159 current-document and diagnostic verification audit"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0160-diagnostic-preflight-observed.md",
-      "role": "EV-0160 exact preflight result observed; owner provenance and execution adapter pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0161-diagnostic-provenance-admission.md",
-      "role": "EV-0161 92 retained owner-attested checks; admission planner 8/8, execution pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0162-diagnostic-bounded-receipts.md",
-      "role": "EV-0162 19/19 new synthetic capture and receipt tests; trusted runner pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0163-diagnostic-fixed-batch.md",
-      "role": "EV-0163 10/10 synthetic Node tests, initial permission failure corrected; full execute and host staging pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0164-diagnostic-status-handoff.md",
-      "role": "EV-0164 6/6 full execute synthetic and 9/9 status bridge unit tests; owner status pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0165-status-bootstrap-transport.md",
-      "role": "EV-0165 REST rate limit before status launch; Git transport correction"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0166-status-pass-and-run-handoff.md",
-      "role": "EV-0166 actual status passed; gated run bridge unit verification and first product batch pending"
-    },
-    {
       "path": "docs/evidence/2026-12-11-EV-0167-p2-regression-complete.md",
       "role": "EV-0167 361/361 pinned regression reconciled; immediate diagnostic hold fulfilled; resume P2-M01"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0168-assessment-custody-backup-staging.md",
-      "role": "EV-0168 explicit v9 backup/staging source and unexecuted targeted cases; isolated SQLite probe only"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0169-assessment-upgrade-activation.md",
-      "role": "EV-0169 source-only recovery candidate, 123 affected checks pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0170-recovery-verification-handoff.md",
-      "role": "EV-0170 123-check fixed handoff; actual owner-local verification pending"
     },
     {
       "path": "docs/evidence/2026-12-11-EV-0171-assessment-recovery-pass.md",
       "role": "EV-0171 123/123 targeted recovery checks; lifecycle command inventory; renderer next"
     },
     {
-      "path": "docs/evidence/2026-12-11-EV-0172-assessment-workspace-candidate.md",
-      "role": "EV-0172 assessment workspace source, 9 isolated assertions, 22 HTTP cases pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0173-assessment-workspace-verification-handoff.md",
-      "role": "EV-0173 16 new browser cases and 104-check consolidated handoff pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0174-browser-smoke-stop.md",
-      "role": "EV-0174 failed smoke; product checks not launched; read-only diagnosis next"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0175-independent-http-verification.md",
-      "role": "EV-0175 owner-observed receipt and product-first independent HTTP handoff"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0176-http-pass-browser-correction.md",
-      "role": "EV-0176 owner-observed 64/64 HTTP; remaining browser path"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0177-p2-m01-bounded-closure.md",
-      "role": "EV-0177 104/104 workspace, bounded M01 closure, M02 next"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0178-typed-official-deadline-candidate.md",
-      "role": "EV-0178 official time validation and UI; targets and target-runtime verification next"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0179-repository-documentation-audit.md",
-      "role": "EV-0179 documentation audit, consumed handoff cleanup and unchanged product routing"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0180-personal-target-port-candidate.md",
-      "role": "EV-0180 12/12 isolated Node SQLite checks using synthetic adapters; v10 admission pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0181-personal-target-recovery-candidate.md",
-      "role": "EV-0181 v10 sealed recovery candidate, no runtime or milestone credit"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0182-personal-target-integration-candidate.md",
-      "role": "EV-0182 v10 activation/command/UI candidate, 7 isolated UI assertions, no milestone credit"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0183-p2-m02-verification-handoff.md",
-      "role": "EV-0183 fixed affected scope, prepared stage 1 and held stage 2"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0184-p2-m02-source-inventory-stop.md",
-      "role": "EV-0184 164 owner-observed passes; SOURCE_CHANGED and guarded continuation"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0185-p2-m02-core-http-pass.md",
-      "role": "EV-0185 319/319 owner-observed, browser-only handoff"
-    },
-    {
       "path": "docs/evidence/2026-12-11-EV-0186-p2-m02-bounded-closure.md",
       "role": "EV-0186 M02 verified and P2-C01/FX-07 passed; 369/369 exact portable checks"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0187-task-split-storage-candidate.md",
-      "role": "EV-0187 task split/storage candidate, isolated evidence only"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0188-task-recovery-profile-candidate.md",
-      "role": "EV-0188 explicit v11 recovery profile candidate, no runtime or milestone credit"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0189-task-transaction-candidate.md",
-      "role": "EV-0189 task transaction/impact/receipt candidate; no runtime credit"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0190-task-workspace-candidate.md",
-      "role": "EV-0190 v11 task workspace candidate, no milestone credit"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0191-p2-m03-verification-handoff.md",
-      "role": "EV-0191 fixed affected scope, fixture isolation correction and staged verification"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0192-p2-m03-core-http-pass.md",
-      "role": "EV-0192 345/345 owner-observed; browser-only continuation"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0193-p2-m03-browser-suite-stop.md",
-      "role": "EV-0193 browser suite stop, read-only diagnosis next"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0194-task-browser-locator-correction.md",
-      "role": "EV-0194 causal browser locator correction, no new acceptance credit"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0195-browser-bootstrap-parser-correction.md",
-      "role": "EV-0195 bootstrap stop and parser correction; no new acceptance credit"
-    },
-    {
-      "path": "docs/evidence/2026-12-11-EV-0196-browser-staging-custody-stop.md",
-      "role": "EV-0196 staging timeout, suspended browser route and read-only custody inspection"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0197-wsl-staging-cause-reconciliation.md",
-      "role": "EV-0197 WSL mapping timeout isolated; separate readiness only"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0198-browser-readiness-reconciled.md",
-      "role": "EV-0198 readiness reconciliation, browser-only continuation, no acceptance credit"
     },
     {
       "path": "docs/evidence/2026-12-12-EV-0199-p2-m03-bounded-closure.md",
       "role": "EV-0199 M03 closure, M04 next, C02 remains open"
     },
     {
-      "path": "docs/evidence/2026-12-12-EV-0200-p2-m04-dependency-policy.md",
-      "role": "EV-0200 14/14 isolated M04 policy tests; additive DDL and integration pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0201-p2-m04-recovery-profile.md",
-      "role": "EV-0201 v12 recovery candidate; 9 isolated SQL checks, 10 full recovery cases unexecuted"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0202-p2-m04-trusted-transactions.md",
-      "role": "EV-0202 7 isolated transaction-port checks; 11 integrated cases unexecuted; workspace next"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0203-p2-m04-workspace-candidate.md",
-      "role": "EV-0203 9 isolated UI checks; HTTP/browser unexecuted; candidate audit and affected verification next"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0204-p2-m04-verification-handoff.md",
-      "role": "EV-0204 M04 exact affected verification inventory and owner-local handoff"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0205-p2-m04-core-http-pass.md",
-      "role": "EV-0205 m204 owner-observed 392/392, exact 60 pins; browser-only next"
-    },
-    {
       "path": "docs/evidence/2026-12-12-EV-0206-p2-m04-bounded-closure.md",
       "role": "EV-0206 M04/FX-08/P2-C02 bounded closure; 465/465 owner-observed at 60 exact pins"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0207-p2-m05-triage-projection.md",
-      "role": "EV-0207 M05 isolated read projection 14/14, UI and integrated proof next"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0208-p2-m05-overview-workspace.md",
-      "role": "EV-0208 M05 overview workspace 5 isolated UI checks; integrated suites pending"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0209-p2-m05-verification-handoff.md",
-      "role": "EV-0209 fixed M05 affected verification and owner-local handoff"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0210-p2-m05-core-http-pass.md",
-      "role": "EV-0210 m209 owner-observed 410/410, 67 exact pins; browser-only next"
     },
     {
       "path": "docs/evidence/2026-12-12-EV-0211-p2-m05-portable-pass.md",
       "role": "EV-0211 M05 bounded portable proof; target approval boundary for FX-09/C03"
     },
     {
-      "path": "docs/evidence/2026-12-12-EV-0212-p2-target-grant.md",
-      "role": "EV-0212 ADR-032 owner approval of bounded P2 target"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0213-p2-native-schema.md",
-      "role": "EV-0213 exact native v12 migration and fixture source candidate"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0214-p2-native-overview-store.md",
-      "role": "EV-0214 bounded native projection and private store source candidate"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0215-p2-native-desktop.md",
-      "role": "EV-0215 bounded native desktop candidate; isolated decoder checks"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0216-p2-target-build-handoff.md",
-      "role": "EV-0216 bounded native build/test handoff; actual execution pending"
-    },
-    {
       "path": "docs/evidence/2026-12-12-EV-0217-p2-target-build-pass.md",
       "role": "EV-0217 owner-observed target build/native pass and keyboard continuation"
     },
     {
-      "path": "docs/evidence/2026-12-12-EV-0218-p2-keyboard-input-recovery.md",
-      "role": "EV-0218 interrupted readiness input and noninteractive keyboard recovery"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0219-p2-keyboard-reconciliation-stop.md",
-      "role": "EV-0219 interrupted evidence guard stop; read-only reconciliation next"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0220-p2-keyboard-reconciled.md",
-      "role": "EV-0220 failure receipt reconciled; corrected same-binary keyboard handoff"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0221-p2-keyboard-partial-pass.md",
-      "role": "EV-0221 owner-observed Windows first-window partial pass and second-window stop"
-    },
-    {
-      "path": "docs/evidence/2026-12-12-EV-0222-p2-reopen-refresh-handoff.md",
-      "role": "EV-0222 confirmed reopen markers and narrow refresh handoff"
-    },
-    {
       "path": "docs/evidence/2026-12-12-EV-0223-p2-bounded-closure.md",
       "role": "EV-0223 original FX-09 and bounded P2 closure; P3 portable next"
+    },
+    {
+      "path": "docs/evidence/history/2026-12-12-EV-0223-continuation.json",
+      "role": "Exact pre-maintenance inventory; historical only"
+    },
+    {
+      "path": "docs/evidence/README.md",
+      "role": "Complete evidence chronology; retrieve applicable dated records on demand"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0224-documentation-core-maintenance.md",
+      "role": "EV-0224 documentation core synchronization"
     }
   ],
   "existingGovernance": {
@@ -3171,13 +638,13 @@
     "shell": "Administrator PowerShell mandatory for owner-local host actions; non-root WSL tests; one-time APT root grant consumed. Connector route for current audit.",
     "tools": {
       "Engineering-OS": "0.6.3 reported installed; AcademIQ activation pending",
-      "Windows target": "EV-0133 owner-reported Rust/Cargo 1.99.1, x64 MSVC 14.51.36231, SDK 10.0.26100.0, WebView2 machine registration 158.0.4370.61, Python 3.12.3; 252 cached archives verified per owner; bounded native build/tests and actual launch/restart passed EV-0146/0150. Current local environment unverified.",
+      "Windows target": "EV-0133 owner-reported Rust/Cargo 1.99.1, x64 MSVC 14.51.36231, SDK 10.0.26100.0, WebView2 machine registration 158.0.4370.61, Python 3.12.3; 252 cached archives verified per owner; bounded native build/tests and actual launch/restart passed EV-0146/0150. Current local environment unverified. EV-0217 owner-observed P2 offline build and 13/13, Python SQLite 3.45.1; EV-0223 bounded restart accepted. Current local state unknown.",
       "Portable companion": "EV-0124/0131 Node 22.16.0, SQLite 3.49.1, Python 3.12.3, Playwright 1.57.0, Chromium 143.0.7499.4; setup grants consumed"
     },
     "ecosystemCounts": {}
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "7654e3f655eceeade41ca1b06d59149512b91d2f2341af86efc4764337fd4b88"
+    "canonicalSha256": "013f0f4ef5d9dd7c89251cd6fb03138078edd93e0660bef6c28adc10b9fc1e66"
   }
 }
