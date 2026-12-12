@@ -595,8 +595,8 @@
     },
     {
       "path": "src/portable/workspace/calendar_ui.cjs",
-      "purpose": "EV-0254 bounded calendar presentation and form mapping, 10 isolated checks; EV-0255 capacity and range presentation, real runtime pending; EV-0257 m256 core/HTTP passed at current pin, browser stage pending; EV-0260 bounded integrated core/HTTP/browser runtime at exact pins; EV-0261 approved preference admission, affected runtime pending; EV-0262 m261 current-pin core/HTTP passed, browser pending",
-      "status": "tested"
+      "purpose": "EV-0254 bounded calendar presentation and form mapping, 10 isolated checks; EV-0255 capacity and range presentation, real runtime pending; EV-0257 m256 core/HTTP passed at current pin, browser stage pending; EV-0260 bounded integrated core/HTTP/browser runtime at exact pins; EV-0261 approved preference admission, affected runtime pending; EV-0262 m261 current-pin core/HTTP passed, browser pending; EV-0263 current-pin owner-observed 630/630 integrated batch complete",
+      "status": "verified"
     },
     {
       "path": "tests/portable/calendar_workspace_ui.test.cjs",
@@ -615,12 +615,12 @@
     },
     {
       "path": "tests/portable/calendar_workspace_browser.py",
-      "purpose": "EV-0259 corrected status selector in both replans; actual isolated Chromium DOM reproduction, 13 full browser checks pending; EV-0260 bounded integrated core/HTTP/browser runtime at exact pins; EV-0261 approved preference admission, affected runtime pending",
-      "status": "implemented"
+      "purpose": "EV-0259 corrected status selector in both replans; actual isolated Chromium DOM reproduction, 13 full browser checks pending; EV-0260 bounded integrated core/HTTP/browser runtime at exact pins; EV-0261 approved preference admission, affected runtime pending; EV-0263 current-pin owner-observed 630/630 integrated batch complete",
+      "status": "verified"
     },
     {
       "path": "docs/implementation/P3_PREFERENCE_CONTRACT_PROPOSAL.md",
-      "purpose": "ADR-033 approved EV-0255 preference contract, implemented EV-0261; runtime pending",
+      "purpose": "ADR-033 approved, implemented EV-0261, bounded portable verified EV-0263",
       "status": "implemented"
     },
     {
@@ -630,7 +630,7 @@
     },
     {
       "path": "docs/implementation/P3_M05_VERIFICATION_HANDOFF.md",
-      "purpose": "EV-0262 m261 complete, b261 original revision browser handoff pending",
+      "purpose": "EV-0263 preference runtime complete, m261/b261 consumed; target benchmark proposal pending",
       "status": "implemented"
     },
     {
@@ -640,7 +640,12 @@
     },
     {
       "path": "tools/diagnostics/p3_preference_handoff.py",
-      "purpose": "EV-0261 affected m261 535 core/HTTP and b261 95 browser, 105 pins, runtime pending",
+      "purpose": "EV-0261 affected m261 535 core/HTTP and b261 95 browser, 105 pins, runtime pending; EV-0263 current-pin owner-observed 630/630 integrated batch complete",
+      "status": "verified"
+    },
+    {
+      "path": "docs/implementation/P3_TG04_TARGET_BENCHMARK_PLAN.md",
+      "purpose": "EV-0263 proposed bounded TG04 Windows target benchmark, no execution grant",
       "status": "implemented"
     }
   ],
@@ -650,7 +655,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0262 m261 COMPLETE 535/535 owner-observed, 34 suites/105 exact pins, preference proposal 15/15, command boundary 51/51, store 14/14, calendar HTTP 14/14. b261 95/7 pending. EV-0260 historical 555/555 retained; P3 5/5 bounded, 3/3 formal, overall 12/33, 3/11 closed; C06.1 browser and applicable TG04 pending.",
+    "evidenceSummary": "EV-0263 b261 COMPLETE 95/95 + m261 535/535 =630/630 owner-observed 41 suites/105 pins; ADR-033 C06.1 bounded integrated verified. P3 5/5, formal 3/3, overall 12/33, packages 3/11. TG04 Windows reference-target benchmark and broader gate obligations remain.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -797,7 +802,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "502fdf0aba390039ac2001a6b38399d532f9c3a3",
+      "remoteHeadSha": "d473a6313b49b86897916d79fe34c91997afe595",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -806,7 +811,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0262 m261 COMPLETE 535/535 owner-observed core/HTTP, 34 suites/105 exact pins, consumed no replay. Next b261 browser 95 checks/7 suites using original EV-0261 revision 502fdf0aba390039ac2001a6b38399d532f9c3a3 and existing p3_preference_handoff.py; reconcile m261 receipts read-only first, preserve stops. Then adjudicate C06.1 integrated evidence and original applicable TG04/package obligations, no P4 yet. P3 5/5 bounded, 3/3 formal, 12/33 overall, 3/11 closed. Same-day cutoff unresolved; no reusable defaults/migration. R0 ADR-024/033; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0263 m261/b261 consumed, 630/630 owner-observed, 41 suites/105 pins, ADR-033 C06.1 bounded verified. No local test replay. All P3 5/5 milestones and 3/3 original formal portable checks verified; package remains open pending applicable TG04 Windows reference-target benchmark. Obtain explicit narrow authority for docs/implementation/P3_TG04_TARGET_BENCHMARK_PLAN.md (existing rights-cleared runtime only, read-only discovery + synthetic benchmark, stop if unavailable, no native application expansion/install). Then adjudicate package closure and P4 dependency. 12/33 overall, 3/11 closed. Same-day cutoff unresolved by design, no reusable defaults/migration. R0 ADR-024/033; no CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1019,6 +1024,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0262-p3-preference-core-http-pass.md",
       "role": "EV-0262 m261 535/535 owner-observed core/HTTP, 105 exact pins, b261 pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0263-p3-preference-integrated-pass.md",
+      "role": "EV-0263 b261 95/95 + m261 535/535, C06.1 verified, target evidence remaining"
     }
   ],
   "existingGovernance": {
@@ -1051,6 +1060,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "7212251e82e932f0d95ebba8d942c23214dbc8b2a7e734521bcf56e5b9f31292"
+    "canonicalSha256": "40af041d51147bcb1c07bbde0b448c54d611b780c014164fd1d302d3e3454834"
   }
 }

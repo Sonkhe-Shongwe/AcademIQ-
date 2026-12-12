@@ -1,6 +1,6 @@
 # P3 | Proposed preference admission and cutoff boundary (EV-0255)
 
-Status: **owner-approved 2026-12-12, ADR-033 / EV-0261; implementation candidate, runtime verification pending.**
+Status: **owner-approved 2026-12-12, ADR-033 / EV-0261; implemented and bounded portable runtime verified EV-0263.**
 
 ## Source requirement
 
@@ -16,4 +16,4 @@ C06.1 explicitly requires preferred study windows and buffers; C06.2 permits opt
 
 ## Cutoff disposition
 
-Existing SetPersonalTarget is already adopted. Official date-only precision is never converted to UTC or end of day. An explicit earlier personal instant in the planning/workspace zone can bound a date-only official fact; same-day ambiguity stays unresolved until reviewed. Calendar links directly to existing assessment target control and states this limitation. No new same-day assumption. User-facing preference admission implemented EV-0261 under explicit owner approval; C06.1 runtime verification and package closure remain pending. No change to same-day cutoff policy.
+Existing SetPersonalTarget is already adopted. Official date-only precision is never converted to UTC or end of day. An explicit earlier personal instant in the planning/workspace zone can bound a date-only official fact; same-day ambiguity stays unresolved until reviewed. Calendar links directly to existing assessment target control and states this limitation. No new same-day assumption. User-facing preference admission implemented EV-0261 under explicit owner approval; C06.1 bounded portable runtime verified EV-0263 (630/630); package closure remains pending applicable TG04 target evidence. No change to same-day cutoff policy.
