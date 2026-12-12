@@ -1,0 +1,50 @@
+"use strict";
+// Full synthetic v14 -> sealed v15 copy; no live controller/native admission.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {DatabaseSync}=require('node:sqlite'),{createHash}=require('node:crypto');
+const {openWorkloadStore,openReminderStore,workloadMigrations,reminderMigrations}=require('../../src/portable/core/sqlite_store.cjs');
+const {createWorkloadBackup,validateWorkloadBackup,createReminderBackup,validateReminderBackup}=require('../../src/portable/core/private_backup.cjs');
+const {stageReminderUpgrade,validateReminderUpgrade}=require('../../src/portable/core/assessment_upgrade.cjs');
+const {stageReminderRestore,validateReminderGeneration}=require('../../src/portable/core/restore_staging.cjs');
+const {validateLegacyReminderLineage}=require('../../src/portable/core/reminder_lineage.cjs');
+const {openCustody}=require('../../src/portable/core/file_custody.cjs');
+const {createBoundary,createDispatcher}=require('../../src/portable/core/command_boundary.cjs');
+const {handlers,p3PlanOperations}=require('../../src/portable/core/academic_records.cjs');
+const root=process.env.ACADEMIQ_QA_ROOT||path.resolve(__dirname,'../../.academiq-local/p4-portable');fs.mkdirSync(root,{recursive:true,mode:0o700});
+const dir=fs.mkdtempSync(path.join(root,'reminder-store-')),file=path.join(dir,'v14.sqlite'),w='W';
+const [cust,back,up,rest]=['cust','back','up','rest'].map(x=>path.join(dir,x));for(const p of [cust,back,up,rest])fs.mkdirSync(p,{mode:0o700});
+const boundary=createBoundary(require('../../docs/implementation/A5_REQUEST_SCHEMAS.json')),digest=b=>createHash('sha256').update(b).digest('hex'),ctx={workspaceId:w,enabledOperations:p3PlanOperations};
+let store=openWorkloadStore(file),seq=0,n=0;
+const test=(name,f)=>{f();n++;console.log('PASS '+name);};
+const cmd=(operation,payload,ids=[])=>({contractVersion:1,workspaceId:w,commandId:'C'+(++seq),operation,payload,expectedVersions:store.transaction(w,tx=>Object.fromEntries([...new Set([w,...ids])].map(k=>[k,tx.getVersion(k)])))});
+const run=c=>createDispatcher({boundary,store,digest,handlers:handlers(true,true,true,true,true,true)}).execute(JSON.stringify(c),ctx);
+const make=(op,p,ids)=>run(cmd(op,p,ids)).recordIds[0];
+function sql(file,f){const d=new DatabaseSync(file);try{d.exec('PRAGMA foreign_keys=ON');return f(d);}finally{d.close();}}
+const read=(file,t)=>{const d=new DatabaseSync(file,{readOnly:true});try{return d.prepare('SELECT * FROM '+t+' ORDER BY 1,2').all().map(x=>({...x}));}finally{d.close();}};
+const policy={kind:'FOLLOW_UP',triggerUtcMs:4070908800000,zone:'UTC'};
+try{
+ store.initialize(w,'Synthetic','UTC');openCustody(store,cust,w);
+ const prog=make('CreateProgramme',{label:'P',institution:null,qualification:null},[]),period=make('CreatePeriod',{programmeId:prog,label:'Period',startDate:null,endDate:null,zone:null},[prog]);
+ const mod=make('RegisterModule',{programmeId:prog,homePeriodId:period,additionalPeriodIds:[],code:'CS101',label:'Module',creditsMilli:null,startDate:null,endDate:null,scopeKnown:false},[prog,period]);
+ const scope=[prog,period,mod],task=make('CreateTask',{moduleId:mod,assessmentId:null,objectiveId:null,parentId:null,title:'Study',remainingMinutes:60,priority:'NORMAL',target:{kind:'UNKNOWN',original:null},splittable:true},scope);
+ const configure=(ruleId=null,enabled=true,p=policy)=>cmd('ConfigureReminder',{ruleId,target:{kind:'TASK',taskId:task},policy:p,enabled},[...scope,task,...(ruleId?[ruleId]:[])]);
+ const r=run(configure()).recordIds[0];run(configure(r));const disabled=run(configure(null,false)).recordIds[0];
+ test('v15 preserves exact fourteen migration prefix',()=>{assert.deepEqual(reminderMigrations.slice(0,14),workloadMigrations);assert.equal(reminderMigrations.length,15);});
+ const proof=createWorkloadBackup(store,cust,back,w,'Prior'),prior=path.join(back,'backup-Prior');store.close();store=null;
+ const before=Object.fromEntries(['reminder_rule','reminder_intent','task','operation_receipt','domain_event','workspace'].map(t=>[t,read(path.join(prior,'snapshot.sqlite'),t)]));
+ test('direct upgrade rejected and original bundle remains valid',()=>{assert.throws(()=>openReminderStore(file),/P4_REMINDER_STAGED_UPGRADE_REQUIRED/);assert.deepEqual(validateWorkloadBackup(prior,w),proof);});
+ test('legacy restore gaps remain valid, corrupt lineage rejected',()=>{const probe=path.join(dir,'lineage.sqlite');fs.copyFileSync(path.join(prior,'snapshot.sqlite'),probe);fs.chmodSync(probe,0o600);sql(probe,d=>{assert.deepEqual(validateLegacyReminderLineage(d,w),{rules:2,intents:3});d.prepare('UPDATE reminder_intent SET generation=8 WHERE rule_id=? AND generation=2').run(r);assert.deepEqual(validateLegacyReminderLineage(d,w),{rules:2,intents:3});d.prepare("UPDATE reminder_intent SET occurrence_id='bad' WHERE rule_id=? AND generation=8").run(r);assert.throws(()=>validateLegacyReminderLineage(d,w),/REMINDER_LEGACY_LINEAGE/);});});
+ const q={bundle:prior,root:up,workspaceId:w,operationId:'V15',priorVersion:14,priorDigest:proof.manifestSha256},sealed=path.join(up,'upgrade-V15','sealed','backup-V15'),snap=path.join(sealed,'snapshot.sqlite');
+ test('sealed v15 upgrade and original custody validated',()=>{const x=stageReminderUpgrade(q);assert.equal(x.targetVersion,15);assert.deepEqual(validateReminderUpgrade(q),x);assert.deepEqual(validateWorkloadBackup(prior,w),proof);assert.equal(validateReminderBackup(sealed,w).schemaVersion,15);});
+ test('all legacy rows, versions and receipts preserved; only latest enabled queued',()=>{for(const [t,rows] of Object.entries(before))assert.deepEqual(read(snap,t),rows);const out=read(snap,'reminder_operation');assert.equal(out.length,1);assert.equal(out[0].generation,2);assert.equal(out[0].state,'PENDING');assert.equal(out[0].kind,'SCHEDULE');assert.equal(read(snap,'reminder_observation').length,0);});
+ const g=stageReminderRestore(sealed,rest,w,'V15'),staged=path.join(rest,'generation-V15','snapshot.sqlite'),live=path.join(dir,'v15.sqlite');
+ fs.copyFileSync(staged,live);fs.chmodSync(live,0o600);
+ test('restore stage validates immutable generation, legacy profile refuses v15 copy',()=>{assert.deepEqual(validateReminderGeneration(rest,w,'V15'),g);assert.throws(()=>openWorkloadStore(live),/UNKNOWN_SCHEMA/);assert.deepEqual(validateReminderGeneration(rest,w,'V15'),g);});
+ store=openReminderStore(live);
+ test('existing command transaction creates outbox atomically and receipt replay is stable',()=>{const c=configure(r,true,{...policy,triggerUtcMs:policy.triggerUtcMs+60000}),result=run(c);const out=read(live,'reminder_operation');assert.equal(out.length,2);assert.deepEqual(out.map(x=>[x.generation,x.state]),[[2,'SUPERSEDED'],[3,'PENDING']]);assert.deepEqual(run(c),result);assert.deepEqual(read(live,'reminder_operation'),out);});
+ test('stale command leaves confirmed and queued records unchanged',()=>{const c=configure(r);c.expectedVersions[w]--;const a=read(live,'reminder_intent'),b=read(live,'reminder_operation');assert.throws(()=>run(c),e=>e.code==='STALE_VERSION');assert.deepEqual(read(live,'reminder_intent'),a);assert.deepEqual(read(live,'reminder_operation'),b);});
+ test('missing atomic receipt rolls back intent, queue and workspace',()=>{const c=configure(r),before=['reminder_intent','reminder_operation','reminder_rule','workspace','domain_event','operation_receipt'].map(t=>read(live,t));assert.throws(()=>store.transaction(w,tx=>tx.academic.apply(c)),/MISSING_ATOMIC_RECEIPT_EVENT/);assert.deepEqual(['reminder_intent','reminder_operation','reminder_rule','workspace','domain_event','operation_receipt'].map(t=>read(live,t)),before);});
+ test('legacy cancellation supersedes queue; restart and sealed backup preserve history',()=>{run(configure(r,false));const a=read(live,'reminder_intent'),b=read(live,'reminder_operation');assert.equal(b.length,2);assert.ok(b.every(x=>x.state==='SUPERSEDED'));store.close();store=openReminderStore(live);assert.deepEqual(read(live,'reminder_intent'),a);assert.deepEqual(read(live,'reminder_operation'),b);const x=createReminderBackup(store,cust,back,w,'After');assert.equal(x.schemaVersion,15);assert.deepEqual(validateReminderBackup(path.join(back,'backup-After'),w),x);});
+ test('new target kinds remain unadmitted in storage-only profile',()=>{const c=cmd('ConfigureReminder',{ruleId:null,target:{kind:'CUSTOM',label:'Custom'},policy,enabled:true},[]);assert.throws(()=>run(c),e=>e.code==='PERMISSION_DENIED');assert.equal(read(live,'reminder_observation').length,0);});
+}finally{if(store)store.close();}
+console.log('P4_REMINDER_STORE_CHECKS_PASSED '+n);

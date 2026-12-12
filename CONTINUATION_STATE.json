@@ -79,7 +79,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. P4-M01 active; 13/13 isolated outbox candidate EV-0267, 0/5 milestones, 0/3 formal. TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. P4-M01 active; EV-0267 13/13 actual isolated outbox, EV-0269 v15 storage candidate 14 isolated lineage checks; full-store pending, 0/5 milestones, 0/3 formal. TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -272,8 +272,8 @@
     },
     {
       "path": "src/portable/core/sqlite_store.cjs",
-      "purpose": "Portable P0 durable SQLite storage and migration adapter; EV-0252 bounded owner-observed runtime at exact pin",
-      "status": "verified"
+      "purpose": "Portable P0 durable SQLite storage and migration adapter; EV-0252 bounded owner-observed runtime at exact pin; EV-0269 v15 storage/sealed integration candidate, previous profile evidence retained at old pins, current affected runtime pending",
+      "status": "implemented"
     },
     {
       "path": "src/portable/core/storage_guards.cjs",
@@ -287,13 +287,13 @@
     },
     {
       "path": "src/portable/core/private_backup.cjs",
-      "purpose": "Private consistent database/file backup creation and independent validation; EV-0252 bounded owner-observed runtime at exact pin",
-      "status": "verified"
+      "purpose": "Private consistent database/file backup creation and independent validation; EV-0252 bounded owner-observed runtime at exact pin; EV-0269 v15 storage/sealed integration candidate, previous profile evidence retained at old pins, current affected runtime pending",
+      "status": "implemented"
     },
     {
       "path": "src/portable/core/restore_staging.cjs",
-      "purpose": "Portable private restore staging and sealed-generation selection; EV-0252 bounded owner-observed runtime at exact pin",
-      "status": "verified"
+      "purpose": "Portable private restore staging and sealed-generation selection; EV-0252 bounded owner-observed runtime at exact pin; EV-0269 v15 storage/sealed integration candidate, previous profile evidence retained at old pins, current affected runtime pending",
+      "status": "implemented"
     },
     {
       "path": "src/portable/core/foundation_runtime.cjs",
@@ -464,6 +464,21 @@
       "path": "docs/evidence/history/2026-12-12-EV-0267-continuation.json",
       "purpose": "Exact pre-maintenance EV-0267 state, retained full inventory and original roles",
       "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/assessment_upgrade.cjs",
+      "purpose": "EV-0269 explicit v15 sealed upgrade candidate; actual runtime pending",
+      "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/reminder_lineage.cjs",
+      "purpose": "EV-0269 bounded legacy reminder lineage preflight; 14 isolated checks, real DB pending",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_store.test.cjs",
+      "purpose": "EV-0269 eleven full-store v14-v15 storage/recovery/legacy command tests authored; actual runtime pending",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -472,7 +487,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0267 P4-M01 13/13 isolated actual SQLite, v15 full-store integration pending. P3 EV-0266 bounded accepted; 630/630 portable, six Windows pairs. 12/33 original checks; 4/11 packages; P4 0/5, 0/3. Full TG/AC/F open. EV-0268 document-only audit.",
+    "evidenceSummary": "EV-0269 P4-M01 explicit v15 storage/sealed upgrade/backup/restore staging candidate, 14/14 isolated lineage checks (doubles), 11 actual full-store cases authored/unexecuted. EV-0267 13/13 actual isolated SQLite retained. P3 EV-0266 bounded accepted; 12/33 checks, 4/11 packages; P4 0/5, 0/3. Full TG/AC/F open.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -590,8 +605,8 @@
     {
       "id": "AQ-P4-M01-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0267 13/13 actual isolated SQLite, additive outbox candidate not active; full v15 integration, target union, command receipts, cancellation uncertainty, restore epoch and native delivery unverified.",
-      "mitigation": "Complete M01 staged migration and trusted command integration; M02 dispatch fence before adapter. FX-14 native held, R0 and original acceptance retained."
+      "summary": "EV-0267 13/13 actual isolated SQLite; EV-0269 explicit v15 storage/sealed upgrade/restore staging candidate, 14 isolated lineage checks, 11 actual full-store checks authored, not executed. Active controller, target union, receipts, lifecycle/epoch and native delivery remain unverified.",
+      "mitigation": "Complete trusted target/command and epoch integration; historical restore generation gaps allowed; session FK/deletion design before target admission. Batch actual affected verification; M02 cancellation fence before adapter. Native held."
     }
   ],
   "blockers": [
@@ -631,7 +646,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "503da3b5ac637da9512b4d74571a4fd63cc63fa1",
+      "remoteHeadSha": "6fd665d25454ad1f9e6de47de5285c5584d8eeed",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -640,7 +655,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0267 P4-M01 actual isolated reminder outbox migration candidate 13/13 Node SQLite, exact two source/test blobs, not active. Next explicit v15 sealed staged upgrade/backup/restore/activation with unchanged prior migration prefix, legacy lineage validation and adopted scoped target union/command integration per docs/implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md; verify actual full-store command replay, rollback/restart, epoch protection and affected regressions. M02 unknown cancel dispatch gating before any adapter; native FX-14 held. P4 0/5, 0/3 formal, 12/33 overall, 4/11 closed. No owner-local action pending; prior P3 consumed no replay. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0269 P4-M01 explicit v15 storage/sealed upgrade/backup/restore staging candidate, unchanged v1–14 migration prefix; 14/14 isolated lineage with doubles, 11 full-store tests authored, actual runtime pending. EV-0267 13/13 actual isolated SQLite retained. Next adopted target-union/command integration and lifecycle/epoch fencing per docs/implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md, including session FK/deletion and historical generation gaps; active controller held until trusted restore path. Batch actual full-store and affected regression after coherent M01 integration. M02 unknown cancellation dispatch fence before adapter, native FX-14 held. P4 0/5, 0/3; 12/33 overall, 4/11 closed. No owner-local action pending, no prior P3 replay. R0 ADR-024; no installs, native expansion, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -705,6 +720,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0268-documentation-health-maintenance.md",
       "role": "EV-0268 documentation health audit and synchronization; no product/authority change."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0269-p4-v15-storage-profile.md",
+      "role": "EV-0269 v15 storage/sealed recovery candidate, 14 isolated lineage checks, 11 full-store tests authored"
     }
   ],
   "existingGovernance": {
@@ -737,6 +756,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "b0ecfd5b91c8a381a38c63d419c558a40a7555274c0f93fec7d6c9cf77420ab5"
+    "canonicalSha256": "01b8cdeb1fcd3237dad9429edf502727f717d86b3de49f399a0a67cf4ba9d19f"
   }
 }

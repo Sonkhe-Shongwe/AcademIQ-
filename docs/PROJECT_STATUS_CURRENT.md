@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-12: EV-0268 documentation health maintenance; EV-0267 P4-M01 implementation unchanged.
+Updated 2026-12-12: EV-0269 P4-M01 explicit v15 storage/sealed recovery candidate.
 
 ## Product development dashboard (primary)
 
@@ -12,7 +12,7 @@ P0/P1/P2/P3 accepted at bounded scope. P4-M01 portable intent/outbox next under 
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P2 | Tasks, assessments and overview | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P3 | Calendar and replanning | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic benchmark EV-0266 |
-| P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Active M01; isolated outbox candidate 13/13, full store pending; native held |
+| P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Active M01; v15 storage candidate, 13 actual isolated +14 lineage isolated; full-store pending, native held |
 | P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P6 | Academic updates and revisions | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P7 | Curriculum coverage | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
@@ -26,7 +26,7 @@ Packages formally closed: 4/11 (36.4%). Original delivery checks earned: 12/33 (
 
 | Milestone | Status | Decisive evidence / remaining work |
 | --- | --- | --- |
-| P4-M01 | In progress; isolated migration candidate | [EV-0267](evidence/2026-12-12-EV-0267-p4-reminder-outbox-foundation.md): actual Node SQLite 13/13, two exact blobs; operation/observation tables, atomic intent queue, rollback/reopen. Full v15 sealed migration and trusted target/receipt integration pending. [Implementation plan](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md). |
+| P4-M01 | In progress; isolated migration candidate | [EV-0267](evidence/2026-12-12-EV-0267-p4-reminder-outbox-foundation.md): actual Node SQLite 13/13, two exact blobs; operation/observation tables, atomic intent queue, rollback/reopen. [EV-0269](evidence/2026-12-12-EV-0269-p4-v15-storage-profile.md): explicit v15 storage/sealed upgrade/backup/restore staging; 14 isolated lineage checks, 11 full-store tests authored, runtime pending. Trusted target/command and epoch integration pending. [Implementation plan](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md). |
 
 ## Completed P3 milestone evidence
 
@@ -100,7 +100,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: P4-M01 [full-store reminder integration](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md), isolated outbox 13/13 EV-0267; FX-13/P4-C01 and TG02/TG05 retained. Native delivery held. No owner-local action pending; prior P3 handoffs consumed.
+Next: P4-M01 [target/command and epoch integration](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md), EV-0269 v15 storage candidate; actual full-store runtime pending; FX-13/P4-C01 and TG02/TG05 retained. Native delivery held. No owner-local action pending; prior P3 handoffs consumed.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

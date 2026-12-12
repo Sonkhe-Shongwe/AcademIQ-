@@ -11,6 +11,7 @@ const {personalTargetMigration}=require('./personal_target.cjs');
 const {taskManagementMigration}=require('./task_management.cjs');
 const {invalidateProposedPlans}=require('./planning_consistency.cjs');
 const {planningWorkloadMigration}=require('./planning_workload.cjs');
+const {reminderOutboxMigration}=require('./reminder_outbox.cjs');
 const {planningInputMigration}=require('./planning_storage.cjs');
 const {dependencyMigration}=require('./task_dependency.cjs');
 const hash=s=>createHash('sha256').update(s).digest('hex');
@@ -33,6 +34,7 @@ const taskManagementMigrations=Object.freeze([...personalTargetMigrations,taskMa
 const taskDependencyMigrations=Object.freeze([...taskManagementMigrations,dependencyMigration]);
 const planningMigrations=Object.freeze([...taskDependencyMigrations,planningInputMigration]);
 const workloadMigrations=Object.freeze([...planningMigrations,planningWorkloadMigration]);
+const reminderMigrations=Object.freeze([...workloadMigrations,reminderOutboxMigration]);
 const version=db=>db.prepare('PRAGMA user_version').get().user_version;
 function check(db){if(db.prepare('PRAGMA integrity_check').get().integrity_check!=='ok'||db.prepare('PRAGMA foreign_key_check').all().length)fail('DATABASE_INTEGRITY');}
 function ledger(db,v,migrations){const rows=db.prepare('SELECT version,checksum FROM schema_migration ORDER BY version').all();if(rows.length!==v||rows.some((r,i)=>r.version!==i+1||r.checksum!==hash(migrations[i])))fail('MIGRATION_LEDGER');}
@@ -48,13 +50,14 @@ function migrate(db,file,migrations){
  }
 }
 function boundedJson(v){if(!v||typeof v!=='object'||Array.isArray(v))fail('INVALID_RESULT');const s=JSON.stringify(v);if(typeof s!=='string'||Buffer.byteLength(s)>65536)fail('RESULT_LIMIT');return s;}
-function openStoreInternal(file,academicEnabled,assessmentEnabled=false,personalTargets=false,taskManagement=false,taskDependencies=false,planningEnabled=false,workloadEnabled=false){
- const migrationsForStore=workloadEnabled?workloadMigrations:planningEnabled?planningMigrations:taskDependencies?taskDependencyMigrations:taskManagement?taskManagementMigrations:personalTargets?personalTargetMigrations:assessmentEnabled?assessmentMigrations:academicEnabled?academicMigrations:migrations;
+function openStoreInternal(file,academicEnabled,assessmentEnabled=false,personalTargets=false,taskManagement=false,taskDependencies=false,planningEnabled=false,workloadEnabled=false,reminderEnabled=false){
+ const migrationsForStore=reminderEnabled?reminderMigrations:workloadEnabled?workloadMigrations:planningEnabled?planningMigrations:taskDependencies?taskDependencyMigrations:taskManagement?taskManagementMigrations:personalTargets?personalTargetMigrations:assessmentEnabled?assessmentMigrations:academicEnabled?academicMigrations:migrations;
  assertPrivateDatabase(file);
  if(!fs.existsSync(file))fs.closeSync(fs.openSync(file,'wx',0o600));
  assertPrivateDatabase(file);
  const db=new DatabaseSync(file);let busy=false,closed=false;
  try{db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=1000;');
+ if(reminderEnabled&&version(db)>0&&version(db)<15)fail('P4_REMINDER_STAGED_UPGRADE_REQUIRED');
  if(workloadEnabled&&version(db)>0&&version(db)<14)fail('P3_WORKLOAD_STAGED_UPGRADE_REQUIRED');
  if(planningEnabled&&version(db)>0&&version(db)<13)fail('P3_PLANNING_STAGED_UPGRADE_REQUIRED');
  if(taskDependencies&&version(db)>0&&version(db)<12)fail('P2_DEPENDENCY_STAGED_UPGRADE_REQUIRED');
@@ -119,4 +122,6 @@ const openTaskDependencyStore=file=>openStoreInternal(file,true,true,true,true,t
 // Explicit synthetic v13 only. Prior stores require sealed staged upgrade.
 const openPlanningStore=file=>openStoreInternal(file,true,true,true,true,true,true);
 const openWorkloadStore=file=>openStoreInternal(file,true,true,true,true,true,true,true);
-module.exports={openWorkloadStore,workloadMigrations,openPlanningStore,planningMigrations,openTaskDependencyStore,taskDependencyMigrations,openStore,migrations,openAcademicStore,academicMigrations,openAssessmentStore,assessmentMigrations,openPersonalTargetStore,personalTargetMigrations,openTaskManagementStore,taskManagementMigrations};
+// Explicit synthetic v15 storage only. No live controller or new public operations.
+const openReminderStore=file=>openStoreInternal(file,true,true,true,true,true,true,true,true);
+module.exports={openReminderStore,reminderMigrations,openWorkloadStore,workloadMigrations,openPlanningStore,planningMigrations,openTaskDependencyStore,taskDependencyMigrations,openStore,migrations,openAcademicStore,academicMigrations,openAssessmentStore,assessmentMigrations,openPersonalTargetStore,personalTargetMigrations,openTaskManagementStore,taskManagementMigrations};
