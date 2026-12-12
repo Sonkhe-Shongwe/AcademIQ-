@@ -1970,6 +1970,16 @@
       "path": "docs/implementation/P2_M04_VERIFICATION_HANDOFF.md",
       "purpose": "Completed M04 owner-local verification handoff; no replay",
       "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/daily_overview.cjs",
+      "purpose": "v12 read-only daily triage projection candidate",
+      "status": "implemented"
+    },
+    {
+      "path": "tests/portable/daily_overview.test.cjs",
+      "purpose": "14 isolated triage and read-adapter cases; Node/SQLite integration pending",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1978,7 +1988,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0206 465/465 owner-observed across 29 suites at 60 exact EV-0204 pins: 290 core/recovery, 102 HTTP, 73 browser; 56 new and 409 affected regressions. M04/FX-08/P2-C02 accepted bounded portable. P2 4/5, 2/3 formal; overall 8/33. No owner-local action pending.",
+    "evidenceSummary": "EV-0206 M04/FX-08/C02 465/465 owner-observed at 60 exact earlier pins; EV-0207 M05 read projection 14/14 isolated V8 checks, actual runtime pending. P2 4/5, 2/3 formal; overall 8/33 unchanged.",
     "unexecutedChecks": [
       "P2-M05 FX-09/P2-C03 daily triage/overview and persistence; portable+target route, target authority/evidence separate. M04 m204/b204 consumed 465/465.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
@@ -2116,7 +2126,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "7aadf97fb7f552da63399a704609e599e4e1d969",
+      "remoteHeadSha": "fdf0177a45f2856f0d1e714117fc61bde5eaa79d",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -2125,7 +2135,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0206 M04 and FX-08/P2-C02 accepted bounded portable, 465/465 owner-observed at 60 exact EV-0204 pins, m204/b204 consumed. P2 4/5 implemented/verified, 2/3 formal, 8/33 overall, 2/11 packages closed. Next P2-M05 under ADR-024: inspect existing daily overview reads and adopted triage/time contracts, implement only portable gaps for known past/today/future, unknown follow-up not overdue, completed exclusion, correct ordering/labels, keyboard restart and independent assessment state. FX-09/P2-C03 portable+target; reconcile applicable target authority/evidence separately before closure, no native expansion now. No owner-local action pending; no live data, CI, installation, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0207 v12 daily triage read projection candidate, 14/14 isolated V8 checks, four syntax parses; no schema/command changes. P2 4/5 implemented/verified, 2/3 formal, 8/33 overall, 2/11 packages closed. Next under ADR-024: Today & Overview UI over trusted projection with bounded presentation, precise date/zone, separate official/personal/submission fields and accessible task/assessment navigation, actual store/HTTP/browser fixtures including restart, affected verification. FX-09/P2-C03 portable+target remains open; separately reconcile target authority/evidence before closure, no native expansion now. No owner-local action pending; no live data, CI, installation, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2926,6 +2936,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0206-p2-m04-bounded-closure.md",
       "role": "EV-0206 M04/FX-08/P2-C02 bounded closure; 465/465 owner-observed at 60 exact pins"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0207-p2-m05-triage-projection.md",
+      "role": "EV-0207 M05 isolated read projection 14/14, UI and integrated proof next"
     }
   ],
   "existingGovernance": {
@@ -2958,6 +2972,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "a8ed840f0b26c617782349843b24482ba8c1341f26f9b8fb59a80790dac8d925"
+    "canonicalSha256": "9fab5a80ecb5de68cf4b05972aa7a69335c8eb2ae3c35b12873a2130fd25f4ff"
   }
 }
