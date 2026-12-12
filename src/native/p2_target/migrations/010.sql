@@ -1,0 +1,1 @@
+CREATE TABLE personal_target(assessment_id TEXT PRIMARY KEY,workspace_id TEXT NOT NULL,value_json TEXT NOT NULL CHECK(json_valid(value_json)),version INTEGER NOT NULL CHECK(version BETWEEN 1 AND 2147483647),FOREIGN KEY(assessment_id,workspace_id) REFERENCES assessment(id,workspace_id) ON DELETE RESTRICT) STRICT;

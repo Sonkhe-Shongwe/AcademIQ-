@@ -2021,6 +2021,26 @@
       "path": "docs/implementation/P2_TARGET_VERIFICATION_PLAN.md",
       "purpose": "ADR-032 bounded FX-09 target plan",
       "status": "implemented"
+    },
+    {
+      "path": "src/native/p2_target/fx09_schema.rs",
+      "purpose": "ADR-032 bounded FX-09 target source; runtime pending",
+      "status": "implemented"
+    },
+    {
+      "path": "src/native/p2_target/migration_pins.json",
+      "purpose": "ADR-032 bounded FX-09 target source; runtime pending",
+      "status": "implemented"
+    },
+    {
+      "path": "src/native/p2_target/fx09_fixture.rs",
+      "purpose": "ADR-032 bounded FX-09 target source; runtime pending",
+      "status": "implemented"
+    },
+    {
+      "path": "src/native/p2_target/fixture.sql",
+      "purpose": "ADR-032 bounded FX-09 target source; runtime pending",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -2029,7 +2049,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0211 490/490 newly executed + 14 retained, 67 pins. EV-0212 ADR-032 bounded target approved; implementation/evidence pending. P2 5/5 portable, 2/3 formal, 8/33 overall.",
+    "evidenceSummary": "EV-0211 portable 490/490 + 14 retained, 67 pins. ADR-032 target approved EV-0212; EV-0213 distinct v12 schema/fixture source, seven prior migrations match, five additional hash pins, five native tests unexecuted. P2 5/5 portable, 2/3 formal, 8/33 overall.",
     "unexecutedChecks": [
       "FX-09/P2-C03 combined portable+target: portable complete EV-0211, ADR-032 target authorized EV-0212; target implementation and evidence pending.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
@@ -2173,7 +2193,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "3b692a85752ee3bd914782f469ca19d66b5e220a",
+      "remoteHeadSha": "f52be787d8918d50b53413ab24ade8e92ef7f4d0",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -2182,7 +2202,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0212 ADR-032 owner-approved bounded P2 synthetic Windows target solely FX-09/applicable TG05. P2 5/5 portable, 2/3 formal, 8/33 overall. Next distinct native v12 schema/fixture using exact portable migrations, trusted projection, guarded Windows private store and minimal keyboard desktop facade; actual existing lock/cache/rights preflight before offline target compile. Preserve P0/P1; no installs/new dependencies/settings, live data, CI, paid services, private transfer, native reminder delivery, release or A7. No owner-local command pending.",
+  "nextAuthorizedAction": "EV-0213 ADR-032 distinct native v12 schema/fixture source; seven prior native migration strings match portable, five new hash pins, five native tests uncompiled/unexecuted. Next trusted scoped native projection, guarded private Windows store create/open/close and restart custody, minimal keyboard desktop facade, then exact existing lock/cache/rights preflight and offline target verification solely FX-09/applicable TG05. P2 5/5 portable, 2/3 formal, 8/33 overall. Preserve P0/P1; no installs/new dependencies/settings, live data, CI, paid services, private transfer, native reminder delivery, release or A7. No owner-local command pending.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -3007,6 +3027,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0212-p2-target-grant.md",
       "role": "EV-0212 ADR-032 owner approval of bounded P2 target"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0213-p2-native-schema.md",
+      "role": "EV-0213 exact native v12 migration and fixture source candidate"
     }
   ],
   "existingGovernance": {
@@ -3039,6 +3063,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "a0479b4ac95a27cc6b8aa3b5bbe58f817bf6964752b4cc6554bfbe1782f3d9e8"
+    "canonicalSha256": "0b630f762303ace6098434753ba4eb8ee2fba9356ac92812c630af24c53a619d"
   }
 }

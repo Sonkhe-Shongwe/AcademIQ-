@@ -1,0 +1,68 @@
+{
+  "portableSourceRevision": "f52be787d8918d50b53413ab24ade8e92ef7f4d0",
+  "profile": 12,
+  "priorNativeMigrations": [
+    {
+      "version": 1,
+      "path": "src/native/p0_store/migrations/001.sql",
+      "blob": "e7e47feb340fdacca7f58aed07a0b38f8df92999"
+    },
+    {
+      "version": 2,
+      "path": "src/native/p0_store/migrations/002.sql",
+      "blob": "b251abbf16037c05c639e1cd852fbfba5188c588"
+    },
+    {
+      "version": 3,
+      "path": "src/native/p1_target/migrations/003.sql",
+      "blob": "75aac7955d8772c33dccb1f078a9167b96a6be3a"
+    },
+    {
+      "version": 4,
+      "path": "src/native/p1_target/migrations/004.sql",
+      "blob": "fecdc8993978b0b3c25eb42a10638319f7c34b32"
+    },
+    {
+      "version": 5,
+      "path": "src/native/p1_target/migrations/005.sql",
+      "blob": "581d6e5088319740dfe505c61420a0a742f86253"
+    },
+    {
+      "version": 6,
+      "path": "src/native/p1_target/migrations/006.sql",
+      "blob": "2e27cd6c323aec2f2073f9b1645efe4ce2e56958"
+    },
+    {
+      "version": 7,
+      "path": "src/native/p1_target/migrations/007.sql",
+      "blob": "4a6c4dcf6abe3d05d869d913d6198475d8b8c0b0"
+    }
+  ],
+  "additionalMigrations": [
+    {
+      "version": 8,
+      "path": "src/native/p2_target/migrations/008.sql",
+      "sha256": "7ec43dc4cbd963cc7e56da6fcb8ed56d53958619364e3671d9b12df0e9a155ee"
+    },
+    {
+      "version": 9,
+      "path": "src/native/p2_target/migrations/009.sql",
+      "sha256": "70e816a1bf1c1e68f87ad716e9dfad3442e37422da9c7746684c0ea93dd2d8df"
+    },
+    {
+      "version": 10,
+      "path": "src/native/p2_target/migrations/010.sql",
+      "sha256": "60413b4ca37d50d3e36337e3ceece98e104df21a4652bd44640ef437ac9ec322"
+    },
+    {
+      "version": 11,
+      "path": "src/native/p2_target/migrations/011.sql",
+      "sha256": "617a722c4dbe95e53959d941fbd41b3cb5dafa075556bfc5ca95c0bbcd525b68"
+    },
+    {
+      "version": 12,
+      "path": "src/native/p2_target/migrations/012.sql",
+      "sha256": "0afcd3d8980936250bd583da3bf3f2339d0cb6d0052ea2029a60e65fbc25cf47"
+    }
+  ]
+}
