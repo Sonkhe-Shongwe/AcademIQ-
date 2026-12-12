@@ -1,6 +1,6 @@
 # P3 | TG04 remaining reference-target benchmark
 
-Status: owner explicitly approved 2026-12-12, ADR-034 / EV-0264; w264 stopped NODE_LICENCE_MISSING before workloads; w265 causal recovery prepared EV-0265. EV-0263: C06.1 and integrated preference route passed 630/630 owner-observed in existing WSL/Chromium. Original FX-10/11/12 portable checks and M01–M05 verified. TG04 target benchmark is still missing. Existing ADR-031/032 grants consumed; do not expand native application or replay earlier tests.
+Status: owner explicitly approved 2026-12-12, ADR-034 / EV-0264; w264 stopped NODE_LICENCE_MISSING before workloads; w265 COMPLETE 6/6 EV-0266; ADR-034 purpose fulfilled, no replay. EV-0263: C06.1 and integrated preference route passed 630/630 owner-observed in existing WSL/Chromium. Original FX-10/11/12 portable checks and M01–M05 verified. TG04 target benchmark is still missing. Existing ADR-031/032 grants consumed; do not expand native application or replay earlier tests.
 
 ## Approved minimal remaining action
 
@@ -45,3 +45,7 @@ python -I -S -B $runner $rev
 ```
 
 Expected COMPLETE 6/6; clipboard `Get-Content -Raw .academiq-local\diagnostics\w265\result.json | Set-Clipboard`. If bootstrap stops before receipt, share terminal code. No repeat of w264, portable tests or new installation. R0.
+
+## EV-0266 completion
+
+w265 COMPLETE 6/6, 120 reported calls, exact nine pins, Windows x64 Node v24.22.0, max 48.305 ms, sampled incremental private max 12992512 bytes, minimum available 1185574912 bytes. [Closure evidence](../evidence/2026-12-12-EV-0266-p3-bounded-closure.md). All commands above historical, no replay. ADR-034 purpose fulfilled. Broader full TG04 remains open; P3 bounded delivery accepted, P4 portable next. No owner-local action pending.

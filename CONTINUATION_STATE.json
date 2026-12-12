@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P3 portable calendar and replanning, ADR-024)",
+      "title": "Working vertical slices (P4 portable reminder intent and reconciliation, ADR-024)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
@@ -41,7 +41,8 @@
         "EV-0156 temporary hold fulfilled EV-0167: owner-observed 37 targeted self-tests and 269 new product checks passed; 92 retained at owner-attested provenance. P2 subsequently accepted EV-0223; P3 portable under ADR-024. No replay, no CI activation or broader authority.",
         "EV-0223 P2 bounded closure accepted; ADR-032 target purpose fulfilled, no replay or extension. P3 portable ADR-024 only, retain applicable TG04 prerequisites and original FX-10/11/12. No installation, new native authority, production, release or A7.",
         "ADR-033 owner explicitly adopts EV-0255 optional per-proposal preferences under existing ADR-024, no migration/default persistence/new operation or scope/denominator change; original P3 obligations and existing holds retained.",
-        "ADR-034 owner approves bounded synthetic TG04 Windows target benchmark using existing suitable runtime only, read-only preflight, no installation or native application expansion; one-use w264 pending, preserve other holds and original acceptance."
+        "ADR-034 bounded Windows TG04 synthetic benchmark authority fulfilled EV-0266; w264/w265 consumed, no replay or extension. P3 accepted at bounded scope; P4 portable intent/outbox under ADR-024 only; applicable TG02/TG05, native delivery and broader holds retained.",
+        "EV-0266 P3 bounded delivery accepted 5/5 milestones and 3/3 formal, 630/630 portable and six actual Windows pairs. P4-M01 original FX-13 durable intent/outbox under ADR-024; no FX-14 native delivery authority."
       ],
       "authorizationRequired": false
     },
@@ -631,7 +632,7 @@
     },
     {
       "path": "docs/implementation/P3_M05_VERIFICATION_HANDOFF.md",
-      "purpose": "EV-0265 portable complete; w265 target recovery pending",
+      "purpose": "EV-0266 P3 bounded closure, all handoffs consumed; P4 portable next",
       "status": "implemented"
     },
     {
@@ -646,7 +647,7 @@
     },
     {
       "path": "docs/implementation/P3_TG04_TARGET_BENCHMARK_PLAN.md",
-      "purpose": "EV-0265 ADR-034 w264 preflight stop, w265 upstream-checksum-bound Windows benchmark pending",
+      "purpose": "EV-0266 ADR-034 purpose fulfilled; w265 six pairs complete, historical commands no replay",
       "status": "implemented"
     },
     {
@@ -656,13 +657,13 @@
     },
     {
       "path": "tests/portable/planning_benchmark_windows_worker.cjs",
-      "purpose": "EV-0264 Windows synthetic benchmark transport reusing exact fixture and evaluation; JS syntax checked",
-      "status": "implemented"
+      "purpose": "EV-0264 Windows synthetic benchmark transport reusing exact fixture and evaluation; JS syntax checked; EV-0266 owner-observed actual Windows six pairs complete",
+      "status": "verified"
     },
     {
       "path": "tools/diagnostics/p3_tg04_windows_resume.py",
-      "purpose": "EV-0265 w265 one-use exact upstream checksum/rights recovery; nine unchanged pins; Windows runtime pending",
-      "status": "implemented"
+      "purpose": "EV-0265 w265 one-use exact upstream checksum/rights recovery; nine unchanged pins; Windows runtime pending; EV-0266 owner-observed actual Windows six pairs complete",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -671,7 +672,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0263 630/630 owner-observed portable retained. EV-0265 w264 STOP NODE_LICENCE_MISSING before workload, 0/6. Exact upstream licences and Windows checksums reviewed; w265 pending nine unchanged pins and six pairs. P3 5/5, 3/3 formal, overall 12/33, packages 3/11; applicable TG04 target open.",
+    "evidenceSummary": "EV-0266 P3 bounded accepted: EV-0263 630/630 portable, w265 six Windows pairs/120 calls, nine pins, max 48.305 ms, sampled incremental private max 12992512 bytes, reserve held. 5/5 milestones, 3/3 formal; overall 12/33, packages 4/11. Full TG04/AC/F open. P4 portable next.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -818,7 +819,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "00eb52b22b89547eeab648837720d55c7aaadcb2",
+      "remoteHeadSha": "492049bf0d40fc7c264f1a25ea93a520981b48c4",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -827,7 +828,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0265 w264 consumed STOP NODE_LICENCE_MISSING, zero workloads. Execute one-use w265 recovery per docs/implementation/P3_TG04_TARGET_BENCHMARK_PLAN.md: reconcile prior STOP/staged pins, exact upstream Windows executable checksum and versioned licence binding before runtime, unchanged nine pins/six pairs/120 calls, sampled reserve. Stop on mismatch, no blind replay or installation. m261/b261 630/630 retained. Reconcile result and original P3 closure obligations before P4; 5/5, 3/3 formal, 12/33 overall, 3/11 closed. ADR-034 R0; no native application expansion, CI, live data, private transfer, paid services, release or A7.",
+  "nextAuthorizedAction": "EV-0266 P3 bounded package accepted, 5/5 milestones and 3/3 formal; w265 six Windows pairs complete, ADR-034 fulfilled; m261/b261 630/630 retained, all consumed no replay. Overall 12/33, closed 4/11. Next P4-M01 durable reminder intents and revisions, FX-13/P4-C01, review adopted intent/outbox schema and generation/receipt/restart rules and applicable TG02/TG05, implement bounded portable under ADR-024. Native delivery FX-14 held pending explicit applicable authority. No owner-local action pending. R0; no installs, native expansion, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1052,6 +1053,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0265-p3-tg04-licence-preflight-recovery.md",
       "role": "EV-0265 w264 licence preflight stop and exact upstream licence/checksum causal recovery"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0266-p3-bounded-closure.md",
+      "role": "EV-0266 P3 bounded closure, actual Windows six paired benchmark pass, ADR-034 fulfilled, P4 portable next"
     }
   ],
   "existingGovernance": {
@@ -1084,6 +1089,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "42dc85f65704ab071dcf0f3992817d16763efaaecb48a343ad311887f735da24"
+    "canonicalSha256": "1b5902121395c9b8e4cb79c9f88900590eb933c53261b6881af254878bfc5fc0"
   }
 }

@@ -284,7 +284,7 @@
           "evidence": "docs/evidence/2026-12-12-EV-0252-p3-m04-bounded-closure.md"
         }
       ],
-      "status": "in_progress"
+      "status": "accepted"
     },
     {
       "id": "P4",
@@ -321,7 +321,7 @@
           "evidence": null
         }
       ],
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "P5",

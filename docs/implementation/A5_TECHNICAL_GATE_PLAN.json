@@ -842,10 +842,23 @@
       "scope": "Two synthetic native desktop persistence journeys; actual narrow bridge and integrity, not installed target or full recovery",
       "passed": 2,
       "failed": 0
+    },
+    {
+      "ref": "docs/evidence/2026-12-12-EV-0266-p3-bounded-closure.md",
+      "caseIds": [
+        "TG04-E01",
+        "TG04-E02",
+        "TG04-E03",
+        "TG04-E04",
+        "TG04-E05"
+      ],
+      "scope": "P3 bounded portable fixtures and integrated preferences EV-0239/0243/0252/0263 plus actual elevated Windows w265 six paired workload microbenchmark, sampled private memory and reserve; no full experiment-group/idle/integrated target gate closure",
+      "passed": 6,
+      "failed": 0
     }
   ],
   "ownerDisposition": {
-    "authority": "ADR-023 historical A2/A5 probes; ADR-024 phased portable A6 active; bounded native P0 ADR-026/027 completed EV-0110, exact installer grant consumed. P1 portable next; no new native/release grant.",
+    "authority": "ADR-024 phased portable A6 active; P0/P1/P2/P3 bounded closure EV-0110/0150/0223/0266; ADR-031/032/034 purposes fulfilled, exact installer grant consumed. P4 portable intent/outbox next; no native reminder delivery or release grant.",
     "governance": "ADR-022 adopted; external runtime optional for connector unless dependency; TG07 and current local custody/hooks open",
     "ai": "Disabled initially pending evidence; TG06 open"
   }
