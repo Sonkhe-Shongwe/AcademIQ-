@@ -135,7 +135,7 @@
         "study_session",
         "session_event"
       ],
-      "invariants": "Preview version/digest, independent hard-constraint validation; preserve official dates, locks and completed work."
+      "invariants": "Preview version/digest, independent hard-constraint validation; preserve official dates, locks and completed work. Optional PreviewPlan preferences: explicit buffer 0..120 minutes and up to 100 horizon-scoped preferred intervals. Absence preserves legacy behaviour; reviewed preferences are digest-bound per proposal, not saved defaults. Never infer capacity or move protected records."
     },
     {
       "package": "P4",

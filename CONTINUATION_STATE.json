@@ -39,7 +39,8 @@
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
         "ADR-027 exact installer grant and ADR-028/029/030 one-time WSL setup, APT and recovery grants consumed; ADR-031 bounded FX-06 and ADR-032 FX-09 purposes fulfilled. No replay or extension. Full original clauses retained in docs/ENGINEERING_DECISIONS_CURRENT.md, docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md and EV-0158 parent state; no alteration of approval boundaries.",
         "EV-0156 temporary hold fulfilled EV-0167: owner-observed 37 targeted self-tests and 269 new product checks passed; 92 retained at owner-attested provenance. P2 subsequently accepted EV-0223; P3 portable under ADR-024. No replay, no CI activation or broader authority.",
-        "EV-0223 P2 bounded closure accepted; ADR-032 target purpose fulfilled, no replay or extension. P3 portable ADR-024 only, retain applicable TG04 prerequisites and original FX-10/11/12. No installation, new native authority, production, release or A7."
+        "EV-0223 P2 bounded closure accepted; ADR-032 target purpose fulfilled, no replay or extension. P3 portable ADR-024 only, retain applicable TG04 prerequisites and original FX-10/11/12. No installation, new native authority, production, release or A7.",
+        "ADR-033 owner explicitly adopts EV-0255 optional per-proposal preferences under existing ADR-024, no migration/default persistence/new operation or scope/denominator change; original P3 obligations and existing holds retained."
       ],
       "authorizationRequired": false
     },
@@ -219,8 +220,8 @@
     },
     {
       "path": "docs/implementation/A5_COMMAND_CONTRACTS.json",
-      "purpose": "Proposed scoped command inventory",
-      "status": "proposed"
+      "purpose": "Proposed scoped command inventory; EV-0261 approved preference admission, affected runtime pending",
+      "status": "implemented"
     },
     {
       "path": "docs/implementation/A5_DATA_AND_RECOVERY.md",
@@ -239,8 +240,8 @@
     },
     {
       "path": "docs/implementation/A5_REQUEST_SCHEMAS.json",
-      "purpose": "Proposed closed renderer request schemas; EV-0252 bounded owner-observed runtime at exact pin",
-      "status": "verified"
+      "purpose": "Proposed closed renderer request schemas; EV-0252 bounded owner-observed runtime at exact pin; EV-0261 approved preference admission, affected runtime pending",
+      "status": "implemented"
     },
     {
       "path": "docs/implementation/A5_ACCEPTANCE_FIXTURES.json",
@@ -534,18 +535,18 @@
     },
     {
       "path": "src/portable/core/planning_proposals.cjs",
-      "purpose": "EV-0246 trusted v14 persistent proposal lifecycle; 10 isolated checks; EV-0252 bounded owner-observed runtime at exact pin",
-      "status": "verified"
+      "purpose": "EV-0246 trusted v14 persistent proposal lifecycle; 10 isolated checks; EV-0252 bounded owner-observed runtime at exact pin; EV-0261 approved preference admission, affected runtime pending",
+      "status": "tested"
     },
     {
       "path": "tests/portable/planning_proposals.test.cjs",
-      "purpose": "EV-0246 10 isolated lifecycle checks with transactional test double; EV-0252 bounded owner-observed runtime at exact pin",
-      "status": "verified"
+      "purpose": "EV-0246 10 isolated lifecycle checks with transactional test double; EV-0252 bounded owner-observed runtime at exact pin; EV-0261 approved preference admission, affected runtime pending",
+      "status": "tested"
     },
     {
       "path": "tests/portable/planning_proposals_store.test.cjs",
-      "purpose": "EV-0251 restore fixture workspace version correction; 12 actual cases; EV-0252 bounded owner-observed runtime at exact pin",
-      "status": "verified"
+      "purpose": "EV-0251 restore fixture workspace version correction; 12 actual cases; EV-0252 bounded owner-observed runtime at exact pin; EV-0261 approved preference admission, affected runtime pending",
+      "status": "implemented"
     },
     {
       "path": "src/portable/core/planning_session_events.cjs",
@@ -594,18 +595,18 @@
     },
     {
       "path": "src/portable/workspace/calendar_ui.cjs",
-      "purpose": "EV-0254 bounded calendar presentation and form mapping, 10 isolated checks; EV-0255 capacity and range presentation, real runtime pending; EV-0257 m256 core/HTTP passed at current pin, browser stage pending; EV-0260 bounded integrated core/HTTP/browser runtime at exact pins",
-      "status": "verified"
+      "purpose": "EV-0254 bounded calendar presentation and form mapping, 10 isolated checks; EV-0255 capacity and range presentation, real runtime pending; EV-0257 m256 core/HTTP passed at current pin, browser stage pending; EV-0260 bounded integrated core/HTTP/browser runtime at exact pins; EV-0261 approved preference admission, affected runtime pending",
+      "status": "tested"
     },
     {
       "path": "tests/portable/calendar_workspace_ui.test.cjs",
-      "purpose": "EV-0257 owner-observed core/HTTP runtime verified at exact m256 pin; browser stage pending",
-      "status": "verified"
+      "purpose": "EV-0257 owner-observed core/HTTP runtime verified at exact m256 pin; browser stage pending; EV-0261 approved preference admission, affected runtime pending",
+      "status": "tested"
     },
     {
       "path": "tests/portable/calendar_workspace_http.test.cjs",
-      "purpose": "EV-0257 owner-observed core/HTTP runtime verified at exact m256 pin; browser stage pending",
-      "status": "verified"
+      "purpose": "EV-0257 owner-observed core/HTTP runtime verified at exact m256 pin; browser stage pending; EV-0261 approved preference admission, affected runtime pending",
+      "status": "implemented"
     },
     {
       "path": "src/portable/workspace/calendar_capacity.cjs",
@@ -614,12 +615,12 @@
     },
     {
       "path": "tests/portable/calendar_workspace_browser.py",
-      "purpose": "EV-0259 corrected status selector in both replans; actual isolated Chromium DOM reproduction, 13 full browser checks pending; EV-0260 bounded integrated core/HTTP/browser runtime at exact pins",
-      "status": "verified"
+      "purpose": "EV-0259 corrected status selector in both replans; actual isolated Chromium DOM reproduction, 13 full browser checks pending; EV-0260 bounded integrated core/HTTP/browser runtime at exact pins; EV-0261 approved preference admission, affected runtime pending",
+      "status": "implemented"
     },
     {
       "path": "docs/implementation/P3_PREFERENCE_CONTRACT_PROPOSAL.md",
-      "purpose": "EV-0255 proposed compatibility extension; not adopted, no authority change",
+      "purpose": "ADR-033 approved EV-0255 preference contract, implemented EV-0261; runtime pending",
       "status": "implemented"
     },
     {
@@ -629,13 +630,18 @@
     },
     {
       "path": "docs/implementation/P3_M05_VERIFICATION_HANDOFF.md",
-      "purpose": "EV-0260 completed m256/b259 handoff; no replay",
+      "purpose": "EV-0261 m261 core/HTTP then b261 browser one-use runtime handoff",
       "status": "implemented"
     },
     {
       "path": "tools/diagnostics/p3_m05_browser_resume.py",
       "purpose": "EV-0260 b259 owner-observed 93/93 browser complete; 462 prior receipts reconciled",
       "status": "verified"
+    },
+    {
+      "path": "tools/diagnostics/p3_preference_handoff.py",
+      "purpose": "EV-0261 affected m261 535 core/HTTP and b261 95 browser, 105 pins, runtime pending",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -644,7 +650,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0260 b259 COMPLETE 93/93 + m256 462 retained =555/555 owner-observed, 39 suites/105 pins; M05 bounded integrated verified. P3 milestones 5/5, formal 3/3; overall 12/33, packages 3/11. C06.1 preference contract and applicable TG04 package obligations open.",
+    "evidenceSummary": "EV-0260 historical 555/555 owner-observed, 39 suites/105 pins, M05 bounded verified. ADR-033 approved EV-0261 optional preference source; 31/31 isolated (23 rerun, 8 new); m261 535 core/HTTP and b261 95 browser scheduled, 105 pins, no current runtime result. P3 5/5, 3/3 formal; overall 12/33, 3/11 closed; P3 closure pending C06.1 verification and applicable TG04.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -791,7 +797,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "03d3fad1272d125a52351b3b5a3a44e52af800fa",
+      "remoteHeadSha": "c207642e90c58bb5b1e6a27173feb1c5f12976d9",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -800,7 +806,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0260 M05 bounded integrated milestone verified: b259 93/93 + m256 462 retained =555/555, 39 suites/105 pins; all consumed no replay. P3 5/5 milestones, 3/3 formal, 12/33 overall, 3/11 closed; P3 package remains open. Next explicit disposition of docs/implementation/P3_PREFERENCE_CONTRACT_PROPOSAL.md to admit existing C06.1 preferences (optional per-plan buffer and windows, no reusable defaults/migration); implement and verify affected contract/digest/receipt/UI after adoption. Preserve conservative date-only cutoff; reconcile remaining original obligations and applicable TG04 before closure, no P4 yet. No owner-local execution pending. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0261 ADR-033 approved preference contract implemented, 31/31 connector-isolated checks (23 rerun, 8 new). Owner-local m261 core-http 535/34 suites then b261 browser 95/7 suites after reconciled first-stage receipts, 630 scheduled, 105 exact pins; preserve stops, no blind replay. Historical m256/b259 555/555 retained at old pins. Reconcile C06.1/runtime and applicable TG04 before P3 package closure, no P4 yet. P3 5/5 milestones, 3/3 formal, 12/33 overall, 3/11 closed. Same-day cutoff unresolved; no reusable defaults/migration. R0 ADR-024/033; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1005,6 +1011,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0260-p3-m05-integrated-browser-pass.md",
       "role": "EV-0260 b259 93/93 and combined 555/555; M05 bounded verified; P3 closure pending C06.1"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0261-p3-approved-preference-implementation.md",
+      "role": "ADR-033 owner preference approval, EV-0261 implementation and 31 isolated checks, 630 scheduled runtime"
     }
   ],
   "existingGovernance": {
@@ -1037,6 +1047,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "84c7894ac5bb940ce7c99c9c6ffa90e1a23bb5603245a39f762ff9ad26afdf56"
+    "canonicalSha256": "5707509aed4af5713257f329c3215b677ab69b7cd964493881cdc06ce741a84f"
   }
 }

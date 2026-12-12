@@ -2801,6 +2801,51 @@
                 "type": "null"
               }
             ]
+          },
+          "preferences": {
+            "type": "object",
+            "properties": {
+              "bufferMinutes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 120
+              },
+              "preferredWindows": {
+                "type": "array",
+                "maxItems": 100,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "startUtcMs": {
+                      "type": "integer",
+                      "minimum": -62135596800000,
+                      "maximum": 253402300799999
+                    },
+                    "endUtcMs": {
+                      "type": "integer",
+                      "minimum": -62135596800000,
+                      "maximum": 253402300799999
+                    },
+                    "zone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "required": [
+                    "startUtcMs",
+                    "endUtcMs",
+                    "zone"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "bufferMinutes",
+              "preferredWindows"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -3913,7 +3958,8 @@
     "File handles are opaque one-use core-issued selection tokens, never raw file paths; validate operation, expiry, custody, scope. Backup/restore paths remain private.",
     "Reminder target discriminated union; BEFORE_RESOLVED_EVENT requires resolved target; unknown due uses FOLLOW_UP; no native scheduling authority from user-supplied reference.",
     "Optional intelligence disabled unless TG06 disposition, applicable consent, rights and R0; no freeform executable input; proposal only.",
-    "External operation receipts, reviewed changes and immutable history persist according to B2; never infer delivery from register/acknowledge."
+    "External operation receipts, reviewed changes and immutable history persist according to B2; never infer delivery from register/acknowledge.",
+    "PreviewPlan optional preferences are explicit per proposal: bufferMinutes 0..120 and up to 100 preferredWindows in horizon and zone. Absent preserves legacy null; preferences never grant capacity or change confirmed facts. Trusted normalized preferences are digest-bound, persisted with reviewed request and independently revalidated on acceptance."
   ],
   "knownDesignGaps": [
     "No dedicated archive/reactivate assessment operation in existing inventory; withdrawal and reviewed correction do not silently stand in for archive. Reconcile required assessment lifecycle and commands during A5 adoption before P2.",

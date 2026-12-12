@@ -1,5 +1,5 @@
 "use strict";
-// P3-M04 trusted v14 proposal lifecycle. No renderer or native admission.
+// Trusted v14 proposal lifecycle; optional explicit per-proposal preferences.
 // All calls run inside the existing synchronous workspace transaction.
 const {CommandError}=require('./command_boundary.cjs');
 const {buildCoreContext,canonical,utf8Bytes}=require('./planning_context.cjs');
@@ -13,6 +13,7 @@ const version=x=>Number.isSafeInteger(x)&&x>=1&&x<=2147483647;
 const keys=(o,k)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===k.length&&k.every(x=>Object.hasOwn(o,x));
 const MAX_PROPOSALS=1000,MAX_BYTES=2*1024*1024,MAX_WRITES=500;
 const requestKeys=['horizonStartUtcMs','horizonEndUtcMs','zone','reason','missedSessionId'];
+const requestShape=r=>keys(r,requestKeys)||keys(r,[...requestKeys,'preferences'])&&r.preferences!==null&&typeof r.preferences==='object'&&!Array.isArray(r.preferences);
 const previewOperations=Object.freeze(['PreviewPlan','RejectPlan']);
 function proposalPort({db,w,guard,nextId,record,readSnapshot}){
  if(!id(w)||typeof readSnapshot!=='function')fail('INVALID_INPUT');
@@ -24,9 +25,8 @@ function proposalPort({db,w,guard,nextId,record,readSnapshot}){
  }
  function row(k){guard();if(!id(k))fail('INVALID_INPUT');const r=db.prepare('SELECT * FROM plan_revision WHERE workspace_id=? AND id=?').get(w,k);if(!r)fail('PERMISSION_DENIED');return r;}
  function solve(s,request){
-  if(!keys(request,requestKeys))fail('INVALID_INPUT');
-  // Preferences are not yet admitted by the adopted request schema. Never infer defaults.
-  const context=buildCoreContext(s,request,{preferences:null}),r=compareAllocations(context);
+  if(!requestShape(request))fail('INVALID_INPUT');
+  const context=buildCoreContext(s,request,{preferences:Object.hasOwn(request,'preferences')?request.preferences:null}),r=compareAllocations(context);
   if(!r.candidate||!['FEASIBLE','PARTIAL'].includes(r.status))return {context,r,delta:null};
   const v=validateCandidate(context,r.candidate);
   if(v.status!=='VALID'||v.violations.length)fail('CONFLICT');
@@ -37,13 +37,14 @@ function proposalPort({db,w,guard,nextId,record,readSnapshot}){
  }
  function preview(cmd){
   const s=current(cmd,'PreviewPlan'),{context,r,delta}=solve(s,cmd.payload);
-  if(!delta)return {proposalId:null,inputDigest:context.inputDigest,expectedWorkspaceVersion:s.workspaceVersion,solverStatus:'UNKNOWN',reason:r.reason,candidate:null};
+  const preferences=Object.hasOwn(cmd.payload,'preferences')?{preferences:context.input.preferences}:{};
+  if(!delta)return {...preferences,proposalId:null,inputDigest:context.inputDigest,expectedWorkspaceVersion:s.workspaceVersion,solverStatus:'UNKNOWN',reason:r.reason,candidate:null};
   const body=canonical({contractVersion:1,request:cmd.payload,candidate:r.candidate});
   if(utf8Bytes(body)>MAX_BYTES)fail('RESOURCE_LIMIT');
   if(db.prepare("SELECT count(*) n FROM plan_revision WHERE workspace_id=? AND state='PROPOSED'").get(w).n>=MAX_PROPOSALS)fail('RESOURCE_LIMIT');
   const k=nextId();if(!id(k)||k===w)fail('CONFLICT');
   if(db.prepare("INSERT INTO plan_revision(id,workspace_id,base_version,input_digest,solver_status,proposal_json,state,recorded_at_ms) VALUES(?,?,?,?,?,?,'PROPOSED',?)").run(k,w,s.workspaceVersion,context.inputDigest,r.status,body,Date.now()).changes!==1)fail('CONFLICT');
-  return {proposalId:k,inputDigest:context.inputDigest,expectedWorkspaceVersion:s.workspaceVersion,solverStatus:r.status,reason:r.reason,candidate:r.candidate};
+  return {...preferences,proposalId:k,inputDigest:context.inputDigest,expectedWorkspaceVersion:s.workspaceVersion,solverStatus:r.status,reason:r.reason,candidate:r.candidate};
  }
  function reject(cmd){
   current(cmd,'RejectPlan');if(!keys(cmd.payload,['proposalId']))fail('INVALID_INPUT');
@@ -66,7 +67,7 @@ function proposalPort({db,w,guard,nextId,record,readSnapshot}){
   if(s.workspaceVersion===2147483647)fail('STALE_VERSION');
   if(typeof r.proposal_json!=='string'||utf8Bytes(r.proposal_json)>MAX_BYTES)fail('CONFLICT');
   let body;try{body=JSON.parse(r.proposal_json);}catch{fail('CONFLICT');}
-  if(!keys(body,['contractVersion','request','candidate'])||body.contractVersion!==1||!keys(body.request,requestKeys))fail('CONFLICT');
+  if(!keys(body,['contractVersion','request','candidate'])||body.contractVersion!==1||!requestShape(body.request))fail('CONFLICT');
   // Reconstruct from the current authoritative snapshot; deterministic regeneration
   // also detects valid-but-different persisted candidate tampering. Independent
   // validator is used in solve and explicitly against the reviewed stored DTO.

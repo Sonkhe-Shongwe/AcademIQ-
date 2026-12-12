@@ -28,6 +28,7 @@ const overlap=(i,v)=>i.startUtcMs<v.endUtcMs&&v.startUtcMs<i.endUtcMs;
 const check=(name,label,on=false)=>'<label><input type="checkbox" name="'+name+'" value="yes"'+(on?' checked':'')+'> '+label+'</label>';
 const pick=(name,label,rows,selected,esc)=>'<label>'+esc(label)+'<select name="'+name+'">'+rows.map(([k,t])=>'<option value="'+esc(k)+'"'+(k===selected?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>';
 const localInterval=(i,z)=>local(i.startUtcMs,z).replace('T',' ')+' to '+local(i.endUtcMs,z).replace('T',' ')+' ('+z+')';
+const preferenceFields=ui=>'<fieldset><legend>Optional preferences for this proposal</legend><p>Leave both blank for the default plan. Enter a buffer (0–120 minutes), including 0 if choosing windows. Preferred windows never create availability.</p>'+ui.input('bufferMinutes','Buffer minutes (0–120)','','number')+ui.input('preferredWindows','Preferred local windows (start/end pairs separated by commas, YYYY-MM-DDTHH:MM/YYYY-MM-DDTHH:MM; up to 100)')+'</fieldset>';
 const rangeFields=(ui,z,i)=>ui.input('start','Start (local, '+z+')',i?local(i.startUtcMs,z):'','datetime-local',true)+ui.input('end','End (local, '+z+')',i?local(i.endUtcMs,z):'','datetime-local',true);
 function taskLabels(a,s){const m=new Map();for(const t of s.tasks){const r=a.task(t.id);if(!r)throw Error('NOT_FOUND');m.set(t.id,r.title);}return m;}
 function describeRule(r){return r.kind==='ONCE'?localInterval(r.interval,r.interval.zone):'Weekly '+r.weekdays.join(', ')+' · '+r.startLocal+' to '+r.endLocal+' ('+r.zone+') · '+r.fromDate+' to '+(r.untilDate??'no end')+' · exclusions: '+(r.excludedDates.join(', ')||'none');}
@@ -53,7 +54,7 @@ function renderCalendar(a,q,ui){
  const moduleName=k=>k===null?'Independent session':a.module(k)?.label??k;
  const choices=[['','Independent session'],...s.tasks.filter(t=>t.eligible).map(t=>[t.id,labels.get(t.id)+' ('+t.remainingMinutes+' min remaining)'])];
  const section=(h,b)=>'<section><h2>'+esc(h)+'</h2>'+b+'</section>';
- let body='<h1>Calendar and replanning</h1><p>Time zone: '+esc(s.zone)+' · Confirmed workspace version: '+s.workspaceVersion+'</p><p class="muted">Dates and times are local to the indicated zone. End dates are exclusive. No availability is assumed. Preferences are not yet configurable in this profile.</p>';
+ let body='<h1>Calendar and replanning</h1><p>Time zone: '+esc(s.zone)+' · Confirmed workspace version: '+s.workspaceVersion+'</p><p class="muted">Dates and times are local to the indicated zone. End dates are exclusive. No availability is assumed. Preferences apply only to the reviewed proposal, not future defaults.</p>';
  body+='<nav aria-label="Calendar views">'+['day','week','period'].map(mode=>'<a href="'+esc(url({...v,mode,end:add(v.date,mode==='day'?1:7)}))+'"'+(v.mode===mode?' aria-current="page"':'')+'>'+mode[0].toUpperCase()+mode.slice(1)+'</a>').join('')+'</nav>';
  body+='<form method="get" action="/"><input type="hidden" name="calendar" value="1">'+pick('view','View',[['day','Day'],['week','Week']],v.mode==='period'?'day':v.mode,esc)+input('date','Start date',v.date,'date',true)+'<button type="submit">Go to date</button></form>';
  // A separate period form avoids an extraneous until field in day/week requests.
@@ -85,14 +86,14 @@ function renderCalendar(a,q,ui){
    if(!x.locked&&x.planId===null&&!s.historySessionIds.includes(x.id))rows+=form('PlaceSession',{...ctx,sessionId:x.id,moduleId:x.moduleId},pick('taskId','Task association',choices,x.taskId??'',esc)+rangeFields(ui,v.zone,x.interval)+check('locked','Lock placement'),'Save manual session');
    for(const kind of ['COMPLETE','MISSED'])rows+=form('RecordSessionEvent',{...ctx,sessionId:x.id,kind},input('actualMinutes','Actual minutes (blank means unknown)','','number'),kind==='COMPLETE'?'Complete session':'Mark missed');
   }else rows+=form('RecordSessionEvent',{...ctx,sessionId:x.id,kind:'REOPEN'},'','Reopen session');
-  if(x.state==='MISSED')rows+=form('PreviewPlan',{...ctx,reason:'MISSED',missedSessionId:x.id},'','Preview missed-session replan');
+  if(x.state==='MISSED')rows+=form('PreviewPlan',{...ctx,reason:'MISSED',missedSessionId:x.id},preferenceFields(ui),'Preview missed-session replan');
   const history=a.sessionHistory(x.id);if(history.length)rows+='<details><summary>Recorded session history ('+history.length+')</summary><ol>'+history.slice(-20).map(e=>'<li>'+esc(e.kind)+' · '+esc(e.actualMinutes===null?'Actual time unknown':e.actualMinutes+' minutes')+'</li>').join('')+'</ol>'+(history.length>20?'<p>Showing most recent 20 events; earlier history remains stored.</p>':'')+'</details>';
   rows+='</article>';
  }
  body+=section('Confirmed study sessions',rows||'<p>No confirmed sessions in this view.</p>');
  body+=section('Manual placement',form('PlaceSession',{...ctx,sessionId:null},pick('taskId','Task association',choices,'',esc)+rangeFields(ui,v.zone,null)+check('locked','Lock placement'),'Place session'));
  const due=s.deadlines.map(d=>'<li><a href="/?module='+encodeURIComponent(d.moduleId)+'&amp;assessment='+encodeURIComponent(d.assessmentId)+'">'+esc(a.assessmentCurrent(d.assessmentId)?.revision?.title??d.assessmentId)+'</a> · Official due: '+esc(labelTime(d.official))+' · Personal target: '+esc(d.personalTarget===null?'Not set':labelTime(d.personalTarget))+' <span class="muted">Review personal target on assessment page.</span></li>');
- body+=section('Planning inputs and deadlines','<p>Official dates and personal targets remain separate. An unresolved cutoff is not guessed. For a date-only official deadline, a strictly earlier explicit personal date and time in the workspace zone can supply a conservative cutoff. Same-day policy remains unresolved.</p><ul>'+due.join('')+'</ul>'+form('PreviewPlan',{...ctx},pick('reason','Planning reason',[['INITIAL','Initial plan'],['CHANGED_AVAILABILITY','Changed availability'],['CHANGED_ESTIMATE','Changed estimate'],['ACADEMIC_CHANGE','Confirmed academic change']],'INITIAL',esc),'Preview plan'));
+ body+=section('Planning inputs and deadlines','<p>Official dates and personal targets remain separate. An unresolved cutoff is not guessed. For a date-only official deadline, a strictly earlier explicit personal date and time in the workspace zone can supply a conservative cutoff. Same-day policy remains unresolved.</p><ul>'+due.join('')+'</ul>'+form('PreviewPlan',{...ctx},pick('reason','Planning reason',[['INITIAL','Initial plan'],['CHANGED_AVAILABILITY','Changed availability'],['CHANGED_ESTIMATE','Changed estimate'],['ACADEMIC_CHANGE','Confirmed academic change']] ,'INITIAL',esc)+preferenceFields(ui),'Preview plan'));
  return body;
 }
 function command(action,c,one,checked,a,form){
@@ -123,7 +124,16 @@ function command(action,c,one,checked,a,form){
   return result({sessionId:c.sessionId,kind:c.kind,actualMinutes:r===''?null:Number(r)});
  }
  if(action==='PreviewPlan'){
-  allowed(c.reason==='MISSED'?[]:['reason']);return result({horizonStartUtcMs:v.startUtcMs,horizonEndUtcMs:v.endUtcMs,zone:s.zone,reason:c.reason??one('reason'),missedSessionId:c.missedSessionId??null});
+  allowed([...(c.reason==='MISSED'?[]:['reason']),'bufferMinutes','preferredWindows']);
+  const b=form.has('bufferMinutes')?one('bufferMinutes').trim():'',w=form.has('preferredWindows')?one('preferredWindows').trim():'';
+  const payload={horizonStartUtcMs:v.startUtcMs,horizonEndUtcMs:v.endUtcMs,zone:s.zone,reason:c.reason??one('reason'),missedSessionId:c.missedSessionId??null};
+  if(b!==''||w!==''){
+   if(!/^(?:0|[1-9]\d{0,2})$/.test(b)||Number(b)>120||w.length>4000)fail();
+   const pairs=w?w.split(','):[];if(pairs.length>100)fail();
+   const preferredWindows=pairs.map(pair=>{const parts=pair.trim().split('/');if(parts.length!==2)fail();const i=interval({startUtcMs:instant(parts[0].trim(),s.zone),endUtcMs:instant(parts[1].trim(),s.zone),zone:s.zone});if(i.startUtcMs<v.startUtcMs||i.endUtcMs>v.endUtcMs)fail();return i;});
+   payload.preferences={bufferMinutes:Number(b),preferredWindows};
+  }
+  return result(payload);
  }
  if(action==='RejectPlan'){allowed([]);return result({proposalId:c.proposalId});}
  fail();
@@ -135,6 +145,8 @@ function acceptPayload(c,form){
 function renderReview(r,c,ui,labels,baseline=[]){
  const {esc,form}=ui,back='<p><a href="'+esc(url(c.view))+'">Return to confirmed calendar</a></p>';
  let body='<h1>Review proposed plan</h1><p role="status">Solver status: '+esc(r.solverStatus)+'</p><p>Confirmed sessions remain unchanged until you accept.</p>';
+ if(r.preferences)body+='<section><h2>Reviewed scheduling preferences</h2><p>Buffer: '+esc(r.preferences.bufferMinutes)+' minutes. Applies to newly generated work; protected records remain unchanged.</p><p>Preferred windows (soft, not availability):</p><ul>'+r.preferences.preferredWindows.map(i=>'<li>'+esc(localInterval(i,c.view.zone))+'</li>').join('')+'</ul>'+(r.preferences.preferredWindows.length?'':'<p>No preferred windows specified.</p>')+'</section>';
+ else body+='<p>No explicit scheduling preferences.</p>';
  if(!r.candidate)return body+'<p>Unable to produce an acceptable proposal: '+esc(r.reason??'UNKNOWN')+'</p>'+back;
  const scope=r.candidate.sessions.filter(x=>overlap(x.interval,c.view)),unscheduled=r.candidate.unscheduled,old=baseline.filter(x=>overlap(x.interval,c.view)),ctx={view:c.view,proposalId:r.proposalId,inputDigest:r.inputDigest,expectedWorkspaceVersion:r.expectedWorkspaceVersion};
  const name=k=>k===null?'Independent session':labels.get(k)??k;
