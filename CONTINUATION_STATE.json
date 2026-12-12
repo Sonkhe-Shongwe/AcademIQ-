@@ -544,7 +544,7 @@
     },
     {
       "path": "tests/portable/planning_proposals_store.test.cjs",
-      "purpose": "EV-0246 four authored actual v14 runtime checks, syntax only; not executed; EV-0247 session event integration source, real runtime pending",
+      "purpose": "EV-0248 actual v14 proposal/event/FX-12, rollback, cutoff and recovery suite; 12 authored, syntax checked, not executed",
       "status": "implemented"
     },
     {
@@ -556,6 +556,16 @@
       "path": "tests/portable/planning_session_events.test.cjs",
       "purpose": "EV-0247 nine isolated lifecycle checks with transactional test double",
       "status": "tested"
+    },
+    {
+      "path": "tools/diagnostics/p3_m04_handoff.py",
+      "purpose": "EV-0248 one-use m248 pinned affected runtime runner, 82 pins, 38 suites, 580 scheduled; owner-local execution pending",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P3_M04_VERIFICATION_HANDOFF.md",
+      "purpose": "EV-0248 owner-local verification handoff, no new setup authority",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -564,7 +574,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0243 96/96 owner-observed M03/FX-11 bounded verified. EV-0244 11/11 isolated Node delta; EV-0245 108/108 connector-isolated protection; EV-0246 10/10 isolated proposals; EV-0247 9/9 isolated session events, seven total authored actual SQLite cases unexecuted. Real runtime/FX-12 pending. P3 3/5, 2/3; 11/33 overall, 3/11 closed; TG04 open.",
+    "evidenceSummary": "EV-0243 96/96 owner-observed M03 bounded; EV-0244 11 isolated Node, EV-0245 108/108 isolated protection, EV-0246 10/10 isolated proposals, EV-0247 9/9 isolated events. EV-0248 12 actual store cases authored/syntax checked, m248 580 scheduled across 38 suites/82 pins, zero new runtime results. P3 3/5, 2/3; overall 11/33, 3/11 closed; TG04 open.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 22 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11 accepted at bounded scope.",
@@ -710,7 +720,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "2111622016739b7fa4f73859a7edeafa57a249bc",
+      "remoteHeadSha": "90fa260e08c17c3dcb92d270fa16cf9eb07231aa",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -719,7 +729,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0247 P3-M04 active: trusted v14 session event lifecycle source implemented; 9/9 connector-isolated, real SQLite pending. Next review cutoff/preference boundary against adopted contracts (no invented official dates or unapproved preference schema), audit affected proposal/session integration, prepare one bounded pinned Node/SQLite v14 recovery and FX-12 verification batch; no owner-local action pending until prepared. M05/full TG04 open. P3 3/5 verified, 2/3 formal, 11/33 overall, 3/11 closed. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0248 m248 owner-local one-use M04 runtime handoff pending: 580 scheduled checks, 38 suites, 82 exact pins, six benchmark pairs. Reconcile sanitized receipt, real FX-12 and bounded M04 adjudication; no blind replay. Earlier persisted personal cutoff allowed, unresolved official date unchanged; preferences not admitted by A5 schema, user-facing policy/manual placement/locking and M05 remain open. P3 3/5 implemented/verified, 2/3 formal, 11/33 overall, 3/11 closed. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -872,6 +882,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0247-p3-m04-session-events.md",
       "role": "EV-0247 session event lifecycle source, 9/9 isolated; seven total real SQLite cases authored, runtime pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0248-p3-m04-runtime-handoff.md",
+      "role": "EV-0248 cutoff/preference boundary audit, exact FX-12 fixture and actual verification handoff"
     }
   ],
   "existingGovernance": {
@@ -904,6 +918,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "72b5309f70774e7a0beb495e71d8f80918d4966e4cdb2d8174eabe39868b4473"
+    "canonicalSha256": "4e11f2ad3c2e918787c93abd4d7b7675d3a95c0e695cb2d605df9e06d165e2f3"
   }
 }
