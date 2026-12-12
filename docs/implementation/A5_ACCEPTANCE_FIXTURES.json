@@ -219,8 +219,8 @@
       "route": "portable",
       "input": "Available 120 minutes, lock consumes 30; tasks 45+45 feasible; impossible variant 60+60; deterministic validator; forced timeout.",
       "expected": "Feasible allocates 90; impossible shortfall at least 30, explicit remaining; zero hard violations; timeout UNKNOWN unless proven.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-12-EV-0243-p3-m03-bounded-closure.md"
     },
     {
       "id": "FX-12",

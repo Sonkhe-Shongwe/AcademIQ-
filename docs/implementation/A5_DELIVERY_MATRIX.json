@@ -274,8 +274,8 @@
         {
           "id": "P3-C02",
           "description": "Feasible and impossible workload fixtures: positive intervals, explicit unscheduled work, bounded solver status",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-12-EV-0243-p3-m03-bounded-closure.md"
         },
         {
           "id": "P3-C03",

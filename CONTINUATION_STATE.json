@@ -260,7 +260,7 @@
     {
       "path": "src/portable/core/command_boundary.cjs",
       "purpose": "Portable P0 production command boundary and transaction coordinator",
-      "status": "tested"
+      "status": "verified"
     },
     {
       "path": "src/portable/README.md",
@@ -450,7 +450,7 @@
     {
       "path": "tests/portable/planning_context.test.cjs",
       "purpose": "EV-0234 15 isolated context checks",
-      "status": "tested"
+      "status": "verified"
     },
     {
       "path": "src/portable/core/planning_validator.cjs",
@@ -485,27 +485,27 @@
     {
       "path": "src/portable/core/planning_allocator.cjs",
       "purpose": "EV-0240 deterministic validated baseline allocator candidate",
-      "status": "tested"
+      "status": "verified"
     },
     {
       "path": "tests/portable/planning_allocator.test.cjs",
       "purpose": "EV-0240 19 isolated baseline allocation cases",
-      "status": "tested"
+      "status": "verified"
     },
     {
       "path": "src/portable/core/planning_comparison.cjs",
       "purpose": "EV-0241 bounded validated strategy comparison and provisional objective",
-      "status": "tested"
+      "status": "verified"
     },
     {
       "path": "tests/portable/planning_comparison.test.cjs",
       "purpose": "EV-0241 15 isolated comparison tests",
-      "status": "tested"
+      "status": "verified"
     },
     {
       "path": "tests/portable/planning_benchmark.test.cjs",
       "purpose": "EV-0242 six paired synthetic scheduling benchmarks; isolated fixtures passed, real child measurements pending",
-      "status": "implemented"
+      "status": "verified"
     },
     {
       "path": "tools/diagnostics/p3_m03_handoff.py",
@@ -524,10 +524,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0242 six benchmark fixture pairs passed isolated; m242 96 checks scheduled (90 functional, six paired benchmark), 13 source pins. EV-0239 482 prior runtime retained; no new formal credit. P3 2/5, 1/3; 10/33 overall, 3/11 closed.",
+    "evidenceSummary": "EV-0243 m242 COMPLETE 96/96 owner-supplied, 6 suites, 13 exact pins, 6 paired benchmarks; max comparison call 29.456 ms, peak RSS 102780928 bytes, sampled incremental private max 10952704 bytes lower bound. M03/FX-11 bounded verified, P3 3/5, 2/3; 11/33 overall, 3/11 closed. TG04 remains open.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
-      "Remaining 23 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10 accepted at bounded scope.",
+      "Remaining 22 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11 accepted at bounded scope.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
       "Broader accessibility, supported-target runtime and rights verification"
@@ -561,7 +561,8 @@
       "P2-C01",
       "P2-C02",
       "P2-C03",
-      "P3-C01"
+      "P3-C01",
+      "P3-C02"
     ],
     "sourceRevision": {
       "headSha": null,
@@ -669,7 +670,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "0e48c23b852a99094933d5a11dee46a4f4555ce6",
+      "remoteHeadSha": "bd3b2f1365d389cd344d6d5e5bfbe374855a77e8",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -678,7 +679,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0242 m242 owner-local one-use focused M03 runtime handoff pending, 96 scheduled checks (90 functional and six paired benchmark), 13 pins. Reconcile result, objective/wall/RSS/sampled private observations and FX-11 bounded M03 adjudication; reviewed cutoff/preferences and full TG04 remain open. P3 2/5 implemented/verified, 1/3 formal; 10/33 overall, 3/11 closed. R0 ADR-024; no native expansion/replay, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0243 P3-M03/FX-11/P3-C02 bounded portable verified; m242 consumed 96/96 owner-observed, 13 pins, six paired benchmarks. Next P3-M04/FX-12 trusted preview/reject/accept and missed-session replan lifecycle, version/digest and atomic write/receipt safety, independent revalidation, preserve completed/locked/official facts, reviewed cutoff/preference boundary; v14 recovery compatibility. P3 3/5 implemented/verified, 2/3 formal, 11/33 overall, 3/11 closed. Full TG04 and M05 open. No owner-local action pending. R0 ADR-024; no native replay/expansion, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -811,6 +812,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0242-p3-m03-runtime-handoff.md",
       "role": "EV-0242 focused M03 runtime and paired benchmark handoff pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0243-p3-m03-bounded-closure.md",
+      "role": "EV-0243 bounded M03/FX-11 closure and owner-observed paired runtime benchmarks"
     }
   ],
   "existingGovernance": {
@@ -843,6 +848,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "d6afe55620238ffbcbbd56b6ad4e1f48ae2e546fb590f38ef0e40d72ad837efe"
+    "canonicalSha256": "183c83be51dcd2346cd9c6a8cc47d180229a1adacfe9081abb03e5535ab7b1bb"
   }
 }
