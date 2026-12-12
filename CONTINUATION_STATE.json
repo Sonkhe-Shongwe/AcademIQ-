@@ -424,7 +424,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0227/0229 38 distinct isolated planning policy checks retained; EV-0230 v13 profile candidate, 8 CJS syntax checks and 5 isolated routing checks, 8 actual SQLite cases authored unexecuted. P3 0/5, 0/3; 9/33 overall, 3/11 closed.",
+    "evidenceSummary": "EV-0227/0229 38 distinct isolated planning policy checks retained; EV-0230 v13 profile candidate, 8 CJS syntax checks and 5 isolated routing checks, 9 actual SQLite cases authored unexecuted (EV-0231 inventory correction). P3 0/5, 0/3; 9/33 overall, 3/11 closed.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 24 original delivery checks; P0/P1/P2 3/3 each accepted at bounded scope.",
@@ -568,7 +568,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "e8fd9ae319b68ccb981706ee63d171add44eb3d8",
+      "remoteHeadSha": "61a0146223efe91576a7a2ef93dbaa603387fc6f",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -662,6 +662,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0230-p3-v13-profile-candidate.md",
       "role": "EV-0230 explicit v13 store/dispatcher/recovery source candidate, isolated registration only"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0231-p3-checkpoint-reconciliation.md",
+      "role": "EV-0231 remote readback reconciles uncertain EV-0230 publication and corrects authored test inventory to nine"
     }
   ],
   "existingGovernance": {
@@ -694,6 +698,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "159973c68ec4d7738fdfee0f05194c0a3f1396da65bc71d15564c32ba55c2cc9"
+    "canonicalSha256": "d461e498b33b174bc7316bb71ac945042c0529e15d73d02dd8ecc544ea044609"
   }
 }

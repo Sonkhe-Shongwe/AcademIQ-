@@ -24,7 +24,7 @@ Packages formally closed: 3/11 (27.3%). Original delivery checks earned: 9/33 (2
 
 ## Active P3 milestone evidence
 
-P3-M01: [EV-0227](evidence/2026-12-12-EV-0227-p3-planning-inputs.md) pure availability/commitment recurrence and workload projection, 21/21 isolated V8 checks; [EV-0228](evidence/2026-12-12-EV-0228-p3-planning-storage-candidate.md) inactive SQL/transaction port and typed official/personal deadline codec, [EV-0229](evidence/2026-12-12-EV-0229-p3-planning-deadline-correction.md) corrected 17/17 isolated checks (supersedes overlapping EV-0228 count). [EV-0230](evidence/2026-12-12-EV-0230-p3-v13-profile-candidate.md) explicit v13 storage/dispatcher/sealed recovery source; 8 actual SQLite cases authored but unexecuted. Protected-work/workload inputs and runtime verification outstanding. No formal credit.
+P3-M01: [EV-0227](evidence/2026-12-12-EV-0227-p3-planning-inputs.md) pure availability/commitment recurrence and workload projection, 21/21 isolated V8 checks; [EV-0228](evidence/2026-12-12-EV-0228-p3-planning-storage-candidate.md) inactive SQL/transaction port and typed official/personal deadline codec, [EV-0229](evidence/2026-12-12-EV-0229-p3-planning-deadline-correction.md) corrected 17/17 isolated checks (supersedes overlapping EV-0228 count). [EV-0230](evidence/2026-12-12-EV-0230-p3-v13-profile-candidate.md) explicit v13 storage/dispatcher/sealed recovery source; 9 actual SQLite cases authored but unexecuted ([EV-0231](evidence/2026-12-12-EV-0231-p3-checkpoint-reconciliation.md) inventory correction). Protected-work/workload inputs and runtime verification outstanding. No formal credit.
 
 ## Completed P2 milestone evidence
 
