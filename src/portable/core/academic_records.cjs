@@ -10,6 +10,7 @@ const {workMigration,workOperations,workPort}=require('./work_lifecycle.cjs');
 const {reminderLifecyclePort}=require('./reminder_lifecycle.cjs');
 const {moduleReminderArchivePort}=require('./module_reminder_archive.cjs');
 const {reminderCommandPort}=require('./reminder_command.cjs');
+const {sessionRetirementPort}=require('./session_retirement.cjs');
 const {reminderOperations,reminderHandlers}=require('./reminder_dispatcher.cjs');
 const {taskManagementOperations}=require('./task_management.cjs');
 const {taskDependencyOperations}=require('./task_dependency.cjs');
@@ -34,7 +35,7 @@ function dates(p){
  if(p.zone!==null){if(!/^[A-Za-z][A-Za-z0-9_+\-/]*$/.test(p.zone))fail('INVALID_INPUT');try{new Intl.DateTimeFormat('en',{timeZone:p.zone});}catch{fail('INVALID_INPUT');}}
 }
 function label(p){if(!p.label.trim())fail('INVALID_INPUT');for(const k of ['institution','qualification'])if(p[k]!=null&&!p[k].trim())fail('INVALID_INPUT');}
-function academicPort(db,w,guard,record,assessmentEnabled=false,personalTargets=false,taskManagement=false,taskDependencies=false,planningEnabled=false,workloadEnabled=false,reminderEnabled=false){
+function academicPort(db,w,guard,record,assessmentEnabled=false,personalTargets=false,taskManagement=false,taskDependencies=false,planningEnabled=false,workloadEnabled=false,reminderEnabled=false,sessionRetirementEnabled=false){
  const read=(table,k)=>{guard();return db.prepare(`SELECT * FROM ${table} WHERE workspace_id=? AND id=?`).get(w,k)||null;};
  const programme=k=>read('programme',k),period=k=>read('academic_period',k);
  const active=(r)=>{if(!r||r.archived)fail('CONFLICT');return r;};
@@ -52,10 +53,11 @@ function academicPort(db,w,guard,record,assessmentEnabled=false,personalTargets=
  const reminderCommands=reminderEnabled?reminderCommandPort({db,w,guard,work,assessments:{current:assessments.current,affected:cmd=>assessments.targetScope(cmd.payload.assessmentId)},lifecycle,nextId,record}):null;
  const moduleArchive=reminderEnabled?moduleReminderArchivePort({db,w,guard,work,lifecycle:reminderLifecycle,getVersion}):null;
  const planning=planningEnabled?planningInputPort({db,w,guard,nextId,record,lifecycle,assessments}):null;
- const workload=workloadEnabled?planningWorkloadPort({db,w,guard,work,planning,lifecycle}):null;
- const proposals=workload?proposalPort({db,w,guard,nextId,record,readSnapshot:workload.read}):null;
- const sessionEvents=workload?sessionEventPort({db,w,guard,record}):null;
- const manualSessions=workload?manualSessionPort({db,w,guard,nextId,record,readSnapshot:workload.read,moduleActive:k=>!!modules.module(k)&&lifecycle.activity(k).active}):null;
+ const sessionRetirement=sessionRetirementEnabled?sessionRetirementPort({db,w,guard}):null;
+ const workload=workloadEnabled?planningWorkloadPort({db,w,guard,work,planning,lifecycle,sessionRetirement}):null;
+ const proposals=workload?proposalPort({db,w,guard,nextId,record,readSnapshot:workload.read,sessionRetirement}):null;
+ const sessionEvents=workload?sessionEventPort({db,w,guard,record,sessionRetirement}):null;
+ const manualSessions=workload?manualSessionPort({db,w,guard,nextId,record,readSnapshot:workload.read,sessionRetirement,moduleActive:k=>!!modules.module(k)&&lifecycle.activity(k).active}):null;
  return Object.freeze({...(reminderCommands?{reminderAffected:reminderCommands.affected,reminderApply:reminderCommands.apply}:{}),...(manualSessions?{manualSessionAffected:manualSessions.affected}:{}),...(sessionEvents?{sessionEventAffected:sessionEvents.affected,sessionHistory:sessionEvents.history}:{}),...(proposals?{planPreview:proposals.preview,planReject:proposals.reject,planAffected:proposals.affected}:{}),...(workload?{planningSnapshot:workload.read}:{}),...(planning?{planningAffected:planning.affected,planningRules:planning.list,planningDeadlines:planning.deadlines}:{}),...(taskManagement?{taskImpact:work.taskImpact,taskList:work.taskList}:{}),...(taskDependencies&&taskManagement?{taskDependencyList:work.taskDependencyList,dailyOverview:dailyOverviewPort({db,w,guard,work,lifecycle,assessments})}:{}),...(personalTargets&&assessments?{personalTarget:assessments.personalTarget}:{}),...(assessments?{assessment:assessments.assessment,assessmentCurrent:assessments.current,assessmentHistory:assessments.history,assessmentsForModule:assessments.list,assessmentAffected:assessments.affected,assessmentPreview:assessments.preview,assessmentReview:assessments.review}:{}),programme,period,impact,workspaceRead:workspaceReads(db,w,guard,read),workAffected:work.affected,task:work.task,reminderRule:work.rule,taskHistory:work.history,activeTasks:work.activeTasks,pendingReminders:work.pendingReminders,reminderHistory:work.reminderHistory,restoreAffected:lifecycle.affected,moduleActivity:lifecycle.activity,academicHistory:lifecycle.history,revisionAffected:revisions.affected,registerRevision:revisions.register,revisionsForSource:revisions.revisions,candidatesForModule:revisions.candidates,source:sources.source,sourcesForModule:sources.sourcesForModule,moduleOverview:sources.overview,sourceAffected:sources.affected,module:modules.module,memberships:modules.memberships,moduleImpact:modules.impact,modulesForPeriod:modules.modulesForPeriod,moduleAffected:modules.affected,
   getVersion,
   list(type,after='',limit=50){guard();if(!['programme','academic_period','module_instance','academic_source'].includes(type)||typeof after!=='string'||!Number.isInteger(limit)||limit<1||limit>100)fail('INVALID_INPUT');return db.prepare(`SELECT * FROM ${type} WHERE workspace_id=? AND id>? ORDER BY id LIMIT ?`).all(w,after,limit);},

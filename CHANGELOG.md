@@ -687,3 +687,7 @@ Recovered worker source and verified 15/15 isolated SQLite (4 new); explicit v15
 ## 2026-12-12 | EV-0282 P4 actual full-store worker verification
 
 Recovered exact published tree; 5/5 full-store worker, 27/27 existing full-store, 128/128 reminder component and 93/93 legacy checks. 253/253 across 20 suites; no source correction, milestone or formal credit. Session lifecycle and restore epoch next.
+
+## 2026-12-12 | EV-0283 P4 session retirement
+
+Additive isolated v16 preserves referenced generated sessions and suppresses obsolete reminders atomically on accepted replan. 7/7 actual store and 177/177 affected regressions. Public SESSION command, remaining lifecycle, reviewed impact, sealed custody and restore epoch pending. No milestone/formal credit.

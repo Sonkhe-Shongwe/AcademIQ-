@@ -19,13 +19,13 @@ function sessionEventPlan(row,p,last){
  if(p.kind==='REOPEN'?row.state==='PLANNED':row.state!=='PLANNED')fail('CONFLICT');
  return Object.freeze({state:transition[p.kind],version:row.version+1,seq:(last?.seq??0)+1,kind:p.kind,actualMinutes:p.actualMinutes});
 }
-function sessionEventPort({db,w,guard,record}){
+function sessionEventPort({db,w,guard,record,sessionRetirement=null}){
  if(!id(w))fail('INVALID_INPUT');
  function row(cmd){
   guard();if(!cmd||cmd.workspaceId!==w||cmd.operation!=='RecordSessionEvent')fail('PERMISSION_DENIED');
   const k=cmd.payload?.sessionId;if(!id(k))fail('INVALID_INPUT');
   const r=db.prepare('SELECT * FROM study_session WHERE workspace_id=? AND id=?').get(w,k);
-  if(!r)fail('PERMISSION_DENIED');return r;
+  if(!r||sessionRetirement?.find(k))fail('PERMISSION_DENIED');return r;
  }
  function affected(cmd){return [w,row(cmd).id];}
  function apply(cmd){

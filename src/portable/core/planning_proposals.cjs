@@ -15,7 +15,7 @@ const MAX_PROPOSALS=1000,MAX_BYTES=2*1024*1024,MAX_WRITES=500;
 const requestKeys=['horizonStartUtcMs','horizonEndUtcMs','zone','reason','missedSessionId'];
 const requestShape=r=>keys(r,requestKeys)||keys(r,[...requestKeys,'preferences'])&&r.preferences!==null&&typeof r.preferences==='object'&&!Array.isArray(r.preferences);
 const previewOperations=Object.freeze(['PreviewPlan','RejectPlan']);
-function proposalPort({db,w,guard,nextId,record,readSnapshot}){
+function proposalPort({db,w,guard,nextId,record,readSnapshot,sessionRetirement=null}){
  if(!id(w)||typeof readSnapshot!=='function')fail('INVALID_INPUT');
  function current(cmd,op){
   guard();if(!cmd||cmd.workspaceId!==w||cmd.operation!==op)fail('PERMISSION_DENIED');
@@ -79,7 +79,9 @@ function proposalPort({db,w,guard,nextId,record,readSnapshot}){
   // Accepted state first, so the shared record() invalidation stales only
   // OTHER proposals. All SQL and receipt are under one caller transaction.
   if(db.prepare("UPDATE plan_revision SET state='ACCEPTED' WHERE workspace_id=? AND id=? AND state='PROPOSED' AND base_version=? AND input_digest=?").run(w,r.id,s.workspaceVersion,r.input_digest).changes!==1)fail('STALE_VERSION');
+  const retired=[];
   for(const x of delta.remove){
+   const preserved=sessionRetirement?.retire(x,r.id);if(preserved){retired.push(preserved);continue;}
    if(db.prepare("DELETE FROM study_session WHERE workspace_id=? AND id=? AND version=? AND locked=0 AND state='PLANNED' AND plan_id IS NOT NULL AND task_id IS NOT NULL AND NOT EXISTS(SELECT 1 FROM session_event e WHERE e.workspace_id=study_session.workspace_id AND e.session_id=study_session.id)").run(w,x.id,x.expectedVersion).changes!==1)fail('STALE_VERSION');
   }
   const inserted=[];
@@ -88,7 +90,7 @@ function proposalPort({db,w,guard,nextId,record,readSnapshot}){
    if(db.prepare("INSERT INTO study_session(id,workspace_id,module_id,task_id,plan_id,start_utc_ms,end_utc_ms,zone,locked,state,version) VALUES(?,?,?,?,?,?,?,?,0,'PLANNED',1)").run(k,w,x.moduleId,x.taskId,r.id,x.interval.startUtcMs,x.interval.endUtcMs,x.interval.zone).changes!==1)fail('CONFLICT');
    inserted.push(k);
   }
-  record(cmd,r.id,s.workspaceVersion+1,{proposalId:r.id,inputDigest:r.input_digest,solverStatus:r.solver_status,removed:delta.remove.length,inserted:inserted.length,retained:delta.retainedIds.length});
+  record(cmd,r.id,s.workspaceVersion+1,{proposalId:r.id,inputDigest:r.input_digest,solverStatus:r.solver_status,removed:delta.remove.length,inserted:inserted.length,retained:delta.retainedIds.length,...(sessionRetirement?{retired}: {})});
   return inserted;
  }
  function getVersion(k){guard();if(!id(k))fail('INVALID_INPUT');return db.prepare('SELECT version FROM study_session WHERE workspace_id=? AND id=?').get(w,k)?.version;}

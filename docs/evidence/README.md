@@ -286,6 +286,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0280 | [P4 reminder reconciliation](2026-12-12-EV-0280-p4-reminder-reconciliation.md) | 11/11 actual isolated SQLite, synthetic adapter; full-store worker/session/epoch pending |
 | EV-0281 | [P4 worker integration candidate](2026-12-12-EV-0281-p4-reminder-worker-integration.md) | 15/15 isolated actual SQLite; actual store source wiring, five full-store cases blocked before assertions |
 | EV-0282 | [P4 actual full-store worker verification](2026-12-12-EV-0282-p4-full-store-worker-pass.md) | 724-file exact tree, 253/253 targeted checks; session/epoch/finality pending |
+| EV-0283 | [P4 session retirement](2026-12-12-EV-0283-p4-session-retirement.md) | Isolated v16 actual store 7/7 and 177/177 affected regressions; public session command, remaining lifecycle, custody and epoch pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

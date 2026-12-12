@@ -79,7 +79,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. P4-M01 active; EV-0267 13/13 actual isolated outbox, EV-0269 v15 storage candidate 14 isolated lineage checks, EV-0270 target union 9/9 actual isolated SQLite; EV-0271 typed trigger resolver 20/20 isolated Node; EV-0272 internal command candidate 14/14 isolated SQLite; EV-0273 lifecycle candidate 16/16 isolated SQLite; EV-0274 task lifecycle hook 11/11 isolated actual task/SQLite; EV-0275 assessment lifecycle hook 12/12 isolated actual assessment/SQLite; EV-0276 module archive candidate 8/8 bounded fixture; EV-0277 explicit dispatcher candidate 10/10 bounded actual dispatcher/SQLite, module pin resolved; EV-0278 exact adopted contract; EV-0279 full source tree recovered, legacy guard corrected, actual full-store 27/27, reminder fixtures 113/113 and legacy regressions 93/93. Non-session slice verified; session lifecycle and external operation receipt/epoch pending, controller activation pending, 0/5 milestones, 0/3 formal. TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit. EV-0282 exact 724-file public tree recovered; actual v15 worker full-store 5/5, existing full-store 27/27, reminder components 128/128, legacy regressions 93/93. 253/253 across 20 suites. Fixed-store reconciliation verified; session lifecycle, active restore epoch and actual adapter finality remain open."
+    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. EV-0282 fixed-store worker and non-session reminder integration verified, 253/253. EV-0283 additive isolated v16 session retirement: 7/7 actual store tests, 177/177 affected regression checks; referenced replaced sessions preserved, enabled reminders atomically suppressed, active calendar excludes retired rows. Session command admission, manual/event/linked-target lifecycle, reviewed impact, sealed v16 custody and restore epoch remain open. P4 0/5 milestones, 0/3 formal; TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -272,7 +272,7 @@
     },
     {
       "path": "src/portable/core/sqlite_store.cjs",
-      "purpose": "EV-0282 actual explicit v15 trusted worker lease, full-store integration and affected legacy profiles verified at exact EV-0281 source.",
+      "purpose": "EV-0283 additive isolated v16 session retirement composition, actual store 7/7 and affected regressions 177/177; prior profile evidence retained, full session admission pending.",
       "status": "tested"
     },
     {
@@ -382,8 +382,8 @@
     },
     {
       "path": "src/portable/core/planning_workload.cjs",
-      "purpose": "EV-0232 v14 protected session schema and read-only unified workload candidate; EV-0245 history protection integrated, isolated checks only at new pins; EV-0252 bounded owner-observed runtime at exact pin",
-      "status": "verified"
+      "purpose": "EV-0283 additive isolated v16 session retirement composition, actual store 7/7 and affected regressions 177/177; prior profile evidence retained, full session admission pending.",
+      "status": "tested"
     },
     {
       "path": "src/portable/core/planning_consistency.cjs",
@@ -417,18 +417,18 @@
     },
     {
       "path": "src/portable/core/planning_proposals.cjs",
-      "purpose": "EV-0246 trusted v14 persistent proposal lifecycle; 10 isolated checks; EV-0252 bounded owner-observed runtime at exact pin; EV-0261 approved preference admission, affected runtime pending; EV-0262 m261 owner-observed core/HTTP pass at current pin, browser pending",
-      "status": "verified"
+      "purpose": "EV-0283 additive isolated v16 session retirement composition, actual store 7/7 and affected regressions 177/177; prior profile evidence retained, full session admission pending.",
+      "status": "tested"
     },
     {
       "path": "src/portable/core/planning_session_events.cjs",
-      "purpose": "EV-0247 trusted v14 append-only session event port; 9 isolated checks; EV-0252 bounded owner-observed runtime at exact pin",
-      "status": "verified"
+      "purpose": "EV-0283 additive isolated v16 session retirement composition, actual store 7/7 and affected regressions 177/177; prior profile evidence retained, full session admission pending.",
+      "status": "tested"
     },
     {
       "path": "src/portable/core/planning_manual_sessions.cjs",
-      "purpose": "EV-0257 owner-observed core/HTTP runtime verified at exact m256 pin; browser stage pending",
-      "status": "verified"
+      "purpose": "EV-0283 additive isolated v16 session retirement composition, actual store 7/7 and affected regressions 177/177; prior profile evidence retained, full session admission pending.",
+      "status": "tested"
     },
     {
       "path": "src/portable/workspace/calendar_ui.cjs",
@@ -532,7 +532,7 @@
     },
     {
       "path": "src/portable/core/academic_records.cjs",
-      "purpose": "EV-0279 actual v15 non-session command/lifecycle registry and scope integration tested; controller/UI pending",
+      "purpose": "EV-0283 additive isolated v16 session retirement composition, actual store 7/7 and affected regressions 177/177; prior profile evidence retained, full session admission pending.",
       "status": "tested"
     },
     {
@@ -589,6 +589,16 @@
       "path": "tests/portable/reminder_worker_full_store.test.cjs",
       "purpose": "EV-0282 5/5 actual full-store worker cases passed at exact EV-0281 source.",
       "status": "tested"
+    },
+    {
+      "path": "src/portable/core/session_retirement.cjs",
+      "purpose": "EV-0283 additive immutable retirement ledger, scoped atomic suppression and replan preservation, actual v16 store tested.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/session_retirement_store.test.cjs",
+      "purpose": "EV-0283 seven actual v16 store cases with seeded synthetic session rules, all passed.",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -597,7 +607,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0282 exact 724-file public tree recovered; actual v15 worker full-store 5/5, existing full-store 27/27, reminder components 128/128, legacy regressions 93/93. 253/253 across 20 suites. Fixed-store reconciliation verified; session lifecycle, active restore epoch and actual adapter finality remain open. P4 0/5, 0/3; overall 12/33, 4/11 closed.",
+    "evidenceSummary": "EV-0283 additive isolated v16 session retirement: 7/7 actual store tests, 177/177 affected regression checks; referenced replaced sessions preserved, enabled reminders atomically suppressed, active calendar excludes retired rows. Session command admission, manual/event/linked-target lifecycle, reviewed impact, sealed v16 custody and restore epoch remain open. EV-0282 253/253 retained at prior pins, not added. P4 0/5, 0/3; overall 12/33, 4/11 closed.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -715,8 +725,8 @@
     {
       "id": "AQ-P4-M01-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0282 exact 724-file public tree recovered; actual v15 worker full-store 5/5, existing full-store 27/27, reminder components 128/128, legacy regressions 93/93. 253/253 across 20 suites. Fixed-store reconciliation verified; session lifecycle, active restore epoch and actual adapter finality remain open. Session FK RESTRICT conflicts with generated plan replacement; no production controller/UI, native delivery or cross-process worker lease.",
-      "mitigation": "Resolve session preservation within adopted contract, then active-restore epoch fencing; require settled adapter evidence and exclusive worker restart. Preserve original FX-13/14/15 and native hold; no scope change without owner disposition."
+      "summary": "EV-0283 additive isolated v16 session retirement: 7/7 actual store tests, 177/177 affected regression checks; referenced replaced sessions preserved, enabled reminders atomically suppressed, active calendar excludes retired rows. Session command admission, manual/event/linked-target lifecycle, reviewed impact, sealed v16 custody and restore epoch remain open. No cross-process worker lease or native adapter finality proof.",
+      "mitigation": "Complete scoped session command projection and all lifecycle hooks plus reviewed impact, add sealed v16 migration/backup/restore staging, then active restore epoch fencing and FX-13 review. Keep session command and native delivery held until prerequisites pass; no automatic upgrade."
     }
   ],
   "blockers": [
@@ -756,7 +766,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "7d929d2eea18f6bc7af0cc1ea237bf1cc501ffe9",
+      "remoteHeadSha": "3174ca38b89ba2feec39924adcdb4b9cd3593496",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -765,7 +775,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0282 exact EV-0281 source archive recovered; 253/253 actual checks, including 5/5 full-store worker, 27/27 prior full-store, 128/128 reminder and 93/93 legacy. No source changes needed. Next resolve session lifecycle: preserve referenced session history through generated plan replacement and reconcile reminders atomically under adopted constraints; then active restore epoch fence and FX-13 closure review. Obtain disposition only for material contract change. P4-M01/M02 remain open, 0/5, 0/3; overall 12/33, 4/11 closed. No owner-local action pending. R0 ADR-024; native FX-14, installs, CI, private data, paid services, release and A7 held.",
+  "nextAuthorizedAction": "EV-0283 additive isolated v16 retirement ledger and replan suppression verified: 7/7 actual full-store and 177/177 affected regressions. Next implement session command projection and manual/event/linked-target lifecycle with exact version and reviewed impact, then sealed v16 migration/backup/restore staging and active restore epoch; preserve v1-v15 migration prefix and older profiles. No public SESSION admission until all relevant paths verified. P4-M01/M02 remain open, 0/5, 0/3; overall 12/33, 4/11 closed. No owner-local action pending. R0 ADR-024; native FX-14, installs, CI, private data, paid services, release and A7 held.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -886,6 +896,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0282-p4-full-store-worker-pass.md",
       "role": "EV-0282 exact 724-file public tree recovered; actual v15 worker full-store 5/5, existing full-store 27/27, reminder components 128/128, legacy regressions 93/93. 253/253 across 20 suites. Fixed-store reconciliation verified; session lifecycle, active restore epoch and actual adapter finality remain open."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0283-p4-session-retirement.md",
+      "role": "EV-0283 additive isolated v16 session retirement: 7/7 actual store tests, 177/177 affected regression checks; referenced replaced sessions preserved, enabled reminders atomically suppressed, active calendar excludes retired rows. Session command admission, manual/event/linked-target lifecycle, reviewed impact, sealed v16 custody and restore epoch remain open."
     }
   ],
   "existingGovernance": {
@@ -918,6 +932,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "148ec64547373804eaeaa3b9bbab9ed24a06ae7194d011540250e194fd4828ce"
+    "canonicalSha256": "21151d9c173e40c55c4d96f6f1c2b8a780224726fa66964b3e6f44ec6884ad9a"
   }
 }

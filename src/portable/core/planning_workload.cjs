@@ -71,14 +71,14 @@ function snapshot({workspace,tasks,edges,sessions,availability,commitments,deadl
   protectedWork:projected.protectedWork,historySessionIds:Object.freeze([...history].sort()),sessionRisks:sessionRisks(baseline,eligibleTaskIds,activeModuleIds),availability:Object.freeze([...availability]),
   commitments:Object.freeze([...commitments]),deadlines:Object.freeze([...deadlines])});
 }
-function planningWorkloadPort({db,w,guard,work,planning,lifecycle}){
+function planningWorkloadPort({db,w,guard,work,planning,lifecycle,sessionRetirement=null}){
  function bounded(sql){const rows=db.prepare(sql).all(w,limit+1);if(rows.length>limit)fail('RESOURCE_LIMIT');return rows;}
  function read(){
   guard();const workspace=db.prepare('SELECT id,version,zone FROM workspace WHERE id=?').get(w);
   if(!workspace)fail('PERMISSION_DENIED');
   const tasks=bounded('SELECT * FROM task WHERE workspace_id=? ORDER BY id LIMIT ?'),
    edges=bounded('SELECT * FROM task_dependency WHERE workspace_id=? ORDER BY predecessor_id,successor_id LIMIT ?'),
-   sessions=bounded('SELECT * FROM study_session WHERE workspace_id=? ORDER BY id LIMIT ?'),
+   sessions=bounded(sessionRetirement?'SELECT s.* FROM study_session s WHERE s.workspace_id=? AND NOT EXISTS(SELECT 1 FROM session_retirement r WHERE r.workspace_id=s.workspace_id AND r.session_id=s.id) ORDER BY s.id LIMIT ?':'SELECT * FROM study_session WHERE workspace_id=? ORDER BY id LIMIT ?'),
    historySessionIds=bounded('SELECT DISTINCT session_id FROM session_event WHERE workspace_id=? ORDER BY session_id LIMIT ?').map(r=>r.session_id);
   const moduleIds=[...new Set(sessions.filter(s=>s.module_id!==null).map(s=>s.module_id))];
   const activeModuleIds=moduleIds.filter(k=>lifecycle.activity(k).active);

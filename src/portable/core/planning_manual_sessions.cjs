@@ -44,12 +44,12 @@ function placement(snapshot,p,k,moduleActive,build=buildCoreContext){
  if(v.status!=='VALID')fail('CONFLICT');
  return row;
 }
-function manualSessionPort({db,w,guard,nextId,record,readSnapshot,moduleActive}){
+function manualSessionPort({db,w,guard,nextId,record,readSnapshot,moduleActive,sessionRetirement=null}){
  function resolve(cmd){
   guard();if(!cmd||cmd.workspaceId!==w||!operations.includes(cmd.operation))fail('PERMISSION_DENIED');
   const p=cmd.payload;if(!p||!(p.sessionId===null||id(p.sessionId)))fail('INVALID_INPUT');
   const old=p.sessionId===null?null:db.prepare('SELECT * FROM study_session WHERE workspace_id=? AND id=?').get(w,p.sessionId);
-  if(p.sessionId!==null&&!old||cmd.operation==='LockSession'&&!old)fail('PERMISSION_DENIED');
+  if(p.sessionId!==null&&(!old||sessionRetirement?.find(p.sessionId))||cmd.operation==='LockSession'&&!old)fail('PERMISSION_DENIED');
   return old;
  }
  function affected(cmd){const old=resolve(cmd);return old?[w,old.id]:[w];}
