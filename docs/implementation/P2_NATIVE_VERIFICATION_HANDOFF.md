@@ -1,20 +1,17 @@
-# P2 native | EV-0216 build and test handoff
+# P2 native | EV-0217 keyboard-only continuation
 
-ADR-032 bounded FX-09 target only. Existing exact P0/P1 rights-reviewed locks/cache, no installation. Source 0e2c80fbdd3ddc37c9db9adb1b8ebd1466dbeeed; 39 tracked blob pins, two exact private locks, 252 desktop / 20 standalone selected dependency nodes expected. New isolated .academiq-local/p2-native/target-001 only. No previous attempt replay. SQL in-memory preflight, offline metadata and actual archive/unpacked content checks, 12 store tests, 1 desktop JSON test, offline debug executable build; no launch. Historical README case alias requires exact reviewed bytes and same file, no cache repair.
-
-Run in Administrator PowerShell at existing primary clone. Substitute verified EV-0216 containing commit for REVISION.
+[EV-0217](../evidence/2026-12-12-EV-0217-p2-target-build-pass.md) target-001 COMPLETE, 13/13 tests, SQL preflight and offline build passed. Build consumed; no rebuild. Administrator PowerShell, primary clone. Use exact EV-0217 containing revision.
 
 ```powershell
 $rev = 'REVISION'
 git fetch origin main
 if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
 $dir = Join-Path (Get-Location) '.academiq-local\diagnostics'
-New-Item -ItemType Directory -Force $dir | Out-Null
-$runner = Join-Path $dir 'p2_target_build.py'
+$runner = Join-Path $dir 'p2_target_keyboard.py'
 if (Test-Path $runner) { throw 'RUNNER_EXISTS' }
-python -c "import subprocess,sys; from pathlib import Path; b=subprocess.check_output(['git','show',sys.argv[1]+':research/probes/p2_native/build_target.py']); p=Path(sys.argv[2]); f=p.open('xb'); f.write(b); f.close()" $rev $runner
+python -c "import subprocess,sys; from pathlib import Path; b=subprocess.check_output(['git','show',sys.argv[1]+':research/probes/p2_native/finish_keyboard.py']); p=Path(sys.argv[2]); f=p.open('xb'); f.write(b); f.close()" $rev $runner
 if ($LASTEXITCODE -ne 0) { throw 'STAGING_FAILED' }
 python -I -S -B $runner --revision $rev
 ```
 
-Expected P2_TARGET_BUILD_RESULT status COMPLETE, nativeTests 12, desktopTests 1, sqlPreflight passed, trackedSourcePins 39, desktopRegistryPackages 252, storeRegistryPackages 20 and executable SHA256. Report public summary or screenshot only. If STOP preserve attempt and return result, no automatic replay, install or manual launch. On complete reconcile before manual actual Windows keyboard journey, closed immutable SQLite readback and explicit reopen on same exact binary. No native acceptance credit before evidence. Runner adapted from proven P1 primitives, not executed or Python-compiled here; local tool/cache/rights state unknown until preflight. R0, no broad TG05, ordinary user, release or A7 inference.
+Two actual Windows launches on one fixed synthetic fixture. Follow prompts. On each, check 1 overdue, 1 today, 2 upcoming, 2 follow-up, 1 completed history; use Tab/Shift+Tab and Enter for group navigation and Refresh overview, then Alt+F4 when refresh completes. Confirm only if observed. Second window reopens same fixture. Expected P2_TARGET_KEYBOARD_RESULT COMPLETE, restartPreserved true, two ownerKeyboardConfirmed true, immutableReadback and sidecarsAbsentBeforeAndAfter true in both. No automatic replay on STOP. No private raw logs, installs, release or broader authority. Original build handoff historical at 99da3925f9fed4b8d2f2389d6fe1f9135f581d54.
