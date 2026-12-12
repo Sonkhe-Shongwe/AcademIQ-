@@ -501,6 +501,21 @@
       "path": "tests/portable/planning_comparison.test.cjs",
       "purpose": "EV-0241 15 isolated comparison tests",
       "status": "tested"
+    },
+    {
+      "path": "tests/portable/planning_benchmark.test.cjs",
+      "purpose": "EV-0242 six paired synthetic scheduling benchmarks; isolated fixtures passed, real child measurements pending",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p3_m03_handoff.py",
+      "purpose": "EV-0242 one-use focused private WSL M03 runtime runner",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P3_M03_VERIFICATION_HANDOFF.md",
+      "purpose": "EV-0242 M03 owner-local handoff",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -509,7 +524,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0241 36 isolated executed (17 new, 19 rerun), 51 retained context/validator at unchanged pins, 87 distinct current isolated across four suites. 482 prior runtime EV-0239 retained, focused changed-core Node and benchmark pending. P3 2/5, 1/3; 10/33 overall, 3/11 closed.",
+    "evidenceSummary": "EV-0242 six benchmark fixture pairs passed isolated; m242 96 checks scheduled (90 functional, six paired benchmark), 13 source pins. EV-0239 482 prior runtime retained; no new formal credit. P3 2/5, 1/3; 10/33 overall, 3/11 closed.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 23 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10 accepted at bounded scope.",
@@ -654,7 +669,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "93f0e9c3ab7ce93641d98b1acf4c7ffb4ccf9a96",
+      "remoteHeadSha": "0e48c23b852a99094933d5a11dee46a4f4555ce6",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -663,7 +678,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0241 M03 bounded same-input four-strategy comparison, deterministic baseline fallback, 36 isolated executed. Next focused actual Node context/validator/digest/allocator/comparison (90 scheduled checks) and same-input wall/peak benchmark; review evidence for FX-11/M03 bounded closure, keep reviewed cutoff/preference persistence/admission and full TG04 open. No owner-local action issued yet. P3 2/5 implemented/verified, 1/3 formal; 10/33 overall, 3/11 closed. R0 ADR-024; no native expansion/replay, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0242 m242 owner-local one-use focused M03 runtime handoff pending, 96 scheduled checks (90 functional and six paired benchmark), 13 pins. Reconcile result, objective/wall/RSS/sampled private observations and FX-11 bounded M03 adjudication; reviewed cutoff/preferences and full TG04 remain open. P3 2/5 implemented/verified, 1/3 formal; 10/33 overall, 3/11 closed. R0 ADR-024; no native expansion/replay, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -792,6 +807,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0241-p3-bounded-scheduling-comparison.md",
       "role": "EV-0241 M03 same-input strategy comparison, fallback and representative scale cases"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0242-p3-m03-runtime-handoff.md",
+      "role": "EV-0242 focused M03 runtime and paired benchmark handoff pending"
     }
   ],
   "existingGovernance": {
@@ -824,6 +843,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "1393f05161f18f4fb70eaf53d2049764c19b4e544f6c6a94e4132d8e701e000a"
+    "canonicalSha256": "d6afe55620238ffbcbbd56b6ad4e1f48ae2e546fb590f38ef0e40d72ad837efe"
   }
 }
