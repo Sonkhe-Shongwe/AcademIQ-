@@ -858,7 +858,7 @@
     }
   ],
   "ownerDisposition": {
-    "authority": "ADR-024 phased portable A6 active; P0/P1/P2/P3 bounded closure EV-0110/0150/0223/0266; ADR-031/032/034 purposes fulfilled, exact installer grant consumed. P4 portable intent/outbox next; no native reminder delivery or release grant.",
+    "authority": "ADR-024 phased portable A6 active; P0/P1/P2/P3 bounded closure EV-0110/0150/0223/0266; ADR-031/032/034 purposes fulfilled, exact installer grant consumed. P4 bounded portable intent/outbox, reconciliation and integrated management active (EV-0296); live state controls next work, TG02/TG05 partial only, no native reminder delivery or release grant.",
     "governance": "ADR-022 adopted; external runtime optional for connector unless dependency; TG07 and current local custody/hooks open",
     "ai": "Disabled initially pending evidence; TG06 open"
   }

@@ -1,14 +1,14 @@
 # A5 | Technical gate consolidation and residuals
 
-P3 closure EV-0266 reconciliation: P0/P1/P2/P3 bounded delivery accepted EV-0110/0150/0223/0266. Full TG01–TG08 and all 37 full experiment groups remain open. No new case-group credit or threshold change.
+P3 closure EV-0266 and P4 integrated EV-0296 reconciliation: P0/P1/P2/P3 bounded delivery accepted EV-0110/0150/0223/0266. Full TG01–TG08 and all 37 full experiment groups remain open. No new case-group credit or threshold change.
 
 | Gate | Current bounded evidence | Decisive residual |
 | --- | --- | --- |
 | TG01 | P0 elevated installed offline shell, 2/2 measured journeys (26/26), guarded install/removal and retained DBs; approved sampled envelope passed | Ordinary-user target/accessibility, version-to-version upgrade, full cold/warm and representative integrated resources |
-| TG02 | Legacy task follow-up intent model; EV-0267 isolated outbox/observation migration candidate 13/13 actual SQLite, not active | Installed native identity, schedule/cancel, closed-app/offline delivery, reconciliation and fallback |
+| TG02 | EV-0290 FX-13 synthetic receipt scenario, EV-0291 older restore fence, EV-0294 fallback and EV-0296 management. Partial TG02-E03/E04/E06 only; no actual native observation. | Installed native identity, schedule/cancel, ordinary due/closed-app/offline/denied/sleep/quiet-hours, adapter finality and browser/keyboard |
 | TG03 | Generated PDF/table, synthetic corpus, leaf worker termination | Varied held-out corpus, row/cell anchors, review burden, bounded native isolation/resources |
 | TG04 | EV-0239/0243/0252 bounded independent validator, DST/timeout, feasible/overloaded 1/5/10-module pairs and durable proposal/lock/recovery; EV-0260/0263 integrated calendar and approved preferences 630/630 at current preference pins | Windows w265 6/6 target pairs EV-0266; broader formal experiment-group/idle/integrated resource/optimizer disposition remains |
-| TG05 | P0 recovery/custody, P1 v7 scoped DB+blob recovery and native FX-06, P2 v10–v12 scoped migration/transactions/recovery and native FX-09 restart EV-0223 | Broader native migration, scheduler reconciliation, ordinary-user custody and full product integration |
+| TG05 | P0 recovery/custody, P1 v7 scoped DB+blob recovery and native FX-06, P2 v10–v12 scoped migration/transactions/recovery and native FX-09 restart EV-0223; EV-0289 sealed v16 upgrade/backup, EV-0291 interruption/older restore fence, EV-0294/0296 lifecycle and host epoch evidence. Partial only. | Broader native migration, actual scheduler reconciliation, ordinary-user custody, integrated restart and full product integration |
 | TG06 | Optional AI initially disabled; manual/rule research | Integrated provider-independent manual route; conditional disposition, not auto-pass |
 | TG07 | Schema-equivalent checks, expected-HEAD checkpoints, isolated Git CAS drill; earlier owner validator pass EV-0050 | Current owner-local custody/hooks/validator and applicable independent acceptance; external runtime optional under ADR-022 |
 | TG08 | P0 installer evidence; P1/P2 252 selected desktop dependencies, P2 20 store dependencies and 11,266 unpacked source files EV-0217; R0 | Complete production locks, feature-specific security/rights, notices, redistribution/branding; no release clearance |
@@ -17,4 +17,4 @@ No inventory or earlier proposal needs replay. ADR-027 limits and consumed insta
 
 EV-0263: ADR-033 per-proposal preferences verified; original FX-10/11/12 portable passed, all five P3 milestones verified. E01–E05 partial evidence mapped above, no new full group/gate credit. WSL timing/private sampling is not Windows target proof. [Target benchmark plan](P3_TG04_TARGET_BENCHMARK_PLAN.md) completed EV-0266 under ADR-034; no replay.
 
-P4 next under ADR-024: bounded portable reminder intent/outbox/reconciliation, TG02/TG05 applicable evidence. Native delivery/installation requires separate authority; no scope or gate-credit change.
+P4 current under ADR-024: [integrated management](../evidence/2026-12-12-EV-0296-integrated-v16-reminder-workspace.md) and [residuals](P4_REMINDER_IMPLEMENTATION_CURRENT.md). TG02/TG05 partial; no experiment group or gate passes awarded. Native delivery/installation requires separate authority. Live state controls next action.

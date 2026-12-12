@@ -17,7 +17,7 @@ Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live
 - **Closed P1:** [Windows target plan](implementation/P1_TARGET_VERIFICATION_PLAN.md), [native academic adapter](../src/native/p1_target/README.md), [completed WSL verification handoff](implementation/P1_WSL_VERIFICATION_HANDOFF.md).
 - **Closed P2:** [closure](evidence/2026-12-12-EV-0223-p2-bounded-closure.md), [portable M05 handoff](implementation/P2_M05_VERIFICATION_HANDOFF.md), [consumed Windows target handoff](implementation/P2_NATIVE_VERIFICATION_HANDOFF.md), [native FX-09 source](../src/native/p2_target/README.md).
 - **Closed P3:** [closure](evidence/2026-12-12-EV-0266-p3-bounded-closure.md), [consumed integrated handoff](implementation/P3_M05_VERIFICATION_HANDOFF.md), [consumed Windows benchmark](implementation/P3_TG04_TARGET_BENCHMARK_PLAN.md).
-- **Active P4:** [implementation and residuals](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md).
+- **Active P4:** [implementation and residuals](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md), [integrated workspace evidence](evidence/2026-12-12-EV-0296-integrated-v16-reminder-workspace.md), [portable entry points](../src/portable/README.md).
 - [Historical P0 native adapter design](implementation/P0_NATIVE_ADAPTER_PROPOSAL.md), [historical feasibility probe](implementation/P0_NATIVE_PROBE_PLAN.md)
 
 ## Adopted A5 blueprint and implementation contracts

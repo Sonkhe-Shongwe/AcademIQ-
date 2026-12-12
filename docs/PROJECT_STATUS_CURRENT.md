@@ -4,7 +4,7 @@ Updated 2026-12-12: EV-0296 integrated v16 academic/calendar/reminder host, 90/9
 
 ## Product development dashboard (primary)
 
-P0/P1/P2/P3 accepted at bounded scope. P4-M01/M02/M04 portable reminder reconciliation and fallback active under ADR-024; see [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
+P0/P1/P2/P3 accepted at bounded scope. P4-M01/M02/M04/M05 portable persistence, reconciliation, fallback and integrated management active under ADR-024; see [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
 
 | Package | Deliverable | Implemented milestones | Verified milestones | Formal checks | Closure |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -12,7 +12,7 @@ P0/P1/P2/P3 accepted at bounded scope. P4-M01/M02/M04 portable reminder reconcil
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P2 | Tasks, assessments and overview | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P3 | Calendar and replanning | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic benchmark EV-0266 |
-| P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Active M01/M02/M04; EV-0296 actual integrated management 90/90 targeted; restart/browser/finality pending, native held |
+| P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Active M01/M02/M04/M05; EV-0296 actual integrated management 90/90 targeted; restart/browser/finality pending, native held |
 | P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P6 | Academic updates and revisions | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P7 | Curriculum coverage | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
@@ -28,9 +28,11 @@ Packages formally closed: 4/11 (36.4%). Original delivery checks earned: 12/33 (
 | --- | --- | --- |
 | P4-M01 | In progress; actual v16 session, sealed custody and older-snapshot epoch fence verified | [EV-0288](evidence/2026-12-12-EV-0288-p4-v16-session-admission.md): actual command/lifecycle. [EV-0289](evidence/2026-12-12-EV-0289-p4-sealed-v16-custody.md): sealed custody. [EV-0291](evidence/2026-12-12-EV-0291-p4-older-snapshot-epoch-fence.md): actual controller 7/7 and 419/419 affected regression, older snapshot generation jump without weakening ordinary insertion. Full [implementation record](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md) and evidence register retain earlier evidence. |
 
-| P4-M02 | In progress; fixed-store and epoch worker verified with synthetic receipts | [EV-0282](evidence/2026-12-12-EV-0282-p4-full-store-worker-pass.md): actual worker. [EV-0290](evidence/2026-12-12-EV-0290-p4-bounded-v16-epoch-controller.md): FX-13 scenario. [EV-0291](evidence/2026-12-12-EV-0291-p4-older-snapshot-epoch-fence.md): older restore and prior fence regressions passed; actual adapter finality and fallback remain. |
+| P4-M02 | In progress; fixed-store and epoch worker verified with synthetic receipts | [EV-0282](evidence/2026-12-12-EV-0282-p4-full-store-worker-pass.md): actual worker. [EV-0290](evidence/2026-12-12-EV-0290-p4-bounded-v16-epoch-controller.md): FX-13 scenario. [EV-0291](evidence/2026-12-12-EV-0291-p4-older-snapshot-epoch-fence.md): older restore and prior fence regressions passed; actual adapter finality remains; bounded fallback and management subsequently passed EV-0294/0296. |
 
-| P4-M04 | Partial; actual v16 fallback and read-only HTTP verified | [EV-0294](evidence/2026-12-12-EV-0294-p4-actual-fallback-and-http.md): 443/443 affected and 1/1 actual HTTP journey, browser policy blocked before assertions, integrated management/native finality pending. No milestone or formal credit. |
+| P4-M03 | Held; native delivery not admitted | FX-14/P4-C02 and six TG02 experiment groups open; installed adapter and observations need applicable authority. |
+| P4-M04 | Partial; actual fallback and integrated management verified at HTTP scope | [EV-0294](evidence/2026-12-12-EV-0294-p4-actual-fallback-and-http.md): 443/443 affected and 1/1 HTTP; [EV-0296](evidence/2026-12-12-EV-0296-integrated-v16-reminder-workspace.md): 90/90 targeted. Browser blocked before assertions; external finality and original closure proof remain. |
+| P4-M05 | Partial; integrated portable journey | EV-0296: one active DB, common navigation, all four forms, revise/complete/withdraw/cancel/acknowledge and stale epoch rejection. Same-host planner/restart, disabled review where required, keyboard and native observations remain. No milestone or formal credit. |
 
 ## Completed P3 milestone evidence
 

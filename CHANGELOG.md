@@ -743,3 +743,7 @@ Actual surface inventory and nine synthetic HTTP captures delivered as offline w
 ## 2026-12-12 | EV-0296 integrated v16 reminder workspace
 
 Common academic/calendar/reminder host, signed management of all four targets, timing edits, acknowledgement and cancellation; 90/90 targeted checks. Browser, same-host planner/restart and native evidence pending; no formal credit.
+
+## 2026-12-12 | EV-0297 documentation health audit
+
+Reconciled live P4 capability, risk, gates, authority routing and entry points; compacted continuation metadata with exact prior-state archive. Original checks, history, source/test evidence and unresolved obligations retained. No product or acceptance change.

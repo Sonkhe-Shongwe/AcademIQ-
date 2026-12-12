@@ -1,0 +1,1095 @@
+{
+  "schemaVersion": "2.0.0",
+  "frameworkVersion": "0.6.3",
+  "minCompatibleFrameworkVersion": "0.6.3",
+  "repositoryIdentity": {
+    "id": "academiq-1489848071",
+    "displayName": "AcademIQ",
+    "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
+    "defaultBranch": "main",
+    "visibility": "public"
+  },
+  "project": {
+    "name": "academiq",
+    "displayName": "AcademIQ",
+    "pluginVersion": "0.6.3",
+    "repositoryScope": "Institution-independent academic organizer; owner-adopted A4 design and A5 blueprint; phased A6 independently testable portable implementation under ADR-024, with applicable gates and restricted-work boundaries retained."
+  },
+  "currentPhase": {
+    "id": "A6",
+    "name": "Application development",
+    "status": "in_progress"
+  },
+  "activePackage": {
+    "id": "A6",
+    "title": "Working vertical slices",
+    "status": "in_progress"
+  },
+  "authorization": {
+    "authorizedPhases": [
+      "A2",
+      "A6"
+    ],
+    "nextAuthorizedPackage": {
+      "id": "A6",
+      "phase": "A6",
+      "title": "Working vertical slices (P4 portable reminder intent and reconciliation, ADR-024)",
+      "prerequisites": [
+        "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
+        "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
+        "ADR-027 exact installer grant and ADR-028/029/030 one-time WSL setup, APT and recovery grants consumed; ADR-031 bounded FX-06 and ADR-032 FX-09 purposes fulfilled. No replay or extension. Full original clauses retained in docs/ENGINEERING_DECISIONS_CURRENT.md, docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md and EV-0158 parent state; no alteration of approval boundaries.",
+        "EV-0156 temporary hold fulfilled EV-0167: 37 targeted self-tests, 269 new product checks, 92 retained at owner-attested provenance. P2/P3 bounded accepted EV-0223/0266; P4 portable ADR-024 only. No replay, CI activation or broader authority.",
+        "EV-0223 P2 and EV-0266 P3 bounded closure accepted; ADR-032/034 purposes fulfilled, no replay or extension. P4 portable ADR-024 only, applicable TG02/TG05 and FX-13/14/15 retained; native FX-14 held.",
+        "ADR-033 owner explicitly adopts EV-0255 optional per-proposal preferences under existing ADR-024, no migration/default persistence/new operation or scope/denominator change; original P3 obligations and existing holds retained.",
+        "ADR-034 bounded Windows TG04 synthetic benchmark authority fulfilled EV-0266; w264/w265 consumed, no replay or extension. P3 accepted at bounded scope; P4 portable intent/outbox under ADR-024 only; applicable TG02/TG05, native delivery and broader holds retained.",
+        "EV-0266 P3 bounded delivery accepted 5/5 milestones and 3/3 formal, 630/630 portable and six actual Windows pairs. P4-M01 original FX-13 durable intent/outbox under ADR-024; no FX-14 native delivery authority."
+      ],
+      "authorizationRequired": false
+    },
+    "approvalRequiredFor": [
+      "A7 or later phase",
+      "production work beyond phased portable A6, bounded native P0 and ADR-031 bounded P1 synthetic target grant and ADR-032 bounded P2 synthetic target grant; irreversible native platform commitments; installer execution beyond ADR-027 exact synthetic candidate",
+      "scope or acceptance denominator change",
+      "private document/data transfer or publication",
+      "paid services",
+      "global installation or unrelated repository changes",
+      "destructive operations, force push or history rewrite",
+      "deployment or release",
+      "public disclosure beyond approved public-safe A6 checkpoints"
+    ]
+  },
+  "requirementsAndAcceptance": {
+    "specRefs": [
+      "docs/MASTER_SPECIFICATION.md",
+      "docs/requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md",
+      "docs/design/DESIGN_BRIEF.md",
+      "docs/PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md",
+      "docs/SECURITY_PRIVACY_AND_DATA_CUSTODY.md",
+      "docs/implementation/A5_IMPLEMENTATION_BLUEPRINT.md",
+      "docs/implementation/A5_DELIVERY_MATRIX.json",
+      "docs/implementation/A5_PHYSICAL_MODEL.json",
+      "docs/implementation/A5_COMMAND_CONTRACTS.json",
+      "docs/implementation/A5_DATA_AND_RECOVERY.md",
+      "docs/implementation/A5_TECHNICAL_GATE_PLAN.json",
+      "docs/implementation/A5_FEASIBILITY_AND_RESOURCE_PLAN.md",
+      "docs/implementation/A5_REQUEST_SCHEMAS.json",
+      "docs/implementation/A5_ACCEPTANCE_FIXTURES.json",
+      "docs/implementation/A5_READINESS_REVIEW.md",
+      "docs/implementation/A5_GATE_CONSOLIDATION.md"
+    ],
+    "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
+    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. EV-0296 actual integrated v16 academic/calendar/reminder host and signed management forms, 1/1 new full HTTP journey plus 89/89 affected UI/HTTP regression checks (90 total across 10 suites). All four targets, explicit and relative timing, reconfiguration, acknowledgement, cancellation, revision/completion/withdrawal and stale epoch. EV-0294 443/443 + 1/1 retained at prior source; no cumulative sum. Browser/keyboard and native adapter finality remain unverified. P4 0/5, 0/3; overall 12/33, 4/11. TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+  },
+  "architectureAndDecisions": {
+    "architectureRef": "docs/ARCHITECTURE.md",
+    "decisionRegisterRef": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+    "latestAdr": "ADR-034"
+  },
+  "phases": [
+    {
+      "id": "A0",
+      "name": "Product discovery",
+      "status": "accepted",
+      "packages": [
+        {
+          "id": "A0",
+          "title": "Documentary discovery baseline",
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "name": "Product requirements",
+      "status": "accepted",
+      "packages": [
+        {
+          "id": "A1",
+          "title": "Requirements baseline",
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "Technical feasibility",
+      "status": "in_progress",
+      "packages": [
+        {
+          "id": "A2.4",
+          "title": "Conditional recommendation; TG01-TG08 outstanding",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "System architecture",
+      "status": "accepted",
+      "packages": [
+        {
+          "id": "A3",
+          "title": "Provisional logical architecture only",
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "UI/UX and visual identity",
+      "status": "accepted",
+      "packages": [
+        {
+          "id": "A4.1",
+          "title": "Representative interactive design prototype",
+          "status": "verified"
+        },
+        {
+          "id": "A4.2",
+          "title": "Design review and refinement",
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "Implementation blueprint",
+      "status": "accepted",
+      "packages": [
+        {
+          "id": "A5",
+          "title": "Implementation blueprint",
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "name": "Application development",
+      "status": "in_progress",
+      "packages": [
+        {
+          "id": "A6",
+          "title": "Working vertical slices",
+          "status": "in_progress"
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "name": "Integrated acceptance",
+      "status": "not_started",
+      "packages": [
+        {
+          "id": "A7",
+          "title": "Independent integrated acceptance",
+          "status": "not_started"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "purpose": "Provisional logical architecture baseline",
+      "status": "accepted"
+    },
+    {
+      "path": "docs/design/DESIGN_BRIEF.md",
+      "purpose": "Historical A4 design input; adopted preview under ADR-021 controls implementation design; provisional technology/features not independently adopted",
+      "status": "proposed"
+    },
+    {
+      "path": "design/prototype-next/README.md",
+      "purpose": "Owner-adopted verified A4 design baseline; executable preview not production",
+      "status": "accepted"
+    },
+    {
+      "path": "docs/implementation/A5_IMPLEMENTATION_BLUEPRINT.md",
+      "purpose": "Owner-adopted A5 blueprint; runtime obligations retained",
+      "status": "accepted"
+    },
+    {
+      "path": "docs/implementation/A5_DELIVERY_MATRIX.json",
+      "purpose": "Adopted 33 P-series check identities; conditional P8 disposition pending",
+      "status": "accepted"
+    },
+    {
+      "path": "docs/implementation/A5_PHYSICAL_MODEL.json",
+      "purpose": "Proposed physical SQLite relational catalog",
+      "status": "proposed"
+    },
+    {
+      "path": "docs/implementation/A5_COMMAND_CONTRACTS.json",
+      "purpose": "Proposed scoped command inventory; EV-0261 approved preference admission, affected runtime pending",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/A5_DATA_AND_RECOVERY.md",
+      "purpose": "B2 physical design and recovery protocol",
+      "status": "proposed"
+    },
+    {
+      "path": "docs/implementation/A5_TECHNICAL_GATE_PLAN.json",
+      "purpose": "Proposed technical gate experiment register",
+      "status": "proposed"
+    },
+    {
+      "path": "docs/implementation/A5_FEASIBILITY_AND_RESOURCE_PLAN.md",
+      "purpose": "B3 feasibility, resource and rights decision plan",
+      "status": "proposed"
+    },
+    {
+      "path": "docs/implementation/A5_REQUEST_SCHEMAS.json",
+      "purpose": "Proposed closed renderer request schemas; EV-0252 bounded owner-observed runtime at exact pin; EV-0261 approved preference admission, affected runtime pending; EV-0262 m261 owner-observed core/HTTP pass at current pin, browser pending",
+      "status": "verified"
+    },
+    {
+      "path": "docs/implementation/A5_ACCEPTANCE_FIXTURES.json",
+      "purpose": "Proposed synthetic fixture expectations and acceptance trace",
+      "status": "proposed"
+    },
+    {
+      "path": "docs/implementation/A5_READINESS_REVIEW.md",
+      "purpose": "B4 implementation readiness and feasibility handoff",
+      "status": "proposed"
+    },
+    {
+      "path": "docs/implementation/A5_GATE_CONSOLIDATION.md",
+      "purpose": "Consolidated gate residuals and proposed phased route",
+      "status": "proposed"
+    },
+    {
+      "path": "src/portable/core/command_boundary.cjs",
+      "purpose": "Portable P0 production command boundary and transaction coordinator; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/README.md",
+      "purpose": "Portable core integration and limitations",
+      "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/sqlite_store.cjs",
+      "purpose": "EV-0283 additive isolated v16 session retirement composition, actual store 7/7 and affected regressions 177/177; prior profile evidence retained, full session admission pending.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/storage_guards.cjs",
+      "purpose": "Portable schema and private POSIX database path guards; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/core/file_custody.cjs",
+      "purpose": "Trusted portable private staging and promotion/reconciliation; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/core/private_backup.cjs",
+      "purpose": "EV-0289 explicit v16 sealed backup, independent validation and reminder lineage; older profile regressions retained.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/restore_staging.cjs",
+      "purpose": "EV-0289 explicit v16 sealed restore staging and validation; no v16 selection or active activation; older profile regressions retained.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/foundation_runtime.cjs",
+      "purpose": "Trusted portable POSIX startup and recovery status; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "docs/implementation/LOCAL_WORKSPACE_CURRENT.md",
+      "purpose": "Owner-adopted permanent local workspace policy",
+      "status": "accepted"
+    },
+    {
+      "path": "src/native/p0_store/README.md",
+      "purpose": "Native store source and limitations",
+      "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/assessment_records.cjs",
+      "purpose": "EV-0279 actual v15 assessment lifecycle integration tested",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/assessment_review.cjs",
+      "purpose": "EV-0279 actual v15 exact reviewed impact and confirmation integration tested",
+      "status": "tested"
+    },
+    {
+      "path": "docs/implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md",
+      "purpose": "EV-0156 canonical diagnostic framework policy",
+      "status": "accepted"
+    },
+    {
+      "path": "src/portable/core/personal_target.cjs",
+      "purpose": "EV-0279 actual v15 personal target lifecycle integration tested",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/task_management.cjs",
+      "purpose": "EV-0199 bounded portable verification; task_management.cjs; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/core/task_transactions.cjs",
+      "purpose": "EV-0285 linked-session lifecycle and reviewed impact in actual v16 store; 8/8 new and 191/191 affected checks, older profiles retained.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/workspace/task_ui.cjs",
+      "purpose": "EV-0296 actual integrated v16 reminder management HTTP journey and affected UI regression; exact tested blob 72847fa69ae6d3020a6a50fff6cddffd94d83abd. Browser/keyboard remains pending.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/task_dependency.cjs",
+      "purpose": "Inactive portable M04 dependency/reopen policy and additive SQL candidate; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/workspace/dependency_ui.cjs",
+      "purpose": "v12 dependency and reopening task presentation candidate; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/core/daily_overview.cjs",
+      "purpose": "v12 read-only daily triage projection candidate; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/workspace/overview_ui.cjs",
+      "purpose": "v12 read-only overview presentation candidate; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "docs/evidence/history/2026-12-12-EV-0223-continuation.json",
+      "purpose": "Exact historical EV-0223 state with all original artifact metadata and roles; no executable authority",
+      "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/planning_inputs.cjs",
+      "purpose": "P3-M01 portable pure planning input candidate; durable integration pending; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/core/planning_storage.cjs",
+      "purpose": "EV-0230 explicit v13 planning input port candidate; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/core/planning_workload.cjs",
+      "purpose": "EV-0283 additive isolated v16 session retirement composition, actual store 7/7 and affected regressions 177/177; prior profile evidence retained, full session admission pending.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/planning_consistency.cjs",
+      "purpose": "EV-0233 scoped proposal invalidation and session conflict policy candidate; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/core/planning_context.cjs",
+      "purpose": "EV-0234 bounded canonical scheduler context candidate; trusted digest port; EV-0245 history protection integrated, isolated checks only at new pins; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/core/planning_validator.cjs",
+      "purpose": "EV-0235 independent candidate hard-constraint validator; EV-0245 history protection integrated, isolated checks only at new pins; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/core/planning_allocator.cjs",
+      "purpose": "EV-0240 deterministic validated baseline allocator candidate; EV-0245 history protection integrated, isolated checks only at new pins; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/core/planning_comparison.cjs",
+      "purpose": "EV-0241 bounded validated strategy comparison and provisional objective; EV-0245 history protection integrated, isolated checks only at new pins; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/core/planning_session_delta.cjs",
+      "purpose": "EV-0244 isolated trusted write-set candidate; no SQL/admission; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/core/planning_proposals.cjs",
+      "purpose": "EV-0283 additive isolated v16 session retirement composition, actual store 7/7 and affected regressions 177/177; prior profile evidence retained, full session admission pending.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/planning_session_events.cjs",
+      "purpose": "EV-0284 direct v16 session projection/lifecycle hook and affected regressions tested; older profiles retained; public session command held.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/planning_manual_sessions.cjs",
+      "purpose": "EV-0284 direct v16 session projection/lifecycle hook and affected regressions tested; older profiles retained; public session command held.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/workspace/calendar_ui.cjs",
+      "purpose": "EV-0296 actual integrated v16 reminder management HTTP journey and affected UI regression; exact tested blob 39200205c8461068e807c9b8a852f342773c95bd. Browser/keyboard remains pending.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/workspace/calendar_capacity.cjs",
+      "purpose": "EV-0255 read-only trusted context capacity projection; isolated tests; EV-0257 m256 core/HTTP passed at current pin, browser stage pending; EV-0260 bounded integrated core/HTTP/browser runtime at exact pins",
+      "status": "verified"
+    },
+    {
+      "path": "docs/implementation/P3_PREFERENCE_CONTRACT_PROPOSAL.md",
+      "purpose": "ADR-033 approved, implemented EV-0261, bounded portable verified EV-0263",
+      "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/reminder_outbox.cjs",
+      "purpose": "EV-0267 additive v15 candidate outbox/observation DDL and atomic intent trigger, actual isolated SQLite 13/13, not active",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_outbox.test.cjs",
+      "purpose": "EV-0267 actual Node SQLite minimal legacy projection, 13/13, exact tested blob",
+      "status": "tested"
+    },
+    {
+      "path": "docs/implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md",
+      "purpose": "EV-0267 P4 implementation sequencing, original contract/target/recovery gaps and authority",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/history/2026-12-12-EV-0267-continuation.json",
+      "purpose": "Exact pre-maintenance EV-0267 state, retained full inventory and original roles",
+      "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/assessment_upgrade.cjs",
+      "purpose": "EV-0289 sealed v15-to-v16 copy upgrade, exact prior rows/custody and marker validation; original store never upgraded in place.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/reminder_lineage.cjs",
+      "purpose": "EV-0289 v15/v16 reminder lineage and exact prior-row comparison; historical generation gaps retained; no active epoch or finality inference.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_store.test.cjs",
+      "purpose": "EV-0279 11/11 actual sealed upgrade/storage/recovery checks, expanded old-registry target denial",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/reminder_targets.cjs",
+      "purpose": "EV-0270 target-union migration candidate, exact actual isolated SQLite 9/9; no command admission",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_targets.test.cjs",
+      "purpose": "EV-0270 actual SQLite target-union/combined migration projection, 9/9",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/reminder_trigger.cjs",
+      "purpose": "EV-0284 direct v16 session projection/lifecycle hook and affected regressions tested; older profiles retained; public session command held.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_trigger.test.cjs",
+      "purpose": "EV-0271 actual isolated resolver suite, 20/20 at exact blobs",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/reminder_command.cjs",
+      "purpose": "EV-0286 internal SESSION opt-in command candidate, 9/9 isolated SQLite +14/14 retained command regressions, default denial and public admission hold preserved.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_command.test.cjs",
+      "purpose": "EV-0272 actual isolated SQLite command candidate suite, 14/14; academic and transaction doubles",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/reminder_lifecycle.cjs",
+      "purpose": "EV-0285 linked-session lifecycle and reviewed impact in actual v16 store; 8/8 new and 191/191 affected checks, older profiles retained.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_lifecycle.test.cjs",
+      "purpose": "EV-0273 isolated lifecycle suite 16/16; academic/transaction doubles",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/task_reminder_integration.test.cjs",
+      "purpose": "EV-0274 actual task transaction/SQLite suite 11/11, bounded synthetic projection; no full dispatcher or restart",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/work_lifecycle.cjs",
+      "purpose": "EV-0279 actual v15 task and legacy work lifecycle integration tested",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/academic_records.cjs",
+      "purpose": "EV-0294 actual v16 fallback read composition verified, prior profiles regression-tested.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/assessment_reminder_integration.test.cjs",
+      "purpose": "EV-0275 actual assessment/review SQLite suite 12/12; minimal synthetic wrapper, full dispatcher pending",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/module_reminder_archive.cjs",
+      "purpose": "EV-0285 linked-session lifecycle and reviewed impact in actual v16 store; 8/8 new and 191/191 affected checks, older profiles retained.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/module_reminder_archive.test.cjs",
+      "purpose": "EV-0276 8/8 bounded SQLite module archive fixture; module dependency hash mismatch retained",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/reminder_dispatcher.cjs",
+      "purpose": "EV-0277 explicit v15 reminder handlers and trusted draft version scope reader, 10/10 bounded actual dispatcher tests",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_dispatcher.test.cjs",
+      "purpose": "EV-0279 exact full contract 10/10 bounded dispatcher fixture rerun; actual v15 registry exercised separately",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_full_store.test.cjs",
+      "purpose": "EV-0279 16/16 actual disk-backed v15 integration/restart/receipt/rollback/legacy checks",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/reminder_reconciliation.cjs",
+      "purpose": "EV-0281 issued payload includes pinned trigger and target version; 15/15 isolated affected suite.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_reconciliation.test.cjs",
+      "purpose": "EV-0280 actual 11/11 isolated SQLite including disk restart with synthetic adapter, exact blob.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/reminder_worker.cjs",
+      "purpose": "EV-0282 actual fixed-store worker integration, scoped scan, issue/receipt/restart and command/snapshot/close lease verified.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_worker.test.cjs",
+      "purpose": "EV-0281 four isolated worker tests passed.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_worker_full_store.test.cjs",
+      "purpose": "EV-0282 5/5 actual full-store worker cases passed at exact EV-0281 source.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/session_retirement.cjs",
+      "purpose": "EV-0283 additive immutable retirement ledger, scoped atomic suppression and replan preservation, actual v16 store tested.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/session_retirement_store.test.cjs",
+      "purpose": "EV-0294 18/18 actual store cases including retirement and v15 fallback denial.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/session_reminder_projection.cjs",
+      "purpose": "EV-0288 actual explicit v16 trusted scoped session-start projection, retirement and linked eligibility; no native/controller activation.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/session_linked_reminder_store.test.cjs",
+      "purpose": "EV-0294 10/10 actual v16 linked cases including reviewed withdrawal fallback.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/session_reminder_command.test.cjs",
+      "purpose": "EV-0286 nine isolated SQLite command-port cases with exact migration/outbox and projection/record/transaction doubles; no full-store proof.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/session_reminder_seam.test.cjs",
+      "purpose": "EV-0287 ten real component seam cases on disk-backed fixture, exact selected A5 operation schemas; synthetic academic readers/transaction receipt, full application store not tested.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/session_reminder_custody.test.cjs",
+      "purpose": "EV-0289 10 actual sealed v15-to-v16 migration, backup, restore staging, interruption, tamper and history-preservation cases.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/academic_activation.cjs",
+      "purpose": "EV-0294 actual epoch-checked fallback read, restore and stale epoch verified; prior fencing regression retained.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/session_reminder_activation.test.cjs",
+      "purpose": "EV-0294 9/9 actual controller cases, including two new FX-15 cases.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/reminder_fallback.cjs",
+      "purpose": "EV-0294 read-only latest-generation projection, 8/8 component and actual v16 integration verified.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_fallback.test.cjs",
+      "purpose": "EV-0294 8/8 affected component tests rerun.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/reminder_fallback_read.cjs",
+      "purpose": "EV-0294 scoped labels and time-zone read verified in actual v16 and components.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/workspace/reminder_fallback_ui.cjs",
+      "purpose": "EV-0296 actual integrated v16 reminder management HTTP journey and affected UI regression; exact tested blob 05d60602f18c671b6fbc88d574d6e8c3f0c4df43. Browser/keyboard remains pending.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_fallback_read.test.cjs",
+      "purpose": "EV-0293 five actual SQLite/HTML fixture cases; trusted target and epoch test doubles.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/workspace/reminder_workspace.cjs",
+      "purpose": "EV-0294 explicit v16 read-only epoch-bound loopback host; 1/1 actual HTTP journey. Existing v14 workspace unchanged; browser blocked.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_workspace_fixture.cjs",
+      "purpose": "EV-0294 synthetic sealed v16 activation and command fixture used by actual HTTP and browser harnesses.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_workspace_http.test.cjs",
+      "purpose": "EV-0294 actual HTTP 1/1 journey, pagination, request denial, no writes, restore fence.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_workspace_browser.py",
+      "purpose": "EV-0294 eight browser checks authored; navigation blocked before assertions by Chromium administrator policy; no pass.",
+      "status": "implemented"
+    },
+    {
+      "path": "src/portable/workspace/server.cjs",
+      "purpose": "EV-0296 actual integrated v16 reminder management HTTP journey and affected UI regression; exact tested blob 55a9fa66d55e730602a982aa3123bb06e53bbb7a. Browser/keyboard remains pending.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/workspace/assessment_ui.cjs",
+      "purpose": "EV-0296 actual integrated v16 reminder management HTTP journey and affected UI regression; exact tested blob 4a21a6e1ac27cdd1ae5a5709c4d95320dabd12cf. Browser/keyboard remains pending.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/workspace/reminder_management_ui.cjs",
+      "purpose": "EV-0296 actual integrated v16 reminder management HTTP journey and affected UI regression; exact tested blob c712dd6098cb5af3659f9784db67cf199f0dfd92. Browser/keyboard remains pending.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/integrated_workspace_http.test.cjs",
+      "purpose": "EV-0296 actual integrated v16 reminder management HTTP journey and affected UI regression; exact tested blob ec0b203d5d868dea95e13287c236fb6547f7176e. Browser/keyboard remains pending.",
+      "status": "tested"
+    }
+  ],
+  "verification": {
+    "lastRunAt": "2026-12-09",
+    "validatorCommand": "python docs/continuation/validate_state.py",
+    "status": "pending",
+    "checksPassed": 0,
+    "checksFailed": 0,
+    "evidenceSummary": "EV-0296 actual integrated v16 academic/calendar/reminder host and signed management forms, 1/1 new full HTTP journey plus 89/89 affected UI/HTTP regression checks (90 total across 10 suites). All four targets, explicit and relative timing, reconfiguration, acknowledgement, cancellation, revision/completion/withdrawal and stale epoch. EV-0294 443/443 + 1/1 retained at prior source; no cumulative sum. Browser/keyboard and native adapter finality remain unverified. P4 0/5, 0/3; overall 12/33, 4/11.",
+    "unexecutedChecks": [
+      "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
+      "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
+      "TG01-TG08 (37 full experiment groups incomplete)",
+      "AC-01-AC-12 and F-01-F-04 formal acceptance",
+      "Broader accessibility, supported-target runtime and rights verification"
+    ],
+    "approvedVerificationCommands": [
+      "python docs/continuation/validate_state.py",
+      "node tests/portable/academic_records.test.cjs",
+      "node tests/portable/sqlite_store.test.cjs",
+      "node tests/portable/module_records.test.cjs",
+      "node tests/portable/source_records.test.cjs",
+      "node tests/portable/revision_records.test.cjs",
+      "node tests/portable/academic_lifecycle.test.cjs",
+      "node tests/portable/work_lifecycle.test.cjs",
+      "python tests/portable/workspace_http.py",
+      "python tests/portable/workspace_browser.py",
+      "node tests/portable/academic_backup.test.cjs",
+      "node tests/portable/private_backup.test.cjs",
+      "node tests/portable/restore_staging.test.cjs",
+      "node tests/portable/academic_activation.test.cjs",
+      "node tests/portable/academic_migration_interruption.test.cjs",
+      "node tests/portable/academic_migration_custody.test.cjs",
+      "node tests/portable/assessment_records.test.cjs"
+    ],
+    "checkedCriteria": [
+      "P0-C01",
+      "P0-C02",
+      "P0-C03",
+      "P1-C01",
+      "P1-C02",
+      "P1-C03",
+      "P2-C01",
+      "P2-C02",
+      "P2-C03",
+      "P3-C01",
+      "P3-C02",
+      "P3-C03"
+    ],
+    "sourceRevision": {
+      "headSha": null,
+      "treeHash": null,
+      "sourceTreeSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "workingTreeClean": false
+    }
+  },
+  "knownLimitations": [
+    {
+      "id": "AQ-A2-DEBT",
+      "severity": "high",
+      "summary": "TG01-TG08 runtime and rights gates outstanding; A2 conditional only.",
+      "mitigation": "Retain applicable gate prerequisites; ADR-024 phased portable, ADR-026 closed bounded native P0, ADR-031/032 bounded synthetic P1/P2 Windows follow-ups and ADR-034 P3 Windows benchmark fulfilled. No irreversible native or release commitment without evidence and authority."
+    },
+    {
+      "id": "AQ-EOS-RUNTIME",
+      "severity": "medium",
+      "summary": "Native schema retained; project-local runtime evidence incomplete. Antigravity no longer required for ChatGPT connector delivery.",
+      "mitigation": "ADR-022 adopted: native governance required; external runtime optional for connector route unless applicable; preserve hooks/configuration, no local runtime/custody claim."
+    },
+    {
+      "id": "AQ-CUSTODY",
+      "severity": "medium",
+      "summary": "Owner showed local unpublished Claude alternative; user directed retirement. Connector cannot remove or verify local files/branch.",
+      "mitigation": "Exclude from active development; owner may move to local archive outside repo and retire branch safely. No merge, publication or destructive reset."
+    },
+    {
+      "id": "AQ-P0-TARGET-RESIDUALS",
+      "severity": "medium",
+      "summary": "Bounded elevated synthetic P0 passes; ordinary-user compatibility, general long-path support, actual specialist workloads, full cold/warm statistics, version-to-version installer upgrade and final rights remain unverified.",
+      "mitigation": "Preserve applicable TG01/05/07/08, AC/F and existing P9/P10 obligations; no production readiness/redistribution claim. Administrator-only owner workflow retained. Preserve P0 artifacts and v2 source; ADR-031 separate P1 synthetic target purpose fulfilled; no replay."
+    },
+    {
+      "id": "AQ-P1-M01-PORTABLE",
+      "severity": "medium",
+      "summary": "P1 5/5 bounded portable milestones verified; 3/3 original formal delivery checks accepted EV-0129/0150. Portable synthetic loopback and scoped source/revision/academic lifecycle, backup and migration custody limits retained. Windows fixed M1 elevated synthetic target, 36/36 native tests, actual restart/restore/review and guarded readback passed; no general native academic migration, native reminder delivery, broader accessibility, production use or ordinary-user proof. P0 native v2 unchanged.",
+      "mitigation": "Retain all broader applicable TG/AC/F and later P2/P4/P5/P9/P10 obligations; no automatic full-gate or production credit. Preserve EV-0131, EV-0146 and EV-0150 evidence; do not replay unchanged tests. ADR-031 purpose fulfilled; P2/P3 subsequently accepted EV-0223/0266; P4 portable under ADR-024."
+    },
+    {
+      "id": "AQ-P2-M01-CANDIDATE",
+      "severity": "high",
+      "summary": "EV-0177 M01 verified bounded portable; EV-0186 M02 and FX-07/P2-C01 now passed. Manual editor excludes evidence-linked/unsupported precision; session-bound confirmation and assessment-linked reminder integration remain limitations.",
+      "mitigation": "Preserve future assessment-linked reminder and evidence-linked integration requirements; no native/production acceptance waiver."
+    },
+    {
+      "id": "AQ-ADVF-LOCAL",
+      "severity": "high",
+      "summary": "EV-0167 actual owner-observed gated dispatch complete: 37/37 targeted local self-tests, 269/269 new checks, 92 retained, 361/361 at pinned candidate. Immediate operational purpose fulfilled; generalized new-revision runner/impact selection, hard cross-platform termination, escaped-session containment and host/self-test streaming caps not established.",
+      "mitigation": "Retain historical private evidence; no replay. Use lean bounded affected-scope checks on new revisions, fresh binding and review on changed source. No further diagnostic expansion as a prerequisite; no CI or raw transfer."
+    },
+    {
+      "id": "AQ-P2-M02-CANDIDATE",
+      "severity": "medium",
+      "summary": "EV-0186 M02 and FX-07/P2-C01 verified bounded portable, 369/369 exact pins. Owner-observed terminal result, raw local receipts not independently inspected; date/time input uses browser fill after keyboard focus.",
+      "mitigation": "Preserve evidence and opt-in profiles; broader keyboard input/accessibility, ordinary-user, production and later integration obligations remain. No replay."
+    },
+    {
+      "id": "AQ-P2-M03-CANDIDATE",
+      "severity": "medium",
+      "summary": "EV-0199 M03 verified bounded portable, 409/409 owner-observed. FX-08/P2-C02 subsequently accepted EV-0206; raw local receipts not independently inspected. Association moves, objective P7, broader accessibility/native/ordinary-user and later integration obligations retained.",
+      "mitigation": "Preserve pinned evidence; broader association, P7, accessibility, ordinary-user and integration obligations remain. No replay."
+    },
+    {
+      "id": "AQ-P2-TARGET-RESIDUALS",
+      "severity": "medium",
+      "summary": "EV-0223 bounded P2 acceptance: actual elevated synthetic Windows restart and owner manual keyboard confirmation; extra per-launch refresh marker absent in repeated runner stops; exact third log and post-third readback unverified, no COMPLETE receipt. Native fixed fixture/read-only date-only and unknown scope only; no general target, ordinary-user, accessibility or production proof.",
+      "mitigation": "Preserve all evidence and non-blocking refresh observation issue; no P2 replay. Address broader applicable TG/AC/F and integration requirements in later authorized work. ADR-032 consumed, no extension."
+    },
+    {
+      "id": "AQ-P3-TARGET-RESIDUALS",
+      "severity": "medium",
+      "summary": "EV-0266 bounded P3 accepted, 630/630 portable and six actual Windows pairs; measured private memory sampled lower bound, ambient concurrent session only, no full TG04, same-day cutoff unresolved conservatively, no general target/accessibility/ordinary-user proof.",
+      "mitigation": "Retain original TG04/AC/F and later integration obligations; no replay or authority extension. ADR-034 fulfilled."
+    },
+    {
+      "id": "AQ-P4-M01-CANDIDATE",
+      "severity": "medium",
+      "summary": "EV-0296 integrated v16 academic/calendar/reminder management actual HTTP journey passed and affected presentation regressions passed. Browser/keyboard, integrated restart through host, native adapter finality and applicable gate evidence remain.",
+      "mitigation": "Complete bounded restart/reopen, planner preview/accept through the same host, disabled reminder review where required by adopted scope, and browser/keyboard evidence using existing permitted environment. No policy bypass, native activation or new installation. Review fixed milestone proofs individually, not artificial credit."
+    }
+  ],
+  "blockers": [
+    {
+      "id": "AQ-TG",
+      "summary": "TG01-TG08 remain open; ADR-024 portable A6, bounded native P0 and P1/P2 synthetic Windows follow-ups, P3 Windows microbenchmark under ADR-034 fulfilled; applicable evidence retained. Full production-native acceptance/irreversible commitments blocked.",
+      "severity": "high",
+      "blockingTarget": "Applicable native, dependency, integration and acceptance commitments"
+    },
+    {
+      "id": "AQ-A7-HOLD",
+      "summary": "A7 integrated acceptance and release require separate authority; native commitments remain held",
+      "severity": "high",
+      "blockingTarget": "A7 and restricted platform work"
+    },
+    {
+      "id": "AQ-P4-BROWSER-POLICY",
+      "severity": "medium",
+      "summary": "Actual Chromium 144.0.7559.96 launched but refused loopback navigation with net::ERR_BLOCKED_BY_ADMINISTRATOR. Browser journey executed zero assertions; no bypass or installation permitted. HTTP journey passed.",
+      "blockingTarget": "Browser/keyboard evidence for portable reminder presentation in current agent environment"
+    }
+  ],
+  "interruptedOperation": null,
+  "branchOwnership": {
+    "activeBranch": "main",
+    "ownerAgent": "unassigned",
+    "leaseAcquiredAt": "",
+    "ownedPaths": [],
+    "concurrentModificationGuard": true
+  },
+  "checkpoints": {
+    "local": {
+      "initialized": false,
+      "branch": "main",
+      "headSha": null,
+      "treeHash": null,
+      "dirty": false,
+      "unpushedCommits": 0,
+      "remoteSyncState": "unknown",
+      "checkpointTag": null
+    },
+    "published": {
+      "remoteName": "origin",
+      "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
+      "visibility": "public",
+      "remoteHeadSha": "c82af30bdc3d971b717ff8563abb774305f770f5",
+      "publishedTag": null,
+      "remotePublished": true,
+      "synchronized": false,
+      "remoteSyncSource": "none",
+      "remoteSyncState": "unknown"
+    },
+    "globallyInstalled": false
+  },
+  "nextAuthorizedAction": "EV-0296 consolidated v16 host with signed task/assessment/session/custom reminder creation, explicit/relative revision, acknowledgement, cancellation and automatic suppression, 90/90 current targeted checks (1 new integrated HTTP journey, 89 regression). Next finish coherent user journey: actual same-host plan preview/accept/replan, restart/reopen, explicit review of disabled reminders if required by adopted scope, then browser/keyboard evidence in an existing permitted runtime, batching only indispensable owner-local checks. Assess existing fixed P4-M01/M02/M04/M05 proofs independently; no native FX-14, no new scope or snooze. EV-0294 443/443 +1/1 prior evidence retained, not cumulative. P4 0/5 and 0/3, total 12/33 and 4/11. Existing loopback browser policy blocker retained; no bypass. R0 ADR-024, installs, CI, private transfer, paid services, release, A7 held. Reuse available public reconstruction; no routine owner upload.",
+  "historicalContextRefs": [
+    {
+      "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
+      "role": "Exact historical manifest containing prior grants, custody, checkpoint, task, operation, risks and acceptance. Not live authority."
+    },
+    {
+      "path": "docs/continuation/MIGRATION_2026-12-09.md",
+      "role": "Migration mapping and authority preservation"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0110-p0-bounded-closure.md",
+      "role": "EV-0110 P0 bounded acceptance and P1 portable routing, no scope or denominator change"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0150-p1-bounded-closure.md",
+      "role": "EV-0150 P1 bounded closure, C03 accepted, P2 portable next"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0167-p2-regression-complete.md",
+      "role": "EV-0167 361/361 pinned regression reconciled; immediate diagnostic hold fulfilled; resume P2-M01"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0223-p2-bounded-closure.md",
+      "role": "EV-0223 original FX-09 and bounded P2 closure; P3 portable next"
+    },
+    {
+      "path": "docs/evidence/history/2026-12-12-EV-0223-continuation.json",
+      "role": "Exact pre-maintenance inventory; historical only"
+    },
+    {
+      "path": "docs/evidence/README.md",
+      "role": "Complete evidence chronology; retrieve applicable dated records on demand"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0239-p3-m01-m02-bounded-closure.md",
+      "role": "EV-0239 bounded portable M01/M02 and FX-10 closure; exact owner-observed runtime results"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0243-p3-m03-bounded-closure.md",
+      "role": "EV-0243 bounded M03/FX-11 closure and owner-observed paired runtime benchmarks"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0252-p3-m04-bounded-closure.md",
+      "role": "EV-0252 m251 580/580 owner-observed, M04 and FX-12 bounded acceptance"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0263-p3-preference-integrated-pass.md",
+      "role": "EV-0263 b261 95/95 + m261 535/535, C06.1 verified, target evidence remaining"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0266-p3-bounded-closure.md",
+      "role": "EV-0266 P3 bounded closure, actual Windows six paired benchmark pass, ADR-034 fulfilled, P4 portable next"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0267-p4-reminder-outbox-foundation.md",
+      "role": "EV-0267 P4-M01 isolated actual SQLite reminder outbox foundation 13/13"
+    },
+    {
+      "path": "docs/evidence/history/2026-12-12-EV-0267-continuation.json",
+      "role": "Exact EV-0267 pre-maintenance state and full historical inventory; archive blob 834ffa4bcc130ace5c0106a5d8fda4bac284b6de; not live authority."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0268-documentation-health-maintenance.md",
+      "role": "EV-0268 documentation health audit and synchronization; no product/authority change."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0269-p4-v15-storage-profile.md",
+      "role": "EV-0269 v15 storage/sealed recovery candidate, 14 isolated lineage checks, 11 full-store tests authored"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0270-p4-reminder-target-union.md",
+      "role": "EV-0270 target-union storage candidate, actual SQLite 9/9 and reproduced session FK lifecycle conflict"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0271-p4-reminder-trigger-resolver.md",
+      "role": "EV-0271 20/20 actual isolated Node typed trigger resolver; trusted projection and command integration pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0272-p4-reminder-command-port.md",
+      "role": "EV-0272 14/14 actual isolated SQLite internal projection and reminder command candidate; lifecycle/dispatcher held"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0273-p4-reminder-lifecycle-port.md",
+      "role": "EV-0273 16/16 actual isolated SQLite non-session lifecycle candidate; application hooks and dispatcher pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0274-p4-task-reminder-integration.md",
+      "role": "EV-0274 11/11 actual isolated task/SQLite lifecycle hook; v15 composition source-only, assessment/module hooks and dispatcher pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0275-p4-assessment-reminder-integration.md",
+      "role": "EV-0275 12/12 actual assessment/review lifecycle isolated SQLite; v15 composition source-only, module/dispatcher pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0276-p4-module-reminder-archive.md",
+      "role": "EV-0276 module archive candidate 8/8 bounded fixture; dependency pin mismatch and composition limits retained"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0277-p4-reminder-dispatcher.md",
+      "role": "EV-0277 actual dispatcher candidate 10/10 bounded fixture; module dependency pin resolved and 8/8 rerun; full-store pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0278-p4-full-store-verification-readiness.md",
+      "role": "EV-0278 exact whole contract and 91/91 affected fixture rerun; new full-store suite authored, source acquisition blocker and recovery"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0279-p4-actual-full-store-verification.md",
+      "role": "EV-0279 exact uploaded public tree; 27/27 actual full-store after legacy guard correction, 113 reminder fixture and 93 legacy checks; non-session slice verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0280-p4-reminder-reconciliation.md",
+      "role": "EV-0280 portable fixed-store reconciliation port, 11/11 actual isolated SQLite with synthetic adapter; persisted issuance/attempt receipts, unknown cancellation fence, safe retry and stale response compensation. No full-store/controller/session/epoch/native proof."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0281-p4-reminder-worker-integration.md",
+      "role": "EV-0281 recovered unpublished worker, 15/15 isolated actual SQLite (11 rerun +4 new); explicit v15 store wiring source candidate; five actual full-store cases authored, preflight MODULE_NOT_FOUND before assertions; exact published source archive required."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0282-p4-full-store-worker-pass.md",
+      "role": "EV-0282 exact 724-file public tree recovered; actual v15 worker full-store 5/5, existing full-store 27/27, reminder components 128/128, legacy regressions 93/93. 253/253 across 20 suites. Fixed-store reconciliation verified; session lifecycle, active restore epoch and actual adapter finality remain open."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0283-p4-session-retirement.md",
+      "role": "EV-0283 additive isolated v16 session retirement: 7/7 actual store tests, 177/177 affected regression checks; referenced replaced sessions preserved, enabled reminders atomically suppressed, active calendar excludes retired rows. Session command admission, manual/event/linked-target lifecycle, reviewed impact, sealed v16 custody and restore epoch remain open."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0284-p4-session-direct-lifecycle.md",
+      "role": "EV-0284 trusted v16 session projection and direct manual/event lifecycle: 12/12 actual store (7 retained rerun, 5 new), 151/151 affected regressions. Public SESSION command, linked-target lifecycle, reviewed impact, sealed v16 custody and active restore epoch remain open."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0285-p4-linked-session-reminders.md",
+      "role": "EV-0285 linked task, assessment and module session reminder lifecycle and reviewed impact: 8/8 actual v16 store, 191/191 affected regressions. Public SESSION command, sealed v16 custody and active restore epoch remain open."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0286-p4-session-command-candidate.md",
+      "role": "EV-0286 internal SESSION opt-in port, 9/9 actual isolated SQLite + 14/14 existing non-session command regression (23/23 total current scope). Projection/event/transaction and CommandError doubles; full-store source acquisition blocked; no public admission. EV-0285 actual 199/199 historical retained, not summed. P4 0/5, 0/3; overall 12/33, 4/11 closed."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0287-p4-session-reminder-seam.md",
+      "role": "EV-0287 actual component seam, disk-backed SQLite, real projection/dispatcher/retirement/lifecycle/event/invalidation; 10/10 new +23/23 retained command tests, 33/33 combined. Synthetic academic readers and transaction/receipt wrapper; full application source blocked, no production admission or source change. P4 0/5, 0/3; overall 12/33, 4/11 closed."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0288-p4-v16-session-admission.md",
+      "role": "EV-0288 exact 736-file public tree recovered; actual explicit v16 SESSION command admission, 26/26 session-store cases (6 new) and 224/224 other affected checks, 250/250 across 21 suites. v15 and v14 denial retained; no migration or controller/native activation. Sealed v16 custody and active restore epoch pending. P4 0/5, 0/3; overall 12/33, 4/11 closed."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0289-p4-sealed-v16-custody.md",
+      "role": "EV-0289 actual sealed v15-to-v16 upgrade, backup and restore staging; 10/10 new custody and lineage checks plus 409/409 affected regressions, 419/419 across 34 suites. Preserve v1-v15 prefix and every existing row; reject inadmissible v15 SESSION history. Active epoch/finality and fallback pending. P4 0/5, 0/3; overall 12/33, 4/11 closed."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0290-p4-bounded-v16-epoch-controller.md",
+      "role": "EV-0290 bounded v16 active epoch controller and FX-13 lost cancel scenario, 5/5 new actual controller cases plus 419/419 regressions, 424/424 across 35 suites. All four target types suppressed at activation; unresolved external effects and older overlapping generation gaps fail closed. Synthetic adapter finality only; full restore/fallback open. P4 0/5, 0/3; overall 12/33, 4/11 closed."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0291-p4-older-snapshot-epoch-fence.md",
+      "role": "EV-0291 older overlapping v16 restore verified, 7/7 actual controller cases (one replaced denial, two additional) and 419/419 other affected checks, 426/426 across 35 suites. Trusted private-copy generation jumps preserve exact schema and historical rows; interruption rollback and generation exhaustion verified. Unsettled effects still refused; actual adapter finality and FX-15 fallback open. P4 0/5, 0/3; overall 12/33, 4/11 closed."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0292-p4-fallback-projection.md",
+      "role": "EV-0292 isolated read-only FX-15 projection 8/8 actual SQLite tests with trusted target doubles, exact source/test blobs; no full-store, controller or workspace presentation verification. EV-0291 426/426 prior affected checks retained at their revision, not rerun. P4 0/5 and 0/3; overall 12/33, 4/11."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0293-p4-fallback-read-and-presentation.md",
+      "role": "EV-0293 FX-15 scoped labels/time-zone read and HTML adapter: 13/13 actual isolated SQLite checks (5 new, 8 regression) at exact blobs. Trusted v16 transaction/epoch wiring authored; four new actual-store cases unexecuted, no HTTP/browser or native proof. EV-0291 426/426 prior checks retained at prior revision, affected rerun required. P4 0/5 and 0/3; overall 12/33, 4/11."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0294-p4-actual-fallback-and-http.md",
+      "role": "EV-0294 exact 749-file parent archive recovered; 443/443 affected checks across 37 suites, including all four pending actual v16 FX-15 cases; one additional actual v16 HTTP journey 1/1. Read-only loopback page added; browser blocked by administrator before 8 assertions (0 executed). Native/finality, integrated management and browser evidence remain. P4 0/5 and 0/3; overall 12/33, 4/11."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0295-product-consolidation-review.md",
+      "role": "EV-0295 actual product surface inventory and offline walkthrough, no new product or acceptance credit; prioritize coherent P4 portable user journey."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0296-integrated-v16-reminder-workspace.md",
+      "role": "EV-0296 actual integrated v16 academic/calendar/reminder host and signed management forms, 1/1 new full HTTP journey plus 89/89 affected UI/HTTP regression checks (90 total across 10 suites). All four targets, explicit and relative timing, reconfiguration, acknowledgement, cancellation, revision/completion/withdrawal and stale epoch. EV-0294 443/443 + 1/1 retained at prior source; no cumulative sum. Browser/keyboard and native adapter finality remain unverified. P4 0/5, 0/3; overall 12/33, 4/11."
+    }
+  ],
+  "existingGovernance": {
+    "overlayMode": true,
+    "preservedFiles": [
+      "AGENTS.md",
+      "START_HERE.md",
+      "GEMINI.md",
+      "docs/continuation/PROTOCOL.md",
+      "docs/MASTER_SPECIFICATION.md",
+      "docs/ACCEPTANCE_CRITERIA.md",
+      "docs/DEVELOPMENT_ROADMAP.md",
+      "docs/PROJECT_STATUS_CURRENT.md",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md"
+    ],
+    "ciPipelines": [],
+    "branchProtectionsDetected": false,
+    "migratedFromSchemaVersion": "academiq-pilotodin-continuation:2"
+  },
+  "environmentSnapshot": {
+    "capturedAt": "2026-12-11",
+    "os": "Owner-reported EV-0133 Windows 10.0.26300 x64; WSL Ubuntu-24.04 portable companion per EV-0124/0131; current local state not independently inspected",
+    "shell": "Administrator PowerShell mandatory for owner-local host actions; non-root WSL tests; one-time APT root grant consumed. Connector route for current audit.",
+    "tools": {
+      "Engineering-OS": "0.6.3 reported installed; AcademIQ activation pending",
+      "Windows target": "EV-0133 owner-reported Rust/Cargo 1.99.1, x64 MSVC 14.51.36231, SDK 10.0.26100.0, WebView2 machine registration 158.0.4370.61, Python 3.12.3; 252 cached archives verified per owner; bounded native build/tests and actual launch/restart passed EV-0146/0150. Current local environment unverified. EV-0217 owner-observed P2 offline build and 13/13, Python SQLite 3.45.1; EV-0223 bounded restart accepted. Current local state unknown. EV-0266 owner-observed win32 x64 Node v24.22.0 exact upstream executable checksum, Python 3.12.3, six synthetic pairs. Not current runtime inventory or new execution grant.",
+      "Portable companion": "EV-0124/0131 Node 22.16.0, SQLite 3.49.1, Python 3.12.3, Playwright 1.57.0, Chromium 143.0.7499.4; setup grants consumed"
+    },
+    "ecosystemCounts": {}
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "canonicalSha256": "8afe594ecdc683f1480059d0aef7ff246a73489e5f2db671c6f6986fb302b52e"
+  }
+}
