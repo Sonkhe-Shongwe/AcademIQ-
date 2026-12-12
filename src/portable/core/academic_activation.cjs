@@ -174,6 +174,7 @@ function openControllerInternal({root:base,generations:gens,workspaceId:w,bounda
   execute(epoch,raw){return run(epoch,()=>createDispatcher({boundary,store,digest:hash,handlers:assessment===16?p4ReminderHandlers():handlers(!!assessment,[10,11,12,13,14].includes(assessment),[11,12,13,14].includes(assessment),[12,13,14].includes(assessment),[13,14].includes(assessment),assessment===14)}).execute(raw,ctx));},
   ...(assessment===16?{
    reminderScope(epoch,raw){return run(epoch,()=>createReminderScopeReader({boundary,store,handlers:p4ReminderHandlers()}).read(raw,ctx));},
+   reminderFallback(epoch,now,offset=0,limit=50){return run(epoch,()=>store.transaction(w,tx=>tx.academic.reminderFallback(now,offset,limit)));},
    // All worker calls carry the active epoch, including late responses/recovery.
    reminderList(epoch,after='',limit=100){return run(epoch,()=>store.reminderWorker(w).list(after,limit));},
    reminderIssue(epoch,id,now){return run(epoch,()=>{

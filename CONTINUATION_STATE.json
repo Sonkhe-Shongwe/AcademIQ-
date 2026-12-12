@@ -79,7 +79,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. EV-0292 isolated read-only FX-15 projection 8/8 actual SQLite tests with trusted target doubles, exact source/test blobs; no full-store, controller or workspace presentation verification. EV-0291 426/426 prior affected checks retained at their revision, not rerun. P4 0/5 and 0/3; overall 12/33, 4/11. TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. EV-0293 FX-15 scoped labels/time-zone read and HTML adapter: 13/13 actual isolated SQLite checks (5 new, 8 regression) at exact blobs. Trusted v16 transaction/epoch wiring authored; four new actual-store cases unexecuted, no HTTP/browser or native proof. EV-0291 426/426 prior checks retained at prior revision, affected rerun required. P4 0/5 and 0/3; overall 12/33, 4/11. TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -532,8 +532,8 @@
     },
     {
       "path": "src/portable/core/academic_records.cjs",
-      "purpose": "EV-0288 explicit v16 trusted SESSION command projection wired; actual full-store verification and legacy denial; no controller or native activation.",
-      "status": "tested"
+      "purpose": "EV-0293 v16-only fallback read composition using trusted reminderCommands.project; source candidate, affected runtime pending. EV-0288 evidence retained at its revision.",
+      "status": "implemented"
     },
     {
       "path": "tests/portable/assessment_reminder_integration.test.cjs",
@@ -597,8 +597,8 @@
     },
     {
       "path": "tests/portable/session_retirement_store.test.cjs",
-      "purpose": "EV-0288 17/17 actual store checks, including new command receipts, replan, manual move, rollback and v15 denial.",
-      "status": "tested"
+      "purpose": "EV-0293 one new actual FX-15 retirement/v15 denial case unexecuted; prior seventeen retained at prior revision.",
+      "status": "implemented"
     },
     {
       "path": "src/portable/core/session_reminder_projection.cjs",
@@ -607,8 +607,8 @@
     },
     {
       "path": "tests/portable/session_linked_reminder_store.test.cjs",
-      "purpose": "EV-0288 9/9 actual v16 linked store checks, including command-created rule reassignment and lifecycle.",
-      "status": "tested"
+      "purpose": "EV-0293 one new actual FX-15 withdrawal case unexecuted; prior nine cases retained at prior revision.",
+      "status": "implemented"
     },
     {
       "path": "tests/portable/session_reminder_command.test.cjs",
@@ -627,13 +627,13 @@
     },
     {
       "path": "src/portable/core/academic_activation.cjs",
-      "purpose": "EV-0291 trusted v16 controller, private-copy older-snapshot high-water jump with exact trigger reinstatement, epoch-scoped worker, exclusive lease and unsettled-effect refusal; no native admission.",
-      "status": "tested"
+      "purpose": "EV-0293 epoch-checked read facade source candidate, affected runtime pending. EV-0291 epoch-fence evidence retained at its revision.",
+      "status": "implemented"
     },
     {
       "path": "tests/portable/session_reminder_activation.test.cjs",
-      "purpose": "EV-0291 seven actual controller cases, all four targets, retained FX-13 synthetic receipts, older overlap across disjoint epoch, schema rollback on process exit, exhaustion and ordinary guard.",
-      "status": "tested"
+      "purpose": "EV-0293 two new actual FX-15 controller cases; unexecuted; prior seven cases EV-0291 retained at its revision.",
+      "status": "implemented"
     },
     {
       "path": "src/portable/core/reminder_fallback.cjs",
@@ -644,6 +644,21 @@
       "path": "tests/portable/reminder_fallback.test.cjs",
       "purpose": "EV-0292 eight actual SQLite query fixture cases with trusted target projection doubles; full v16 integration pending.",
       "status": "tested"
+    },
+    {
+      "path": "src/portable/core/reminder_fallback_read.cjs",
+      "purpose": "EV-0293 scoped labels and workspace time-zone wrapper, exact 5/5 component cases with target/epoch doubles.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/workspace/reminder_fallback_ui.cjs",
+      "purpose": "EV-0293 bounded read-only HTML page adapter; exact component-tested, no HTTP/browser admission.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_fallback_read.test.cjs",
+      "purpose": "EV-0293 five actual SQLite/HTML fixture cases; trusted target and epoch test doubles.",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -652,7 +667,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0292 isolated read-only FX-15 projection 8/8 actual SQLite tests with trusted target doubles, exact source/test blobs; no full-store, controller or workspace presentation verification. EV-0291 426/426 prior affected checks retained at their revision, not rerun. P4 0/5 and 0/3; overall 12/33, 4/11.",
+    "evidenceSummary": "EV-0293 FX-15 scoped labels/time-zone read and HTML adapter: 13/13 actual isolated SQLite checks (5 new, 8 regression) at exact blobs. Trusted v16 transaction/epoch wiring authored; four new actual-store cases unexecuted, no HTTP/browser or native proof. EV-0291 426/426 prior checks retained at prior revision, affected rerun required. P4 0/5 and 0/3; overall 12/33, 4/11.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -770,8 +785,8 @@
     {
       "id": "AQ-P4-M01-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0291 actual older v16 snapshot fence and FX-13 synthetic receipts retained. EV-0292 isolated FX-15 fallback projection 8/8; actual adapter finality, full store, controller and workspace presentation unverified.",
-      "mitigation": "Wire projection through trusted v16 transaction and epoch controller, then bounded workspace presentation with fresh page reads, actual lifecycle/acknowledgement/restore and affected regression evidence. Preserve unsettled-effect refusal, TG prerequisites and native FX-14 hold."
+      "summary": "EV-0291 older v16 fence/FX-13 prior evidence retained; EV-0293 13/13 component checks and source-only trusted v16 composition. Actual v16 regression, HTTP/browser presentation and real adapter finality unverified.",
+      "mitigation": "Recover exact public source archive and verify actual v16 lifecycle/epoch cases plus affected regressions; then integrate bounded user-facing route and browser/keyboard verification. Preserve unsettled-effect refusal, TG prerequisites, no snooze and native FX-14 hold."
     }
   ],
   "blockers": [
@@ -786,6 +801,12 @@
       "summary": "A7 integrated acceptance and release require separate authority; native commitments remain held",
       "severity": "high",
       "blockingTarget": "A7 and restricted platform work"
+    },
+    {
+      "id": "AQ-P4-SOURCE-ACQUISITION",
+      "severity": "medium",
+      "summary": "Agent Git DNS resolution failed and exact public codeload archive could not be obtained through available download/browser route. Full v16 dependency tree is not locally available; no owner-local private data requested.",
+      "blockingTarget": "Actual EV-0293 integration cases and affected runtime regression in agent environment"
     }
   ],
   "interruptedOperation": null,
@@ -811,7 +832,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "b342178dd70bfcec355594918df95a7edddd230e",
+      "remoteHeadSha": "07bb9a3cf9e76752f608e60d5453e53b0411ae05",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -820,7 +841,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0292 isolated FX-15 fallback projection verified 8/8, exact source/test blobs. Next compose reminderFallbackPort using trusted reminderCommands.project in actual v16 academic transaction only, expose an epoch-checked read facade and bounded workspace presentation. Recover exact source tree for actual FX-15 tests: due/revision, completion/withdrawal/retirement, acknowledgement, unknown/unsupported, restore and stale epoch, no obsolete duplicates; rerun affected suites. Fresh paging after changes; no native adapter activation or snooze. Then applicable P4 closure evidence. EV-0291 426/426 prior checks retained, not rerun. P4 0/5, 0/3; overall 12/33, 4/11. R0 ADR-024; native FX-14, installs, CI, private transfer, paid services, release and A7 held. No owner-local action pending; exact source acquisition may require public archive if connector reconstruction insufficient.",
+  "nextAuthorizedAction": "EV-0293 scoped read/HTML component 13/13 (5 new+8 regression), exact source/test blobs; v16 transaction and epoch facade wired in source, four new actual cases unexecuted. Recover exact public checkpoint ZIP (owner may upload the GitHub-generated source ZIP only, not local/private workspace) and verify reconstructed tree; run actual session_reminder_activation, session_linked_reminder_store, session_retirement_store and affected regressions with bounded receipts. Do not infer passes; correct actual failures within ADR-024. Then bounded workspace HTTP/browser presentation and applicable closure evidence. EV-0291 426/426 retained at prior revision, not rerun. P4 0/5, 0/3; overall 12/33, 4/11. R0; native FX-14, installs, CI, private transfer, paid services, release, A7 held. Source acquisition is the immediate runtime blocker.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -981,6 +1002,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0292-p4-fallback-projection.md",
       "role": "EV-0292 isolated read-only FX-15 projection 8/8 actual SQLite tests with trusted target doubles, exact source/test blobs; no full-store, controller or workspace presentation verification. EV-0291 426/426 prior affected checks retained at their revision, not rerun. P4 0/5 and 0/3; overall 12/33, 4/11."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0293-p4-fallback-read-and-presentation.md",
+      "role": "EV-0293 FX-15 scoped labels/time-zone read and HTML adapter: 13/13 actual isolated SQLite checks (5 new, 8 regression) at exact blobs. Trusted v16 transaction/epoch wiring authored; four new actual-store cases unexecuted, no HTTP/browser or native proof. EV-0291 426/426 prior checks retained at prior revision, affected rerun required. P4 0/5 and 0/3; overall 12/33, 4/11."
     }
   ],
   "existingGovernance": {
@@ -1013,6 +1038,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "f85427b6a43d18e6771c940ea728f5cdd17a076ff4d1a13f9265e792c2148f74"
+    "canonicalSha256": "989955dfb8116bb8d17279c66d13c049d594e5a00c6c9a04592515a12aedabf8"
   }
 }

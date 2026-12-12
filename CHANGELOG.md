@@ -727,3 +727,7 @@ Trusted private-copy high-water jump for overlapping older v16 restore; exact or
 ## 2026-12-12 | EV-0292 P4 fallback projection
 
 Read-only latest-generation fallback, eight isolated SQLite checks with target doubles. Explicit timing, acknowledgement, native status and unresolved prior effects. Full v16, epoch and workspace integration pending; prior 426/426 retained at their revision, no formal credit.
+
+## 2026-12-12 | EV-0293 P4 fallback read and presentation
+
+Scoped labels, local time-zone and bounded HTML presentation; 13/13 component tests. V16 transaction/epoch wiring and four actual cases authored, runtime pending public source archive recovery. No HTTP/browser/native or formal credit.

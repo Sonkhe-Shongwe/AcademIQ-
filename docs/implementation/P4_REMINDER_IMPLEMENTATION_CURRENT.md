@@ -1,6 +1,6 @@
 # P4 | Current implementation and residuals
 
-Current: EV-0292 standalone FX-15 read-only projection 8/8 isolated SQLite checks. EV-0291 older overlapping v16 snapshot activation 426/426 prior affected checks retained; EV-0290 FX-13 synthetic receipts retained. Actual fallback integration and adapter finality open. Earlier dated evidence below is historical.
+Current: EV-0293 scoped FX-15 read and HTML presentation 13/13 isolated SQLite checks; v16 transaction/epoch source wiring and four actual cases authored, unexecuted. EV-0291 426/426 prior affected checks retained; EV-0290 FX-13 synthetic receipts retained. Actual fallback, HTTP/browser and adapter finality open. Earlier dated evidence below is historical.
 
 | Area | Existing evidence / decision | Remaining |
 | --- | --- | --- |
@@ -10,10 +10,10 @@ Current: EV-0292 standalone FX-15 read-only projection 8/8 isolated SQLite check
 | Public commands | ConfigureReminder legacy restricted; EV-0277 explicit v15 candidate registry adds adopted CancelReminder/AcknowledgeReminder | EV-0272 internal port 14/14; EV-0277 explicit dispatcher/scope reader 10/10 bounded fixture, EV-0278 exact full contract fixture pass; EV-0279 actual full-store command/receipt integration passed; EV-0288 actual explicit v16 SESSION commands verified; production caller pending; snooze held |
 | Reconciliation | Original FX-13 lost cancel receipt, no blind replacement | EV-0290 actual FX-13 synthetic-receipt scenario, same-root lease/restart; EV-0291 older overlapping restore verified; actual adapter finality pending |
 | Native Windows | TG02 six experiment groups and FX-14 | Exact API/identity/rights selection and separate target authority; closed-app/offline/denied/sleep/resume/quiet hours, actual observed delivery, no power-off guarantee |
-| In-app fallback | EV-0292 isolated FX-15 projection, 8/8 | Actual v16 transaction/epoch wiring, workspace presentation, lifecycle and restore evidence; no obsolete duplicates, unsupported/unknown honest |
+| In-app fallback | EV-0293 scoped read and HTML adapter, 13/13; trusted v16 wiring in source | Recover exact public source; actual lifecycle/epoch and affected regressions, HTTP/browser, no obsolete duplicates and honest native status |
 | Integration | P4-M05 | Real UI, keyboard journeys, restart, affected regression and applicable gate evidence |
 
-Order: integrate EV-0292 read-only projection through trusted v16 transaction, epoch controller and bounded workspace presentation; verify actual upcoming/overdue, all target kinds, observation-only acknowledgement, lifecycle and restore, unsupported/unknown status, no obsolete duplicates. Preserve unsettled-effect refusal and trusted worker/epoch boundary. Then applicable closure evidence. Native FX-14 only with applicable explicit grant. No native activation, installation, CI, private transfer, release or A7. R0.
+Order: recover exact public source ZIP; verify EV-0293 actual v16 transaction/epoch source wiring, four new actual cases and affected regressions. Then bounded workspace HTTP/browser presentation; verify actual upcoming/overdue, all target kinds, observation-only acknowledgement, lifecycle and restore, unsupported/unknown status, no obsolete duplicates. Preserve unsettled-effect refusal and trusted worker/epoch boundary. Then applicable closure evidence. Native FX-14 only with applicable explicit grant. No native activation, installation, CI, private transfer, release or A7. R0.
 
 EV-0269 restore audit: previous active reconcile can intentionally jump generation above old-store high-water. Historical gaps are valid; current v15 trigger remains strict for ordinary inserts. Do not admit active restore or weaken the trigger without an explicit trusted epoch-fence path and recovery tests. Session FK/deletion and generated-plan replacement must be resolved before admitting session reminder rules. No new operation or native grant.
 
@@ -62,3 +62,5 @@ EV-0290: bounded v16 epoch controller, 5/5 new cases and 419/419 regressions, 42
 EV-0291: older-snapshot epoch fence verified, 7/7 actual controller and 419/419 regressions. Private-copy transactional trigger exception restores exact schema; interruption rollback, generation exhaustion and ordinary strict insertion proven. Unsettled effects remain refused. [Receipt](../evidence/2026-12-12-EV-0291-p4-older-snapshot-epoch-fence.md). No formal credit.
 
 EV-0292: isolated read-only fallback projection 8/8 actual SQLite with trusted target doubles, exact source/test hashes. No integration, native delivery or formal credit. Direct Git DNS blocked; actual v16 and UI verification pending. [Receipt](../evidence/2026-12-12-EV-0292-p4-fallback-projection.md).
+
+EV-0293: scoped read and HTML adapter 13/13 actual SQLite/HTML component checks with trusted target/epoch doubles; v16 transaction/epoch source wiring plus four actual cases unexecuted. Direct Git DNS and archive retrieval blocked; exact public ZIP required for full runtime. No HTTP/native or formal credit. [Receipt](../evidence/2026-12-12-EV-0293-p4-fallback-read-and-presentation.md).
