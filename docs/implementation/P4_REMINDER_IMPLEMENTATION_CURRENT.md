@@ -1,6 +1,6 @@
 # P4 | Current implementation and residuals
 
-Current: EV-0294 actual FX-15 v16 integration, 443/443 affected checks plus 1/1 read-only HTTP journey. Exact archive recovered; browser policy blocked navigation before assertions. Integrated management, browser/keyboard and adapter finality open. Earlier dated evidence below is historical.
+Current: EV-0296 integrated v16 academic/calendar/reminder management, 90/90 targeted UI/HTTP checks; same-host planner/restart, browser/keyboard and native adapter finality remain. EV-0294 prior evidence retained.
 
 | Area | Existing evidence / decision | Remaining |
 | --- | --- | --- |
@@ -66,3 +66,5 @@ EV-0292: isolated read-only fallback projection 8/8 actual SQLite with trusted t
 EV-0293: scoped read and HTML adapter 13/13 actual SQLite/HTML component checks with trusted target/epoch doubles; v16 transaction/epoch source wiring plus four actual cases unexecuted. Direct Git DNS and archive retrieval blocked; exact public ZIP required for full runtime. No HTTP/native or formal credit. [Receipt](../evidence/2026-12-12-EV-0293-p4-fallback-read-and-presentation.md).
 
 EV-0294: exact 749-file parent archive recovered, 443/443 affected tests, including four actual FX-15 lifecycle/epoch cases; 1/1 actual read-only HTTP journey. Browser policy stopped navigation before assertions. No native or formal credit; integrated management/browser outstanding. [Receipt](../evidence/2026-12-12-EV-0294-p4-actual-fallback-and-http.md).
+
+EV-0296: [integrated management](../evidence/2026-12-12-EV-0296-integrated-v16-reminder-workspace.md) all four target kinds through signed forms, current reminder management, lifecycle and stale epoch HTTP journey. Legacy profiles unchanged. Next same-host planner/restart and applicable browser/keyboard evidence; no formal credit.

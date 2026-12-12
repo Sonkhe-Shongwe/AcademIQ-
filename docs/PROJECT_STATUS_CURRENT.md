@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-12: EV-0294 actual v16 FX-15, 443/443 affected checks and 1/1 HTTP journey; browser blocked before assertions.
+Updated 2026-12-12: EV-0296 integrated v16 academic/calendar/reminder host, 90/90 targeted checks; browser/keyboard and native evidence remain.
 
 ## Product development dashboard (primary)
 
@@ -12,7 +12,7 @@ P0/P1/P2/P3 accepted at bounded scope. P4-M01/M02/M04 portable reminder reconcil
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P2 | Tasks, assessments and overview | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P3 | Calendar and replanning | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic benchmark EV-0266 |
-| P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Active M01/M02/M04; EV-0294 443/443 + 1/1 HTTP; browser/management/finality pending, native held |
+| P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Active M01/M02/M04; EV-0296 actual integrated management 90/90 targeted; restart/browser/finality pending, native held |
 | P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P6 | Academic updates and revisions | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P7 | Curriculum coverage | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
@@ -104,7 +104,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: P4-M01/M02/M04 [durable intent and reconciliation](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md), EV-0295 consolidation review: one explicit v16 portable workspace with existing academic/calendar views and real reminder management journey; tangible demonstration and affected verification. EV-0294 443/443 + 1/1 HTTP retained; browser/keyboard remains pending. TG02/TG05 retained; native delivery held. Agent browser policy blocks navigation; no bypass or new installs.
+Next: P4-M01/M02/M04 [durable intent and reconciliation](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md), EV-0296 integrated v16 workspace and all four reminder targets, 90/90 targeted checks; next same-host planning and restart, browser/keyboard in permitted runtime, applicable closure. EV-0294 prior evidence retained. TG02/TG05 retained; native delivery held. Agent browser policy blocks navigation; no bypass or new installs.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

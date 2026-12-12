@@ -739,3 +739,7 @@ Recovered exact public source, actual v16 lifecycle/epoch tests and 443/443 affe
 ## 2026-12-12 | EV-0295 product consolidation review
 
 Actual surface inventory and nine synthetic HTTP captures delivered as offline walkthrough. Prioritize one coherent v16 portable user journey under current P4 authority; no source or earned progress change.
+
+## 2026-12-12 | EV-0296 integrated v16 reminder workspace
+
+Common academic/calendar/reminder host, signed management of all four targets, timing edits, acknowledgement and cancellation; 90/90 targeted checks. Browser, same-host planner/restart and native evidence pending; no formal credit.

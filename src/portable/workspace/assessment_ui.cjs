@@ -60,6 +60,7 @@ function renderAssessments(a,q,ui,m,active){
  const c={moduleId:m.id,assessmentId:x.id},state=x.status.state,editable=active&&!x.archived&&state!=='WITHDRAWN';
  const target=a.personalTarget?a.personalTarget(x.id):null,value=target?JSON.parse(target.value_json):null;
  body+=section('Assessment: '+x.revision.title,description(x.revision)+'<p>Submission status: <strong>'+esc(state)+'</strong></p><p>Personal target: '+(a.personalTarget?esc(value?dateLabel(value):'Unknown'):'Not available in this milestone.')+'</p>');
+ if(ui.reminderForm&&editable&&state==='PENDING')body+=section('Reminders',ui.reminderForm({kind:'ASSESSMENT',assessmentId:x.id})+'<p><a href="/?reminders=1">Manage current reminders</a></p>');
  if(a.personalTarget&&editable)body+=section('Personal planning target',form('SetPersonalTarget',c,targetFields(value),'Save personal target'));
  if(editable){
   let actions='';

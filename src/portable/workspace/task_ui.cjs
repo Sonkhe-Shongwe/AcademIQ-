@@ -60,7 +60,7 @@ function renderTasks(a,q,ui,m,active=true){
   const links=mid!==null?select('taskAssessment','Linked assessment (optional)',[{id:'',label:'None'},...choices],'')+(rr.length===100?'<small>First 100 assessment records only.</small>':''):'';
   body+=section('Create task',form('CreateTask',{moduleId:mid},fields()+time(null)+links,'Create task'));
  }
- if(mid!==null)body+=section('Active work and desired reminders',active?page('open',(x,n)=>a.activeTasks(mid,x,n),taskLink)+page('pending',(x,n)=>a.pendingReminders(mid,x,n),r=>'Desired reminder · '+esc(new Date(r.trigger_utc_ms).toISOString()),b,false,'occurrence_id')+'<small>No native delivery.</small>':'<p>Active work and reminders suppressed.</p>');
+ if(mid!==null)body+=section('Active work and desired reminders',active?page('open',(x,n)=>a.activeTasks(mid,x,n),taskLink)+(ui.reminderForm?'<p><a href="/?reminders=1">Manage current reminders</a></p>':page('pending',(x,n)=>a.pendingReminders(mid,x,n),r=>'Desired reminder · '+esc(new Date(r.trigger_utc_ms).toISOString()),b,false,'occurrence_id'))+'<small>No native delivery.</small>':'<p>Active work and reminders suppressed.</p>');
  if(!q.has('task'))return body;
  const t=a.task(q.get('task'));if(!t||t.module_id!==mid)throw Error('NOT_FOUND');
  const c={moduleId:mid,taskId:t.id},where=url(mid,t.id),value=JSON.parse(t.target_json);
@@ -82,6 +82,7 @@ function renderTasks(a,q,ui,m,active=true){
  if(active&&ancestry&&t.state!=='ARCHIVED'){let ok=true;try{a.taskImpact('ArchiveTask',t.id);}catch(e){if(!['CONFLICT','RESOURCE_LIMIT'].includes(e.code))throw e;ok=false;}body+=section('Archive',ok?form('ReviewTaskArchive',c,'','Review task archive'):(ui.taskDependencies?'<p>Archive unavailable until attached dependencies are removed and child tasks are archived.</p>':'<p>Archive unavailable until child tasks are archived.</p>'));}
  if(eligible&&t.state==='ARCHIVED')body+=section('Restore',form('RestoreTask',c,'<p>Reminders remain disabled until explicitly reviewed.</p>','Restore task'));
  body+=section('Task history: '+t.title,page('taskEvents',(x,n)=>a.taskHistory(t.id,x,n),e=>esc(e.kind)+(e.actual_minutes===null?'':' · Actual effort: '+e.actual_minutes+' minutes'),where,true,'seq'));
+ if(ui.reminderForm){body+=section('Reminders',(eligible&&t.state==='OPEN'?ui.reminderForm({kind:'TASK',taskId:t.id}):'')+'<p><a href="/?reminders=1">Manage current reminders</a></p>');return body;}
  const rules=(x,n)=>a.workspaceRead('rules',t.id,x,n);
  const policy=r=>input('trigger','Follow-up UTC (YYYY-MM-DDTHH:mm:ssZ)',r?new Date(JSON.parse(r.policy_json).triggerUtcMs).toISOString().replace('.000',''):'','text',true)+check('enabled','Enable desired reminder',r?!!r.enabled:true);
  body+=section('Reminder rules',page('rulesAfter',rules,r=>'<a href="'+esc(where+'&rule='+encodeURIComponent(r.id))+'">Reminder '+esc(r.id)+'</a> · '+(r.enabled?'Enabled intent':'Disabled; review required'),where)+(eligible&&t.state==='OPEN'&&!q.has('rule')?form('ConfigureReminder',{...c,ruleId:null},policy(null),'Create reminder'):'')+'<small>No native delivery.</small>');

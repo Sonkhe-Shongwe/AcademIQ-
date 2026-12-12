@@ -79,7 +79,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. EV-0294 exact 749-file parent archive recovered; 443/443 affected checks across 37 suites, including all four pending actual v16 FX-15 cases; one additional actual v16 HTTP journey 1/1. Read-only loopback page added; browser blocked by administrator before 8 assertions (0 executed). Native/finality, integrated management and browser evidence remain. P4 0/5 and 0/3; overall 12/33, 4/11. TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. EV-0296 actual integrated v16 academic/calendar/reminder host and signed management forms, 1/1 new full HTTP journey plus 89/89 affected UI/HTTP regression checks (90 total across 10 suites). All four targets, explicit and relative timing, reconfiguration, acknowledgement, cancellation, revision/completion/withdrawal and stale epoch. EV-0294 443/443 + 1/1 retained at prior source; no cumulative sum. Browser/keyboard and native adapter finality remain unverified. P4 0/5, 0/3; overall 12/33, 4/11. TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -342,8 +342,8 @@
     },
     {
       "path": "src/portable/workspace/task_ui.cjs",
-      "purpose": "EV-0199 bounded portable verification; task_ui.cjs; EV-0252 bounded owner-observed runtime at exact pin",
-      "status": "verified"
+      "purpose": "EV-0296 actual integrated v16 reminder management HTTP journey and affected UI regression; exact tested blob 72847fa69ae6d3020a6a50fff6cddffd94d83abd. Browser/keyboard remains pending.",
+      "status": "tested"
     },
     {
       "path": "src/portable/core/task_dependency.cjs",
@@ -432,8 +432,8 @@
     },
     {
       "path": "src/portable/workspace/calendar_ui.cjs",
-      "purpose": "EV-0254 bounded calendar presentation and form mapping, 10 isolated checks; EV-0255 capacity and range presentation, real runtime pending; EV-0257 m256 core/HTTP passed at current pin, browser stage pending; EV-0260 bounded integrated core/HTTP/browser runtime at exact pins; EV-0261 approved preference admission, affected runtime pending; EV-0262 m261 current-pin core/HTTP passed, browser pending; EV-0263 current-pin owner-observed 630/630 integrated batch complete",
-      "status": "verified"
+      "purpose": "EV-0296 actual integrated v16 reminder management HTTP journey and affected UI regression; exact tested blob 39200205c8461068e807c9b8a852f342773c95bd. Browser/keyboard remains pending.",
+      "status": "tested"
     },
     {
       "path": "src/portable/workspace/calendar_capacity.cjs",
@@ -652,7 +652,7 @@
     },
     {
       "path": "src/portable/workspace/reminder_fallback_ui.cjs",
-      "purpose": "EV-0294 HTML presentation tested in actual v16 HTTP journey; browser evidence pending.",
+      "purpose": "EV-0296 actual integrated v16 reminder management HTTP journey and affected UI regression; exact tested blob 05d60602f18c671b6fbc88d574d6e8c3f0c4df43. Browser/keyboard remains pending.",
       "status": "tested"
     },
     {
@@ -679,6 +679,26 @@
       "path": "tests/portable/reminder_workspace_browser.py",
       "purpose": "EV-0294 eight browser checks authored; navigation blocked before assertions by Chromium administrator policy; no pass.",
       "status": "implemented"
+    },
+    {
+      "path": "src/portable/workspace/server.cjs",
+      "purpose": "EV-0296 actual integrated v16 reminder management HTTP journey and affected UI regression; exact tested blob 55a9fa66d55e730602a982aa3123bb06e53bbb7a. Browser/keyboard remains pending.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/workspace/assessment_ui.cjs",
+      "purpose": "EV-0296 actual integrated v16 reminder management HTTP journey and affected UI regression; exact tested blob 4a21a6e1ac27cdd1ae5a5709c4d95320dabd12cf. Browser/keyboard remains pending.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/workspace/reminder_management_ui.cjs",
+      "purpose": "EV-0296 actual integrated v16 reminder management HTTP journey and affected UI regression; exact tested blob c712dd6098cb5af3659f9784db67cf199f0dfd92. Browser/keyboard remains pending.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/integrated_workspace_http.test.cjs",
+      "purpose": "EV-0296 actual integrated v16 reminder management HTTP journey and affected UI regression; exact tested blob ec0b203d5d868dea95e13287c236fb6547f7176e. Browser/keyboard remains pending.",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -687,7 +707,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0294 exact 749-file parent archive recovered; 443/443 affected checks across 37 suites, including all four pending actual v16 FX-15 cases; one additional actual v16 HTTP journey 1/1. Read-only loopback page added; browser blocked by administrator before 8 assertions (0 executed). Native/finality, integrated management and browser evidence remain. P4 0/5 and 0/3; overall 12/33, 4/11.",
+    "evidenceSummary": "EV-0296 actual integrated v16 academic/calendar/reminder host and signed management forms, 1/1 new full HTTP journey plus 89/89 affected UI/HTTP regression checks (90 total across 10 suites). All four targets, explicit and relative timing, reconfiguration, acknowledgement, cancellation, revision/completion/withdrawal and stale epoch. EV-0294 443/443 + 1/1 retained at prior source; no cumulative sum. Browser/keyboard and native adapter finality remain unverified. P4 0/5, 0/3; overall 12/33, 4/11.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -805,8 +825,8 @@
     {
       "id": "AQ-P4-M01-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0294 443/443 affected and 1/1 actual read-only HTTP journey verified; native adapter finality, actual browser/keyboard and integrated reminder management remain unverified.",
-      "mitigation": "Use existing permitted browser environment without bypassing policy; implement remaining authorised integrated reminder management and preserve trusted epoch, unsettled-effect refusal and native FX-14 hold."
+      "summary": "EV-0296 integrated v16 academic/calendar/reminder management actual HTTP journey passed and affected presentation regressions passed. Browser/keyboard, integrated restart through host, native adapter finality and applicable gate evidence remain.",
+      "mitigation": "Complete bounded restart/reopen, planner preview/accept through the same host, disabled reminder review where required by adopted scope, and browser/keyboard evidence using existing permitted environment. No policy bypass, native activation or new installation. Review fixed milestone proofs individually, not artificial credit."
     }
   ],
   "blockers": [
@@ -852,7 +872,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "06cab409ef93d76a3495178d0e89f94411d1aa88",
+      "remoteHeadSha": "c82af30bdc3d971b717ff8563abb774305f770f5",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -861,7 +881,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0295 consolidation review: existing v14 academic/task/assessment/calendar host and v16 read-only reminders are separate; nine actual HTTP screen captures exported and offline navigation checked (not live browser acceptance). Next deliver coherent P4 portable user journey in one explicit v16 epoch-controlled workspace: reuse existing academic/calendar views and validated management commands with bounded signed forms, configure/cancel/acknowledge from actual targets/custom, revise or complete then refresh current reminders, preserve restore/epoch and legacy v14 isolation. Use targeted affected checks and tangible runnable synthetic demonstration or actual captures; no routine archive transfer, redundant tests or isolated helper churn. Existing EV-0294 443/443 + 1/1 HTTP retained, unchanged source; loopback browser policy remains blocked, no bypass. Native FX-14 and finality held; P4 0/5 and 0/3, overall 12/33 and 4/11. R0 ADR-024, no installs, CI, private transfer, paid services, release, A7 or scope changes.",
+  "nextAuthorizedAction": "EV-0296 consolidated v16 host with signed task/assessment/session/custom reminder creation, explicit/relative revision, acknowledgement, cancellation and automatic suppression, 90/90 current targeted checks (1 new integrated HTTP journey, 89 regression). Next finish coherent user journey: actual same-host plan preview/accept/replan, restart/reopen, explicit review of disabled reminders if required by adopted scope, then browser/keyboard evidence in an existing permitted runtime, batching only indispensable owner-local checks. Assess existing fixed P4-M01/M02/M04/M05 proofs independently; no native FX-14, no new scope or snooze. EV-0294 443/443 +1/1 prior evidence retained, not cumulative. P4 0/5 and 0/3, total 12/33 and 4/11. Existing loopback browser policy blocker retained; no bypass. R0 ADR-024, installs, CI, private transfer, paid services, release, A7 held. Reuse available public reconstruction; no routine owner upload.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1034,6 +1054,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0295-product-consolidation-review.md",
       "role": "EV-0295 actual product surface inventory and offline walkthrough, no new product or acceptance credit; prioritize coherent P4 portable user journey."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0296-integrated-v16-reminder-workspace.md",
+      "role": "EV-0296 actual integrated v16 academic/calendar/reminder host and signed management forms, 1/1 new full HTTP journey plus 89/89 affected UI/HTTP regression checks (90 total across 10 suites). All four targets, explicit and relative timing, reconfiguration, acknowledgement, cancellation, revision/completion/withdrawal and stale epoch. EV-0294 443/443 + 1/1 retained at prior source; no cumulative sum. Browser/keyboard and native adapter finality remain unverified. P4 0/5, 0/3; overall 12/33, 4/11."
     }
   ],
   "existingGovernance": {
@@ -1066,6 +1090,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "af8cdabe9493276c906600ad1d51546ea4db03c2f34176bc3ce0410512e3a826"
+    "canonicalSha256": "8afe594ecdc683f1480059d0aef7ff246a73489e5f2db671c6f6986fb302b52e"
   }
 }

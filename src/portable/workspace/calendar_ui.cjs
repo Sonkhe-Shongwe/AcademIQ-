@@ -82,6 +82,7 @@ function renderCalendar(a,q,ui){
   rows+='<article class="calendar-session"><h4>'+esc(x.taskId===null?moduleName(x.moduleId):taskName(x.taskId))+'</h4><p>'+esc(localInterval(x.interval,v.zone))+' · '+esc(x.state)+' · '+(x.locked?'Locked':'Unlocked')+' · '+(x.planId===null?'Manual':'Generated')+'</p>';
   if(risk)rows+='<p role="status">Review required: '+esc(risk.reasons.join(', '))+'</p>';
   if(x.state==='PLANNED'){
+   if(ui.reminderForm)rows+='<details><summary>Create session reminder</summary>'+ui.reminderForm({kind:'SESSION',sessionId:x.id})+'</details>';
    rows+=form('LockSession',{...ctx,sessionId:x.id,locked:!x.locked},'',x.locked?'Unlock session':'Lock session');
    if(!x.locked&&x.planId===null&&!s.historySessionIds.includes(x.id))rows+=form('PlaceSession',{...ctx,sessionId:x.id,moduleId:x.moduleId},pick('taskId','Task association',choices,x.taskId??'',esc)+rangeFields(ui,v.zone,x.interval)+check('locked','Lock placement'),'Save manual session');
    for(const kind of ['COMPLETE','MISSED'])rows+=form('RecordSessionEvent',{...ctx,sessionId:x.id,kind},input('actualMinutes','Actual minutes (blank means unknown)','','number'),kind==='COMPLETE'?'Complete session':'Mark missed');
