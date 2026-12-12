@@ -667,3 +667,7 @@ Combined module archive impact/suppression, 8/8 bounded SQLite fixture after ini
 ## 2026-12-12 | EV-0277 P4 reminder dispatcher candidate
 
 Explicit v15 handler registry and trusted draft version scope reader; 10/10 bounded actual dispatcher/SQLite using local A5 subset and store wrapper. EV-0276 dependency mismatch resolved, 8/8 fixture rerun. No migration change, controller/UI activation, native dispatch or earned milestone credit. Full-store and exact full contract verification pending.
+
+## 2026-12-12 | EV-0278 P4 full-store verification readiness
+
+Exact whole A5 contract recovered, 91/91 affected fixture rerun at 24 exact pins. Added 16 actual full-store integration cases, syntax checked only; 27 total pending. Source acquisition blocked actual runtime preflight before assertions. No production source, controller, migration, native dispatch or earned milestone change.
