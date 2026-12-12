@@ -1,6 +1,6 @@
-# P4 | Alternative native target probe proposal (not authorised)
+# P4 | Alternative native target probe proposal (historical EV-0302)
 
-EV-0302 inventory complete. ADR-035 admits synthetic development and read-only inventory only. This proposal is not a grant, implementation, installation, invocation or acceptance claim. Do not execute it until the owner explicitly grants the narrowly described effects and the exact implementation passes preflight and source review.
+Historical proposal preserved. ADR-036 / EV-0303 subsequently authorised the exact bounded proposal; only the [active pinned handoff](P4_NATIVE_TARGET_PROBE_HANDOFF.md) may be used. EV-0302 inventory complete. ADR-035 admits synthetic development and read-only inventory only. This proposal is not a grant, implementation, installation, invocation or acceptance claim. Do not execute it until the owner explicitly grants the narrowly described effects and the exact implementation passes preflight and source review.
 
 ## Rationale and candidate
 

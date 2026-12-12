@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-12: EV-0302 owner-observed Windows inventory complete; API types/tools available, candidate identity unverified. Target probe proposed, not authorised or executed.
+Updated 2026-12-13: EV-0303 ADR-036 bounded target probe authorised; isolated Windows helper/runner authored and source reviewed, Windows build and execution pending.
 
 ## Product development dashboard (primary)
 
@@ -12,7 +12,7 @@ P0/P1/P2/P3 accepted at bounded scope. P4-M01/M02 verified bounded portable; M04
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P2 | Tasks, assessments and overview | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P3 | Calendar and replanning | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic benchmark EV-0266 |
-| P4 | Reminder intent and native delivery | 2/5 (40%) | 2/5 (40%) | 1/3 | EV-0298 M01/M02 and FX-13 passed; EV-0300 browser 20/20; EV-0301 M03 synthetic model tested; EV-0302 Windows inventory complete; target probe held |
+| P4 | Reminder intent and native delivery | 2/5 (40%) | 2/5 (40%) | 1/3 | EV-0298 M01/M02 and FX-13 passed; EV-0300 browser 20/20; EV-0301 synthetic model tested; EV-0302 inventory complete; EV-0303 one bounded target probe authorised, pending execution |
 | P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P6 | Academic updates and revisions | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P7 | Curriculum coverage | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
@@ -28,7 +28,7 @@ Packages formally closed: 4/11 (36.4%). Original delivery checks earned: 13/33 (
 | --- | --- | --- |
 | P4-M01 | Verified, bounded portable; FX-13/P4-C01 passed | [EV-0298](evidence/2026-12-12-EV-0298-p4-planning-reconciliation-and-fx13-closure.md): actual persisted intent/outbox, command revision and receipt replay across restart; [EV-0288](evidence/2026-12-12-EV-0288-p4-v16-session-admission.md), [EV-0289](evidence/2026-12-12-EV-0289-p4-sealed-v16-custody.md) and [EV-0291](evidence/2026-12-12-EV-0291-p4-older-snapshot-epoch-fence.md) retained. No native credit. |
 | P4-M02 | Verified, bounded portable; same FX-13 shared check counted once | EV-0298 current actual controller rerun: unknown cancellation fences replacement across restart, final trusted synthetic receipt reconciled once, duplicate ignored, replacement issued once. EV-0282/0290/0291 evidence retained; actual OS adapter finality still open. |
-| P4-M03 | Partial feasibility under ADR-035; actual native delivery held | [EV-0301](evidence/2026-12-12-EV-0301-p4-native-feasibility.md): synthetic WinRT identity/request/receipt model 8/8, 14/14 affected regression. [EV-0302](evidence/2026-12-12-EV-0302-p4-native-inventory-and-route-review.md): inventory complete, API types and tools present, zero matches for two historical Start identities, candidate identity unverified. No native binding, registration or delivery verified. FX-14/P4-C02 and six TG02 groups open. |
+| P4-M03 | Partial feasibility under ADR-035; actual native delivery held | [EV-0301](evidence/2026-12-12-EV-0301-p4-native-feasibility.md): synthetic WinRT identity/request/receipt model 8/8, 14/14 affected regression. [EV-0302](evidence/2026-12-12-EV-0302-p4-native-inventory-and-route-review.md): inventory complete, API types and tools present, zero matches for two historical Start identities, candidate identity unverified. EV-0303 one bounded native feasibility probe admitted and source prepared, no Windows compile or delivery verified. FX-14/P4-C02 and six TG02 groups open. |
 | P4-M04 | Partial; actual fallback and integrated management verified at bounded HTTP/browser scope | [EV-0294](evidence/2026-12-12-EV-0294-p4-actual-fallback-and-http.md): 443/443 affected and 1/1 HTTP; [EV-0296](evidence/2026-12-12-EV-0296-integrated-v16-reminder-workspace.md): 90/90 targeted. [EV-0300](evidence/2026-12-12-EV-0300-p4-integrated-browser-pass.md): 20/20 owner-observed browser pass at exact EV-0299 revision; actual target denial/reconciliation and external finality remain. |
 | P4-M05 | Partial; integrated portable journey | EV-0296: one active DB, common navigation, all four forms, revise/complete/withdraw/cancel/acknowledge and stale epoch rejection. EV-0298 actual plan preview/accept/reject, retained versus retired reminder, missed replan and host/controller restart; 99/99 targeted. EV-0300 bounded keyboard/browser journey passed, including review/restart/narrow viewport; native observations and remaining applicable checks outstanding; no M05 credit. |
 
@@ -104,7 +104,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: review and obtain explicit approval for [one bounded alternative native target probe](implementation/P4_NATIVE_TARGET_PROBE_PROPOSAL.md). Inventory consumed, no repeat. No temporary identity/task registration or least-privilege helper execution outside a new applicable grant. TG01/TG02/TG05 remain open; no installs, broad settings changes, reboot or scope reduction. Live state owns action.
+Next: execute one [ADR-036 bounded feasibility handoff](implementation/P4_NATIVE_TARGET_PROBE_HANDOFF.md) at the exact containing revision, fail closed before effects on unmet prerequisites, return only allowlisted JSON. No repeat, installation, broad settings change or reboot. TG01/TG02/TG05 and FX-14/15 remain open. Live state owns action.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

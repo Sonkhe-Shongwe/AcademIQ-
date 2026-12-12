@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P4 portable ADR-024 and bounded native feasibility ADR-035)",
+      "title": "Working vertical slices (P4 portable ADR-024, native feasibility ADR-035, one target probe ADR-036)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
@@ -43,7 +43,8 @@
         "ADR-033 owner explicitly adopts EV-0255 optional per-proposal preferences under existing ADR-024, no migration/default persistence/new operation or scope/denominator change; original P3 obligations and existing holds retained.",
         "ADR-034 bounded Windows TG04 synthetic benchmark authority fulfilled EV-0266; w264/w265 consumed, no replay or extension. P3 accepted at bounded scope; P4 portable intent/outbox under ADR-024 only; applicable TG02/TG05, native delivery and broader holds retained.",
         "EV-0266 P3 bounded delivery accepted 5/5 milestones and 3/3 formal, 630/630 portable and six actual Windows pairs. P4-M01 original FX-13 durable intent/outbox under ADR-024; no FX-14 native delivery authority.",
-        "ADR-035 EV-0301 owner explicitly authorises bounded native Windows notification feasibility/prototype using existing tools and synthetic data, R0, no installations, settings changes or reboot. Actual target experiments require applicable separate approval. No OS effects, privilege exception, new dependencies, production/private data, paid service, CI, release or A7. Preserve TG01/TG02/TG05, original fixtures and resource limits."
+        "ADR-035 EV-0301 owner explicitly authorises bounded native Windows notification feasibility/prototype using existing tools and synthetic data, R0, no installations, settings changes or reboot. Actual target experiments require applicable separate approval. No OS effects, privilege exception, new dependencies, production/private data, paid service, CI, release or A7. Preserve TG01/TG02/TG05, original fixtures and resource limits.",
+        "ADR-036 EV-0303 owner explicitly authorises one exact EV-0302 bounded synthetic native target probe: one temporary dedicated identity/shortcut, up to two one-shot interactive tasks, least-privilege helper via normal scheduler, one harmless synthetic toast and exact owned-object cleanup. Administrator PowerShell owner workflow. Existing tools R0, no install, unrelated settings, credentials, policy bypass, reboot, private data, paid services, CI, release or A7; fail closed, no replay. Broader target effects and full FX-14/15 held."
       ],
       "authorizationRequired": false
     },
@@ -580,6 +581,21 @@
       "path": "docs/implementation/P4_NATIVE_TARGET_PROBE_PROPOSAL.md",
       "purpose": "EV-0302 proposed bounded alternative native target experiment, not approved or implemented.",
       "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_target_probe/probe_helper.cs",
+      "purpose": "EV-0303 ADR-036 source-reviewed isolated native feasibility probe; Windows syntax/build and execution pending.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_target_probe/run.ps1",
+      "purpose": "EV-0303 ADR-036 source-reviewed isolated native feasibility probe; Windows syntax/build and execution pending.",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P4_NATIVE_TARGET_PROBE_HANDOFF.md",
+      "purpose": "ADR-036 one-time exact target-probe handoff, no repeat or broader native acceptance.",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -588,7 +604,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0302 owner-observed INVENTORY_ONLY at f78cf3b: elevated Windows PowerShell, tools and four WinRT types present, 0 matches for two historical Start identities, 30 runtime package records, actual identity false, native effects 0. EV-0301 22/22 and EV-0300 20/20 retained. No target or additional credit.",
+    "evidenceSummary": "EV-0303 ADR-036 granted, isolated helper and guarded runner source reviewed only; no Windows syntax/build/execution or target effects. EV-0302 inventory consumed; EV-0301 22/22 and EV-0300 20/20 retained at pins. No additional credit.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -707,8 +723,8 @@
     {
       "id": "AQ-P4-M01-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0302 Windows read-only inventory complete; commands/types present but no candidate identity or actual method support verified. Documented desktop scheduling and elevated-app limitations remain. EV-0301 22/22 synthetic/affected and EV-0300 20/20 browser retained.",
-      "mitigation": "Inventory consumed. Request explicit bounded alternative probe approval for dedicated temporary Start identity, up to two one-shot interactive tasks and least-privilege test helper, no installs or unrelated changes. Stop on failed preflight or ambiguous cleanup. Target and full acceptance remain held."
+      "summary": "EV-0303 one bounded native probe authorised and prepared; actual compiler, WinRT reflection, COM shortcut, Start identity and scheduler compatibility unverified. Existing portable/browser proof retained. No native delivery or cancellation observed.",
+      "mitigation": "One exact ADR-036 owner-local run with preflight before effects, identity-guarded cleanup and actual observation separated from Show. Stop on failure/interruption and preserve private evidence; no repeat, install, broad changes or full acceptance inference."
     }
   ],
   "blockers": [
@@ -727,7 +743,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0302 inventory complete, no candidate identity verified; actual desktop scheduling/elevation support remains unresolved. ADR-035 does not admit OS effects. Alternative bounded target probe proposed, separate approval required.",
+      "summary": "ADR-036 permits one bounded feasibility probe only; actual local compilation/preflight and target evidence pending. Broader FX-14/15, installation and native effects outside this exact grant remain held.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -754,7 +770,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "f78cf3b0a6a4c7818ea3a9c6a41db49e7051510c",
+      "remoteHeadSha": "9120d930eaf2af57c021927a7d1c9be69df4391b",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -763,7 +779,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0302 owner-observed read-only inventory complete at f78cf3b, consumed/no repeat. Windows tools and four WinRT types present; prior identity matches 0, runtime package records 30, actual candidate identity false, effects 0. Documented desktop scheduling and App SDK elevation limits. Request explicit approval for docs/implementation/P4_NATIVE_TARGET_PROBE_PROPOSAL.md: dedicated temporary test Start shortcut/AUMID, at most two one-shot logged-on interactive scheduled tasks, least-privilege helper via normal scheduler with Administrator PowerShell owner workflow, at most one generic synthetic toast and exact cleanup. R0, existing rights-reviewed tools, no installation, unrelated settings changes, credentials, reboot, production/private data, paid service, CI, release or A7. No OS effects until grant and exact preflight. If approved, develop pinned synthetic runner/helper and bounded verification; no full target/fixture credit from feasibility alone. P4 2/5 verified, 1/3, overall 13/33, packages 4/11; FX-14/15 still held.",
+  "nextAuthorizedAction": "EV-0303 ADR-036 one exact bounded EV-0302 target probe authorised, source reviewed only. Owner-local execute docs/implementation/P4_NATIVE_TARGET_PROBE_HANDOFF.md at exact containing revision from permanent primary clone in Administrator Windows PowerShell: Prepare then Observe only if Prepare exit 0, one attempt. Existing Microsoft-signed framework compiler, runtime/API/identity/resource/private ACL preflight before external registration. Max one dedicated shortcut, two one-shot interactive tasks, least-privilege helper, one generic toast, exact cleanup; no install or broader changes. Return allowlisted JSON or interruption, no raw upload or replay. Reconcile outcome and any cleanup uncertainty before more work. No full fixture/gate/milestone credit from this narrow probe; FX-14/15 and broader target effects held. P4 2/5, 1/3; overall 13/33, 4/11 packages. R0, no settings change outside approved objects, reboot, credentials, policy bypass, private data, CI, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -872,6 +888,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0302-p4-native-inventory-and-route-review.md",
       "role": "EV-0302 owner-observed read-only inventory complete; alternative target probe proposed, no effects or new authority."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0303-p4-authorised-target-probe-preparation.md",
+      "role": "EV-0303 ADR-036 single probe approval and source-reviewed preparation; no Windows execution."
     }
   ],
   "existingGovernance": {
@@ -904,6 +924,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "307217ce7c0420bf18c11da452702793577d941cfa05f400aaa0537116253eb6"
+    "canonicalSha256": "ce1ca6903c0f330c7b8becbf6efdc952814e615bc38bd35128a3c7e717f08630"
   }
 }

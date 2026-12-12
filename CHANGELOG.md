@@ -767,3 +767,7 @@ ADR-035 admits bounded synthetic prototype only. WinRT request/receipt model 8/8
 ## 2026-12-12 | EV-0302 P4 Windows inventory and route review
 
 Owner-observed read-only inventory at EV-0301 exact revision complete; four WinRT types and tools present, zero matches for prior shell identities, candidate identity unverified. Reversible alternative target probe proposed, not approved. No executable or acceptance change.
+
+## 2026-12-13 | EV-0303 bounded native target probe
+
+ADR-036 explicitly authorises one EV-0302 feasibility probe. Dedicated C# helper and PowerShell runner with limited interactive token, cancellation sentinel, one-shot delivery guard and exact cleanup. Source reviewed only; Windows compilation and execution pending. No acceptance change.
