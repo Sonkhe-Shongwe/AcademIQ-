@@ -10,7 +10,7 @@ const max=2147483647;
 const hash=o=>createHash('sha256').update(JSON.stringify(o)).digest('hex');
 const unique=xs=>[...new Set(xs)];
 const managedOperations=Object.freeze(['CreateTask','CompleteTask',...taskManagementOperations]);
-function taskTransactionPort({db,w,guard,read,modules,lifecycle,nextId,record,task,rulesFor,latest,suppress,intent,taskDependencies=false}){
+function taskTransactionPort({db,w,guard,read,modules,lifecycle,nextId,record,task,rulesFor,latest,suppress,intent,taskDependencies=false,reminderLifecycle=null}){
  function children(k){const rows=db.prepare('SELECT * FROM task WHERE workspace_id=? AND parent_id=? ORDER BY id LIMIT 201').all(w,k);if(rows.length>200)fail('RESOURCE_LIMIT');return rows;}
  function rules(k){const rows=rulesFor(k);if(rows.length>200)fail('RESOURCE_LIMIT');return rows;}
  function required(k){const t=task(k);if(!t)fail('PERMISSION_DENIED');return t;}
@@ -73,7 +73,14 @@ function taskTransactionPort({db,w,guard,read,modules,lifecycle,nextId,record,ta
  function update(cmd,t,sql,values=[]){
   if(t.version>=max||db.prepare('UPDATE task SET '+sql+',version=version+1 WHERE workspace_id=? AND id=? AND version=?').run(...values,w,t.id,cmd.expectedVersions[t.id]).changes!==1)fail('STALE_VERSION');
  }
- function refresh(cmd,t,terminal){
+ function prepareReminders(cmd,t){
+  if(!reminderLifecycle)return null;
+  const plan=reminderLifecycle.prepare({kind:'TASK',id:t.id});
+  if(plan.affected.some(k=>!Object.hasOwn(cmd.expectedVersions,k)))fail('STALE_VERSION');
+  return plan;
+ }
+ function refresh(cmd,t,terminal,plan){
+  if(reminderLifecycle)return reminderLifecycle.reconcile(cmd,plan,{forceCancel:terminal}).map(x=>x.ruleId);
   const rs=rules(t.id).filter(r=>r.enabled);if(terminal)return suppress(cmd,rs);
   // Follow-up rules are absolute explicit instants, not deadline offsets.
   // Preserve still-future intent, but fence it against the new task version.
@@ -90,6 +97,7 @@ function taskTransactionPort({db,w,guard,read,modules,lifecycle,nextId,record,ta
   const edges=db.prepare('SELECT workspace_id,predecessor_id,successor_id FROM task_dependency WHERE workspace_id=? ORDER BY predecessor_id,successor_id LIMIT 10001').all(w);
   const plan=dependencyPlan(w,p,a,b,edges);
   if(plan.action==='ADD'&&(children(a.id).length||children(b.id).length))fail('CONFLICT');
+  const reminderPlans=new Map([a,b].map(t=>[t.id,prepareReminders(cmd,t)]));
   const statement=plan.action==='ADD'?'INSERT INTO task_dependency(workspace_id,predecessor_id,successor_id) VALUES(?,?,?)':'DELETE FROM task_dependency WHERE workspace_id=? AND predecessor_id=? AND successor_id=?';
   if(db.prepare(statement).run(w,a.id,b.id).changes!==1)fail('CONFLICT');
   const reminders=[],at=Date.now(),kind=plan.action==='ADD'?'DEPENDENCY_ADD':'DEPENDENCY_REMOVE';
@@ -99,7 +107,7 @@ function taskTransactionPort({db,w,guard,read,modules,lifecycle,nextId,record,ta
    // a reminder on archived/withdrawn work or inactive module membership.
    let active=t.state==='OPEN';
    if(active){try{assertActive(t);}catch(e){if(e.code!=='CONFLICT')throw e;active=false;}}
-   reminders.push(...refresh(cmd,t,!active));
+   reminders.push(...refresh(cmd,t,!active,reminderPlans.get(t.id)));
    append(t.id,kind,{predecessorId:a.id,successorId:b.id},null,at);
   }
   record(cmd,b.id,b.version+1,{dependency:plan,endpoints:[a.id,b.id],history:{kind,recordedAtUtcMs:at},reminders});
@@ -110,30 +118,31 @@ function taskTransactionPort({db,w,guard,read,modules,lifecycle,nextId,record,ta
   if(op==='SetDependency')return applyDependency(cmd);
   if(op==='CreateTask'){creation(p);const k=insert(p);record(cmd,k,1,{before:null,after:task(k)});return k;}
   const t=required(p.taskId),c=children(t.id);assertActive(t,{archive:op==='ArchiveTask'});
+  const reminderPlan=prepareReminders(cmd,t);
   let ids=[t.id],changed=[],kind,payload={},actual=null,at=Date.now();
   if(op==='SplitTask'){
    const plan=splitPlan(t,p.parts,c);review(cmd,t);
    update(cmd,t,"state='SPLIT',remaining_minutes=0");const allocated=plan.parts.map(x=>({id:insert(x),remainingMinutes:x.remainingMinutes}));
-   ids.push(...allocated.map(x=>x.id));changed=refresh(cmd,t,true);kind='SPLIT';payload={priorRemainingMinutes:t.remaining_minutes,allocated};
+   ids.push(...allocated.map(x=>x.id));changed=refresh(cmd,t,true,reminderPlan);kind='SPLIT';payload={priorRemainingMinutes:t.remaining_minutes,allocated};
   }else if(op==='EditTask'){
-   const x=editPlan(t,p.details,c);update(cmd,t,'title=?,remaining_minutes=?,priority=?,target_json=?,splittable=?',[x.title,x.remainingMinutes,x.priority,JSON.stringify(x.target),Number(x.splittable)]);changed=refresh(cmd,t,false);kind='EDIT';
+   const x=editPlan(t,p.details,c);update(cmd,t,'title=?,remaining_minutes=?,priority=?,target_json=?,splittable=?',[x.title,x.remainingMinutes,x.priority,JSON.stringify(x.target),Number(x.splittable)]);changed=refresh(cmd,t,false,reminderPlan);kind='EDIT';
   }else if(op==='PostponeTask'){
-   const x=postponePlan(t,p.target,c);update(cmd,t,'target_json=?',[JSON.stringify(x.target)]);changed=refresh(cmd,t,false);kind='POSTPONE';payload={before:JSON.parse(t.target_json),after:x.target};
+   const x=postponePlan(t,p.target,c);update(cmd,t,'target_json=?',[JSON.stringify(x.target)]);changed=refresh(cmd,t,false,reminderPlan);kind='POSTPONE';payload={before:JSON.parse(t.target_json),after:x.target};
   }else if(op==='RecordTaskEffort'){
-   const e=effortPlan(t,p.actualMinutes,p.recordedAtUtcMs);update(cmd,t,'state=state');changed=refresh(cmd,t,t.state!=='OPEN');kind=e.kind;actual=e.actualMinutes;at=e.recordedAtUtcMs;payload={remainingMinutes:t.remaining_minutes};
+   const e=effortPlan(t,p.actualMinutes,p.recordedAtUtcMs);update(cmd,t,'state=state');changed=refresh(cmd,t,t.state!=='OPEN',reminderPlan);kind=e.kind;actual=e.actualMinutes;at=e.recordedAtUtcMs;payload={remainingMinutes:t.remaining_minutes};
   }else if(op==='CompleteTask'){
-   if(t.state!=='OPEN'||c.length)fail('CONFLICT');update(cmd,t,"state='COMPLETED',remaining_minutes=0");changed=refresh(cmd,t,true);kind='COMPLETE';payload={state:'COMPLETED',priorRemainingMinutes:t.remaining_minutes};
+   if(t.state!=='OPEN'||c.length)fail('CONFLICT');update(cmd,t,"state='COMPLETED',remaining_minutes=0");changed=refresh(cmd,t,true,reminderPlan);kind='COMPLETE';payload={state:'COMPLETED',priorRemainingMinutes:t.remaining_minutes};
   }else if(op==='ReopenTask'){
    if(!taskDependencies)fail('PERMISSION_DENIED');const x=reopenPlan(t,p.remainingMinutes,c);
-   update(cmd,t,"state='OPEN',remaining_minutes=?",[x.remainingMinutes]);changed=refresh(cmd,t,true);kind=x.kind;payload={priorState:x.priorState,remainingMinutes:x.remainingMinutes};
+   update(cmd,t,"state='OPEN',remaining_minutes=?",[x.remainingMinutes]);changed=refresh(cmd,t,true,reminderPlan);kind=x.kind;payload={priorState:x.priorState,remainingMinutes:x.remainingMinutes};
   }else if(op==='ArchiveTask'){
-   review(cmd,t);update(cmd,t,"state='ARCHIVED'");changed=refresh(cmd,t,true);kind='ARCHIVE';payload={priorState:t.state,priorRemainingMinutes:t.remaining_minutes};
+   review(cmd,t);update(cmd,t,"state='ARCHIVED'");changed=refresh(cmd,t,true,reminderPlan);kind='ARCHIVE';payload={priorState:t.state,priorRemainingMinutes:t.remaining_minutes};
   }else if(op==='RestoreTask'){
    if(t.state!=='ARCHIVED')fail('CONFLICT');
    const e=db.prepare("SELECT payload_json FROM task_event WHERE workspace_id=? AND task_id=? AND kind='ARCHIVE' ORDER BY seq DESC LIMIT 1").get(w,t.id);
    if(!e)fail('CONFLICT');const prior=JSON.parse(e.payload_json).priorState;
    if(!['OPEN','COMPLETED','SPLIT'].includes(prior)||prior!=='SPLIT'&&c.length||prior==='SPLIT'&&c.some(x=>x.state!=='ARCHIVED'))fail('CONFLICT');
-   update(cmd,t,'state=?',[prior]);changed=refresh(cmd,t,true);kind='RESTORE';payload={restoredState:prior};
+   update(cmd,t,'state=?',[prior]);changed=refresh(cmd,t,true,reminderPlan);kind='RESTORE';payload={restoredState:prior};
   }else fail('PERMISSION_DENIED');
   append(t.id,kind,payload,actual,at);record(cmd,t.id,t.version+1,{before:t,after:task(t.id),history:{kind,...payload,actualMinutes:actual,recordedAtUtcMs:at},reminders:changed});return ids.length===1?t.id:ids;
  }

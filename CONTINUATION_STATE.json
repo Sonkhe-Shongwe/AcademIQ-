@@ -79,7 +79,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. P4-M01 active; EV-0267 13/13 actual isolated outbox, EV-0269 v15 storage candidate 14 isolated lineage checks, EV-0270 target union 9/9 actual isolated SQLite; EV-0271 typed trigger resolver 20/20 isolated Node; EV-0272 internal command candidate 14/14 isolated SQLite; EV-0273 lifecycle candidate 16/16 isolated SQLite; full-store, lifecycle hooks and command admission pending, 0/5 milestones, 0/3 formal. TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. P4-M01 active; EV-0267 13/13 actual isolated outbox, EV-0269 v15 storage candidate 14 isolated lineage checks, EV-0270 target union 9/9 actual isolated SQLite; EV-0271 typed trigger resolver 20/20 isolated Node; EV-0272 internal command candidate 14/14 isolated SQLite; EV-0273 lifecycle candidate 16/16 isolated SQLite; EV-0274 task lifecycle hook 11/11 isolated actual task/SQLite; full-store, assessment/module lifecycle and command admission pending, 0/5 milestones, 0/3 formal. TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -272,7 +272,7 @@
     },
     {
       "path": "src/portable/core/sqlite_store.cjs",
-      "purpose": "Portable P0 durable SQLite storage and migration adapter; EV-0252 bounded owner-observed runtime at exact pin; EV-0269 v15 storage/sealed integration candidate, previous profile evidence retained at old pins, current affected runtime pending; EV-0270 widened unactivated v15 composition, full-store runtime pending",
+      "purpose": "EV-0274 explicit v15 lifecycle flag pass-through; migration prefix unchanged; actual full-store execution pending",
       "status": "implemented"
     },
     {
@@ -337,8 +337,8 @@
     },
     {
       "path": "src/portable/core/task_transactions.cjs",
-      "purpose": "EV-0199 bounded portable verification; task_transactions.cjs; EV-0252 bounded owner-observed runtime at exact pin",
-      "status": "verified"
+      "purpose": "EV-0274 optional v15 task/dependency lifecycle hook; 11 actual isolated task/SQLite checks; full store pending",
+      "status": "tested"
     },
     {
       "path": "src/portable/workspace/task_ui.cjs",
@@ -519,6 +519,21 @@
       "path": "tests/portable/reminder_lifecycle.test.cjs",
       "purpose": "EV-0273 isolated lifecycle suite 16/16; academic/transaction doubles",
       "status": "tested"
+    },
+    {
+      "path": "tests/portable/task_reminder_integration.test.cjs",
+      "purpose": "EV-0274 actual task transaction/SQLite suite 11/11, bounded synthetic projection; no full dispatcher or restart",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/work_lifecycle.cjs",
+      "purpose": "EV-0274 optional internal lifecycle pass-through; v15 composition source reviewed, full store pending; earlier bounded legacy evidence retained",
+      "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/academic_records.cjs",
+      "purpose": "EV-0274 explicit v15 internal command projection/lifecycle composition; source reviewed, full store pending; earlier bounded evidence retained",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -527,7 +542,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0273 non-session lifecycle candidate 16/16 isolated SQLite with academic/transaction doubles; actual hooks/dispatcher/full-store pending. EV-0272 command candidate 14/14, EV-0271 resolver 20/20, EV-0270 target union 9/9, EV-0269 lineage 14/14 and 11 authored full-store cases, EV-0267 13/13 retained at exact pins. P3 bounded accepted; 12/33 checks, 4/11 packages; P4 0/5, 0/3; full TG/AC/F open.",
+    "evidenceSummary": "EV-0274 task transaction lifecycle hook 11/11 actual isolated task/SQLite, profile flag wiring source-only; assessment/module hooks, dispatcher, full-store pending. EV-0273 lifecycle 16/16, EV-0272 command 14/14, EV-0271 resolver 20/20, EV-0270 target union 9/9, EV-0269 lineage 14/14 plus 11 authored full-store cases, EV-0267 13/13 retained at exact pins. 12/33 checks, 4/11 packages; P4 0/5, 0/3; full TG/AC/F open.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -645,8 +660,8 @@
     {
       "id": "AQ-P4-M01-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0267 13/13 isolated SQLite, EV-0269 v15 storage/sealed recovery candidate 14 lineage doubles, EV-0270 target union 9/9, EV-0271 resolver 20/20, EV-0272 command candidate 14/14, EV-0273 non-session lifecycle candidate 16/16 isolated SQLite with academic/transaction doubles. Actual lifecycle hooks/dispatcher/full-store/receipts, epoch and native delivery unverified. Session FK RESTRICT vs generated deletion reproduced.",
-      "mitigation": "Wire explicit v15 task/dependency lifecycle without double refresh, assessment review/impact/version binding and module archive scope; retain legacy profiles; admit dispatcher only after lifecycle integration. Preserve session history/P3 feasibility and resolve epoch fence; batch actual full-store and affected checks. M02 cancellation fence before adapter; native held."
+      "summary": "EV-0274 actual task/dependency hook 11/11 isolated Node SQLite, source-only explicit v15 composition; prior EV-0267–0273 candidate evidence retained. Assessment/module hooks, actual full-store/dispatcher/receipts, epoch and native delivery unverified. Session FK RESTRICT vs generated deletion reproduced.",
+      "mitigation": "Wire assessment review/impact/version binding and module archive scope; retain legacy profiles; admit dispatcher only after lifecycle integration; verify actual profile wiring, receipt/restart/rollback and affected tests. Preserve session history/P3 feasibility and resolve epoch fence. M02 cancellation fence before adapter; native held."
     }
   ],
   "blockers": [
@@ -686,7 +701,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "c9fafa58e19734779bf3829dac960274ea11e600",
+      "remoteHeadSha": "86d8f72b3c66a1d0492e938b95a20f1e24979767",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -695,7 +710,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0273 P4-M01 non-session reminder lifecycle port 16/16 isolated SQLite with academic/transaction doubles at exact pins; no actual application hook or public admission. Next wire explicit v15 task/dependency lifecycle replacing legacy FOLLOW_UP-only refresh without double apply; then assessment correction/withdrawal review exact expected scope and module archive impact/digest/suppression; preserve legacy v7–14. Admit existing ConfigureReminder/CancelReminder/AcknowledgeReminder only after safe non-session integration; actual receipt/restart/rollback and affected verification. Session FK RESTRICT vs generated deletion and active restore epoch high-water held pending safe design and applicable disposition. Eleven full-store cases authored/unexecuted. M02 uncertainty fence before adapter, native FX-14 held. P4 0/5, 0/3; 12/33 overall, 4/11 closed. No owner-local action pending; R0 ADR-024; no installs, native expansion, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0274 P4-M01 optional task/dependency lifecycle hook 11/11 actual isolated task/SQLite; explicit v15 store/academic/work flag wiring source-only, no new command admission/migration change. Next integrate assessment correction/withdrawal review exact expected scope and revision/submission/personal-target/reopen lifecycle, then module archive impact/digest/suppression including assessment rules; preserve v7–14 and exact review protections. Admit existing ConfigureReminder/CancelReminder/AcknowledgeReminder only after safe non-session integration; actual full-store/receipt/restart/rollback and affected verification. Session FK RESTRICT vs generated deletion and active restore epoch high-water held pending safe design and applicable disposition. Eleven full-store cases authored/unexecuted. M02 uncertainty fence before adapter, native FX-14 held. P4 0/5, 0/3; 12/33 overall, 4/11 closed. No owner-local action pending; R0 ADR-024; no installs, native expansion, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -780,6 +795,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0273-p4-reminder-lifecycle-port.md",
       "role": "EV-0273 16/16 actual isolated SQLite non-session lifecycle candidate; application hooks and dispatcher pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0274-p4-task-reminder-integration.md",
+      "role": "EV-0274 11/11 actual isolated task/SQLite lifecycle hook; v15 composition source-only, assessment/module hooks and dispatcher pending"
     }
   ],
   "existingGovernance": {
@@ -812,6 +831,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "35944aeac4836fd0be2a69aea5e2f2db5f784436e3bdb24f9f0031eedee3aec6"
+    "canonicalSha256": "0929fefc56d26c87fa7857ab1dfe1a1feee0d132744c1e9fefa0f4bee4d09649"
   }
 }

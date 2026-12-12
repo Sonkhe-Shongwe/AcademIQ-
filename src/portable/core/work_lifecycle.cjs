@@ -14,7 +14,7 @@ CREATE TABLE reminder_intent(occurrence_id TEXT NOT NULL,generation INTEGER NOT 
 CREATE INDEX task_module_lookup ON task(workspace_id,module_id,id);
 CREATE INDEX reminder_task_lookup ON reminder_rule(workspace_id,task_id,id);
 CREATE INDEX intent_rule_lookup ON reminder_intent(workspace_id,rule_id,generation);`;
-function workPort({db,w,guard,read,modules,lifecycle,nextId,dates,record,taskManagement=false,taskDependencies=false}){
+function workPort({db,w,guard,read,modules,lifecycle,nextId,dates,record,taskManagement=false,taskDependencies=false,reminderLifecycle=null}){
  const task=k=>read('task',k),rule=k=>read('reminder_rule',k);
  function scope(k){const m=modules.module(k);if(!m)fail('PERMISSION_DENIED');return [w,k,m.programme_id,...modules.memberships(k).map(x=>x.period_id)];}
  function active(k){if(!lifecycle.activity(k).active)fail('CONFLICT');}
@@ -27,7 +27,7 @@ function workPort({db,w,guard,read,modules,lifecycle,nextId,dates,record,taskMan
  function page(after,limit){if(typeof after!=='string'||after.length>96||!Number.isInteger(limit)||limit<1||limit>100)fail('INVALID_INPUT');}
  function history(k,after=0,limit=50){guard();if(!task(k))fail('PERMISSION_DENIED');if(!Number.isSafeInteger(after)||after<0||!Number.isInteger(limit)||limit<1||limit>100)fail('INVALID_INPUT');return db.prepare('SELECT * FROM task_event WHERE workspace_id=? AND task_id=? AND seq>? ORDER BY seq LIMIT ?').all(w,k,after,limit);}
  function append(k,kind,p){db.prepare('INSERT INTO task_event SELECT ?,COALESCE(MAX(seq),0)+1,?,?,NULL,?,? FROM task_event WHERE workspace_id=? AND task_id=?').run(k,w,kind,Date.now(),JSON.stringify(p),w,k);}
- const managed=taskManagement?taskTransactionPort({db,w,guard,read,modules,lifecycle,nextId,record,task,rulesFor,latest,suppress,intent,taskDependencies}):null;
+ const managed=taskManagement?taskTransactionPort({db,w,guard,read,modules,lifecycle,nextId,record,task,rulesFor,latest,suppress,intent,taskDependencies,reminderLifecycle}):null;
  function affected(cmd){guard();if(managed)return managed.affected(cmd);const p=cmd.payload;if(cmd.operation==='CreateTask'){if(p.moduleId===null||p.assessmentId!==null||p.objectiveId!==null||p.parentId!==null)fail('PERMISSION_DENIED');return scope(p.moduleId);}if(cmd.operation==='ConfigureReminder'&&p.target.kind!=='TASK')fail('PERMISSION_DENIED');const t=task(cmd.operation==='ConfigureReminder'?p.target.taskId:p.taskId);if(!t)fail('PERMISSION_DENIED');const ids=[...scope(t.module_id),t.id];if(cmd.operation==='CompleteTask')ids.push(...bounded(rulesFor(t.id)).filter(r=>r.enabled).map(r=>r.id));else if(p.ruleId!==null){const r=rule(p.ruleId);if(!r||r.task_id!==t.id)fail('PERMISSION_DENIED');ids.push(r.id);}return ids;}
  return Object.freeze({...(managed?{taskImpact:managed.impact,taskList:managed.list}:{}),...(taskDependencies&&managed?{taskDependencyList:managed.dependencyList,taskEligible(t){guard();try{managed.assertActive(t);return t.state==='OPEN';}catch(e){if(e.code==='CONFLICT')return false;throw e;}}}:{}),task,rule,affected,impact,history,
   archiveAffected(k){const i=impact(k);return [...i.tasks.map(t=>t.id),...i.rules.map(r=>r.id)];},

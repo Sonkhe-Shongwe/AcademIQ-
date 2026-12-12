@@ -651,3 +651,7 @@ Non-session target projection and internal configure/cancel/acknowledge candidat
 ## 2026-12-12 | EV-0273 P4 reminder lifecycle candidate
 
 Non-session task/assessment/module reminder reconciliation port, 16/16 isolated SQLite with academic/transaction doubles. No application hook, public command admission, migration change, native dispatch or earned milestone credit. Explicit v15 hooks, review scope, dispatcher and full-store verification pending.
+
+## 2026-12-12 | EV-0274 P4 task reminder integration candidate
+
+Explicit v15 task/dependency lifecycle hook 11/11 actual isolated task/SQLite; profile flag wiring source-only. Legacy default path retained; no migration change, new command admission, native dispatch or earned milestone credit. Assessment/module hooks, dispatcher and full-store verification pending.
