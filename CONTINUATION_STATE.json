@@ -399,7 +399,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0223 P2 FX-09 accepted from 490 newly executed +14 retained portable checks, 13/13 native and restart/readback plus owner manual confirmation. Surplus refresh STOPs retained. P0/P1/P2 9/33 formal, 3/11 closed. EV-0224/0225 documentation only; no credit change.",
+    "evidenceSummary": "EV-0223 P2 FX-09 accepted from 490 newly executed +14 retained portable checks, 13/13 native and restart/readback plus owner manual confirmation. Surplus refresh STOPs retained. P0/P1/P2 9/33 formal, 3/11 closed. EV-0224–0226 documentation-only maintenance and re-audit; no credit change.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 24 original delivery checks; P0/P1/P2 3/3 each accepted at bounded scope.",
@@ -543,7 +543,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "a9cca5b82e2f05f990fd0bb88694da5b1ca12882",
+      "remoteHeadSha": "c4b095af8d9cb19a856e7e13451ba76efdf564da",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -552,7 +552,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0225 documentation synchronization complete; re-audit published maintenance and reconcile any remaining current-document issues, then P3-M01 availability and scheduling inputs under ADR-024 with applicable TG04. P2 accepted EV-0223, 9/33 overall, 3/11 closed; P3 0/5, 0/3. No owner-local action pending. R0; no native replay/expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0226 documentation maintenance and re-audit complete; original EV-0223 P2 closure retained (5/5 portable, 3/3 formal, 9/33 overall, 3/11 closed). Advance P3-M01 availability and scheduling inputs under ADR-024: inspect adopted contracts, request schemas, storage and applicable TG04 prerequisites; implement minimal portable inputs and verify affected paths before FX-10 validator. P3 0/5, 0/3. No owner-local action pending. R0; no native replay/expansion, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -617,6 +617,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0225-documentation-technical-maintenance.md",
       "role": "EV-0225 technical documentation and residual risk synchronization"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0226-documentation-health-reassessment.md",
+      "role": "EV-0226 documentation health reassessment and P3 routing"
     }
   ],
   "existingGovernance": {
@@ -649,6 +653,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "10329918a09f09b247fdac041ad682a517274d1225a14699c0c6040bae9991e1"
+    "canonicalSha256": "20c95208aa42cfac80dbc2f16dc3809fa736748c9cea0ff7a2eea4496cda4d1b"
   }
 }

@@ -229,6 +229,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0223 | [P2 bounded closure](2026-12-12-EV-0223-p2-bounded-closure.md) | Original FX-09 accepted; 3/3 P2, 9/33 overall; surplus refresh stops retained |
 | EV-0224 | [Core documentation maintenance](2026-12-12-EV-0224-documentation-core-maintenance.md) | State compaction and current routing synchronized; technical docs follow |
 | EV-0225 | [Technical documentation maintenance](2026-12-12-EV-0225-documentation-technical-maintenance.md) | Risk/gate residuals, technical docs and consumed handoffs synchronized |
+| EV-0226 | [Documentation health reassessment](2026-12-12-EV-0226-documentation-health-reassessment.md) | 98/100 scoped assessment; live routing P3-M01; no product credit |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

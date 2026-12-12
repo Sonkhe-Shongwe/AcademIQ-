@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-12: EV-0225 technical documentation synchronized; earned status unchanged from EV-0223.
+Updated 2026-12-12: EV-0226 [documentation re-audit](evidence/2026-12-12-EV-0226-documentation-health-reassessment.md); earned status unchanged from EV-0223.
 
 ## Product development dashboard (primary)
 
