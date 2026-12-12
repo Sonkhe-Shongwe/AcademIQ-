@@ -1,17 +1,17 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-12: EV-0238 P3 partial runtime and fixture correction; no new earned acceptance.
+Updated 2026-12-12: EV-0239 bounded portable P3-M01/M02 and FX-10 closure.
 
 ## Product development dashboard (primary)
 
-P0/P1/P2 accepted at bounded scope. P3-M01 started; see [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
+P0/P1/P2 accepted at bounded scope. P3-M01/M02 verified, M03 next; see [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
 
 | Package | Deliverable | Implemented milestones | Verified milestones | Formal checks | Closure |
 | --- | --- | ---: | ---: | ---: | --- |
 | P0 | Desktop foundation and database | 9/9 (100%) | 9/9 (100%) | 3/3 | Accepted; bounded elevated synthetic delivery |
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P2 | Tasks, assessments and overview | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
-| P3 | Calendar and replanning | 0/5 (0%) | 0/5 (0%) | 0/3 | M01 partial input/storage candidate |
+| P3 | Calendar and replanning | 2/5 (40%) | 2/5 (40%) | 1/3 | M01/M02 and FX-10 bounded portable verified; M03 next |
 | P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P6 | Academic updates and revisions | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
@@ -20,11 +20,17 @@ P0/P1/P2 accepted at bounded scope. P3-M01 started; see [fixed milestones](DEVEL
 | P9 | Integrated quality and recovery | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 | P10 | Packaging and release readiness | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 
-Packages formally closed: 3/11 (27.3%). Original delivery checks earned: 9/33 (27.3%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
+Packages formally closed: 3/11 (27.3%). Original delivery checks earned: 10/33 (30.3%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
 
 ## Active P3 milestone evidence
 
-P3-M01: [EV-0227](evidence/2026-12-12-EV-0227-p3-planning-inputs.md) pure availability/commitment recurrence and workload projection, 21/21 isolated V8 checks; [EV-0228](evidence/2026-12-12-EV-0228-p3-planning-storage-candidate.md) inactive SQL/transaction port and typed official/personal deadline codec, [EV-0229](evidence/2026-12-12-EV-0229-p3-planning-deadline-correction.md) corrected 17/17 isolated checks (supersedes overlapping EV-0228 count). [EV-0230](evidence/2026-12-12-EV-0230-p3-v13-profile-candidate.md) explicit v13 storage/dispatcher/sealed recovery source; 9 actual SQLite cases authored but unexecuted ([EV-0231](evidence/2026-12-12-EV-0231-p3-checkpoint-reconciliation.md) inventory correction). [EV-0232](evidence/2026-12-12-EV-0232-p3-workload-snapshot.md) v14 session storage and unified snapshot candidate, 13/13 isolated checks; seven additional SQLite cases authored, all 16 v13/v14 cases unexecuted. [EV-0233](evidence/2026-12-12-EV-0233-p3-architecture-remediation.md) scoped stale proposal invalidation and session risk candidate; 13 new isolated and 13 rerun snapshot checks, 18 total authored SQLite cases unexecuted. [EV-0234](evidence/2026-12-12-EV-0234-p3-bounded-context.md) bounded canonical context, 15 new isolated checks and 21 rerun input checks; [EV-0235](evidence/2026-12-12-EV-0235-p3-independent-validator.md) independent validator, 26 new isolated and 15 context rerun checks. [EV-0236](evidence/2026-12-12-EV-0236-p3-validator-hardening.md) exact UTF-8/DTO, indexed validation and end-only midnight; 7 new isolated checks, 62 rerun. [EV-0238](evidence/2026-12-12-EV-0238-p3-runtime-fixture-correction.md) m237 owner-observed 124/482 passed, v13 SQLite and core digest passed, v14 workload-store stopped on strict prototype mismatch; fixture-only correction, m238 pending. M01/M02 runtime completion, reviewed cutoff/preference and broader integration remain outstanding. No formal credit.
+| Milestone | Status | Decisive evidence / remaining work |
+| --- | --- | --- |
+| P3-M01 | Verified, bounded portable | [EV-0239](evidence/2026-12-12-EV-0239-p3-m01-m02-bounded-closure.md): typed scheduling inputs, workload, protected records, v13/v14 SQLite migration/recovery/consistency, exact overnight split and canonical SHA-256 context. |
+| P3-M02 | Verified, bounded portable; original FX-10/P3-C01 passed | EV-0239: 30/30 independent validator; 133 planning and 349 affected regression checks, 482/482 across 30 suites, 69 pins. m237 124 retained + m238 358 new. |
+| P3-M03 | Next | Reviewed cutoff/preference semantics, deterministic allocator, FX-11 feasible/shortfall/UNKNOWN and applicable TG04 evidence. |
+
+[EV-0227–0238 chronology](evidence/README.md) retains source, isolated checks, failed fixture and correction. No full TG04, performance, integrated UI or product acceptance credit. Reviewed cutoff/preference and broader integration remain outstanding.
 
 ## Completed P2 milestone evidence
 
@@ -63,7 +69,7 @@ Counts apply at their exact pins; never sum overlapping suites. P2-C01/FX-07 EV-
 | --- | ---: |
 | Accepted planning milestones | 5/8 (62.5%) |
 | P-series packages started | 4/11 (36.4%) |
-| Full delivery checks | 9/33 (27.3%) |
+| Full delivery checks | 10/33 (30.3%) |
 | Product AC-01–AC-12 | 0/12 |
 | Foundation F-01–F-04 | 0/4 |
 | Technical gates TG01–TG08 | 0/8 |
@@ -86,7 +92,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [EV-0238 m238 runtime resume](implementation/P3_M01_M02_VERIFICATION_HANDOFF.md), 358 scheduled across 22 suites; 124 retained pending read-only receipt reconciliation; owner-local action pending. Reconcile results and reviewed cutoff/preference integration before M03. P2 closed, native grants consumed.
+Next: P3-M03 / FX-11 reviewed cutoff/preference semantics and deterministic validated capacity-aware allocation, then applicable TG04 comparison/scale/timeout evidence. [M01/M02 runtime handoff](implementation/P3_M01_M02_VERIFICATION_HANDOFF.md) consumed; no owner-local action pending. P2 closed, native grants consumed.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

@@ -268,8 +268,8 @@
         {
           "id": "P3-C01",
           "description": "Independent validator rejects overlaps, unavailable slots, cycles, deadline/zone and lock violations",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-12-EV-0239-p3-m01-m02-bounded-closure.md"
         },
         {
           "id": "P3-C02",
@@ -284,7 +284,7 @@
           "evidence": null
         }
       ],
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "P4",
