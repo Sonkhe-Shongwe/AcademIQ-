@@ -715,3 +715,7 @@ Trusted SESSION projection composed only into explicit v16 profile. Exact public
 ## 2026-12-12 | EV-0289 P4 sealed v16 custody
 
 Explicit v16 sealed backup, staged restore and v15-to-v16 copy upgrade with exact prior-row/custody preservation and lineage validation. 419/419 affected checks, 10 new actual custody cases; active epoch and fallback pending, no formal credit.
+
+## 2026-12-12 | EV-0290 P4 bounded v16 epoch controller
+
+Trusted v16 active controller and epoch-scoped command/worker facade, actual FX-13 lost-cancel synthetic-receipt scenario, lease and interrupted publication. 424/424 affected checks. Unsettled effects and older overlapping generation gaps fail closed; no schema change, native activation or formal credit.

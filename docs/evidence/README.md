@@ -293,6 +293,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0287 | [P4 SESSION reminder component seam](2026-12-12-EV-0287-p4-session-reminder-seam.md) | 10/10 real component seam +23/23 command regressions; actual store source blocked, no admission |
 | EV-0288 | [P4 actual v16 SESSION admission](2026-12-12-EV-0288-p4-v16-session-admission.md) | Exact public tree recovered; 250/250 affected checks; sealed custody and epoch pending |
 | EV-0289 | [P4 sealed v16 custody](2026-12-12-EV-0289-p4-sealed-v16-custody.md) | 419/419 affected checks; active epoch/finality and fallback pending |
+| EV-0290 | [P4 bounded v16 active epoch controller](2026-12-12-EV-0290-p4-bounded-v16-epoch-controller.md) | 424/424 checks; FX-13 scenario, overlapping restore/finality/fallback pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

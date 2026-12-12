@@ -79,7 +79,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. EV-0289 sealed v16 custody and lineage verified, 419/419 affected checks; active restore epoch and fallback open. P4 0/5 milestones, 0/3 formal; TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. EV-0290 bounded v16 epoch controller and FX-13 lost-cancel scenario verified, 424/424 affected checks; overlapping older restore and fallback open. P4 0/5 milestones, 0/3 formal; TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -624,6 +624,16 @@
       "path": "tests/portable/session_reminder_custody.test.cjs",
       "purpose": "EV-0289 10 actual sealed v15-to-v16 migration, backup, restore staging, interruption, tamper and history-preservation cases.",
       "status": "tested"
+    },
+    {
+      "path": "src/portable/core/academic_activation.cjs",
+      "purpose": "EV-0290 explicit v16 bounded active epoch controller, scoped command/worker facade, exclusive lease and conservative restore preflight; no older overlap jump or native admission.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/session_reminder_activation.test.cjs",
+      "purpose": "EV-0290 five actual v16 controller cases with four target types, FX-13 synthetic receipts, restart, gap refusal and child-process publication interruption.",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -632,7 +642,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0289 actual sealed v15-to-v16 upgrade, backup and restore staging; 10/10 new custody and lineage checks plus 409/409 affected regressions, 419/419 across 34 suites. Preserve v1-v15 prefix and every existing row; reject inadmissible v15 SESSION history. Active epoch/finality and fallback pending. P4 0/5, 0/3; overall 12/33, 4/11 closed.",
+    "evidenceSummary": "EV-0290 bounded v16 active epoch controller and FX-13 lost cancel scenario, 5/5 new actual controller cases plus 419/419 regressions, 424/424 across 35 suites. All four target types suppressed at activation; unresolved external effects and older overlapping generation gaps fail closed. Synthetic adapter finality only; full restore/fallback open. P4 0/5, 0/3; overall 12/33, 4/11 closed.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -750,8 +760,8 @@
     {
       "id": "AQ-P4-M01-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0289 actual v16 SESSION admission/lifecycle and sealed custody verified; active restore epoch, cross-process lease, adapter finality and fallback remain unverified.",
-      "mitigation": "Implement trusted active restore epoch fence and lost cancellation receipt reconciliation FX-13, then FX-15 fallback. Preserve original FX-13/14/15, applicable TG obligations and native hold."
+      "summary": "EV-0290 actual v16 controller verified with synthetic adapter outcomes; same-root exclusive controller lease and epoch fences proven in bounded Linux fixtures. Older overlapping restore high-water gaps and unsettled external effects refused; actual adapter finality and fallback unverified.",
+      "mitigation": "Implement trusted older-snapshot generation jump without weakening ordinary inserts or changing v1-v16 prefix; do not discard unknown effects or infer finality. Then FX-15 fallback and applicable closure. Native FX-14 and TG obligations retained."
     }
   ],
   "blockers": [
@@ -791,7 +801,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "0863576dff2beed4d401630f447807e303d2bbf2",
+      "remoteHeadSha": "29af0650663eb191bd855cca3aaecce7ab9530fb",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -800,7 +810,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0289 sealed v16 migration, backup and restore staging verified, 419/419 affected checks. Next implement trusted active restore epoch fence and lost cancellation receipt reconciliation (FX-13), preserving historical generation gaps, unknown external effects and exact v1-v16 migration prefix; then in-app fallback FX-15 and applicable P4 closure evidence. Do not activate restored store or issue native work without trusted fence and applicable authority. P4-M01/M02 open, 0/5 and 0/3; overall 12/33, 4/11. R0 ADR-024; native FX-14, installs, CI, private transfer, paid services, release and A7 held. No owner-local action pending.",
+  "nextAuthorizedAction": "EV-0290 bounded v16 epoch controller and actual FX-13 synthetic-adapter sequence verified, 424/424 affected checks. Next resolve overlapping older snapshot restore high-water gaps with explicit trusted epoch-fence path; preserve exact v1-v16 migration prefix and strict ordinary insertion, no fabricated intent history, no discarded uncertain effects. Unsettled effects remain refused until trusted finality; then FX-15 in-app fallback and applicable P4 closure evidence. P4-M01/M02 open, 0/5 and 0/3; overall 12/33, 4/11. R0 ADR-024; native FX-14, installs, CI, private transfer, paid services, release and A7 held. No owner-local action pending.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -949,6 +959,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0289-p4-sealed-v16-custody.md",
       "role": "EV-0289 actual sealed v15-to-v16 upgrade, backup and restore staging; 10/10 new custody and lineage checks plus 409/409 affected regressions, 419/419 across 34 suites. Preserve v1-v15 prefix and every existing row; reject inadmissible v15 SESSION history. Active epoch/finality and fallback pending. P4 0/5, 0/3; overall 12/33, 4/11 closed."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0290-p4-bounded-v16-epoch-controller.md",
+      "role": "EV-0290 bounded v16 active epoch controller and FX-13 lost cancel scenario, 5/5 new actual controller cases plus 419/419 regressions, 424/424 across 35 suites. All four target types suppressed at activation; unresolved external effects and older overlapping generation gaps fail closed. Synthetic adapter finality only; full restore/fallback open. P4 0/5, 0/3; overall 12/33, 4/11 closed."
     }
   ],
   "existingGovernance": {
@@ -981,6 +995,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "ba430afc096ba921a0de3b629e164329d85d17447f1f6a159d082acb273fac8b"
+    "canonicalSha256": "841baa4d97cdd4debaf76e602717ef2c73faea4c54a61cd149bd6259a84fb41f"
   }
 }

@@ -3,14 +3,15 @@
 // native scheduler, worker process integration or power-loss claim.
 const fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto'),{DatabaseSync}=require('node:sqlite');
-const {openAcademicStore,academicMigrations,openAssessmentStore,assessmentMigrations,openPersonalTargetStore,personalTargetMigrations,openTaskManagementStore,taskManagementMigrations,openTaskDependencyStore,taskDependencyMigrations,openPlanningStore,planningMigrations,openWorkloadStore,workloadMigrations}=require('./sqlite_store.cjs');
+const {openAcademicStore,academicMigrations,openAssessmentStore,assessmentMigrations,openPersonalTargetStore,personalTargetMigrations,openTaskManagementStore,taskManagementMigrations,openTaskDependencyStore,taskDependencyMigrations,openPlanningStore,planningMigrations,openWorkloadStore,workloadMigrations,openSessionReminderStore,sessionReminderMigrations}=require('./sqlite_store.cjs');
 const {assertPrivateDatabase}=require('./storage_guards.cjs');
 const {openCustody,fileIO:{privateDir,syncDir,writeNew,read}}=require('./file_custody.cjs');
-const {createAcademicBackup,validateAcademicBackup,createAssessmentBackup,validateAssessmentBackup,createPersonalTargetBackup,validatePersonalTargetBackup,createTaskManagementBackup,validateTaskManagementBackup,createTaskDependencyBackup,validateTaskDependencyBackup,createPlanningBackup,validatePlanningBackup,createWorkloadBackup,validateWorkloadBackup,backupIO:{academicInventory,assessmentInventory,personalTargetInventory,taskManagementInventory,taskDependencyInventory,planningInventory,workloadInventory,root,names}}=require('./private_backup.cjs');
-const {validateAcademicGeneration,validateAssessmentGeneration,validatePersonalTargetGeneration,validateTaskManagementGeneration,validateTaskDependencyGeneration,validatePlanningGeneration,validateWorkloadGeneration}=require('./restore_staging.cjs');
+const {createAcademicBackup,validateAcademicBackup,createAssessmentBackup,validateAssessmentBackup,createPersonalTargetBackup,validatePersonalTargetBackup,createTaskManagementBackup,validateTaskManagementBackup,createTaskDependencyBackup,validateTaskDependencyBackup,createPlanningBackup,validatePlanningBackup,createWorkloadBackup,validateWorkloadBackup,createSessionReminderBackup,validateSessionReminderBackup,backupIO:{academicInventory,assessmentInventory,personalTargetInventory,taskManagementInventory,taskDependencyInventory,planningInventory,workloadInventory,sessionReminderInventory,root,names}}=require('./private_backup.cjs');
+const {validateAcademicGeneration,validateAssessmentGeneration,validatePersonalTargetGeneration,validateTaskManagementGeneration,validateTaskDependencyGeneration,validatePlanningGeneration,validateWorkloadGeneration,validateSessionReminderGeneration}=require('./restore_staging.cjs');
 const {createDispatcher}=require('./command_boundary.cjs');
-const {handlers}=require('./academic_records.cjs');
+const {handlers,p4ReminderHandlers}=require('./academic_records.cjs');
 const {invalidateProposedPlans}=require('./planning_consistency.cjs');
+const {createReminderScopeReader}=require('./reminder_dispatcher.cjs');
 const {createPlanningPreview}=require('./planning_proposals.cjs');
 const hash=b=>createHash('sha256').update(b).digest('hex'),json=o=>Buffer.from(JSON.stringify(o));
 const id=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(s);
@@ -28,7 +29,26 @@ function water(rows){if(!Array.isArray(rows)||rows.length>MAX_RULES)fail('ACTIVA
 function merge(m,rows){for(const [k,n] of water(rows))m.set(k,Math.max(m.get(k)||0,n));if(m.size>MAX_RULES)fail('ACTIVATION_RULE_LIMIT');return m;}
 function readWater(db,w){const rows=db.prepare('SELECT occurrence_id,MAX(generation) AS generation FROM reminder_intent WHERE workspace_id=? GROUP BY occurrence_id ORDER BY occurrence_id LIMIT 1001').all(w).map(r=>[r.occurrence_id,r.generation]);water(rows);return rows;}
 function databaseWater(file,w){const db=new DatabaseSync(file,{readOnly:true});try{return readWater(db,w);}finally{db.close();}}
-function record(w,epoch,op,prior,target,backup,high,assessment=false){return {version:assessment===14?7:assessment===13?6:assessment===12?5:assessment===11?4:assessment===10?3:assessment?2:1,workspaceId:w,epoch,operationId:op,priorDigest:prior?hash(json(prior)):null,generation:target.generation,manifestSha256:target.manifestSha256,preservedDigest:backup,highWater:high};}
+// Conservative v16 activation gate: do not discard an uncertain external effect.
+// A trusted adapter's final receipts are inputs, never inferred from a timeout.
+// Pending unissued schedules are harmless and will be superseded by suppression.
+function assertRestoreSafe(file,w){
+ const db=new DatabaseSync(file,{readOnly:true});try{
+  if(db.prepare(`SELECT 1 FROM reminder_operation s LEFT JOIN reminder_operation c
+   ON c.workspace_id=s.workspace_id AND c.occurrence_id=s.occurrence_id AND c.generation=s.generation AND c.kind='CANCEL'
+   WHERE s.workspace_id=? AND s.kind='SCHEDULE' AND COALESCE((
+   (s.state IN ('PENDING','SUPERSEDED') AND s.attempts=0) OR
+   (s.state='RECONCILED' AND ((c.id IS NULL AND s.native_result IN ('ABSENT','UNSUPPORTED')) OR
+   (c.state='RECONCILED' AND c.native_result IN ('CANCELLED','ABSENT'))))),0)=0 LIMIT 1`).get(w)||
+   db.prepare("SELECT 1 FROM reminder_operation WHERE workspace_id=? AND kind='CANCEL' AND NOT (state='RECONCILED' AND native_result IN ('CANCELLED','ABSENT')) LIMIT 1").get(w))fail('ACTIVATION_EXTERNAL_UNSETTLED');
+ }finally{db.close();}
+}
+// Strict v15/v16 insert trigger is unchanged. Older overlapping snapshots that
+// require a generation jump are held rather than inventing intermediate history.
+function assertRestoreWater(file,w,high){
+ for(const [k,n] of databaseWater(file,w))if((high.get(k)||0)>n)fail('ACTIVATION_GENERATION_GAP');
+}
+function record(w,epoch,op,prior,target,backup,high,assessment=false){return {version:assessment===16?8:assessment===14?7:assessment===13?6:assessment===12?5:assessment===11?4:assessment===10?3:assessment?2:1,workspaceId:w,epoch,operationId:op,priorDigest:prior?hash(json(prior)):null,generation:target.generation,manifestSha256:target.manifestSha256,preservedDigest:backup,highWater:high};}
 function history(j,w,assessment=false){const all=names(j);if(all.length>1000||all.some(n=>!/^commit-\d{4}\.json$|^intent-[A-Za-z0-9][A-Za-z0-9_-]{0,95}\.json$/.test(n)))fail('ACTIVATION_JOURNAL');
  const files=all.filter(n=>n.startsWith('commit-')),rows=[],ops=new Set();if(files.length>MAX_EPOCH)fail('ACTIVATION_LIMIT');
  for(const [i,n] of files.entries()){
@@ -44,11 +64,11 @@ function verifyLive(store,dir,w,assessment=false){
  // Snapshot under the existing trusted lease; verify the live inventory without
  // writing into the sealed generation. Only delete a generated successful probe.
  const temp=fs.mkdtempSync(path.join(dir,'.verify-'));
- const out=store.withSnapshot(w,path.join(temp,'snapshot.sqlite'),()=>{(assessment===14?workloadInventory:assessment===13?planningInventory:assessment===12?taskDependencyInventory:assessment===11?taskManagementInventory:assessment===10?personalTargetInventory:assessment?assessmentInventory:academicInventory)(temp,w,path.join(dir,'custody',w),false);return databaseWater(path.join(temp,'snapshot.sqlite'),w);});
+ const out=store.withSnapshot(w,path.join(temp,'snapshot.sqlite'),()=>{(assessment===16?sessionReminderInventory:assessment===14?workloadInventory:assessment===13?planningInventory:assessment===12?taskDependencyInventory:assessment===11?taskManagementInventory:assessment===10?personalTargetInventory:assessment?assessmentInventory:academicInventory)(temp,w,path.join(dir,'custody',w),false);return databaseWater(path.join(temp,'snapshot.sqlite'),w);});
  fs.rmSync(temp,{recursive:true});return out;
 }
 function copyCandidate(gens,dir,w,target,assessment=false){
- const validate=assessment===14?validateWorkloadGeneration:assessment===13?validatePlanningGeneration:assessment===12?validateTaskDependencyGeneration:assessment===11?validateTaskManagementGeneration:assessment===10?validatePersonalTargetGeneration:assessment?validateAssessmentGeneration:validateAcademicGeneration,inventory=assessment===14?workloadInventory:assessment===13?planningInventory:assessment===12?taskDependencyInventory:assessment===11?taskManagementInventory:assessment===10?personalTargetInventory:assessment?assessmentInventory:academicInventory;
+ const validate=assessment===16?validateSessionReminderGeneration:assessment===14?validateWorkloadGeneration:assessment===13?validatePlanningGeneration:assessment===12?validateTaskDependencyGeneration:assessment===11?validateTaskManagementGeneration:assessment===10?validatePersonalTargetGeneration:assessment?validateAssessmentGeneration:validateAcademicGeneration,inventory=assessment===16?sessionReminderInventory:assessment===14?workloadInventory:assessment===13?planningInventory:assessment===12?taskDependencyInventory:assessment===11?taskManagementInventory:assessment===10?personalTargetInventory:assessment?assessmentInventory:academicInventory;
  const proof=validate(gens,w,target.generation);
  if(!same(proof,target))fail('SELECTION_DIGEST');
  const source=path.join(gens,'generation-'+target.generation),m=JSON.parse(read(path.join(source,'manifest.json'),RECORD_MAX));
@@ -64,14 +84,14 @@ function reconcile(file,w,op,high,assessment=false){
  // All native_ref values are NULL by immutable v7 schema; no native calls.
  assertPrivateDatabase(file);const db=new DatabaseSync(file);let begun=false;
  try{db.exec('PRAGMA foreign_keys=ON; PRAGMA synchronous=FULL; BEGIN IMMEDIATE');begun=true;
-  const rules=db.prepare('SELECT r.*,t.version AS task_version FROM reminder_rule r JOIN task t ON t.id=r.task_id AND t.workspace_id=r.workspace_id WHERE r.workspace_id=? ORDER BY r.id LIMIT 1001').all(w);
+  const rules=assessment===16?db.prepare("SELECT r.*,CASE r.target_kind WHEN 'TASK' THEN t.version WHEN 'ASSESSMENT' THEN a.version WHEN 'SESSION' THEN s.version WHEN 'CUSTOM' THEN 1 END AS task_version FROM reminder_rule r LEFT JOIN task t ON t.id=r.task_id AND t.workspace_id=r.workspace_id LEFT JOIN assessment a ON a.id=r.assessment_id AND a.workspace_id=r.workspace_id LEFT JOIN study_session s ON s.id=r.session_id AND s.workspace_id=r.workspace_id WHERE r.workspace_id=? ORDER BY r.id LIMIT 1001").all(w):db.prepare('SELECT r.*,t.version AS task_version FROM reminder_rule r JOIN task t ON t.id=r.task_id AND t.workspace_id=r.workspace_id WHERE r.workspace_id=? ORDER BY r.id LIMIT 1001').all(w);
   if(rules.length>MAX_RULES)fail('ACTIVATION_RULE_LIMIT');
   const prior=readWater(db,w);merge(high,prior);
   const latest=db.prepare('SELECT * FROM reminder_intent WHERE workspace_id=? AND rule_id=? ORDER BY generation DESC LIMIT 1');
   const changed=[];
   for(const r of rules){
    const k=occurrence(w,r.id),p=latest.get(w,r.id),n=high.get(k);
-   if(!p||p.occurrence_id!==k||!n||n>=LIMIT||r.version>=LIMIT)fail('ACTIVATION_REMINDER');
+   if(!p||p.occurrence_id!==k||!n||n>=LIMIT||r.version>=LIMIT||assessment===16&&(n!==p.generation||!Number.isInteger(r.task_version)))fail('ACTIVATION_REMINDER');
    if(db.prepare('UPDATE reminder_rule SET enabled=0,version=version+1 WHERE workspace_id=? AND id=? AND version=?').run(w,r.id,r.version).changes!==1)fail('ACTIVATION_REMINDER');
    db.prepare("INSERT INTO reminder_intent VALUES(?,?,?,?,'CANCELLED',NULL,?,NULL)").run(k,n+1,w,r.id,r.task_version);
    high.set(k,n+1);changed.push(r.id);
@@ -83,8 +103,8 @@ function reconcile(file,w,op,high,assessment=false){
    if(reviews.length>1000||reviews.some(r=>r.version>=LIMIT))fail('ACTIVATION_REVIEW_LIMIT');
    for(const r of reviews){if(db.prepare("UPDATE change_set SET state='STALE',version=version+1 WHERE workspace_id=? AND id=? AND version=?").run(w,r.id,r.version).changes!==1)fail('ACTIVATION_REVIEW');invalidated++;}
   }
-  const invalidatedPlans=assessment===14?invalidateProposedPlans(db,w):0;
-  const commandId='restore-'+hash(json([w,op])),event='RestoreStoreReview',payload={operationId:op,disabledRules:changed.length,...(assessment?{invalidatedReviews:invalidated}:{}),...(assessment===14?{invalidatedPlans}:{})};
+  const invalidatedPlans=[14,16].includes(assessment)?invalidateProposedPlans(db,w):0;
+  const commandId='restore-'+hash(json([w,op])),event='RestoreStoreReview',payload={operationId:op,disabledRules:changed.length,...(assessment?{invalidatedReviews:invalidated}:{}),...([14,16].includes(assessment)?{invalidatedPlans}:{})};
   db.prepare('UPDATE workspace SET version=version+1 WHERE id=?').run(w);
   const result={commandId,recordIds:[w],resultVersions:{[w]:ws.version+1},warnings:[],pendingExternalOperations:[]};
   db.prepare('INSERT INTO operation_receipt VALUES(?,?,?,?,?,?)').run(w,commandId,event,hash(json(payload)),JSON.stringify(result),Date.now());
@@ -94,7 +114,7 @@ function reconcile(file,w,op,high,assessment=false){
  }catch(e){if(begun)db.exec('ROLLBACK');throw e;}finally{db.close();}
 }
 function openControllerInternal({root:base,generations:gens,workspaceId:w,boundary,enabledOperations},assessment){
- const validateGeneration=assessment===14?validateWorkloadGeneration:assessment===13?validatePlanningGeneration:assessment===12?validateTaskDependencyGeneration:assessment===11?validateTaskManagementGeneration:assessment===10?validatePersonalTargetGeneration:assessment?validateAssessmentGeneration:validateAcademicGeneration,validateBackup=assessment===14?validateWorkloadBackup:assessment===13?validatePlanningBackup:assessment===12?validateTaskDependencyBackup:assessment===11?validateTaskManagementBackup:assessment===10?validatePersonalTargetBackup:assessment?validateAssessmentBackup:validateAcademicBackup,createBackup=assessment===14?createWorkloadBackup:assessment===13?createPlanningBackup:assessment===12?createTaskDependencyBackup:assessment===11?createTaskManagementBackup:assessment===10?createPersonalTargetBackup:assessment?createAssessmentBackup:createAcademicBackup,openStore=assessment===14?openWorkloadStore:assessment===13?openPlanningStore:assessment===12?openTaskDependencyStore:assessment===11?openTaskManagementStore:assessment===10?openPersonalTargetStore:assessment?openAssessmentStore:openAcademicStore,schema=assessment===14?workloadMigrations:assessment===13?planningMigrations:assessment===12?taskDependencyMigrations:assessment===11?taskManagementMigrations:assessment===10?personalTargetMigrations:assessment?assessmentMigrations:academicMigrations;
+ const validateGeneration=assessment===16?validateSessionReminderGeneration:assessment===14?validateWorkloadGeneration:assessment===13?validatePlanningGeneration:assessment===12?validateTaskDependencyGeneration:assessment===11?validateTaskManagementGeneration:assessment===10?validatePersonalTargetGeneration:assessment?validateAssessmentGeneration:validateAcademicGeneration,validateBackup=assessment===16?validateSessionReminderBackup:assessment===14?validateWorkloadBackup:assessment===13?validatePlanningBackup:assessment===12?validateTaskDependencyBackup:assessment===11?validateTaskManagementBackup:assessment===10?validatePersonalTargetBackup:assessment?validateAssessmentBackup:validateAcademicBackup,createBackup=assessment===16?createSessionReminderBackup:assessment===14?createWorkloadBackup:assessment===13?createPlanningBackup:assessment===12?createTaskDependencyBackup:assessment===11?createTaskManagementBackup:assessment===10?createPersonalTargetBackup:assessment?createAssessmentBackup:createAcademicBackup,openStore=assessment===16?openSessionReminderStore:assessment===14?openWorkloadStore:assessment===13?openPlanningStore:assessment===12?openTaskDependencyStore:assessment===11?openTaskManagementStore:assessment===10?openPersonalTargetStore:assessment?openAssessmentStore:openAcademicStore,schema=assessment===16?sessionReminderMigrations:assessment===14?workloadMigrations:assessment===13?planningMigrations:assessment===12?taskDependencyMigrations:assessment===11?taskManagementMigrations:assessment===10?personalTargetMigrations:assessment?assessmentMigrations:academicMigrations;
  root(base);root(gens);if(!id(w)||base===gens||base.startsWith(gens+path.sep)||gens.startsWith(base+path.sep)||!Array.isArray(enabledOperations)||!boundary)fail('ACTIVATION_SCOPE');
  // A separate SQLite RESERVED writer lock is held for controller lifetime.
  // All admitted operations use this facade; arbitrary direct opens are outside
@@ -122,7 +142,7 @@ function openControllerInternal({root:base,generations:gens,workspaceId:w,bounda
   }catch(e){s.close();throw e;}
  }
  try{
-  const marker=path.join(base,'assessment-profile.json'),profile=json({schemaVersion:assessment===14?14:assessment===13?13:assessment===12?12:assessment===11?11:assessment===10?10:9,workspaceId:w});
+  const marker=path.join(base,'assessment-profile.json'),profile=json({schemaVersion:assessment===16?16:assessment===14?14:assessment===13?13:assessment===12?12:assessment===11?11:assessment===10?10:9,workspaceId:w});
   if(assessment){
    if(exists(marker)){if(!read(marker,1024).equals(profile))fail('ACTIVATION_PROFILE');}
    else {if(names(base).some(n=>!['lease.sqlite','lease.sqlite-journal','lease.sqlite-wal','lease.sqlite-shm'].includes(n)))fail('ACTIVATION_PROFILE');writeNew(marker,profile);}
@@ -136,8 +156,23 @@ function openControllerInternal({root:base,generations:gens,workspaceId:w,bounda
   current(){available();return publicSelection(selected);},
   // Read callback is trusted synchronous core code, never a renderer API.
   read(epoch,f){return run(epoch,()=>store.transaction(w,f));},
-  planningPreview(epoch,raw){if(assessment!==14)fail('PERMISSION_DENIED');return run(epoch,()=>createPlanningPreview({boundary,store}).execute(raw,ctx));},
-  execute(epoch,raw){return run(epoch,()=>createDispatcher({boundary,store,digest:hash,handlers:handlers(!!assessment,[10,11,12,13,14].includes(assessment),[11,12,13,14].includes(assessment),[12,13,14].includes(assessment),[13,14].includes(assessment),assessment===14)}).execute(raw,ctx));},
+  planningPreview(epoch,raw){if(![14,16].includes(assessment))fail('PERMISSION_DENIED');return run(epoch,()=>createPlanningPreview({boundary,store}).execute(raw,ctx));},
+  execute(epoch,raw){return run(epoch,()=>createDispatcher({boundary,store,digest:hash,handlers:assessment===16?p4ReminderHandlers():handlers(!!assessment,[10,11,12,13,14].includes(assessment),[11,12,13,14].includes(assessment),[12,13,14].includes(assessment),[13,14].includes(assessment),assessment===14)}).execute(raw,ctx));},
+  ...(assessment===16?{
+   reminderScope(epoch,raw){return run(epoch,()=>createReminderScopeReader({boundary,store,handlers:p4ReminderHandlers()}).read(raw,ctx));},
+   // All worker calls carry the active epoch, including late responses/recovery.
+   reminderList(epoch,after='',limit=100){return run(epoch,()=>store.reminderWorker(w).list(after,limit));},
+   reminderIssue(epoch,id,now){return run(epoch,()=>{
+    // IDs from earlier epochs must never be re-issued even if a restored rule
+    // or newly created identity collides. No cancellation is needed for the
+    // settled/superseded history admitted at activation.
+    const match=/^(?:schedule|cancel)-(occ-[a-f0-9]{64})-([1-9][0-9]*)$/.exec(id);
+    if(!match||Number(match[2])<=(water(selected.highWater).get(match[1])||0))return null;
+    return store.reminderWorker(w).issue(id,now);
+   });},
+   reminderRecord(epoch,id,attempt,result,now){return run(epoch,()=>store.reminderWorker(w).record(id,attempt,result,now));},
+   reminderRecover(epoch,now){return run(epoch,()=>store.reminderWorker(w).recover(now));}
+  }:{}),
   activate({operationId:op,expected,target,replacementConfirmed}){
    available();if(replacementConfirmed!==true||!id(op)||!id(target?.generation)||!digest(target?.manifestSha256))fail('RESTORE_CONFIRMATION');
    const rows=history(j,w,assessment),prior=rows.find(r=>r.operationId===op);
@@ -146,8 +181,18 @@ function openControllerInternal({root:base,generations:gens,workspaceId:w,bounda
    if(rows.length>=MAX_EPOCH)fail('ACTIVATION_LIMIT');
    busy=true;try{
     const high=water(selected?.highWater||[]);let backup=null;
+    if(assessment===16){
+     if(!same(validateGeneration(gens,w,target.generation),target))fail('SELECTION_DIGEST');
+     if(store){const file=path.join(active(selected),'snapshot.sqlite');assertRestoreSafe(file,w);merge(high,databaseWater(file,w));}
+     const file=path.join(gens,'generation-'+target.generation,'snapshot.sqlite');assertRestoreSafe(file,w);assertRestoreWater(file,w,high);
+    }
     if(store){const proof=createBackup(store,path.join(active(selected),'custody'),preserved,w,op);backup=proof.manifestSha256;merge(high,databaseWater(path.join(preserved,'backup-'+op,'snapshot.sqlite'),w));}
     const dir=path.join(base,'active-'+op);copyCandidate(gens,dir,w,target,assessment);
+    if(assessment===16){
+     // Recheck the exact verified copies used for the switch.
+     if(backup)assertRestoreSafe(path.join(preserved,'backup-'+op,'snapshot.sqlite'),w);
+     const file=path.join(dir,'snapshot.sqlite');assertRestoreSafe(file,w);assertRestoreWater(file,w,high);
+    }
     reconcile(path.join(dir,'snapshot.sqlite'),w,op,high,assessment);
     const rec=record(w,rows.length+1,op,selected,target,backup,canonicalWater(high),assessment);
     const b=json(rec);if(b.length>RECORD_MAX)fail('ACTIVATION_LIMIT');
@@ -170,4 +215,5 @@ const openTaskManagementController=q=>openControllerInternal(q,11);
 const openTaskDependencyController=q=>openControllerInternal(q,12);
 const openPlanningController=q=>openControllerInternal(q,13);
 const openWorkloadController=q=>openControllerInternal(q,14);
-module.exports={openWorkloadController,openPlanningController,openTaskDependencyController,openController,openAssessmentController,openPersonalTargetController,openTaskManagementController};
+const openSessionReminderController=q=>openControllerInternal(q,16);
+module.exports={openSessionReminderController,openWorkloadController,openPlanningController,openTaskDependencyController,openController,openAssessmentController,openPersonalTargetController,openTaskManagementController};
