@@ -502,12 +502,12 @@
     },
     {
       "path": "src/portable/workspace/server.cjs",
-      "purpose": "EV-0296 actual integrated v16 reminder management HTTP journey and affected UI regression; exact tested blob 55a9fa66d55e730602a982aa3123bb06e53bbb7a. Browser/keyboard remains pending.",
+      "purpose": "EV-0299 Passes explicit v16 review presentation flag; integrated and legacy HTTP verified.",
       "status": "tested"
     },
     {
       "path": "src/portable/workspace/assessment_ui.cjs",
-      "purpose": "EV-0296 actual integrated v16 reminder management HTTP journey and affected UI regression; exact tested blob 4a21a6e1ac27cdd1ae5a5709c4d95320dabd12cf. Browser/keyboard remains pending.",
+      "purpose": "EV-0299 V16 assessment correction/withdrawal review exposes active linked reminder count; legacy text preserved.",
       "status": "tested"
     },
     {
@@ -517,7 +517,7 @@
     },
     {
       "path": "tests/portable/integrated_workspace_http.test.cjs",
-      "purpose": "EV-0296 actual integrated v16 reminder management HTTP journey and affected UI regression; exact tested blob ec0b203d5d868dea95e13287c236fb6547f7176e. Browser/keyboard remains pending.",
+      "purpose": "EV-0299 Actual integrated journey verifies preview does not mutate and correct linked count before confirmation.",
       "status": "tested"
     },
     {
@@ -534,6 +534,26 @@
       "path": "tests/portable/integrated_plan_reminder_http.test.cjs",
       "purpose": "EV-0298 Actual same-host plan/replan/restart/reminder retirement, unknown and stale/replay fixture.",
       "status": "tested"
+    },
+    {
+      "path": "tests/portable/integrated_workspace_browser_host.cjs",
+      "purpose": "EV-0299 Synthetic stdin-only test host, actual HTTP start/restart/stop verified.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/integrated_workspace_browser.py",
+      "purpose": "EV-0299 20-case actual integrated browser/keyboard journey authored and syntax checked, unexecuted due agent policy.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_browser_handoff.py",
+      "purpose": "EV-0299 Browser-only owner handoff verifies archive and runtime; archive verifier executed, WSL end-to-end run pending.",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P4_BROWSER_VERIFICATION_HANDOFF.md",
+      "purpose": "EV-0299 active owner-local browser-only b299 invocation and scope; no new native authority.",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -542,7 +562,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0298 99/99 targeted, actual same-host plan/replan/restart, FX-13 current actual controller passed with synthetic receipts. M01/M02 verified, P4-C01 passed once. EV-0296 90/90 and EV-0294 443/443+1/1 prior evidence retained, not added. Actual browser/keyboard, native adapter and FX-15 target proof remain.",
+    "evidenceSummary": "EV-0299 36/36 affected HTTP/component checks; assessment linked reminder impact before confirmation; actual private test host start/reopen/stop and exact 163-file archive verifier passed. 20 browser checks authored, 0 executed. EV-0298 99/99 and bounded FX-13 retained at prior source, not added. P4 2/5, 1/3; native target and keyboard proof open.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -661,8 +681,8 @@
     {
       "id": "AQ-P4-M01-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0298 bounded M01/M02 and portable FX-13 passed; actual integrated plan review, replan and host/controller restart verified. Browser/keyboard, native adapter finality and FX-15 target/FX-14 remain.",
-      "mitigation": "Obtain browser/keyboard evidence for integrated P4 in existing permitted runtime; reconcile target/native authority and original FX-15/14 requirements. No policy bypass or new installation. Current-list management only; explicit review before reconfiguration, no automatic re-enable. No mandatory standalone disabled-rule UI identified in C07/FX-13/15."
+      "summary": "EV-0298 M01/M02 and FX-13 passed; EV-0299 actual assessment linked reminder review 36/36 affected. Twenty browser cases and one owner-local handoff prepared, unexecuted. Native finality and FX-15 target/FX-14 remain.",
+      "mitigation": "Use exact b299 in previously permitted private non-root Ubuntu companion, Administrator PowerShell host, existing tools only; preserve STOP and do not rerun blindly. Reconcile native target authorization separately; no settings changes, installation or policy bypass."
     }
   ],
   "blockers": [
@@ -708,7 +728,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "9f4a6d65cd0849b8d259c21bdb9a3ec0a03e561c",
+      "remoteHeadSha": "29e91ebb339030e501214060880e21b21044712a",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -717,7 +737,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0298 P4 reminder-aware integrated planning/replan and restart 99/99 targeted; M01/M02 verified and shared portable FX-13/P4-C01 passed. Next P4-M04/M05: prepare one bounded actual integrated browser/keyboard journey using the existing permitted owner-local runtime if indispensable; verify common workspace, all reminder controls, reviewed plan impact/reject/accept, restart and fallback. No bypass/install or repeated unaffected tests. FX-15 portable+target still requires target evidence; FX-14 actual native adapter held pending applicable explicit authority. Do not expand scope, auto-reenable disabled rules or add snooze; richer disabled history UI nonblocking absent adopted requirement. P4 2/5 verified and 1/3 checks; overall 13/33, 4/11 packages. R0 ADR-024; native activation, installation, CI, private transfer, paid services, release and A7 held. Keep existing public reconstruction and minimize owner transfers.",
+  "nextAuthorizedAction": "EV-0299 assessment reminder-impact review 36/36 affected, synthetic browser host restart and 163-file archive verifier passed; 20 actual integrated browser cases authored, 0 executed. Agent loopback policy remains blocked. Owner-local indispensable action: execute one b299 browser-only handoff docs/implementation/P4_BROWSER_VERIFICATION_HANDOFF.md from exact containing revision using Administrator PowerShell and existing private Ubuntu companion; return only JSON, preserve STOP, no blind replay, no upload or install. Reconcile actual result, then assess P4-M04/M05 and FX-15 portable+target and FX-14 authority separately. Native activation held; do not claim external delivery or full closure from browser alone. P4 2/5 verified and 1/3 checks; overall 13/33, 4/11 closed. R0 ADR-024; installs, CI, private transfer, paid services, release and A7 held.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -810,6 +830,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0298-p4-planning-reconciliation-and-fx13-closure.md",
       "role": "EV-0298 actual same-host planner/restart and bounded portable FX-13 closure, 99/99 targeted."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0299-p4-browser-handoff.md",
+      "role": "EV-0299 actual assessment reminder-impact review, 36/36 affected; browser-only b299 prepared, unexecuted."
     }
   ],
   "existingGovernance": {
@@ -842,6 +866,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "65a0c671acb889b351423fac5479fc337c6ac3ffcaa4760f0bcb180fff5daf92"
+    "canonicalSha256": "eda5e4d65e133982dee0e26dc038162ac96434a9e3025ab2e28d97f1ff9bfa0e"
   }
 }

@@ -1,0 +1,15 @@
+# P4 | Browser-only verification b299
+
+Active EV-0299 handoff under ADR-024 portable A6. EV-0298 M01/M02 and FX-13 verified bounded portable. EV-0299 assessment reminder-impact review verified by affected HTTP checks, 36/36; no additional credit. Agent browser policy blocked loopback in EV-0294 and has not been bypassed or retried. This is one indispensable owner-local browser run, not native Windows notification verification.
+
+Use Administrator PowerShell from the permanent primary clone, with the existing non-root Ubuntu-24.04 private companion and previously rights-reviewed Node/Chromium/Playwright. No installation, settings changes, second clone, checkout/reset, production data, manual screenshots, unrelated tests or uploads. No concurrent AcademIQ browser/test process. Preserve owner-local dirty and unpublished work. The agent supplies the exact containing published revision in the invocation; do not use an unpinned revision.
+
+Fetch main without merging. Verify fetched revision equals the supplied exact containing commit. Create new ignored .academiq-local/p4-browser-0299 once; if it exists, stop. Git archive only src/portable/core, src/portable/workspace, tests/portable, docs/implementation/A5_REQUEST_SCHEMAS.json and tools/diagnostics/p4_browser_handoff.py from the pinned object. Extract within that ignored folder; map folder with wslpath, then invoke:
+
+```text
+wsl.exe -d Ubuntu-24.04 -- python3 -I -S -B <mapped-folder>/source/tools/diagnostics/p4_browser_handoff.py <mapped-folder>/source.zip <exact-containing-revision>
+```
+
+[Runner](../../tools/diagnostics/p4_browser_handoff.py) exact blob 57714bbede694851990a04b2b8dbfd9d601dc1ea; verifies 163-file public archive, exact source/test tree hashes and schema, existing private runtime and pinned Node/Chromium, package versions, private attempt path. Stages synthetic source under existing companion qa/b299 only. Uses existing short profile/temp/cache/config paths; no policy changes, no network dependency downloads. [Browser journey](../../tests/portable/integrated_workspace_browser.py) has 20 expected checks, [private test host](../../tests/portable/integrated_workspace_browser_host.cjs) accepts restart/stop only through test stdin. Browser runner bounds execution to 180s, records result and private raw log. On any STOP, existing attempt, unexpected exit or incomplete count, preserve and report; no blind rerun. Process custody after a timeout is not established merely by exit status.
+
+Return only the JSON result or screenshot of the final result. COMPLETE requires 20/20 PASS lines, exact terminal marker, correct browser version and exit 0. No automatic credit from preparation, local invocation or browser version alone. Raw logs remain private in existing companion qa/b299; no raw uploads. Text/date/time inputs are filled after keyboard focus; controls/navigation use keyboard; no general accessibility certification. Native FX-14/FX-15 target evidence remains separately held; this run cannot close M05 or P4 alone.

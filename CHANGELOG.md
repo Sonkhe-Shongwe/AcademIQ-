@@ -751,3 +751,7 @@ Reconciled live P4 capability, risk, gates, authority routing and entry points; 
 ## 2026-12-12 | EV-0298 P4 reminder-aware planning and FX-13 closure
 
 Actual v16 reminder impact preview, rejection/acceptance and restart; 99/99 targeted. P4-M01/M02 verified bounded portable, original FX-13/P4-C01 passed once. Native, browser and FX-15 target obligations remain. 13/33 checks; packages 4/11.
+
+## 2026-12-12 | EV-0299 P4 assessment reminder review and browser handoff
+
+Show active linked reminder impact before assessment confirmation in v16; 36/36 affected checks. One synthetic integrated browser-only handoff b299, 20 expected checks, exact source staging and existing WSL tools only. Browser not executed, no new formal credit.
