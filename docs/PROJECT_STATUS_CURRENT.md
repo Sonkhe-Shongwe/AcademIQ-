@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-12: EV-0274 P4-M01 task lifecycle integration candidate tested.
+Updated 2026-12-12: EV-0275 P4-M01 assessment lifecycle integration candidate tested.
 
 ## Product development dashboard (primary)
 
@@ -12,7 +12,7 @@ P0/P1/P2/P3 accepted at bounded scope. P4-M01 portable intent/outbox next under 
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P2 | Tasks, assessments and overview | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P3 | Calendar and replanning | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic benchmark EV-0266 |
-| P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Active M01; task lifecycle hook 11/11 isolated task/SQLite; assessment/module hooks, dispatcher and full-store pending, native held |
+| P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Active M01; assessment hook 12/12 isolated SQLite, task hook 11/11 retained; module hook, dispatcher and full-store pending, native held |
 | P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P6 | Academic updates and revisions | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P7 | Curriculum coverage | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
@@ -26,7 +26,7 @@ Packages formally closed: 4/11 (36.4%). Original delivery checks earned: 12/33 (
 
 | Milestone | Status | Decisive evidence / remaining work |
 | --- | --- | --- |
-| P4-M01 | In progress; isolated migration candidate | [EV-0267](evidence/2026-12-12-EV-0267-p4-reminder-outbox-foundation.md): actual Node SQLite 13/13, two exact blobs; operation/observation tables, atomic intent queue, rollback/reopen. [EV-0269](evidence/2026-12-12-EV-0269-p4-v15-storage-profile.md): explicit v15 storage/sealed upgrade/backup/restore staging; 14 isolated lineage checks, 11 full-store tests authored, runtime pending. [EV-0270](evidence/2026-12-12-EV-0270-p4-reminder-target-union.md): combined target union/outbox 9/9 actual isolated SQLite; typed commands, session lifecycle and epoch pending. [EV-0271](evidence/2026-12-12-EV-0271-p4-reminder-trigger-resolver.md): pure resolver 20/20 actual isolated Node. [EV-0272](evidence/2026-12-12-EV-0272-p4-reminder-command-port.md): internal non-session command port 14/14 isolated SQLite with academic/transaction doubles; lifecycle/dispatcher pending. [EV-0273](evidence/2026-12-12-EV-0273-p4-reminder-lifecycle-port.md): lifecycle candidate 16/16 isolated SQLite with doubles. [EV-0274](evidence/2026-12-12-EV-0274-p4-task-reminder-integration.md): actual task hook 11/11 isolated task/SQLite; v15 profile wiring source-only, assessment/module hooks and dispatcher pending. [Implementation plan](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md). |
+| P4-M01 | In progress; isolated migration candidate | [EV-0267](evidence/2026-12-12-EV-0267-p4-reminder-outbox-foundation.md): actual Node SQLite 13/13, two exact blobs; operation/observation tables, atomic intent queue, rollback/reopen. [EV-0269](evidence/2026-12-12-EV-0269-p4-v15-storage-profile.md): explicit v15 storage/sealed upgrade/backup/restore staging; 14 isolated lineage checks, 11 full-store tests authored, runtime pending. [EV-0270](evidence/2026-12-12-EV-0270-p4-reminder-target-union.md): combined target union/outbox 9/9 actual isolated SQLite; typed commands, session lifecycle and epoch pending. [EV-0271](evidence/2026-12-12-EV-0271-p4-reminder-trigger-resolver.md): pure resolver 20/20 actual isolated Node. [EV-0272](evidence/2026-12-12-EV-0272-p4-reminder-command-port.md): internal non-session command port 14/14 isolated SQLite with academic/transaction doubles; lifecycle/dispatcher pending. [EV-0273](evidence/2026-12-12-EV-0273-p4-reminder-lifecycle-port.md): lifecycle candidate 16/16 isolated SQLite with doubles. [EV-0274](evidence/2026-12-12-EV-0274-p4-task-reminder-integration.md): actual task hook 11/11 isolated task/SQLite; v15 profile wiring source-only. [EV-0275](evidence/2026-12-12-EV-0275-p4-assessment-reminder-integration.md): actual assessment/review/personal target hook 12/12 isolated SQLite; module/dispatcher/full-store pending. [Implementation plan](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md). |
 
 ## Completed P3 milestone evidence
 
@@ -100,7 +100,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: P4-M01 [typed trigger/command and lifecycle integration](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md), EV-0274 task/dependency hook tested in isolation; assessment review and module archive integration before dispatcher admission next; session and active restore held pending safe integration; actual full-store runtime pending; FX-13/P4-C01 and TG02/TG05 retained. Native delivery held. No owner-local action pending; prior P3 handoffs consumed.
+Next: P4-M01 [typed trigger/command and lifecycle integration](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md), EV-0275 assessment lifecycle hook tested in isolation; module archive integration before v15 dispatcher and preview caller integration next; session and active restore held pending safe integration; actual full-store runtime pending; FX-13/P4-C01 and TG02/TG05 retained. Native delivery held. No owner-local action pending; prior P3 handoffs consumed.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

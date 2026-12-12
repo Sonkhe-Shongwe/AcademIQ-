@@ -79,7 +79,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. P4-M01 active; EV-0267 13/13 actual isolated outbox, EV-0269 v15 storage candidate 14 isolated lineage checks, EV-0270 target union 9/9 actual isolated SQLite; EV-0271 typed trigger resolver 20/20 isolated Node; EV-0272 internal command candidate 14/14 isolated SQLite; EV-0273 lifecycle candidate 16/16 isolated SQLite; EV-0274 task lifecycle hook 11/11 isolated actual task/SQLite; full-store, assessment/module lifecycle and command admission pending, 0/5 milestones, 0/3 formal. TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. P4-M01 active; EV-0267 13/13 actual isolated outbox, EV-0269 v15 storage candidate 14 isolated lineage checks, EV-0270 target union 9/9 actual isolated SQLite; EV-0271 typed trigger resolver 20/20 isolated Node; EV-0272 internal command candidate 14/14 isolated SQLite; EV-0273 lifecycle candidate 16/16 isolated SQLite; EV-0274 task lifecycle hook 11/11 isolated actual task/SQLite; EV-0275 assessment lifecycle hook 12/12 isolated actual assessment/SQLite; full-store, module lifecycle and command admission pending, 0/5 milestones, 0/3 formal. TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -312,13 +312,13 @@
     },
     {
       "path": "src/portable/core/assessment_records.cjs",
-      "purpose": "EV-0151 bounded P2 assessment foundation and evidence; integration pending; EV-0252 bounded owner-observed runtime at exact pin",
-      "status": "verified"
+      "purpose": "EV-0275 optional assessment lifecycle hook, base target scope, 12 actual isolated SQLite checks; full store pending",
+      "status": "tested"
     },
     {
       "path": "src/portable/core/assessment_review.cjs",
-      "purpose": "EV-0152 scoped assessment review candidate; isolated smoke tested; EV-0252 bounded owner-observed runtime at exact pin",
-      "status": "verified"
+      "purpose": "EV-0275 reminder-aware exact review scope and digest; isolated SQLite tested, full store pending",
+      "status": "tested"
     },
     {
       "path": "docs/implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md",
@@ -327,8 +327,8 @@
     },
     {
       "path": "src/portable/core/personal_target.cjs",
-      "purpose": "Explicit v10 personal target port verified EV-0186 bounded portable; EV-0252 bounded owner-observed runtime at exact pin",
-      "status": "verified"
+      "purpose": "EV-0275 optional atomic personal target reminder callback; isolated SQLite tested",
+      "status": "tested"
     },
     {
       "path": "src/portable/core/task_management.cjs",
@@ -532,8 +532,13 @@
     },
     {
       "path": "src/portable/core/academic_records.cjs",
-      "purpose": "EV-0274 explicit v15 internal command projection/lifecycle composition; source reviewed, full store pending; earlier bounded evidence retained",
+      "purpose": "EV-0275 explicit v15 assessment lifecycle and base scope composition; source-only full store pending",
       "status": "implemented"
+    },
+    {
+      "path": "tests/portable/assessment_reminder_integration.test.cjs",
+      "purpose": "EV-0275 actual assessment/review SQLite suite 12/12; minimal synthetic wrapper, full dispatcher pending",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -542,7 +547,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0274 task transaction lifecycle hook 11/11 actual isolated task/SQLite, profile flag wiring source-only; assessment/module hooks, dispatcher, full-store pending. EV-0273 lifecycle 16/16, EV-0272 command 14/14, EV-0271 resolver 20/20, EV-0270 target union 9/9, EV-0269 lineage 14/14 plus 11 authored full-store cases, EV-0267 13/13 retained at exact pins. 12/33 checks, 4/11 packages; P4 0/5, 0/3; full TG/AC/F open.",
+    "evidenceSummary": "EV-0275 actual assessment/review/personal target lifecycle 12/12 isolated SQLite, v15 composition source-only; unchanged task suite 11/11 rerun. EV-0274 task hook 11/11, EV-0273 lifecycle 16/16, EV-0272 command 14/14, EV-0271 resolver 20/20, EV-0270 target union 9/9, EV-0269 lineage 14/14 plus 11 authored full-store cases, EV-0267 13/13 retained. Module/dispatcher/full-store pending. 12/33 checks, 4/11 packages; P4 0/5, 0/3; full TG/AC/F open.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -660,8 +665,8 @@
     {
       "id": "AQ-P4-M01-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0274 actual task/dependency hook 11/11 isolated Node SQLite, source-only explicit v15 composition; prior EV-0267–0273 candidate evidence retained. Assessment/module hooks, actual full-store/dispatcher/receipts, epoch and native delivery unverified. Session FK RESTRICT vs generated deletion reproduced.",
-      "mitigation": "Wire assessment review/impact/version binding and module archive scope; retain legacy profiles; admit dispatcher only after lifecycle integration; verify actual profile wiring, receipt/restart/rollback and affected tests. Preserve session history/P3 feasibility and resolve epoch fence. M02 cancellation fence before adapter; native held."
+      "summary": "EV-0275 actual assessment/review/personal target hook 12/12 isolated Node SQLite, source-only composition; EV-0274 task hook 11/11 retained and rerun. EV-0267–0273 evidence retained. Module archive hook, preview callers, full-store/dispatcher/receipts, epoch and native delivery unverified. Session FK RESTRICT vs generated deletion reproduced.",
+      "mitigation": "Wire module archive impact/digest/scope/suppression; preserve v7–14 and avoid double refresh; then v15 command/preview admission, caller affected scope and full-store/receipt/restart/rollback checks. Preserve session history/P3 feasibility and resolve epoch fence; M02 cancellation fence before adapter; native held."
     }
   ],
   "blockers": [
@@ -701,7 +706,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "86d8f72b3c66a1d0492e938b95a20f1e24979767",
+      "remoteHeadSha": "fb66e62fccbfc204143bf19b2f161fc32c49bf26",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -710,7 +715,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0274 P4-M01 optional task/dependency lifecycle hook 11/11 actual isolated task/SQLite; explicit v15 store/academic/work flag wiring source-only, no new command admission/migration change. Next integrate assessment correction/withdrawal review exact expected scope and revision/submission/personal-target/reopen lifecycle, then module archive impact/digest/suppression including assessment rules; preserve v7–14 and exact review protections. Admit existing ConfigureReminder/CancelReminder/AcknowledgeReminder only after safe non-session integration; actual full-store/receipt/restart/rollback and affected verification. Session FK RESTRICT vs generated deletion and active restore epoch high-water held pending safe design and applicable disposition. Eleven full-store cases authored/unexecuted. M02 uncertainty fence before adapter, native FX-14 held. P4 0/5, 0/3; 12/33 overall, 4/11 closed. No owner-local action pending; R0 ADR-024; no installs, native expansion, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0275 P4-M01 actual assessment review/submission/withdrawal/reopen/personal-target lifecycle hook 12/12 isolated SQLite; task suite 11/11 rerun, v15 assessment composition source-only, no new command admission/migration change. Next integrate module archive reviewed impact/digest, exact affected scope and suppression including assessment rules without double legacy refresh. Then admit existing ConfigureReminder/CancelReminder/AcknowledgeReminder in explicit v15 dispatcher with preview/caller affected-version support; actual full-store/receipt/restart/rollback and affected verification. Preserve legacy v7–14 and exact review protections. Session FK RESTRICT vs generated deletion and active restore epoch high-water held pending safe design and applicable disposition. Eleven full-store cases authored/unexecuted. M02 uncertainty fence before adapter, native FX-14 held. P4 0/5, 0/3; 12/33 overall, 4/11 closed. No owner-local action pending; R0 ADR-024; no installs, native expansion, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -799,6 +804,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0274-p4-task-reminder-integration.md",
       "role": "EV-0274 11/11 actual isolated task/SQLite lifecycle hook; v15 composition source-only, assessment/module hooks and dispatcher pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0275-p4-assessment-reminder-integration.md",
+      "role": "EV-0275 12/12 actual assessment/review lifecycle isolated SQLite; v15 composition source-only, module/dispatcher pending"
     }
   ],
   "existingGovernance": {
@@ -831,6 +840,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "0929fefc56d26c87fa7857ab1dfe1a1feee0d132744c1e9fefa0f4bee4d09649"
+    "canonicalSha256": "3bebfab4da57dd877af36a2a177108e710805f1b978a35097a5e5822802fc647"
   }
 }

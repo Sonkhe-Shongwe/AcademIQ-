@@ -278,6 +278,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0272 | [P4 internal reminder command port](2026-12-12-EV-0272-p4-reminder-command-port.md) | 14/14 isolated SQLite, academic/transaction doubles; lifecycle and dispatcher pending |
 | EV-0273 | [P4 reminder lifecycle port](2026-12-12-EV-0273-p4-reminder-lifecycle-port.md) | 16/16 isolated SQLite, academic/transaction doubles; actual lifecycle hooks and dispatcher pending |
 | EV-0274 | [P4 task reminder integration](2026-12-12-EV-0274-p4-task-reminder-integration.md) | 11/11 actual isolated task/SQLite; explicit v15 profile wiring source-only, assessment/module hooks pending |
+| EV-0275 | [P4 assessment reminder integration](2026-12-12-EV-0275-p4-assessment-reminder-integration.md) | 12/12 actual isolated assessment/review SQLite; module/dispatcher/full-store pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

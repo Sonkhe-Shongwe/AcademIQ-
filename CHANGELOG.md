@@ -655,3 +655,7 @@ Non-session task/assessment/module reminder reconciliation port, 16/16 isolated 
 ## 2026-12-12 | EV-0274 P4 task reminder integration candidate
 
 Explicit v15 task/dependency lifecycle hook 11/11 actual isolated task/SQLite; profile flag wiring source-only. Legacy default path retained; no migration change, new command admission, native dispatch or earned milestone credit. Assessment/module hooks, dispatcher and full-store verification pending.
+
+## 2026-12-12 | EV-0275 P4 assessment reminder integration candidate
+
+Assessment/review/personal target lifecycle 12/12 actual isolated SQLite; v15 composition source-only. Legacy shapes and migration prefix retained; no new command admission, native dispatch or earned milestone credit. Module archive, preview caller, dispatcher and full-store verification pending.

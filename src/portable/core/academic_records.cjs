@@ -45,9 +45,9 @@ function academicPort(db,w,guard,record,assessmentEnabled=false,personalTargets=
  const reminderLifecycle=reminderEnabled?reminderLifecyclePort({db,w,guard,project:target=>reminderCommands.project(target)}):null;
  const work=workPort({db,w,guard,read,modules,lifecycle,nextId,dates,record,taskManagement,taskDependencies,reminderLifecycle});
  const getVersion=k=>k===w?db.prepare('SELECT version FROM workspace WHERE id=?').get(w).version:programme(k)?.version??period(k)?.version??modules.module(k)?.version??sources.source(k)?.version??work.task(k)?.version??work.rule(k)?.version??assessments?.assessment(k)?.version??assessments?.review(k)?.version??planning?.getVersion(k)??proposals?.getVersion(k);
- const assessments=assessmentEnabled?assessmentPort({db,w,guard,modules,lifecycle,nextId,dates,record,read,getVersion,personalTargets}):null;
+ const assessments=assessmentEnabled?assessmentPort({db,w,guard,modules,lifecycle,nextId,dates,record,read,getVersion,personalTargets,reminderLifecycle}):null;
  // Internal projection only until all lifecycle paths and dispatcher admission are safe.
- const reminderCommands=reminderEnabled?reminderCommandPort({db,w,guard,work,assessments,lifecycle,nextId,record}):null;
+ const reminderCommands=reminderEnabled?reminderCommandPort({db,w,guard,work,assessments:{current:assessments.current,affected:cmd=>assessments.targetScope(cmd.payload.assessmentId)},lifecycle,nextId,record}):null;
  const planning=planningEnabled?planningInputPort({db,w,guard,nextId,record,lifecycle,assessments}):null;
  const workload=workloadEnabled?planningWorkloadPort({db,w,guard,work,planning,lifecycle}):null;
  const proposals=workload?proposalPort({db,w,guard,nextId,record,readSnapshot:workload.read}):null;
