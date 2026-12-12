@@ -307,6 +307,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0301 | [P4 native feasibility and synthetic prototype](2026-12-12-EV-0301-p4-native-feasibility.md) | ADR-035 authorised; 8/8 new and 14/14 affected checks; Windows inventory pending, no OS effects |
 | EV-0302 | [P4 native inventory and route review](2026-12-12-EV-0302-p4-native-inventory-and-route-review.md) | Owner-observed INVENTORY_ONLY, API types/tools present; zero historical Start identity matches; no native effects; alternative target probe proposed |
 | EV-0303 | [P4 authorised target probe preparation](2026-12-13-EV-0303-p4-authorised-target-probe-preparation.md) | ADR-036 one bounded probe; source reviewed, no Windows compile or native effects; no credit |
+| EV-0304 | [P4 target probe STOP](2026-12-13-EV-0304-p4-target-probe-stop.md) | Owner-observed PREPARED then STOP; bounded cancellation and cleanup verified by runner, delivery unverified; no replay or credit |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

@@ -44,7 +44,8 @@
         "ADR-034 bounded Windows TG04 synthetic benchmark authority fulfilled EV-0266; w264/w265 consumed, no replay or extension. P3 accepted at bounded scope; P4 portable intent/outbox under ADR-024 only; applicable TG02/TG05, native delivery and broader holds retained.",
         "EV-0266 P3 bounded delivery accepted 5/5 milestones and 3/3 formal, 630/630 portable and six actual Windows pairs. P4-M01 original FX-13 durable intent/outbox under ADR-024; no FX-14 native delivery authority.",
         "ADR-035 EV-0301 owner explicitly authorises bounded native Windows notification feasibility/prototype using existing tools and synthetic data, R0, no installations, settings changes or reboot. Actual target experiments require applicable separate approval. No OS effects, privilege exception, new dependencies, production/private data, paid service, CI, release or A7. Preserve TG01/TG02/TG05, original fixtures and resource limits.",
-        "ADR-036 EV-0303 owner explicitly authorises one exact EV-0302 bounded synthetic native target probe: one temporary dedicated identity/shortcut, up to two one-shot interactive tasks, least-privilege helper via normal scheduler, one harmless synthetic toast and exact owned-object cleanup. Administrator PowerShell owner workflow. Existing tools R0, no install, unrelated settings, credentials, policy bypass, reboot, private data, paid services, CI, release or A7; fail closed, no replay. Broader target effects and full FX-14/15 held."
+        "ADR-036 EV-0303 owner explicitly authorises one exact EV-0302 bounded synthetic native target probe: one temporary dedicated identity/shortcut, up to two one-shot interactive tasks, least-privilege helper via normal scheduler, one harmless synthetic toast and exact owned-object cleanup. Administrator PowerShell owner workflow. Existing tools R0, no install, unrelated settings, credentials, policy bypass, reboot, private data, paid services, CI, release or A7; fail closed, no replay. Broader target effects and full FX-14/15 held.",
+        "EV-0304 ADR-036 one-time probe consumed (PREPARED then STOP HELPER_RESULT_UNVERIFIED); runner cleanupVerified true. No replay or new effects. Read-only diagnosis only; any new target attempt requires separate applicable approval."
       ],
       "authorizationRequired": false
     },
@@ -594,7 +595,7 @@
     },
     {
       "path": "docs/implementation/P4_NATIVE_TARGET_PROBE_HANDOFF.md",
-      "purpose": "ADR-036 one-time exact target-probe handoff, no repeat or broader native acceptance.",
+      "purpose": "EV-0304 consumed ADR-036 handoff, STOP and cleanup reported; historical, no replay.",
       "status": "implemented"
     }
   ],
@@ -604,7 +605,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0303 ADR-036 granted, isolated helper and guarded runner source reviewed only; no Windows syntax/build/execution or target effects. EV-0302 inventory consumed; EV-0301 22/22 and EV-0300 20/20 retained at pins. No additional credit.",
+    "evidenceSummary": "EV-0304 owner-observed exact EV-0303 PREPARED then STOP HELPER_RESULT_UNVERIFIED; actual Windows compile/preflight, temporary identity and task preparation, bounded A sentinel cancellation and cleanup verified by runner. B launch/token/result and delivery unverified; no saved exit result before marker gate. EV-0301 22/22 and EV-0300 20/20 retained; no new credit.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -723,8 +724,8 @@
     {
       "id": "AQ-P4-M01-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0303 one bounded native probe authorised and prepared; actual compiler, WinRT reflection, COM shortcut, Start identity and scheduler compatibility unverified. Existing portable/browser proof retained. No native delivery or cancellation observed.",
-      "mitigation": "One exact ADR-036 owner-local run with preflight before effects, identity-guarded cleanup and actual observation separated from Show. Stop on failure/interruption and preserve private evidence; no repeat, install, broad changes or full acceptance inference."
+      "summary": "EV-0304 one ADR-036 probe consumed; preparation, cancellation sentinel absence and cleanup observed, B helper marker verification failed; no actual native delivery established. Runner did not preserve exit code before failure cleanup.",
+      "mitigation": "Read retained exact private marker files and scoped existing scheduler history only; preserve unknowns, no rerun. Diagnose before revising helper; new effectful attempt requires separate approval."
     }
   ],
   "blockers": [
@@ -743,7 +744,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "ADR-036 permits one bounded feasibility probe only; actual local compilation/preflight and target evidence pending. Broader FX-14/15, installation and native effects outside this exact grant remain held.",
+      "summary": "ADR-036 consumed EV-0304 STOP HELPER_RESULT_UNVERIFIED; cleanup verified by runner. B launch/token/result and actual notification unknown. Read-only diagnosis only; broader FX-14/15 and new effects held.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -770,7 +771,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "9120d930eaf2af57c021927a7d1c9be69df4391b",
+      "remoteHeadSha": "282a20bd26b88a23bfd411cfaf8007e94d2069d9",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -779,7 +780,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0303 ADR-036 one exact bounded EV-0302 target probe authorised, source reviewed only. Owner-local execute docs/implementation/P4_NATIVE_TARGET_PROBE_HANDOFF.md at exact containing revision from permanent primary clone in Administrator Windows PowerShell: Prepare then Observe only if Prepare exit 0, one attempt. Existing Microsoft-signed framework compiler, runtime/API/identity/resource/private ACL preflight before external registration. Max one dedicated shortcut, two one-shot interactive tasks, least-privilege helper, one generic toast, exact cleanup; no install or broader changes. Return allowlisted JSON or interruption, no raw upload or replay. Reconcile outcome and any cleanup uncertainty before more work. No full fixture/gate/milestone credit from this narrow probe; FX-14/15 and broader target effects held. P4 2/5, 1/3; overall 13/33, 4/11 packages. R0, no settings change outside approved objects, reboot, credentials, policy bypass, private data, CI, release or A7.",
+  "nextAuthorizedAction": "EV-0304 ADR-036 consumed, exact EV-0303 owner-observed PREPARED then STOP HELPER_RESULT_UNVERIFIED, cancellation sentinel absent and cleanupVerified true. No repeat. Execute only read-only diagnostic in docs/evidence/2026-12-13-EV-0304-p4-target-probe-stop.md: classify retained claim/result files and query bounded existing exact B task scheduler history; return allowlisted JSON, no raw logs, no settings or task changes. Diagnose launch vs helper stage without guessing; runner failed to preserve exit code before cleanup. New effectful attempt requires separate approval after root-cause review. FX-14/15 held; P4 2/5, 1/3; overall 13/33, 4/11 packages. R0, no installs, reboot, private transfer, CI, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -892,6 +893,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0303-p4-authorised-target-probe-preparation.md",
       "role": "EV-0303 ADR-036 single probe approval and source-reviewed preparation; no Windows execution."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0304-p4-target-probe-stop.md",
+      "role": "EV-0304 owner-observed target probe STOP, preparation/cancellation/cleanup evidence, read-only diagnosis and consumed authority."
     }
   ],
   "existingGovernance": {
@@ -924,6 +929,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "ce1ca6903c0f330c7b8becbf6efdc952814e615bc38bd35128a3c7e717f08630"
+    "canonicalSha256": "c5cc80809474309c0f0ab03078cc8ce778f954d1f90e8738a056f9f0baf4e9b9"
   }
 }

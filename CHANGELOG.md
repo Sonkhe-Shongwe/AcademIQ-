@@ -771,3 +771,7 @@ Owner-observed read-only inventory at EV-0301 exact revision complete; four WinR
 ## 2026-12-13 | EV-0303 bounded native target probe
 
 ADR-036 explicitly authorises one EV-0302 feasibility probe. Dedicated C# helper and PowerShell runner with limited interactive token, cancellation sentinel, one-shot delivery guard and exact cleanup. Source reviewed only; Windows compilation and execution pending. No acceptance change.
+
+## 2026-12-13 | EV-0304 P4 target probe STOP
+
+ADR-036 one-time probe consumed. PREPARED followed by HELPER_RESULT_UNVERIFIED; cancellation sentinel absent and cleanup verified by runner. Read-only retained marker/event diagnosis next; no replay or acceptance change.

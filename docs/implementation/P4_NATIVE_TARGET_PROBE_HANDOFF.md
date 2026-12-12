@@ -1,4 +1,6 @@
-# P4 | ADR-036 one-time native target feasibility handoff
+# P4 | ADR-036 one-time native target feasibility handoff (consumed)
+
+**Do not rerun.** [EV-0304](../evidence/2026-12-13-EV-0304-p4-target-probe-stop.md) records PREPARED then STOP HELPER_RESULT_UNVERIFIED, cleanupVerified true. Original instructions below are historical. Read-only diagnosis only.
 
 Use only the exact containing EV-0303 revision, once, from the permanent primary clone in Administrator Windows PowerShell. The historical [EV-0302 proposal](P4_NATIVE_TARGET_PROBE_PROPOSAL.md) is now authorised only in its exact bounded scope. [Helper](../../tools/diagnostics/p4_target_probe/probe_helper.cs) blob 3ffd4bffd518c898425b7eab08a6799beddc4080; [runner](../../tools/diagnostics/p4_target_probe/run.ps1) blob 45bea07d430028a30ac3b8c3bd6e5b6d7cb144fd. Source review only, no Windows syntax/compile/run established.
 
