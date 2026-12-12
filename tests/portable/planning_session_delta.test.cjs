@@ -1,10 +1,11 @@
 "use strict";
-const test=require('node:test'),assert=require('node:assert/strict');
+const assert=require('node:assert/strict');
 const {buildSessionDelta}=require('../../src/portable/core/planning_session_delta.cjs');
 const M=60000,horizon={startUtcMs:0,endUtcMs:180*M,zone:'UTC'};
 const session=(id,start,extra={})=>({id,moduleId:'M1',taskId:'T1',planId:'OldPlan',interval:{startUtcMs:start*M,endUtcMs:(start+30)*M,zone:'UTC'},locked:false,state:'PLANNED',version:2,...extra});
 const proposed=(id,start)=>session(id,start,{planId:null,version:1});
 const run=(baseline,candidate,historySessionIds=[])=>buildSessionDelta({baseline,candidate,horizon,historySessionIds});
+let n=0;const test=(name,f)=>{f();n++;console.log('PASS '+name);};
 test('FX-12 completed, locked and missed survive; movable replacement staged',()=>{
  const a=session('S1',0,{state:'COMPLETED'}),b=session('S2',60,{locked:true}),c=session('S3',120,{state:'MISSED'}),d=session('S4',90),n=proposed('Candidate1',30);
  const r=run([a,b,c,d],[a,b,c,n],['S1','S3']);assert.deepEqual(r,{status:'READY',retainedIds:['S1','S2','S3'],remove:[{id:'S4',expectedVersion:2}],insert:[n]});
@@ -19,3 +20,4 @@ test('existing ID cannot be rewritten even if movable',()=>{const a=session('S1'
 test('forged new lineage and out-of-horizon insert rejected',()=>{for(const n of [session('Candidate1',30),{...proposed('Candidate1',30),locked:true},proposed('Candidate1',180)])assert.equal(run([], [n]).reason,'INVALID_NEW_SESSION');});
 test('duplicate identities and bad event references rejected',()=>{const a=session('S1',0);assert.equal(run([a,a],[]).reason,'INVALID_SESSION');assert.equal(run([],[],['Missing']).reason,'INVALID_HISTORY');assert.equal(run([a],[a],['S1','S1']).reason,'INVALID_HISTORY');});
 test('bounded results and detached insertion DTO',()=>{const n=proposed('Candidate1',0),r=run([], [n]);n.interval.startUtcMs=123;assert.equal(r.insert[0].interval.startUtcMs,0);assert.ok(Object.isFrozen(r.insert[0].interval));assert.equal(run([],Array(10001).fill(n)).reason,'RESOURCE_LIMIT');});
+console.log('P3_SESSION_DELTA_PASSED '+n);

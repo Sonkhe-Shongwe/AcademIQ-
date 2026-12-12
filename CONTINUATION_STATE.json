@@ -524,7 +524,7 @@
     },
     {
       "path": "tests/portable/planning_session_delta.test.cjs",
-      "purpose": "EV-0244 11/11 isolated synthetic Node checks",
+      "purpose": "EV-0249 marker-compatible test reporter; unchanged 11 assertions, actual isolated Node 11/11 at exact new test pin",
       "status": "tested"
     },
     {
@@ -564,7 +564,12 @@
     },
     {
       "path": "docs/implementation/P3_M04_VERIFICATION_HANDOFF.md",
-      "purpose": "EV-0248 owner-local verification handoff, no new setup authority",
+      "purpose": "EV-0249 corrected one-use m249 runtime handoff; m248 consumed",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p3_m04_retry.py",
+      "purpose": "EV-0249 corrected one-use m249 runtime runner; 580 checks pending",
       "status": "implemented"
     }
   ],
@@ -574,7 +579,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0243 96/96 owner-observed M03 bounded; EV-0244 11 isolated Node, EV-0245 108/108 isolated protection, EV-0246 10/10 isolated proposals, EV-0247 9/9 isolated events. EV-0248 12 actual store cases authored/syntax checked, m248 580 scheduled across 38 suites/82 pins, zero new runtime results. P3 3/5, 2/3; overall 11/33, 3/11 closed; TG04 open.",
+    "evidenceSummary": "EV-0248 m248 owner-observed SUITE_STOP at first suite REPORT_INVALID, exit 0, 82 pins and self-test passed, 0/580 credited. EV-0249 exact corrected test 11/11 actual isolated Node 22.16.0; m249 580 scheduled across 38 suites/82 pins. P3 3/5, 2/3 formal; overall 11/33, packages 3/11; FX-12/TG04 open.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 22 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11 accepted at bounded scope.",
@@ -720,7 +725,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "90fa260e08c17c3dcb92d270fa16cf9eb07231aa",
+      "remoteHeadSha": "3995a43299d93b7425f610008231425da56a0292",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -729,7 +734,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0248 m248 owner-local one-use M04 runtime handoff pending: 580 scheduled checks, 38 suites, 82 exact pins, six benchmark pairs. Reconcile sanitized receipt, real FX-12 and bounded M04 adjudication; no blind replay. Earlier persisted personal cutoff allowed, unresolved official date unchanged; preferences not admitted by A5 schema, user-facing policy/manual placement/locking and M05 remain open. P3 3/5 implemented/verified, 2/3 formal, 11/33 overall, 3/11 closed. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0249 m249 owner-local corrected one-use M04 runtime handoff pending: 580 scheduled checks, 38 suites, 82 exact pins, six benchmark pairs. m248 consumed REPORT_INVALID due to TAP/JSON mismatch, exit 0, zero credited; corrected marker test 11/11 actual isolated Node. Reconcile sanitized receipt, no blind replay, adjudicate FX-12 and bounded M04; preferences/manual placement/locking and M05 open. P3 3/5, 2/3 formal, 11/33 overall, 3/11 closed. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -886,6 +891,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0248-p3-m04-runtime-handoff.md",
       "role": "EV-0248 cutoff/preference boundary audit, exact FX-12 fixture and actual verification handoff"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0249-p3-m04-report-correction.md",
+      "role": "EV-0249 m248 REPORT_INVALID diagnosed; exact reporter correction verified actual isolated Node; m249 pending"
     }
   ],
   "existingGovernance": {
@@ -918,6 +927,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "4e11f2ad3c2e918787c93abd4d7b7675d3a95c0e695cb2d605df9e06d165e2f3"
+    "canonicalSha256": "48f18afb6f5aab0e160e1c2b83804e6e9faaa518ea6911c20003c42df67e749c"
   }
 }
