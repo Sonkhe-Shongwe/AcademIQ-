@@ -416,6 +416,21 @@
       "path": "tests/portable/planning_store.test.cjs",
       "purpose": "EV-0230 authored actual v13 SQLite migration/dispatcher/restart checks; unexecuted",
       "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/planning_workload.cjs",
+      "purpose": "EV-0232 v14 protected session schema and read-only unified workload candidate",
+      "status": "implemented"
+    },
+    {
+      "path": "tests/portable/planning_workload.test.cjs",
+      "purpose": "EV-0232 13 isolated snapshot and read-port cases",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/planning_workload_store.test.cjs",
+      "purpose": "EV-0232 seven authored actual SQLite cases; runtime pending",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -424,7 +439,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0227/0229 38 distinct isolated planning policy checks retained; EV-0230 v13 profile candidate, 8 CJS syntax checks and 5 isolated routing checks, 9 actual SQLite cases authored unexecuted (EV-0231 inventory correction). P3 0/5, 0/3; 9/33 overall, 3/11 closed.",
+    "evidenceSummary": "EV-0227/0229/0232 51 distinct isolated planning checks (38 retained, 13 new); EV-0230/0232 v13/v14 source integration candidates, 16 actual SQLite cases authored unexecuted. P3 0/5, 0/3; 9/33 overall, 3/11 closed.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 24 original delivery checks; P0/P1/P2 3/3 each accepted at bounded scope.",
@@ -568,7 +583,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "61a0146223efe91576a7a2ef93dbaa603387fc6f",
+      "remoteHeadSha": "7996885dfdc834f01ea38ae452599032b627acb9",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -577,7 +592,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0230 P3-M01 explicit v13 input store/dispatcher/backup/restore/staged upgrade/activation candidate authored; actual SQLite and affected regressions pending. Next durable protected-work/session and workload read projection (preserve v13 candidate and prior v7-v12 profiles), then independent FX-10 validator and consolidated bounded owner-local verification when indispensable. P3 0/5 implemented/verified, 0/3 formal, 9/33 overall, 3/11 closed. ADR-024 portable, TG04. No owner-local action pending yet. R0; no native expansion/replay, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0232 P3-M01 additive v14 protected-session schema and unified workload snapshot candidate; 13/13 isolated tests. Next P3-M02 independent FX-10 hard-constraint validator against typed snapshot, half-open availability/commitments, dependency cycles, deadlines/zones and protected work; consolidate bounded actual SQLite and affected regression execution before M01/M02 acceptance. P3 0/5 implemented/verified, 0/3 formal, 9/33 overall, 3/11 closed. ADR-024 portable TG04; no owner-local action pending yet. R0; no native expansion/replay, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -666,6 +681,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0231-p3-checkpoint-reconciliation.md",
       "role": "EV-0231 remote readback reconciles uncertain EV-0230 publication and corrects authored test inventory to nine"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0232-p3-workload-snapshot.md",
+      "role": "EV-0232 v14 protected-work snapshot and explicit storage/recovery candidate; 13 isolated checks"
     }
   ],
   "existingGovernance": {
@@ -698,6 +717,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "d461e498b33b174bc7316bb71ac945042c0529e15d73d02dd8ecc544ea044609"
+    "canonicalSha256": "de9433cf85bf5c2ba73c6f99f8981fd41365f450fc468b0f1f146d4ef151c65f"
   }
 }

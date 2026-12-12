@@ -3,11 +3,11 @@
 // native scheduler, worker process integration or power-loss claim.
 const fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto'),{DatabaseSync}=require('node:sqlite');
-const {openAcademicStore,academicMigrations,openAssessmentStore,assessmentMigrations,openPersonalTargetStore,personalTargetMigrations,openTaskManagementStore,taskManagementMigrations,openTaskDependencyStore,taskDependencyMigrations,openPlanningStore,planningMigrations}=require('./sqlite_store.cjs');
+const {openAcademicStore,academicMigrations,openAssessmentStore,assessmentMigrations,openPersonalTargetStore,personalTargetMigrations,openTaskManagementStore,taskManagementMigrations,openTaskDependencyStore,taskDependencyMigrations,openPlanningStore,planningMigrations,openWorkloadStore,workloadMigrations}=require('./sqlite_store.cjs');
 const {assertPrivateDatabase}=require('./storage_guards.cjs');
 const {openCustody,fileIO:{privateDir,syncDir,writeNew,read}}=require('./file_custody.cjs');
-const {createAcademicBackup,validateAcademicBackup,createAssessmentBackup,validateAssessmentBackup,createPersonalTargetBackup,validatePersonalTargetBackup,createTaskManagementBackup,validateTaskManagementBackup,createTaskDependencyBackup,validateTaskDependencyBackup,createPlanningBackup,validatePlanningBackup,backupIO:{academicInventory,assessmentInventory,personalTargetInventory,taskManagementInventory,taskDependencyInventory,planningInventory,root,names}}=require('./private_backup.cjs');
-const {validateAcademicGeneration,validateAssessmentGeneration,validatePersonalTargetGeneration,validateTaskManagementGeneration,validateTaskDependencyGeneration,validatePlanningGeneration}=require('./restore_staging.cjs');
+const {createAcademicBackup,validateAcademicBackup,createAssessmentBackup,validateAssessmentBackup,createPersonalTargetBackup,validatePersonalTargetBackup,createTaskManagementBackup,validateTaskManagementBackup,createTaskDependencyBackup,validateTaskDependencyBackup,createPlanningBackup,validatePlanningBackup,createWorkloadBackup,validateWorkloadBackup,backupIO:{academicInventory,assessmentInventory,personalTargetInventory,taskManagementInventory,taskDependencyInventory,planningInventory,workloadInventory,root,names}}=require('./private_backup.cjs');
+const {validateAcademicGeneration,validateAssessmentGeneration,validatePersonalTargetGeneration,validateTaskManagementGeneration,validateTaskDependencyGeneration,validatePlanningGeneration,validateWorkloadGeneration}=require('./restore_staging.cjs');
 const {createDispatcher}=require('./command_boundary.cjs');
 const {handlers}=require('./academic_records.cjs');
 const hash=b=>createHash('sha256').update(b).digest('hex'),json=o=>Buffer.from(JSON.stringify(o));
@@ -26,7 +26,7 @@ function water(rows){if(!Array.isArray(rows)||rows.length>MAX_RULES)fail('ACTIVA
 function merge(m,rows){for(const [k,n] of water(rows))m.set(k,Math.max(m.get(k)||0,n));if(m.size>MAX_RULES)fail('ACTIVATION_RULE_LIMIT');return m;}
 function readWater(db,w){const rows=db.prepare('SELECT occurrence_id,MAX(generation) AS generation FROM reminder_intent WHERE workspace_id=? GROUP BY occurrence_id ORDER BY occurrence_id LIMIT 1001').all(w).map(r=>[r.occurrence_id,r.generation]);water(rows);return rows;}
 function databaseWater(file,w){const db=new DatabaseSync(file,{readOnly:true});try{return readWater(db,w);}finally{db.close();}}
-function record(w,epoch,op,prior,target,backup,high,assessment=false){return {version:assessment===13?6:assessment===12?5:assessment===11?4:assessment===10?3:assessment?2:1,workspaceId:w,epoch,operationId:op,priorDigest:prior?hash(json(prior)):null,generation:target.generation,manifestSha256:target.manifestSha256,preservedDigest:backup,highWater:high};}
+function record(w,epoch,op,prior,target,backup,high,assessment=false){return {version:assessment===14?7:assessment===13?6:assessment===12?5:assessment===11?4:assessment===10?3:assessment?2:1,workspaceId:w,epoch,operationId:op,priorDigest:prior?hash(json(prior)):null,generation:target.generation,manifestSha256:target.manifestSha256,preservedDigest:backup,highWater:high};}
 function history(j,w,assessment=false){const all=names(j);if(all.length>1000||all.some(n=>!/^commit-\d{4}\.json$|^intent-[A-Za-z0-9][A-Za-z0-9_-]{0,95}\.json$/.test(n)))fail('ACTIVATION_JOURNAL');
  const files=all.filter(n=>n.startsWith('commit-')),rows=[],ops=new Set();if(files.length>MAX_EPOCH)fail('ACTIVATION_LIMIT');
  for(const [i,n] of files.entries()){
@@ -42,11 +42,11 @@ function verifyLive(store,dir,w,assessment=false){
  // Snapshot under the existing trusted lease; verify the live inventory without
  // writing into the sealed generation. Only delete a generated successful probe.
  const temp=fs.mkdtempSync(path.join(dir,'.verify-'));
- const out=store.withSnapshot(w,path.join(temp,'snapshot.sqlite'),()=>{(assessment===13?planningInventory:assessment===12?taskDependencyInventory:assessment===11?taskManagementInventory:assessment===10?personalTargetInventory:assessment?assessmentInventory:academicInventory)(temp,w,path.join(dir,'custody',w),false);return databaseWater(path.join(temp,'snapshot.sqlite'),w);});
+ const out=store.withSnapshot(w,path.join(temp,'snapshot.sqlite'),()=>{(assessment===14?workloadInventory:assessment===13?planningInventory:assessment===12?taskDependencyInventory:assessment===11?taskManagementInventory:assessment===10?personalTargetInventory:assessment?assessmentInventory:academicInventory)(temp,w,path.join(dir,'custody',w),false);return databaseWater(path.join(temp,'snapshot.sqlite'),w);});
  fs.rmSync(temp,{recursive:true});return out;
 }
 function copyCandidate(gens,dir,w,target,assessment=false){
- const validate=assessment===13?validatePlanningGeneration:assessment===12?validateTaskDependencyGeneration:assessment===11?validateTaskManagementGeneration:assessment===10?validatePersonalTargetGeneration:assessment?validateAssessmentGeneration:validateAcademicGeneration,inventory=assessment===13?planningInventory:assessment===12?taskDependencyInventory:assessment===11?taskManagementInventory:assessment===10?personalTargetInventory:assessment?assessmentInventory:academicInventory;
+ const validate=assessment===14?validateWorkloadGeneration:assessment===13?validatePlanningGeneration:assessment===12?validateTaskDependencyGeneration:assessment===11?validateTaskManagementGeneration:assessment===10?validatePersonalTargetGeneration:assessment?validateAssessmentGeneration:validateAcademicGeneration,inventory=assessment===14?workloadInventory:assessment===13?planningInventory:assessment===12?taskDependencyInventory:assessment===11?taskManagementInventory:assessment===10?personalTargetInventory:assessment?assessmentInventory:academicInventory;
  const proof=validate(gens,w,target.generation);
  if(!same(proof,target))fail('SELECTION_DIGEST');
  const source=path.join(gens,'generation-'+target.generation),m=JSON.parse(read(path.join(source,'manifest.json'),RECORD_MAX));
@@ -91,7 +91,7 @@ function reconcile(file,w,op,high,assessment=false){
  }catch(e){if(begun)db.exec('ROLLBACK');throw e;}finally{db.close();}
 }
 function openControllerInternal({root:base,generations:gens,workspaceId:w,boundary,enabledOperations},assessment){
- const validateGeneration=assessment===13?validatePlanningGeneration:assessment===12?validateTaskDependencyGeneration:assessment===11?validateTaskManagementGeneration:assessment===10?validatePersonalTargetGeneration:assessment?validateAssessmentGeneration:validateAcademicGeneration,validateBackup=assessment===13?validatePlanningBackup:assessment===12?validateTaskDependencyBackup:assessment===11?validateTaskManagementBackup:assessment===10?validatePersonalTargetBackup:assessment?validateAssessmentBackup:validateAcademicBackup,createBackup=assessment===13?createPlanningBackup:assessment===12?createTaskDependencyBackup:assessment===11?createTaskManagementBackup:assessment===10?createPersonalTargetBackup:assessment?createAssessmentBackup:createAcademicBackup,openStore=assessment===13?openPlanningStore:assessment===12?openTaskDependencyStore:assessment===11?openTaskManagementStore:assessment===10?openPersonalTargetStore:assessment?openAssessmentStore:openAcademicStore,schema=assessment===13?planningMigrations:assessment===12?taskDependencyMigrations:assessment===11?taskManagementMigrations:assessment===10?personalTargetMigrations:assessment?assessmentMigrations:academicMigrations;
+ const validateGeneration=assessment===14?validateWorkloadGeneration:assessment===13?validatePlanningGeneration:assessment===12?validateTaskDependencyGeneration:assessment===11?validateTaskManagementGeneration:assessment===10?validatePersonalTargetGeneration:assessment?validateAssessmentGeneration:validateAcademicGeneration,validateBackup=assessment===14?validateWorkloadBackup:assessment===13?validatePlanningBackup:assessment===12?validateTaskDependencyBackup:assessment===11?validateTaskManagementBackup:assessment===10?validatePersonalTargetBackup:assessment?validateAssessmentBackup:validateAcademicBackup,createBackup=assessment===14?createWorkloadBackup:assessment===13?createPlanningBackup:assessment===12?createTaskDependencyBackup:assessment===11?createTaskManagementBackup:assessment===10?createPersonalTargetBackup:assessment?createAssessmentBackup:createAcademicBackup,openStore=assessment===14?openWorkloadStore:assessment===13?openPlanningStore:assessment===12?openTaskDependencyStore:assessment===11?openTaskManagementStore:assessment===10?openPersonalTargetStore:assessment?openAssessmentStore:openAcademicStore,schema=assessment===14?workloadMigrations:assessment===13?planningMigrations:assessment===12?taskDependencyMigrations:assessment===11?taskManagementMigrations:assessment===10?personalTargetMigrations:assessment?assessmentMigrations:academicMigrations;
  root(base);root(gens);if(!id(w)||base===gens||base.startsWith(gens+path.sep)||gens.startsWith(base+path.sep)||!Array.isArray(enabledOperations)||!boundary)fail('ACTIVATION_SCOPE');
  // A separate SQLite RESERVED writer lock is held for controller lifetime.
  // All admitted operations use this facade; arbitrary direct opens are outside
@@ -119,7 +119,7 @@ function openControllerInternal({root:base,generations:gens,workspaceId:w,bounda
   }catch(e){s.close();throw e;}
  }
  try{
-  const marker=path.join(base,'assessment-profile.json'),profile=json({schemaVersion:assessment===13?13:assessment===12?12:assessment===11?11:assessment===10?10:9,workspaceId:w});
+  const marker=path.join(base,'assessment-profile.json'),profile=json({schemaVersion:assessment===14?14:assessment===13?13:assessment===12?12:assessment===11?11:assessment===10?10:9,workspaceId:w});
   if(assessment){
    if(exists(marker)){if(!read(marker,1024).equals(profile))fail('ACTIVATION_PROFILE');}
    else {if(names(base).some(n=>!['lease.sqlite','lease.sqlite-journal','lease.sqlite-wal','lease.sqlite-shm'].includes(n)))fail('ACTIVATION_PROFILE');writeNew(marker,profile);}
@@ -133,7 +133,7 @@ function openControllerInternal({root:base,generations:gens,workspaceId:w,bounda
   current(){available();return publicSelection(selected);},
   // Read callback is trusted synchronous core code, never a renderer API.
   read(epoch,f){return run(epoch,()=>store.transaction(w,f));},
-  execute(epoch,raw){return run(epoch,()=>createDispatcher({boundary,store,digest:hash,handlers:handlers(!!assessment,[10,11,12,13].includes(assessment),[11,12,13].includes(assessment),[12,13].includes(assessment),assessment===13)}).execute(raw,ctx));},
+  execute(epoch,raw){return run(epoch,()=>createDispatcher({boundary,store,digest:hash,handlers:handlers(!!assessment,[10,11,12,13,14].includes(assessment),[11,12,13,14].includes(assessment),[12,13,14].includes(assessment),[13,14].includes(assessment))}).execute(raw,ctx));},
   activate({operationId:op,expected,target,replacementConfirmed}){
    available();if(replacementConfirmed!==true||!id(op)||!id(target?.generation)||!digest(target?.manifestSha256))fail('RESTORE_CONFIRMATION');
    const rows=history(j,w,assessment),prior=rows.find(r=>r.operationId===op);
@@ -165,4 +165,5 @@ const openPersonalTargetController=q=>openControllerInternal(q,10);
 const openTaskManagementController=q=>openControllerInternal(q,11);
 const openTaskDependencyController=q=>openControllerInternal(q,12);
 const openPlanningController=q=>openControllerInternal(q,13);
-module.exports={openPlanningController,openTaskDependencyController,openController,openAssessmentController,openPersonalTargetController,openTaskManagementController};
+const openWorkloadController=q=>openControllerInternal(q,14);
+module.exports={openWorkloadController,openPlanningController,openTaskDependencyController,openController,openAssessmentController,openPersonalTargetController,openTaskManagementController};
