@@ -13,6 +13,7 @@ const {invalidateProposedPlans}=require('./planning_consistency.cjs');
 const {planningWorkloadMigration}=require('./planning_workload.cjs');
 const {reminderOutboxMigration}=require('./reminder_outbox.cjs');
 const {reminderTargetMigration}=require('./reminder_targets.cjs');
+const {createReminderWorker}=require('./reminder_worker.cjs');
 const {planningInputMigration}=require('./planning_storage.cjs');
 const {dependencyMigration}=require('./task_dependency.cjs');
 const hash=s=>createHash('sha256').update(s).digest('hex');
@@ -75,6 +76,11 @@ function openStoreInternal(file,academicEnabled,assessmentEnabled=false,personal
  const workspace=w=>db.prepare('SELECT id,name,zone,version FROM workspace WHERE id=?').get(w);
  function validateWorkspace(w,name,zone){if(!id(w)||typeof name!=='string'||!name.trim()||name.length>200||typeof zone!=='string'||zone.length>100)fail('INVALID_WORKSPACE');try{new Intl.DateTimeFormat('en',{timeZone:zone});}catch{fail('INVALID_ZONE');}}
  return Object.freeze({
+  // Explicit v15 trusted fixed-store worker; no renderer or native admission.
+  ...(reminderEnabled?{reminderWorker(w){
+   available();if(!id(w))fail('INVALID_SCOPE');if(!workspace(w))fail('UNKNOWN_WORKSPACE');
+   return createReminderWorker(db,w,fn=>{available();busy=true;try{return fn();}finally{busy=false;}});
+  }}:{}),
   // Trusted startup only; single active workspace. Never exposed as renderer command.
   initialize(w,name,zone){available();validateWorkspace(w,name,zone);db.exec('BEGIN IMMEDIATE');try{if(db.prepare('SELECT count(*) n FROM workspace').get().n)fail('WORKSPACE_EXISTS');db.prepare('INSERT INTO workspace VALUES(?,?,?,1)').run(w,name,zone);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}},
   transaction(w,callback){available();if(!id(w)||typeof callback!=='function')fail('INVALID_SCOPE');busy=true;let live=true,started=false,changed=false,receipt=null,eventCommand=null;

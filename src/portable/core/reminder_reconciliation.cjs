@@ -6,6 +6,7 @@ function openReminderReconciliation(db,workspace){
  if(typeof workspace!=='string'||!workspace)throw new Error('REMINDER_SCOPE');
  function tx(fn){db.exec('BEGIN IMMEDIATE');try{const result=fn();db.exec('COMMIT');return result;}catch(e){db.exec('ROLLBACK');throw e;}}
  const read=id=>db.prepare('SELECT * FROM reminder_operation WHERE id=? AND workspace_id=?').get(id,workspace);
+ const work=id=>db.prepare('SELECT o.*,i.trigger_utc_ms,i.target_version FROM reminder_operation o JOIN reminder_intent i ON i.workspace_id=o.workspace_id AND i.occurrence_id=o.occurrence_id AND i.generation=o.generation WHERE o.id=? AND o.workspace_id=?').get(id,workspace);
  const latest=o=>db.prepare('SELECT MAX(generation) g FROM reminder_intent WHERE workspace_id=? AND occurrence_id=?').get(workspace,o.occurrence_id).g;
  function observe(o,kind,now){db.prepare('INSERT INTO reminder_observation VALUES(?,(SELECT COALESCE(MAX(seq),0)+1 FROM reminder_observation WHERE operation_id=?),?,?,?,?)').run(o.id,o.id,workspace,kind,now,'attempt-'+o.attempts);}
  const priorSchedule=o=>db.prepare("SELECT * FROM reminder_operation WHERE workspace_id=? AND occurrence_id=? AND generation=? AND kind='SCHEDULE'").get(workspace,o.occurrence_id,o.generation);
@@ -17,7 +18,7 @@ function openReminderReconciliation(db,workspace){
   const older=db.prepare("SELECT s.state,s.native_result,c.state cancel_state,c.native_result cancel_result FROM reminder_operation s LEFT JOIN reminder_operation c ON c.workspace_id=s.workspace_id AND c.occurrence_id=s.occurrence_id AND c.generation=s.generation AND c.kind='CANCEL' WHERE s.workspace_id=? AND s.occurrence_id=? AND s.generation<? AND s.kind='SCHEDULE'").all(workspace,o.occurrence_id,o.generation);
   return older.every(s=>s.state==='SUPERSEDED'||(s.state==='RECONCILED'&&((!s.cancel_state&&['ABSENT','UNSUPPORTED'].includes(s.native_result))||(s.cancel_state==='RECONCILED'&&['CANCELLED','ABSENT'].includes(s.cancel_result)))));
  }
- function issue(id,now){time(now);return tx(()=>{const o=read(id);if(!o||!eligible(o,now))return null;db.prepare("UPDATE reminder_operation SET state='ISSUED',attempts=attempts+1,retry_at_ms=NULL,native_result=NULL WHERE id=? AND workspace_id=?").run(id,workspace);return Object.freeze({...read(id)});});}
+ function issue(id,now){time(now);return tx(()=>{const o=read(id);if(!o||!eligible(o,now))return null;db.prepare("UPDATE reminder_operation SET state='ISSUED',attempts=attempts+1,retry_at_ms=NULL,native_result=NULL WHERE id=? AND workspace_id=?").run(id,workspace);return Object.freeze({...work(id)});});}
  // Only a trusted adapter can assert a settled result: no outstanding effect may occur later.
  // UNKNOWN is not settled and cannot be replayed. FAILED is a settled failure, not a timeout.
  function record(id,attempt,result,now){time(now);if(!Number.isSafeInteger(attempt)||attempt<1||!['REGISTERED','CANCELLED','ABSENT','FAILED','UNSUPPORTED','UNKNOWN'].includes(result))throw new Error('REMINDER_RESULT');return tx(()=>{

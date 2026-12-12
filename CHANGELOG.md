@@ -679,3 +679,7 @@ Public archive exact parent tree recovered. Reject unsupported legacy reminder t
 ## 2026-12-12 | EV-0280 P4 reminder reconciliation
 
 Portable fixed-store worker candidate; 11/11 actual isolated SQLite with synthetic adapter, exact outbox migration. Persist issue and receipt, fence unknown cancellation, safe retry, restart. Full-store integration, session and epoch pending; no milestone, formal or native credit.
+
+## 2026-12-12 | EV-0281 P4 worker integration candidate
+
+Recovered worker source and verified 15/15 isolated SQLite (4 new); explicit v15 store lease source integration. Five actual full-store cases authored, source preflight blocked before assertions. No full-store or formal credit; session and epoch pending.
