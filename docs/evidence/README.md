@@ -221,6 +221,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0215 | [Native desktop candidate](2026-12-12-EV-0215-p2-native-desktop.md) | 5/5 isolated decoder checks; native build/keyboard pending |
 | EV-0216 | [P2 target build handoff](2026-12-12-EV-0216-p2-target-build-handoff.md) | 39 tracked pins; 13 native tests and offline build pending |
 | EV-0217 | [P2 target build pass](2026-12-12-EV-0217-p2-target-build-pass.md) | 13/13 native, offline build passed; keyboard/restart pending |
+| EV-0218 | [Keyboard input recovery](2026-12-12-EV-0218-p2-keyboard-input-recovery.md) | Original prompt interrupted; noninteractive corrected attempt, owner observation separate |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
