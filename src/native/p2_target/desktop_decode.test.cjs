@@ -1,0 +1,14 @@
+"use strict";
+const assert=require("node:assert/strict"),{decode}=require("./desktop/frontend/workspace.js");
+const task={kind:"TASK",id:"past",title:"Past task",due:"2027-02-01 (date only)",personal:null,submission:null,priority:"HIGH",minutes:30,bucket:"OVERDUE"};
+const assessment={kind:"ASSESSMENT",id:"A1",title:"Unknown assessment",due:"Unknown",personal:"2027-02-01 (date only)",submission:"PENDING",priority:"NORMAL",minutes:null,bucket:"FOLLOW_UP"};
+const view={day:"2027-02-02",zone:"UTC",counts:[1,0,0,1],history:1,rows:[task,assessment]};
+const run=x=>decode(JSON.stringify(x));
+let passed=0;
+const test=(name,f)=>{f();passed++;console.log("PASS "+name);};
+test("valid scoped view preserves independent assessment fields",()=>assert.deepEqual(run(view),view));
+test("wrong counts and duplicate identities rejected",()=>{assert.throws(()=>run({...view,counts:[0,0,0,2]}));assert.throws(()=>run({...view,rows:[task,task],counts:[2,0,0,0]}));});
+test("unknown not overdue, invalid submission refused",()=>{assert.throws(()=>run({...view,rows:[{...task,due:"Unknown"},assessment]}));assert.throws(()=>run({...view,rows:[task,{...assessment,submission:"SUBMITTED"}]}));});
+test("out of order and wrong date/zone rejected",()=>{assert.throws(()=>run({...view,rows:[assessment,task]}));assert.throws(()=>run({...view,zone:"Africa/Johannesburg"}));});
+test("unsafe strings remain plain data, not executable markup",()=>assert.equal(run({...view,rows:[{...task,title:"<script>test</script>"},assessment]}).rows[0].title,"<script>test</script>"));
+console.log("FX09_DESKTOP_DECODE_PASSED "+passed);

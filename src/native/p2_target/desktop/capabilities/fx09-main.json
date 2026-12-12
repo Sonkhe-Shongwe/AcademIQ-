@@ -1,0 +1,10 @@
+{
+  "identifier": "fx09-main",
+  "description": "Fixed synthetic FX-09 read only",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "allow-fx09-status"
+  ]
+}
