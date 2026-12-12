@@ -44,7 +44,7 @@ function placement(snapshot,p,k,moduleActive,build=buildCoreContext){
  if(v.status!=='VALID')fail('CONFLICT');
  return row;
 }
-function manualSessionPort({db,w,guard,nextId,record,readSnapshot,moduleActive,sessionRetirement=null}){
+function manualSessionPort({db,w,guard,nextId,record,readSnapshot,moduleActive,sessionRetirement=null,sessionReminders=null}){
  function resolve(cmd){
   guard();if(!cmd||cmd.workspaceId!==w||!operations.includes(cmd.operation))fail('PERMISSION_DENIED');
   const p=cmd.payload;if(!p||!(p.sessionId===null||id(p.sessionId)))fail('INVALID_INPUT');
@@ -52,10 +52,10 @@ function manualSessionPort({db,w,guard,nextId,record,readSnapshot,moduleActive,s
   if(p.sessionId!==null&&(!old||sessionRetirement?.find(p.sessionId))||cmd.operation==='LockSession'&&!old)fail('PERMISSION_DENIED');
   return old;
  }
- function affected(cmd){const old=resolve(cmd);return old?[w,old.id]:[w];}
+ function affected(cmd){const old=resolve(cmd),plan=old&&sessionReminders?.prepare({kind:'SESSION',id:old.id});return old?[...new Set([w,old.id,...(plan?.affected??[])])]:[w];}
  function apply(cmd){
-  const old=resolve(cmd),p=cmd.payload,s=readSnapshot(),expected=cmd.expectedVersions;
-  if(s.workspaceId!==w||!version(s.workspaceVersion)||s.workspaceVersion===2147483647||!keys(expected,old?[w,old.id]:[w])||expected[w]!==s.workspaceVersion||old&&expected[old.id]!==old.version)fail('STALE_VERSION');
+  const old=resolve(cmd),p=cmd.payload,s=readSnapshot(),expected=cmd.expectedVersions,plan=old&&sessionReminders?.prepare({kind:'SESSION',id:old.id}),scope=old?[...new Set([w,old.id,...(plan?.affected??[])])]:[w];
+  if(s.workspaceId!==w||!version(s.workspaceVersion)||s.workspaceVersion===2147483647||!keys(expected,scope)||expected[w]!==s.workspaceVersion||old&&expected[old.id]!==old.version)fail('STALE_VERSION');
   let k=old?.id,summary;
   if(cmd.operation==='LockSession'){
    if(!keys(p,['sessionId','locked'])||typeof p.locked!=='boolean')fail('INVALID_INPUT');
@@ -70,7 +70,8 @@ function manualSessionPort({db,w,guard,nextId,record,readSnapshot,moduleActive,s
    }else if(db.prepare("INSERT INTO study_session(id,workspace_id,module_id,task_id,plan_id,start_utc_ms,end_utc_ms,zone,locked,state,version) VALUES(?,?,?,?,NULL,?,?,?,?,'PLANNED',1)").run(k,w,r.moduleId,r.taskId,i.startUtcMs,i.endUtcMs,i.zone,Number(r.locked)).changes!==1)fail('CONFLICT');
    summary={sessionId:k,from:old??null,to:r};
   }
-  record(cmd,k,old?old.version+1:1,summary);return k;
+  const reminders=plan?sessionReminders.reconcile(cmd,plan):null;
+  record(cmd,k,old?old.version+1:1,reminders?{...summary,reminders}:summary);return k;
  }
  return Object.freeze({affected,apply});
 }

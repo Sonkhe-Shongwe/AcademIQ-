@@ -7,9 +7,9 @@ const min=-62135596800000,max=253402300799999;
 const instant=v=>Number.isSafeInteger(v)&&v>=min&&v<=max;
 const exact=(v,keys)=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
 const rejected=code=>Object.freeze({ok:false,code});
-function resolveReminderTrigger({targetKind,targetActive,event,policy,enabled,nowUtcMs}={}){
- if(targetKind==='SESSION')return rejected('PERMISSION_DENIED');
- if(!['ASSESSMENT','TASK','CUSTOM'].includes(targetKind)||typeof targetActive!=='boolean'||typeof enabled!=='boolean'||!instant(nowUtcMs))return rejected('INVALID_INPUT');
+function resolveReminderTrigger({targetKind,targetActive,event,policy,enabled,nowUtcMs}={},sessionEnabled=false){
+ if(targetKind==='SESSION'&&!sessionEnabled)return rejected('PERMISSION_DENIED');
+ if(!['ASSESSMENT','TASK','CUSTOM',...(sessionEnabled?['SESSION']:[])].includes(targetKind)||typeof targetActive!=='boolean'||typeof enabled!=='boolean'||!instant(nowUtcMs))return rejected('INVALID_INPUT');
  if(!targetActive)return rejected('CONFLICT');
  let trigger;
  if(policy?.kind==='BEFORE_RESOLVED_EVENT'){

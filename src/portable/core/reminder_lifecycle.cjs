@@ -18,7 +18,7 @@ function policyOf(raw){
   try{new Intl.DateTimeFormat('en',{timeZone:p.zone});}catch{fail('CONFLICT');}
  }else fail('CONFLICT');return p;
 }
-function reminderLifecyclePort({db,w,guard,project,now=Date.now}){
+function reminderLifecyclePort({db,w,guard,project,now=Date.now,sessionEnabled=false}){
  const latest=k=>db.prepare('SELECT * FROM reminder_intent WHERE workspace_id=? AND rule_id=? ORDER BY generation DESC LIMIT 1').get(w,k);
  function rules(selector){
   guard();if(!exact(selector,['kind','id'])||!validId(selector.id))fail('INVALID_INPUT');
@@ -26,11 +26,12 @@ function reminderLifecyclePort({db,w,guard,project,now=Date.now}){
   if(selector.kind==='TASK'){where="r.target_kind='TASK' AND r.task_id=?";args=[selector.id];}
   else if(selector.kind==='ASSESSMENT'){where="((r.target_kind='ASSESSMENT' AND r.assessment_id=?) OR (r.target_kind='TASK' AND EXISTS(SELECT 1 FROM task t WHERE t.workspace_id=r.workspace_id AND t.id=r.task_id AND t.assessment_id=?)))";args=[selector.id,selector.id];}
   else if(selector.kind==='MODULE'){where="((r.target_kind='ASSESSMENT' AND EXISTS(SELECT 1 FROM assessment a WHERE a.workspace_id=r.workspace_id AND a.id=r.assessment_id AND a.module_id=?)) OR (r.target_kind='TASK' AND EXISTS(SELECT 1 FROM task t WHERE t.workspace_id=r.workspace_id AND t.id=r.task_id AND t.module_id=?)))";args=[selector.id,selector.id];}
+  else if(selector.kind==='SESSION'&&sessionEnabled){where="r.target_kind='SESSION' AND r.session_id=?";args=[selector.id];}
   else fail('PERMISSION_DENIED');
   const rows=db.prepare('SELECT r.* FROM reminder_rule r WHERE r.workspace_id=? AND r.enabled=1 AND '+where+' ORDER BY r.id LIMIT 201').all(w,...args);
   if(rows.length>200)fail('RESOURCE_LIMIT');return rows;
  }
- function target(r){if(r.target_kind==='TASK')return {kind:'TASK',taskId:r.task_id};if(r.target_kind==='ASSESSMENT')return {kind:'ASSESSMENT',assessmentId:r.assessment_id};fail('PERMISSION_DENIED');}
+ function target(r){if(r.target_kind==='TASK')return {kind:'TASK',taskId:r.task_id};if(r.target_kind==='ASSESSMENT')return {kind:'ASSESSMENT',assessmentId:r.assessment_id};if(r.target_kind==='SESSION'&&sessionEnabled)return {kind:'SESSION',sessionId:r.session_id};fail('PERMISSION_DENIED');}
  function snapshot(r){const i=latest(r.id),occ='occ-'+createHash('sha256').update(JSON.stringify([w,r.id,'single'])).digest('hex');if(!i||i.occurrence_id!==occ||i.desired_state!=='SCHEDULED'||!instant(i.trigger_utc_ms))fail('CONFLICT');return {id:r.id,version:r.version,generation:i.generation,occurrenceId:occ};}
  // Trusted plans are opaque per-port tokens; no caller-supplied rule subset.
  const plans=new WeakMap();
@@ -45,7 +46,7 @@ function reminderLifecyclePort({db,w,guard,project,now=Date.now}){
    const t=project(target(r)),i=latest(r.id),p=policyOf(r.policy_json);
    if(!Number.isInteger(t.targetVersion)||t.targetVersion<1||t.targetVersion>max||typeof t.targetActive!=='boolean')fail('CONFLICT');
    let trigger=null,reason=forceCancel?'LIFECYCLE_SUPPRESSION':!t.targetActive?'TARGET_INACTIVE':null;
-   if(!reason){const d=resolveReminderTrigger({targetKind:r.target_kind,targetActive:true,event:t.event,policy:p,enabled:true,nowUtcMs:clock});if(d.ok)trigger=d.triggerUtcMs;else if(d.code==='INVALID_INPUT')reason='TRIGGER_UNRESOLVED_OR_ELAPSED';else fail(d.code);}
+   if(!reason){const d=resolveReminderTrigger({targetKind:r.target_kind,targetActive:true,event:t.event,policy:p,enabled:true,nowUtcMs:clock},sessionEnabled);if(d.ok)trigger=d.triggerUtcMs;else if(d.code==='INVALID_INPUT')reason='TRIGGER_UNRESOLVED_OR_ELAPSED';else fail(d.code);}
    // No new generation for an unchanged valid target; no implicit reactivation.
    if(!reason&&i.target_version===t.targetVersion&&i.trigger_utc_ms===trigger)continue;
    if(r.version>=max||i.generation>=max)fail('STALE_VERSION');

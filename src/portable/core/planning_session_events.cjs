@@ -19,7 +19,7 @@ function sessionEventPlan(row,p,last){
  if(p.kind==='REOPEN'?row.state==='PLANNED':row.state!=='PLANNED')fail('CONFLICT');
  return Object.freeze({state:transition[p.kind],version:row.version+1,seq:(last?.seq??0)+1,kind:p.kind,actualMinutes:p.actualMinutes});
 }
-function sessionEventPort({db,w,guard,record,sessionRetirement=null}){
+function sessionEventPort({db,w,guard,record,sessionRetirement=null,sessionReminders=null}){
  if(!id(w))fail('INVALID_INPUT');
  function row(cmd){
   guard();if(!cmd||cmd.workspaceId!==w||cmd.operation!=='RecordSessionEvent')fail('PERMISSION_DENIED');
@@ -27,17 +27,18 @@ function sessionEventPort({db,w,guard,record,sessionRetirement=null}){
   const r=db.prepare('SELECT * FROM study_session WHERE workspace_id=? AND id=?').get(w,k);
   if(!r||sessionRetirement?.find(k))fail('PERMISSION_DENIED');return r;
  }
- function affected(cmd){return [w,row(cmd).id];}
+ function affected(cmd){const r=row(cmd),plan=sessionReminders?.prepare({kind:'SESSION',id:r.id});return [...new Set([w,r.id,...(plan?.affected??[])])];}
  function apply(cmd){
-  const r=row(cmd),expected=cmd.expectedVersions;
+  const r=row(cmd),expected=cmd.expectedVersions,plan=sessionReminders?.prepare({kind:'SESSION',id:r.id}),scope=[...new Set([w,r.id,...(plan?.affected??[])])];
   const ws=db.prepare('SELECT version FROM workspace WHERE id=?').get(w);
-  if(!ws||!version(ws.version)||ws.version===MAX||Object.keys(expected).length!==2||expected[w]!==ws.version||expected[r.id]!==r.version)fail('STALE_VERSION');
+  if(!ws||!version(ws.version)||ws.version===MAX||Object.keys(expected).length!==scope.length||scope.some(k=>!Object.hasOwn(expected,k))||expected[w]!==ws.version||expected[r.id]!==r.version)fail('STALE_VERSION');
   const last=db.prepare('SELECT seq,kind FROM session_event WHERE workspace_id=? AND session_id=? ORDER BY seq DESC LIMIT 1').get(w,r.id)??null;
   const p=sessionEventPlan(r,cmd.payload,last);
   // Preserve all other session fields, including lock, task, plan, interval and zone.
   if(db.prepare('UPDATE study_session SET state=?,version=version+1 WHERE workspace_id=? AND id=? AND version=? AND state=?').run(p.state,w,r.id,r.version,r.state).changes!==1)fail('STALE_VERSION');
   if(db.prepare('INSERT INTO session_event(session_id,seq,workspace_id,kind,actual_minutes,recorded_at_ms) VALUES(?,?,?,?,?,?)').run(r.id,p.seq,w,p.kind,p.actualMinutes,Date.now()).changes!==1)fail('CONFLICT');
-  record(cmd,r.id,p.version,{sessionId:r.id,from:r.state,to:p.state,eventSeq:p.seq,kind:p.kind,actualMinutes:p.actualMinutes});
+  const reminders=plan?sessionReminders.reconcile(cmd,plan):null;
+  record(cmd,r.id,p.version,{sessionId:r.id,from:r.state,to:p.state,eventSeq:p.seq,kind:p.kind,actualMinutes:p.actualMinutes,...(reminders?{reminders}:{})});
   return r.id;
  }
  function history(k){

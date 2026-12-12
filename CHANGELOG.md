@@ -691,3 +691,7 @@ Recovered exact published tree; 5/5 full-store worker, 27/27 existing full-store
 ## 2026-12-12 | EV-0283 P4 session retirement
 
 Additive isolated v16 preserves referenced generated sessions and suppresses obsolete reminders atomically on accepted replan. 7/7 actual store and 177/177 affected regressions. Public SESSION command, remaining lifecycle, reviewed impact, sealed custody and restore epoch pending. No milestone/formal credit.
+
+## 2026-12-12 | EV-0284 P4 session direct lifecycle
+
+Trusted v16 session projection and direct manual/event reconciliation; 12/12 actual store including five new cases, 151/151 regressions. Public SESSION command held pending linked lifecycle/review; sealed custody and epoch pending. No milestone/formal credit.
