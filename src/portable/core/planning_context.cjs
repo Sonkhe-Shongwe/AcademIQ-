@@ -108,4 +108,4 @@ function buildCoreContext(snapshot,request,options={}){
  const {createHash}=require('node:crypto');
  return buildContext(snapshot,request,{shouldCancel:options.shouldCancel,digest:s=>createHash('sha256').update(s,'utf8').digest('hex')});
 }
-module.exports={buildContext,buildCoreContext,isTrustedContext,canonical,union,subtract};
+module.exports={buildContext,buildCoreContext,isTrustedContext,canonical,utf8Bytes:bytes,union,subtract};

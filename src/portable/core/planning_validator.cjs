@@ -1,14 +1,17 @@
 "use strict";
 // Independent P3-M02 validation. No allocator, persistence, UI or worker
 // authority. Candidate is parsed JSON; context must be core-issued in-process.
-const {isTrustedContext,canonical}=require('./planning_context.cjs');
+const {isTrustedContext,canonical,utf8Bytes}=require('./planning_context.cjs');
 const {interval}=require('./planning_inputs.cjs');
 const MINUTE=60000,MAX_ROWS=10000,MAX_ERRORS=100,MAX_BYTES=2*1024*1024;
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(x);
-const keys=(o,k)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).sort().join('|')===k.split('|').sort().join('|');
+const keys=(o,k)=>{if(!o||typeof o!=='object'||Array.isArray(o))return false;const wanted=k.split('|');return Object.keys(o).length===wanted.length&&wanted.every(x=>Object.hasOwn(o,x));};
 const eq=(a,b)=>canonical(a)===canonical(b);
 const overlap=(a,b)=>a.startUtcMs<b.endUtcMs&&b.startUtcMs<a.endUtcMs;
 const contained=(a,b)=>a.startUtcMs>=b.startUtcMs&&a.endUtcMs<=b.endUtcMs;
+// Sorted disjoint free intervals, guaranteed by the trusted context.
+// Binary search replaces a complete scan for each proposed session.
+function inFree(i,free){let lo=0,hi=free.length;while(lo<hi){const m=lo+Math.floor((hi-lo)/2);if(free[m].startUtcMs<=i.startUtcMs)lo=m+1;else hi=m;}return lo>0&&contained(i,free[lo-1]);}
 const whole=i=>(i.endUtcMs-i.startUtcMs)%MINUTE===0;
 const sessionKeys='id|moduleId|taskId|planId|interval|locked|state|version';
 const sameLineage=(a,b)=>a.id===b.id&&a.moduleId===b.moduleId&&a.taskId===b.taskId&&a.planId===b.planId&&a.locked===b.locked&&a.state===b.state&&a.version===b.version;
@@ -21,14 +24,17 @@ function validateCandidate(context,candidate){
  if(!keys(candidate,'contractVersion|inputDigest|solverStatus|sessions|unscheduled')||candidate.contractVersion!==1||!['FEASIBLE','PARTIAL','UNKNOWN'].includes(candidate.solverStatus)||!Array.isArray(candidate.sessions)||!Array.isArray(candidate.unscheduled)){add('CANDIDATE_SHAPE');return invalid();}
  if(candidate.inputDigest!==context.inputDigest){add('STALE_INPUT');return invalid();}
  if(candidate.sessions.length>MAX_ROWS||candidate.unscheduled.length>MAX_ROWS)return result('UNKNOWN',[{code:'RESOURCE_LIMIT',recordId:null}]);
- try{if(canonical(candidate).length>MAX_BYTES)return result('UNKNOWN',[{code:'RESOURCE_LIMIT',recordId:null}]);}catch{add('CANDIDATE_SHAPE');return invalid();}
+ try{if(utf8Bytes(canonical(candidate))>MAX_BYTES)return result('UNKNOWN',[{code:'RESOURCE_LIMIT',recordId:null}]);}catch{add('CANDIDATE_SHAPE');return invalid();}
  const {snapshot,horizon}=context.input;
  const tasks=new Map(),baseline=new Map(),protectedIds=new Set(),candidateIds=new Map(),cutoffs=new Map(),work=new Map(),indegree=new Map(),successors=new Map();
  for(const t of snapshot.tasks){
   if(!id(t.id)||tasks.has(t.id)||!Number.isSafeInteger(t.remainingMinutes)||t.remainingMinutes<0||t.remainingMinutes>525600||typeof t.eligible!=='boolean'||typeof t.splittable!=='boolean'||!['OPEN','COMPLETED','SPLIT','ARCHIVED'].includes(t.state)||t.eligible&&t.state!=='OPEN'){add('TASK_INPUT');continue;}
   tasks.set(t.id,t);indegree.set(t.id,0);successors.set(t.id,[]);work.set(t.id,{minutes:0,count:0,start:Infinity,end:-Infinity});
  }
+ const edgeKeys=new Set();
  for(const e of snapshot.dependencies){
+  const key=JSON.stringify([e.predecessorId,e.successorId]);
+  if(edgeKeys.has(key)){add('DEPENDENCY_INPUT');continue;}edgeKeys.add(key);
   if(!tasks.has(e.predecessorId)||!tasks.has(e.successorId)||e.predecessorId===e.successorId){add('DEPENDENCY_INPUT');continue;}
   successors.get(e.predecessorId).push(e.successorId);indegree.set(e.successorId,indegree.get(e.successorId)+1);
  }
@@ -50,9 +56,10 @@ function validateCandidate(context,candidate){
   protectedIds.add(s.id);
  }
  const listed=new Set(snapshot.protectedWork.map(s=>s.id));
+ if(listed.size!==snapshot.protectedWork.length)add('PROTECTED_INPUT');
  for(const b of baseline.values())if((b.locked||b.state==='COMPLETED')&&!listed.has(b.id))add('PROTECTED_INPUT',b.id);
  if(violations.length)return invalid();
- const occupied=[];
+ const occupied=[],riskIds=new Set(snapshot.sessionRisks.map(r=>r.sessionId));
  for(const s of candidate.sessions){
   if(!keys(s,sessionKeys)||!id(s.id)||candidateIds.has(s.id)||typeof s.locked!=='boolean'||!['PLANNED','COMPLETED','MISSED'].includes(s.state)||!Number.isSafeInteger(s.version)||s.version<1||s.version>2147483647||![s.moduleId,s.taskId,s.planId].every(k=>k===null||id(k))||!keys(s.interval,'startUtcMs|endUtcMs|zone')){add('SESSION_SHAPE',id(s?.id)?s.id:null);continue;}
   let i;try{i=interval(s.interval);}catch{add('SESSION_INTERVAL_OR_ZONE',s.id);continue;}
@@ -72,8 +79,8 @@ function validateCandidate(context,candidate){
   if(s.state==='COMPLETED')continue;
   if(!contained(i,horizon)){add('BOUNDARY_SESSION',s.id);continue;}
   if(!whole(i)){add('FRACTIONAL_MINUTES',s.id);continue;}
-  if(!context.free.some(f=>contained(i,f)))add('UNAVAILABLE',s.id);
-  if(snapshot.sessionRisks.some(r=>r.sessionId===s.id)&&fixed)add('SESSION_LIFECYCLE_CONFLICT',s.id);
+  if(!inFree(i,context.free))add('UNAVAILABLE',s.id);
+  if(riskIds.has(s.id)&&fixed)add('SESSION_LIFECYCLE_CONFLICT',s.id);
   if(t){
    if(!t.eligible){add('TASK_INELIGIBLE',s.id);continue;}
    const c=cutoffs.get(t.id);

@@ -33,8 +33,9 @@ function recurrence(r){
  zone(r.zone);
  if(!Array.isArray(r.weekdays)||!r.weekdays.length||r.weekdays.length>7||r.weekdays.some(n=>!Number.isInteger(n)||n<1||n>7)||new Set(r.weekdays).size!==r.weekdays.length)fail('INVALID_INPUT');
  const clock=x=>typeof x==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(x);
- // Same-day positive local windows only. Overnight can be represented by separate rules.
- if(!clock(r.startLocal)||!clock(r.endLocal)||r.startLocal>=r.endLocal)fail('INVALID_INPUT');
+ // 24:00 is an end-only boundary denoting next local midnight; overnight
+ // remains two explicit positive windows with independent recurrence days.
+ if(!clock(r.startLocal)||!(clock(r.endLocal)||r.endLocal==='24:00')||r.startLocal>=r.endLocal)fail('INVALID_INPUT');
  const start=date(r.fromDate),end=r.untilDate===null?null:date(r.untilDate);
  if(end!==null&&end<start)fail('INVALID_INPUT');
  if(!Array.isArray(r.excludedDates)||r.excludedDates.length>366||new Set(r.excludedDates).size!==r.excludedDates.length)fail('INVALID_INPUT');
@@ -67,7 +68,10 @@ function expand(rule,horizon,{tick=()=>{},resolve=fromLocal}={}){
     tick();
     const dt=new Date(d),day=dt.toISOString().slice(0,10),weekday=dt.getUTCDay()||7;
     if(day<r.fromDate||r.untilDate!==null&&day>r.untilDate||excluded.has(day)||!r.weekdays.includes(weekday))continue;
-    const a=resolve(day,r.startLocal,r.zone),b=resolve(day,r.endLocal,r.zone);
+    const a=resolve(day,r.startLocal,r.zone);
+    const midnight=r.endLocal==='24:00';
+    if(midnight&&d+DAY>MAX)fail('RESOURCE_LIMIT');
+    const b=resolve(midnight?new Date(d+DAY).toISOString().slice(0,10):day,midnight?'00:00':r.endLocal,r.zone);
     if(a.kind!=='INSTANT'||b.kind!=='INSTANT'||a.utcMs>=b.utcMs){
      // Include potentially intersecting unresolved occurrences conservatively.
      // Never guess a fold offset, shift a gap, or claim infeasibility.

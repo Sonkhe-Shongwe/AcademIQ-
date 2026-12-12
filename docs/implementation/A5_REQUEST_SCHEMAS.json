@@ -2548,7 +2548,7 @@
                   },
                   "endLocal": {
                     "type": "string",
-                    "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                    "pattern": "^(?:(?:[01]\\d|2[0-3]):[0-5]\\d|24:00)$"
                   },
                   "fromDate": {
                     "type": "string",
@@ -2701,7 +2701,7 @@
                   },
                   "endLocal": {
                     "type": "string",
-                    "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                    "pattern": "^(?:(?:[01]\\d|2[0-3]):[0-5]\\d|24:00)$"
                   },
                   "fromDate": {
                     "type": "string",
@@ -3909,7 +3909,7 @@
     "Task module required if assessment/objective linked; parent same scope; no cycle; split totals exactly equal original remaining minutes; actuals separate.",
     "Reviewed impact digest issued by trusted core projection, not a renderer assertion; confirmation must match unchanged base versions and authorized selection. Staged preview and cancellation cannot mutate confirmed facts.",
     "PreviewCurriculumRevision and PreviewCorrection use ConfirmChangeSet after typed preview; no additional renderer mutation route implied. Complete DTOs for query/response/worker frames and durable write-set mapping remain implementation refinement.",
-    "Weekly overnight windows must be split into two explicit rules in this candidate; reject invalid recurrence rather than silently normalize. Date-only target does not create official time.",
+    "Weekly overnight windows must be split into two explicit rules, using end-only 24:00 for next local midnight and 00:00 for the following day's start; no implicit rollover. Date-only target does not create official time.",
     "File handles are opaque one-use core-issued selection tokens, never raw file paths; validate operation, expiry, custody, scope. Backup/restore paths remain private.",
     "Reminder target discriminated union; BEFORE_RESOLVED_EVENT requires resolved target; unknown due uses FOLLOW_UP; no native scheduling authority from user-supplied reference.",
     "Optional intelligence disabled unless TG06 disposition, applicable consent, rights and R0; no freeform executable input; proposal only.",
