@@ -50,12 +50,12 @@ function academicPort(db,w,guard,record,assessmentEnabled=false,personalTargets=
  const work=workPort({db,w,guard,read,modules,lifecycle,nextId,dates,record,taskManagement,taskDependencies,reminderLifecycle});
  const getVersion=k=>k===w?db.prepare('SELECT version FROM workspace WHERE id=?').get(w).version:programme(k)?.version??period(k)?.version??modules.module(k)?.version??sources.source(k)?.version??work.task(k)?.version??work.rule(k)?.version??assessments?.assessment(k)?.version??assessments?.review(k)?.version??planning?.getVersion(k)??proposals?.getVersion(k);
  const assessments=assessmentEnabled?assessmentPort({db,w,guard,modules,lifecycle,nextId,dates,record,read,getVersion,personalTargets,reminderLifecycle}):null;
- // Explicit v15 internal command port; no controller activation.
- const reminderCommands=reminderEnabled?reminderCommandPort({db,w,guard,work,assessments:{current:assessments.current,affected:cmd=>assessments.targetScope(cmd.payload.assessmentId)},lifecycle,nextId,record}):null;
- const moduleArchive=reminderEnabled?moduleReminderArchivePort({db,w,guard,work,lifecycle:reminderLifecycle,getVersion}):null;
  const planning=planningEnabled?planningInputPort({db,w,guard,nextId,record,lifecycle,assessments}):null;
  const sessionRetirement=sessionRetirementEnabled?sessionRetirementPort({db,w,guard}):null;
  const sessionProject=sessionRetirement?sessionReminderProjection({db,w,guard,work,lifecycle,retirement:sessionRetirement}):null;
+ // Explicit v15/v16 internal command port; no controller activation.
+ const reminderCommands=reminderEnabled?reminderCommandPort({db,w,guard,work,assessments:{current:assessments.current,affected:cmd=>assessments.targetScope(cmd.payload.assessmentId)},lifecycle,nextId,record,sessionProjection:sessionProject}):null;
+ const moduleArchive=reminderEnabled?moduleReminderArchivePort({db,w,guard,work,lifecycle:reminderLifecycle,getVersion}):null;
  const workload=workloadEnabled?planningWorkloadPort({db,w,guard,work,planning,lifecycle,sessionRetirement}):null;
  const proposals=workload?proposalPort({db,w,guard,nextId,record,readSnapshot:workload.read,sessionRetirement}):null;
  const sessionEvents=workload?sessionEventPort({db,w,guard,record,sessionRetirement,sessionReminders:sessionRetirement?reminderLifecycle:null}):null;

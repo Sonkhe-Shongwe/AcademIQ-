@@ -707,3 +707,7 @@ Explicit opt-in internal port, 9/9 isolated SQLite plus 14/14 existing command c
 ## 2026-12-12 | EV-0287 P4 SESSION reminder component seam
 
 Real component seam on disk-backed synthetic transaction fixture, 10/10 new +23/23 command regressions. Actual application store source acquisition blocked. No production source change, admission or formal credit.
+
+## 2026-12-12 | EV-0288 P4 actual v16 SESSION admission
+
+Trusted SESSION projection composed only into explicit v16 profile. Exact public archive recovered, 250/250 affected checks, six new actual-store cases, legacy denial preserved. Sealed custody/epoch pending; no migration or formal credit.

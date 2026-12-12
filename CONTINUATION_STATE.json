@@ -79,7 +79,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. EV-0287 33/33 component seam and retained command checks, full application store/admission unverified; sealed v16 custody and active restore epoch open. P4 0/5 milestones, 0/3 formal; TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. EV-0288 actual explicit v16 SESSION command admission, 250/250 affected checks; sealed v16 custody and active restore epoch open. P4 0/5 milestones, 0/3 formal; TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -532,7 +532,7 @@
     },
     {
       "path": "src/portable/core/academic_records.cjs",
-      "purpose": "EV-0284 direct v16 session projection/lifecycle hook and affected regressions tested; older profiles retained; public session command held.",
+      "purpose": "EV-0288 explicit v16 trusted SESSION command projection wired; actual full-store verification and legacy denial; no controller or native activation.",
       "status": "tested"
     },
     {
@@ -597,7 +597,7 @@
     },
     {
       "path": "tests/portable/session_retirement_store.test.cjs",
-      "purpose": "EV-0284 12/12 actual isolated v16 store cases including five new direct session lifecycle checks; seeded synthetic rules.",
+      "purpose": "EV-0288 17/17 actual store checks, including new command receipts, replan, manual move, rollback and v15 denial.",
       "status": "tested"
     },
     {
@@ -607,7 +607,7 @@
     },
     {
       "path": "tests/portable/session_linked_reminder_store.test.cjs",
-      "purpose": "EV-0285 eight actual v16 store cases with seeded session rules, exact scope, atomic suppression and review binding.",
+      "purpose": "EV-0288 9/9 actual v16 linked store checks, including command-created rule reassignment and lifecycle.",
       "status": "tested"
     },
     {
@@ -627,7 +627,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0287 actual component seam, disk-backed SQLite, real projection/dispatcher/retirement/lifecycle/event/invalidation; 10/10 new +23/23 retained command tests, 33/33 combined. Synthetic academic readers and transaction/receipt wrapper; full application source blocked, no production admission or source change. P4 0/5, 0/3; overall 12/33, 4/11 closed.",
+    "evidenceSummary": "EV-0288 exact 736-file public tree recovered; actual explicit v16 SESSION command admission, 26/26 session-store cases (6 new) and 224/224 other affected checks, 250/250 across 21 suites. v15 and v14 denial retained; no migration or controller/native activation. Sealed v16 custody and active restore epoch pending. P4 0/5, 0/3; overall 12/33, 4/11 closed.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -745,8 +745,8 @@
     {
       "id": "AQ-P4-M01-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0287 real SESSION component seam verified 10/10 +23/23 command regressions; public SESSION remains held. Exact full source unavailable in runtime (Git DNS and public ZIP blocked); native finality, cross-process lease, sealed custody and epoch unverified.",
-      "mitigation": "Recover exact public ZIP (owner attachment if runtime cannot fetch), verify full tree; actual explicit v16 dispatcher/receipt, manual/replan/retirement and legacy denial before admission, then sealed custody/epoch. Preserve FX-13/14/15 and native hold."
+      "summary": "EV-0288 actual v16 SESSION dispatcher admission and lifecycle verified; full public source recovered. Sealed v16 migration/backup/restore staging, active restore epoch, cross-process lease and native adapter finality remain unverified.",
+      "mitigation": "Complete sealed v16 custody and active restore epoch; preserve original FX-13/14/15, applicable TG obligations and native hold."
     }
   ],
   "blockers": [
@@ -786,7 +786,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "11afb6ae26d1fff2a205219c6912252cde192e4a",
+      "remoteHeadSha": "ee909f05b59e16dab430146ef15d8343ebfce242",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -795,7 +795,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0287 real component SESSION seam verified 10/10 plus 23/23 command regressions (33/33 total). Full app v16 admission remains held: agent direct Git and public ZIP blocked. Obtain exact public source archive of verified live main (owner attachment if runtime still cannot fetch), verify against Git tree, then wire explicit v16 trusted projection and execute actual store dispatcher/receipt, legacy denial, stale replan/manual and retirement tests before admission. Then sealed v16 migration/backup/restore staging and active restore epoch. Preserve v1-v15 prefix, P4 0/5 and 0/3, overall 12/33 and 4/11; ADR-024 R0; no native FX-14, installs, CI, private transfer, paid services, release or A7.",
+  "nextAuthorizedAction": "EV-0288 actual v16 SESSION command admission verified, 250/250 affected checks. Next implement sealed v15-to-v16 migration, backup and restore staging with actual custody/lineage verification, preserving exact v1-v15 migration prefix and old profiles. Then implement trusted active restore epoch and test lost cancellation receipt (FX-13) and fallback (FX-15). P4-M01/M02 open, 0/5 and 0/3; overall 12/33, 4/11. R0 ADR-024; native FX-14, installs, CI, private transfer, paid services, release and A7 held. No owner-local action pending.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -936,6 +936,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0287-p4-session-reminder-seam.md",
       "role": "EV-0287 actual component seam, disk-backed SQLite, real projection/dispatcher/retirement/lifecycle/event/invalidation; 10/10 new +23/23 retained command tests, 33/33 combined. Synthetic academic readers and transaction/receipt wrapper; full application source blocked, no production admission or source change. P4 0/5, 0/3; overall 12/33, 4/11 closed."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0288-p4-v16-session-admission.md",
+      "role": "EV-0288 exact 736-file public tree recovered; actual explicit v16 SESSION command admission, 26/26 session-store cases (6 new) and 224/224 other affected checks, 250/250 across 21 suites. v15 and v14 denial retained; no migration or controller/native activation. Sealed v16 custody and active restore epoch pending. P4 0/5, 0/3; overall 12/33, 4/11 closed."
     }
   ],
   "existingGovernance": {
@@ -968,6 +972,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "3c6fbe48d2ff560bbf425e99aa4529c0b69df08e3448c5a74acdbbc4c7e63503"
+    "canonicalSha256": "72fd274709e929e4d3d88fbdb37d199778de144d79d66d862bc2aa65c295ab76"
   }
 }
