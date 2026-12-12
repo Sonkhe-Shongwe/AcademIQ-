@@ -52,10 +52,10 @@ function deadlineProjection(w,rows){
   if(!a||a.workspace_id!==w||!id(a.id)||!id(a.module_id)||!version(a.version)||seen.has(a.id)||![0,1].includes(a.archived))fail('CONFLICT');
   seen.add(a.id);
   const r=a.revision,s=a.status,p=a.personalTarget;
-  if(!r||r.workspace_id!==w||r.assessment_id!==a.id||r.module_id!==a.module_id||!version(r.revision_no)||!s||s.workspace_id!==w||s.assessment_id!==a.id||!['PENDING','SUBMITTED','WITHDRAWN'].includes(s.state))fail('CONFLICT');
+  if(!r||r.workspace_id!==w||r.assessment_id!==a.id||r.module_id!==a.module_id||!version(r.revision_no)||!s||s.workspace_id!==w||s.assessment_id!==a.id||!['PENDING','SUBMITTED','COMPLETED','WITHDRAWN'].includes(s.state))fail('CONFLICT');
   if(p!==null&&(!p||p.workspace_id!==w||p.assessment_id!==a.id||!version(p.version)))fail('CONFLICT');
   const official=parse(r.official_time_json),personal=p===null?null:parse(p.value_json);
-  validateTime(official);if(personal!==null)validateTime(personal);
+  validateTime(official);if(p!==null)validateTime(personal);
   if(a.archived||s.state!=='PENDING')continue;
   result.push(Object.freeze({assessmentId:a.id,moduleId:a.module_id,assessmentVersion:a.version,officialRevision:r.revision_no,official:Object.freeze(official),personalTarget:personal===null?null:Object.freeze(personal),personalTargetVersion:p?.version??null}));
  }

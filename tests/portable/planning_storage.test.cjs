@@ -17,7 +17,7 @@ check('duplicate exception representation rejected',()=>err(()=>p.decodeRow(w,'a
 check('commitment label and inactive retained',()=>assert.deepEqual(p.decodeRow(w,'commitment',{...stored,label:'Class',active:0}),{commitmentId:'R',recurrence:r,label:'Class',active:false,version:2}));
 check('official date only and absent personal target distinct',()=>assert.deepEqual(p.deadlineProjection(w,[a]),[{assessmentId:'A',moduleId:'M',assessmentVersion:3,officialRevision:2,official:date,personalTarget:null,personalTargetVersion:null}]));
 check('explicit unknown personal target does not change official',()=>{const d=p.deadlineProjection(w,[{...a,personalTarget:target}])[0];assert.deepEqual(d.official,date);assert.deepEqual(d.personalTarget,unknown);assert.equal(d.personalTargetVersion,1);});
-check('submitted and withdrawn assessments excluded',()=>{for(const state of ['SUBMITTED','WITHDRAWN'])assert.equal(p.deadlineProjection(w,[{...a,status:{...a.status,state}}]).length,0);});
+check('submitted, completed and withdrawn assessments excluded',()=>{for(const state of ['SUBMITTED','COMPLETED','WITHDRAWN'])assert.equal(p.deadlineProjection(w,[{...a,status:{...a.status,state}}]).length,0);});
 check('archived assessment excluded',()=>assert.equal(p.deadlineProjection(w,[{...a,archived:1}]).length,0));
 check('cross workspace and stale foreign IDs refused',()=>{err(()=>p.deadlineProjection(w,[{...a,workspace_id:'X'}]));err(()=>p.deadlineProjection(w,[{...a,revision:{...a.revision,assessment_id:'B'}}]));err(()=>p.deadlineProjection(w,[{...a,personalTarget:{...target,assessment_id:'B'}}]));});
 check('duplicate assessment identity rejected',()=>err(()=>p.deadlineProjection(w,[a,a])));
@@ -25,4 +25,5 @@ check('invalid stored time refused',()=>err(()=>p.deadlineProjection(w,[{...a,re
 check('missing personal projection not silently absent',()=>err(()=>p.deadlineProjection(w,[{...a,personalTarget:undefined}])));
 check('projection leaves input unchanged',()=>{const input=[{...a,personalTarget:target}],before=JSON.stringify(input);p.deadlineProjection(w,input);assert.equal(JSON.stringify(input),before);});
 check('bounded projection refuses truncation',()=>err(()=>p.deadlineProjection(w,Array(1001).fill(a)),'RESOURCE_LIMIT'));
+check('stored null personal value is invalid rather than absent',()=>err(()=>p.deadlineProjection(w,[{...a,personalTarget:{...target,value_json:'null'}}]),'INVALID_INPUT'));
 console.log('P3_STORAGE_POLICY_CHECKS_PASSED '+n);
