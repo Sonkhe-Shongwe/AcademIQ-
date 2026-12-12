@@ -27,7 +27,9 @@ async function start(){app=openWorkspace(file,{assessment:true,personalTargets:t
 async function stop(){if(app){await app.close();app=null;}}
 async function main(){
  const rows=()=>query('SELECT * FROM task ORDER BY id'),overview=()=>get(origin+'/?overview=1');
- const day=offset=>new Date(Date.now()+offset*86400000).toISOString().slice(0,10);
+ const anchor=Date.now(),todayDate=new Date(anchor).toISOString().slice(0,10);
+ const day=offset=>new Date(anchor+offset*86400000).toISOString().slice(0,10);
+ const stableDay=()=>assert.equal(new Date().toISOString().slice(0,10),todayDate,'FIXTURE_DAY_ROLLOVER');
  const fields=(title,date='')=>({taskTitle:title,taskMinutes:'30',taskPriority:'HIGH',taskDate:date,taskTime:'',taskZone:''});
  const create=async(title,date='')=>{const p=await get(origin+'/?work=1');const r=await submit(p.html,'Create task',fields(title,date));assert.equal(r.status,200);return rows().find(x=>x.title===title).id;};
  const group=(s,k)=>s.split('id="overview-'+k+'" aria-labelledby=')[1]?.split('</section>')[0]??'';
@@ -36,6 +38,7 @@ async function main(){
   await start();let r=await overview();check('empty v12 overview and navigation',r.status===200&&r.html.includes('Today &amp; Overview')&&r.html.includes('Outstanding records: 0')&&(await get(origin)).html.includes('href="/?overview=1"'));
   const past=await create('Past task',day(-1)),today=await create('Today task',day(0)),future=await create('Future task',day(1)),later=await create('Later task',day(2)),unknown=await create('Unknown task'),done=await create('Completed task',day(-2));
   r=await get(origin+'/?work=1&task='+done);await submit(r.html,'Complete task');r=await overview();
+  stableDay();
   check('past today future unknown and completed exclusion',group(r.html,'overdue').includes('Past task')&&group(r.html,'today').includes('Today task')&&group(r.html,'upcoming').includes('Future task')&&group(r.html,'follow_up').includes('Unknown task')&&!r.html.includes('Completed task')&&!group(r.html,'overdue').includes('Unknown task'));
   check('upcoming chronological order and detail link',group(r.html,'upcoming').indexOf('Future task')<group(r.html,'upcoming').indexOf('Later task')&&r.html.includes('/?work=1&amp;task='+today));
   let g=await get(origin);g=await submit(g.html,'Create programme',{label:'Synthetic programme',institution:'',qualification:''});const programme=query('SELECT id FROM programme')[0].id;
@@ -47,7 +50,7 @@ async function main(){
   r=await overview();const f=group(r.html,'follow_up');
   check('unknown official due stays follow-up despite past personal target',f.includes('Unknown assessment')&&f.includes('<dt>Official due</dt><dd>Unknown</dd>')&&f.includes('<dt>Personal target</dt><dd>'+day(-1))&&f.includes('<dt>Submission status</dt><dd>PENDING</dd>')&&!group(r.html,'overdue').includes('Unknown assessment')&&!r.html.includes('Linked completed')&&current(a).state==='PENDING');
   const before=snapshot();await overview();await overview();check('GET projection preserves rows and receipts',snapshot()===before);
-  await stop();await start();r=await overview();check('restart preserves triage and independent status',r.status===200&&group(r.html,'follow_up').includes('Unknown assessment')&&group(r.html,'today').includes('Today task')&&!r.html.includes('Completed task')&&snapshot()===before);
+  await stop();await start();r=await overview();stableDay();check('restart preserves triage and independent status',r.status===200&&group(r.html,'follow_up').includes('Unknown assessment')&&group(r.html,'today').includes('Today task')&&!r.html.includes('Completed task')&&snapshot()===before);
   check('malformed page or conflicting route rejected',(await get(origin+'/?overview=1&page_TODAY=-1')).status===400&&(await get(origin+'/?overview=1&work=1')).status===400);
   await stop();app=openWorkspace(path.join(root,'legacy.sqlite'),{assessment:true,personalTargets:true,taskManagement:true});origin=await app.listen();check('v11 overview remains unavailable',(await overview()).status===400&&!(await get(origin)).html.includes('href="/?overview=1"'));
   console.log('P2_DAILY_OVERVIEW_HTTP_PASSED '+passed);

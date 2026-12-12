@@ -212,6 +212,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0206 | [M04 bounded closure](2026-12-12-EV-0206-p2-m04-bounded-closure.md) | 465/465 owner-observed at 60 pins; M04 and FX-08/P2-C02 accepted, P2 4/5 and 2/3 |
 | EV-0207 | [M05 triage projection candidate](2026-12-12-EV-0207-p2-m05-triage-projection.md) | 14/14 isolated checks; UI and runtime pending |
 | EV-0208 | [M05 overview workspace candidate](2026-12-12-EV-0208-p2-m05-overview-workspace.md) | 5/5 isolated UI checks; store/HTTP/browser authored, runtime pending |
+| EV-0209 | [M05 verification handoff](2026-12-12-EV-0209-p2-m05-verification-handoff.md) | 490 scheduled checks, 14 retained; m209 core/HTTP pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

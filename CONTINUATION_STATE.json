@@ -2005,6 +2005,16 @@
       "path": "tests/portable/daily_overview_workspace_browser.py",
       "purpose": "Overview keyboard and restart test candidate",
       "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p2_m05_handoff.py",
+      "purpose": "Fixed M05 affected portable verification runner; execution pending",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P2_M05_VERIFICATION_HANDOFF.md",
+      "purpose": "M05 owner-local verification handoff; core/HTTP only admitted",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -2013,7 +2023,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0206 M04/FX-08/C02 465/465 owner-observed at prior 60 pins; EV-0207 M05 projection 14/14 isolated and EV-0208 UI 5/5 isolated. Store/HTTP/browser runtime pending. P2 4/5, 2/3 formal; 8/33 unchanged.",
+    "evidenceSummary": "EV-0206 465/465 historical owner-observed; 14 independent dependency checks retained at unchanged pins. EV-0207/0208 19 isolated new checks. EV-0209 490 scheduled (410 core/HTTP, 80 browser), unexecuted. P2 4/5, 2/3 formal; 8/33 overall unchanged.",
     "unexecutedChecks": [
       "P2-M05 FX-09/P2-C03 daily triage/overview and persistence; portable+target route, target authority/evidence separate. M04 m204/b204 consumed 465/465.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
@@ -2151,7 +2161,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "4c0dc69a45eed4f9ba4e9d19cf080ff6848357fa",
+      "remoteHeadSha": "e23b7a5c07cf3eeabf99b459ad28f5ebcc775306",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -2160,7 +2170,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0208 v12 Today & Overview workspace candidate, 5/5 isolated UI checks, five CJS syntax parses, 5 store, 8 HTTP and 7 browser checks authored/unexecuted. EV-0207 14 isolated projection cases retained. P2 4/5 implemented/verified, 2/3 formal, 8/33 overall, 2/11 packages closed. Next under ADR-024: audit candidate/tests and prepare bounded affected verification using proven runner primitives and exact pins, then portable FX-09 adjudication; separately reconcile target authority/evidence before C03/P2 closure. No owner-local action pending; no live data, native expansion, CI, installation, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0209 fixed M05 portable verification: 67 exact pins, 490 scheduled (410 core/HTTP, 80 browser), 14 unchanged independent policy checks retained. Owner action pending: run m209 core-http only from Administrator PowerShell at existing primary clone using exact EV-0209 containing commit and docs/implementation/P2_M05_VERIFICATION_HANDOFF.md. Review public result before b209 browser; preserve stop, no replay. FX-09/P2-C03 portable+target remains open; separately reconcile target authority/evidence after portable verification, ADR-031 consumed. P2 4/5 implemented/verified, 2/3 formal, 8/33 overall. No native expansion, live data, CI, installation, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2969,6 +2979,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0208-p2-m05-overview-workspace.md",
       "role": "EV-0208 M05 overview workspace 5 isolated UI checks; integrated suites pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0209-p2-m05-verification-handoff.md",
+      "role": "EV-0209 fixed M05 affected verification and owner-local handoff"
     }
   ],
   "existingGovernance": {
@@ -3001,6 +3015,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "ca5eede8489a1b0ef5d0157eafbf64f5bbbfd81c7c0eba6bae1ea8bce7369f64"
+    "canonicalSha256": "fc4d1d871bd2ce78de2324cfa8a2b8d5f6c1ccbc72bd0d06a742e6e5ace3223c"
   }
 }

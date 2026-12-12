@@ -91,6 +91,9 @@ def create(page,title,minutes,priority=2,split=False):
     press(page,'button',action)
 
 from datetime import datetime, timezone, timedelta
+FIXTURE_DAY=datetime.now(timezone.utc).date()
+def stable_day():
+    assert datetime.now(timezone.utc).date()==FIXTURE_DAY, 'FIXTURE_DAY_ROLLOVER'
 
 def dated_task(page,title,offset=None):
     type_text(page,'Task title',title,'Create task')
@@ -98,7 +101,7 @@ def dated_task(page,title,offset=None):
     if offset is not None:
         field=form(page,'Create task').get_by_label('Task target date (optional)',exact=True)
         focus(page,field)
-        field.fill((datetime.now(timezone.utc).date()+timedelta(days=offset)).isoformat())
+        field.fill((FIXTURE_DAY+timedelta(days=offset)).isoformat())
     press(page,'button','Create task')
 
 def overview(page):
@@ -121,6 +124,7 @@ with tempfile.TemporaryDirectory(prefix='aq-overview-browser-',dir=os.environ['A
             page.goto(url+'/?work=1')
             dated_task(page,title,offset)
         overview(page)
+        stable_day()
         check('correct triage groups and unknown follow-up',all(section(page,group).get_by_role('link',name=title,exact=True).count()==1 for group,title in [('Overdue','Past task'),('Today','Today task'),('Upcoming','Future task'),('Requires follow-up','Unknown task')]) and section(page,'Overdue').get_by_role('link',name='Unknown task',exact=True).count()==0)
         press(page,'link','Past task')
         press(page,'button','Complete task')
@@ -149,6 +153,7 @@ with tempfile.TemporaryDirectory(prefix='aq-overview-browser-',dir=os.environ['A
         proc,url=start(folder)
         page.goto(url)
         overview(page)
+        stable_day()
         check('restart retains triage and completion exclusion',section(page,'Today').get_by_role('link',name='Today task',exact=True).count()==1 and section(page,'Requires follow-up').get_by_role('link',name='Unknown assessment',exact=True).count()==1 and page.get_by_role('link',name='Past task',exact=True).count()==0)
         page.set_viewport_size({'width':390,'height':844})
         check('narrow layout without script errors',page.evaluate('document.documentElement.scrollWidth<=innerWidth') and not errors)
