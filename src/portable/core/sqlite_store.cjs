@@ -12,6 +12,7 @@ const {taskManagementMigration}=require('./task_management.cjs');
 const {invalidateProposedPlans}=require('./planning_consistency.cjs');
 const {planningWorkloadMigration}=require('./planning_workload.cjs');
 const {reminderOutboxMigration}=require('./reminder_outbox.cjs');
+const {reminderTargetMigration}=require('./reminder_targets.cjs');
 const {planningInputMigration}=require('./planning_storage.cjs');
 const {dependencyMigration}=require('./task_dependency.cjs');
 const hash=s=>createHash('sha256').update(s).digest('hex');
@@ -34,7 +35,7 @@ const taskManagementMigrations=Object.freeze([...personalTargetMigrations,taskMa
 const taskDependencyMigrations=Object.freeze([...taskManagementMigrations,dependencyMigration]);
 const planningMigrations=Object.freeze([...taskDependencyMigrations,planningInputMigration]);
 const workloadMigrations=Object.freeze([...planningMigrations,planningWorkloadMigration]);
-const reminderMigrations=Object.freeze([...workloadMigrations,reminderOutboxMigration]);
+const reminderMigrations=Object.freeze([...workloadMigrations,reminderTargetMigration+'\n'+reminderOutboxMigration]);
 const version=db=>db.prepare('PRAGMA user_version').get().user_version;
 function check(db){if(db.prepare('PRAGMA integrity_check').get().integrity_check!=='ok'||db.prepare('PRAGMA foreign_key_check').all().length)fail('DATABASE_INTEGRITY');}
 function ledger(db,v,migrations){const rows=db.prepare('SELECT version,checksum FROM schema_migration ORDER BY version').all();if(rows.length!==v||rows.some((r,i)=>r.version!==i+1||r.checksum!==hash(migrations[i])))fail('MIGRATION_LEDGER');}

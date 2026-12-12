@@ -1,0 +1,23 @@
+# EV-0270 | P4-M01 target-union persistence candidate
+
+Parent 1b77102d8fae50a5663073d366562319247e6dbf; ADR-024 portable only. Reviewed adopted A5 physical model and request schemas, A1 C07, task lifecycle, assessment revisions and status, planning session schema, consistency/recovery and prior EV-0269. No pending local operation; unpublished owner work unknown.
+
+## Delivered
+Widen the v15 **unactivated, not full-store-verified** candidate from TASK-only reminder rules to the adopted ASSESSMENT/TASK/SESSION/CUSTOM union. Rebuild legacy rule/intent tables inside the enclosing sealed-copy migration transaction, preserve rows and historical generation gaps, recreate existing lookup indexes and add assessment/session lookup indexes. Exactly one matching target, nonblank custom label bounded 160 characters, scoped composite foreign keys, restrictive deletion, rule identity/target/history immutable. Custom label is treated as target identity in this candidate; no silent retarget/edit, future trusted command review required. Native reference still null. Compose the target migration before the unchanged EV-0267 outbox migration in the v15 candidate; v1–14 definitions unchanged, no new version beyond v15. Earlier v15 candidate digest changes explicitly; old EV-0269 staging/testing evidence is historical, not portable to the new digest; no prior v15 actual store execution reported. Do not open old candidate v15 copies with new checksum; existing ledger and schema checks fail closed. No active-controller, public command or native dispatch admission.
+
+## Actual isolated verification
+Node v22.16.0, built-in SQLite in local Linux synthetic minimal v14 projection (not complete application ledger/store). Exact target module, test and unchanged outbox blob matched local Git hash-object. Nine executed checks all PASS:
+1. Legacy rows and historical generation gaps preserved exactly; latest-only pending backfill.
+2. All four target shapes represented in storage.
+3. Missing/mixed/wrong discriminator and blank/oversized custom labels rejected.
+4. Scoped foreign keys reject cross-workspace assessment/task/session references.
+5. Rule identity and history cannot be erased or retargeted; policy/version mutation still permitted.
+6. New target intents feed existing queue without claiming delivery.
+7. Session deletion remains restricted even with disabled rule.
+8. Combined migration failure rolls back original schema and rows.
+9. Integrity and FK checks pass; no temporary tables remain.
+
+Tested local source pins: src/portable/core/reminder_targets.cjs 3bcb70375fddc123cec40eafea5e2988ea50130d; tests/portable/reminder_targets.test.cjs 67836ce53e70e63d80d8fa09a892308479ca6c34; src/portable/core/reminder_outbox.cjs 51e0f900d38b7c73d0ed5105aa7818656e67139b. Store composition d4bf77507cae94ef27be55dc9ca1f0b3376636a5 syntax parsed via connector and checked to differ only in import/composition; full-store runtime not executed. Initial tree creation returned ambiguous connector error; read-back verified main remained parent, recovered exact content-addressed blobs, built tree with exact hashes. No blind ref update or uncertain publication claim.
+
+## Remaining
+Adopted session FK RESTRICT conflicts with P3 physical deletion of replaced generated sessions; even disabled reminder rules retain target identity. This is now reproduced, not solved. Before session rule command admission, design explicit retired-session history or reviewed preservation semantics consistent with adopted model and independent P3 feasibility; do not silently reinterpret MISSED, fabricate completed work, delete history, change FK contract or block unrelated replans. If a material contract change is required, obtain applicable owner disposition. Next implement trusted typed trigger resolver and non-session command/lifecycle path while holding session admission, then address epoch fence and session history. Exact official/target/session instants only; date-only/unknown unresolved must not be assigned fabricated time; explicit follow-up permitted under reviewed policy. Cancel/Acknowledge operations remain unadmitted; no snooze admission. M02 cancellation uncertainty fence before any adapter. Existing eleven full-store tests authored/unexecuted, update and batch targeted full-store/runtime regressions after coherent integration. EV-0267 13/13 actual isolated and EV-0269 14/14 doubles retained historically, no sum as formal checks. P4 0/5, 0/3; overall 12/33, 4/11; no full gate credit. Parent connector-equivalent state validation 104 refs. R0, no installs, native expansion, CI, live data, paid services, private transfer, release or A7.
