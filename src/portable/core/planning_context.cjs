@@ -33,7 +33,7 @@ function subtract(available,blocked){
  }
  return out;
 }
-function cutoff(task,assessment){
+function cutoff(task,assessment,planningZone,workspaceZone){
  const exact=[],issues=[];
  const collect=(t,kind,optional=false)=>{
   if(t===null&&optional)return;
@@ -46,18 +46,29 @@ function cutoff(task,assessment){
  if(assessment){collect(assessment.official,'OFFICIAL');collect(assessment.personalTarget,'PERSONAL',true);}
  // An explicit persisted personal INSTANT is separate from official precision.
  // It can bound a date-only official deadline only when its source date is
- // no later than the stated date; never fabricate an official instant.
- if(assessment?.official.kind==='DATE_ONLY'&&assessment.personalTarget?.kind==='INSTANT'&&assessment.personalTarget.sourceDate<assessment.official.date){
+ // strictly earlier in the explicit planning/workspace zone; never fabricate an official instant.
+ if(assessment?.official.kind==='DATE_ONLY'&&assessment.personalTarget?.kind==='INSTANT'&&assessment.personalTarget.sourceDate<assessment.official.date&&assessment.personalTarget.zoneOrOffset===planningZone&&planningZone===workspaceZone){
   issues.splice(issues.indexOf('OFFICIAL_DATE_ONLY'),1);
  }
  // Same-day date-only policy is deliberately unresolved until reviewed cutoff
  // semantics are confirmed; unknown official dates are retained as facts.
  return {taskId:task.id,latestEndUtcMs:exact.length?Math.min(...exact.map(x=>x.utcMs)):null,exact,issues};
 }
+// Internal explicitly supplied preferences. No renderer/worker admission or
+// persisted defaults. Buffers reserve space around new work in the horizon.
+function normalizePreferences(value,horizon){
+ if(value===null)return null;
+ if(!plain(value)||Object.keys(value).length!==2||!Object.hasOwn(value,'bufferMinutes')||!Object.hasOwn(value,'preferredWindows')||!Number.isSafeInteger(value.bufferMinutes)||value.bufferMinutes<0||value.bufferMinutes>120||!Array.isArray(value.preferredWindows)||value.preferredWindows.length>100)fail('INVALID_INPUT');
+ const windows=value.preferredWindows.map(v=>{
+  if(!plain(v)||Object.keys(v).length!==3||!['startUtcMs','endUtcMs','zone'].every(k=>Object.hasOwn(v,k)))fail('INVALID_INPUT');
+  const i=interval(v);if(i.zone!==horizon.zone||i.startUtcMs<horizon.startUtcMs||i.endUtcMs>horizon.endUtcMs)fail('INVALID_INPUT');return i;
+ });
+ return {bufferMinutes:value.bufferMinutes,preferredWindows:union(windows).map(v=>({...v,zone:horizon.zone}))};
+}
 const trustedContexts=new WeakSet();
 function sealContext(value){const out=freeze(value);trustedContexts.add(out);return out;}
 function isTrustedContext(value){return trustedContexts.has(value);}
-function buildContext(snapshot,request,{digest,shouldCancel=()=>false}={}){
+function buildContext(snapshot,request,{digest,shouldCancel=()=>false,preferences=null}={}){
  if(!snapshot||!id(snapshot.workspaceId)||!version(snapshot.workspaceVersion)||typeof digest!=='function'||typeof shouldCancel!=='function')fail('INVALID_INPUT');
  if(!request||!['INITIAL','MISSED','CHANGED_AVAILABILITY','CHANGED_ESTIMATE','ACADEMIC_CHANGE'].includes(request.reason))fail('INVALID_INPUT');
  const horizon=interval({startUtcMs:request.horizonStartUtcMs,endUtcMs:request.horizonEndUtcMs,zone:request.zone});
@@ -67,7 +78,7 @@ function buildContext(snapshot,request,{digest,shouldCancel=()=>false}={}){
  if(request.reason==='MISSED'){
   if(!id(request.missedSessionId)||!snapshot.sessions.some(s=>s.id===request.missedSessionId&&s.state==='MISSED'))fail('CONFLICT');
  }else if(request.missedSessionId!==null)fail('INVALID_INPUT');
- const normalized={contractVersion:1,horizon,reason:request.reason,missedSessionId:request.missedSessionId,preferences:null,snapshot};
+ const normalized={contractVersion:1,horizon,reason:request.reason,missedSessionId:request.missedSessionId,preferences:normalizePreferences(preferences,horizon),snapshot};
  const serialized=canonical(normalized);
  if(bytes(serialized)>MAX_BYTES)fail('RESOURCE_LIMIT');
  const inputDigest=digest(serialized);if(!hash(inputDigest))fail('INVALID_INPUT');
@@ -94,18 +105,20 @@ function buildContext(snapshot,request,{digest,shouldCancel=()=>false}={}){
    }
   }
   const due=new Map();for(const a of input.snapshot.deadlines){tick();if(!id(a.assessmentId)||due.has(a.assessmentId))fail('CONFLICT');due.set(a.assessmentId,a);}
-  const cutoffs=[];for(const t of input.snapshot.tasks){tick();if(t.eligible)cutoffs.push(cutoff(t,due.get(t.assessmentId)));}
+  const cutoffs=[];for(const t of input.snapshot.tasks){tick();if(t.eligible)cutoffs.push(cutoff(t,due.get(t.assessmentId),horizon.zone,input.snapshot.zone));}
   const availability=union(available),commitments=union(blocked),free=subtract(availability,commitments);
-  check();return sealContext({status:unresolved.length?'UNKNOWN':'READY',reason:unresolved.length?'UNRESOLVED_RECURRENCE':null,inputDigest,input,availability,commitments,free,unresolved,cutoffs,metrics});
+  const buffer=(input.preferences?.bufferMinutes??0)*60000;
+  const allocationFree=buffer?subtract(free,union(commitments.map(i=>({startUtcMs:i.startUtcMs-buffer,endUtcMs:i.endUtcMs+buffer})))):free;
+  check();return sealContext({status:unresolved.length?'UNKNOWN':'READY',reason:unresolved.length?'UNRESOLVED_RECURRENCE':null,inputDigest,input,availability,commitments,free,allocationFree,unresolved,cutoffs,metrics});
  }catch(e){
   if(!['RESOURCE_LIMIT','CANCELLED'].includes(e.code))throw e;
   // No partially expanded calendar can be mistaken for complete capacity.
-  return sealContext({status:'UNKNOWN',reason:e.code,inputDigest,input,availability:[],commitments:[],free:[],unresolved:[],cutoffs:[],metrics});
+  return sealContext({status:'UNKNOWN',reason:e.code,inputDigest,input,availability:[],commitments:[],free:[],allocationFree:[],unresolved:[],cutoffs:[],metrics});
  }
 }
 // Core production adapter; test-only callers may inject a digest explicitly.
 function buildCoreContext(snapshot,request,options={}){
  const {createHash}=require('node:crypto');
- return buildContext(snapshot,request,{shouldCancel:options.shouldCancel,digest:s=>createHash('sha256').update(s,'utf8').digest('hex')});
+ return buildContext(snapshot,request,{shouldCancel:options.shouldCancel,preferences:options.preferences,digest:s=>createHash('sha256').update(s,'utf8').digest('hex')});
 }
 module.exports={buildContext,buildCoreContext,isTrustedContext,canonical,utf8Bytes:bytes,union,subtract};

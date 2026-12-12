@@ -59,7 +59,7 @@ function validateCandidate(context,candidate){
  if(listed.size!==snapshot.protectedWork.length)add('PROTECTED_INPUT');
  for(const b of baseline.values())if((b.locked||b.state==='COMPLETED')&&!listed.has(b.id))add('PROTECTED_INPUT',b.id);
  if(violations.length)return invalid();
- const occupied=[],riskIds=new Set(snapshot.sessionRisks.map(r=>r.sessionId));
+ const occupied=[],buffer=(context.input.preferences?.bufferMinutes??0)*MINUTE,riskIds=new Set(snapshot.sessionRisks.map(r=>r.sessionId));
  for(const s of candidate.sessions){
   if(!keys(s,sessionKeys)||!id(s.id)||candidateIds.has(s.id)||typeof s.locked!=='boolean'||!['PLANNED','COMPLETED','MISSED'].includes(s.state)||!Number.isSafeInteger(s.version)||s.version<1||s.version>2147483647||![s.moduleId,s.taskId,s.planId].every(k=>k===null||id(k))||!keys(s.interval,'startUtcMs|endUtcMs|zone')){add('SESSION_SHAPE',id(s?.id)?s.id:null);continue;}
   let i;try{i=interval(s.interval);}catch{add('SESSION_INTERVAL_OR_ZONE',s.id);continue;}
@@ -75,11 +75,12 @@ function validateCandidate(context,candidate){
   if(s.state==='MISSED'||!overlap(i,horizon))continue;
   // Completed history consumes overlapping time, but never counts toward
   // remaining task allocation or gets re-evaluated against current deadlines.
-  occupied.push({id:s.id,startUtcMs:Math.max(i.startUtcMs,horizon.startUtcMs),endUtcMs:Math.min(i.endUtcMs,horizon.endUtcMs)});
+  occupied.push({id:s.id,movable:!fixed,startUtcMs:Math.max(i.startUtcMs,horizon.startUtcMs),endUtcMs:Math.min(i.endUtcMs,horizon.endUtcMs)});
   if(s.state==='COMPLETED')continue;
   if(!contained(i,horizon)){add('BOUNDARY_SESSION',s.id);continue;}
   if(!whole(i)){add('FRACTIONAL_MINUTES',s.id);continue;}
   if(!inFree(i,context.free))add('UNAVAILABLE',s.id);
+  else if(!fixed&&buffer&&!inFree(i,context.allocationFree))add('BUFFER_COMMITMENT',s.id);
   if(riskIds.has(s.id)&&fixed)add('SESSION_LIFECYCLE_CONFLICT',s.id);
   if(t){
    if(!t.eligible){add('TASK_INELIGIBLE',s.id);continue;}
@@ -91,7 +92,7 @@ function validateCandidate(context,candidate){
  }
  for(const k of protectedIds)if(!candidateIds.has(k))add('PROTECTED_MISSING',k);
  occupied.sort((a,b)=>a.startUtcMs-b.startUtcMs||a.endUtcMs-b.endUtcMs);
- let latest=null;for(const s of occupied){if(latest&&overlap(latest,s))add('OVERLAP',s.id);if(!latest||s.endUtcMs>latest.endUtcMs)latest=s;}
+ let latest=null;for(const s of occupied){if(latest){if(overlap(latest,s))add('OVERLAP',s.id);else if(buffer&&(latest.movable||s.movable)&&s.startUtcMs-latest.endUtcMs<buffer)add('BUFFER_SESSION',s.id);}if(!latest||s.endUtcMs>latest.endUtcMs)latest=s;}
  for(const t of tasks.values()){
   const v=work.get(t.id);if(v.minutes>t.remainingMinutes)add('OVERALLOCATED',t.id);
   if(!t.splittable&&v.minutes>0&&(v.count!==1||v.minutes!==t.remainingMinutes))add('CONTIGUOUS_WORK',t.id);
