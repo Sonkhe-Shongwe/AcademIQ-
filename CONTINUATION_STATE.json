@@ -629,7 +629,7 @@
     },
     {
       "path": "docs/implementation/P3_M05_VERIFICATION_HANDOFF.md",
-      "purpose": "EV-0257 m256 complete; original b256 handoff pending",
+      "purpose": "EV-0258 b256 browser stop; read-only diagnostic command, m256 retained",
       "status": "implemented"
     }
   ],
@@ -639,7 +639,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0257 m256 COMPLETE 462/462 across 32 core/HTTP suites, 105 exact pins owner-observed, including manual store 5/5 and calendar HTTP 12/12. b256 93/7 pending. EV-0252 historical bounded M04/FX-12 retained. P3 4/5 verified, 3/3 formal; overall 12/33, 3/11 closed; M05/TG04 open.",
+    "evidenceSummary": "EV-0257 m256 462/462 owner-observed across 32 suites/105 pins retained. EV-0258 b256 SUITE_STOP first calendar browser suite PROCESS_FAILED exit 1, zero credited/93, self-test passed. Read-only traceback pending, no replay. M05/TG04 open; P3 4/5 verified, 3/3 formal, 12/33 overall, 3/11 closed.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -786,7 +786,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "d29d0d8f08a6bdbf4c32bf4dd137366fe3e0030c",
+      "remoteHeadSha": "35ff50727f35c2e05267efdbcc463409d77e3cc7",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -795,7 +795,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0257 m256 COMPLETE 462/462 owner-observed, 32 suites/105 exact pins, consumed no replay. Next b256 browser 93 checks/7 suites using original EV-0256 revision d29d0d8f08a6bdbf4c32bf4dd137366fe3e0030c and existing p3_m05_handoff.py, reconcile m256 receipts read-only first; preserve stops. Adjudicate M05 original journey, not full TG04/native acceptance. Preference contract proposal pending explicit disposition before admission; same-day cutoff unresolved. P3 4/5 verified, 3/3 formal, 12/33 overall, 3/11 closed. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0258 b256 consumed SUITE_STOP, first calendar_workspace_browser PROCESS_FAILED exit 1 after 8918 ms; 0/93 browser credited, m256 462/462 retained at exact pins. Obtain existing sanitized stdout/traceback read-only via P3_M05_VERIFICATION_HANDOFF.md; diagnose actual first cause before patch or new attempt, no replay of m256 or b256. Preference proposal pending disposition, same-day cutoff unresolved; P3 4/5 verified, 3/3 formal, 12/33 overall, 3/11 closed. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -988,6 +988,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0257-p3-m05-core-http-pass.md",
       "role": "EV-0257 m256 owner-observed 462/462 core/HTTP, 105 exact pins, b256 pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0258-p3-m05-browser-stop.md",
+      "role": "EV-0258 b256 first browser suite process failed, m256 462 retained, diagnostic pending"
     }
   ],
   "existingGovernance": {
@@ -1020,6 +1024,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "662570d006db72c83b120d8be32b2426706ceb6d5df77cbe9f3c2bc38ba4b686"
+    "canonicalSha256": "3b2766ad3546ac0917085fdd50c1a49f1eac2ffddbd2bc4330d9054d95c244f4"
   }
 }
