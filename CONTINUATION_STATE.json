@@ -79,7 +79,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. EV-0282 fixed-store worker 253/253, EV-0283 retirement 184/184. EV-0284 trusted v16 session projection and direct manual/event lifecycle: 12/12 actual store (7 retained rerun, 5 new), 151/151 affected regressions. Public SESSION command, linked-target lifecycle, reviewed impact, sealed v16 custody and active restore epoch remain open. P4 0/5 milestones, 0/3 formal; TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. EV-0282 fixed-store worker 253/253, EV-0283 retirement 184/184, EV-0284 direct session lifecycle 163/163. EV-0285 linked task, assessment and module session reminder lifecycle and reviewed impact: 8/8 actual v16 store, 191/191 affected regressions. Public SESSION command, sealed v16 custody and active restore epoch remain open. P4 0/5 milestones, 0/3 formal; TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -337,7 +337,7 @@
     },
     {
       "path": "src/portable/core/task_transactions.cjs",
-      "purpose": "EV-0279 early legacy target discriminator guard; actual v15 task/dependency integration and affected regression passed",
+      "purpose": "EV-0285 linked-session lifecycle and reviewed impact in actual v16 store; 8/8 new and 191/191 affected checks, older profiles retained.",
       "status": "tested"
     },
     {
@@ -512,7 +512,7 @@
     },
     {
       "path": "src/portable/core/reminder_lifecycle.cjs",
-      "purpose": "EV-0284 direct v16 session projection/lifecycle hook and affected regressions tested; older profiles retained; public session command held.",
+      "purpose": "EV-0285 linked-session lifecycle and reviewed impact in actual v16 store; 8/8 new and 191/191 affected checks, older profiles retained.",
       "status": "tested"
     },
     {
@@ -542,7 +542,7 @@
     },
     {
       "path": "src/portable/core/module_reminder_archive.cjs",
-      "purpose": "EV-0279 actual v15 module archive impact and suppression tested",
+      "purpose": "EV-0285 linked-session lifecycle and reviewed impact in actual v16 store; 8/8 new and 191/191 affected checks, older profiles retained.",
       "status": "tested"
     },
     {
@@ -604,6 +604,11 @@
       "path": "src/portable/core/session_reminder_projection.cjs",
       "purpose": "EV-0284 trusted scoped session-start projection, retirement and linked eligibility; actual v16 store tested; public command held.",
       "status": "tested"
+    },
+    {
+      "path": "tests/portable/session_linked_reminder_store.test.cjs",
+      "purpose": "EV-0285 eight actual v16 store cases with seeded session rules, exact scope, atomic suppression and review binding.",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -612,7 +617,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0284 trusted v16 session projection and direct manual/event lifecycle: 12/12 actual store (7 retained rerun, 5 new), 151/151 affected regressions. Public SESSION command, linked-target lifecycle, reviewed impact, sealed v16 custody and active restore epoch remain open. 163/163 total current checks, historical counts not added. P4 0/5, 0/3; overall 12/33, 4/11 closed.",
+    "evidenceSummary": "EV-0285 linked task, assessment and module session reminder lifecycle and reviewed impact: 8/8 actual v16 store, 191/191 affected regressions. Public SESSION command, sealed v16 custody and active restore epoch remain open. 199/199 total current checks; historical counts not added. P4 0/5, 0/3; overall 12/33, 4/11 closed.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -730,8 +735,8 @@
     {
       "id": "AQ-P4-M01-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0284 trusted v16 session projection and direct manual/event lifecycle: 12/12 actual store (7 retained rerun, 5 new), 151/151 affected regressions. Public SESSION command, linked-target lifecycle, reviewed impact, sealed v16 custody and active restore epoch remain open. Cross-process lease and native adapter finality remain unverified.",
-      "mitigation": "Complete linked task/assessment/module lifecycle and reviewed impact, then scoped SESSION command admission, sealed v16 migration/backup/restore staging and active restore epoch fencing. Preserve original FX-13/14/15 and native hold."
+      "summary": "EV-0285 linked task, assessment and module session reminder lifecycle and reviewed impact: 8/8 actual v16 store, 191/191 affected regressions. Public SESSION command, sealed v16 custody and active restore epoch remain open. Cross-process lease and native adapter finality unverified.",
+      "mitigation": "Complete explicit scoped SESSION command admission and review replan impact with exact version fences, sealed v16 migration/backup/restore staging and active restore epoch fencing. Preserve original FX-13/14/15 and native hold."
     }
   ],
   "blockers": [
@@ -771,7 +776,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "b44ee57f1f820a0f2affe86ee423ccd96e07e7e4",
+      "remoteHeadSha": "728c6d223ab91dec806bed25139d47fd9c56a593",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -780,7 +785,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0284 trusted session projection and direct v16 manual/event lifecycle verified: 12/12 actual store, 151/151 affected regressions. Next extend linked task/assessment/module lifecycle and reviewed impact to session reminders, verify exact scope/atomic suppression, then enable scoped SESSION command only in admitted v16 profile after relevant paths pass. Seal v16 migration/backup/restore staging and implement active restore epoch; preserve v1-v15 migration prefix. P4-M01/M02 remain open, 0/5, 0/3; overall 12/33, 4/11 closed. No owner-local action pending. R0 ADR-024; native FX-14, installs, CI, private data, paid services, release and A7 held.",
+  "nextAuthorizedAction": "EV-0285 linked session lifecycle and task/assessment/module reviewed impact verified, 8/8 actual v16 store and 191/191 affected regressions. Next review remaining replan/manual scope and implement explicit scoped SESSION ConfigureReminder/CancelReminder/AcknowledgeReminder admission only in v16; verify actual command/receipt/target lifecycle including retirement, deny legacy profiles. Seal v16 migration/backup/restore staging and implement active restore epoch; preserve v1-v15 migration prefix. P4-M01/M02 remain open, 0/5, 0/3; overall 12/33, 4/11 closed. No owner-local action pending. R0 ADR-024; native FX-14, installs, CI, private data, paid services, release and A7 held.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -909,6 +914,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0284-p4-session-direct-lifecycle.md",
       "role": "EV-0284 trusted v16 session projection and direct manual/event lifecycle: 12/12 actual store (7 retained rerun, 5 new), 151/151 affected regressions. Public SESSION command, linked-target lifecycle, reviewed impact, sealed v16 custody and active restore epoch remain open."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0285-p4-linked-session-reminders.md",
+      "role": "EV-0285 linked task, assessment and module session reminder lifecycle and reviewed impact: 8/8 actual v16 store, 191/191 affected regressions. Public SESSION command, sealed v16 custody and active restore epoch remain open."
     }
   ],
   "existingGovernance": {
@@ -941,6 +950,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "fec0c8fbc687ed9d0c955a781c2d4c10a18f9e2c9c9e9c84f3053ace9cd06abc"
+    "canonicalSha256": "a88d138a78cd36226f933db45ff183678e6570e4c5510167bb60b1f17e83b7b2"
   }
 }

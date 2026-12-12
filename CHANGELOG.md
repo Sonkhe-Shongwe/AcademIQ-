@@ -695,3 +695,7 @@ Additive isolated v16 preserves referenced generated sessions and suppresses obs
 ## 2026-12-12 | EV-0284 P4 session direct lifecycle
 
 Trusted v16 session projection and direct manual/event reconciliation; 12/12 actual store including five new cases, 151/151 regressions. Public SESSION command held pending linked lifecycle/review; sealed custody and epoch pending. No milestone/formal credit.
+
+## 2026-12-12 | EV-0285 P4 linked session reminders
+
+Linked task/assessment/module session reminder lifecycle and review; 8/8 actual v16 store, 191/191 affected regressions. Public SESSION command, remaining replan/manual scope, sealed custody and epoch pending. No milestone/formal credit.

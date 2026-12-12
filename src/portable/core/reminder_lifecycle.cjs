@@ -20,6 +20,20 @@ function policyOf(raw){
 }
 function reminderLifecyclePort({db,w,guard,project,now=Date.now,sessionEnabled=false}){
  const latest=k=>db.prepare('SELECT * FROM reminder_intent WHERE workspace_id=? AND rule_id=? ORDER BY generation DESC LIMIT 1').get(w,k);
+ function sessionFilter(selector){
+  if(selector.kind==='TASK')return ['s.task_id=?',[selector.id]];
+  if(selector.kind==='ASSESSMENT')return ['EXISTS(SELECT 1 FROM task t WHERE t.workspace_id=s.workspace_id AND t.id=s.task_id AND t.assessment_id=?)',[selector.id]];
+  if(selector.kind==='MODULE')return ['s.module_id=?',[selector.id]];
+  if(selector.kind==='SESSION')return ['s.id=?',[selector.id]];
+  fail('PERMISSION_DENIED');
+ }
+ function sessionImpact(selector){
+  guard();if(!exact(selector,['kind','id'])||!validId(selector.id))fail('INVALID_INPUT');
+  const [where,args]=sessionFilter(selector);
+  const rows=db.prepare("SELECT r.*,s.version AS target_version FROM reminder_rule r JOIN study_session s ON s.workspace_id=r.workspace_id AND s.id=r.session_id WHERE r.workspace_id=? AND r.target_kind='SESSION' AND "+where+' ORDER BY r.id LIMIT 201').all(w,...args);
+  if(rows.length>200)fail('RESOURCE_LIMIT');
+  return rows.map(r=>({...r,intent:latest(r.id)??null}));
+ }
  function rules(selector){
   guard();if(!exact(selector,['kind','id'])||!validId(selector.id))fail('INVALID_INPUT');
   let where,args;
@@ -28,6 +42,10 @@ function reminderLifecyclePort({db,w,guard,project,now=Date.now,sessionEnabled=f
   else if(selector.kind==='MODULE'){where="((r.target_kind='ASSESSMENT' AND EXISTS(SELECT 1 FROM assessment a WHERE a.workspace_id=r.workspace_id AND a.id=r.assessment_id AND a.module_id=?)) OR (r.target_kind='TASK' AND EXISTS(SELECT 1 FROM task t WHERE t.workspace_id=r.workspace_id AND t.id=r.task_id AND t.module_id=?)))";args=[selector.id,selector.id];}
   else if(selector.kind==='SESSION'&&sessionEnabled){where="r.target_kind='SESSION' AND r.session_id=?";args=[selector.id];}
   else fail('PERMISSION_DENIED');
+  if(sessionEnabled&&selector.kind!=='SESSION'){
+   const [condition,params]=sessionFilter(selector);
+   where='('+where+" OR (r.target_kind='SESSION' AND EXISTS(SELECT 1 FROM study_session s WHERE s.workspace_id=r.workspace_id AND s.id=r.session_id AND "+condition+')))';args.push(...params);
+  }
   const rows=db.prepare('SELECT r.* FROM reminder_rule r WHERE r.workspace_id=? AND r.enabled=1 AND '+where+' ORDER BY r.id LIMIT 201').all(w,...args);
   if(rows.length>200)fail('RESOURCE_LIMIT');return rows;
  }
@@ -55,6 +73,6 @@ function reminderLifecyclePort({db,w,guard,project,now=Date.now,sessionEnabled=f
    changes.push(Object.freeze({ruleId:r.id,generation:i.generation+1,desiredState:reason?'CANCELLED':'SCHEDULED',reason:reason??'TARGET_REVISED'}));
   }return Object.freeze(changes);
  }
- return Object.freeze({prepare,reconcile});
+ return Object.freeze({prepare,reconcile,...(sessionEnabled?{sessionImpact}:{})});
 }
 module.exports={reminderLifecyclePort};

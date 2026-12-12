@@ -42,7 +42,8 @@ function taskTransactionPort({db,w,guard,read,modules,lifecycle,nextId,record,ta
   return db.prepare('SELECT predecessor_id,successor_id,CASE WHEN predecessor_id=? THEN successor_id ELSE predecessor_id END AS other_id FROM task_dependency WHERE workspace_id=? AND (predecessor_id=? OR successor_id=?) AND (CASE WHEN predecessor_id=? THEN successor_id ELSE predecessor_id END)>? ORDER BY other_id LIMIT ?').all(k,w,k,k,k,after,limit);
  }
  function endpoints(p){if(!taskDependencies)fail('PERMISSION_DENIED');return [required(p.predecessorId),required(p.successorId)];}
- function dependencyAffected(p){const pair=endpoints(p);return unique(pair.flatMap(t=>[...scope(t),t.id,...rules(t.id).filter(r=>r.enabled).map(r=>r.id)]));}
+ function linkedScope(k){return reminderLifecycle?.sessionImpact?reminderLifecycle.prepare({kind:'TASK',id:k}).affected:[];}
+ function dependencyAffected(p){const pair=endpoints(p);return unique(pair.flatMap(t=>[...scope(t),t.id,...rules(t.id).filter(r=>r.enabled).map(r=>r.id),...linkedScope(t.id)]));}
  function affected(cmd){
   guard();const p=cmd.payload,op=cmd.operation;
   if(op==='SetDependency')return dependencyAffected(p);
@@ -52,7 +53,7 @@ function taskTransactionPort({db,w,guard,read,modules,lifecycle,nextId,record,ta
   if(op==='ConfigureReminder'&&p.target.kind!=='TASK')fail('PERMISSION_DENIED');
   const t=required(op==='ConfigureReminder'?p.target.taskId:p.taskId),ids=[...scope(t),t.id];
   if(op==='ConfigureReminder'){if(p.ruleId!==null){const r=read('reminder_rule',p.ruleId);if(!r||r.task_id!==t.id)fail('PERMISSION_DENIED');ids.push(r.id);}}
-  else{ids.push(...children(t.id).map(x=>x.id),...rules(t.id).filter(r=>r.enabled).map(r=>r.id));}
+  else{ids.push(...children(t.id).map(x=>x.id),...rules(t.id).filter(r=>r.enabled).map(r=>r.id),...linkedScope(t.id));}
   return unique(ids);
  }
  function impact(op,k,parts=null){
@@ -65,8 +66,10 @@ function taskTransactionPort({db,w,guard,read,modules,lifecycle,nextId,record,ta
   const versions=scope(t).map(id=>[id,id===w?db.prepare('SELECT version FROM workspace WHERE id=?').get(w).version:read('module_instance',id)?.version??read('programme',id)?.version??read('academic_period',id)?.version??read('assessment',id)?.version??task(id)?.version]);
   // Bind the reviewed allocation, all affected records, reminder generations
   // and workspace version. A new command or changed allocation requires review.
-  const digest=hash([op,w,versions,t,c,r,parts]);
-  return {digest,taskId:k,state:t.state,remainingMinutes:t.remaining_minutes,parts,children:c.map(x=>({id:x.id,state:x.state,version:x.version})),reminders:r.map(x=>({id:x.rule.id,enabled:x.rule.enabled,generation:x.intent?.generation??null}))};
+  const sessions=reminderLifecycle?.sessionImpact?.({kind:'TASK',id:k});
+  if(sessions&&r.length+sessions.length>200)fail('RESOURCE_LIMIT');
+  const digest=hash([op,w,versions,t,c,r,parts,...(sessions?[sessions]:[])]);
+  return {digest,taskId:k,state:t.state,remainingMinutes:t.remaining_minutes,parts,children:c.map(x=>({id:x.id,state:x.state,version:x.version})),reminders:r.map(x=>({id:x.rule.id,enabled:x.rule.enabled,generation:x.intent?.generation??null})),...(sessions?{sessionReminders:sessions.map(x=>({id:x.id,sessionId:x.session_id,enabled:x.enabled,version:x.version,targetVersion:x.target_version,generation:x.intent?.generation??null}))}:{})};
  }
  function append(k,kind,p,actual=null,at=Date.now()){
   db.prepare('INSERT INTO task_event SELECT ?,COALESCE(MAX(seq),0)+1,?,?,?,?,? FROM task_event WHERE workspace_id=? AND task_id=?').run(k,w,kind,actual,at,JSON.stringify(p),w,k);
