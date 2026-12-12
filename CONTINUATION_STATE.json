@@ -79,7 +79,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. EV-0291 older-snapshot epoch fence and prior FX-13 scenario verified, 426/426 affected checks; FX-15 fallback and actual adapter finality open. P4 0/5 milestones, 0/3 formal; TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. EV-0292 isolated read-only FX-15 projection 8/8 actual SQLite tests with trusted target doubles, exact source/test blobs; no full-store, controller or workspace presentation verification. EV-0291 426/426 prior affected checks retained at their revision, not rerun. P4 0/5 and 0/3; overall 12/33, 4/11. TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -634,6 +634,16 @@
       "path": "tests/portable/session_reminder_activation.test.cjs",
       "purpose": "EV-0291 seven actual controller cases, all four targets, retained FX-13 synthetic receipts, older overlap across disjoint epoch, schema rollback on process exit, exhaustion and ordinary guard.",
       "status": "tested"
+    },
+    {
+      "path": "src/portable/core/reminder_fallback.cjs",
+      "purpose": "EV-0292 isolated read-only latest-generation FX-15 projection; no application admission.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_fallback.test.cjs",
+      "purpose": "EV-0292 eight actual SQLite query fixture cases with trusted target projection doubles; full v16 integration pending.",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -642,7 +652,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0291 older overlapping v16 restore verified, 7/7 actual controller cases (one replaced denial, two additional) and 419/419 other affected checks, 426/426 across 35 suites. Trusted private-copy generation jumps preserve exact schema and historical rows; interruption rollback and generation exhaustion verified. Unsettled effects still refused; actual adapter finality and FX-15 fallback open. P4 0/5, 0/3; overall 12/33, 4/11 closed.",
+    "evidenceSummary": "EV-0292 isolated read-only FX-15 projection 8/8 actual SQLite tests with trusted target doubles, exact source/test blobs; no full-store, controller or workspace presentation verification. EV-0291 426/426 prior affected checks retained at their revision, not rerun. P4 0/5 and 0/3; overall 12/33, 4/11.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -760,8 +770,8 @@
     {
       "id": "AQ-P4-M01-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0291 older overlapping v16 snapshot activation and exact ordinary trigger restoration verified; same-root controller lease, epoch fencing and FX-13 synthetic adapter scenario retained. Unsettled external effects refused until trusted finality; real adapter, production integration and FX-15 fallback unverified.",
-      "mitigation": "Implement FX-15 read-only fallback and bounded presentation, then applicable closure evidence. Preserve unsettled-effect refusal, actual adapter finality obligation, TG prerequisites and native FX-14 hold."
+      "summary": "EV-0291 actual older v16 snapshot fence and FX-13 synthetic receipts retained. EV-0292 isolated FX-15 fallback projection 8/8; actual adapter finality, full store, controller and workspace presentation unverified.",
+      "mitigation": "Wire projection through trusted v16 transaction and epoch controller, then bounded workspace presentation with fresh page reads, actual lifecycle/acknowledgement/restore and affected regression evidence. Preserve unsettled-effect refusal, TG prerequisites and native FX-14 hold."
     }
   ],
   "blockers": [
@@ -801,7 +811,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "639f446e701d7dae5b422676e8983ceaa8da2d22",
+      "remoteHeadSha": "b342178dd70bfcec355594918df95a7edddd230e",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -810,7 +820,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0291 older overlapping v16 restore high-water fence verified, 426/426 affected checks. Next implement FX-15 read-only in-app reminder fallback projection and bounded workspace/controller presentation, covering upcoming/overdue, all target kinds, observation-only acknowledgement, revision/retirement/completion/withdrawal and restore, explicit unsupported/unknown status and no obsolete duplicate reminders. Keep trusted epoch/worker boundary and unsettled-effect refusal; no native adapter activation or snooze. Then applicable P4 closure evidence. P4-M01/M02 open, 0/5 and 0/3; overall 12/33, 4/11. R0 ADR-024; native FX-14, installs, CI, private transfer, paid services, release and A7 held. No owner-local action pending.",
+  "nextAuthorizedAction": "EV-0292 isolated FX-15 fallback projection verified 8/8, exact source/test blobs. Next compose reminderFallbackPort using trusted reminderCommands.project in actual v16 academic transaction only, expose an epoch-checked read facade and bounded workspace presentation. Recover exact source tree for actual FX-15 tests: due/revision, completion/withdrawal/retirement, acknowledgement, unknown/unsupported, restore and stale epoch, no obsolete duplicates; rerun affected suites. Fresh paging after changes; no native adapter activation or snooze. Then applicable P4 closure evidence. EV-0291 426/426 prior checks retained, not rerun. P4 0/5, 0/3; overall 12/33, 4/11. R0 ADR-024; native FX-14, installs, CI, private transfer, paid services, release and A7 held. No owner-local action pending; exact source acquisition may require public archive if connector reconstruction insufficient.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -967,6 +977,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0291-p4-older-snapshot-epoch-fence.md",
       "role": "EV-0291 older overlapping v16 restore verified, 7/7 actual controller cases (one replaced denial, two additional) and 419/419 other affected checks, 426/426 across 35 suites. Trusted private-copy generation jumps preserve exact schema and historical rows; interruption rollback and generation exhaustion verified. Unsettled effects still refused; actual adapter finality and FX-15 fallback open. P4 0/5, 0/3; overall 12/33, 4/11 closed."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0292-p4-fallback-projection.md",
+      "role": "EV-0292 isolated read-only FX-15 projection 8/8 actual SQLite tests with trusted target doubles, exact source/test blobs; no full-store, controller or workspace presentation verification. EV-0291 426/426 prior affected checks retained at their revision, not rerun. P4 0/5 and 0/3; overall 12/33, 4/11."
     }
   ],
   "existingGovernance": {
@@ -999,6 +1013,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "ab8ac5659f247dc0a105d9b58ece7b8fce1e34e992a5cfb75c9e758ba4eecfdc"
+    "canonicalSha256": "f85427b6a43d18e6771c940ea728f5cdd17a076ff4d1a13f9265e792c2148f74"
   }
 }

@@ -295,6 +295,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0289 | [P4 sealed v16 custody](2026-12-12-EV-0289-p4-sealed-v16-custody.md) | 419/419 affected checks; active epoch/finality and fallback pending |
 | EV-0290 | [P4 bounded v16 active epoch controller](2026-12-12-EV-0290-p4-bounded-v16-epoch-controller.md) | 424/424 checks; FX-13 scenario, overlapping restore/finality/fallback pending |
 | EV-0291 | [P4 older snapshot epoch fence](2026-12-12-EV-0291-p4-older-snapshot-epoch-fence.md) | 426/426 checks; overlapping restore, exact schema rollback and exhaustion; FX-15/finality pending |
+| EV-0292 | [P4 fallback projection](2026-12-12-EV-0292-p4-fallback-projection.md) | 8/8 isolated actual SQLite query fixture; full v16 and workspace integration pending; prior 426/426 not rerun |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

@@ -723,3 +723,7 @@ Trusted v16 active controller and epoch-scoped command/worker facade, actual FX-
 ## 2026-12-12 | EV-0291 P4 older snapshot epoch fence
 
 Trusted private-copy high-water jump for overlapping older v16 restore; exact ordinary trigger reinstatement, prior history and jump receipt, interruption rollback and exhaustion. 426/426 affected checks; no migration change, native activation or formal credit. FX-15 fallback and actual adapter finality pending.
+
+## 2026-12-12 | EV-0292 P4 fallback projection
+
+Read-only latest-generation fallback, eight isolated SQLite checks with target doubles. Explicit timing, acknowledgement, native status and unresolved prior effects. Full v16, epoch and workspace integration pending; prior 426/426 retained at their revision, no formal credit.
