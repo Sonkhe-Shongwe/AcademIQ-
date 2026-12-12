@@ -2023,7 +2023,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0206 465/465 historical owner-observed; 14 independent dependency checks retained at unchanged pins. EV-0207/0208 19 isolated new checks. EV-0209 490 scheduled (410 core/HTTP, 80 browser), unexecuted. P2 4/5, 2/3 formal; 8/33 overall unchanged.",
+    "evidenceSummary": "EV-0210 m209 410/410 owner-observed (300 core/recovery, 110 HTTP), 27 suites, 67 exact pins at EV-0209; 14 independent prior checks retained, 80 browser pending. P2 4/5, 2/3 formal; 8/33 overall unchanged.",
     "unexecutedChecks": [
       "P2-M05 FX-09/P2-C03 daily triage/overview and persistence; portable+target route, target authority/evidence separate. M04 m204/b204 consumed 465/465.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
@@ -2161,7 +2161,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "e23b7a5c07cf3eeabf99b459ad28f5ebcc775306",
+      "remoteHeadSha": "47d9cb669d3484a7ff23a760995c81f19740228a",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -2170,7 +2170,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0209 fixed M05 portable verification: 67 exact pins, 490 scheduled (410 core/HTTP, 80 browser), 14 unchanged independent policy checks retained. Owner action pending: run m209 core-http only from Administrator PowerShell at existing primary clone using exact EV-0209 containing commit and docs/implementation/P2_M05_VERIFICATION_HANDOFF.md. Review public result before b209 browser; preserve stop, no replay. FX-09/P2-C03 portable+target remains open; separately reconcile target authority/evidence after portable verification, ADR-031 consumed. P2 4/5 implemented/verified, 2/3 formal, 8/33 overall. No native expansion, live data, CI, installation, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0210 m209 COMPLETE 410/410 owner-observed, 27 suites, 67 exact pins reconciled; m209 consumed. Owner action pending: run b209 browser only once using existing staged tools/diagnostics/p2_m05_handoff.py at original revision 47d9cb669d3484a7ff23a760995c81f19740228a per docs/implementation/P2_M05_VERIFICATION_HANDOFF.md in Administrator PowerShell. Expected 80/80, six suites; report public result, preserve stop or partial, no automatic replay. FX-09/P2-C03 portable+target remains open; separate target authority/evidence reconciliation after portable result, ADR-031 consumed. P2 4/5 implemented/verified, 2/3 formal, 8/33 overall. No native expansion, live data, CI, installation, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2983,6 +2983,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0209-p2-m05-verification-handoff.md",
       "role": "EV-0209 fixed M05 affected verification and owner-local handoff"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0210-p2-m05-core-http-pass.md",
+      "role": "EV-0210 m209 owner-observed 410/410, 67 exact pins; browser-only next"
     }
   ],
   "existingGovernance": {
@@ -3015,6 +3019,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "fc4d1d871bd2ce78de2324cfa8a2b8d5f6c1ccbc72bd0d06a742e6e5ace3223c"
+    "canonicalSha256": "ddcbab4042a0996426b9242cab93f336d708cb62fe08ccb3c9cce39e69c86e2c"
   }
 }
