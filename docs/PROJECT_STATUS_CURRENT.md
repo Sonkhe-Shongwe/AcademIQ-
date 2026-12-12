@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-12: EV-0233 P3 architecture remediation and consistency candidate; no new earned acceptance.
+Updated 2026-12-12: EV-0234 bounded canonical scheduling context candidate; no new earned acceptance.
 
 ## Product development dashboard (primary)
 
@@ -24,7 +24,7 @@ Packages formally closed: 3/11 (27.3%). Original delivery checks earned: 9/33 (2
 
 ## Active P3 milestone evidence
 
-P3-M01: [EV-0227](evidence/2026-12-12-EV-0227-p3-planning-inputs.md) pure availability/commitment recurrence and workload projection, 21/21 isolated V8 checks; [EV-0228](evidence/2026-12-12-EV-0228-p3-planning-storage-candidate.md) inactive SQL/transaction port and typed official/personal deadline codec, [EV-0229](evidence/2026-12-12-EV-0229-p3-planning-deadline-correction.md) corrected 17/17 isolated checks (supersedes overlapping EV-0228 count). [EV-0230](evidence/2026-12-12-EV-0230-p3-v13-profile-candidate.md) explicit v13 storage/dispatcher/sealed recovery source; 9 actual SQLite cases authored but unexecuted ([EV-0231](evidence/2026-12-12-EV-0231-p3-checkpoint-reconciliation.md) inventory correction). [EV-0232](evidence/2026-12-12-EV-0232-p3-workload-snapshot.md) v14 session storage and unified snapshot candidate, 13/13 isolated checks; seven additional SQLite cases authored, all 16 v13/v14 cases unexecuted. [EV-0233](evidence/2026-12-12-EV-0233-p3-architecture-remediation.md) scoped stale proposal invalidation and session risk candidate; 13 new isolated and 13 rerun snapshot checks, 18 total authored SQLite cases unexecuted. Bounded scheduler context, M01 runtime verification and M02 validator outstanding. No formal credit.
+P3-M01: [EV-0227](evidence/2026-12-12-EV-0227-p3-planning-inputs.md) pure availability/commitment recurrence and workload projection, 21/21 isolated V8 checks; [EV-0228](evidence/2026-12-12-EV-0228-p3-planning-storage-candidate.md) inactive SQL/transaction port and typed official/personal deadline codec, [EV-0229](evidence/2026-12-12-EV-0229-p3-planning-deadline-correction.md) corrected 17/17 isolated checks (supersedes overlapping EV-0228 count). [EV-0230](evidence/2026-12-12-EV-0230-p3-v13-profile-candidate.md) explicit v13 storage/dispatcher/sealed recovery source; 9 actual SQLite cases authored but unexecuted ([EV-0231](evidence/2026-12-12-EV-0231-p3-checkpoint-reconciliation.md) inventory correction). [EV-0232](evidence/2026-12-12-EV-0232-p3-workload-snapshot.md) v14 session storage and unified snapshot candidate, 13/13 isolated checks; seven additional SQLite cases authored, all 16 v13/v14 cases unexecuted. [EV-0233](evidence/2026-12-12-EV-0233-p3-architecture-remediation.md) scoped stale proposal invalidation and session risk candidate; 13 new isolated and 13 rerun snapshot checks, 18 total authored SQLite cases unexecuted. [EV-0234](evidence/2026-12-12-EV-0234-p3-bounded-context.md) bounded canonical context, 15 new isolated checks and 21 rerun input checks; M01 runtime, exact cutoff/overnight and M02 validator remain outstanding. No formal credit.
 
 ## Completed P2 milestone evidence
 
@@ -86,7 +86,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: EV-0233 bounded scheduler context, P3-M02 independent FX-10 validator and consolidated M01/M02 actual SQLite/affected regression verification before M03. No owner-local command pending; P2 closed, native grants consumed.
+Next: EV-0234 P3-M02 independent FX-10 validator and consolidated M01/M02 actual SQLite/affected regression verification before M03. No owner-local command pending; P2 closed, native grants consumed.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

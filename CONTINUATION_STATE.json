@@ -441,6 +441,16 @@
       "path": "tests/portable/planning_consistency.test.cjs",
       "purpose": "EV-0233 13 isolated consistency cases",
       "status": "tested"
+    },
+    {
+      "path": "src/portable/core/planning_context.cjs",
+      "purpose": "EV-0234 bounded canonical scheduler context candidate; trusted digest port",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/planning_context.test.cjs",
+      "purpose": "EV-0234 15 isolated context checks",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -449,7 +459,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0233 13/13 new isolated consistency plus 13/13 rerun snapshot checks; 38 earlier isolated retained, 64 distinct. 18 actual SQLite cases authored unexecuted. P3 0/5, 0/3; 9/33 overall, 3/11 closed.",
+    "evidenceSummary": "EV-0234 15/15 new isolated context checks and 21/21 affected input checks rerun; 43 other isolated retained, 79 distinct. 18 actual SQLite cases authored unexecuted. P3 0/5, 0/3; 9/33 overall, 3/11 closed.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 24 original delivery checks; P0/P1/P2 3/3 each accepted at bounded scope.",
@@ -593,7 +603,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "539230e053522b7547eb1d9256c9a892c1fb66df",
+      "remoteHeadSha": "10bc0b164c05f8f64f29dddd6c73c1a73637db8c",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -602,7 +612,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0233 owner-directed P3 architecture remediation: v14 stale proposal fencing and explicit lifecycle/session risk projection candidate; audit evidence retains open issues. Next bounded canonical scheduler context (horizon/digest/aggregate expansion limits/typed cutoffs, resolve overnight contract without unauthorized scope change), independent FX-10 validator, then consolidated actual SQLite/affected regressions before M01/M02 closure and M03 allocation. P3 0/5, 0/3; 9/33 overall, 3/11 closed. ADR-024 TG04; no owner-local action pending yet. R0; no native replay/expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0234 bounded canonical scheduling context candidate; finite horizon/digest port/capacity/cutoff uncertainty/aggregate budget. Next P3-M02 independent FX-10 validator with exact candidate DTO, immutable protected baseline, dependency and deadline checks, truthful partial/UNKNOWN; resolve cutoff/overnight and production digest contract within adopted scope, then consolidated actual SQLite/affected regressions before M03. P3 0/5 implemented/verified, 0/3 formal, 9/33 overall, 3/11 closed. ADR-024 TG04; no owner-local action pending yet. R0; no native replay/expansion, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -699,6 +709,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0233-p3-architecture-remediation.md",
       "role": "EV-0233 P3 architectural integration audit, first remediation and remaining dependency order"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0234-p3-bounded-context.md",
+      "role": "EV-0234 bounded canonical scheduling context and recurrence resource controls"
     }
   ],
   "existingGovernance": {
@@ -731,6 +745,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "0524f34a655e0bdc471d58b704fa57dea8e5177a06072914570bc1deae062fd6"
+    "canonicalSha256": "53c203460970c0e8b2a5e0080ac32399fe717c26834d04e56e55e10ba3d3f5ef"
   }
 }

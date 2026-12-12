@@ -52,21 +52,22 @@ function commitment(p){
 // Bounded, explicit expansion. An unresolved occurrence is not silently treated
 // as free capacity. The future validator/allocator must refuse uncertain input.
 // The horizon budget is a candidate resource guard, not a product time limit.
-function expand(rule,horizon){
+function expand(rule,horizon,{tick=()=>{},resolve=fromLocal}={}){
  const h=interval(horizon);
  if(h.endUtcMs-h.startUtcMs>366*DAY)fail('RESOURCE_LIMIT');
  if(!rule||typeof rule.active!=='boolean')fail('INVALID_INPUT');
  const r=recurrence(rule.recurrence),slots=[],unresolved=[];
  const clip=i=>{const a=Math.max(i.startUtcMs,h.startUtcMs),b=Math.min(i.endUtcMs,h.endUtcMs);if(a<b)slots.push(Object.freeze({startUtcMs:a,endUtcMs:b,zone:i.zone}));};
  if(rule.active){
-  if(r.kind==='ONCE')clip(r.interval);
+  if(r.kind==='ONCE'){tick();clip(r.interval);}
   else{
    const excluded=new Set(r.excludedDates);
    const low=Math.max(MIN,Math.floor(h.startUtcMs/DAY)*DAY-DAY),high=Math.min(Math.floor(MAX/DAY)*DAY,Math.floor((h.endUtcMs-1)/DAY)*DAY+DAY);
    for(let d=low;d<=high;d+=DAY){
+    tick();
     const dt=new Date(d),day=dt.toISOString().slice(0,10),weekday=dt.getUTCDay()||7;
     if(day<r.fromDate||r.untilDate!==null&&day>r.untilDate||excluded.has(day)||!r.weekdays.includes(weekday))continue;
-    const a=fromLocal(day,r.startLocal,r.zone),b=fromLocal(day,r.endLocal,r.zone);
+    const a=resolve(day,r.startLocal,r.zone),b=resolve(day,r.endLocal,r.zone);
     if(a.kind!=='INSTANT'||b.kind!=='INSTANT'||a.utcMs>=b.utcMs){
      // Include potentially intersecting unresolved occurrences conservatively.
      // Never guess a fold offset, shift a gap, or claim infeasibility.
