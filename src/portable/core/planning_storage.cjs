@@ -1,5 +1,5 @@
 "use strict";
-// P3-M01 additive v13 candidate. Not admitted to any active store or renderer.
+// P3-M01 explicit v13 input port; no default profile or renderer admission.
 // Trusted transaction only: caller supplies existing atomic record/receipt coordinator.
 const {CommandError}=require('./command_boundary.cjs');
 const {availability,commitment}=require('./planning_inputs.cjs');

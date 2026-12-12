@@ -233,6 +233,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0227 | [P3 planning inputs](2026-12-12-EV-0227-p3-planning-inputs.md) | 21/21 isolated policy checks; M01 partial, durable integration pending |
 | EV-0228 | [P3 planning storage candidate](2026-12-12-EV-0228-p3-planning-storage-candidate.md) | 16/16 isolated codec/deadline checks; inactive SQL/port, v13 integration pending |
 | EV-0229 | [P3 deadline correction](2026-12-12-EV-0229-p3-planning-deadline-correction.md) | 17/17 corrected isolated checks; completed status and stored null handled; no new formal credit |
+| EV-0230 | [P3 v13 profile candidate](2026-12-12-EV-0230-p3-v13-profile-candidate.md) | 8 syntax checks, 5 isolated registration checks, 8 actual SQLite cases authored; runtime pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

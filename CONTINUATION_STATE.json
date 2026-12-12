@@ -404,13 +404,18 @@
     },
     {
       "path": "src/portable/core/planning_storage.cjs",
-      "purpose": "EV-0229 inactive planning input SQL, scoped transaction port and corrected deadline projection candidate",
+      "purpose": "EV-0230 explicit v13 planning input port candidate; runtime verification pending",
       "status": "implemented"
     },
     {
       "path": "tests/portable/planning_storage.test.cjs",
       "purpose": "EV-0229 exact 17 isolated planning codec/deadline checks",
       "status": "tested"
+    },
+    {
+      "path": "tests/portable/planning_store.test.cjs",
+      "purpose": "EV-0230 authored actual v13 SQLite migration/dispatcher/restart checks; unexecuted",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -419,7 +424,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0223 P2 bounded closure; EV-0227 21/21 isolated input checks retained; EV-0229 17/17 corrected isolated planning storage codec/deadline checks, inactive SQL/port candidate. No durable integration or new formal credit. P3 0/5, 0/3; 9/33 overall, 3/11 closed.",
+    "evidenceSummary": "EV-0227/0229 38 distinct isolated planning policy checks retained; EV-0230 v13 profile candidate, 8 CJS syntax checks and 5 isolated routing checks, 8 actual SQLite cases authored unexecuted. P3 0/5, 0/3; 9/33 overall, 3/11 closed.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 24 original delivery checks; P0/P1/P2 3/3 each accepted at bounded scope.",
@@ -563,7 +568,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "3ae4c67a5cdaa9976b8e03478d5b5a63649cd178",
+      "remoteHeadSha": "e8fd9ae319b68ccb981706ee63d171add44eb3d8",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -572,7 +577,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0229 P3-M01 partial inactive availability/commitment SQL and scoped transaction/read candidate, 17/17 isolated codec/deadline checks; EV-0227 21 retained. Next explicit v13 store/backup/restore/staged upgrade profile, ID namespace and dispatcher integration, durable protected-work inputs and actual SQLite tests; then independent FX-10 validator. P3 0/5 implemented/verified, 0/3 formal, 9/33 overall, 3/11 closed. ADR-024 bounded portable, applicable TG04. No owner-local action pending. R0; no native replay/expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0230 P3-M01 explicit v13 input store/dispatcher/backup/restore/staged upgrade/activation candidate authored; actual SQLite and affected regressions pending. Next durable protected-work/session and workload read projection (preserve v13 candidate and prior v7-v12 profiles), then independent FX-10 validator and consolidated bounded owner-local verification when indispensable. P3 0/5 implemented/verified, 0/3 formal, 9/33 overall, 3/11 closed. ADR-024 portable, TG04. No owner-local action pending yet. R0; no native expansion/replay, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -653,6 +658,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0229-p3-planning-deadline-correction.md",
       "role": "EV-0229 corrected completed-status and invalid stored null handling; 17/17 isolated checks"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0230-p3-v13-profile-candidate.md",
+      "role": "EV-0230 explicit v13 store/dispatcher/recovery source candidate, isolated registration only"
     }
   ],
   "existingGovernance": {
@@ -685,6 +694,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "37c26ee214f246e39ba4728336cf2b84d99fe02ea1acb44f1a368f7ad5898cc5"
+    "canonicalSha256": "159973c68ec4d7738fdfee0f05194c0a3f1396da65bc71d15564c32ba55c2cc9"
   }
 }
