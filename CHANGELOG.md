@@ -755,3 +755,7 @@ Actual v16 reminder impact preview, rejection/acceptance and restart; 99/99 targ
 ## 2026-12-12 | EV-0299 P4 assessment reminder review and browser handoff
 
 Show active linked reminder impact before assessment confirmation in v16; 36/36 affected checks. One synthetic integrated browser-only handoff b299, 20 expected checks, exact source staging and existing WSL tools only. Browser not executed, no new formal credit.
+
+## 2026-12-12 | EV-0300 P4 integrated browser pass
+
+Owner-observed b299 COMPLETE, 20/20, exact EV-0299 revision, exit 0, terminal marker and browser version matched. Browser-only handoff consumed. Native FX-14/FX-15 target proof remains held; no additional formal credit.
