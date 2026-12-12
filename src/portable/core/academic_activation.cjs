@@ -4,7 +4,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto'),{DatabaseSync}=require('node:sqlite');
 const {openAcademicStore,academicMigrations,openAssessmentStore,assessmentMigrations,openPersonalTargetStore,personalTargetMigrations,openTaskManagementStore,taskManagementMigrations,openTaskDependencyStore,taskDependencyMigrations,openPlanningStore,planningMigrations,openWorkloadStore,workloadMigrations,openSessionReminderStore,sessionReminderMigrations}=require('./sqlite_store.cjs');
-const {assertPrivateDatabase}=require('./storage_guards.cjs');
+const {assertPrivateDatabase,assertSchema}=require('./storage_guards.cjs');
 const {openCustody,fileIO:{privateDir,syncDir,writeNew,read}}=require('./file_custody.cjs');
 const {createAcademicBackup,validateAcademicBackup,createAssessmentBackup,validateAssessmentBackup,createPersonalTargetBackup,validatePersonalTargetBackup,createTaskManagementBackup,validateTaskManagementBackup,createTaskDependencyBackup,validateTaskDependencyBackup,createPlanningBackup,validatePlanningBackup,createWorkloadBackup,validateWorkloadBackup,createSessionReminderBackup,validateSessionReminderBackup,backupIO:{academicInventory,assessmentInventory,personalTargetInventory,taskManagementInventory,taskDependencyInventory,planningInventory,workloadInventory,sessionReminderInventory,root,names}}=require('./private_backup.cjs');
 const {validateAcademicGeneration,validateAssessmentGeneration,validatePersonalTargetGeneration,validateTaskManagementGeneration,validateTaskDependencyGeneration,validatePlanningGeneration,validateWorkloadGeneration,validateSessionReminderGeneration}=require('./restore_staging.cjs');
@@ -43,10 +43,14 @@ function assertRestoreSafe(file,w){
    db.prepare("SELECT 1 FROM reminder_operation WHERE workspace_id=? AND kind='CANCEL' AND NOT (state='RECONCILED' AND native_result IN ('CANCELLED','ABSENT')) LIMIT 1").get(w))fail('ACTIVATION_EXTERNAL_UNSETTLED');
  }finally{db.close();}
 }
-// Strict v15/v16 insert trigger is unchanged. Older overlapping snapshots that
-// require a generation jump are held rather than inventing intermediate history.
-function assertRestoreWater(file,w,high){
- for(const [k,n] of databaseWater(file,w))if((high.get(k)||0)>n)fail('ACTIVATION_GENERATION_GAP');
+// Capacity is checked on the verified sealed target before making a copy.
+// Absent historical identities remain in the journal high-water map.
+function assertRestoreCapacity(file,w,high){
+ const db=new DatabaseSync(file,{readOnly:true});try{
+  const rows=readWater(db,w),combined=merge(new Map(high),rows);
+  for(const [k] of rows)if(combined.get(k)>=LIMIT)fail('ACTIVATION_GENERATION_LIMIT');
+  if(db.prepare('SELECT 1 FROM reminder_rule WHERE workspace_id=? AND version>=? LIMIT 1').get(w,LIMIT))fail('ACTIVATION_REMINDER');
+ }finally{db.close();}
 }
 function record(w,epoch,op,prior,target,backup,high,assessment=false){return {version:assessment===16?8:assessment===14?7:assessment===13?6:assessment===12?5:assessment===11?4:assessment===10?3:assessment?2:1,workspaceId:w,epoch,operationId:op,priorDigest:prior?hash(json(prior)):null,generation:target.generation,manifestSha256:target.manifestSha256,preservedDigest:backup,highWater:high};}
 function history(j,w,assessment=false){const all=names(j);if(all.length>1000||all.some(n=>!/^commit-\d{4}\.json$|^intent-[A-Za-z0-9][A-Za-z0-9_-]{0,95}\.json$/.test(n)))fail('ACTIVATION_JOURNAL');
@@ -88,14 +92,24 @@ function reconcile(file,w,op,high,assessment=false){
   if(rules.length>MAX_RULES)fail('ACTIVATION_RULE_LIMIT');
   const prior=readWater(db,w);merge(high,prior);
   const latest=db.prepare('SELECT * FROM reminder_intent WHERE workspace_id=? AND rule_id=? ORDER BY generation DESC LIMIT 1');
-  const changed=[];
+  const changed=[],generationJumps=[];
+  // The only gap exception runs on a freshly verified, unpublished private
+  // copy inside this BEGIN IMMEDIATE. No ordinary writer can see it. Restore
+  // the exact generation trigger immediately after each exceptional insert.
+  const gap=assessment===16&&prior.some(([k,n])=>high.get(k)>n);
+  let generationGuard=null;
+  if(gap){assertSchema(db,sessionReminderMigrations,16);generationGuard=db.prepare("SELECT sql FROM sqlite_schema WHERE type='trigger' AND name='reminder_intent_generation'").get()?.sql;if(!generationGuard)fail('ACTIVATION_SCHEMA');}
   for(const r of rules){
    const k=occurrence(w,r.id),p=latest.get(w,r.id),n=high.get(k);
-   if(!p||p.occurrence_id!==k||!n||n>=LIMIT||r.version>=LIMIT||assessment===16&&(n!==p.generation||!Number.isInteger(r.task_version)))fail('ACTIVATION_REMINDER');
+   if(!p||p.occurrence_id!==k||!n||n>=LIMIT||r.version>=LIMIT||assessment===16&&(n<p.generation||!Number.isInteger(r.task_version)||r.task_version<1||r.task_version>LIMIT))fail('ACTIVATION_REMINDER');
    if(db.prepare('UPDATE reminder_rule SET enabled=0,version=version+1 WHERE workspace_id=? AND id=? AND version=?').run(w,r.id,r.version).changes!==1)fail('ACTIVATION_REMINDER');
+   const jump=assessment===16&&n>p.generation;
+   if(jump){if(!generationGuard)fail('ACTIVATION_SCHEMA');db.exec('DROP TRIGGER reminder_intent_generation');}
    db.prepare("INSERT INTO reminder_intent VALUES(?,?,?,?,'CANCELLED',NULL,?,NULL)").run(k,n+1,w,r.id,r.task_version);
+   if(jump){db.exec(generationGuard);generationJumps.push({occurrenceId:k,from:p.generation,fencedThrough:n,to:n+1});}
    high.set(k,n+1);changed.push(r.id);
   }
+  if(gap)assertSchema(db,sessionReminderMigrations,16);
   const ws=db.prepare('SELECT version FROM workspace WHERE id=?').get(w);if(!ws||ws.version>=LIMIT)fail('ACTIVATION_VERSION');
   let invalidated=0;
   if(assessment){
@@ -104,7 +118,7 @@ function reconcile(file,w,op,high,assessment=false){
    for(const r of reviews){if(db.prepare("UPDATE change_set SET state='STALE',version=version+1 WHERE workspace_id=? AND id=? AND version=?").run(w,r.id,r.version).changes!==1)fail('ACTIVATION_REVIEW');invalidated++;}
   }
   const invalidatedPlans=[14,16].includes(assessment)?invalidateProposedPlans(db,w):0;
-  const commandId='restore-'+hash(json([w,op])),event='RestoreStoreReview',payload={operationId:op,disabledRules:changed.length,...(assessment?{invalidatedReviews:invalidated}:{}),...([14,16].includes(assessment)?{invalidatedPlans}:{})};
+  const commandId='restore-'+hash(json([w,op])),event='RestoreStoreReview',payload={operationId:op,disabledRules:changed.length,...(assessment?{invalidatedReviews:invalidated}:{}),...([14,16].includes(assessment)?{invalidatedPlans}:{}),...(generationJumps.length?{generationJumps}:{})};
   db.prepare('UPDATE workspace SET version=version+1 WHERE id=?').run(w);
   const result={commandId,recordIds:[w],resultVersions:{[w]:ws.version+1},warnings:[],pendingExternalOperations:[]};
   db.prepare('INSERT INTO operation_receipt VALUES(?,?,?,?,?,?)').run(w,commandId,event,hash(json(payload)),JSON.stringify(result),Date.now());
@@ -184,14 +198,14 @@ function openControllerInternal({root:base,generations:gens,workspaceId:w,bounda
     if(assessment===16){
      if(!same(validateGeneration(gens,w,target.generation),target))fail('SELECTION_DIGEST');
      if(store){const file=path.join(active(selected),'snapshot.sqlite');assertRestoreSafe(file,w);merge(high,databaseWater(file,w));}
-     const file=path.join(gens,'generation-'+target.generation,'snapshot.sqlite');assertRestoreSafe(file,w);assertRestoreWater(file,w,high);
+     const file=path.join(gens,'generation-'+target.generation,'snapshot.sqlite');assertRestoreSafe(file,w);assertRestoreCapacity(file,w,high);
     }
     if(store){const proof=createBackup(store,path.join(active(selected),'custody'),preserved,w,op);backup=proof.manifestSha256;merge(high,databaseWater(path.join(preserved,'backup-'+op,'snapshot.sqlite'),w));}
     const dir=path.join(base,'active-'+op);copyCandidate(gens,dir,w,target,assessment);
     if(assessment===16){
      // Recheck the exact verified copies used for the switch.
      if(backup)assertRestoreSafe(path.join(preserved,'backup-'+op,'snapshot.sqlite'),w);
-     const file=path.join(dir,'snapshot.sqlite');assertRestoreSafe(file,w);assertRestoreWater(file,w,high);
+     const file=path.join(dir,'snapshot.sqlite');assertRestoreSafe(file,w);assertRestoreCapacity(file,w,high);
     }
     reconcile(path.join(dir,'snapshot.sqlite'),w,op,high,assessment);
     const rec=record(w,rows.length+1,op,selected,target,backup,canonicalWater(high),assessment);

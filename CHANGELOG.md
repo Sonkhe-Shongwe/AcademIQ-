@@ -719,3 +719,7 @@ Explicit v16 sealed backup, staged restore and v15-to-v16 copy upgrade with exac
 ## 2026-12-12 | EV-0290 P4 bounded v16 epoch controller
 
 Trusted v16 active controller and epoch-scoped command/worker facade, actual FX-13 lost-cancel synthetic-receipt scenario, lease and interrupted publication. 424/424 affected checks. Unsettled effects and older overlapping generation gaps fail closed; no schema change, native activation or formal credit.
+
+## 2026-12-12 | EV-0291 P4 older snapshot epoch fence
+
+Trusted private-copy high-water jump for overlapping older v16 restore; exact ordinary trigger reinstatement, prior history and jump receipt, interruption rollback and exhaustion. 426/426 affected checks; no migration change, native activation or formal credit. FX-15 fallback and actual adapter finality pending.

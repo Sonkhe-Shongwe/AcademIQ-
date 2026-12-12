@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-12: EV-0290 bounded v16 epoch controller and FX-13 scenario, 424/424 affected checks.
+Updated 2026-12-12: EV-0291 older overlapping v16 restore, 426/426 affected checks.
 
 ## Product development dashboard (primary)
 
@@ -12,7 +12,7 @@ P0/P1/P2/P3 accepted at bounded scope. P4-M01/M02 portable reminder reconciliati
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P2 | Tasks, assessments and overview | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P3 | Calendar and replanning | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic benchmark EV-0266 |
-| P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Active M01/M02; EV-0290 bounded v16 controller and FX-13 scenario, 424/424 checks; overlapping restore/fallback pending, native held |
+| P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Active M01/M02; EV-0291 overlapping v16 restore and FX-13 scenario, 426/426 checks; fallback/finality pending, native held |
 | P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P6 | Academic updates and revisions | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P7 | Curriculum coverage | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
@@ -26,9 +26,9 @@ Packages formally closed: 4/11 (36.4%). Original delivery checks earned: 12/33 (
 
 | Milestone | Status | Decisive evidence / remaining work |
 | --- | --- | --- |
-| P4-M01 | In progress; actual v16 session and sealed custody verified, bounded active epoch | [EV-0288](evidence/2026-12-12-EV-0288-p4-v16-session-admission.md): actual v16 command/lifecycle 26/26 and 224/224 regression. [EV-0289](evidence/2026-12-12-EV-0289-p4-sealed-v16-custody.md): sealed custody 10/10 and 409/409 regressions. [EV-0290](evidence/2026-12-12-EV-0290-p4-bounded-v16-epoch-controller.md): 5/5 actual controller and 419/419 regression, overlapping older restore held; full [implementation record](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md) and evidence register preserve earlier source/evidence. |
+| P4-M01 | In progress; actual v16 session, sealed custody and older-snapshot epoch fence verified | [EV-0288](evidence/2026-12-12-EV-0288-p4-v16-session-admission.md): actual command/lifecycle. [EV-0289](evidence/2026-12-12-EV-0289-p4-sealed-v16-custody.md): sealed custody. [EV-0291](evidence/2026-12-12-EV-0291-p4-older-snapshot-epoch-fence.md): actual controller 7/7 and 419/419 affected regression, older snapshot generation jump without weakening ordinary insertion. Full [implementation record](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md) and evidence register retain earlier evidence. |
 
-| P4-M02 | In progress; actual fixed-store and bounded epoch worker verified | [EV-0282](evidence/2026-12-12-EV-0282-p4-full-store-worker-pass.md): 253/253 actual affected checks. [EV-0290](evidence/2026-12-12-EV-0290-p4-bounded-v16-epoch-controller.md): actual controller FX-13 scenario with synthetic external receipts, no blind replacement, stale epoch rejection; adapter finality and overlapping restore pending. |
+| P4-M02 | In progress; fixed-store and epoch worker verified with synthetic receipts | [EV-0282](evidence/2026-12-12-EV-0282-p4-full-store-worker-pass.md): actual worker. [EV-0290](evidence/2026-12-12-EV-0290-p4-bounded-v16-epoch-controller.md): FX-13 scenario. [EV-0291](evidence/2026-12-12-EV-0291-p4-older-snapshot-epoch-fence.md): older restore and prior fence regressions passed; actual adapter finality and fallback remain. |
 
 ## Completed P3 milestone evidence
 
@@ -102,7 +102,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: P4-M01/M02 [durable intent and reconciliation](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md), EV-0290 bounded active epoch and FX-13 scenario verified; resolve overlapping older snapshot generation gaps, then FX-15 fallback. TG02/TG05 retained; native delivery held. No owner-local action pending.
+Next: P4-M01/M02 [durable intent and reconciliation](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md), EV-0291 older-snapshot epoch fence verified; implement FX-15 in-app fallback projection/presentation, then applicable closure evidence. TG02/TG05 retained; native delivery held. No owner-local action pending.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).
