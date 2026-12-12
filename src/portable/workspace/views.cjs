@@ -3,6 +3,7 @@
 const {renderAssessments}=require('./assessment_ui.cjs');
 const {renderTasks}=require('./task_ui.cjs');
 const {renderOverview}=require('./overview_ui.cjs');
+const {renderCalendar}=require('./calendar_ui.cjs');
 function render(a,q,ui){
  const {esc,link,input,options,form}=ui, size=20;
  const lookup=(kind,id)=>{const r=a[kind](id);if(!r)throw Error('NOT_FOUND');return r;};
@@ -25,6 +26,8 @@ function render(a,q,ui){
  const history=(kind,id)=>page('history',(after,n)=>a.academicHistory(kind,id,after,n),rr=>ul(rr.map(x=>esc(x.event_kind)+' · version '+x.version)),'seq',true);
  const lifecycle=(kind,r)=>{const name=kind.toLowerCase();if(r.archived)return form('RestoreAcademicRecord',{kind,recordId:r.id},'','Restore '+name);const i=a.impact(name,r.id);return i.blocked?'<p>Archive blocked: archive active descendants first.</p>':form('Archive'+(name==='programme'?'Programme':'Period'),{[name+'Id']:r.id,reviewedImpactDigest:i.digest},confirm,'Archive '+name);};
  let body='<nav aria-label="Workspace"><a href="/">Programmes</a>'+(g?' <a href="'+link('programme',g.id)+'">'+info(g)+'</a>':'')+(p?' <a href="'+link('period',p.id)+'">'+info(p)+'</a>':'')+'</nav><p class="muted">Portable academic workspace · Synthetic data only</p>';
+ if(ui.calendar)body+='<nav aria-label="Calendar"><a href="/?calendar=1"'+(q.has('calendar')?' aria-current="page"':'')+'>Calendar</a></nav>';
+ if(q.has('calendar')){if(!ui.calendar)throw Error('NOT_FOUND');return body+renderCalendar(a,q,ui);}
  if(ui.taskDependencies){body+='<nav aria-label="Overview"><a href="/?overview=1"'+(q.has('overview')?' aria-current="page"':'')+'>Today &amp; Overview</a></nav>';}
  if(q.has('overview')){if(!ui.taskDependencies||q.getAll('overview').length!==1||q.get('overview')!=='1'||m||p||g||q.has('work')||q.has('task')||q.has('assessment'))throw Error('NOT_FOUND');return body+renderOverview(a,q,ui);}
  if(ui.taskManagement){body+='<nav aria-label="Tasks"><a href="/?work=1">Independent tasks</a></nav>';if(q.has('work')){if(m||p||g)throw Error('NOT_FOUND');return body+'<h1>Independent work</h1>'+renderTasks(a,q,ui,null,true);}}

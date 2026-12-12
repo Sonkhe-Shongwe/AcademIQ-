@@ -591,6 +591,21 @@
       "path": "tests/portable/planning_manual_sessions_store.test.cjs",
       "purpose": "EV-0253 five authored actual v14 manual placement/lock, restart, rollback, proposal and event tests; syntax only, unexecuted",
       "status": "implemented"
+    },
+    {
+      "path": "src/portable/workspace/calendar_ui.cjs",
+      "purpose": "EV-0254 bounded calendar presentation and form mapping, 10 isolated checks",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/calendar_workspace_ui.test.cjs",
+      "purpose": "EV-0254 ten isolated calendar UI and parser checks",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/calendar_workspace_http.test.cjs",
+      "purpose": "EV-0254 twelve authored actual loopback v14 HTTP/SQLite cases; syntax checked only",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -599,7 +614,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0252 m251 COMPLETE 580/580 owner-observed (543 new +37 retained), 38 suites/82 exact historical pins; M04/FX-12 bounded verified. EV-0253 manual placement/locking source 11/11 isolated; five actual store cases authored/syntax checked; new academic_records pin runtime pending. P3 4/5 implemented/verified, 3/3 formal; overall 12/33, 3/11 closed; M05/TG04 open.",
+    "evidenceSummary": "EV-0252 m251 580/580 owner-observed at historical exact pins, M04/FX-12 bounded verified. EV-0253 manual commands 11 isolated, five actual store cases pending. EV-0254 calendar profile/routes/presentation 10/10 isolated checks, 12 actual HTTP cases authored/syntax checked, no real server/browser execution. P3 4/5 implemented/verified, 3/3 formal, 12/33 overall, 3/11 closed; M05/TG04 open.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -746,7 +761,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "1b552dcf02b2ec843ecf82f9d768da56c09a3237",
+      "remoteHeadSha": "d0b7696b60c3706380e53a5903cecd82dcbaa2c9",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -755,7 +770,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0253 P3-M05 active: v14 PlaceSession/LockSession source and 11/11 connector-isolated checks, five actual store cases authored unexecuted. Next explicit opt-in portable v14 workspace profile and bounded calendar routes/accessible interface for availability/commitments, placement/locking, preview/reject/accept, event/replan and visible shortfall; review preference/cutoff policy and contract admission, then affected real HTTP/browser/SQLite/persistence/TG04 evidence. Generated rows lock/unlock only, historical or locked manual moves denied; placement bounded to 366-day current planned span and workspace zone, fail closed on conflicts; broader editing remains open. P3 4/5, 3/3 formal, 12/33 overall, 3/11 closed. No owner action pending; R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0254 P3-M05 opt-in v14 calendar workspace source implemented: day/week/period list, one-off/weekly rules, manual session/lock/event forms, signed plan review/reject/accept, explicit shortfall. 10/10 connector-isolated UI cases; 12 authored HTTP and five EV-0253 actual store cases unexecuted. Next review preference/cutoff admission against adopted C06.1/schema (no silent scope expansion), improve integrated calendar capacity/keyboard presentation and add actual browser journey, audit and prepare bounded affected real HTTP/browser/SQLite/persistence/TG04 verification. 31-day view, 250 display/review limits, module-only creation/general repositioning and preferences not exposed, history display last 20 with explicit notice. P3 4/5, 3/3 formal, 12/33 overall, 3/11 closed. No owner-local action pending. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -932,6 +947,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0253-p3-m05-manual-session-controls.md",
       "role": "EV-0253 P3-M05 manual session command source; 11 isolated checks, five actual store cases authored"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0254-p3-m05-calendar-workspace.md",
+      "role": "EV-0254 opt-in v14 calendar workspace candidate, 10 isolated checks, 12 HTTP cases authored"
     }
   ],
   "existingGovernance": {
@@ -964,6 +983,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "1a3f18111fa39be6222bfcd8fa9a9a3a7278ef1948fad00dca6a01f2a440d49d"
+    "canonicalSha256": "e9c4094ecb4887152a2990ed444a6d9581ce97baa337ecc98f5f2da483cc50bf"
   }
 }

@@ -1,0 +1,135 @@
+"use strict";
+// Trusted calendar presentation over existing scoped read/command ports.
+// No direct SQL, renderer-supplied proposal body, or new scheduling policy.
+const {fromLocal,labelTime}=require('../core/typed_time.cjs');
+const {interval,recurrence}=require('../core/planning_inputs.cjs');
+const DAY=86400000,MAX_VIEW=31,MAX_DISPLAY=250;
+const ops=new Set(['SetAvailability','SetCommitment','PlaceSession','LockSession','RecordSessionEvent','PreviewPlan','RejectPlan','AcceptPlan']);
+const fail=()=>{throw Error('INVALID_FORM');};
+const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(x);
+function day(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d.startsWith('0000'))fail();const n=Date.parse(d+'T00:00:00Z');if(!Number.isFinite(n)||new Date(n).toISOString().slice(0,10)!==d)fail();return n;}
+function add(d,n){const a=new Date(day(d)+n*DAY).toISOString().slice(0,10);day(a);return a;}
+function local(n,z){const a=new Intl.DateTimeFormat('en-CA',{timeZone:z==='Z'?'UTC':z,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(n),v=Object.fromEntries(a.map(x=>[x.type,x.value]));return v.year.padStart(4,'0')+'-'+v.month+'-'+v.day+'T'+v.hour+':'+v.minute;}
+function instant(s,z){if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(s))fail();const r=fromLocal(s.slice(0,10),s.slice(11),z);if(r.kind!=='INSTANT')fail();return r.utcMs;}
+function view(q,z,now=Date.now()){
+ const allowed=new Set(['calendar','view','date','until']);
+ for(const k of q.keys())if(!allowed.has(k)||q.getAll(k).length!==1)fail();
+ if(q.get('calendar')!=='1')fail();
+ const mode=q.get('view')??'day',date=q.get('date')??local(now,z).slice(0,10);
+ if(!['day','week','period'].includes(mode))fail();day(date);
+ const end=mode==='period'?q.get('until'):add(date,mode==='day'?1:7);
+ if(mode!=='period'&&q.has('until')||end===null)fail();
+ const length=(day(end)-day(date))/DAY;if(length<1||length>MAX_VIEW)fail();
+ return {mode,date,end,zone:z,startUtcMs:instant(date+'T00:00',z),endUtcMs:instant(end+'T00:00',z)};
+}
+const url=v=>'/?calendar=1&view='+v.mode+'&date='+encodeURIComponent(v.date)+(v.mode==='period'?'&until='+encodeURIComponent(v.end):'');
+const overlap=(i,v)=>i.startUtcMs<v.endUtcMs&&v.startUtcMs<i.endUtcMs;
+const check=(name,label,on=false)=>'<label><input type="checkbox" name="'+name+'" value="yes"'+(on?' checked':'')+'> '+label+'</label>';
+const pick=(name,label,rows,selected,esc)=>'<label>'+esc(label)+'<select name="'+name+'">'+rows.map(([k,t])=>'<option value="'+esc(k)+'"'+(k===selected?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>';
+const localInterval=(i,z)=>local(i.startUtcMs,z).replace('T',' ')+' to '+local(i.endUtcMs,z).replace('T',' ')+' ('+z+')';
+const rangeFields=(ui,z,i)=>ui.input('start','Start (local, '+z+')',i?local(i.startUtcMs,z):'','datetime-local',true)+ui.input('end','End (local, '+z+')',i?local(i.endUtcMs,z):'','datetime-local',true);
+function taskLabels(a,s){const m=new Map();for(const t of s.tasks){const r=a.task(t.id);if(!r)throw Error('NOT_FOUND');m.set(t.id,r.title);}return m;}
+function describeRule(r){return r.kind==='ONCE'?localInterval(r.interval,r.interval.zone):'Weekly '+r.weekdays.join(', ')+' · '+r.startLocal+' to '+r.endLocal+' ('+r.zone+') · '+r.fromDate+' to '+(r.untilDate??'no end')+' · exclusions: '+(r.excludedDates.join(', ')||'none');}
+function ruleFields(ui,v,r,kind){
+ const z=r?.kind==='ONCE'?r.interval.zone:r?.zone??v.zone;
+ if(kind==='ONCE')return rangeFields(ui,z,r?.interval);
+ return ui.input('weekdays','Weekdays 1=Monday to 7=Sunday, comma separated',r?.weekdays.join(',')??'1,2,3,4,5','text',true)+ui.input('startLocal','Local start (HH:MM)',r?.startLocal??'','text',true)+ui.input('endLocal','Local end (HH:MM or 24:00)',r?.endLocal??'','text',true)+ui.input('fromDate','First date',r?.fromDate??v.date,'date',true)+ui.input('untilDate','Last date (optional)',r?.untilDate??'','date')+ui.input('excludedDates','Excluded dates, comma separated',r?.excludedDates.join(',')??'');
+}
+function renderCalendar(a,q,ui){
+ if(typeof a.planningSnapshot!=='function')throw Error('NOT_FOUND');
+ const s=a.planningSnapshot(),v=view(q,s.zone),{esc,input,form}=ui;
+ if(s.tasks.length>MAX_DISPLAY||s.availability.length+s.commitments.length>MAX_DISPLAY)throw Error('RESOURCE_LIMIT');
+ const sessions=s.sessions.filter(x=>overlap(x.interval,v)).sort((a,b)=>a.interval.startUtcMs-b.interval.startUtcMs||a.id.localeCompare(b.id));
+ if(sessions.length>MAX_DISPLAY)throw Error('RESOURCE_LIMIT');
+ const labels=taskLabels(a,s),ctx={view:v};
+ const taskName=k=>k===null?'Independent session':labels.get(k)??k;
+ const moduleName=k=>k===null?'Independent session':a.module(k)?.label??k;
+ const choices=[['','Independent session'],...s.tasks.filter(t=>t.eligible).map(t=>[t.id,labels.get(t.id)+' ('+t.remainingMinutes+' min remaining)'])];
+ const section=(h,b)=>'<section><h2>'+esc(h)+'</h2>'+b+'</section>';
+ let body='<h1>Calendar and replanning</h1><p>Time zone: '+esc(s.zone)+' · Confirmed workspace version: '+s.workspaceVersion+'</p><p class="muted">Dates and times are local to the indicated zone. End dates are exclusive. No availability is assumed. Preferences are not yet configurable in this profile.</p>';
+ body+='<nav aria-label="Calendar views">'+['day','week','period'].map(mode=>'<a href="'+esc(url({...v,mode,end:add(v.date,mode==='day'?1:7)}))+'"'+(v.mode===mode?' aria-current="page"':'')+'>'+mode[0].toUpperCase()+mode.slice(1)+'</a>').join('')+'</nav>';
+ body+='<form method="get" action="/"><input type="hidden" name="calendar" value="1">'+pick('view','View',[['day','Day'],['week','Week']],v.mode==='period'?'day':v.mode,esc)+input('date','Start date',v.date,'date',true)+'<button type="submit">Go to date</button></form>';
+ // A separate period form avoids an extraneous until field in day/week requests.
+ body+='<form method="get" action="/"><input type="hidden" name="calendar" value="1"><input type="hidden" name="view" value="period">'+input('date','Period start',v.date,'date',true)+input('until','Period end (exclusive, up to 31 days)',v.end,'date',true)+'<button type="submit">Show period</button></form>';
+ body+='<p>Showing '+esc(v.date)+' to '+esc(v.end)+' (exclusive) · '+sessions.length+' confirmed sessions.</p>';
+ const rules=(list,op,key,title)=>{
+  let h='';
+  for(const r of list){
+   const kind=r.recurrence.kind,z=kind==='ONCE'?r.recurrence.interval.zone:r.recurrence.zone;
+   h+='<article><h3>'+esc(r.label??title)+' · '+(r.active?'Active':'Inactive')+'</h3><p>'+esc(describeRule(r.recurrence))+'</p>'+form(op,{...ctx,[key]:r[key],kind,zone:z},(op==='SetCommitment'?input('label','Commitment name',r.label,'text',true):'')+ruleFields(ui,v,r.recurrence,kind)+check('active','Active',r.active),'Save '+title.toLowerCase())+'</article>';
+  }
+  for(const kind of ['ONCE','WEEKLY'])h+=form(op,{...ctx,[key]:null,kind,zone:v.zone},(op==='SetCommitment'?input('label','Commitment name','','text',true):'')+ruleFields(ui,v,null,kind)+check('active','Active',true),'Add '+(kind==='ONCE'?'one-off ':'weekly ')+title.toLowerCase());
+  return h;
+ };
+ body+=section('Availability',rules(s.availability,'SetAvailability','ruleId','Availability'));
+ body+=section('Fixed commitments',rules(s.commitments,'SetCommitment','commitmentId','Commitment'));
+ let rows='';
+ for(const x of sessions){
+  const risk=s.sessionRisks.find(r=>r.sessionId===x.id);
+  rows+='<article><h3>'+esc(x.taskId===null?moduleName(x.moduleId):taskName(x.taskId))+'</h3><p>'+esc(localInterval(x.interval,v.zone))+' · '+esc(x.state)+' · '+(x.locked?'Locked':'Unlocked')+' · '+(x.planId===null?'Manual':'Generated')+'</p>';
+  if(risk)rows+='<p role="status">Review required: '+esc(risk.reasons.join(', '))+'</p>';
+  if(x.state==='PLANNED'){
+   rows+=form('LockSession',{...ctx,sessionId:x.id,locked:!x.locked},'',x.locked?'Unlock session':'Lock session');
+   if(!x.locked&&x.planId===null&&!s.historySessionIds.includes(x.id))rows+=form('PlaceSession',{...ctx,sessionId:x.id,moduleId:x.moduleId},pick('taskId','Task association',choices,x.taskId??'',esc)+rangeFields(ui,v.zone,x.interval)+check('locked','Lock placement'),'Save manual session');
+   for(const kind of ['COMPLETE','MISSED'])rows+=form('RecordSessionEvent',{...ctx,sessionId:x.id,kind},input('actualMinutes','Actual minutes (blank means unknown)','','number'),kind==='COMPLETE'?'Complete session':'Mark missed');
+  }else rows+=form('RecordSessionEvent',{...ctx,sessionId:x.id,kind:'REOPEN'},'','Reopen session');
+  if(x.state==='MISSED')rows+=form('PreviewPlan',{...ctx,reason:'MISSED',missedSessionId:x.id},'','Preview missed-session replan');
+  const history=a.sessionHistory(x.id);if(history.length)rows+='<details><summary>Recorded session history ('+history.length+')</summary><ol>'+history.slice(-20).map(e=>'<li>'+esc(e.kind)+' · '+esc(e.actualMinutes===null?'Actual time unknown':e.actualMinutes+' minutes')+'</li>').join('')+'</ol>'+(history.length>20?'<p>Showing most recent 20 events; earlier history remains stored.</p>':'')+'</details>';
+  rows+='</article>';
+ }
+ body+=section('Confirmed study sessions',rows||'<p>No confirmed sessions in this view.</p>');
+ body+=section('Manual placement',form('PlaceSession',{...ctx,sessionId:null},pick('taskId','Task association',choices,'',esc)+rangeFields(ui,v.zone,null)+check('locked','Lock placement'),'Place session'));
+ const due=s.deadlines.map(d=>'<li>'+esc(a.assessment(d.assessmentId)?.id===d.assessmentId?(a.assessmentCurrent(d.assessmentId)?.revision?.title??d.assessmentId):d.assessmentId)+' · Official due: '+esc(labelTime(d.official))+' · Personal target: '+esc(d.personalTarget===null?'Not set':labelTime(d.personalTarget))+'</li>');
+ body+=section('Planning inputs and deadlines','<p>Official dates and personal targets remain separate. An unresolved cutoff is not guessed.</p><ul>'+due.join('')+'</ul>'+form('PreviewPlan',{...ctx},pick('reason','Planning reason',[['INITIAL','Initial plan'],['CHANGED_AVAILABILITY','Changed availability'],['CHANGED_ESTIMATE','Changed estimate'],['ACADEMIC_CHANGE','Confirmed academic change']],'INITIAL',esc),'Preview plan'));
+ return body;
+}
+function command(action,c,one,checked,a,form){
+ if(!ops.has(action)||!c?.view)fail();
+ const s=a.planningSnapshot(),v=c.view;if(v.zone!==s.zone)fail();
+ const allowed=(names)=>{const set=new Set(['ticket',...names]);for(const k of form.keys())if(!set.has(k)||form.getAll(k).length!==1)fail();};
+ const intervalFrom=z=>interval({startUtcMs:instant(one('start'),z),endUtcMs:instant(one('end'),z),zone:z});
+ const result=payload=>({payload,where:url(v),preview:action==='PreviewPlan'||action==='RejectPlan'});
+ if(action==='SetAvailability'||action==='SetCommitment'){
+  const commitment=action==='SetCommitment',kind=c.kind,z=c.zone;
+  if(!['ONCE','WEEKLY'].includes(kind))fail();
+  allowed([...(commitment?['label']:[]),'active',...(kind==='ONCE'?['start','end']:['weekdays','startLocal','endLocal','fromDate','untilDate','excludedDates'])]);
+  let r;if(kind==='ONCE')r={kind,interval:intervalFrom(z)};else{
+   const ds=one('weekdays');if(!/^[1-7](,[1-7]){0,6}$/.test(ds))fail();
+   const excluded=one('excludedDates').trim();
+   r={kind,zone:z,weekdays:ds.split(',').map(Number),startLocal:one('startLocal'),endLocal:one('endLocal'),fromDate:one('fromDate'),untilDate:one('untilDate')||null,excludedDates:excluded?excluded.split(',').map(x=>x.trim()):[],dstPolicy:'REQUIRE_RESOLUTION'};
+  }
+  return result({...(commitment?{commitmentId:c.commitmentId,label:one('label')}:{ruleId:c.ruleId}),recurrence:recurrence(r),active:checked('active')});
+ }
+ if(action==='PlaceSession'){
+  allowed(['taskId','start','end','locked']);const k=one('taskId')||null,t=k===null?null:s.tasks.find(x=>x.id===k&&x.eligible);
+  if(k!==null&&!t)fail();
+  return result({sessionId:c.sessionId,moduleId:t?t.moduleId:(k===null&&c.sessionId!==null?c.moduleId??null:null),taskId:k,interval:intervalFrom(s.zone),locked:checked('locked')});
+ }
+ if(action==='LockSession'){allowed([]);return result({sessionId:c.sessionId,locked:c.locked});}
+ if(action==='RecordSessionEvent'){
+  allowed(c.kind==='REOPEN'?[]:['actualMinutes']);const r=c.kind==='REOPEN'?'':one('actualMinutes');if(r!==''&&!/^(?:0|[1-9]\d{0,5})$/.test(r))fail();
+  return result({sessionId:c.sessionId,kind:c.kind,actualMinutes:r===''?null:Number(r)});
+ }
+ if(action==='PreviewPlan'){
+  allowed(c.reason==='MISSED'?[]:['reason']);return result({horizonStartUtcMs:v.startUtcMs,horizonEndUtcMs:v.endUtcMs,zone:s.zone,reason:c.reason??one('reason'),missedSessionId:c.missedSessionId??null});
+ }
+ if(action==='RejectPlan'){allowed([]);return result({proposalId:c.proposalId});}
+ fail();
+}
+function acceptPayload(c,form){
+ if(!c?.view||!id(c.proposalId)||!(/^[a-f0-9]{64}$/.test(c.inputDigest))||!Number.isInteger(c.expectedWorkspaceVersion)||[...form.keys()].some(k=>k!=='ticket')||form.getAll('ticket').length!==1)fail();
+ return {proposalId:c.proposalId,inputDigest:c.inputDigest,expectedWorkspaceVersion:c.expectedWorkspaceVersion};
+}
+function renderReview(r,c,ui,labels,baseline=[]){
+ const {esc,form}=ui,back='<p><a href="'+esc(url(c.view))+'">Return to confirmed calendar</a></p>';
+ let body='<h1>Review proposed plan</h1><p role="status">Solver status: '+esc(r.solverStatus)+'</p><p>Confirmed sessions remain unchanged until you accept.</p>';
+ if(!r.candidate)return body+'<p>Unable to produce an acceptable proposal: '+esc(r.reason??'UNKNOWN')+'</p>'+back;
+ const scope=r.candidate.sessions.filter(x=>overlap(x.interval,c.view)),unscheduled=r.candidate.unscheduled,old=baseline.filter(x=>overlap(x.interval,c.view)),ctx={view:c.view,proposalId:r.proposalId,inputDigest:r.inputDigest,expectedWorkspaceVersion:r.expectedWorkspaceVersion};
+ const name=k=>k===null?'Independent session':labels.get(k)??k;
+ if(scope.length+unscheduled.length+old.length>MAX_DISPLAY)return body+'<p>Proposal exceeds the review display limit. Narrow the calendar range before accepting.</p>'+form('RejectPlan',ctx,'','Reject proposal')+back;
+ body+='<section><h2>Current confirmed sessions in selected range</h2><ol>'+old.sort((a,b)=>a.interval.startUtcMs-b.interval.startUtcMs).map(x=>'<li>'+esc(name(x.taskId))+' · '+esc(localInterval(x.interval,c.view.zone))+' · '+esc(x.state)+(x.locked?' · Locked':'')+'</li>').join('')+'</ol></section>';
+ body+='<section><h2>Proposed sessions in selected range</h2><ol>'+scope.sort((a,b)=>a.interval.startUtcMs-b.interval.startUtcMs).map(x=>'<li>'+esc(name(x.taskId))+' · '+esc(localInterval(x.interval,c.view.zone))+' · '+esc(x.state)+(x.locked?' · Locked':'')+'</li>').join('')+'</ol></section>';
+ body+='<section><h2>Unscheduled work</h2><p>Total shortfall: '+unscheduled.reduce((a,x)=>a+x.remainingMinutes,0)+' minutes</p><ul>'+unscheduled.map(x=>'<li>'+esc(name(x.taskId))+' · '+x.remainingMinutes+' minutes · '+esc(x.reason)+'</li>').join('')+'</ul></section>';
+ return body+form('AcceptPlan',ctx,'','Accept proposal')+form('RejectPlan',ctx,'','Reject proposal')+back;
+}
+module.exports={isCalendar:op=>ops.has(op),renderCalendar,renderReview,command,acceptPayload,view,url,taskLabels};

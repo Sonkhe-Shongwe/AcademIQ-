@@ -2,12 +2,14 @@
 // Portable P1 workspace. Trusted loopback host; no renderer database/path API.
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const {createHash,createHmac,randomBytes,randomUUID,timingSafeEqual}=require('node:crypto');
-const {openAcademicStore,openAssessmentStore,openPersonalTargetStore,openTaskManagementStore,openTaskDependencyStore}=require('../core/sqlite_store.cjs');
+const {openAcademicStore,openAssessmentStore,openPersonalTargetStore,openTaskManagementStore,openTaskDependencyStore,openWorkloadStore}=require('../core/sqlite_store.cjs');
 const {createBoundary,createDispatcher}=require('../core/command_boundary.cjs');
-const {handlers,operations,p2Operations,p2TargetOperations,p2TaskOperations,p2DependencyOperations}=require('../core/academic_records.cjs');
+const {handlers,operations,p2Operations,p2TargetOperations,p2TaskOperations,p2DependencyOperations,p3PlanOperations}=require('../core/academic_records.cjs');
 const {render}=require('./views.cjs');
 const assessmentUI=require('./assessment_ui.cjs');
 const taskUI=require('./task_ui.cjs');
+const calendarUI=require('./calendar_ui.cjs');
+const {createPlanningPreview}=require('../core/planning_proposals.cjs');
 const {createAssessmentPreview}=require('../core/assessment_records.cjs');
 const full=require('../../../docs/implementation/A5_REQUEST_SCHEMAS.json');
 const makeContract=operations=>({limits:full.limits,envelope:{...full.envelope,properties:{...full.envelope.properties,operation:{...full.envelope.properties.operation,enum:operations}}},operations:Object.fromEntries(operations.map(k=>[k,full.operations[k]]))});
@@ -16,11 +18,12 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const link=(kind,id)=>'/?'+kind+'='+encodeURIComponent(id);
 const nullable=s=>s.trim()||null;
 const css='*{box-sizing:border-box}body{margin:0;background:#f7f7f5;color:#14191f;font:16px/1.5 system-ui,sans-serif}header{background:#184b39;color:white;padding:16px 5vw}header a{color:white}main{overflow-wrap:anywhere;max-width:1040px;margin:auto;padding:24px}nav{display:flex;gap:16px;flex-wrap:wrap}section{background:white;border:1px solid #d5dcd4;border-radius:8px;margin:16px 0;padding:20px}h1,h2,h3{line-height:1.25}h1{margin:0}h2{font-size:1.3rem}label{display:block;margin:10px 0}input:not([type=checkbox]),select{display:block;width:100%;max-width:440px;padding:9px;font:inherit;border:1px solid #79877e;border-radius:5px}button{background:#18533c;color:white;border:1px solid #18533c;border-radius:5px;font:inherit;padding:9px 14px;cursor:pointer}a{color:#18533c;text-underline-offset:3px}:focus-visible{outline:3px solid #1f4fd8;outline-offset:4px}header :focus-visible{outline-color:#fff}li{margin:8px 0}.muted{color:#4e5865}.skip{position:absolute;left:8px;top:-60px;background:white;padding:8px}.skip:focus{top:4px}fieldset{border:1px solid #b8c3b9;border-radius:6px;margin:12px 0}form{margin-bottom:16px}small{display:block;color:#4e5865}.status{padding:10px;border-left:4px solid #18533c;background:#ebf7f1}';
-function openWorkspace(file,{assessment=false,personalTargets=false,taskManagement=false,taskDependencies=false}={}){
- if(typeof assessment!=='boolean'||typeof personalTargets!=='boolean'||personalTargets&&!assessment||typeof taskManagement!=='boolean'||taskManagement&&!personalTargets||typeof taskDependencies!=='boolean'||taskDependencies&&!taskManagement)throw Error('INVALID_PROFILE');
- const enabledOperations=taskDependencies?p2DependencyOperations:taskManagement?p2TaskOperations:personalTargets?p2TargetOperations:assessment?p2Operations:operations,store=(taskDependencies?openTaskDependencyStore:taskManagement?openTaskManagementStore:personalTargets?openPersonalTargetStore:assessment?openAssessmentStore:openAcademicStore)(file),secret=randomBytes(32);let origin;
+function openWorkspace(file,{assessment=false,personalTargets=false,taskManagement=false,taskDependencies=false,calendar=false}={}){
+ if(typeof assessment!=='boolean'||typeof personalTargets!=='boolean'||personalTargets&&!assessment||typeof taskManagement!=='boolean'||taskManagement&&!personalTargets||typeof taskDependencies!=='boolean'||taskDependencies&&!taskManagement||typeof calendar!=='boolean'||calendar&&!taskDependencies)throw Error('INVALID_PROFILE');
+ const enabledOperations=calendar?p3PlanOperations:taskDependencies?p2DependencyOperations:taskManagement?p2TaskOperations:personalTargets?p2TargetOperations:assessment?p2Operations:operations,store=(calendar?openWorkloadStore:taskDependencies?openTaskDependencyStore:taskManagement?openTaskManagementStore:personalTargets?openPersonalTargetStore:assessment?openAssessmentStore:openAcademicStore)(file),secret=randomBytes(32);let origin;
  try{store.transaction(w,()=>null);}catch(e){if(e.message!=='UNKNOWN_WORKSPACE'){store.close();throw e;}store.initialize(w,'Academic workspace','UTC');}
- const boundary=createBoundary(makeContract(enabledOperations)),registry=handlers(assessment,personalTargets,taskManagement,taskDependencies),dispatch=createDispatcher({boundary,store,digest,handlers:registry});
+ const boundary=createBoundary(makeContract(enabledOperations)),registry=handlers(assessment,personalTargets,taskManagement,taskDependencies,calendar,calendar),dispatch=createDispatcher({boundary,store,digest,handlers:registry});
+ const planPreview=calendar?createPlanningPreview({boundary,store}):null;
  const preview=assessment?createAssessmentPreview({boundary,store}):null;
  const sign=s=>createHmac('sha256',secret).update(s).digest('hex');
  const ticket=(action,context,version)=>{const s=Buffer.from(JSON.stringify({action,context,version,commandId:'ui-'+randomUUID()})).toString('base64url');return s+'.'+sign(s);};
@@ -30,15 +33,22 @@ function openWorkspace(file,{assessment=false,personalTargets=false,taskManageme
  const formFor=v=>(action,ctx,fields,button)=>'<form method="post" action="/command"><input type="hidden" name="ticket" value="'+esc(ticket(action,ctx,v))+'">'+fields+'<button type="submit">'+esc(button)+'</button></form>';
  function page(url){return store.transaction(w,tx=>{
   const a=tx.academic,v=tx.getVersion(w),q=url.searchParams;
-  return html(render(a,q,{esc,link,input,options,form:formFor(v),assessment,taskManagement,taskDependencies}));
+  return html(render(a,q,{esc,link,input,options,form:formFor(v),assessment,taskManagement,taskDependencies,calendar}));
  });}
  function html(body){return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AcademIQ | Academic workspace</title><style>'+css+'</style><a class="skip" href="#main">Skip to content</a><header><strong>AcademIQ</strong> · Academic workspace</header><main id="main" tabindex="-1">'+body+'</main></html>';}
- function command(form){const t=verify(form.get('ticket')??''),c=t.context,action=t.action,one=(k,optional=false)=>{const a=form.getAll(k);if(optional&&a.length===0)return '';if(a.length!==1)throw Error('INVALID_FORM');return a[0];};let payload,where='/',previewRequest=false,taskReview=null,createdTask=false;const expected=store.transaction(w,tx=>{
+ function command(form){const t=verify(form.get('ticket')??''),c=t.context,action=t.action,one=(k,optional=false)=>{const a=form.getAll(k);if(optional&&a.length===0)return '';if(a.length!==1)throw Error('INVALID_FORM');return a[0];};let payload,where='/',previewRequest=false,planRequest=false,taskReview=null,createdTask=false;
+ if(action==='AcceptPlan'){if(!calendar)throw Error('INVALID_FORM');const p=calendarUI.acceptPayload(c,form);if(p.expectedWorkspaceVersion!==t.version)throw Error('INVALID_FORM');dispatch.execute(JSON.stringify({contractVersion:1,workspaceId:w,commandId:t.commandId,operation:action,expectedVersions:{[w]:t.version},payload:p}),{workspaceId:w,enabledOperations});return calendarUI.url(c.view);}
+ const expected=store.transaction(w,tx=>{
   if(tx.getVersion(w)!==t.version)throw Error('STALE_VERSION');const a=tx.academic;
   const checked=k=>{const v=form.getAll(k);if(v.length>1||v.length===1&&v[0]!=='yes')throw Error('INVALID_FORM');return v.length===1;};
   const numeric=k=>{const v=one(k);if(!/^[0-9]+$/.test(v))throw Error('INVALID_FORM');return Number(v);};
   const metadata=()=>({label:one('label'),code:nullable(one('code')),creditsMilli:one('creditsMilli')===''?null:numeric('creditsMilli'),startDate:nullable(one('startDate')),endDate:nullable(one('endDate')),scopeKnown:checked('scopeKnown')});
   const membership=()=>({homePeriodId:one('homePeriodId'),additionalPeriodIds:form.getAll('additionalPeriodIds')});
+  if(calendarUI.isCalendar(action)){
+   if(!calendar)throw Error('INVALID_FORM');const parsed=calendarUI.command(action,c,one,checked,a,form);payload=parsed.payload;where=parsed.where;planRequest=parsed.preview;
+   if(planRequest)return {[w]:tx.getVersion(w)};
+   return Object.fromEntries(registry[action].affected(tx,{workspaceId:w,operation:action,payload}).map(k=>[k,tx.getVersion(k)]));
+  }
   if(taskManagement&&taskUI.isTask(action,taskDependencies)){
    const parsed=taskUI.command(action,c,one,checked,a);where=parsed.where;createdTask=!!parsed.created;
    if(parsed.review){taskReview=parsed;return {[w]:tx.getVersion(w)};}
@@ -63,6 +73,7 @@ function openWorkspace(file,{assessment=false,personalTargets=false,taskManageme
   else throw Error('INVALID_FORM');
   const cmd={workspaceId:w,operation:action,payload};return Object.fromEntries(registry[action].affected(tx,cmd).map(k=>[k,tx.getVersion(k)]));
  });if(taskReview)return {review:html(taskUI.renderReview(taskReview.review,taskReview.op,taskReview.context,{esc,form:formFor(expected[w])}))};const raw=JSON.stringify({contractVersion:1,workspaceId:w,commandId:t.commandId,operation:action,expectedVersions:expected,payload}),context={workspaceId:w,enabledOperations};
+ if(planRequest){const result=planPreview.execute(raw,context);if(action==='RejectPlan')return where;return {review:store.transaction(w,tx=>{if(tx.getVersion(w)!==expected[w])throw Error('STALE_VERSION');const s=tx.academic.planningSnapshot();return html(calendarUI.renderReview(result,c,{esc,form:formFor(expected[w])},calendarUI.taskLabels(tx.academic,s),s.sessions));})};}
  if(previewRequest){const result=preview.execute(raw,context);return {review:html(assessmentUI.renderReview(result,c,{esc,link,form:formFor(expected[w])}))};}
  const result=dispatch.execute(raw,context);if(createdTask)where=taskUI.url(c.moduleId,result.recordIds[0]);if(action==='CreateProgramme')where=link('programme',result.recordIds[0]);if(action==='RegisterAssessment')where+='&assessment='+encodeURIComponent(result.recordIds[0]);return where;}
  const send=(res,code,body)=>{res.writeHead(code,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'});res.end(body);};
@@ -70,5 +81,5 @@ function openWorkspace(file,{assessment=false,personalTargets=false,taskManageme
  const server=http.createServer(async(req,res)=>{try{if(!origin||req.headers.host!==new URL(origin).host){send(res,403,'Forbidden');return;}const url=new URL(req.url,origin);if(url.origin!==origin)throw Error('INVALID_FORM');if(req.method==='GET'&&url.pathname==='/'){send(res,200,page(url));return;}if(req.method!=='POST'||url.pathname!=='/command'||req.headers.origin!==origin||req.headers['content-type']!=='application/x-www-form-urlencoded'){send(res,403,'Forbidden');return;}let size=0,chunks=[];for await(const b of req){size+=b.length;if(size>16384){send(res,413,'Request too large');return;}chunks.push(b);}const where=command(new URLSearchParams(Buffer.concat(chunks).toString('utf8')));if(typeof where==='object'){send(res,200,where.review);return;}res.writeHead(303,{Location:where,'Cache-Control':'no-store'});res.end();}catch(e){error(res,e);}});
  return {listen(){return new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',()=>{origin='http://127.0.0.1:'+server.address().port;resolve(origin);});});},close(){return new Promise((resolve,reject)=>server.close(e=>{try{store.close();}catch(err){reject(err);return;}e?reject(e):resolve();}));}};
 }
-if(require.main===module){const dir=process.argv[2];if(!dir||!fs.statSync(dir).isDirectory())throw Error('Explicit private synthetic workspace directory required');if(process.argv.length>4||process.argv[3]!==undefined&&!['--assessment','--personal-targets','--tasks','--dependencies'].includes(process.argv[3]))throw Error('INVALID_PROFILE');const app=openWorkspace(path.join(dir,'workspace.sqlite'),{assessment:['--assessment','--personal-targets','--tasks','--dependencies'].includes(process.argv[3]),personalTargets:['--personal-targets','--tasks','--dependencies'].includes(process.argv[3]),taskManagement:['--tasks','--dependencies'].includes(process.argv[3]),taskDependencies:process.argv[3]==='--dependencies'});app.listen().then(url=>console.log(url));process.on('SIGTERM',()=>app.close().then(()=>process.exit(0)));}
+if(require.main===module){const dir=process.argv[2];if(!dir||!fs.statSync(dir).isDirectory())throw Error('Explicit private synthetic workspace directory required');if(process.argv.length>4||process.argv[3]!==undefined&&!['--assessment','--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]))throw Error('INVALID_PROFILE');const app=openWorkspace(path.join(dir,'workspace.sqlite'),{assessment:['--assessment','--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]),personalTargets:['--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]),taskManagement:['--tasks','--dependencies','--calendar'].includes(process.argv[3]),taskDependencies:['--dependencies','--calendar'].includes(process.argv[3]),calendar:process.argv[3]==='--calendar'});app.listen().then(url=>console.log(url));process.on('SIGTERM',()=>app.close().then(()=>process.exit(0)));}
 module.exports={openWorkspace};
