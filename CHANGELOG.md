@@ -659,3 +659,7 @@ Explicit v15 task/dependency lifecycle hook 11/11 actual isolated task/SQLite; p
 ## 2026-12-12 | EV-0275 P4 assessment reminder integration candidate
 
 Assessment/review/personal target lifecycle 12/12 actual isolated SQLite; v15 composition source-only. Legacy shapes and migration prefix retained; no new command admission, native dispatch or earned milestone credit. Module archive, preview caller, dispatcher and full-store verification pending.
+
+## 2026-12-12 | EV-0276 P4 module reminder archive candidate
+
+Combined module archive impact/suppression, 8/8 bounded SQLite fixture after initialization correction; module dependency pin mismatch retained, composition source-only. No migration change, new command admission, native dispatch or earned milestone credit. Dispatcher/preview callers/full-store pending.

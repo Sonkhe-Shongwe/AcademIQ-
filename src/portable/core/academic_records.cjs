@@ -8,6 +8,7 @@ const {revisionMigration,revisionPort}=require('./revision_records.cjs');
 const {lifecyclePort}=require('./academic_lifecycle.cjs');
 const {workMigration,workOperations,workPort}=require('./work_lifecycle.cjs');
 const {reminderLifecyclePort}=require('./reminder_lifecycle.cjs');
+const {moduleReminderArchivePort}=require('./module_reminder_archive.cjs');
 const {reminderCommandPort}=require('./reminder_command.cjs');
 const {taskManagementOperations}=require('./task_management.cjs');
 const {taskDependencyOperations}=require('./task_dependency.cjs');
@@ -38,7 +39,7 @@ function academicPort(db,w,guard,record,assessmentEnabled=false,personalTargets=
  const active=(r)=>{if(!r||r.archived)fail('CONFLICT');return r;};
  const impact=(type,k)=>{guard();if(!['programme','period'].includes(type))fail('INVALID_INPUT');const r=active(type==='programme'?programme(k):period(k));const base=db.prepare('SELECT version FROM workspace WHERE id=?').get(w).version;const h=createHash('sha256').update(JSON.stringify([type,w,base,r.id,r.version,r.programme_id?active(programme(r.programme_id)).version:null]));let blocked=false;if(type==='programme')for(const c of db.prepare('SELECT id,version,archived FROM academic_period WHERE workspace_id=? AND programme_id=? ORDER BY id').iterate(w,k)){h.update(JSON.stringify(c));blocked||=!c.archived;}const query=type==='programme'?'SELECT id,version,archived FROM module_instance WHERE workspace_id=? AND programme_id=? ORDER BY id':'SELECT m.id,m.version,m.archived,l.is_home FROM module_period l JOIN module_instance m ON m.id=l.module_id AND m.workspace_id=l.workspace_id AND m.programme_id=l.programme_id WHERE l.workspace_id=? AND l.period_id=? ORDER BY m.id';for(const c of db.prepare(query).iterate(w,k)){h.update(JSON.stringify(c));blocked||=!c.archived;}return {digest:h.digest('hex'),blocked};};
  const nextId=()=>{const k='aq-'+randomUUID();if(db.prepare('SELECT id FROM workspace WHERE id=? UNION ALL SELECT id FROM programme WHERE id=? UNION ALL SELECT id FROM academic_period WHERE id=? UNION ALL SELECT id FROM module_instance WHERE id=? UNION ALL SELECT id FROM academic_source WHERE id=? UNION ALL SELECT id FROM task WHERE id=? UNION ALL SELECT id FROM reminder_rule WHERE id=?').get(k,k,k,k,k,k,k))fail('CONFLICT');if(assessmentEnabled&&db.prepare('SELECT id FROM assessment WHERE id=? UNION ALL SELECT id FROM change_set WHERE id=?').get(k,k))fail('CONFLICT');if(planningEnabled&&db.prepare('SELECT id FROM availability_rule WHERE id=? UNION ALL SELECT id FROM commitment WHERE id=?').get(k,k))fail('CONFLICT');if(workloadEnabled&&db.prepare('SELECT id FROM plan_revision WHERE id=? UNION ALL SELECT id FROM study_session WHERE id=?').get(k,k))fail('CONFLICT');return k;};
- const modules=modulePort({db,w,guard,programme,period,active,nextId,dates,label,record,read,workImpact:k=>work.impact(k),workAffected:k=>work.archiveAffected(k),suppressWork:(cmd,k)=>work.archive(cmd,k)});
+ const modules=modulePort({db,w,guard,programme,period,active,nextId,dates,label,record,read,workImpact:k=>moduleArchive?moduleArchive.impact(k):work.impact(k),workAffected:k=>moduleArchive?moduleArchive.affected(k):work.archiveAffected(k),suppressWork:(cmd,k)=>moduleArchive?moduleArchive.archive(cmd,k):work.archive(cmd,k)});
  const sources=sourcePort({db,w,guard,read,nextId,active,programme,period,modules,record});
  const revisions=revisionPort({db,w,guard,record,sources,modules,dates});
  const lifecycle=lifecyclePort({db,w,guard,read,programme,period,modules,record});
@@ -48,6 +49,7 @@ function academicPort(db,w,guard,record,assessmentEnabled=false,personalTargets=
  const assessments=assessmentEnabled?assessmentPort({db,w,guard,modules,lifecycle,nextId,dates,record,read,getVersion,personalTargets,reminderLifecycle}):null;
  // Internal projection only until all lifecycle paths and dispatcher admission are safe.
  const reminderCommands=reminderEnabled?reminderCommandPort({db,w,guard,work,assessments:{current:assessments.current,affected:cmd=>assessments.targetScope(cmd.payload.assessmentId)},lifecycle,nextId,record}):null;
+ const moduleArchive=reminderEnabled?moduleReminderArchivePort({db,w,guard,work,lifecycle:reminderLifecycle,getVersion}):null;
  const planning=planningEnabled?planningInputPort({db,w,guard,nextId,record,lifecycle,assessments}):null;
  const workload=workloadEnabled?planningWorkloadPort({db,w,guard,work,planning,lifecycle}):null;
  const proposals=workload?proposalPort({db,w,guard,nextId,record,readSnapshot:workload.read}):null;

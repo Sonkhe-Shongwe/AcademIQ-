@@ -1,0 +1,74 @@
+"use strict";
+const {test}=require('node:test'),assert=require('node:assert/strict'),{DatabaseSync}=require('node:sqlite');
+const {modulePort,moduleMigration}=require('../../src/portable/core/module_records.cjs');
+const {moduleReminderArchivePort}=require('../../src/portable/core/module_reminder_archive.cjs');
+const {assessmentPort,assessmentMigration,assessmentReviewMigration}=require('../../src/portable/core/assessment_records.cjs');
+const {personalTargetMigration}=require('../../src/portable/core/personal_target.cjs');
+const {taskManagementMigration}=require('../../src/portable/core/task_management.cjs');
+const {taskTransactionPort}=require('../../src/portable/core/task_transactions.cjs');
+const {reminderTargetMigration}=require('../../src/portable/core/reminder_targets.cjs');
+const {reminderOutboxMigration}=require('../../src/portable/core/reminder_outbox.cjs');
+const {reminderCommandPort}=require('../../src/portable/core/reminder_command.cjs');
+const {reminderLifecyclePort}=require('../../src/portable/core/reminder_lifecycle.cjs');
+const now=Date.UTC(2035,0,1,8),due=now+7200000;
+const time={kind:'INSTANT',utcMs:due,sourceDate:'2035-01-01',sourceLocalTime:'10:00',zoneOrOffset:'Z',original:null};
+const later={...time,utcMs:due+3600000,sourceLocalTime:'11:00'};
+const dateOnly={kind:'DATE_ONLY',date:'2035-01-01',original:null};
+const details=officialTime=>({title:'Synthetic',kind:'Assignment',weightBp:null,officialTime,submissionDetails:null,origin:'MANUAL',evidenceId:null});
+const offset={kind:'BEFORE_RESOLVED_EVENT',offsetMinutes:30},follow={kind:'FOLLOW_UP',triggerUtcMs:now+60000,zone:'UTC'};
+function fixture(fn,{legacy=false}={}){return ()=>{
+ const db=new DatabaseSync(':memory:');try{
+ db.exec(`PRAGMA foreign_keys=ON;
+ CREATE TABLE workspace(id TEXT PRIMARY KEY,version INTEGER);INSERT INTO workspace VALUES('w',1),('foreign',1);
+ CREATE TABLE programme(id TEXT PRIMARY KEY,workspace_id TEXT,version INTEGER,archived INTEGER,UNIQUE(id,workspace_id));INSERT INTO programme VALUES('p','w',1,0),('foreign-p','foreign',1,0);
+ CREATE TABLE academic_period(id TEXT PRIMARY KEY,workspace_id TEXT,programme_id TEXT,version INTEGER,archived INTEGER,UNIQUE(id,programme_id,workspace_id));INSERT INTO academic_period VALUES('q','w','p',1,0);
+ CREATE TABLE evidence_link(id TEXT,module_id TEXT,workspace_id TEXT,UNIQUE(id,module_id,workspace_id));
+ CREATE TABLE study_session(id TEXT PRIMARY KEY,workspace_id TEXT,UNIQUE(id,workspace_id));
+ CREATE TABLE event(id TEXT PRIMARY KEY,entity_id TEXT,version INTEGER,payload TEXT);`);
+ db.exec(moduleMigration);
+ db.exec("INSERT INTO module_instance VALUES('m','w','p',NULL,'Module',NULL,NULL,NULL,0,0,1),('foreign-m','foreign','foreign-p',NULL,'Foreign',NULL,NULL,NULL,0,0,1),('other-m','w','p',NULL,'Other',NULL,NULL,NULL,0,0,1);INSERT INTO module_period VALUES('m','q','p','w',1),('other-m','q','p','w',1);");
+ db.exec('BEGIN;'+assessmentMigration+'\n'+assessmentReviewMigration+'\n'+personalTargetMigration+'\nCOMMIT;');
+ db.exec(taskManagementMigration.slice(taskManagementMigration.indexOf('CREATE TABLE task('),taskManagementMigration.indexOf('INSERT INTO task SELECT')));
+ if(!legacy)db.exec('BEGIN;'+reminderTargetMigration+'\n'+reminderOutboxMigration+'\nCOMMIT;');
+ let live=false,seq=0,idSeq=0,failRecord=false;
+ const guard=()=>{if(!live)throw Error('transaction guard');};
+ const read=(table,k)=>{guard();return db.prepare('SELECT * FROM '+table+' WHERE workspace_id=? AND id=?').get('w',k)||null;};
+ const task=k=>read('task',k),rule=k=>read('reminder_rule',k);
+ const latest=k=>db.prepare('SELECT * FROM reminder_intent WHERE workspace_id=? AND rule_id=? ORDER BY generation DESC LIMIT 1').get('w',k);
+ const record=(cmd,k,v,p)=>{if(failRecord)throw Error('event failure');db.prepare('INSERT INTO event VALUES(?,?,?,?)').run(cmd.commandId,k,v,JSON.stringify(p));db.exec("UPDATE workspace SET version=version+1 WHERE id='w'");};
+ const nextId=()=>`id${++idSeq}`,lifecycle={activity:k=>({active:!read('module_instance',k).archived})};
+ const reminderLifecycle=legacy?null:reminderLifecyclePort({db,w:'w',guard,project:t=>commands.project(t),now:()=>now});
+ const getVersion=k=>k==='w'?db.prepare("SELECT version FROM workspace WHERE id='w'").get().version:read('assessment',k)?.version??read('change_set',k)?.version??task(k)?.version??rule(k)?.version??read('module_instance',k)?.version??read('programme',k)?.version??read('academic_period',k)?.version;
+ const work={impact(k){const tasks=db.prepare('SELECT id,state,version FROM task WHERE workspace_id=? AND module_id=? ORDER BY id').all('w',k);const rules=db.prepare('SELECT r.id,r.task_id,r.version,r.enabled FROM reminder_rule r JOIN task t ON t.id=r.task_id AND t.workspace_id=r.workspace_id WHERE t.workspace_id=? AND t.module_id=? ORDER BY r.id').all('w',k).map(r=>({...r,intent:latest(r.id)??null}));return {tasks,rules};}};
+ const archive=legacy?null:moduleReminderArchivePort({db,w:'w',guard,work,lifecycle:reminderLifecycle,getVersion});
+ const modules=modulePort({db,w:'w',guard,programme:k=>read('programme',k),period:k=>read('academic_period',k),active:r=>{if(!r||r.archived)throw new (require('../../src/portable/core/command_boundary.cjs').CommandError)('CONFLICT');return r;},nextId,record,read,workImpact:k=>archive?archive.impact(k):work.impact(k),workAffected:k=>archive?archive.affected(k):[...work.impact(k).tasks.map(t=>t.id),...work.impact(k).rules.map(r=>r.id)],suppressWork:(cmd,k)=>archive?archive.archive(cmd,k):[]});
+ const tasks=taskTransactionPort({db,w:'w',guard,read,modules,lifecycle,nextId,record,task,rulesFor:k=>db.prepare('SELECT * FROM reminder_rule WHERE workspace_id=? AND task_id=? ORDER BY id LIMIT 201').all('w',k),latest,taskDependencies:true,reminderLifecycle});
+ const assessments=assessmentPort({db,w:'w',guard,modules,lifecycle,nextId,record,read,getVersion,personalTargets:true,reminderLifecycle});
+ const commands=reminderCommandPort({db,w:'w',guard,work:{task,affected:tasks.affected,taskEligible(t){try{tasks.assertActive(t);return t.state==='OPEN';}catch(e){if(e.code==='CONFLICT')return false;throw e;}}},assessments:{current:assessments.current,affected:cmd=>assessments.targetScope(cmd.payload.assessmentId)},lifecycle,nextId,record,now:()=>now});
+ function transaction(f){db.exec('BEGIN IMMEDIATE');live=true;try{const result=f();db.exec('COMMIT');return result;}catch(e){db.exec('ROLLBACK');throw e;}finally{live=false;}}
+ function run(op,payload,expected=null,changeVersions=null){return transaction(()=>{const port=op==='ConfigureReminder'?commands:op==='ArchiveModule'?modules:assessments,cmd={workspaceId:'w',operation:op,payload,commandId:`c${++seq}`,expectedVersions:expected?{...expected}:{}};if(!expected)cmd.expectedVersions=Object.fromEntries(port.affected(cmd).map(k=>[k,getVersion(k)]));if(changeVersions)changeVersions(cmd.expectedVersions);const ids=port.affected(cmd);if(JSON.stringify([...ids].sort())!==JSON.stringify(Object.keys(cmd.expectedVersions).sort())||ids.some(k=>getVersion(k)!==cmd.expectedVersions[k])){const {CommandError}=require('../../src/portable/core/command_boundary.cjs');throw new CommandError('STALE_VERSION');}return op.startsWith('Preview')?port.preview(cmd):port.apply(cmd);});}
+ const a=run('RegisterAssessment',{moduleId:'m',details:details(time)});
+ db.prepare("INSERT INTO task VALUES('t','w','m',?,NULL,NULL,'Linked',60,'NORMAL','OPEN',?,1,1)").run(a,JSON.stringify(time));
+ const configure=(target={kind:'ASSESSMENT',assessmentId:a},policy=offset,enabled=true)=>run('ConfigureReminder',{ruleId:null,target,policy,enabled});
+ const linked=()=>configure({kind:'TASK',taskId:'t'});
+ const preview=(op='PreviewOfficialCorrection',value=later,change=null)=>run(op,{assessmentId:a,rationale:'Synthetic review',...(op==='PreviewOfficialCorrection'?{details:details(value)}:{})},null,change);
+ const confirm=(p,op='ConfirmOfficialCorrection',change=null)=>run(op,{previewId:p.previewId,previewDigest:p.previewDigest,confirmed:true},p.expectedVersions,change);
+ const current=()=>transaction(()=>assessments.current(a));
+ const count=t=>db.prepare('SELECT count(*) n FROM '+t).get().n;
+ const lastEvent=()=>JSON.parse(db.prepare('SELECT payload FROM event ORDER BY rowid DESC LIMIT 1').get().payload);
+ const impact=()=>transaction(()=>modules.impact('m'));
+ const archiveModule=(review=impact(),change=null)=>run('ArchiveModule',{moduleId:'m',confirmed:true,reviewedImpactDigest:review.digest},null,change);
+ const moduleRow=()=>db.prepare("SELECT * FROM module_instance WHERE id='m'").get();
+ fn({db,a,run,configure,linked,impact,archiveModule,moduleRow,count,latest,lastEvent,failRecord:()=>failRecord=true});
+ assert.equal(db.prepare('PRAGMA foreign_key_check').all().length,0);
+ }finally{db.close();}
+};}
+const fails=(fn,code)=>assert.throws(fn,e=>e.code===code);
+test('review includes task and assessment reminder, target scope and generations',fixture(f=>{const a=f.configure(),t=f.linked(),p=f.impact();assert.deepEqual(p.work.rules.map(r=>r.id),[a,t]);assert.equal(p.work.reminderScopeVersions[f.a],1);assert.equal(p.work.reminderScopeVersions.t,1);assert.equal(p.work.rules[0].intent.generation,1);}));
+test('archive suppresses both targets once, retains history and task state',fixture(f=>{const a=f.configure(),t=f.linked();f.archiveModule();assert.equal(f.moduleRow().archived,1);for(const k of [a,t]){assert.equal(f.latest(k).desired_state,'CANCELLED');assert.equal(f.latest(k).generation,2);}assert.equal(f.count('reminder_intent'),4);assert.equal(f.count('task'),1);assert.deepEqual(f.lastEvent().disabled,[a,t]);}));
+test('disabled rule remains disabled and custom or other module unaffected',fixture(f=>{const a=f.configure(undefined,offset,false),t=f.linked(),c=f.configure({kind:'CUSTOM',label:'Notes'},follow);const b=f.run('RegisterAssessment',{moduleId:'other-m',details:details(time)}),r=f.configure({kind:'ASSESSMENT',assessmentId:b});f.archiveModule();assert.equal(f.latest(a).generation,1);assert.equal(f.latest(t).generation,2);for(const k of [c,r]){assert.equal(f.latest(k).generation,1);assert.equal(f.latest(k).desired_state,'SCHEDULED');}}));
+test('uncertain prior schedule creates cancel without issuing it',fixture(f=>{const a=f.configure();f.db.exec("UPDATE reminder_operation SET state='UNKNOWN',attempts=1,native_result='UNKNOWN'");f.archiveModule();assert.equal(f.latest(a).desired_state,'CANCELLED');assert.deepEqual(f.db.prepare('SELECT kind,state FROM reminder_operation ORDER BY kind').all().map(r=>[r.kind,r.state]),[['CANCEL','PENDING'],['SCHEDULE','UNKNOWN']]);}));
+test('changed assessment target version invalidates review',fixture(f=>{const a=f.configure(),p=f.impact();f.db.prepare('UPDATE assessment SET version=version+1 WHERE id=?').run(f.a);fails(()=>f.archiveModule(p),'STALE_VERSION');assert.equal(f.moduleRow().archived,0);assert.equal(f.latest(a).generation,1);}));
+test('omitted affected rule version rejects archive',fixture(f=>{const a=f.configure(),p=f.impact();fails(()=>f.archiveModule(p,v=>delete v[a]),'STALE_VERSION');assert.equal(f.moduleRow().archived,0);assert.equal(f.latest(a).generation,1);}));
+test('event failure rolls back module and reminder mutations',fixture(f=>{const a=f.configure(),t=f.linked();f.failRecord();assert.throws(()=>f.archiveModule(),/event failure/);assert.equal(f.moduleRow().archived,0);assert.equal(f.latest(a).generation,1);assert.equal(f.latest(t).generation,1);assert.equal(f.count('reminder_operation'),2);}));
+test('legacy impact retains original shape without v15 tables',fixture(f=>{const p=f.impact();assert.deepEqual(Object.keys(p.work),['tasks','rules']);f.archiveModule(p);assert.equal(f.moduleRow().archived,1);},{legacy:true}));
