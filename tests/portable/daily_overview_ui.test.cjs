@@ -1,0 +1,18 @@
+"use strict";
+const assert=require('node:assert/strict');
+const {renderOverview}=require('../../src/portable/workspace/overview_ui.cjs');
+const groups={OVERDUE:[],TODAY:[],UPCOMING:[],FOLLOW_UP:[]};
+const now=Date.parse('2027-02-02T10:00:00Z');
+const row=(id,title,kind='TASK',moduleId=null,bucket='TODAY')=>({id,title,kind,moduleId,priority:'HIGH',remainingMinutes:30,when:{bucket,label:bucket==='FOLLOW_UP'?'Unknown':'2027-02-02 (date only)'},personalTargetLabel:'2027-02-01 (date only)',submissionStatus:'PENDING'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const ui={esc,link:(k,id)=>'/?'+k+'='+encodeURIComponent(id),taskDependencies:true};
+let calls=0,passed=0;
+const a={dailyOverview:()=>{calls++;return {asOfUtcMs:now,today:'2027-02-02',zone:'Africa/Johannesburg',groups,total:Object.values(groups).flat().length};},module:id=>id==='m'?{label:'Module <safe>'}:null};
+const draw=(q='overview=1',profile=ui)=>renderOverview(a,new URLSearchParams(q),profile);
+const test=(n,f)=>{f();passed++;console.log('PASS '+n);};
+test('empty states and clock use one trusted projection',()=>{const s=draw();assert.equal(calls,1);assert.ok(s.includes('Outstanding records: 0')&&s.includes('Africa/Johannesburg')&&s.includes('2027-02-02T10:00:00.000Z'));assert.equal((s.match(/No outstanding records in this group/g)||[]).length,4);});
+test('task and assessment links and precise separate labels',()=>{groups.TODAY=[row('t','Task <script>'),row('a','Assessment','ASSESSMENT','m')];const s=draw();assert.ok(s.includes('Task &lt;script&gt;')&&!s.includes('<script>')&&s.includes('/?work=1&amp;task=t')&&s.includes('/?module=m&amp;assessment=a')&&s.includes('Module &lt;safe&gt;')&&s.includes('<dt>Official due</dt>')&&s.includes('<dt>Personal target</dt>')&&s.includes('<dt>Submission status</dt><dd>PENDING</dd>'));assert.ok(!s.includes('<form'));});
+test('unknown follow-up has explicit non-overdue explanation',()=>{groups.FOLLOW_UP=[row('u','Unknown','TASK',null,'FOLLOW_UP')];assert.ok(draw().includes('Confirm date or time zone; not classified as overdue.'));});
+test('bounded group pages preserve other selections and stable anchors',()=>{groups.UPCOMING=Array.from({length:21},(_,i)=>row('u'+i,'Future '+i,'TASK',null,'UPCOMING'));const s=draw('overview=1&page_TODAY=1');assert.ok(s.includes('21 outstanding records')&&s.includes('Next Upcoming page')&&!s.includes('>Future 20<')&&s.includes('page_TODAY=1&amp;page_UPCOMING=1&amp;page_FOLLOW_UP=0#overview-upcoming'));const n=draw('overview=1&page_UPCOMING=1');assert.ok(n.includes('>Future 20<')&&!n.includes('>Future 0<')&&n.includes('Previous Upcoming page'));});
+test('malformed duplicate page and legacy profile rejected',()=>{for(const q of ['page_TODAY=-1','page_TODAY=1&page_TODAY=2','page_TODAY=1.5'])assert.throws(()=>draw(q),{message:'INVALID_INPUT'});assert.throws(()=>draw('overview=1',{...ui,taskDependencies:false}),{message:'NOT_FOUND'});});
+console.log('P2_DAILY_OVERVIEW_UI_PASSED '+passed);
