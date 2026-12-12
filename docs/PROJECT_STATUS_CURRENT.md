@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-12: EV-0266 P3 bounded delivery accepted; P4 portable next.
+Updated 2026-12-12: EV-0267 P4-M01 isolated reminder outbox foundation tested.
 
 ## Product development dashboard (primary)
 
@@ -12,7 +12,7 @@ P0/P1/P2/P3 accepted at bounded scope. P4-M01 portable intent/outbox next under 
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P2 | Tasks, assessments and overview | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P3 | Calendar and replanning | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic benchmark EV-0266 |
-| P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Active M01 portable; native delivery held |
+| P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Active M01; isolated outbox candidate 13/13, full store pending; native held |
 | P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P6 | Academic updates and revisions | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P7 | Curriculum coverage | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
@@ -21,6 +21,12 @@ P0/P1/P2/P3 accepted at bounded scope. P4-M01 portable intent/outbox next under 
 | P10 | Packaging and release readiness | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 
 Packages formally closed: 4/11 (36.4%). Original delivery checks earned: 12/33 (36.4%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
+
+## Active P4 milestone evidence
+
+| Milestone | Status | Decisive evidence / remaining work |
+| --- | --- | --- |
+| P4-M01 | In progress; isolated migration candidate | [EV-0267](evidence/2026-12-12-EV-0267-p4-reminder-outbox-foundation.md): actual Node SQLite 13/13, two exact blobs; operation/observation tables, atomic intent queue, rollback/reopen. Full v15 sealed migration and trusted target/receipt integration pending. [Implementation plan](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md). |
 
 ## Completed P3 milestone evidence
 
@@ -94,7 +100,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: P4-M01 durable reminder intent/outbox under ADR-024; FX-13/P4-C01, applicable TG02/TG05. Native delivery held. [P3 closure](evidence/2026-12-12-EV-0266-p3-bounded-closure.md): all m261/b261/w264/w265 consumed, prior P3 handoffs consumed. No owner-local execution pending.
+Next: P4-M01 [full-store reminder integration](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md), isolated outbox 13/13 EV-0267; FX-13/P4-C01 and TG02/TG05 retained. Native delivery held. No owner-local action pending; prior P3 handoffs consumed.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

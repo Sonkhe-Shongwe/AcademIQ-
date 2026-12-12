@@ -664,6 +664,21 @@
       "path": "tools/diagnostics/p3_tg04_windows_resume.py",
       "purpose": "EV-0265 w265 one-use exact upstream checksum/rights recovery; nine unchanged pins; Windows runtime pending; EV-0266 owner-observed actual Windows six pairs complete",
       "status": "verified"
+    },
+    {
+      "path": "src/portable/core/reminder_outbox.cjs",
+      "purpose": "EV-0267 additive v15 candidate outbox/observation DDL and atomic intent trigger, actual isolated SQLite 13/13, not active",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_outbox.test.cjs",
+      "purpose": "EV-0267 actual Node SQLite minimal legacy projection, 13/13, exact tested blob",
+      "status": "tested"
+    },
+    {
+      "path": "docs/implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md",
+      "purpose": "EV-0267 P4 implementation sequencing, original contract/target/recovery gaps and authority",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -672,7 +687,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0266 P3 bounded accepted: EV-0263 630/630 portable, w265 six Windows pairs/120 calls, nine pins, max 48.305 ms, sampled incremental private max 12992512 bytes, reserve held. 5/5 milestones, 3/3 formal; overall 12/33, packages 4/11. Full TG04/AC/F open. P4 portable next.",
+    "evidenceSummary": "EV-0266 P3 bounded accepted, 630/630 portable and w265 six Windows pairs retained. EV-0267 P4-M01 outbox/observation candidate 13/13 actual isolated Node SQLite, two exact blobs; full v15 integration unexecuted. P4 0/5, 0/3, overall 12/33, packages 4/11; TG02/TG05 open.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -819,7 +834,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "492049bf0d40fc7c264f1a25ea93a520981b48c4",
+      "remoteHeadSha": "9cbf5ed7019087bdbb3186fb6aec24b1d8507319",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -828,7 +843,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0266 P3 bounded package accepted, 5/5 milestones and 3/3 formal; w265 six Windows pairs complete, ADR-034 fulfilled; m261/b261 630/630 retained, all consumed no replay. Overall 12/33, closed 4/11. Next P4-M01 durable reminder intents and revisions, FX-13/P4-C01, review adopted intent/outbox schema and generation/receipt/restart rules and applicable TG02/TG05, implement bounded portable under ADR-024. Native delivery FX-14 held pending explicit applicable authority. No owner-local action pending. R0; no installs, native expansion, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0267 P4-M01 actual isolated reminder outbox migration candidate 13/13 Node SQLite, exact two source/test blobs, not active. Next explicit v15 sealed staged upgrade/backup/restore/activation with unchanged prior migration prefix, legacy lineage validation and adopted scoped target union/command integration per docs/implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md; verify actual full-store command replay, rollback/restart, epoch protection and affected regressions. M02 unknown cancel dispatch gating before any adapter; native FX-14 held. P4 0/5, 0/3 formal, 12/33 overall, 4/11 closed. No owner-local action pending; prior P3 consumed no replay. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1057,6 +1072,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0266-p3-bounded-closure.md",
       "role": "EV-0266 P3 bounded closure, actual Windows six paired benchmark pass, ADR-034 fulfilled, P4 portable next"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0267-p4-reminder-outbox-foundation.md",
+      "role": "EV-0267 P4-M01 isolated actual SQLite reminder outbox foundation 13/13"
     }
   ],
   "existingGovernance": {
@@ -1089,6 +1108,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "1b5902121395c9b8e4cb79c9f88900590eb933c53261b6881af254878bfc5fc0"
+    "canonicalSha256": "87d2b529e0926c4a504dd6f57f16562a8e1d4a6658f255bf7d9495387d6ba01f"
   }
 }

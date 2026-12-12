@@ -270,6 +270,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0264 | [P3 TG04 Windows benchmark handoff](2026-12-12-EV-0264-p3-tg04-windows-benchmark-handoff.md) | ADR-034 approved, six target pairs prepared, runtime pending |
 | EV-0265 | [P3 TG04 licence-preflight recovery](2026-12-12-EV-0265-p3-tg04-licence-preflight-recovery.md) | w264 stop 0/6, upstream checksum/rights recovery w265 pending |
 | EV-0266 | [P3 bounded closure](2026-12-12-EV-0266-p3-bounded-closure.md) | w265 Windows 6/6, 120 calls, P3 accepted, 4/11 closed, P4 portable next |
+| EV-0267 | [P4 reminder outbox foundation](2026-12-12-EV-0267-p4-reminder-outbox-foundation.md) | 13/13 actual isolated Node SQLite, two exact blobs, full v15 integration pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
