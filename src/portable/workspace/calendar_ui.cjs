@@ -3,6 +3,7 @@
 // No direct SQL, renderer-supplied proposal body, or new scheduling policy.
 const {fromLocal,labelTime}=require('../core/typed_time.cjs');
 const {interval,recurrence}=require('../core/planning_inputs.cjs');
+const {capacity}=require('./calendar_capacity.cjs');
 const DAY=86400000,MAX_VIEW=31,MAX_DISPLAY=250;
 const ops=new Set(['SetAvailability','SetCommitment','PlaceSession','LockSession','RecordSessionEvent','PreviewPlan','RejectPlan','AcceptPlan']);
 const fail=()=>{throw Error('INVALID_FORM');};
@@ -10,7 +11,7 @@ const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(x);
 function day(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d.startsWith('0000'))fail();const n=Date.parse(d+'T00:00:00Z');if(!Number.isFinite(n)||new Date(n).toISOString().slice(0,10)!==d)fail();return n;}
 function add(d,n){const a=new Date(day(d)+n*DAY).toISOString().slice(0,10);day(a);return a;}
 function local(n,z){const a=new Intl.DateTimeFormat('en-CA',{timeZone:z==='Z'?'UTC':z,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(n),v=Object.fromEntries(a.map(x=>[x.type,x.value]));return v.year.padStart(4,'0')+'-'+v.month+'-'+v.day+'T'+v.hour+':'+v.minute;}
-function instant(s,z){if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(s))fail();const r=fromLocal(s.slice(0,10),s.slice(11),z);if(r.kind!=='INSTANT')fail();return r.utcMs;}
+function instant(s,z){if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(s))fail();const r=fromLocal(s.slice(0,10),s.slice(11),z==='UTC'?'Z':z);if(r.kind!=='INSTANT')fail();return r.utcMs;}
 function view(q,z,now=Date.now()){
  const allowed=new Set(['calendar','view','date','until']);
  for(const k of q.keys())if(!allowed.has(k)||q.getAll(k).length!==1)fail();
@@ -35,12 +36,18 @@ function ruleFields(ui,v,r,kind){
  if(kind==='ONCE')return rangeFields(ui,z,r?.interval);
  return ui.input('weekdays','Weekdays 1=Monday to 7=Sunday, comma separated',r?.weekdays.join(',')??'1,2,3,4,5','text',true)+ui.input('startLocal','Local start (HH:MM)',r?.startLocal??'','text',true)+ui.input('endLocal','Local end (HH:MM or 24:00)',r?.endLocal??'','text',true)+ui.input('fromDate','First date',r?.fromDate??v.date,'date',true)+ui.input('untilDate','Last date (optional)',r?.untilDate??'','date')+ui.input('excludedDates','Excluded dates, comma separated',r?.excludedDates.join(',')??'');
 }
+function renderCapacity(s,v,ui){
+ const {esc}=ui,c=capacity(s,v,ui.buildCapacityContext),minutes=ms=>esc((ms/60000).toFixed(ms%60000===0?0:2))+' min';
+ if(c.status!=='READY')return '<p role="status">Capacity unresolved: '+esc(c.reason)+'. No remaining capacity estimate is shown.</p>';
+ const cells=[['Explicit availability',c.availabilityMs],['Fixed commitments (all)',c.commitmentMs],['Capacity after commitments',c.capacityMs],['Occupied by confirmed sessions',c.occupiedMs],['Occupied within capacity',c.bookedMs],['Remaining calendar space',c.remainingMs]];
+ return '<dl class="calendar-metrics">'+cells.map(([k,n])=>'<div><dt>'+esc(k)+'</dt><dd>'+minutes(n)+'</dd></div>').join('')+'</dl><p>Remaining space is not a feasibility guarantee. Missed sessions do not consume time. Completed sessions do.</p>'+(c.conflicts.length?'<p role="status">'+c.conflicts.length+' planned sessions need capacity review. Confirmed records have not been moved.</p>':'')+'<details><summary>Remaining time intervals ('+c.free.length+')</summary><ul>'+c.free.slice(0,50).map(i=>'<li>'+esc(localInterval(i,v.zone))+'</li>').join('')+'</ul>'+(c.free.length>50?'<p>Showing first 50 intervals. Totals cover the full view.</p>':'')+'</details>';
+}
 function renderCalendar(a,q,ui){
  if(typeof a.planningSnapshot!=='function')throw Error('NOT_FOUND');
  const s=a.planningSnapshot(),v=view(q,s.zone),{esc,input,form}=ui;
  if(s.tasks.length>MAX_DISPLAY||s.availability.length+s.commitments.length>MAX_DISPLAY)throw Error('RESOURCE_LIMIT');
  const sessions=s.sessions.filter(x=>overlap(x.interval,v)).sort((a,b)=>a.interval.startUtcMs-b.interval.startUtcMs||a.id.localeCompare(b.id));
- if(sessions.length>MAX_DISPLAY)throw Error('RESOURCE_LIMIT');
+ if(sessions.length>MAX_DISPLAY||s.deadlines.length>MAX_DISPLAY)throw Error('RESOURCE_LIMIT');
  const labels=taskLabels(a,s),ctx={view:v};
  const taskName=k=>k===null?'Independent session':labels.get(k)??k;
  const moduleName=k=>k===null?'Independent session':a.module(k)?.label??k;
@@ -52,6 +59,9 @@ function renderCalendar(a,q,ui){
  // A separate period form avoids an extraneous until field in day/week requests.
  body+='<form method="get" action="/"><input type="hidden" name="calendar" value="1"><input type="hidden" name="view" value="period">'+input('date','Period start',v.date,'date',true)+input('until','Period end (exclusive, up to 31 days)',v.end,'date',true)+'<button type="submit">Show period</button></form>';
  body+='<p>Showing '+esc(v.date)+' to '+esc(v.end)+' (exclusive) · '+sessions.length+' confirmed sessions.</p>';
+ const span=(day(v.end)-day(v.date))/DAY,prev={...v,date:add(v.date,-span),end:v.date},next={...v,date:v.end,end:add(v.end,span)};
+ body+='<nav aria-label="Calendar range"><a href="'+esc(url(prev))+'">Previous range</a><a href="/?calendar=1">Today</a><a href="'+esc(url(next))+'">Next range</a></nav>';
+ body+=section('Calendar capacity',renderCapacity(s,v,ui));
  const rules=(list,op,key,title)=>{
   let h='';
   for(const r of list){
@@ -63,10 +73,12 @@ function renderCalendar(a,q,ui){
  };
  body+=section('Availability',rules(s.availability,'SetAvailability','ruleId','Availability'));
  body+=section('Fixed commitments',rules(s.commitments,'SetCommitment','commitmentId','Commitment'));
- let rows='';
+ let rows='',lastDay=null;
  for(const x of sessions){
+  const shownDay=local(Math.max(x.interval.startUtcMs,v.startUtcMs),v.zone).slice(0,10);
+  if(lastDay!==shownDay){rows+='<h3 class="calendar-day">'+esc(shownDay)+'</h3>';lastDay=shownDay;}
   const risk=s.sessionRisks.find(r=>r.sessionId===x.id);
-  rows+='<article><h3>'+esc(x.taskId===null?moduleName(x.moduleId):taskName(x.taskId))+'</h3><p>'+esc(localInterval(x.interval,v.zone))+' · '+esc(x.state)+' · '+(x.locked?'Locked':'Unlocked')+' · '+(x.planId===null?'Manual':'Generated')+'</p>';
+  rows+='<article class="calendar-session"><h4>'+esc(x.taskId===null?moduleName(x.moduleId):taskName(x.taskId))+'</h4><p>'+esc(localInterval(x.interval,v.zone))+' · '+esc(x.state)+' · '+(x.locked?'Locked':'Unlocked')+' · '+(x.planId===null?'Manual':'Generated')+'</p>';
   if(risk)rows+='<p role="status">Review required: '+esc(risk.reasons.join(', '))+'</p>';
   if(x.state==='PLANNED'){
    rows+=form('LockSession',{...ctx,sessionId:x.id,locked:!x.locked},'',x.locked?'Unlock session':'Lock session');
@@ -79,8 +91,8 @@ function renderCalendar(a,q,ui){
  }
  body+=section('Confirmed study sessions',rows||'<p>No confirmed sessions in this view.</p>');
  body+=section('Manual placement',form('PlaceSession',{...ctx,sessionId:null},pick('taskId','Task association',choices,'',esc)+rangeFields(ui,v.zone,null)+check('locked','Lock placement'),'Place session'));
- const due=s.deadlines.map(d=>'<li>'+esc(a.assessment(d.assessmentId)?.id===d.assessmentId?(a.assessmentCurrent(d.assessmentId)?.revision?.title??d.assessmentId):d.assessmentId)+' · Official due: '+esc(labelTime(d.official))+' · Personal target: '+esc(d.personalTarget===null?'Not set':labelTime(d.personalTarget))+'</li>');
- body+=section('Planning inputs and deadlines','<p>Official dates and personal targets remain separate. An unresolved cutoff is not guessed.</p><ul>'+due.join('')+'</ul>'+form('PreviewPlan',{...ctx},pick('reason','Planning reason',[['INITIAL','Initial plan'],['CHANGED_AVAILABILITY','Changed availability'],['CHANGED_ESTIMATE','Changed estimate'],['ACADEMIC_CHANGE','Confirmed academic change']],'INITIAL',esc),'Preview plan'));
+ const due=s.deadlines.map(d=>'<li><a href="/?module='+encodeURIComponent(d.moduleId)+'&amp;assessment='+encodeURIComponent(d.assessmentId)+'">'+esc(a.assessmentCurrent(d.assessmentId)?.revision?.title??d.assessmentId)+'</a> · Official due: '+esc(labelTime(d.official))+' · Personal target: '+esc(d.personalTarget===null?'Not set':labelTime(d.personalTarget))+' <span class="muted">Review personal target on assessment page.</span></li>');
+ body+=section('Planning inputs and deadlines','<p>Official dates and personal targets remain separate. An unresolved cutoff is not guessed. For a date-only official deadline, a strictly earlier explicit personal date and time in the workspace zone can supply a conservative cutoff. Same-day policy remains unresolved.</p><ul>'+due.join('')+'</ul>'+form('PreviewPlan',{...ctx},pick('reason','Planning reason',[['INITIAL','Initial plan'],['CHANGED_AVAILABILITY','Changed availability'],['CHANGED_ESTIMATE','Changed estimate'],['ACADEMIC_CHANGE','Confirmed academic change']],'INITIAL',esc),'Preview plan'));
  return body;
 }
 function command(action,c,one,checked,a,form){
@@ -132,4 +144,4 @@ function renderReview(r,c,ui,labels,baseline=[]){
  body+='<section><h2>Unscheduled work</h2><p>Total shortfall: '+unscheduled.reduce((a,x)=>a+x.remainingMinutes,0)+' minutes</p><ul>'+unscheduled.map(x=>'<li>'+esc(name(x.taskId))+' · '+x.remainingMinutes+' minutes · '+esc(x.reason)+'</li>').join('')+'</ul></section>';
  return body+form('AcceptPlan',ctx,'','Accept proposal')+form('RejectPlan',ctx,'','Reject proposal')+back;
 }
-module.exports={isCalendar:op=>ops.has(op),renderCalendar,renderReview,command,acceptPayload,view,url,taskLabels};
+module.exports={isCalendar:op=>ops.has(op),renderCalendar,renderReview,command,acceptPayload,view,url,taskLabels,renderCapacity};
