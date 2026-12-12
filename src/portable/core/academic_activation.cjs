@@ -11,6 +11,7 @@ const {validateAcademicGeneration,validateAssessmentGeneration,validatePersonalT
 const {createDispatcher}=require('./command_boundary.cjs');
 const {handlers}=require('./academic_records.cjs');
 const {invalidateProposedPlans}=require('./planning_consistency.cjs');
+const {createPlanningPreview}=require('./planning_proposals.cjs');
 const hash=b=>createHash('sha256').update(b).digest('hex'),json=o=>Buffer.from(JSON.stringify(o));
 const id=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(s);
 const digest=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
@@ -135,7 +136,8 @@ function openControllerInternal({root:base,generations:gens,workspaceId:w,bounda
   current(){available();return publicSelection(selected);},
   // Read callback is trusted synchronous core code, never a renderer API.
   read(epoch,f){return run(epoch,()=>store.transaction(w,f));},
-  execute(epoch,raw){return run(epoch,()=>createDispatcher({boundary,store,digest:hash,handlers:handlers(!!assessment,[10,11,12,13,14].includes(assessment),[11,12,13,14].includes(assessment),[12,13,14].includes(assessment),[13,14].includes(assessment))}).execute(raw,ctx));},
+  planningPreview(epoch,raw){if(assessment!==14)fail('PERMISSION_DENIED');return run(epoch,()=>createPlanningPreview({boundary,store}).execute(raw,ctx));},
+  execute(epoch,raw){return run(epoch,()=>createDispatcher({boundary,store,digest:hash,handlers:handlers(!!assessment,[10,11,12,13,14].includes(assessment),[11,12,13,14].includes(assessment),[12,13,14].includes(assessment),[13,14].includes(assessment),assessment===14)}).execute(raw,ctx));},
   activate({operationId:op,expected,target,replacementConfirmed}){
    available();if(replacementConfirmed!==true||!id(op)||!id(target?.generation)||!digest(target?.manifestSha256))fail('RESTORE_CONFIRMATION');
    const rows=history(j,w,assessment),prior=rows.find(r=>r.operationId===op);

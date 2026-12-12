@@ -531,6 +531,21 @@
       "path": "tests/portable/planning_history_protection.test.cjs",
       "purpose": "EV-0245 seven targeted isolated protection checks; Node/SQLite runtime pending",
       "status": "tested"
+    },
+    {
+      "path": "src/portable/core/planning_proposals.cjs",
+      "purpose": "EV-0246 trusted v14 persistent proposal lifecycle; 10 isolated checks, actual SQLite pending",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/planning_proposals.test.cjs",
+      "purpose": "EV-0246 10 isolated lifecycle checks with transactional test double",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/planning_proposals_store.test.cjs",
+      "purpose": "EV-0246 four authored actual v14 runtime checks, syntax only; not executed",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -539,7 +554,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0243 96/96 owner-observed, M03/FX-11 bounded verified. EV-0244 11/11 actual isolated Node session delta. EV-0245 108/108 connector-isolated checks (8 new, 100 rerun), scoped history projection and protected context/allocator/validator/comparison; Node/SQLite and FX-12 pending. P3 3/5, 2/3; 11/33 overall, 3/11 closed; TG04 open.",
+    "evidenceSummary": "EV-0243 96/96 owner-observed, M03/FX-11 bounded verified. EV-0244 11/11 isolated Node delta; EV-0245 108/108 connector-isolated protection and affected checks. EV-0246 10/10 connector-isolated proposal checks, four authored actual SQLite tests unexecuted; real runtime/FX-12 pending. P3 3/5, 2/3; 11/33 overall, 3/11 closed; TG04 open.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 22 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11 accepted at bounded scope.",
@@ -685,7 +700,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "333af0692a5ccc115301533c1d3fc90844393944",
+      "remoteHeadSha": "3ba74d2468f6ca63809dae78372943d1656fa69c",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -694,7 +709,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0245 P3-M04 active: trusted history/manual protection integrated in portable scheduling source; 108/108 connector-isolated checks, Node/SQLite pending. Next persistent PreviewPlan/RejectPlan/AcceptPlan lifecycle: workspace version/digest and fresh independently validated candidate, atomic scoped write/receipt, session event integration; reviewed cutoff/preference boundary, v14 recovery and FX-12 runtime. M05/full TG04 open. P3 3/5 verified, 2/3 formal, 11/33 overall, 3/11 closed. No owner-local action pending. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0246 P3-M04 active: trusted v14 preview/reject/accept source and atomic receipt routing implemented; 10/10 connector-isolated, real SQLite pending. Next RecordSessionEvent lifecycle (complete/missed/reopen, actual effort semantics, versions, atomic receipt, no academic status mutation), then review cutoff/preference boundary and batch actual Node/SQLite, v14 recovery and FX-12 affected verification. M05/full TG04 open. P3 3/5 verified, 2/3 formal, 11/33 overall, 3/11 closed. No owner-local action pending. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -839,6 +854,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0245-p3-m04-history-protection.md",
       "role": "EV-0245 integrated portable manual/event history protection; 108/108 isolated, real runtime pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0246-p3-m04-proposal-lifecycle.md",
+      "role": "EV-0246 persistent proposal source, 10/10 isolated; four real SQLite cases authored, runtime pending"
     }
   ],
   "existingGovernance": {
@@ -871,6 +890,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "d3e799b31fa9fbb0a8947686289ede69da46c43c2ab0ebbf77b7db26502e8e16"
+    "canonicalSha256": "b057827124ffa0eecfdaa2df54b91735019757ff899bbb7c8c87bb0add7ba804"
   }
 }
