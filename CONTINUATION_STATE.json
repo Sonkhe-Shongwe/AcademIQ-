@@ -631,7 +631,7 @@
     },
     {
       "path": "docs/implementation/P3_M05_VERIFICATION_HANDOFF.md",
-      "purpose": "EV-0264 portable complete, w264 target handoff pending",
+      "purpose": "EV-0265 portable complete; w265 target recovery pending",
       "status": "implemented"
     },
     {
@@ -646,17 +646,22 @@
     },
     {
       "path": "docs/implementation/P3_TG04_TARGET_BENCHMARK_PLAN.md",
-      "purpose": "EV-0264 ADR-034 approved one-use Windows TG04 target benchmark, pending runtime",
+      "purpose": "EV-0265 ADR-034 w264 preflight stop, w265 upstream-checksum-bound Windows benchmark pending",
       "status": "implemented"
     },
     {
       "path": "tools/diagnostics/p3_tg04_windows.py",
-      "purpose": "EV-0264 Windows target benchmark runner w264, nine pins, actual runtime pending",
+      "purpose": "EV-0264 w264 original runner preserved; consumed preflight stop before workloads",
       "status": "implemented"
     },
     {
       "path": "tests/portable/planning_benchmark_windows_worker.cjs",
       "purpose": "EV-0264 Windows synthetic benchmark transport reusing exact fixture and evaluation; JS syntax checked",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p3_tg04_windows_resume.py",
+      "purpose": "EV-0265 w265 one-use exact upstream checksum/rights recovery; nine unchanged pins; Windows runtime pending",
       "status": "implemented"
     }
   ],
@@ -666,7 +671,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0263 630/630 owner-observed portable 41 suites/105 pins retained; ADR-034 EV-0264 w264 six Windows pairs scheduled, nine pins, no actual new result. P3 5/5 bounded, 3/3 formal, overall 12/33, packages 3/11; applicable TG04 target pending.",
+    "evidenceSummary": "EV-0263 630/630 owner-observed portable retained. EV-0265 w264 STOP NODE_LICENCE_MISSING before workload, 0/6. Exact upstream licences and Windows checksums reviewed; w265 pending nine unchanged pins and six pairs. P3 5/5, 3/3 formal, overall 12/33, packages 3/11; applicable TG04 target open.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -813,7 +818,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "284d8174a5b88506e3d3b2fa1e1bd490e0b6cf08",
+      "remoteHeadSha": "00eb52b22b89547eeab648837720d55c7aaadcb2",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -822,7 +827,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0264 ADR-034 approved one-use w264 Windows target benchmark handoff pending. Execute existing suitable runtime only per docs/implementation/P3_TG04_TARGET_BENCHMARK_PLAN.md, nine pins, six paired workloads (120 calls), actual Windows sampler preflight, 500 MB reserve; preserve stops, no installation or blind replay. m261/b261 630/630 retained, no portable replay. Reconcile result and original P3 closure obligations before P4; P3 5/5, 3/3 formal, 12/33 overall, 3/11 closed. R0; no native application expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0265 w264 consumed STOP NODE_LICENCE_MISSING, zero workloads. Execute one-use w265 recovery per docs/implementation/P3_TG04_TARGET_BENCHMARK_PLAN.md: reconcile prior STOP/staged pins, exact upstream Windows executable checksum and versioned licence binding before runtime, unchanged nine pins/six pairs/120 calls, sampled reserve. Stop on mismatch, no blind replay or installation. m261/b261 630/630 retained. Reconcile result and original P3 closure obligations before P4; 5/5, 3/3 formal, 12/33 overall, 3/11 closed. ADR-034 R0; no native application expansion, CI, live data, private transfer, paid services, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1043,6 +1048,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0264-p3-tg04-windows-benchmark-handoff.md",
       "role": "EV-0264 ADR-034 narrow owner-approved Windows target benchmark handoff"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0265-p3-tg04-licence-preflight-recovery.md",
+      "role": "EV-0265 w264 licence preflight stop and exact upstream licence/checksum causal recovery"
     }
   ],
   "existingGovernance": {
@@ -1075,6 +1084,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "06f2d3dd6afb951c10590a887915eeb434126f9d1dbff49b05c0192d693b61c4"
+    "canonicalSha256": "42dc85f65704ab071dcf0f3992817d16763efaaecb48a343ad311887f735da24"
   }
 }

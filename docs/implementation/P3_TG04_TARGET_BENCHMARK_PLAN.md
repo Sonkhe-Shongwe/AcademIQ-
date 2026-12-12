@@ -1,6 +1,6 @@
 # P3 | TG04 remaining reference-target benchmark
 
-Status: owner explicitly approved 2026-12-12, ADR-034 / EV-0264; one-use w264 execution prepared, not yet run. EV-0263: C06.1 and integrated preference route passed 630/630 owner-observed in existing WSL/Chromium. Original FX-10/11/12 portable checks and M01–M05 verified. TG04 target benchmark is still missing. Existing ADR-031/032 grants consumed; do not expand native application or replay earlier tests.
+Status: owner explicitly approved 2026-12-12, ADR-034 / EV-0264; w264 stopped NODE_LICENCE_MISSING before workloads; w265 causal recovery prepared EV-0265. EV-0263: C06.1 and integrated preference route passed 630/630 owner-observed in existing WSL/Chromium. Original FX-10/11/12 portable checks and M01–M05 verified. TG04 target benchmark is still missing. Existing ADR-031/032 grants consumed; do not expand native application or replay earlier tests.
 
 ## Approved minimal remaining action
 
@@ -27,3 +27,21 @@ python -I -S -B $runner $rev
 ```
 
 Expected COMPLETE 6/6; clipboard `Get-Content -Raw .academiq-local\diagnostics\w264\result.json | Set-Clipboard`. If bootstrap fails before receipt, share terminal stop code; do not rerun. If runtime missing, report prerequisite; no new install authority. R0.
+
+## EV-0265 causal recovery (current handoff)
+
+w264 consumed: NODE_LICENCE_MISSING, zero pairs. No workloads or memory sampler executed. Prior receipt and files retained. New w265 runner matches installed Windows x64 executable SHA-256 to exact upstream v24.22.0 or v22.16.0 release metadata and corresponding versioned licence evidence before execution. No adjacent licence-file requirement, no download; fail closed if binary not matched. PGP not independently verified; internal-use evidence only. All nine benchmark pins and resource safeguards unchanged. Old w264 instructions above historical; do not replay. [Evidence](../evidence/2026-12-12-EV-0265-p3-tg04-licence-preflight-recovery.md).
+
+```powershell
+$rev = 'REVISION'
+git fetch origin main
+if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
+$dir = Join-Path (Get-Location) '.academiq-local\diagnostics'
+$runner = Join-Path $dir 'p3_tg04_windows_resume.py'
+if (Test-Path $runner) { throw 'RUNNER_EXISTS' }
+python -c "import subprocess,sys; from pathlib import Path; b=subprocess.check_output(['git','show',sys.argv[1]+':tools/diagnostics/p3_tg04_windows_resume.py']); p=Path(sys.argv[2]); f=p.open('xb'); f.write(b); f.close()" $rev $runner
+if ($LASTEXITCODE -ne 0) { throw 'STAGING_FAILED' }
+python -I -S -B $runner $rev
+```
+
+Expected COMPLETE 6/6; clipboard `Get-Content -Raw .academiq-local\diagnostics\w265\result.json | Set-Clipboard`. If bootstrap stops before receipt, share terminal code. No repeat of w264, portable tests or new installation. R0.

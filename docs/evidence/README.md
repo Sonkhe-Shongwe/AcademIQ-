@@ -268,6 +268,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0262 | [P3 preference core/HTTP pass](2026-12-12-EV-0262-p3-preference-core-http-pass.md) | m261 535/535 owner-observed, 105 pins, b261 pending |
 | EV-0263 | [P3 integrated preference pass](2026-12-12-EV-0263-p3-preference-integrated-pass.md) | 630/630 owner-observed, C06.1 verified, TG04 target benchmark pending |
 | EV-0264 | [P3 TG04 Windows benchmark handoff](2026-12-12-EV-0264-p3-tg04-windows-benchmark-handoff.md) | ADR-034 approved, six target pairs prepared, runtime pending |
+| EV-0265 | [P3 TG04 licence-preflight recovery](2026-12-12-EV-0265-p3-tg04-licence-preflight-recovery.md) | w264 stop 0/6, upstream checksum/rights recovery w265 pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

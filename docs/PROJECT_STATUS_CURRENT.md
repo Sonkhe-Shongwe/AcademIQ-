@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-12: EV-0264 ADR-034 approved TG04 target benchmark prepared.
+Updated 2026-12-12: EV-0265 TG04 licence-preflight stop; bounded recovery prepared.
 
 ## Product development dashboard (primary)
 
@@ -11,7 +11,7 @@ P0/P1/P2 accepted at bounded scope. P3-M01–M05 bounded portable verified; pack
 | P0 | Desktop foundation and database | 9/9 (100%) | 9/9 (100%) | 3/3 | Accepted; bounded elevated synthetic delivery |
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P2 | Tasks, assessments and overview | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
-| P3 | Calendar and replanning | 5/5 (100%) | 5/5 (100%) | 3/3 | M01–M05 and FX-10/11/12 bounded portable verified; ADR-033 C06.1 verified; ADR-034 applicable TG04 target benchmark prepared; runtime pending |
+| P3 | Calendar and replanning | 5/5 (100%) | 5/5 (100%) | 3/3 | M01–M05 and FX-10/11/12 bounded portable verified; ADR-033 C06.1 verified; ADR-034 w264 preflight stop; w265 target recovery pending |
 | P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P6 | Academic updates and revisions | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
@@ -30,7 +30,7 @@ Packages formally closed: 3/11 (27.3%). Original delivery checks earned: 12/33 (
 | P3-M02 | Verified, bounded portable; original FX-10/P3-C01 passed | EV-0239: 30/30 independent validator; 133 planning and 349 affected regression checks, 482/482 across 30 suites, 69 pins. m237 124 retained + m238 358 new. |
 | P3-M03 | Verified, bounded portable; original FX-11/P3-C02 passed | [EV-0243](evidence/2026-12-12-EV-0243-p3-m03-bounded-closure.md): 96/96 actual checks, 13 pins, six paired benchmark workloads; 90 allocated/30 shortfall/UNKNOWN verified. Comparison max 29.456 ms, sampled incremental private max 10952704 bytes (lower bound). Full TG04 remains open. |
 | P3-M04 | Verified, bounded portable; original FX-12/P3-C03 passed | [EV-0252](evidence/2026-12-12-EV-0252-p3-m04-bounded-closure.md): 580/580 owner-observed, 543 new +37 retained, 38 suites/82 pins; actual v14 proposal-store 12/12, rollback, replay, sealed restore and official/protected facts. Six pairs, max comparison 35.575 ms, sampled incremental private max 9994240 bytes (lower bound). EV-0244–0251 history retained. |
-| P3-M05 | Verified, bounded portable; package open | [EV-0260](evidence/2026-12-12-EV-0260-p3-m05-integrated-browser-pass.md): 555/555 owner-observed, 462 retained +93 browser, 39 suites/105 pins; calendar actual HTTP 12/12, SQLite 5/5, browser 13/13; preview/cancel/apply/missed replan/shortfall/restart. [EV-0261](evidence/2026-12-12-EV-0261-p3-approved-preference-implementation.md): ADR-033 approval, 31/31 isolated, [EV-0262](evidence/2026-12-12-EV-0262-p3-preference-core-http-pass.md): m261 535/535 core/HTTP passed; [EV-0263](evidence/2026-12-12-EV-0263-p3-preference-integrated-pass.md): b261 95/95, combined 630/630, 41 suites/105 pins. ADR-033 C06.1 verified; [EV-0264](evidence/2026-12-12-EV-0264-p3-tg04-windows-benchmark-handoff.md): ADR-034 w264 six target pairs pending. |
+| P3-M05 | Verified, bounded portable; package open | [EV-0260](evidence/2026-12-12-EV-0260-p3-m05-integrated-browser-pass.md): 555/555 owner-observed, 462 retained +93 browser, 39 suites/105 pins; calendar actual HTTP 12/12, SQLite 5/5, browser 13/13; preview/cancel/apply/missed replan/shortfall/restart. [EV-0261](evidence/2026-12-12-EV-0261-p3-approved-preference-implementation.md): ADR-033 approval, 31/31 isolated, [EV-0262](evidence/2026-12-12-EV-0262-p3-preference-core-http-pass.md): m261 535/535 core/HTTP passed; [EV-0263](evidence/2026-12-12-EV-0263-p3-preference-integrated-pass.md): b261 95/95, combined 630/630, 41 suites/105 pins. ADR-033 C06.1 verified; [EV-0264](evidence/2026-12-12-EV-0264-p3-tg04-windows-benchmark-handoff.md): ADR-034 w264 prepared; [EV-0265](evidence/2026-12-12-EV-0265-p3-tg04-licence-preflight-recovery.md): licence preflight stopped 0/6, w265 exact upstream checksum recovery pending. |
 
 [EV-0227–0238 chronology](evidence/README.md) retains source, isolated checks, failed fixture and correction. Bounded integrated UI and synthetic benchmark evidence retained; no full TG04, general performance or product-family acceptance credit. Preference admission verified at approved scope; same-day cutoff remains unresolved by design and target obligations remain outstanding.
 
@@ -94,7 +94,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: P3 package closure; [ADR-033 preference contract](implementation/P3_PREFERENCE_CONTRACT_PROPOSAL.md) approved and implemented. [preference runtime handoff](implementation/P3_M05_VERIFICATION_HANDOFF.md) consumed (m261/b261); [ADR-034 w264 target benchmark handoff](implementation/P3_TG04_TARGET_BENCHMARK_PLAN.md) approved, owner execution pending; prior m256/b256/b259 consumed; m251 and [m251 runtime handoff](implementation/P3_M04_VERIFICATION_HANDOFF.md) consumed; [M03 runtime handoff](implementation/P3_M03_VERIFICATION_HANDOFF.md) consumed. [M01/M02 runtime handoff](implementation/P3_M01_M02_VERIFICATION_HANDOFF.md) consumed; P2 closed, native grants consumed.
+Next: P3 package closure; [ADR-033 preference contract](implementation/P3_PREFERENCE_CONTRACT_PROPOSAL.md) approved and implemented. [preference runtime handoff](implementation/P3_M05_VERIFICATION_HANDOFF.md) consumed (m261/b261); [ADR-034 w265 target recovery](implementation/P3_TG04_TARGET_BENCHMARK_PLAN.md) pending; w264 consumed; prior m256/b256/b259 consumed; m251 and [m251 runtime handoff](implementation/P3_M04_VERIFICATION_HANDOFF.md) consumed; [M03 runtime handoff](implementation/P3_M03_VERIFICATION_HANDOFF.md) consumed. [M01/M02 runtime handoff](implementation/P3_M01_M02_VERIFICATION_HANDOFF.md) consumed; P2 closed, native grants consumed.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).
