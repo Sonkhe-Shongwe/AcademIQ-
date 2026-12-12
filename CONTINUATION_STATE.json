@@ -79,7 +79,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. P4-M01 active; EV-0267 13/13 actual isolated outbox, EV-0269 v15 storage candidate 14 isolated lineage checks, EV-0270 target union 9/9 actual isolated SQLite; EV-0271 typed trigger resolver 20/20 isolated Node; EV-0272 internal command candidate 14/14 isolated SQLite; EV-0273 lifecycle candidate 16/16 isolated SQLite; EV-0274 task lifecycle hook 11/11 isolated actual task/SQLite; EV-0275 assessment lifecycle hook 12/12 isolated actual assessment/SQLite; EV-0276 module archive candidate 8/8 bounded fixture; EV-0277 explicit dispatcher candidate 10/10 bounded actual dispatcher/SQLite, module pin resolved; EV-0278 full adopted contract exact, 91/91 affected fixture rerun; 27 authored full-store checks unexecuted, source acquisition blocker; full-store and caller activation pending, 0/5 milestones, 0/3 formal. TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. P4-M01 active; EV-0267 13/13 actual isolated outbox, EV-0269 v15 storage candidate 14 isolated lineage checks, EV-0270 target union 9/9 actual isolated SQLite; EV-0271 typed trigger resolver 20/20 isolated Node; EV-0272 internal command candidate 14/14 isolated SQLite; EV-0273 lifecycle candidate 16/16 isolated SQLite; EV-0274 task lifecycle hook 11/11 isolated actual task/SQLite; EV-0275 assessment lifecycle hook 12/12 isolated actual assessment/SQLite; EV-0276 module archive candidate 8/8 bounded fixture; EV-0277 explicit dispatcher candidate 10/10 bounded actual dispatcher/SQLite, module pin resolved; EV-0278 exact adopted contract; EV-0279 full source tree recovered, legacy guard corrected, actual full-store 27/27, reminder fixtures 113/113 and legacy regressions 93/93. Non-session slice verified; session lifecycle and external operation receipt/epoch pending, controller activation pending, 0/5 milestones, 0/3 formal. TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -272,8 +272,8 @@
     },
     {
       "path": "src/portable/core/sqlite_store.cjs",
-      "purpose": "EV-0274 explicit v15 lifecycle flag pass-through; migration prefix unchanged; actual full-store execution pending",
-      "status": "implemented"
+      "purpose": "EV-0279 explicit v15 composition and sealed upgrade/restart/backup actual full-store tested",
+      "status": "tested"
     },
     {
       "path": "src/portable/core/storage_guards.cjs",
@@ -312,12 +312,12 @@
     },
     {
       "path": "src/portable/core/assessment_records.cjs",
-      "purpose": "EV-0275 optional assessment lifecycle hook, base target scope, 12 actual isolated SQLite checks; full store pending",
+      "purpose": "EV-0279 actual v15 assessment lifecycle integration tested",
       "status": "tested"
     },
     {
       "path": "src/portable/core/assessment_review.cjs",
-      "purpose": "EV-0275 reminder-aware exact review scope and digest; isolated SQLite tested, full store pending",
+      "purpose": "EV-0279 actual v15 exact reviewed impact and confirmation integration tested",
       "status": "tested"
     },
     {
@@ -327,7 +327,7 @@
     },
     {
       "path": "src/portable/core/personal_target.cjs",
-      "purpose": "EV-0275 optional atomic personal target reminder callback; isolated SQLite tested",
+      "purpose": "EV-0279 actual v15 personal target lifecycle integration tested",
       "status": "tested"
     },
     {
@@ -337,7 +337,7 @@
     },
     {
       "path": "src/portable/core/task_transactions.cjs",
-      "purpose": "EV-0274 optional v15 task/dependency lifecycle hook; 11 actual isolated task/SQLite checks; full store pending",
+      "purpose": "EV-0279 early legacy target discriminator guard; actual v15 task/dependency integration and affected regression passed",
       "status": "tested"
     },
     {
@@ -477,8 +477,8 @@
     },
     {
       "path": "tests/portable/reminder_store.test.cjs",
-      "purpose": "EV-0269 eleven full-store v14-v15 storage/recovery/legacy command tests authored; actual runtime pending",
-      "status": "implemented"
+      "purpose": "EV-0279 11/11 actual sealed upgrade/storage/recovery checks, expanded old-registry target denial",
+      "status": "tested"
     },
     {
       "path": "src/portable/core/reminder_targets.cjs",
@@ -527,13 +527,13 @@
     },
     {
       "path": "src/portable/core/work_lifecycle.cjs",
-      "purpose": "EV-0274 optional internal lifecycle pass-through; v15 composition source reviewed, full store pending; earlier bounded legacy evidence retained",
-      "status": "implemented"
+      "purpose": "EV-0279 actual v15 task and legacy work lifecycle integration tested",
+      "status": "tested"
     },
     {
       "path": "src/portable/core/academic_records.cjs",
-      "purpose": "EV-0277 explicit v15 P4 operation/handler composition and internal command port, source-only full-store pending",
-      "status": "implemented"
+      "purpose": "EV-0279 actual v15 non-session command/lifecycle registry and scope integration tested; controller/UI pending",
+      "status": "tested"
     },
     {
       "path": "tests/portable/assessment_reminder_integration.test.cjs",
@@ -542,7 +542,7 @@
     },
     {
       "path": "src/portable/core/module_reminder_archive.cjs",
-      "purpose": "EV-0276 v15 module archive combined impact and suppression; bounded fixture 8/8; dependency pin/full store pending",
+      "purpose": "EV-0279 actual v15 module archive impact and suppression tested",
       "status": "tested"
     },
     {
@@ -557,13 +557,13 @@
     },
     {
       "path": "tests/portable/reminder_dispatcher.test.cjs",
-      "purpose": "EV-0278 bounded dispatcher/SQLite 10/10 rerun with exact full adopted A5 contract; actual store pending",
+      "purpose": "EV-0279 exact full contract 10/10 bounded dispatcher fixture rerun; actual v15 registry exercised separately",
       "status": "tested"
     },
     {
       "path": "tests/portable/reminder_full_store.test.cjs",
-      "purpose": "EV-0278 16 actual full-store integration cases authored and syntax checked, runtime blocked before assertions by missing source dependency closure",
-      "status": "implemented"
+      "purpose": "EV-0279 16/16 actual disk-backed v15 integration/restart/receipt/rollback/legacy checks",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -572,7 +572,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0278 exact whole A5 contract recovered, 91/91 affected fixture rerun at 24 exact pins (10/10 dispatcher whole contract included); 16 new full-store tests authored/syntax pass, 11 retained, none executed. Runtime preflight MODULE_NOT_FOUND; direct Git DNS and raw retrieval unavailable. Full-store/caller/restart pending; 12/33 checks, 4/11 packages, P4 0/5, 0/3; TG/AC/F open.",
+    "evidenceSummary": "EV-0279 owner public ZIP exact parent tree (716 files), initial storage 10/11 legacy guard failure corrected; actual full store 11/11 storage + 16/16 command/lifecycle/restart. 113/113 reminder fixture checks and 93/93 six legacy checks; Linux UID 0. Non-session persistence verified; session/epoch/external operation receipt/native/controller pending. 12/33 checks, 4/11 packages, P4 0/5, 0/3; TG/AC/F open.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -690,8 +690,8 @@
     {
       "id": "AQ-P4-M01-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0278 exact full A5 schema, 91/91 affected fixture rerun; 24 exact pins, synthetic store/academic/event/receipt doubles remain. 27 full-store cases authored/unexecuted; agent source acquisition blocked (Git DNS, raw download, MODULE_NOT_FOUND before assertions). Actual persistent receipts/restart/backup, controller/caller, epoch and native delivery unverified. Session FK RESTRICT vs generated deletion reproduced.",
-      "mitigation": "Recover exact published public source archive (owner may upload GitHub-generated ZIP, no private files); verify pins and run both actual full-store suites in existing POSIX runtime. Preserve failure and no credit until exact evidence; preserve session history/P3 feasibility, epoch fence and M02 cancellation fence before adapter; native held."
+      "summary": "EV-0279 exact full-store 27/27 after early legacy target guard correction; 113/113 affected reminder fixtures and 93/93 legacy checks. Non-session command/receipt persistence and sealed restore staging verified, no external operation receipts, active restore, session lifecycle, native delivery or production controller/UI proof. Session FK RESTRICT vs generated deletion remains.",
+      "mitigation": "Implement portable M02 issuance/result receipt and cancellation uncertainty fence with synthetic adapter; verify lost response/retry/stale result and restart. Resolve session preservation and active restore epoch under adopted constraints, obtain disposition only for material contract change. Keep native held; no new owner-local action."
     }
   ],
   "blockers": [
@@ -731,7 +731,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "07447af1550b4925634faed3bbc926e52ee7100e",
+      "remoteHeadSha": "bfd0b2209fc056202e9b4f88ff13f7be45cf6e9b",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -740,7 +740,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0278 P4-M01 whole A5 contract recovered byte-exact, 91/91 affected fixture rerun at 24 exact pins; 16 new full-store checks authored/syntax pass, 11 retained, 27 unexecuted. Actual preflight MODULE_NOT_FOUND before assertions, direct Git DNS/raw retrieval unavailable. Recover exact tracked public source archive (owner may upload GitHub-generated ZIP of published checkpoint; no private working tree or data). Verify source pins, execute existing reminder_store.test.cjs then reminder_full_store.test.cjs in existing POSIX runtime, preserve first decisive failure and receipt/restart/backup/legacy evidence. If owner-local execution chosen use existing Administrator PowerShell/non-root companion; no setup. No new production controller/UI admission. Session FK RESTRICT vs generated deletion and active restore epoch high-water held pending safe design and applicable disposition. M02 uncertainty fence before adapter, native FX-14 held. P4 0/5, 0/3; 12/33 overall, 4/11 closed. R0 ADR-024; no installs, native expansion, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0279 exact public source tree acquired, legacy non-TASK discriminator guard corrected, actual full-store storage 11/11 + application 16/16; 113/113 affected reminder fixtures and 93/93 legacy checks. Non-session intent/outbox and command receipts survive restart. Keep P4-M01 full milestone open for session lifecycle and external operation receipt persistence. Next implement portable M02 persisted issuance/result receipt and unknown cancellation fence, retry/stale response compensation with synthetic adapter and exact restart tests. Resolve session FK RESTRICT vs generated deletion and active restore epoch high-water under adopted constraints; obtain applicable disposition for material contract change. No production controller/UI/native activation; FX-14 held. P4 0/5, 0/3; 12/33 overall, 4/11 closed. No owner-local action pending; R0 ADR-024; no installs, native expansion, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -845,6 +845,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0278-p4-full-store-verification-readiness.md",
       "role": "EV-0278 exact whole contract and 91/91 affected fixture rerun; new full-store suite authored, source acquisition blocker and recovery"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0279-p4-actual-full-store-verification.md",
+      "role": "EV-0279 exact uploaded public tree; 27/27 actual full-store after legacy guard correction, 113 reminder fixture and 93 legacy checks; non-session slice verified"
     }
   ],
   "existingGovernance": {
@@ -877,6 +881,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "c6c90dd781d70ae74ab04aedd1b5b0a75e360b098e628a9b06874b5fa16566ca"
+    "canonicalSha256": "015127963c205ee70848fddf2cfa05f464c05c4500bc9e5cb51291159b1893c5"
   }
 }

@@ -48,8 +48,10 @@ function taskTransactionPort({db,w,guard,read,modules,lifecycle,nextId,record,ta
   if(op==='SetDependency')return dependencyAffected(p);
   if(op==='ReopenTask'&&!taskDependencies)fail('PERMISSION_DENIED');
   if(op==='CreateTask')return scope(creation(p));
+  // Reject unsupported legacy targets before reading a task ID.
+  if(op==='ConfigureReminder'&&p.target.kind!=='TASK')fail('PERMISSION_DENIED');
   const t=required(op==='ConfigureReminder'?p.target.taskId:p.taskId),ids=[...scope(t),t.id];
-  if(op==='ConfigureReminder'){if(p.target.kind!=='TASK')fail('PERMISSION_DENIED');if(p.ruleId!==null){const r=read('reminder_rule',p.ruleId);if(!r||r.task_id!==t.id)fail('PERMISSION_DENIED');ids.push(r.id);}}
+  if(op==='ConfigureReminder'){if(p.ruleId!==null){const r=read('reminder_rule',p.ruleId);if(!r||r.task_id!==t.id)fail('PERMISSION_DENIED');ids.push(r.id);}}
   else{ids.push(...children(t.id).map(x=>x.id),...rules(t.id).filter(r=>r.enabled).map(r=>r.id));}
   return unique(ids);
  }

@@ -282,6 +282,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0276 | [P4 module reminder archive](2026-12-12-EV-0276-p4-module-reminder-archive.md) | 8/8 bounded SQLite fixture, module dependency pin mismatch; v15 composition source-only |
 | EV-0277 | [P4 reminder dispatcher](2026-12-12-EV-0277-p4-reminder-dispatcher.md) | 10/10 bounded actual dispatcher/SQLite, module pin resolved and 8/8 rerun; full store pending |
 | EV-0278 | [P4 full-store readiness](2026-12-12-EV-0278-p4-full-store-verification-readiness.md) | Whole A5 exact, 91/91 fixture rerun; 27 full-store checks authored/unexecuted, source acquisition blocker |
+| EV-0279 | [P4 actual full-store verification](2026-12-12-EV-0279-p4-actual-full-store-verification.md) | Exact public tree, legacy guard correction; 27/27 actual full-store, 113 reminder fixtures, 93 legacy checks; session/external receipt/epoch pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
