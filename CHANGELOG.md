@@ -647,3 +647,7 @@ Pure non-session trigger resolver, 20/20 actual isolated Node at exact blobs. No
 ## 2026-12-12 | EV-0272 P4 internal reminder command candidate
 
 Non-session target projection and internal configure/cancel/acknowledge candidate, 14/14 isolated SQLite with academic/transaction doubles. No public command admission, migration change, native dispatch or earned milestone credit. Lifecycle, dispatcher and full-store verification pending.
+
+## 2026-12-12 | EV-0273 P4 reminder lifecycle candidate
+
+Non-session task/assessment/module reminder reconciliation port, 16/16 isolated SQLite with academic/transaction doubles. No application hook, public command admission, migration change, native dispatch or earned milestone credit. Explicit v15 hooks, review scope, dispatcher and full-store verification pending.
