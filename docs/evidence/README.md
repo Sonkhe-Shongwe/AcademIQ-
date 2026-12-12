@@ -240,6 +240,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0234 | [P3 bounded scheduling context](2026-12-12-EV-0234-p3-bounded-context.md) | 15 new +21 rerun isolated; bounded expansion, no formal credit |
 | EV-0235 | [P3 independent validator](2026-12-12-EV-0235-p3-independent-validator.md) | 26 new +15 rerun isolated; runtime and formal credit pending |
 | EV-0236 | [P3 validator hardening](2026-12-12-EV-0236-p3-validator-hardening.md) | 7 new +62 rerun isolated; overnight split, runtime pending |
+| EV-0237 | [P3 runtime handoff](2026-12-12-EV-0237-p3-runtime-handoff.md) | 482 core checks scheduled; m237 pending, no new earned credit |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

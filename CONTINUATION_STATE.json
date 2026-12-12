@@ -466,6 +466,16 @@
       "path": "tests/portable/planning_core_digest.test.cjs",
       "purpose": "EV-0236 three real Node SHA-256/UTF-8 tests authored; pending execution",
       "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p3_m02_handoff.py",
+      "purpose": "EV-0237 fixed private WSL core-only verification runner; source inspection, runtime pending",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P3_M01_M02_VERIFICATION_HANDOFF.md",
+      "purpose": "EV-0237 one-use m237 owner-local verification handoff",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -474,7 +484,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0236 69 isolated checks executed (7 new, 62 rerun), 43 retained; 112 distinct. 18 SQLite and 3 Node digest cases authored unexecuted. P3 0/5, 0/3; 9/33 overall, 3/11 closed.",
+    "evidenceSummary": "EV-0236 112 distinct isolated planning cases; EV-0237 command boundary 51 isolated with test digest; 482 scheduled actual Node/SQLite/core cases across 30 suites, m237 pending. P3 0/5, 0/3; 9/33 overall, 3/11 closed.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 24 original delivery checks; P0/P1/P2 3/3 each accepted at bounded scope.",
@@ -618,7 +628,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "8a8dd2f027cad3c138442c84bf88b72224de53d2",
+      "remoteHeadSha": "a350b52a6411f3209d640ebe440e0f4ef0f9fd6c",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -627,7 +637,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0236 validator hardening and end-only 24:00 overnight split source; 112 distinct isolated checks. Next prepare and execute consolidated exact-pin private WSL M01/M02 Node/SQLite/affected regression verification; resolve explicit reviewed cutoff and preferences within existing contract before M03. 18 SQLite and 3 Node digest cases pending, P3 0/5, 0/3, 9/33 overall, 3/11 closed. ADR-024 TG04; no owner-local command issued yet. R0; no native replay/expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0237 m237 owner-local one-use core verification pending (existing Administrator PowerShell + private WSL); 482 scheduled checks across 30 suites, 69 source pins. Execute exact containing checkpoint handoff, reconcile first stop or complete result before M01/M02 closure/M03. Reviewed cutoff/preference integration and TG04 remain open. P3 0/5, 0/3, 9/33 overall, 3/11 closed. ADR-024 R0; no native expansion/replay, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -736,6 +746,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0236-p3-validator-hardening.md",
       "role": "EV-0236 validator resource/DTO hardening and exact overnight split"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0237-p3-runtime-handoff.md",
+      "role": "EV-0237 fixed P3 core runtime handoff, pending owner result"
     }
   ],
   "existingGovernance": {
@@ -768,6 +782,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "28f57bddf8356257b144952a68f517448475651b33f5da6b97fd8142fc452219"
+    "canonicalSha256": "7401021352f19dcad510c49f3bf34f92e6a0624f4b7c950cff1c82d758fce935"
   }
 }
