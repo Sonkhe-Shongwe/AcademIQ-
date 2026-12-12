@@ -731,3 +731,7 @@ Read-only latest-generation fallback, eight isolated SQLite checks with target d
 ## 2026-12-12 | EV-0293 P4 fallback read and presentation
 
 Scoped labels, local time-zone and bounded HTML presentation; 13/13 component tests. V16 transaction/epoch wiring and four actual cases authored, runtime pending public source archive recovery. No HTTP/browser/native or formal credit.
+
+## 2026-12-12 | EV-0294 P4 actual fallback and HTTP
+
+Recovered exact public source, actual v16 lifecycle/epoch tests and 443/443 affected checks; added explicit read-only epoch-bound loopback reminder workspace, 1/1 HTTP journey. Browser policy blocked navigation before assertions, no native or formal credit.

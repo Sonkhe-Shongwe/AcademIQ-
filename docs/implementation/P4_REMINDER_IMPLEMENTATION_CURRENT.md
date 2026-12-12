@@ -1,6 +1,6 @@
 # P4 | Current implementation and residuals
 
-Current: EV-0293 scoped FX-15 read and HTML presentation 13/13 isolated SQLite checks; v16 transaction/epoch source wiring and four actual cases authored, unexecuted. EV-0291 426/426 prior affected checks retained; EV-0290 FX-13 synthetic receipts retained. Actual fallback, HTTP/browser and adapter finality open. Earlier dated evidence below is historical.
+Current: EV-0294 actual FX-15 v16 integration, 443/443 affected checks plus 1/1 read-only HTTP journey. Exact archive recovered; browser policy blocked navigation before assertions. Integrated management, browser/keyboard and adapter finality open. Earlier dated evidence below is historical.
 
 | Area | Existing evidence / decision | Remaining |
 | --- | --- | --- |
@@ -10,10 +10,10 @@ Current: EV-0293 scoped FX-15 read and HTML presentation 13/13 isolated SQLite c
 | Public commands | ConfigureReminder legacy restricted; EV-0277 explicit v15 candidate registry adds adopted CancelReminder/AcknowledgeReminder | EV-0272 internal port 14/14; EV-0277 explicit dispatcher/scope reader 10/10 bounded fixture, EV-0278 exact full contract fixture pass; EV-0279 actual full-store command/receipt integration passed; EV-0288 actual explicit v16 SESSION commands verified; production caller pending; snooze held |
 | Reconciliation | Original FX-13 lost cancel receipt, no blind replacement | EV-0290 actual FX-13 synthetic-receipt scenario, same-root lease/restart; EV-0291 older overlapping restore verified; actual adapter finality pending |
 | Native Windows | TG02 six experiment groups and FX-14 | Exact API/identity/rights selection and separate target authority; closed-app/offline/denied/sleep/resume/quiet hours, actual observed delivery, no power-off guarantee |
-| In-app fallback | EV-0293 scoped read and HTML adapter, 13/13; trusted v16 wiring in source | Recover exact public source; actual lifecycle/epoch and affected regressions, HTTP/browser, no obsolete duplicates and honest native status |
+| In-app fallback | EV-0294 actual v16 lifecycle/epoch and read-only HTTP, 443/443 + 1/1 | Browser/keyboard in permitted runtime, integrated management, actual native finality; no obsolete duplicates and honest native status |
 | Integration | P4-M05 | Real UI, keyboard journeys, restart, affected regression and applicable gate evidence |
 
-Order: recover exact public source ZIP; verify EV-0293 actual v16 transaction/epoch source wiring, four new actual cases and affected regressions. Then bounded workspace HTTP/browser presentation; verify actual upcoming/overdue, all target kinds, observation-only acknowledgement, lifecycle and restore, unsupported/unknown status, no obsolete duplicates. Preserve unsettled-effect refusal and trusted worker/epoch boundary. Then applicable closure evidence. Native FX-14 only with applicable explicit grant. No native activation, installation, CI, private transfer, release or A7. R0.
+Order: complete bounded integrated reminder management and obtain actual browser/keyboard evidence for EV-0294 read-only loopback presentation in existing permitted runtime. Preserve actual lifecycle and epoch proofs; verify remaining applicable integration/closure. Agent browser policy prevents navigation, not a demonstrated application failure. Preserve unsettled-effect refusal and trusted worker/epoch boundary. Then applicable closure evidence. Native FX-14 only with applicable explicit grant. No native activation, installation, CI, private transfer, release or A7. R0.
 
 EV-0269 restore audit: previous active reconcile can intentionally jump generation above old-store high-water. Historical gaps are valid; current v15 trigger remains strict for ordinary inserts. Do not admit active restore or weaken the trigger without an explicit trusted epoch-fence path and recovery tests. Session FK/deletion and generated-plan replacement must be resolved before admitting session reminder rules. No new operation or native grant.
 
@@ -64,3 +64,5 @@ EV-0291: older-snapshot epoch fence verified, 7/7 actual controller and 419/419 
 EV-0292: isolated read-only fallback projection 8/8 actual SQLite with trusted target doubles, exact source/test hashes. No integration, native delivery or formal credit. Direct Git DNS blocked; actual v16 and UI verification pending. [Receipt](../evidence/2026-12-12-EV-0292-p4-fallback-projection.md).
 
 EV-0293: scoped read and HTML adapter 13/13 actual SQLite/HTML component checks with trusted target/epoch doubles; v16 transaction/epoch source wiring plus four actual cases unexecuted. Direct Git DNS and archive retrieval blocked; exact public ZIP required for full runtime. No HTTP/native or formal credit. [Receipt](../evidence/2026-12-12-EV-0293-p4-fallback-read-and-presentation.md).
+
+EV-0294: exact 749-file parent archive recovered, 443/443 affected tests, including four actual FX-15 lifecycle/epoch cases; 1/1 actual read-only HTTP journey. Browser policy stopped navigation before assertions. No native or formal credit; integrated management/browser outstanding. [Receipt](../evidence/2026-12-12-EV-0294-p4-actual-fallback-and-http.md).
