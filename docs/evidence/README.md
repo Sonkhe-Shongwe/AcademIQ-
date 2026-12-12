@@ -305,6 +305,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0299 | [P4 assessment reminder-impact review and browser handoff](2026-12-12-EV-0299-p4-browser-handoff.md) | 36/36 affected checks; actual browser host restart and exact 163-file archive verification; 20 browser cases authored, 0 executed |
 | EV-0300 | [P4 integrated browser pass](2026-12-12-EV-0300-p4-integrated-browser-pass.md) | Owner-observed b299 COMPLETE 20/20, exact revision and terminal marker; no native or additional formal credit |
 | EV-0301 | [P4 native feasibility and synthetic prototype](2026-12-12-EV-0301-p4-native-feasibility.md) | ADR-035 authorised; 8/8 new and 14/14 affected checks; Windows inventory pending, no OS effects |
+| EV-0302 | [P4 native inventory and route review](2026-12-12-EV-0302-p4-native-inventory-and-route-review.md) | Owner-observed INVENTORY_ONLY, API types/tools present; zero historical Start identity matches; no native effects; alternative target probe proposed |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

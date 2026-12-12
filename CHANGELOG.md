@@ -763,3 +763,7 @@ Owner-observed b299 COMPLETE, 20/20, exact EV-0299 revision, exit 0, terminal ma
 ## 2026-12-12 | EV-0301 P4 native feasibility
 
 ADR-035 admits bounded synthetic prototype only. WinRT request/receipt model 8/8 plus 14/14 affected regression. Read-only Windows inventory prepared, not executed. Actual target experiments separately held; no formal credit.
+
+## 2026-12-12 | EV-0302 P4 Windows inventory and route review
+
+Owner-observed read-only inventory at EV-0301 exact revision complete; four WinRT types and tools present, zero matches for prior shell identities, candidate identity unverified. Reversible alternative target probe proposed, not approved. No executable or acceptance change.
