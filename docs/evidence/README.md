@@ -225,6 +225,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0219 | [Keyboard reconciliation stop](2026-12-12-EV-0219-p2-keyboard-reconciliation-stop.md) | Old evidence nonempty; read-only inventory pending, no launch/replay |
 | EV-0220 | [Reconciled keyboard recovery](2026-12-12-EV-0220-p2-keyboard-reconciled.md) | Old failure receipt identified; same-binary corrected attempt pending |
 | EV-0221 | [Actual desktop partial pass](2026-12-12-EV-0221-p2-keyboard-partial-pass.md) | First window machine/readback passed; second observation stop, targeted reconciliation |
+| EV-0222 | [Single reopen-refresh handoff](2026-12-12-EV-0222-p2-reopen-refresh-handoff.md) | OPEN/STATUS/EXIT confirmed; first pass retained, one remaining refresh/readback |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
