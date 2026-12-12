@@ -1,24 +1,15 @@
-# P2 native | EV-0219 read-only reconciliation
+# P2 native | EV-0220 reconciled keyboard continuation
 
-EV-0218 stopped at INTERRUPTED_EVIDENCE_PRESENT. Preserve both prior attempts; no replay, rebuild, deletion or launch until reconciliation. Run only the following in Administrator PowerShell in the primary clone. Return names/lengths and status/stage/failure only, no private raw logs. No mutation or build.
+Prior failure.json is legitimate evidence. Preserve it. New runner checks receipt binding and no old process; no build or input prompts. Administrator PowerShell, primary clone, exact containing revision for REVISION.
 
 ```powershell
-$root = Join-Path (Get-Location) '.academiq-local\p2-native\target-001'
-
-Get-ChildItem "$root\keyboard-evidence-0217" -Force |
-    Select-Object Name, Length
-
-Get-ChildItem "$root\integrated\fixtures\fx09-001" -Force |
-    Select-Object Name, Mode
-
-$f = "$root\keyboard-evidence-0217\failure.json"
-
-if (Test-Path $f) {
-    Get-Content $f -Raw | ConvertFrom-Json |
-        Select-Object status, stage, failure
-}
-
-Get-Process -Name 'academiq-p2-fx09' -ErrorAction SilentlyContinue
+$rev = 'REVISION'
+git fetch origin main
+if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
+$runner = Join-Path (Get-Location) '.academiq-local\diagnostics\p2_target_keyboard_v3.py'
+python -c "import subprocess,sys; from pathlib import Path; b=subprocess.check_output(['git','show',sys.argv[1]+':research/probes/p2_native/finish_keyboard_reconciled.py']); p=Path(sys.argv[2]); f=p.open('xb'); f.write(b); f.close()" $rev $runner
+if ($LASTEXITCODE -ne 0) { throw 'STAGING_FAILED' }
+python -I -S -B $runner --revision $rev
 ```
 
-[EV-0219](../evidence/2026-12-12-EV-0219-p2-keyboard-reconciliation-stop.md). Prior EV-0218 handoff preserved at 1a0f865c7e8caafe4f9b4dbdcc85416d9285909b. Actual keyboard/restart and owner observation outstanding. No formal acceptance credit.
+Two windows automatically in sequence. In each check 1/1/2/2 triage, 1 completed history, Future before Later, unknown official deadline and past personal target with PENDING status, completed task excluded. Tab/Shift+Tab, Enter group navigation and Refresh overview; Alt+F4 after refresh. Report final result plus honest keyboard observations in both windows. On STOP preserve output and files. No acceptance from machine completion alone. [EV-0220](../evidence/2026-12-12-EV-0220-p2-keyboard-reconciled.md).

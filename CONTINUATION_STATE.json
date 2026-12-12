@@ -2106,6 +2106,11 @@
       "path": "research/probes/p2_native/finish_keyboard_noninteractive.py",
       "purpose": "EV-0218 stopped at prior evidence guard; preserve, no replay",
       "status": "implemented"
+    },
+    {
+      "path": "research/probes/p2_native/finish_keyboard_reconciled.py",
+      "purpose": "Reconciled FX-09 keyboard runner; runtime pending",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -2114,7 +2119,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0211 490/490 +14 retained, EV-0217 13/13 native and offline build, 39 pins. EV-0219 EV-0218 stopped on INTERRUPTED_EVIDENCE_PRESENT, prior evidence uninspected, no keyboard credit. P2 5/5 portable, 2/3 formal, 8/33 overall.",
+    "evidenceSummary": "EV-0211 490/490 +14 retained, EV-0217 13/13 native and build, 39 pins. EV-0220 old failure.json STOP window-1 OSError reconciled from owner inventory; corrected keyboard attempt pending. P2 5/5 portable, 2/3 formal, 8/33 overall.",
     "unexecutedChecks": [
       "FX-09/P2-C03 combined portable+target: portable complete EV-0211, ADR-032 target authorized EV-0212; target implementation and evidence pending.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
@@ -2258,7 +2263,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "1a0f865c7e8caafe4f9b4dbdcc85416d9285909b",
+      "remoteHeadSha": "3dee95f139dc3162c3d14b1f840e99a8df4c1c70",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -2267,7 +2272,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0219 EV-0218 stopped before new launch at INTERRUPTED_EVIDENCE_PRESENT. Owner-local read-only inventory of prior evidence and fixture per docs/implementation/P2_NATIVE_VERIFICATION_HANDOFF.md; reconcile exact receipts/process state before shortest safe same-binary keyboard/restart journey. No replay EV-0217/0218, rebuild, deletion or launch before reconciliation. 13/13 native and 490+14 portable retained; P2 5/5 portable, 2/3 formal, 8/33 overall. ADR-032 bounded scope, R0, no installs/new dependencies/settings, live data, CI, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0220 owner diagnostic identifies legitimate EV-0217 failure.json STOP/window-1/OSError, profile only, no desktop process. Run corrected noninteractive same-binary journey via research/probes/p2_native/finish_keyboard_reconciled.py per docs/implementation/P2_NATIVE_VERIFICATION_HANDOFF.md at exact containing revision in Administrator PowerShell. Preserve old receipt, validate exact binding and process state; new fx09-003/evidence-0220; machine COMPLETE and separate owner keyboard confirmation required. No replay/rebuild/deletion. P2 5/5 portable, 2/3 formal, 8/33 overall. ADR-032 bounded R0, no installs/new dependencies/settings, live data, CI, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -3120,6 +3125,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0219-p2-keyboard-reconciliation-stop.md",
       "role": "EV-0219 interrupted evidence guard stop; read-only reconciliation next"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0220-p2-keyboard-reconciled.md",
+      "role": "EV-0220 failure receipt reconciled; corrected same-binary keyboard handoff"
     }
   ],
   "existingGovernance": {
@@ -3152,6 +3161,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "6290f8b21efe17b9ccf91ced9790222f1b187db27ec17e458f208bb23eb6f181"
+    "canonicalSha256": "f7cfeb63d6ba5b9dda1c897db1b8307263c8062925e6189c265de21d5c7648d2"
   }
 }
