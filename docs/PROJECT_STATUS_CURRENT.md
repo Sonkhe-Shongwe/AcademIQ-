@@ -1,17 +1,17 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-12: EV-0226 [documentation re-audit](evidence/2026-12-12-EV-0226-documentation-health-reassessment.md); earned status unchanged from EV-0223.
+Updated 2026-12-12: EV-0227 P3-M01 planning inputs candidate; no new earned acceptance.
 
 ## Product development dashboard (primary)
 
-P0/P1/P2 accepted at bounded scope. P3 not started; see [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
+P0/P1/P2 accepted at bounded scope. P3-M01 started; see [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
 
 | Package | Deliverable | Implemented milestones | Verified milestones | Formal checks | Closure |
 | --- | --- | ---: | ---: | ---: | --- |
 | P0 | Desktop foundation and database | 9/9 (100%) | 9/9 (100%) | 3/3 | Accepted; bounded elevated synthetic delivery |
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P2 | Tasks, assessments and overview | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
-| P3 | Calendar and replanning | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
+| P3 | Calendar and replanning | 0/5 (0%) | 0/5 (0%) | 0/3 | M01 partial input candidate |
 | P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P6 | Academic updates and revisions | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
@@ -21,6 +21,10 @@ P0/P1/P2 accepted at bounded scope. P3 not started; see [fixed milestones](DEVEL
 | P10 | Packaging and release readiness | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 
 Packages formally closed: 3/11 (27.3%). Original delivery checks earned: 9/33 (27.3%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
+
+## Active P3 milestone evidence
+
+P3-M01: [EV-0227](evidence/2026-12-12-EV-0227-p3-planning-inputs.md) pure availability/commitment recurrence and workload projection, 21/21 isolated V8 checks; durable input transactions, recovery, official/personal deadline acquisition and integration outstanding. No formal credit.
 
 ## Completed P2 milestone evidence
 
@@ -52,13 +56,13 @@ Counts apply at their exact pins; never sum overlapping suites. P2-C01/FX-07 EV-
 | A3 | Provisionally accepted logical architecture for design |
 | A4 | Accepted current design; A4.1 historical comparison verified; A4.2 accepted |
 | A5 | Owner-adopted blueprint, accepted 1/1; runtime debt retained |
-| A6 | In progress; bounded P0/P1/P2 accepted; P3 portable next |
+| A6 | In progress; bounded P0/P1/P2 accepted; P3 portable active |
 | A7 | Not started; separate authorization |
 
 | Metric | Current |
 | --- | ---: |
 | Accepted planning milestones | 5/8 (62.5%) |
-| P-series packages started | 3/11 (27.3%) |
+| P-series packages started | 4/11 (36.4%) |
 | Full delivery checks | 9/33 (27.3%) |
 | Product AC-01–AC-12 | 0/12 |
 | Foundation F-01–F-04 | 0/4 |
@@ -82,7 +86,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: P3-M01 availability and scheduling inputs under ADR-024, inspect adopted contracts and applicable TG04 prerequisites; no owner-local action pending. P2 [closure](evidence/2026-12-12-EV-0223-p2-bounded-closure.md); native handoff consumed. No replay or broader native authority.
+Next: P3-M01 additive portable storage/recovery and trusted planning input transactions/read projection; then FX-10 independent validator. No owner-local command pending; P2 closed, native grants consumed.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).
