@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-12: EV-0258 M05 browser stop; core/HTTP evidence retained.
+Updated 2026-12-12: EV-0259 M05 browser selector correction; core/HTTP evidence retained.
 
 ## Product development dashboard (primary)
 
@@ -30,7 +30,7 @@ Packages formally closed: 3/11 (27.3%). Original delivery checks earned: 12/33 (
 | P3-M02 | Verified, bounded portable; original FX-10/P3-C01 passed | EV-0239: 30/30 independent validator; 133 planning and 349 affected regression checks, 482/482 across 30 suites, 69 pins. m237 124 retained + m238 358 new. |
 | P3-M03 | Verified, bounded portable; original FX-11/P3-C02 passed | [EV-0243](evidence/2026-12-12-EV-0243-p3-m03-bounded-closure.md): 96/96 actual checks, 13 pins, six paired benchmark workloads; 90 allocated/30 shortfall/UNKNOWN verified. Comparison max 29.456 ms, sampled incremental private max 10952704 bytes (lower bound). Full TG04 remains open. |
 | P3-M04 | Verified, bounded portable; original FX-12/P3-C03 passed | [EV-0252](evidence/2026-12-12-EV-0252-p3-m04-bounded-closure.md): 580/580 owner-observed, 543 new +37 retained, 38 suites/82 pins; actual v14 proposal-store 12/12, rollback, replay, sealed restore and official/protected facts. Six pairs, max comparison 35.575 ms, sampled incremental private max 9994240 bytes (lower bound). EV-0244–0251 history retained. |
-| P3-M05 | Active; core/HTTP verified, browser pending | [EV-0257](evidence/2026-12-12-EV-0257-p3-m05-core-http-pass.md): 462/462 owner-observed, 32 suites/105 pins, actual manual store 5/5 and calendar HTTP 12/12; [EV-0258](evidence/2026-12-12-EV-0258-p3-m05-browser-stop.md): b256 stopped first suite exit 1, 0/93 browser credited, diagnosis pending. Preference proposal not adopted; applicable TG04 open. |
+| P3-M05 | Active; core/HTTP verified, browser pending | [EV-0257](evidence/2026-12-12-EV-0257-p3-m05-core-http-pass.md): 462/462 owner-observed, 32 suites/105 pins, actual manual store 5/5 and calendar HTTP 12/12; [EV-0258](evidence/2026-12-12-EV-0258-p3-m05-browser-stop.md): b256 stopped first suite exit 1, 0/93 browser credited; [EV-0259](evidence/2026-12-12-EV-0259-p3-m05-browser-selector-correction.md) selector reproduced and corrected, b259 93 browser checks pending. Preference proposal not adopted; applicable TG04 open. |
 
 [EV-0227–0238 chronology](evidence/README.md) retains source, isolated checks, failed fixture and correction. No full TG04, performance, integrated UI or product acceptance credit. Reviewed cutoff/preference and broader integration remain outstanding.
 
@@ -94,7 +94,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: P3-M05 [b256 read-only diagnostic](implementation/P3_M05_VERIFICATION_HANDOFF.md) pending; b256 consumed; m256 and [m251 runtime handoff](implementation/P3_M04_VERIFICATION_HANDOFF.md) consumed; [M03 runtime handoff](implementation/P3_M03_VERIFICATION_HANDOFF.md) consumed. [M01/M02 runtime handoff](implementation/P3_M01_M02_VERIFICATION_HANDOFF.md) consumed; P2 closed, native grants consumed.
+Next: P3-M05 [b259 corrected browser handoff](implementation/P3_M05_VERIFICATION_HANDOFF.md) pending; b256 consumed; m256 and [m251 runtime handoff](implementation/P3_M04_VERIFICATION_HANDOFF.md) consumed; [M03 runtime handoff](implementation/P3_M03_VERIFICATION_HANDOFF.md) consumed. [M01/M02 runtime handoff](implementation/P3_M01_M02_VERIFICATION_HANDOFF.md) consumed; P2 closed, native grants consumed.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

@@ -3,6 +3,7 @@ No installation or native acceptance claim. Run under the existing pinned harnes
 """
 import os
 import pathlib
+import re
 import subprocess
 import tempfile
 from playwright.sync_api import sync_playwright
@@ -88,6 +89,11 @@ def time_range(page,action,start_time,end_time,scope=None):
 def sessions(page):
     return section(page,'Confirmed study sessions').locator('article')
 
+def session_state(page,state):
+    # Match the rendered status field, not action labels in the entire card.
+    return sessions(page).filter(has=page.locator('p').filter(
+        has_text=re.compile(r' · '+re.escape(state)+r' · ')))
+
 def metric(page,label):
     return section(page,'Calendar capacity').locator('div').filter(
         has=page.get_by_text(label,exact=True)).locator('dd').inner_text()
@@ -144,7 +150,7 @@ with tempfile.TemporaryDirectory(prefix='aq-calendar-browser-',dir=os.environ['A
         submit(page,'Mark missed',generated)
         submit(page,'Preview missed-session replan')
         submit(page,'Accept proposal')
-        check('missed replan preserves history and schedules replacement',sessions(page).count()==3 and sessions(page).filter(has_text='MISSED').count()==1 and metric(page,'Remaining calendar space')=='0 min')
+        check('missed replan preserves history and schedules replacement',sessions(page).count()==3 and session_state(page,'MISSED').count()==1 and session_state(page,'PLANNED').count()==2 and metric(page,'Remaining calendar space')=='0 min')
         # Shrink availability to the locked manual session; generated work remains
         # confirmed until an independently validated partial proposal is accepted.
         oneoff=section(page,'Availability').locator('article').filter(has=page.locator('input[name="start"]'))
@@ -154,7 +160,7 @@ with tempfile.TemporaryDirectory(prefix='aq-calendar-browser-',dir=os.environ['A
         submit(page,'Preview plan')
         check('overloaded review exposes exact shortfall',page.get_by_text('Solver status: PARTIAL',exact=True).count()==1 and page.get_by_text('Total shortfall: 30 minutes',exact=True).count()==1)
         submit(page,'Accept proposal')
-        check('partial acceptance preserves locked and missed records',sessions(page).count()==2 and sessions(page).filter(has_text='MISSED').count()==1)
+        check('partial acceptance preserves locked and missed records',sessions(page).count()==2 and session_state(page,'MISSED').count()==1 and session_state(page,'PLANNED').count()==1)
         stop(proc)
         proc,url=start(folder)
         page.goto(url+CAL)

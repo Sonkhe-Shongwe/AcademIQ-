@@ -1,11 +1,19 @@
-# P3-M05 | EV-0258 browser stopped
+# P3-M05 | EV-0259 browser-only corrected handoff
 
-[EV-0258](../evidence/2026-12-12-EV-0258-p3-m05-browser-stop.md): b256 consumed, first browser suite PROCESS_FAILED exit 1 after 8918 ms, zero credited /93. m256 462/462 retained, no replay of either stage. Original tested revision d29d0d8f08a6bdbf4c32bf4dd137366fe3e0030c. Obtain existing synthetic diagnostic traceback before fixing.
+m256 COMPLETE 462/462 retained; b256 consumed, eight diagnostic PASS lines and failed broad missed-state selector, no formal browser credit. [EV-0259](../evidence/2026-12-12-EV-0259-p3-m05-browser-selector-correction.md): isolated actual Chromium reproduces 3 erroneous matches versus 1 corrected. Only browser fixture changed among 105 pins. b259 browser-only reconciles prior m256 and b256 receipts read-only, executes 93 browser checks across seven suites. No replay of either prior attempt, no product change.
 
-Administrator PowerShell in existing primary clone, read-only retrieval to clipboard:
+Administrator PowerShell in existing primary clone, exact containing EV-0259 revision from response:
 
 ```powershell
-wsl.exe -d Ubuntu-24.04 -- python3 -I -S -B -c "from pathlib import Path; p=Path.home()/'.academiq-p1-verification/qa/b256/attempts/calendar_workspace_browser'; print('STDOUT:'); print('\n'.join((p/'stdout.log').read_text(errors='replace').splitlines()[-30:])); print('STDERR:'); a=(p/'stderr.log').read_text(errors='replace').splitlines(); print('\n'.join(a if len(a)<=100 else a[:65]+['[middle omitted]']+a[-35:]))" | Set-Clipboard
+$rev = 'REVISION'
+git fetch origin main
+if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
+$dir = Join-Path (Get-Location) '.academiq-local\diagnostics'
+$runner = Join-Path $dir 'p3_m05_browser_resume.py'
+if (Test-Path $runner) { throw 'RUNNER_EXISTS' }
+python -c "import subprocess,sys; from pathlib import Path; b=subprocess.check_output(['git','show',sys.argv[1]+':tools/diagnostics/p3_m05_browser_resume.py']); p=Path(sys.argv[2]); f=p.open('xb'); f.write(b); f.close()" $rev $runner
+if ($LASTEXITCODE -ne 0) { throw 'STAGING_FAILED' }
+python -I -S -B $runner browser $rev
 ```
 
-Review clipboard for sensitive local details, then share sanitized traceback and PASS lines. No raw private logs published, no rerun or new setup. Original instructions preserved at EV-0256 and EV-0257. R0.
+Expected COMPLETE 93/93; clipboard `Get-Content -Raw .academiq-local\diagnostics\b259\result.json | Set-Clipboard`. Preserve stops, no blind replay. Runner/full fixture runtime pending; no preference schema or authority change. R0.
