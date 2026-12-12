@@ -675,3 +675,7 @@ Exact whole A5 contract recovered, 91/91 affected fixture rerun at 24 exact pins
 ## 2026-12-12 | EV-0279 P4 actual full-store verification
 
 Public archive exact parent tree recovered. Reject unsupported legacy reminder target before task lookup; expanded old-registry denial checks. Final 27/27 actual full-store, 113/113 reminder fixture and 93/93 legacy checks. Non-session slice verified, full milestone/formal closure pending session/external receipt/epoch. No new migration, controller/UI activation or native dispatch.
+
+## 2026-12-12 | EV-0280 P4 reminder reconciliation
+
+Portable fixed-store worker candidate; 11/11 actual isolated SQLite with synthetic adapter, exact outbox migration. Persist issue and receipt, fence unknown cancellation, safe retry, restart. Full-store integration, session and epoch pending; no milestone, formal or native credit.
