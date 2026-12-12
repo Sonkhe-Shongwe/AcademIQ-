@@ -181,8 +181,8 @@
       "route": "portable+target",
       "input": "Known past/today/future deadlines, unknown deadline and completed task; restart and keyboard triage.",
       "expected": "Unknown shown as follow-up not overdue; completed excluded from outstanding; ordering/labels correct; independent assessment status.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-12-EV-0223-p2-bounded-closure.md"
     },
     {
       "id": "FX-10",

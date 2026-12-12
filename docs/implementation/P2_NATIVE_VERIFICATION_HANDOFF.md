@@ -1,15 +1,3 @@
-# P2 native | EV-0222 one reopen only
+# P2 native | EV-0223 closed bounded acceptance
 
-Prior OPEN, STATUS and EXIT markers confirmed; missing extra status refresh. First window retained. No new fixture or build. Administrator PowerShell in primary clone; substitute exact containing revision.
-
-```powershell
-$rev = 'REVISION'
-git fetch origin main
-if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
-$runner = Join-Path (Get-Location) '.academiq-local\diagnostics\p2_target_reopen_only.py'
-python -c "import subprocess,sys; from pathlib import Path; b=subprocess.check_output(['git','show',sys.argv[1]+':research/probes/p2_native/finish_reopen_only.py']); p=Path(sys.argv[2]); f=p.open('xb'); f.write(b); f.close()" $rev $runner
-if ($LASTEXITCODE -ne 0) { throw 'STAGING_FAILED' }
-python -I -S -B $runner --revision $rev
-```
-
-One window only. Press Enter on focused Refresh overview (orange outline), verify groups with keyboard, return to Refresh and press Enter; after verified private store status, Alt+F4. Expected P2_TARGET_KEYBOARD_RESULT COMPLETE, firstWindowRetained true, restartPreserved true, ownerObservationPending true. Confirm actual keyboard observations separately. Preserve STOP. No new installations, rebuild or full replay. [EV-0222](../evidence/2026-12-12-EV-0222-p2-reopen-refresh-handoff.md).
+[EV-0223 adjudication](../evidence/2026-12-12-EV-0223-p2-bounded-closure.md): Original FX-09/P2-C03 accepted on combined portable, native tests, actual Windows restart and persisted logical equality, plus owner manual keyboard confirmation. Repeated runner STOPs remain historical; no COMPLETE receipt or final third readback claimed. No more P2 manual commands, replay, rebuild or recovery runner. ADR-032 purpose fulfilled; preserve existing private artifacts. Prior handoff at 1be22b6e796b2d6182fdf1f11414383887a6fa3b. No broader native, ordinary-user or full TG05 credit. P3 portable under ADR-024 next.

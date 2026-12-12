@@ -108,3 +108,5 @@ Owner assents to complete remaining portable migration custody verification and 
 ## ADR-032 | Bounded P2 Windows target follow-up (adopted 2026-12-12)
 
 Owner explicitly approves bounded P2 synthetic Windows-target development and verification for FX-09 and applicable TG05 under EV-0211 constraints. Portable prerequisite passed. Existing rights-cleared R0 tools/dependencies only, distinct synthetic candidate and private project custody; preserve P0/P1. No installation, new dependencies/settings, production data, CI, paid services, private transfer, native reminder delivery, irreversible commitment, deployment, release, A7 or acceptance change. Stop for newly indispensable restricted prerequisite. [Plan](implementation/P2_TARGET_VERIFICATION_PLAN.md), [EV-0212](evidence/2026-12-12-EV-0212-p2-target-grant.md).
+
+ADR-032 disposition EV-0223: bounded target purpose fulfilled; no replay or extension. Original FX-09 accepted from combined evidence, repeated extra-refresh diagnostic stops retained. [Closure](evidence/2026-12-12-EV-0223-p2-bounded-closure.md). No criteria change or broader authority.

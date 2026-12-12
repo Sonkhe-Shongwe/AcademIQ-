@@ -33,13 +33,13 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P2 FX-09 bounded Windows target, ADR-032)",
+      "title": "Working vertical slices (P3 portable calendar and replanning, ADR-024)",
       "prerequisites": [
-        "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No native expansion beyond ADR-032, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
+        "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
         "ADR-027 exact installer grant and ADR-028/029/030 one-time WSL setup, APT and recovery grants consumed; ADR-031 bounded FX-06 target purpose fulfilled. No replay or extension. Full original clauses retained in docs/ENGINEERING_DECISIONS_CURRENT.md, docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md and EV-0158 parent state; no alteration of approval boundaries.",
         "EV-0156 temporary hold fulfilled EV-0167: owner-observed 37 targeted self-tests and 269 new product checks passed; 92 retained at owner-attested provenance. Resume bounded portable P2 under ADR-024. No replay, no CI activation or broader authority.",
-        "EV-0211 portable prerequisite passed; ADR-032 owner-approved bounded P2 synthetic Windows target solely for FX-09/applicable TG05, existing rights-cleared R0 tools/dependencies; no new installs/settings/production/release/A7. Verify actual selected lock/cache and applicable prerequisites before compilation."
+        "EV-0223 P2 bounded closure accepted; ADR-032 target purpose fulfilled, no replay or extension. P3 portable ADR-024 only, retain applicable TG04 prerequisites and original FX-10/11/12. No installation, new native authority, production, release or A7."
       ],
       "authorizationRequired": false
     },
@@ -76,7 +76,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC-01 through AC-12 adopted; product 0/12 and foundation 0/4. Original 33 delivery checks adopted; P0 3/3 accepted EV-0110; P1 3/3 accepted EV-0129/0150 at bounded portable+target scope; P2-C01/FX-07 passed EV-0186 and P2-C02/FX-08 passed EV-0206 bounded portable, M01–M05 verified bounded portable (5/5), 2/3 P2 formal; 8/33 overall, packages closed 2/11. M05 portable complete EV-0211; FX-09/C03 target authorized ADR-032; evidence outstanding. EX-01/02 exploratory; optional AI initially disabled. TG01-TG08 open. Scorecard owns earned credit."
+    "summary": "AC-01 through AC-12 adopted; product 0/12 and foundation 0/4. Original 33 delivery checks adopted; P0 3/3 accepted EV-0110, P1 3/3 accepted EV-0129/0150, P2 3/3 accepted EV-0186/0206/0223 at bounded portable+target scope. P2 M01-M05 5/5 verified portable. Overall 9/33, packages closed 3/11. P3 portable next. EX-01/02 exploratory; optional AI initially disabled. TG01-TG08 open. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -2114,7 +2114,7 @@
     },
     {
       "path": "research/probes/p2_native/finish_reopen_only.py",
-      "purpose": "One reopen-refresh retaining first window; runtime pending",
+      "purpose": "Consumed EV-0222 extra-refresh runner; STOP retained, no replay",
       "status": "implemented"
     }
   ],
@@ -2124,11 +2124,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0211 490/490 +14 retained, EV-0217 13/13 native and build, EV-0221 first window passed. EV-0222 second OPEN/STATUS/EXIT confirmed, explicit refresh and final readback pending. P2 5/5 portable, 2/3 formal, 8/33 overall.",
+    "evidenceSummary": "EV-0223 original FX-09 accepted: 490/490 portable +14 retained, 13/13 native build tests, actual Windows launch/restart, matched post-second immutable readback, owner manual keyboard confirmation. Extra per-launch refresh STOPs retained, no third post-readback. P2 3/3, overall 9/33, 3/11 packages closed.",
     "unexecutedChecks": [
-      "FX-09/P2-C03 combined portable+target: portable complete EV-0211, ADR-032 target authorized EV-0212; target implementation and evidence pending.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
-      "Remaining 25 original delivery checks; P0 3/3, P1 3/3 and P2-C01/C02 passed at bounded scope.",
+      "Remaining 24 original delivery checks; P0/P1/P2 3/3 each accepted at bounded scope.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
       "Broader accessibility, supported-target runtime and rights verification"
@@ -2160,7 +2159,8 @@
       "P1-C02",
       "P1-C03",
       "P2-C01",
-      "P2-C02"
+      "P2-C02",
+      "P2-C03"
     ],
     "sourceRevision": {
       "headSha": null,
@@ -2223,6 +2223,12 @@
       "severity": "medium",
       "summary": "EV-0199 M03 verified bounded portable, 409/409 owner-observed. Full FX-08/P2-C02 awaits M04; raw local receipts not independently inspected. Association moves, objective P7, broader accessibility/native/ordinary-user and later integration obligations retained.",
       "mitigation": "Preserve pinned evidence; implement M04 under original contracts and verify affected paths. No replay or broadened acceptance."
+    },
+    {
+      "id": "AQ-P2-TARGET-RESIDUALS",
+      "severity": "medium",
+      "summary": "EV-0223 bounded P2 acceptance: actual elevated synthetic Windows restart and owner manual keyboard confirmation; extra per-launch refresh marker absent in repeated runner stops; exact third log and post-third readback unverified, no COMPLETE receipt. Native fixed fixture/read-only date-only and unknown scope only; no general target, ordinary-user, accessibility or production proof.",
+      "mitigation": "Preserve all evidence and non-blocking refresh observation issue; no P2 replay. Address broader applicable TG/AC/F and integration requirements in later authorized work. ADR-032 consumed, no extension."
     }
   ],
   "blockers": [
@@ -2237,12 +2243,6 @@
       "summary": "A7 integrated acceptance and release require separate authority; native commitments remain held",
       "severity": "high",
       "blockingTarget": "A7 and restricted platform work"
-    },
-    {
-      "id": "AQ-P2-FX09-TARGET",
-      "summary": "FX-09 portable complete EV-0211; ADR-032 bounded Windows target authorized EV-0212; actual target implementation/verification outstanding.",
-      "severity": "high",
-      "blockingTarget": "P2-C03 formal acceptance and P2 closure"
     }
   ],
   "interruptedOperation": null,
@@ -2268,7 +2268,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "d01adb0d3b053eb23891e9766588ca1f14740cee",
+      "remoteHeadSha": "1be22b6e796b2d6182fdf1f11414383887a6fa3b",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -2277,7 +2277,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0222 second window OPEN/STATUS/EXIT confirmed, only additional refresh missing; retain first pass. Owner-local run research/probes/p2_native/finish_reopen_only.py per docs/implementation/P2_NATIVE_VERIFICATION_HANDOFF.md at exact containing revision in Administrator PowerShell. One reopen same fx09-003, preserve old evidence, verify exact receipt/build and logical readback; require extra refresh and final readback. Separate truthful owner keyboard confirmation pending. No build/full replay/deletion. P2 5/5 portable, 2/3 formal, 8/33 overall. ADR-032 bounded R0, no installs/new dependencies/settings, live data, CI, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0223 P2 bounded closure accepted: 5/5 portable milestones, 3/3 formal, 9/33 overall, 3/11 packages closed. Original FX-09 satisfied by combined evidence; surplus refresh STOPs retained, no replay. ADR-032 fulfilled. Advance P3-M01 availability and scheduling inputs under ADR-024, inspect adopted scheduling contracts, request schemas, storage and applicable TG04 prerequisites, implement minimal portable inputs and verify affected paths before FX-10 validator. P3 0/5 and 0/3, no credit yet. No owner-local action pending. R0; no new native work, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -3142,6 +3142,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0222-p2-reopen-refresh-handoff.md",
       "role": "EV-0222 confirmed reopen markers and narrow refresh handoff"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0223-p2-bounded-closure.md",
+      "role": "EV-0223 original FX-09 and bounded P2 closure; P3 portable next"
     }
   ],
   "existingGovernance": {
@@ -3174,6 +3178,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "8bacd7b9a790296e714a6a36e025d388383bfb2c4516e62d5f52c075082515ba"
+    "canonicalSha256": "7654e3f655eceeade41ca1b06d59149512b91d2f2341af86efc4764337fd4b88"
   }
 }

@@ -40,3 +40,7 @@ P2 portable work proceeds sequentially under ADR-024. EV-0177 bounded M01 verifi
 ## EV-0212 target disposition
 
 ADR-032 owner-approved bounded P2 synthetic Windows target work solely for FX-09 and applicable TG05 evidence; EV-0211 portable prerequisite complete. [Plan](implementation/P2_TARGET_VERIFICATION_PLAN.md). No replay of ADR-031 or broader native authority. Original criteria, R0 and all other holds retained.
+
+## EV-0223 bounded P2 closure
+
+P2 5/5 portable milestones and 3/3 original formal checks accepted at bounded portable plus elevated synthetic Windows scope. [Adjudication](evidence/2026-12-12-EV-0223-p2-bounded-closure.md) distinguishes original acceptance from surplus refresh diagnostic STOPs. ADR-032 purpose fulfilled; no replay or extension. Original criteria and denominators, applicable gate debt and broader acceptance obligations retained. Next P3 portable under ADR-024 with applicable TG04 prerequisites, no new native or A7 authority.
