@@ -33,14 +33,15 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P2-M05 daily overview and persistence; portable)",
+      "title": "Working vertical slices (P2 FX-09 bounded Windows target; approval pending)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
         "ADR-027 exact installer grant and ADR-028/029/030 one-time WSL setup, APT and recovery grants consumed; ADR-031 bounded FX-06 target purpose fulfilled. No replay or extension. Full original clauses retained in docs/ENGINEERING_DECISIONS_CURRENT.md, docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md and EV-0158 parent state; no alteration of approval boundaries.",
-        "EV-0156 temporary hold fulfilled EV-0167: owner-observed 37 targeted self-tests and 269 new product checks passed; 92 retained at owner-attested provenance. Resume bounded portable P2 under ADR-024. No replay, no CI activation or broader authority."
+        "EV-0156 temporary hold fulfilled EV-0167: owner-observed 37 targeted self-tests and 269 new product checks passed; 92 retained at owner-attested provenance. Resume bounded portable P2 under ADR-024. No replay, no CI activation or broader authority.",
+        "EV-0211 portable prerequisite complete; explicit owner approval of bounded P2 synthetic Windows target development and verification solely for FX-09 and applicable TG05 evidence using existing rights-cleared R0 tools/dependencies. ADR-031 consumed. No new installation, dependency/settings changes, production, paid service, release or A7; no target work before approval."
       ],
-      "authorizationRequired": false
+      "authorizationRequired": true
     },
     "approvalRequiredFor": [
       "A7 or later phase",
@@ -75,7 +76,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC-01 through AC-12 adopted; product 0/12 and foundation 0/4. Original 33 delivery checks adopted; P0 3/3 accepted EV-0110; P1 3/3 accepted EV-0129/0150 at bounded portable+target scope; P2-C01/FX-07 passed EV-0186 and P2-C02/FX-08 passed EV-0206 bounded portable, M01–M04 verified (4/5), 2/3 P2 formal; 8/33 overall, packages closed 2/11. M05 FX-09/C03 portable+target outstanding. EX-01/02 exploratory; optional AI initially disabled. TG01-TG08 open. Scorecard owns earned credit."
+    "summary": "AC-01 through AC-12 adopted; product 0/12 and foundation 0/4. Original 33 delivery checks adopted; P0 3/3 accepted EV-0110; P1 3/3 accepted EV-0129/0150 at bounded portable+target scope; P2-C01/FX-07 passed EV-0186 and P2-C02/FX-08 passed EV-0206 bounded portable, M01–M05 verified bounded portable (5/5), 2/3 P2 formal; 8/33 overall, packages closed 2/11. M05 portable complete EV-0211; FX-09/C03 target approval/evidence outstanding. EX-01/02 exploratory; optional AI initially disabled. TG01-TG08 open. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -1978,7 +1979,7 @@
     },
     {
       "path": "tests/portable/daily_overview.test.cjs",
-      "purpose": "14 isolated triage and read-adapter cases; Node/SQLite integration pending",
+      "purpose": "M05 portable test source; owner-observed pass EV-0211",
       "status": "implemented"
     },
     {
@@ -1988,32 +1989,32 @@
     },
     {
       "path": "tests/portable/daily_overview_ui.test.cjs",
-      "purpose": "Five isolated overview UI tests",
+      "purpose": "M05 portable test source; owner-observed pass EV-0211",
       "status": "implemented"
     },
     {
       "path": "tests/portable/daily_overview_store.test.cjs",
-      "purpose": "Actual SQLite overview test candidate",
+      "purpose": "M05 portable test source; owner-observed pass EV-0211",
       "status": "implemented"
     },
     {
       "path": "tests/portable/daily_overview_workspace_http.test.cjs",
-      "purpose": "Overview HTTP and persistence test candidate",
+      "purpose": "M05 portable test source; owner-observed pass EV-0211",
       "status": "implemented"
     },
     {
       "path": "tests/portable/daily_overview_workspace_browser.py",
-      "purpose": "Overview keyboard and restart test candidate",
+      "purpose": "M05 portable test source; owner-observed pass EV-0211",
       "status": "implemented"
     },
     {
       "path": "tools/diagnostics/p2_m05_handoff.py",
-      "purpose": "Fixed M05 affected portable verification runner; execution pending",
+      "purpose": "Consumed M05 runner; 490/490 owner-observed",
       "status": "implemented"
     },
     {
       "path": "docs/implementation/P2_M05_VERIFICATION_HANDOFF.md",
-      "purpose": "M05 owner-local verification handoff; core/HTTP only admitted",
+      "purpose": "Completed M05 portable handoff; no replay",
       "status": "implemented"
     }
   ],
@@ -2023,9 +2024,9 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0210 m209 410/410 owner-observed (300 core/recovery, 110 HTTP), 27 suites, 67 exact pins at EV-0209; 14 independent prior checks retained, 80 browser pending. P2 4/5, 2/3 formal; 8/33 overall unchanged.",
+    "evidenceSummary": "EV-0211 M05 490/490 newly executed owner-observed across 33 suites at 67 exact EV-0209 pins, 14 retained independent checks = 504 coverage. P2 5/5 implemented/verified bounded portable; 2/3 formal, 8/33 overall. FX-09 target approval/evidence pending.",
     "unexecutedChecks": [
-      "P2-M05 FX-09/P2-C03 daily triage/overview and persistence; portable+target route, target authority/evidence separate. M04 m204/b204 consumed 465/465.",
+      "FX-09/P2-C03 combined portable+target: M05 portable demonstration complete EV-0211, target approval and evidence outstanding; m209/b209 consumed.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 25 original delivery checks; P0 3/3, P1 3/3 and P2-C01/C02 passed at bounded scope.",
       "TG01-TG08 (37 full experiment groups incomplete)",
@@ -2136,6 +2137,12 @@
       "summary": "A7 integrated acceptance and release require separate authority; native commitments remain held",
       "severity": "high",
       "blockingTarget": "A7 and restricted platform work"
+    },
+    {
+      "id": "AQ-P2-FX09-TARGET",
+      "summary": "FX-09 combined portable+target: portable proof complete EV-0211; no live P2 native target authority; ADR-031 consumed. Explicit bounded owner approval and actual Windows target evidence needed.",
+      "severity": "high",
+      "blockingTarget": "P2-C03 formal acceptance and P2 closure"
     }
   ],
   "interruptedOperation": null,
@@ -2161,7 +2168,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "47d9cb669d3484a7ff23a760995c81f19740228a",
+      "remoteHeadSha": "1d8e82a682e63c81f875e0520c565fc97e875de7",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -2170,7 +2177,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0210 m209 COMPLETE 410/410 owner-observed, 27 suites, 67 exact pins reconciled; m209 consumed. Owner action pending: run b209 browser only once using existing staged tools/diagnostics/p2_m05_handoff.py at original revision 47d9cb669d3484a7ff23a760995c81f19740228a per docs/implementation/P2_M05_VERIFICATION_HANDOFF.md in Administrator PowerShell. Expected 80/80, six suites; report public result, preserve stop or partial, no automatic replay. FX-09/P2-C03 portable+target remains open; separate target authority/evidence reconciliation after portable result, ADR-031 consumed. P2 4/5 implemented/verified, 2/3 formal, 8/33 overall. No native expansion, live data, CI, installation, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0211 M05 verified bounded portable: 490/490 newly executed owner-observed at 67 exact EV-0209 pins + 14 retained, 504/504 coverage. m209/b209 consumed. P2 5/5 implemented/verified at portable scope, 2/3 formal, 8/33 overall, 2/11 packages closed. Await explicit owner approval for bounded P2 synthetic Windows-target development and verification solely for FX-09 and applicable TG05 evidence using existing rights-cleared R0 tools/dependencies, private project custody, preserve P0/P1. ADR-031 consumed; no native work before approval. If granted inspect existing adapter/cache/locks and implement minimal target proof; no installation, new dependencies/settings, live data, CI, paid services, private transfer, native reminder delivery, release or A7. No owner-local command pending, no P3 before P2 closure. Original criteria unchanged.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2987,6 +2994,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0210-p2-m05-core-http-pass.md",
       "role": "EV-0210 m209 owner-observed 410/410, 67 exact pins; browser-only next"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0211-p2-m05-portable-pass.md",
+      "role": "EV-0211 M05 bounded portable proof; target approval boundary for FX-09/C03"
     }
   ],
   "existingGovernance": {
@@ -3019,6 +3030,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "ddcbab4042a0996426b9242cab93f336d708cb62fe08ccb3c9cce39e69c86e2c"
+    "canonicalSha256": "0046ac29886e916aff699755b52e37e6e5a7a00a5adea19cc8042f1ac983d353"
   }
 }
