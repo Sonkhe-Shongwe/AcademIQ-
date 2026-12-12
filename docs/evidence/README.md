@@ -217,6 +217,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0211 | [M05 portable verification complete](2026-12-12-EV-0211-p2-m05-portable-pass.md) | 490/490 new executions + 14 retained, 67 pins; P2 5/5 portable, target approval pending |
 | EV-0212 | [P2 target approval](2026-12-12-EV-0212-p2-target-grant.md) | ADR-032 bounded FX-09 target authorized; no target credit |
 | EV-0213 | [Native v12 schema and fixture](2026-12-12-EV-0213-p2-native-schema.md) | 7 prior migration matches, 5 additional SQL pins; five native tests unexecuted |
+| EV-0214 | [Native overview and guarded store](2026-12-12-EV-0214-p2-native-overview-store.md) | 7 new native tests authored, runtime pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

@@ -2041,6 +2041,26 @@
       "path": "src/native/p2_target/fixture.sql",
       "purpose": "ADR-032 bounded FX-09 target source; runtime pending",
       "status": "implemented"
+    },
+    {
+      "path": "src/native/p2_target/overview.sql",
+      "purpose": "ADR-032 bounded FX-09 target source; runtime pending",
+      "status": "implemented"
+    },
+    {
+      "path": "src/native/p2_target/fx09_overview.rs",
+      "purpose": "ADR-032 bounded FX-09 target source; runtime pending",
+      "status": "implemented"
+    },
+    {
+      "path": "src/native/p2_target/fx09_private.rs",
+      "purpose": "ADR-032 bounded FX-09 target source; runtime pending",
+      "status": "implemented"
+    },
+    {
+      "path": "src/native/p2_target/README.md",
+      "purpose": "ADR-032 bounded FX-09 target source; runtime pending",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -2049,7 +2069,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0211 portable 490/490 + 14 retained, 67 pins. ADR-032 target approved EV-0212; EV-0213 distinct v12 schema/fixture source, seven prior migrations match, five additional hash pins, five native tests unexecuted. P2 5/5 portable, 2/3 formal, 8/33 overall.",
+    "evidenceSummary": "EV-0211 portable 490/490 + 14 retained, 67 pins. ADR-032 target approved; EV-0213 schema/fixture, EV-0214 scoped native read projection and guarded store; 12 native tests authored, uncompiled/unexecuted. P2 5/5 portable, 2/3 formal, 8/33 overall.",
     "unexecutedChecks": [
       "FX-09/P2-C03 combined portable+target: portable complete EV-0211, ADR-032 target authorized EV-0212; target implementation and evidence pending.",
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
@@ -2193,7 +2213,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "f52be787d8918d50b53413ab24ade8e92ef7f4d0",
+      "remoteHeadSha": "ce3aa7969d379ba7bef1a113e461378d5a93d272",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -2202,7 +2222,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0213 ADR-032 distinct native v12 schema/fixture source; seven prior native migration strings match portable, five new hash pins, five native tests uncompiled/unexecuted. Next trusted scoped native projection, guarded private Windows store create/open/close and restart custody, minimal keyboard desktop facade, then exact existing lock/cache/rights preflight and offline target verification solely FX-09/applicable TG05. P2 5/5 portable, 2/3 formal, 8/33 overall. Preserve P0/P1; no installs/new dependencies/settings, live data, CI, paid services, private transfer, native reminder delivery, release or A7. No owner-local command pending.",
+  "nextAuthorizedAction": "EV-0214 ADR-032 fixed synthetic UTC FX-09 native overview SQL and guarded Windows store candidate, seven new native tests (12 total) uncompiled/unexecuted. Next minimal keyboard desktop facade with trusted read/restart, exact existing lock/cache/rights preflight, bounded offline target build and verification solely FX-09/applicable TG05. P2 5/5 portable, 2/3 formal, 8/33 overall. Preserve P0/P1; no installs/new dependencies/settings, live data, CI, paid services, private transfer, native reminder delivery, release or A7. No owner-local command pending.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -3031,6 +3051,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0213-p2-native-schema.md",
       "role": "EV-0213 exact native v12 migration and fixture source candidate"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0214-p2-native-overview-store.md",
+      "role": "EV-0214 bounded native projection and private store source candidate"
     }
   ],
   "existingGovernance": {
@@ -3063,6 +3087,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "0b630f762303ace6098434753ba4eb8ee2fba9356ac92812c630af24c53a619d"
+    "canonicalSha256": "bd1b54f409db3de3340ff99613b8155db99e5f69b46e32ad60ec69fc21eab5d9"
   }
 }
