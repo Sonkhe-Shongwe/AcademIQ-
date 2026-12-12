@@ -1,3 +1,3 @@
-# P3 | EV-0263 preference verification complete
+# P3 | EV-0264 portable verification complete; target benchmark pending
 
-[EV-0263](../evidence/2026-12-12-EV-0263-p3-preference-integrated-pass.md): m261 535/535, b261 95/95, combined 630/630 across 41 suites, 105 pins at 502fdf0aba390039ac2001a6b38399d532f9c3a3. Both consumed, no replay. Original executable instructions retained at EV-0261/0262. No current local test action pending. ADR-033 C06.1 verified at bounded portable scope. Remaining TG04 reference-target benchmark requires applicable owner authority; see [proposed target plan](P3_TG04_TARGET_BENCHMARK_PLAN.md). No installation/native application expansion or A7 authority. R0.
+EV-0263 m261/b261 630/630 across 41 suites, 105 pins, consumed no replay. ADR-033 verified at bounded portable scope. ADR-034 owner approves narrow Windows reference-target synthetic benchmark only. [w264 handoff](P3_TG04_TARGET_BENCHMARK_PLAN.md) pending; no installation/native application expansion. Original portable handoff retained in historical revisions. P3 package closure remains pending applicable TG04 target evidence. R0.
