@@ -298,6 +298,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0292 | [P4 fallback projection](2026-12-12-EV-0292-p4-fallback-projection.md) | 8/8 isolated actual SQLite query fixture; full v16 and workspace integration pending; prior 426/426 not rerun |
 | EV-0293 | [P4 fallback read and presentation](2026-12-12-EV-0293-p4-fallback-read-and-presentation.md) | 13/13 isolated actual SQLite/HTML component checks; v16 wiring and four actual cases unexecuted, source archive blocked |
 | EV-0294 | [P4 actual fallback and HTTP](2026-12-12-EV-0294-p4-actual-fallback-and-http.md) | 443/443 affected tests; 1/1 actual read-only HTTP; browser blocked before assertions; exact archive recovered |
+| EV-0295 | [Product consolidation review](2026-12-12-EV-0295-product-consolidation-review.md) | Nine actual HTTP screens and offline walkthrough; separate runtime surfaces; next coherent P4 workspace, no credit |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

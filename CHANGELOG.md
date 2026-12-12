@@ -735,3 +735,7 @@ Scoped labels, local time-zone and bounded HTML presentation; 13/13 component te
 ## 2026-12-12 | EV-0294 P4 actual fallback and HTTP
 
 Recovered exact public source, actual v16 lifecycle/epoch tests and 443/443 affected checks; added explicit read-only epoch-bound loopback reminder workspace, 1/1 HTTP journey. Browser policy blocked navigation before assertions, no native or formal credit.
+
+## 2026-12-12 | EV-0295 product consolidation review
+
+Actual surface inventory and nine synthetic HTTP captures delivered as offline walkthrough. Prioritize one coherent v16 portable user journey under current P4 authority; no source or earned progress change.

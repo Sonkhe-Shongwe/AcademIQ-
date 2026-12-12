@@ -852,7 +852,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "f806639ab69b4d3c83eaf4bec65a7e15d558e767",
+      "remoteHeadSha": "06cab409ef93d76a3495178d0e89f94411d1aa88",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -861,7 +861,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0294 exact public archive recovered; 443/443 affected checks, 1/1 actual v16 loopback HTTP journey. Browser navigation policy blocked before 8 assertions. Next complete bounded authorised integrated reminder workspace/management presentation and obtain browser/keyboard evidence in existing permitted environment (owner-local existing permitted runtime only if indispensable; no policy bypass, installation or paid service). Maintain explicit epoch and fresh-read semantics; use reviewed existing commands, no native delivery or snooze. Assess applicable P4 milestone/check closure only against adopted criteria; actual adapter finality and FX-14 remain held. P4 0/5, 0/3; overall 12/33, 4/11. R0 ADR-024; native FX-14, installs, CI, private transfer, paid services, release, A7 held.",
+  "nextAuthorizedAction": "EV-0295 consolidation review: existing v14 academic/task/assessment/calendar host and v16 read-only reminders are separate; nine actual HTTP screen captures exported and offline navigation checked (not live browser acceptance). Next deliver coherent P4 portable user journey in one explicit v16 epoch-controlled workspace: reuse existing academic/calendar views and validated management commands with bounded signed forms, configure/cancel/acknowledge from actual targets/custom, revise or complete then refresh current reminders, preserve restore/epoch and legacy v14 isolation. Use targeted affected checks and tangible runnable synthetic demonstration or actual captures; no routine archive transfer, redundant tests or isolated helper churn. Existing EV-0294 443/443 + 1/1 HTTP retained, unchanged source; loopback browser policy remains blocked, no bypass. Native FX-14 and finality held; P4 0/5 and 0/3, overall 12/33 and 4/11. R0 ADR-024, no installs, CI, private transfer, paid services, release, A7 or scope changes.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1030,6 +1030,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0294-p4-actual-fallback-and-http.md",
       "role": "EV-0294 exact 749-file parent archive recovered; 443/443 affected checks across 37 suites, including all four pending actual v16 FX-15 cases; one additional actual v16 HTTP journey 1/1. Read-only loopback page added; browser blocked by administrator before 8 assertions (0 executed). Native/finality, integrated management and browser evidence remain. P4 0/5 and 0/3; overall 12/33, 4/11."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0295-product-consolidation-review.md",
+      "role": "EV-0295 actual product surface inventory and offline walkthrough, no new product or acceptance credit; prioritize coherent P4 portable user journey."
     }
   ],
   "existingGovernance": {
@@ -1062,6 +1066,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "0840986894afeb95d9636153962d5f6ea865213d55007563ff256b4dc0e0da16"
+    "canonicalSha256": "af8cdabe9493276c906600ad1d51546ea4db03c2f34176bc3ce0410512e3a826"
   }
 }
