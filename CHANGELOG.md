@@ -711,3 +711,7 @@ Real component seam on disk-backed synthetic transaction fixture, 10/10 new +23/
 ## 2026-12-12 | EV-0288 P4 actual v16 SESSION admission
 
 Trusted SESSION projection composed only into explicit v16 profile. Exact public archive recovered, 250/250 affected checks, six new actual-store cases, legacy denial preserved. Sealed custody/epoch pending; no migration or formal credit.
+
+## 2026-12-12 | EV-0289 P4 sealed v16 custody
+
+Explicit v16 sealed backup, staged restore and v15-to-v16 copy upgrade with exact prior-row/custody preservation and lineage validation. 419/419 affected checks, 10 new actual custody cases; active epoch and fallback pending, no formal credit.
