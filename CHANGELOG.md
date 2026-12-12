@@ -759,3 +759,7 @@ Show active linked reminder impact before assessment confirmation in v16; 36/36 
 ## 2026-12-12 | EV-0300 P4 integrated browser pass
 
 Owner-observed b299 COMPLETE, 20/20, exact EV-0299 revision, exit 0, terminal marker and browser version matched. Browser-only handoff consumed. Native FX-14/FX-15 target proof remains held; no additional formal credit.
+
+## 2026-12-12 | EV-0301 P4 native feasibility
+
+ADR-035 admits bounded synthetic prototype only. WinRT request/receipt model 8/8 plus 14/14 affected regression. Read-only Windows inventory prepared, not executed. Actual target experiments separately held; no formal credit.

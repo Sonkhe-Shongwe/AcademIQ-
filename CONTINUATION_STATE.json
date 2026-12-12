@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P4 portable reminder intent and reconciliation, ADR-024)",
+      "title": "Working vertical slices (P4 portable ADR-024 and bounded native feasibility ADR-035)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
@@ -42,7 +42,8 @@
         "EV-0223 P2 and EV-0266 P3 bounded closure accepted; ADR-032/034 purposes fulfilled, no replay or extension. P4 portable ADR-024 only, applicable TG02/TG05 and FX-13/14/15 retained; native FX-14 held.",
         "ADR-033 owner explicitly adopts EV-0255 optional per-proposal preferences under existing ADR-024, no migration/default persistence/new operation or scope/denominator change; original P3 obligations and existing holds retained.",
         "ADR-034 bounded Windows TG04 synthetic benchmark authority fulfilled EV-0266; w264/w265 consumed, no replay or extension. P3 accepted at bounded scope; P4 portable intent/outbox under ADR-024 only; applicable TG02/TG05, native delivery and broader holds retained.",
-        "EV-0266 P3 bounded delivery accepted 5/5 milestones and 3/3 formal, 630/630 portable and six actual Windows pairs. P4-M01 original FX-13 durable intent/outbox under ADR-024; no FX-14 native delivery authority."
+        "EV-0266 P3 bounded delivery accepted 5/5 milestones and 3/3 formal, 630/630 portable and six actual Windows pairs. P4-M01 original FX-13 durable intent/outbox under ADR-024; no FX-14 native delivery authority.",
+        "ADR-035 EV-0301 owner explicitly authorises bounded native Windows notification feasibility/prototype using existing tools and synthetic data, R0, no installations, settings changes or reboot. Actual target experiments require applicable separate approval. No OS effects, privilege exception, new dependencies, production/private data, paid service, CI, release or A7. Preserve TG01/TG02/TG05, original fixtures and resource limits."
       ],
       "authorizationRequired": false
     },
@@ -554,6 +555,26 @@
       "path": "docs/implementation/P4_BROWSER_VERIFICATION_HANDOFF.md",
       "purpose": "EV-0300 b299 consumed; historical only, no repeat or new authority.",
       "status": "implemented"
+    },
+    {
+      "path": "src/native/p4_target/scheduled_toast_model.cjs",
+      "purpose": "EV-0301 Synthetic WinRT request/receipt model 8/8; no live OS/worker integration.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/native/p4_scheduled_toast_model.test.cjs",
+      "purpose": "EV-0301 Eight synthetic model cases including actual v16 persisted worker with synthetic receipts, 22/22 affected batch.",
+      "status": "tested"
+    },
+    {
+      "path": "tools/diagnostics/p4_native_preflight.ps1",
+      "purpose": "EV-0301 Read-only Windows API/tool inventory source reviewed, not executed; no native effects.",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P4_NATIVE_FEASIBILITY_PLAN.md",
+      "purpose": "ADR-035 bounded native feasibility, options, read-only inventory and remaining target approval.",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -562,7 +583,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0300 b299 owner-observed COMPLETE 20/20 at exact d3110d9, exit 0, marker and browser version matched; raw log digest reported only. EV-0299 36/36 HTTP/component and EV-0298 99/99 retained at their pins, not added. M01/M02 and FX-13 retain bounded verification; FX-14/FX-15 target/native finality outstanding.",
+    "evidenceSummary": "EV-0301 synthetic WinRT request/receipt model 8/8 plus 14/14 actual v16 worker/controller regressions, 22/22 total. Actual v16 persisted worker with synthetic receipts; no OS binding, compiler or target execution. Read-only Windows preflight source-only. EV-0300 browser 20/20 and prior evidence retained, not added. FX-14/15 target held.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -681,8 +702,8 @@
     {
       "id": "AQ-P4-M01-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0300 owner-observed bounded integrated v16 browser 20/20 COMPLETE; agent browser remains restricted but local journey fulfilled. Actual Windows target denial, native observation/finality and FX-14/15 remain. Text/date/time fill after keyboard focus, not general accessibility proof.",
-      "mitigation": "No b299 replay. Seek explicit bounded native feasibility authority, existing rights-reviewed toolchain and read-only preflight, synthetic project-only work; do not install, change settings or perform target experiments outside applicable grant. Retain actual target and broader ordinary-user/accessibility obligations."
+      "summary": "EV-0301 synthetic native candidate model passed 22/22 affected checks, no actual Windows binding or delivery. EV-0300 portable browser 20/20 passed. Scheduled toast desktop identity and elevated App SDK constraints require target feasibility. Actual denial, cancellation/finality and FX-14/15 outstanding.",
+      "mitigation": "ADR-035 read-only Windows inventory using existing Administrator PowerShell, then reconcile exact identity, rights and runtime, present separate target experiment approval. Never interpret synthetic finality or API type availability as OS support; no bypass, install or setting changes."
     }
   ],
   "blockers": [
@@ -699,10 +720,10 @@
       "blockingTarget": "A7 and restricted platform work"
     },
     {
-      "id": "AQ-P4-NATIVE-AUTHORITY",
+      "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0300 portable browser journey complete, but current ADR-024 does not authorize native notification prototype or target activation. FX-14 installed and FX-15 portable+target remain outstanding.",
-      "blockingTarget": "P4-M03/M04/M05, P4-C02/C03 and full P4 closure"
+      "summary": "ADR-035 admits native feasibility and synthetic prototype only. Windows identity/elevation/API support unresolved; read-only inventory pending. No OS effects without separate applicable target approval.",
+      "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
   "interruptedOperation": null,
@@ -728,7 +749,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "d3110d9ebac394fe87c0e356f11865297b272240",
+      "remoteHeadSha": "2161e488f1eee6912082c34e003ea9742b3396f8",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -737,7 +758,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0300 b299 owner-observed COMPLETE 20/20 at exact d3110d9; consumed, no replay. All presently identified bounded portable P4 journeys passed. Request explicit bounded native feasibility authority: existing rights-reviewed Windows tools, read-only API/identity/dependency preflight and synthetic project-only prototype development/verification, R0; no installation, settings changes, reboot, production/private data, paid dependencies, CI, release or A7. Actual target experiments only within separately applicable explicit authority after feasibility review. FX-14 installed and FX-15 target proof remain held; no automatic credit or P5 advancement. If authority withheld, preserve incomplete P4 or seek explicit scope disposition. P4 2/5 verified, 1/3 checks; 13/33 overall, 4/11 packages. No owner browser rerun or archive transfer.",
+  "nextAuthorizedAction": "EV-0301 ADR-035 bounded native feasibility granted; synthetic WinRT request/receipt model 8/8 and 14/14 affected regressions passed. Next execute one read-only Windows preflight tools/diagnostics/p4_native_preflight.ps1 at exact containing revision in Administrator Windows PowerShell from existing primary clone, return JSON only. No OS effects or install; inventory source-only and local support unknown. Reconcile actual API/identity/elevation and existing rights-reviewed dependencies; design separately approved bounded native binding/target experiment, or report documented blocker. Do not bypass policy or assume installed candidate. FX-14 installed and FX-15 portable+target remain held, no P5 advancement. P4 2/5 verified and 1/3 checks; 13/33 overall, 4/11 packages. R0; no new dependencies, settings changes, reboot, production/private transfer, paid service, CI, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -838,6 +859,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0300-p4-integrated-browser-pass.md",
       "role": "EV-0300 owner-observed b299 20/20 COMPLETE; no replay; native authority outstanding."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0301-p4-native-feasibility.md",
+      "role": "EV-0301 ADR-035 bounded feasibility and synthetic model 22/22; actual target effects held."
     }
   ],
   "existingGovernance": {
@@ -870,6 +895,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "66dbc51a9b6f8c3379eacb98734ab64cff4fd7c765ee4999596f41296db343d0"
+    "canonicalSha256": "9d5433a4c384ed884c737db217a68595ad72e5c428608e9b3bdca2d973fb09e7"
   }
 }
