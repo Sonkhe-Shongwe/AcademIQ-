@@ -253,6 +253,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0247 | [P3 M04 session events](2026-12-12-EV-0247-p3-m04-session-events.md) | 9/9 isolated; seven total actual SQLite cases authored, runtime/FX-12 pending |
 | EV-0248 | [P3 M04 runtime handoff](2026-12-12-EV-0248-p3-m04-runtime-handoff.md) | Exact FX-12, 12 store cases authored, m248 580 scheduled / 38 suites / 82 pins; owner result pending |
 | EV-0249 | [P3 M04 report correction](2026-12-12-EV-0249-p3-m04-report-correction.md) | m248 REPORT_INVALID exit 0; corrected reporter 11/11 isolated Node, m249 pending |
+| EV-0250 | [P3 M04 runtime stop](2026-12-12-EV-0250-p3-m04-runtime-stop.md) | m249 37/580 owner-observed, SQLite integration exit 1, read-only diagnosis pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

@@ -579,7 +579,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0248 m248 owner-observed SUITE_STOP at first suite REPORT_INVALID, exit 0, 82 pins and self-test passed, 0/580 credited. EV-0249 exact corrected test 11/11 actual isolated Node 22.16.0; m249 580 scheduled across 38 suites/82 pins. P3 3/5, 2/3 formal; overall 11/33, packages 3/11; FX-12/TG04 open.",
+    "evidenceSummary": "EV-0250 m249 owner-observed 37/580 across four suites, all 82 pins matched; fifth planning_proposals_store PROCESS_FAILED exit 1, 543 uncredited. m248/m249 consumed. Read-only failure diagnostic pending; FX-12/M04 unverified. Prior EV-0243 bounded M03 retained; P3 3/5, 2/3 formal, overall 11/33, 3/11 packages.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 22 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11 accepted at bounded scope.",
@@ -725,7 +725,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "3995a43299d93b7425f610008231425da56a0292",
+      "remoteHeadSha": "33767e7101e8fc6c6756c9f27e55309baefca55a",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -734,7 +734,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0249 m249 owner-local corrected one-use M04 runtime handoff pending: 580 scheduled checks, 38 suites, 82 exact pins, six benchmark pairs. m248 consumed REPORT_INVALID due to TAP/JSON mismatch, exit 0, zero credited; corrected marker test 11/11 actual isolated Node. Reconcile sanitized receipt, no blind replay, adjudicate FX-12 and bounded M04; preferences/manual placement/locking and M05 open. P3 3/5, 2/3 formal, 11/33 overall, 3/11 closed. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0250 m249 consumed SUITE_STOP, 37/580 owner-observed exact-pin passes retained; planning_proposals_store PROCESS_FAILED exit 1, 543 uncredited. Obtain sanitized existing stdout/stderr tails read-only per P3_M04_VERIFICATION_HANDOFF.md, diagnose first cause before patch/new attempt; reconcile unaffected passing receipts, no blind replay. FX-12/M04 and M05 open; preferences/manual placement/locking remain open. P3 3/5 verified, 2/3 formal, 11/33 overall, 3/11 closed. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -895,6 +895,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0249-p3-m04-report-correction.md",
       "role": "EV-0249 m248 REPORT_INVALID diagnosed; exact reporter correction verified actual isolated Node; m249 pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0250-p3-m04-runtime-stop.md",
+      "role": "EV-0250 m249 owner-observed 37/580, actual SQLite integration process failure, diagnostic pending"
     }
   ],
   "existingGovernance": {
@@ -927,6 +931,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "48f18afb6f5aab0e160e1c2b83804e6e9faaa518ea6911c20003c42df67e749c"
+    "canonicalSha256": "e7eabaff50da570e59fae81199553bfecaacb43db5f18e9d669a0863b67097bd"
   }
 }
