@@ -238,8 +238,8 @@
       "route": "portable",
       "input": "Completed S1 08:00..08:30, locked S2 09:00..09:30, missed S3 10:00..10:30; cancel, accept, same-key replay, stale versions.",
       "expected": "Cancel preserves confirmed snapshot; S1/S2 and official due unchanged; no duplicate sessions; stale rejected.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-12-EV-0252-p3-m04-bounded-closure.md"
     },
     {
       "id": "FX-13",

@@ -1,20 +1,3 @@
-# P3-M04 | EV-0251 selective runtime resume
+# P3-M04 | EV-0252 portable runtime verification complete
 
-m249 stopped after 37/580 owner-observed complete checks. Final integration case has a definite incorrect restoration version expectation; corrected test only. See [EV-0251](../evidence/2026-12-12-EV-0251-p3-m04-restore-fixture-correction.md). New one-use m251 retains 37 through original receipt reconciliation, executes remaining 543 checks (34 suites), 82 exact pins, six benchmark pairs. No replay of m248 or m249. Existing private WSL and tools only.
-
-## Owner action
-Administrator PowerShell in existing primary clone; exact containing EV-0251 revision supplied in response.
-
-```powershell
-$rev = 'REVISION'
-git fetch origin main
-if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
-$dir = Join-Path (Get-Location) '.academiq-local\diagnostics'
-$runner = Join-Path $dir 'p3_m04_resume.py'
-if (Test-Path $runner) { throw 'RUNNER_EXISTS' }
-python -c "import subprocess,sys; from pathlib import Path; b=subprocess.check_output(['git','show',sys.argv[1]+':tools/diagnostics/p3_m04_resume.py']); p=Path(sys.argv[2]); f=p.open('xb'); f.write(b); f.close()" $rev $runner
-if ($LASTEXITCODE -ne 0) { throw 'STAGING_FAILED' }
-python -I -S -B $runner core $rev
-```
-
-Expected COMPLETE, passed 543, retainedChecks 37, combinedPassed 580, remainingChecks 0. For clipboard after execution: Get-Content -Raw .academiq-local\diagnostics\m251\result.json | Set-Clipboard. Share only sanitized result, no raw logs. If stopped, preserve attempt and inspect first error, no rerun. Actual runner and corrected integration remain unexecuted by connector.
+[EV-0252](../evidence/2026-12-12-EV-0252-p3-m04-bounded-closure.md): owner-observed m251 COMPLETE, 543/543 newly executed plus 37 retained, 580/580 combined, 38 suites, 82 exact pins, six paired benchmarks, zero remaining. Actual corrected v14 proposal-store 12/12. m248/m249/m251 consumed; no replay. M04/FX-12/P3-C03 bounded portable verified; M05 active. Original commands and correction preserved at [EV-0251 revision](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/915aeb5ac11fa135962f14349aa53316605af059/docs/implementation/P3_M04_VERIFICATION_HANDOFF.md). Raw receipts stay in private local custody. No owner-local action pending. R0, ADR-024; no native, CI, installation, release or A7 authority.

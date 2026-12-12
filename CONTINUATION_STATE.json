@@ -239,8 +239,8 @@
     },
     {
       "path": "docs/implementation/A5_REQUEST_SCHEMAS.json",
-      "purpose": "Proposed closed renderer request schemas",
-      "status": "proposed"
+      "purpose": "Proposed closed renderer request schemas; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "docs/implementation/A5_ACCEPTANCE_FIXTURES.json",
@@ -259,7 +259,7 @@
     },
     {
       "path": "src/portable/core/command_boundary.cjs",
-      "purpose": "Portable P0 production command boundary and transaction coordinator",
+      "purpose": "Portable P0 production command boundary and transaction coordinator; EV-0252 bounded owner-observed runtime at exact pin",
       "status": "verified"
     },
     {
@@ -269,33 +269,33 @@
     },
     {
       "path": "src/portable/core/sqlite_store.cjs",
-      "purpose": "Portable P0 durable SQLite storage and migration adapter",
-      "status": "tested"
+      "purpose": "Portable P0 durable SQLite storage and migration adapter; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "src/portable/core/storage_guards.cjs",
-      "purpose": "Portable schema and private POSIX database path guards",
-      "status": "tested"
+      "purpose": "Portable schema and private POSIX database path guards; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "src/portable/core/file_custody.cjs",
-      "purpose": "Trusted portable private staging and promotion/reconciliation",
-      "status": "tested"
+      "purpose": "Trusted portable private staging and promotion/reconciliation; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "src/portable/core/private_backup.cjs",
-      "purpose": "Private consistent database/file backup creation and independent validation",
-      "status": "tested"
+      "purpose": "Private consistent database/file backup creation and independent validation; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "src/portable/core/restore_staging.cjs",
-      "purpose": "Portable private restore staging and sealed-generation selection",
-      "status": "tested"
+      "purpose": "Portable private restore staging and sealed-generation selection; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "src/portable/core/foundation_runtime.cjs",
-      "purpose": "Trusted portable POSIX startup and recovery status",
-      "status": "tested"
+      "purpose": "Trusted portable POSIX startup and recovery status; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "docs/implementation/LOCAL_WORKSPACE_CURRENT.md",
@@ -314,13 +314,13 @@
     },
     {
       "path": "src/portable/core/assessment_records.cjs",
-      "purpose": "EV-0151 bounded P2 assessment foundation and evidence; integration pending",
-      "status": "implemented"
+      "purpose": "EV-0151 bounded P2 assessment foundation and evidence; integration pending; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "src/portable/core/assessment_review.cjs",
-      "purpose": "EV-0152 scoped assessment review candidate; isolated smoke tested",
-      "status": "tested"
+      "purpose": "EV-0152 scoped assessment review candidate; isolated smoke tested; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "docs/implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md",
@@ -334,43 +334,43 @@
     },
     {
       "path": "src/portable/core/personal_target.cjs",
-      "purpose": "Explicit v10 personal target port verified EV-0186 bounded portable",
+      "purpose": "Explicit v10 personal target port verified EV-0186 bounded portable; EV-0252 bounded owner-observed runtime at exact pin",
       "status": "verified"
     },
     {
       "path": "src/portable/core/task_management.cjs",
-      "purpose": "EV-0199 bounded portable verification; task_management.cjs",
+      "purpose": "EV-0199 bounded portable verification; task_management.cjs; EV-0252 bounded owner-observed runtime at exact pin",
       "status": "verified"
     },
     {
       "path": "src/portable/core/task_transactions.cjs",
-      "purpose": "EV-0199 bounded portable verification; task_transactions.cjs",
+      "purpose": "EV-0199 bounded portable verification; task_transactions.cjs; EV-0252 bounded owner-observed runtime at exact pin",
       "status": "verified"
     },
     {
       "path": "src/portable/workspace/task_ui.cjs",
-      "purpose": "EV-0199 bounded portable verification; task_ui.cjs",
+      "purpose": "EV-0199 bounded portable verification; task_ui.cjs; EV-0252 bounded owner-observed runtime at exact pin",
       "status": "verified"
     },
     {
       "path": "src/portable/core/task_dependency.cjs",
-      "purpose": "Inactive portable M04 dependency/reopen policy and additive SQL candidate",
-      "status": "implemented"
+      "purpose": "Inactive portable M04 dependency/reopen policy and additive SQL candidate; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "src/portable/workspace/dependency_ui.cjs",
-      "purpose": "v12 dependency and reopening task presentation candidate",
-      "status": "implemented"
+      "purpose": "v12 dependency and reopening task presentation candidate; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "src/portable/core/daily_overview.cjs",
-      "purpose": "v12 read-only daily triage projection candidate",
-      "status": "implemented"
+      "purpose": "v12 read-only daily triage projection candidate; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "src/portable/workspace/overview_ui.cjs",
-      "purpose": "v12 read-only overview presentation candidate",
-      "status": "implemented"
+      "purpose": "v12 read-only overview presentation candidate; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "docs/implementation/P2_M05_VERIFICATION_HANDOFF.md",
@@ -394,77 +394,77 @@
     },
     {
       "path": "src/portable/core/planning_inputs.cjs",
-      "purpose": "P3-M01 portable pure planning input candidate; durable integration pending",
+      "purpose": "P3-M01 portable pure planning input candidate; durable integration pending; EV-0252 bounded owner-observed runtime at exact pin",
       "status": "verified"
     },
     {
       "path": "tests/portable/planning_inputs.test.cjs",
-      "purpose": "P3-M01 exact isolated policy checks",
-      "status": "implemented"
+      "purpose": "P3-M01 exact isolated policy checks; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "src/portable/core/planning_storage.cjs",
-      "purpose": "EV-0230 explicit v13 planning input port candidate; runtime verification pending",
+      "purpose": "EV-0230 explicit v13 planning input port candidate; EV-0252 bounded owner-observed runtime at exact pin",
       "status": "verified"
     },
     {
       "path": "tests/portable/planning_storage.test.cjs",
-      "purpose": "EV-0229 exact 17 isolated planning codec/deadline checks",
-      "status": "tested"
+      "purpose": "EV-0229 exact 17 isolated planning codec/deadline checks; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "tests/portable/planning_store.test.cjs",
-      "purpose": "EV-0230 authored actual v13 SQLite migration/dispatcher/restart checks; unexecuted",
+      "purpose": "EV-0230 authored actual v13 SQLite migration/dispatcher/restart checks; EV-0252 bounded owner-observed runtime at exact pin",
       "status": "verified"
     },
     {
       "path": "src/portable/core/planning_workload.cjs",
-      "purpose": "EV-0232 v14 protected session schema and read-only unified workload candidate; EV-0245 history protection integrated, isolated checks only at new pins",
-      "status": "tested"
+      "purpose": "EV-0232 v14 protected session schema and read-only unified workload candidate; EV-0245 history protection integrated, isolated checks only at new pins; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "tests/portable/planning_workload.test.cjs",
-      "purpose": "EV-0232 13 isolated snapshot and read-port cases; EV-0245 history protection integrated, isolated checks only at new pins",
-      "status": "tested"
+      "purpose": "EV-0232 13 isolated snapshot and read-port cases; EV-0245 history protection integrated, isolated checks only at new pins; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "tests/portable/planning_workload_store.test.cjs",
-      "purpose": "EV-0232 seven authored actual SQLite cases; runtime pending",
+      "purpose": "EV-0232 seven authored actual SQLite cases; EV-0252 bounded owner-observed runtime at exact pin",
       "status": "verified"
     },
     {
       "path": "src/portable/core/planning_consistency.cjs",
-      "purpose": "EV-0233 scoped proposal invalidation and session conflict policy candidate",
+      "purpose": "EV-0233 scoped proposal invalidation and session conflict policy candidate; EV-0252 bounded owner-observed runtime at exact pin",
       "status": "verified"
     },
     {
       "path": "tests/portable/planning_consistency.test.cjs",
-      "purpose": "EV-0233 13 isolated consistency cases",
-      "status": "tested"
+      "purpose": "EV-0233 13 isolated consistency cases; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "src/portable/core/planning_context.cjs",
-      "purpose": "EV-0234 bounded canonical scheduler context candidate; trusted digest port; EV-0245 history protection integrated, isolated checks only at new pins",
-      "status": "tested"
+      "purpose": "EV-0234 bounded canonical scheduler context candidate; trusted digest port; EV-0245 history protection integrated, isolated checks only at new pins; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "tests/portable/planning_context.test.cjs",
-      "purpose": "EV-0234 15 isolated context checks",
+      "purpose": "EV-0234 15 isolated context checks; EV-0252 bounded owner-observed runtime at exact pin",
       "status": "verified"
     },
     {
       "path": "src/portable/core/planning_validator.cjs",
-      "purpose": "EV-0235 independent candidate hard-constraint validator; EV-0245 history protection integrated, isolated checks only at new pins",
-      "status": "tested"
+      "purpose": "EV-0235 independent candidate hard-constraint validator; EV-0245 history protection integrated, isolated checks only at new pins; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "tests/portable/planning_validator.test.cjs",
-      "purpose": "EV-0235 26 isolated validator cases",
+      "purpose": "EV-0235 26 isolated validator cases; EV-0252 bounded owner-observed runtime at exact pin",
       "status": "verified"
     },
     {
       "path": "tests/portable/planning_core_digest.test.cjs",
-      "purpose": "EV-0236 three real Node SHA-256/UTF-8 tests authored; pending execution",
+      "purpose": "EV-0236 three real Node SHA-256/UTF-8 tests authored; EV-0252 bounded owner-observed runtime at exact pin",
       "status": "verified"
     },
     {
@@ -484,27 +484,27 @@
     },
     {
       "path": "src/portable/core/planning_allocator.cjs",
-      "purpose": "EV-0240 deterministic validated baseline allocator candidate; EV-0245 history protection integrated, isolated checks only at new pins",
-      "status": "tested"
+      "purpose": "EV-0240 deterministic validated baseline allocator candidate; EV-0245 history protection integrated, isolated checks only at new pins; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "tests/portable/planning_allocator.test.cjs",
-      "purpose": "EV-0240 19 isolated baseline allocation cases",
+      "purpose": "EV-0240 19 isolated baseline allocation cases; EV-0252 bounded owner-observed runtime at exact pin",
       "status": "verified"
     },
     {
       "path": "src/portable/core/planning_comparison.cjs",
-      "purpose": "EV-0241 bounded validated strategy comparison and provisional objective; EV-0245 history protection integrated, isolated checks only at new pins",
-      "status": "tested"
+      "purpose": "EV-0241 bounded validated strategy comparison and provisional objective; EV-0245 history protection integrated, isolated checks only at new pins; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "tests/portable/planning_comparison.test.cjs",
-      "purpose": "EV-0241 15 isolated comparison tests; EV-0245 history protection integrated, isolated checks only at new pins",
-      "status": "tested"
+      "purpose": "EV-0241 15 isolated comparison tests; EV-0245 history protection integrated, isolated checks only at new pins; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "tests/portable/planning_benchmark.test.cjs",
-      "purpose": "EV-0242 six paired synthetic scheduling benchmarks; isolated fixtures passed, real child measurements pending",
+      "purpose": "EV-0242 six paired synthetic scheduling benchmarks; isolated fixtures passed, real child measurements pending; EV-0252 bounded owner-observed runtime at exact pin",
       "status": "verified"
     },
     {
@@ -519,43 +519,43 @@
     },
     {
       "path": "src/portable/core/planning_session_delta.cjs",
-      "purpose": "EV-0244 isolated trusted write-set candidate; no SQL/admission",
-      "status": "tested"
+      "purpose": "EV-0244 isolated trusted write-set candidate; no SQL/admission; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "tests/portable/planning_session_delta.test.cjs",
-      "purpose": "EV-0249 marker-compatible test reporter; unchanged 11 assertions, actual isolated Node 11/11 at exact new test pin",
-      "status": "tested"
+      "purpose": "EV-0249 marker-compatible test reporter; unchanged 11 assertions, actual isolated Node 11/11 at exact new test pin; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "tests/portable/planning_history_protection.test.cjs",
-      "purpose": "EV-0245 seven targeted isolated protection checks; Node/SQLite runtime pending",
-      "status": "tested"
+      "purpose": "EV-0245 seven targeted isolated protection checks; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "src/portable/core/planning_proposals.cjs",
-      "purpose": "EV-0246 trusted v14 persistent proposal lifecycle; 10 isolated checks, actual SQLite pending",
-      "status": "tested"
+      "purpose": "EV-0246 trusted v14 persistent proposal lifecycle; 10 isolated checks; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "tests/portable/planning_proposals.test.cjs",
-      "purpose": "EV-0246 10 isolated lifecycle checks with transactional test double",
-      "status": "tested"
+      "purpose": "EV-0246 10 isolated lifecycle checks with transactional test double; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "tests/portable/planning_proposals_store.test.cjs",
-      "purpose": "EV-0251 restore fixture workspace version correction; 12 actual cases, corrected syntax checked, runtime pending",
-      "status": "implemented"
+      "purpose": "EV-0251 restore fixture workspace version correction; 12 actual cases; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "src/portable/core/planning_session_events.cjs",
-      "purpose": "EV-0247 trusted v14 append-only session event port; 9 isolated checks, actual SQLite pending",
-      "status": "tested"
+      "purpose": "EV-0247 trusted v14 append-only session event port; 9 isolated checks; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "tests/portable/planning_session_events.test.cjs",
-      "purpose": "EV-0247 nine isolated lifecycle checks with transactional test double",
-      "status": "tested"
+      "purpose": "EV-0247 nine isolated lifecycle checks with transactional test double; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
     },
     {
       "path": "tools/diagnostics/p3_m04_handoff.py",
@@ -564,7 +564,7 @@
     },
     {
       "path": "docs/implementation/P3_M04_VERIFICATION_HANDOFF.md",
-      "purpose": "EV-0251 m251 selective owner runtime resume",
+      "purpose": "EV-0252 completed m251 bounded runtime handoff; no replay",
       "status": "implemented"
     },
     {
@@ -574,8 +574,8 @@
     },
     {
       "path": "tools/diagnostics/p3_m04_resume.py",
-      "purpose": "EV-0251 one-use m251 selective resume, reconcile m249 37 retained and execute 543 pending",
-      "status": "implemented"
+      "purpose": "EV-0252 m251 completed owner-observed selective resume; 543 new +37 retained",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -584,10 +584,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0250 m249 37/580 owner-observed at 82 pins, fifth suite process failed. EV-0251 owner log tail localizes final restore assertion; source audit confirms fixture expects obsolete workspace version. Test-only correction syntax checked, m251 37 retained after receipt reconciliation, 543 pending/34 suites/82 pins. FX-12/M04 pending; P3 3/5, 2/3 formal; overall 11/33, packages 3/11.",
+    "evidenceSummary": "EV-0252 m251 COMPLETE 543 newly executed +37 retained =580/580, 38 suites, 82 exact pins, six benchmark pairs. Actual v14 proposal-store 12/12, restore/receipt and FX-12 bounded verified. P3 4/5 implemented/verified, 3/3 formal; overall 12/33, 3/11 closed; M05 and TG04 remain open.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
-      "Remaining 22 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11 accepted at bounded scope.",
+      "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
       "Broader accessibility, supported-target runtime and rights verification"
@@ -622,7 +622,8 @@
       "P2-C02",
       "P2-C03",
       "P3-C01",
-      "P3-C02"
+      "P3-C02",
+      "P3-C03"
     ],
     "sourceRevision": {
       "headSha": null,
@@ -730,7 +731,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "8dd3ec1459d09096948f1f596f183da976f664c3",
+      "remoteHeadSha": "915aeb5ac11fa135962f14349aa53316605af059",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -739,7 +740,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0251 m251 owner-local one-use selective M04 resume pending: reconcile original m249 receipts read-only (37 retained), execute 543 pending across 34 suites, 82 pins, six benchmark pairs. Corrected restore fixture expects activation workspace version +1, stale payload retained, no product source changes. Reconcile sanitized result; no blind replay. FX-12/M04 and M05 open; preference/manual placement/locking remain open. P3 3/5 verified, 2/3 formal, 11/33 overall, 3/11 closed. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0252 M04/FX-12 bounded portable verified: m251 COMPLETE 580/580 (543 new +37 retained), 82 pins; consumed, no replay. Next P3-M05 integrated portable calendar interface: scoped workspace routes and accessible controls for availability/commitments/manual placement/locking, preview/reject/accept, missed replan and explicit shortfall; review preference/cutoff admission against adopted contracts, actual HTTP/browser/persistence and applicable TG04 evidence. P3 4/5 implemented/verified, 3/3 formal, 12/33 overall, 3/11 closed. No owner-local action pending. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -908,6 +909,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0251-p3-m04-restore-fixture-correction.md",
       "role": "EV-0251 final restore fixture mismatch corrected, m251 selective resume pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0252-p3-m04-bounded-closure.md",
+      "role": "EV-0252 m251 580/580 owner-observed, M04 and FX-12 bounded acceptance"
     }
   ],
   "existingGovernance": {
@@ -940,6 +945,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "9e82e1d43ee0c061842c56da0aa41fbdc706dc94be57ce93d7610bebdf734e25"
+    "canonicalSha256": "5d946f8d012f94e2f6e8d69408f1f911b3c6ac815826d5193e1a786efe5f0b3f"
   }
 }
