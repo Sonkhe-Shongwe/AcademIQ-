@@ -263,6 +263,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0257 | [P3 M05 core/HTTP pass](2026-12-12-EV-0257-p3-m05-core-http-pass.md) | m256 462/462 owner-observed, 105 pins, b256 pending |
 | EV-0258 | [P3 M05 browser stop](2026-12-12-EV-0258-p3-m05-browser-stop.md) | b256 first suite exit 1, 0/93; m256 462 retained; traceback pending |
 | EV-0259 | [P3 M05 browser selector correction](2026-12-12-EV-0259-p3-m05-browser-selector-correction.md) | Actual isolated Chromium 3 vs 1 matches, test-only correction, b259 pending |
+| EV-0260 | [P3 M05 integrated browser pass](2026-12-12-EV-0260-p3-m05-integrated-browser-pass.md) | 555/555 owner-observed, M05 bounded verified, C06.1 disposition pending package closure |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

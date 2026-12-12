@@ -594,8 +594,8 @@
     },
     {
       "path": "src/portable/workspace/calendar_ui.cjs",
-      "purpose": "EV-0254 bounded calendar presentation and form mapping, 10 isolated checks; EV-0255 capacity and range presentation, real runtime pending; EV-0257 m256 core/HTTP passed at current pin, browser stage pending",
-      "status": "tested"
+      "purpose": "EV-0254 bounded calendar presentation and form mapping, 10 isolated checks; EV-0255 capacity and range presentation, real runtime pending; EV-0257 m256 core/HTTP passed at current pin, browser stage pending; EV-0260 bounded integrated core/HTTP/browser runtime at exact pins",
+      "status": "verified"
     },
     {
       "path": "tests/portable/calendar_workspace_ui.test.cjs",
@@ -609,13 +609,13 @@
     },
     {
       "path": "src/portable/workspace/calendar_capacity.cjs",
-      "purpose": "EV-0255 read-only trusted context capacity projection; isolated tests; EV-0257 m256 core/HTTP passed at current pin, browser stage pending",
-      "status": "tested"
+      "purpose": "EV-0255 read-only trusted context capacity projection; isolated tests; EV-0257 m256 core/HTTP passed at current pin, browser stage pending; EV-0260 bounded integrated core/HTTP/browser runtime at exact pins",
+      "status": "verified"
     },
     {
       "path": "tests/portable/calendar_workspace_browser.py",
-      "purpose": "EV-0259 corrected status selector in both replans; actual isolated Chromium DOM reproduction, 13 full browser checks pending",
-      "status": "implemented"
+      "purpose": "EV-0259 corrected status selector in both replans; actual isolated Chromium DOM reproduction, 13 full browser checks pending; EV-0260 bounded integrated core/HTTP/browser runtime at exact pins",
+      "status": "verified"
     },
     {
       "path": "docs/implementation/P3_PREFERENCE_CONTRACT_PROPOSAL.md",
@@ -629,13 +629,13 @@
     },
     {
       "path": "docs/implementation/P3_M05_VERIFICATION_HANDOFF.md",
-      "purpose": "EV-0259 b259 browser-only corrected handoff; m256 retained, b256 consumed",
+      "purpose": "EV-0260 completed m256/b259 handoff; no replay",
       "status": "implemented"
     },
     {
       "path": "tools/diagnostics/p3_m05_browser_resume.py",
-      "purpose": "EV-0259 one-use b259 browser-only receipt reconciliation and 93 checks",
-      "status": "implemented"
+      "purpose": "EV-0260 b259 owner-observed 93/93 browser complete; 462 prior receipts reconciled",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -644,7 +644,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0257 m256 COMPLETE 462/462 owner-observed, 32 suites/105 pins retained. EV-0259 b256 eight diagnostic PASS lines, missed-state assertion failed; isolated actual Chromium reproduces broad selector 3 vs corrected 1, test-only correction, b259 93/7 pending at 105 pins. P3 4/5 verified, 3/3 formal, overall 12/33, 3/11 closed; M05/TG04 open.",
+    "evidenceSummary": "EV-0260 b259 COMPLETE 93/93 + m256 462 retained =555/555 owner-observed, 39 suites/105 pins; M05 bounded integrated verified. P3 milestones 5/5, formal 3/3; overall 12/33, packages 3/11. C06.1 preference contract and applicable TG04 package obligations open.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -791,7 +791,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "011725996f5e4d4252267c0aee4d4a3b5530a42e",
+      "remoteHeadSha": "03d3fad1272d125a52351b3b5a3a44e52af800fa",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -800,7 +800,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0259 b259 owner-local browser-only corrected handoff pending: reconcile original m256 462/462 and b256 failed receipt read-only, execute 93 checks/7 suites with 105 exact pins, only calendar browser fixture changed. Both missed-state selectors corrected (isolated actual Chromium 3 false/broad matches vs 1 correct), no product changes. Preserve stops, no replay of m256/b256. Adjudicate M05 requirements; preference proposal pending explicit disposition, same-day cutoff unresolved. P3 4/5, 3/3 formal, 12/33 overall, 3/11 closed. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0260 M05 bounded integrated milestone verified: b259 93/93 + m256 462 retained =555/555, 39 suites/105 pins; all consumed no replay. P3 5/5 milestones, 3/3 formal, 12/33 overall, 3/11 closed; P3 package remains open. Next explicit disposition of docs/implementation/P3_PREFERENCE_CONTRACT_PROPOSAL.md to admit existing C06.1 preferences (optional per-plan buffer and windows, no reusable defaults/migration); implement and verify affected contract/digest/receipt/UI after adoption. Preserve conservative date-only cutoff; reconcile remaining original obligations and applicable TG04 before closure, no P4 yet. No owner-local execution pending. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1001,6 +1001,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0259-p3-m05-browser-selector-correction.md",
       "role": "EV-0259 b256 status selector defect reproduced, corrected fixture and b259 browser-only resume"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0260-p3-m05-integrated-browser-pass.md",
+      "role": "EV-0260 b259 93/93 and combined 555/555; M05 bounded verified; P3 closure pending C06.1"
     }
   ],
   "existingGovernance": {
@@ -1033,6 +1037,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "a69c98e755b43ceafb6559184d1edac0537c44487fe66ad1a9725d932bad130e"
+    "canonicalSha256": "84c7894ac5bb940ce7c99c9c6ffa90e1a23bb5603245a39f762ff9ad26afdf56"
   }
 }

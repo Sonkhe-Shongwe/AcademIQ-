@@ -1,17 +1,17 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-12: EV-0259 M05 browser selector correction; core/HTTP evidence retained.
+Updated 2026-12-12: EV-0260 M05 bounded integrated verified; P3 closure pending preference disposition.
 
 ## Product development dashboard (primary)
 
-P0/P1/P2 accepted at bounded scope. P3-M01/M02/M03/M04 verified, M05 active; see [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
+P0/P1/P2 accepted at bounded scope. P3-M01–M05 bounded portable verified; package closure pending original requirements; see [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
 
 | Package | Deliverable | Implemented milestones | Verified milestones | Formal checks | Closure |
 | --- | --- | ---: | ---: | ---: | --- |
 | P0 | Desktop foundation and database | 9/9 (100%) | 9/9 (100%) | 3/3 | Accepted; bounded elevated synthetic delivery |
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P2 | Tasks, assessments and overview | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
-| P3 | Calendar and replanning | 4/5 (80%) | 4/5 (80%) | 3/3 | M01–M04 and FX-10/11/12 bounded portable verified; M05 active |
+| P3 | Calendar and replanning | 5/5 (100%) | 5/5 (100%) | 3/3 | M01–M05 and FX-10/11/12 bounded portable verified; C06.1 preference admission and applicable TG04 obligations pending package closure |
 | P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P6 | Academic updates and revisions | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
@@ -30,9 +30,9 @@ Packages formally closed: 3/11 (27.3%). Original delivery checks earned: 12/33 (
 | P3-M02 | Verified, bounded portable; original FX-10/P3-C01 passed | EV-0239: 30/30 independent validator; 133 planning and 349 affected regression checks, 482/482 across 30 suites, 69 pins. m237 124 retained + m238 358 new. |
 | P3-M03 | Verified, bounded portable; original FX-11/P3-C02 passed | [EV-0243](evidence/2026-12-12-EV-0243-p3-m03-bounded-closure.md): 96/96 actual checks, 13 pins, six paired benchmark workloads; 90 allocated/30 shortfall/UNKNOWN verified. Comparison max 29.456 ms, sampled incremental private max 10952704 bytes (lower bound). Full TG04 remains open. |
 | P3-M04 | Verified, bounded portable; original FX-12/P3-C03 passed | [EV-0252](evidence/2026-12-12-EV-0252-p3-m04-bounded-closure.md): 580/580 owner-observed, 543 new +37 retained, 38 suites/82 pins; actual v14 proposal-store 12/12, rollback, replay, sealed restore and official/protected facts. Six pairs, max comparison 35.575 ms, sampled incremental private max 9994240 bytes (lower bound). EV-0244–0251 history retained. |
-| P3-M05 | Active; core/HTTP verified, browser pending | [EV-0257](evidence/2026-12-12-EV-0257-p3-m05-core-http-pass.md): 462/462 owner-observed, 32 suites/105 pins, actual manual store 5/5 and calendar HTTP 12/12; [EV-0258](evidence/2026-12-12-EV-0258-p3-m05-browser-stop.md): b256 stopped first suite exit 1, 0/93 browser credited; [EV-0259](evidence/2026-12-12-EV-0259-p3-m05-browser-selector-correction.md) selector reproduced and corrected, b259 93 browser checks pending. Preference proposal not adopted; applicable TG04 open. |
+| P3-M05 | Verified, bounded portable; package open | [EV-0260](evidence/2026-12-12-EV-0260-p3-m05-integrated-browser-pass.md): 555/555 owner-observed, 462 retained +93 browser, 39 suites/105 pins; calendar actual HTTP 12/12, SQLite 5/5, browser 13/13; preview/cancel/apply/missed replan/shortfall/restart. C06.1 preference proposal awaiting disposition; applicable TG04 open. |
 
-[EV-0227–0238 chronology](evidence/README.md) retains source, isolated checks, failed fixture and correction. No full TG04, performance, integrated UI or product acceptance credit. Reviewed cutoff/preference and broader integration remain outstanding.
+[EV-0227–0238 chronology](evidence/README.md) retains source, isolated checks, failed fixture and correction. Bounded integrated UI and synthetic benchmark evidence retained; no full TG04, general performance or product-family acceptance credit. Preference admission and broader cutoff/target obligations remain outstanding.
 
 ## Completed P2 milestone evidence
 
@@ -94,7 +94,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: P3-M05 [b259 corrected browser handoff](implementation/P3_M05_VERIFICATION_HANDOFF.md) pending; b256 consumed; m256 and [m251 runtime handoff](implementation/P3_M04_VERIFICATION_HANDOFF.md) consumed; [M03 runtime handoff](implementation/P3_M03_VERIFICATION_HANDOFF.md) consumed. [M01/M02 runtime handoff](implementation/P3_M01_M02_VERIFICATION_HANDOFF.md) consumed; P2 closed, native grants consumed.
+Next: P3 package closure; [preference contract proposal](implementation/P3_PREFERENCE_CONTRACT_PROPOSAL.md) awaits explicit disposition. [M05 runtime handoff](implementation/P3_M05_VERIFICATION_HANDOFF.md) consumed (m256/b256/b259), no owner-local action pending; m251 and [m251 runtime handoff](implementation/P3_M04_VERIFICATION_HANDOFF.md) consumed; [M03 runtime handoff](implementation/P3_M03_VERIFICATION_HANDOFF.md) consumed. [M01/M02 runtime handoff](implementation/P3_M01_M02_VERIFICATION_HANDOFF.md) consumed; P2 closed, native grants consumed.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

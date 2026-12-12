@@ -1,19 +1,3 @@
-# P3-M05 | EV-0259 browser-only corrected handoff
+# P3-M05 | EV-0260 completed integrated browser verification
 
-m256 COMPLETE 462/462 retained; b256 consumed, eight diagnostic PASS lines and failed broad missed-state selector, no formal browser credit. [EV-0259](../evidence/2026-12-12-EV-0259-p3-m05-browser-selector-correction.md): isolated actual Chromium reproduces 3 erroneous matches versus 1 corrected. Only browser fixture changed among 105 pins. b259 browser-only reconciles prior m256 and b256 receipts read-only, executes 93 browser checks across seven suites. No replay of either prior attempt, no product change.
-
-Administrator PowerShell in existing primary clone, exact containing EV-0259 revision from response:
-
-```powershell
-$rev = 'REVISION'
-git fetch origin main
-if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
-$dir = Join-Path (Get-Location) '.academiq-local\diagnostics'
-$runner = Join-Path $dir 'p3_m05_browser_resume.py'
-if (Test-Path $runner) { throw 'RUNNER_EXISTS' }
-python -c "import subprocess,sys; from pathlib import Path; b=subprocess.check_output(['git','show',sys.argv[1]+':tools/diagnostics/p3_m05_browser_resume.py']); p=Path(sys.argv[2]); f=p.open('xb'); f.write(b); f.close()" $rev $runner
-if ($LASTEXITCODE -ne 0) { throw 'STAGING_FAILED' }
-python -I -S -B $runner browser $rev
-```
-
-Expected COMPLETE 93/93; clipboard `Get-Content -Raw .academiq-local\diagnostics\b259\result.json | Set-Clipboard`. Preserve stops, no blind replay. Runner/full fixture runtime pending; no preference schema or authority change. R0.
+[EV-0260](../evidence/2026-12-12-EV-0260-p3-m05-integrated-browser-pass.md): b259 COMPLETE 93/93 browser, seven suites; m256 462/462 retained, total 555/555 across 39 suites, 105 pins, only corrected browser test differs. m256/b256/b259 consumed, no replay. Original tested revisions d29d0d8f08a6bdbf4c32bf4dd137366fe3e0030c and 03d3fad1272d125a52351b3b5a3a44e52af800fa. Prior commands preserved at EV-0259 revision; no current executable handoff. Raw private receipts remain local. M05 bounded milestone verified; P3 package still open pending preference contract disposition and original applicable obligations. No owner-local execution pending. R0, no native/A7 authority.
