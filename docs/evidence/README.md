@@ -259,6 +259,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0253 | [P3 M05 manual session controls](2026-12-12-EV-0253-p3-m05-manual-session-controls.md) | 11/11 isolated, five actual store cases authored; calendar routes/runtime pending |
 | EV-0254 | [P3 M05 calendar workspace](2026-12-12-EV-0254-p3-m05-calendar-workspace.md) | 10/10 isolated UI, 12 actual HTTP cases authored; real runtime pending |
 | EV-0255 | [P3 M05 capacity and browser preparation](2026-12-12-EV-0255-p3-m05-capacity-browser-preparation.md) | 13/13 isolated UI; 13 browser cases authored, preference proposal not adopted |
+| EV-0256 | [P3 M05 runtime handoff](2026-12-12-EV-0256-p3-m05-runtime-handoff.md) | m256 462 core/HTTP, b256 93 browser, 105 pins, owner execution pending |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
