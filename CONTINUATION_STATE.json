@@ -79,7 +79,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. EV-0285 actual linked session lifecycle and review 199/199 historical; EV-0286 23/23 isolated command checks, internal opt-in only. Actual SESSION admission, sealed v16 custody and active restore epoch open. P4 0/5 milestones, 0/3 formal; TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+    "summary": "AC 0/12, foundation 0/4; original 33 delivery checks adopted. P0/P1/P2/P3 bounded accepted EV-0110/0150/0223/0266, 12/33 checks, 4/11 packages. EV-0287 33/33 component seam and retained command checks, full application store/admission unverified; sealed v16 custody and active restore epoch open. P4 0/5 milestones, 0/3 formal; TG01-TG08 and 37 full groups open; optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -614,6 +614,11 @@
       "path": "tests/portable/session_reminder_command.test.cjs",
       "purpose": "EV-0286 nine isolated SQLite command-port cases with exact migration/outbox and projection/record/transaction doubles; no full-store proof.",
       "status": "tested"
+    },
+    {
+      "path": "tests/portable/session_reminder_seam.test.cjs",
+      "purpose": "EV-0287 ten real component seam cases on disk-backed fixture, exact selected A5 operation schemas; synthetic academic readers/transaction receipt, full application store not tested.",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -622,7 +627,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0286 internal SESSION opt-in port, 9/9 actual isolated SQLite + 14/14 existing non-session command regression (23/23 total current scope). Projection/event/transaction and CommandError doubles; full-store source acquisition blocked; no public admission. EV-0285 actual 199/199 historical retained, not summed. P4 0/5, 0/3; overall 12/33, 4/11 closed.",
+    "evidenceSummary": "EV-0287 actual component seam, disk-backed SQLite, real projection/dispatcher/retirement/lifecycle/event/invalidation; 10/10 new +23/23 retained command tests, 33/33 combined. Synthetic academic readers and transaction/receipt wrapper; full application source blocked, no production admission or source change. P4 0/5, 0/3; overall 12/33, 4/11 closed.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
@@ -740,8 +745,8 @@
     {
       "id": "AQ-P4-M01-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0286 internal SESSION opt-in tested only in isolated SQLite; public admission remains denied. Full application source unavailable to agent runtime (direct Git DNS failed; no archive recovered). Sealed v16 custody, active restore epoch, cross-process lease and native finality unverified.",
-      "mitigation": "Recover exact public source tree and verify real v16 dispatcher/receipt/target lifecycle before admission; retain legacy denial and test replan/manual scopes, retirement, sealed custody and epoch. Preserve FX-13/14/15 and native hold."
+      "summary": "EV-0287 real SESSION component seam verified 10/10 +23/23 command regressions; public SESSION remains held. Exact full source unavailable in runtime (Git DNS and public ZIP blocked); native finality, cross-process lease, sealed custody and epoch unverified.",
+      "mitigation": "Recover exact public ZIP (owner attachment if runtime cannot fetch), verify full tree; actual explicit v16 dispatcher/receipt, manual/replan/retirement and legacy denial before admission, then sealed custody/epoch. Preserve FX-13/14/15 and native hold."
     }
   ],
   "blockers": [
@@ -781,7 +786,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "e63cc1a47eb1cb339a6772cdc298517e148207a7",
+      "remoteHeadSha": "11afb6ae26d1fff2a205219c6912252cde192e4a",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -790,7 +795,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0286 internal SESSION command-port candidate 9/9 actual isolated SQLite and 14/14 legacy command regressions. Public SESSION admission remains held. Replan workspace invalidation and manual prior scope reviewed in pinned source only. Recover exact public source tree in permitted isolated runtime, wire trusted sessionReminderProjection only into explicit v16 after targeted actual command/receipt/lifecycle tests, adapt existing held-denial v16 fixture to actual admission, verify legacy profiles, stale plan/manual scopes, retirement and restart. Then sealed v16 migration/backup/restore staging and active restore epoch. Preserve v1-v15 migration prefix. P4-M01/M02 open, 0/5, 0/3; overall 12/33, 4/11 closed. R0 ADR-024; native FX-14, installs, CI, private data, paid services, release and A7 held.",
+  "nextAuthorizedAction": "EV-0287 real component SESSION seam verified 10/10 plus 23/23 command regressions (33/33 total). Full app v16 admission remains held: agent direct Git and public ZIP blocked. Obtain exact public source archive of verified live main (owner attachment if runtime still cannot fetch), verify against Git tree, then wire explicit v16 trusted projection and execute actual store dispatcher/receipt, legacy denial, stale replan/manual and retirement tests before admission. Then sealed v16 migration/backup/restore staging and active restore epoch. Preserve v1-v15 prefix, P4 0/5 and 0/3, overall 12/33 and 4/11; ADR-024 R0; no native FX-14, installs, CI, private transfer, paid services, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -927,6 +932,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0286-p4-session-command-candidate.md",
       "role": "EV-0286 internal SESSION opt-in port, 9/9 actual isolated SQLite + 14/14 existing non-session command regression (23/23 total current scope). Projection/event/transaction and CommandError doubles; full-store source acquisition blocked; no public admission. EV-0285 actual 199/199 historical retained, not summed. P4 0/5, 0/3; overall 12/33, 4/11 closed."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0287-p4-session-reminder-seam.md",
+      "role": "EV-0287 actual component seam, disk-backed SQLite, real projection/dispatcher/retirement/lifecycle/event/invalidation; 10/10 new +23/23 retained command tests, 33/33 combined. Synthetic academic readers and transaction/receipt wrapper; full application source blocked, no production admission or source change. P4 0/5, 0/3; overall 12/33, 4/11 closed."
     }
   ],
   "existingGovernance": {
@@ -959,6 +968,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "ed48f18ea1269aff8aba053ce57a261c556d825100ff4aa7de3356e31386003c"
+    "canonicalSha256": "3c6fbe48d2ff560bbf425e99aa4529c0b69df08e3448c5a74acdbbc4c7e63503"
   }
 }
