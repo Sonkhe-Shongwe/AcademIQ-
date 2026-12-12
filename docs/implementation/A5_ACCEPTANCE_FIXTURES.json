@@ -258,8 +258,8 @@
       "route": "portable",
       "input": "Reminder R generation 1 scheduled; target revision -> generation 2; inject lost cancel response and repeat receipt.",
       "expected": "Generation 2 not blindly scheduled while cancel unknown; durable operation/receipt survives restart; no double apply.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-12-EV-0298-p4-planning-reconciliation-and-fx13-closure.md"
     },
     {
       "id": "FX-14",

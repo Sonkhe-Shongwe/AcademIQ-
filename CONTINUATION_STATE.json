@@ -79,7 +79,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12; foundation 0/4; original delivery checks 12/33, packages 4/11, P0-P3 bounded accepted. P4 0/5 milestones, 0/3 checks. All 8 TG and 37 full groups open. Optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+    "summary": "AC 0/12; foundation 0/4; original delivery checks 13/33, packages 4/11, P0-P3 bounded accepted. P4 2/5 implemented and verified, 1/3 checks (FX-13/P4-C01 bounded portable). All 8 TG and 37 full groups open. Optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -352,7 +352,7 @@
     },
     {
       "path": "src/portable/core/planning_proposals.cjs",
-      "purpose": "Actual v16 retirement and reminder suppression on accepted plan verified EV-0294; same-host planner journey pending.",
+      "purpose": "EV-0298 Actual v16 reminder-aware proposal preview and acceptance/rejection; legacy preview shape unchanged.",
       "status": "tested"
     },
     {
@@ -367,7 +367,7 @@
     },
     {
       "path": "src/portable/workspace/calendar_ui.cjs",
-      "purpose": "EV-0296 actual integrated v16 reminder management HTTP journey and affected UI regression; exact tested blob 39200205c8461068e807c9b8a852f342773c95bd. Browser/keyboard remains pending.",
+      "purpose": "EV-0298 Actual calendar review displays count and affected session times, no automatic replacement reminder; HTTP verified, browser pending.",
       "status": "tested"
     },
     {
@@ -437,7 +437,7 @@
     },
     {
       "path": "src/portable/core/session_retirement.cjs",
-      "purpose": "EV-0283 additive immutable retirement ledger, scoped atomic suppression and replan preservation, actual v16 store tested.",
+      "purpose": "EV-0298 Shared retirement inspection for reviewed impact and atomic suppression; actual v16 tested.",
       "status": "tested"
     },
     {
@@ -524,6 +524,16 @@
       "path": "docs/evidence/history/2026-12-12-EV-0296-continuation.json",
       "purpose": "Exact pre-audit EV-0296 native state and all original artifact metadata; historical only, no live authority.",
       "status": "implemented"
+    },
+    {
+      "path": "tests/portable/reminder_workspace_fixture.cjs",
+      "purpose": "EV-0298 Synthetic v16 fixture supports real controller reopen; exact test helper.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/integrated_plan_reminder_http.test.cjs",
+      "purpose": "EV-0298 Actual same-host plan/replan/restart/reminder retirement, unknown and stale/replay fixture.",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -532,10 +542,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0296 integrated v16 management: 90/90 targeted (1 new HTTP journey, 89 regression). EV-0294 443/443 + 1/1 earlier HTTP retained at prior source, not added. Browser/keyboard, same-host planner/restart, disabled review and native finality remain. EV-0297 docs only; no rerun or credit.",
+    "evidenceSummary": "EV-0298 99/99 targeted, actual same-host plan/replan/restart, FX-13 current actual controller passed with synthetic receipts. M01/M02 verified, P4-C01 passed once. EV-0296 90/90 and EV-0294 443/443+1/1 prior evidence retained, not added. Actual browser/keyboard, native adapter and FX-15 target proof remain.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
-      "Remaining 21 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11, P3-C03/FX-12 accepted at bounded scope.",
+      "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
       "TG01-TG08 (37 full experiment groups incomplete)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
       "Broader accessibility, supported-target runtime and rights verification"
@@ -571,7 +581,8 @@
       "P2-C03",
       "P3-C01",
       "P3-C02",
-      "P3-C03"
+      "P3-C03",
+      "P4-C01"
     ],
     "sourceRevision": {
       "headSha": null,
@@ -650,8 +661,8 @@
     {
       "id": "AQ-P4-M01-CANDIDATE",
       "severity": "medium",
-      "summary": "EV-0296 integrated v16 academic/calendar/reminder management actual HTTP journey passed and affected presentation regressions passed. Browser/keyboard, integrated restart through host, native adapter finality and applicable gate evidence remain.",
-      "mitigation": "Complete bounded restart/reopen, planner preview/accept through the same host, disabled reminder review where required by adopted scope, and browser/keyboard evidence using existing permitted environment. No policy bypass, native activation or new installation. Review fixed milestone proofs individually, not artificial credit."
+      "summary": "EV-0298 bounded M01/M02 and portable FX-13 passed; actual integrated plan review, replan and host/controller restart verified. Browser/keyboard, native adapter finality and FX-15 target/FX-14 remain.",
+      "mitigation": "Obtain browser/keyboard evidence for integrated P4 in existing permitted runtime; reconcile target/native authority and original FX-15/14 requirements. No policy bypass or new installation. Current-list management only; explicit review before reconfiguration, no automatic re-enable. No mandatory standalone disabled-rule UI identified in C07/FX-13/15."
     }
   ],
   "blockers": [
@@ -697,7 +708,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "ab2f5f353cc84c601b37ea677684b044565cd3e9",
+      "remoteHeadSha": "9f4a6d65cd0849b8d259c21bdb9a3ec0a03e561c",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -706,7 +717,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0296 consolidated v16 host with signed task/assessment/session/custom reminder creation, explicit/relative revision, acknowledgement, cancellation and automatic suppression, 90/90 current targeted checks (1 new integrated HTTP journey, 89 regression). Next finish coherent user journey: actual same-host plan preview/accept/replan, restart/reopen, explicit review of disabled reminders if required by adopted scope, then browser/keyboard evidence in an existing permitted runtime, batching only indispensable owner-local checks. Assess existing fixed P4-M01/M02/M04/M05 proofs independently; no native FX-14, no new scope or snooze. EV-0294 443/443 +1/1 prior evidence retained, not cumulative. P4 0/5 and 0/3, total 12/33 and 4/11. Existing loopback browser policy blocker retained; no bypass. R0 ADR-024, installs, CI, private transfer, paid services, release, A7 held. Reuse available public reconstruction; no routine owner upload.",
+  "nextAuthorizedAction": "EV-0298 P4 reminder-aware integrated planning/replan and restart 99/99 targeted; M01/M02 verified and shared portable FX-13/P4-C01 passed. Next P4-M04/M05: prepare one bounded actual integrated browser/keyboard journey using the existing permitted owner-local runtime if indispensable; verify common workspace, all reminder controls, reviewed plan impact/reject/accept, restart and fallback. No bypass/install or repeated unaffected tests. FX-15 portable+target still requires target evidence; FX-14 actual native adapter held pending applicable explicit authority. Do not expand scope, auto-reenable disabled rules or add snooze; richer disabled history UI nonblocking absent adopted requirement. P4 2/5 verified and 1/3 checks; overall 13/33, 4/11 packages. R0 ADR-024; native activation, installation, CI, private transfer, paid services, release and A7 held. Keep existing public reconstruction and minimize owner transfers.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -795,6 +806,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0297-documentation-health-audit.md",
       "role": "EV-0297 structural audit and live-document reconciliation; no new product evidence or authority."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0298-p4-planning-reconciliation-and-fx13-closure.md",
+      "role": "EV-0298 actual same-host planner/restart and bounded portable FX-13 closure, 99/99 targeted."
     }
   ],
   "existingGovernance": {
@@ -827,6 +842,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "6ccabee354b9d1a11843c2507016f4cd1972e2a67cd71bf17e569dcf0c981863"
+    "canonicalSha256": "65a0c671acb889b351423fac5479fc337c6ac3ffcaa4760f0bcb180fff5daf92"
   }
 }

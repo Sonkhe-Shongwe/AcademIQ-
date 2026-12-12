@@ -747,3 +747,7 @@ Common academic/calendar/reminder host, signed management of all four targets, t
 ## 2026-12-12 | EV-0297 documentation health audit
 
 Reconciled live P4 capability, risk, gates, authority routing and entry points; compacted continuation metadata with exact prior-state archive. Original checks, history, source/test evidence and unresolved obligations retained. No product or acceptance change.
+
+## 2026-12-12 | EV-0298 P4 reminder-aware planning and FX-13 closure
+
+Actual v16 reminder impact preview, rejection/acceptance and restart; 99/99 targeted. P4-M01/M02 verified bounded portable, original FX-13/P4-C01 passed once. Native, browser and FX-15 target obligations remain. 13/33 checks; packages 4/11.

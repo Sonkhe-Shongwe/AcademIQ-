@@ -301,6 +301,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0295 | [Product consolidation review](2026-12-12-EV-0295-product-consolidation-review.md) | Nine actual HTTP screens and offline walkthrough; separate runtime surfaces; next coherent P4 workspace, no credit |
 | EV-0296 | [Integrated v16 reminder workspace](2026-12-12-EV-0296-integrated-v16-reminder-workspace.md) | 90/90 targeted checks, one actual integrated management journey; browser/native pending |
 | EV-0297 | [Documentation health audit](2026-12-12-EV-0297-documentation-health-audit.md) | Repository-wide structural scan, live state compaction with exact archive, current P4 guide/scorecard reconciliation; no product credit |
+| EV-0298 | [P4 plan review, restart and FX-13 bounded closure](2026-12-12-EV-0298-p4-planning-reconciliation-and-fx13-closure.md) | 99/99 targeted, same-host plan/replan/restart; M01/M02 and FX-13 portable passed, M03 held, M04/M05 partial |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

@@ -1,10 +1,10 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-12: EV-0296 integrated v16 academic/calendar/reminder host, 90/90 targeted checks; browser/keyboard and native evidence remain.
+Updated 2026-12-12: EV-0298 reminder-aware plan review and restart; 99/99 targeted checks; M01/M02 and FX-13/P4-C01 verified bounded portable.
 
 ## Product development dashboard (primary)
 
-P0/P1/P2/P3 accepted at bounded scope. P4-M01/M02/M04/M05 portable persistence, reconciliation, fallback and integrated management active under ADR-024; see [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
+P0/P1/P2/P3 accepted at bounded scope. P4-M01/M02 verified bounded portable; M04/M05 fallback and integrated management active under ADR-024; see [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
 
 | Package | Deliverable | Implemented milestones | Verified milestones | Formal checks | Closure |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -12,7 +12,7 @@ P0/P1/P2/P3 accepted at bounded scope. P4-M01/M02/M04/M05 portable persistence, 
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P2 | Tasks, assessments and overview | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P3 | Calendar and replanning | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic benchmark EV-0266 |
-| P4 | Reminder intent and native delivery | 0/5 (0%) | 0/5 (0%) | 0/3 | Active M01/M02/M04/M05; EV-0296 actual integrated management 90/90 targeted; restart/browser/finality pending, native held |
+| P4 | Reminder intent and native delivery | 2/5 (40%) | 2/5 (40%) | 1/3 | EV-0298 M01/M02 and portable FX-13 passed; M04/M05 partial, browser/target/finality pending, M03 native held |
 | P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P6 | Academic updates and revisions | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P7 | Curriculum coverage | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
@@ -20,19 +20,17 @@ P0/P1/P2/P3 accepted at bounded scope. P4-M01/M02/M04/M05 portable persistence, 
 | P9 | Integrated quality and recovery | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 | P10 | Packaging and release readiness | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 
-Packages formally closed: 4/11 (36.4%). Original delivery checks earned: 12/33 (36.4%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
+Packages formally closed: 4/11 (36.4%). Original delivery checks earned: 13/33 (39.4%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
 
 ## Active P4 milestone evidence
 
 | Milestone | Status | Decisive evidence / remaining work |
 | --- | --- | --- |
-| P4-M01 | In progress; actual v16 session, sealed custody and older-snapshot epoch fence verified | [EV-0288](evidence/2026-12-12-EV-0288-p4-v16-session-admission.md): actual command/lifecycle. [EV-0289](evidence/2026-12-12-EV-0289-p4-sealed-v16-custody.md): sealed custody. [EV-0291](evidence/2026-12-12-EV-0291-p4-older-snapshot-epoch-fence.md): actual controller 7/7 and 419/419 affected regression, older snapshot generation jump without weakening ordinary insertion. Full [implementation record](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md) and evidence register retain earlier evidence. |
-
-| P4-M02 | In progress; fixed-store and epoch worker verified with synthetic receipts | [EV-0282](evidence/2026-12-12-EV-0282-p4-full-store-worker-pass.md): actual worker. [EV-0290](evidence/2026-12-12-EV-0290-p4-bounded-v16-epoch-controller.md): FX-13 scenario. [EV-0291](evidence/2026-12-12-EV-0291-p4-older-snapshot-epoch-fence.md): older restore and prior fence regressions passed; actual adapter finality remains; bounded fallback and management subsequently passed EV-0294/0296. |
-
+| P4-M01 | Verified, bounded portable; FX-13/P4-C01 passed | [EV-0298](evidence/2026-12-12-EV-0298-p4-planning-reconciliation-and-fx13-closure.md): actual persisted intent/outbox, command revision and receipt replay across restart; [EV-0288](evidence/2026-12-12-EV-0288-p4-v16-session-admission.md), [EV-0289](evidence/2026-12-12-EV-0289-p4-sealed-v16-custody.md) and [EV-0291](evidence/2026-12-12-EV-0291-p4-older-snapshot-epoch-fence.md) retained. No native credit. |
+| P4-M02 | Verified, bounded portable; same FX-13 shared check counted once | EV-0298 current actual controller rerun: unknown cancellation fences replacement across restart, final trusted synthetic receipt reconciled once, duplicate ignored, replacement issued once. EV-0282/0290/0291 evidence retained; actual OS adapter finality still open. |
 | P4-M03 | Held; native delivery not admitted | FX-14/P4-C02 and six TG02 experiment groups open; installed adapter and observations need applicable authority. |
 | P4-M04 | Partial; actual fallback and integrated management verified at HTTP scope | [EV-0294](evidence/2026-12-12-EV-0294-p4-actual-fallback-and-http.md): 443/443 affected and 1/1 HTTP; [EV-0296](evidence/2026-12-12-EV-0296-integrated-v16-reminder-workspace.md): 90/90 targeted. Browser blocked before assertions; external finality and original closure proof remain. |
-| P4-M05 | Partial; integrated portable journey | EV-0296: one active DB, common navigation, all four forms, revise/complete/withdraw/cancel/acknowledge and stale epoch rejection. Same-host planner/restart, disabled review where required, keyboard and native observations remain. No milestone or formal credit. |
+| P4-M05 | Partial; integrated portable journey | EV-0296: one active DB, common navigation, all four forms, revise/complete/withdraw/cancel/acknowledge and stale epoch rejection. EV-0298 actual plan preview/accept/reject, retained versus retired reminder, missed replan and host/controller restart; 99/99 targeted. Keyboard and native observations remain; no M05 credit. |
 
 ## Completed P3 milestone evidence
 
@@ -56,7 +54,7 @@ Packages formally closed: 4/11 (36.4%). Original delivery checks earned: 12/33 (
 | P2-M04 | Verified, bounded portable | [EV-0206](evidence/2026-12-12-EV-0206-p2-m04-bounded-closure.md): 465/465 across 29 suites, 290 core/recovery, 102 HTTP, 73 browser, 60 exact pins; 56 new and 409 affected regressions. DAG validation, cross-module confirmation, completion/reopen history, receipt replay, estimate/effort/submission independence, v12 sealed recovery. Original FX-08/P2-C02 passed. EV-0200–0205 candidate and verification history retained. |
 | P2-M05 | Verified, bounded portable + original target fixture accepted | [EV-0211](evidence/2026-12-12-EV-0211-p2-m05-portable-pass.md) 490 newly executed +14 retained (504 coverage, 67 pins); [EV-0217](evidence/2026-12-12-EV-0217-p2-target-build-pass.md) 13/13 native, offline build, 39 pins; [EV-0223](evidence/2026-12-12-EV-0223-p2-bounded-closure.md) original FX-09 accepted, actual restart and matched logical readback plus owner keyboard confirmation. Surplus refresh STOPs retained; no COMPLETE receipt or third post-readback claim. |
 
-Counts apply at their exact pins; never sum overlapping suites. P2-C01/FX-07 EV-0186, C02/FX-08 EV-0206, C03/FX-09 EV-0223 accepted. Assessment-linked reminder reconciliation, broader evidence-linked editing, session-bound review and ordinary-user/product acceptance remain open.
+Counts apply at their exact pins; never sum overlapping suites. P2-C01/FX-07 EV-0186, C02/FX-08 EV-0206, C03/FX-09 EV-0223 accepted. Assessment-linked reminder reconciliation subsequently verified at bounded portable P4 scope. Broader evidence-linked editing, session-bound review and ordinary-user/product acceptance remain open.
 
 ## Active engineering support
 
@@ -82,8 +80,8 @@ Counts apply at their exact pins; never sum overlapping suites. P2-C01/FX-07 EV-
 | Metric | Current |
 | --- | ---: |
 | Accepted planning milestones | 5/8 (62.5%) |
-| P-series packages started | 4/11 (36.4%) |
-| Full delivery checks | 12/33 (36.4%) |
+| P-series packages started (including active P4) | 5/11 (45.5%) |
+| Full delivery checks | 13/33 (39.4%) |
 | Product AC-01–AC-12 | 0/12 |
 | Foundation F-01–F-04 | 0/4 |
 | Technical gates TG01–TG08 | 0/8 |
@@ -106,7 +104,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: P4-M01/M02/M04 [durable intent and reconciliation](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md), EV-0296 integrated v16 workspace and all four reminder targets, 90/90 targeted checks; next same-host planning and restart, browser/keyboard in permitted runtime, applicable closure. EV-0294 prior evidence retained. TG02/TG05 retained; native delivery held. Agent browser policy blocks navigation; no bypass or new installs.
+Next: P4-M04/M05 [current implementation](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md), EV-0298 integrated plan/replan/restart and bounded FX-13 passed. Obtain actual browser/keyboard evidence in an existing permitted runtime and reconcile FX-15 target/FX-14 authority. TG02/TG05 open; native delivery held. Agent browser policy blocks navigation; no bypass or installs. Live state owns action.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

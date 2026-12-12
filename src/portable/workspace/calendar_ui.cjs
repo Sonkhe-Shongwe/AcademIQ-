@@ -155,6 +155,12 @@ function renderReview(r,c,ui,labels,baseline=[]){
  body+='<section><h2>Current confirmed sessions in selected range</h2><ol>'+old.sort((a,b)=>a.interval.startUtcMs-b.interval.startUtcMs).map(x=>'<li>'+esc(name(x.taskId))+' · '+esc(localInterval(x.interval,c.view.zone))+' · '+esc(x.state)+(x.locked?' · Locked':'')+'</li>').join('')+'</ol></section>';
  body+='<section><h2>Proposed sessions in selected range</h2><ol>'+scope.sort((a,b)=>a.interval.startUtcMs-b.interval.startUtcMs).map(x=>'<li>'+esc(name(x.taskId))+' · '+esc(localInterval(x.interval,c.view.zone))+' · '+esc(x.state)+(x.locked?' · Locked':'')+'</li>').join('')+'</ol></section>';
  body+='<section><h2>Unscheduled work</h2><p>Total shortfall: '+unscheduled.reduce((a,x)=>a+x.remainingMinutes,0)+' minutes</p><ul>'+unscheduled.map(x=>'<li>'+esc(name(x.taskId))+' · '+x.remainingMinutes+' minutes · '+esc(x.reason)+'</li>').join('')+'</ul></section>';
+ if(r.reminderImpact){
+  const impacts=r.reminderImpact,byId=new Map(old.map(x=>[x.id,x]));
+  if(impacts.some(x=>!byId.has(x.sessionId)))throw Error('CONFLICT');
+  const n=impacts.reduce((sum,x)=>sum+x.enabledCount,0);
+  body+='<section><h2>Reminder impact</h2><p>'+esc(n)+' active session reminder(s) will be disabled if accepted. No replacement reminder is automatically created. Native cancellation still requires reconciliation; this review does not confirm external cancellation.</p>'+ (impacts.length?'<ul>'+impacts.map(x=>{const prior=byId.get(x.sessionId);return '<li>'+esc(name(prior.taskId))+' · '+esc(localInterval(prior.interval,c.view.zone))+' · '+esc(x.enabledCount)+' active reminder(s); prior session history retained</li>';}).join('')+'</ul>':'<p>No reminder-linked sessions will be retired.</p>')+'</section>';
+ }
  return body+form('AcceptPlan',ctx,'','Accept proposal')+form('RejectPlan',ctx,'','Reject proposal')+back;
 }
 module.exports={isCalendar:op=>ops.has(op),renderCalendar,renderReview,command,acceptPayload,view,url,taskLabels,renderCapacity};

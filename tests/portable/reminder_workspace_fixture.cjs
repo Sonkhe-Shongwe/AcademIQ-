@@ -14,7 +14,7 @@ function fixture(){
  const dir=fs.mkdtempSync(path.join(root,'fallback-http-')),[cust,back,gens,active]=['cust','back','gens','active'].map(n=>path.join(dir,n));for(const p of [cust,back,gens,active])fs.mkdirSync(p,{mode:0o700});
  const s=openSessionReminderStore(path.join(dir,'seed.sqlite'));let first,older;
  try{s.initialize(w,'Synthetic','Africa/Johannesburg');require('../../src/portable/core/file_custody.cjs').openCustody(s,cust,w);createSessionReminderBackup(s,cust,back,w,'Seed');const backup=path.join(back,'backup-Seed');first=stageSessionReminderRestore(backup,gens,w,'First');older=stageSessionReminderRestore(backup,gens,w,'Older');}finally{s.close();}
- const ctl=openSessionReminderController({root:active,generations:gens,workspaceId:w,boundary:createBoundary(require('../../docs/implementation/A5_REQUEST_SCHEMAS.json')),enabledOperations:p4ReminderOperations});let seq=0;
+ const config={root:active,generations:gens,workspaceId:w,boundary:createBoundary(require('../../docs/implementation/A5_REQUEST_SCHEMAS.json')),enabledOperations:p4ReminderOperations};let ctl=openSessionReminderController(config),seq=0;
  try{
   const selection=ctl.activate({operationId:'Initial',expected:null,target:first,replacementConfirmed:true}),e=selection.epoch;
   const apply=(operation,payload)=>{const c={contractVersion:1,workspaceId:w,commandId:'Browser'+(++seq),operation,payload,expectedVersions:{}};c.expectedVersions=ctl.reminderScope(e,JSON.stringify(c));return ctl.execute(e,JSON.stringify(c));};
@@ -23,7 +23,7 @@ function fixture(){
   const items=ctl.reminderFallback(e,a+5*M).items,ack=items[0];apply('AcknowledgeReminder',{occurrenceId:ack.occurrenceId,generation:ack.generation});
   const due=items[1],op='schedule-'+due.occurrenceId+'-'+due.generation;ctl.reminderIssue(e,op,1);ctl.reminderRecord(e,op,1,'UNSUPPORTED',2);
   const app=openReminderWorkspace(ctl,{now:()=>a+5*M,pageSize:2});
-  return {ctl,app,e,ids,labels,configure,apply,restore:()=>ctl.activate({operationId:'Restore',expected:selection,target:older,replacementConfirmed:true}),version:()=>ctl.read(e,t=>t.getVersion(w))};
+  return {get ctl(){return ctl;},reopen(){ctl.close();ctl=openSessionReminderController(config);return ctl;},app,e,ids,labels,configure,apply,restore:()=>ctl.activate({operationId:'Restore',expected:selection,target:older,replacementConfirmed:true}),version:()=>ctl.read(e,t=>t.getVersion(w))};
  }catch(e){ctl.close();throw e;}
 }
 if(require.main===module){const f=fixture();f.app.listen().then(url=>console.log(url)).catch(e=>{f.ctl.close();throw e;});process.once('SIGTERM',()=>f.app.close().then(()=>{f.ctl.close();process.exit(0);},()=>process.exit(1)));}
