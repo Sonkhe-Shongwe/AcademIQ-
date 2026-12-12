@@ -643,3 +643,7 @@ Consolidate active documentation, retire consumed command bodies to exact histor
 ## 2026-12-12 | EV-0271 P4 typed reminder trigger resolver
 
 Pure non-session trigger resolver, 20/20 actual isolated Node at exact blobs. No public command admission, migration change, native dispatch or earned milestone credit. Trusted target projection, transactional lifecycle and full-store verification pending.
+
+## 2026-12-12 | EV-0272 P4 internal reminder command candidate
+
+Non-session target projection and internal configure/cancel/acknowledge candidate, 14/14 isolated SQLite with academic/transaction doubles. No public command admission, migration change, native dispatch or earned milestone credit. Lifecycle, dispatcher and full-store verification pending.
