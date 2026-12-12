@@ -25,7 +25,7 @@ function validateCandidate(context,candidate){
  if(candidate.inputDigest!==context.inputDigest){add('STALE_INPUT');return invalid();}
  if(candidate.sessions.length>MAX_ROWS||candidate.unscheduled.length>MAX_ROWS)return result('UNKNOWN',[{code:'RESOURCE_LIMIT',recordId:null}]);
  try{if(utf8Bytes(canonical(candidate))>MAX_BYTES)return result('UNKNOWN',[{code:'RESOURCE_LIMIT',recordId:null}]);}catch{add('CANDIDATE_SHAPE');return invalid();}
- const {snapshot,horizon}=context.input;
+ const {snapshot,horizon}=context.input,history=new Set(snapshot.historySessionIds);
  const tasks=new Map(),baseline=new Map(),protectedIds=new Set(),candidateIds=new Map(),cutoffs=new Map(),work=new Map(),indegree=new Map(),successors=new Map();
  for(const t of snapshot.tasks){
   if(!id(t.id)||tasks.has(t.id)||!Number.isSafeInteger(t.remainingMinutes)||t.remainingMinutes<0||t.remainingMinutes>525600||typeof t.eligible!=='boolean'||typeof t.splittable!=='boolean'||!['OPEN','COMPLETED','SPLIT','ARCHIVED'].includes(t.state)||t.eligible&&t.state!=='OPEN'){add('TASK_INPUT');continue;}
@@ -48,8 +48,9 @@ function validateCandidate(context,candidate){
   baseline.set(s.id,s);
   // Historical, manual, locked and out-of-horizon records are not implicitly
   // removed or rewritten by a proposed task allocation.
-  if(s.locked||s.state!=='PLANNED'||s.taskId===null||!contained(s.interval,horizon))protectedIds.add(s.id);
+  if(s.locked||s.state!=='PLANNED'||s.planId===null||s.taskId===null||history.has(s.id)||!contained(s.interval,horizon))protectedIds.add(s.id);
  }
+ for(const k of history)if(!baseline.has(k))add('PROTECTED_INPUT',k);
  for(const s of snapshot.protectedWork){
   const b=baseline.get(s.id);
   if(!b||!(b.locked||b.state==='COMPLETED')||!eq(s.interval,b.interval)||s.taskId!==b.taskId||s.moduleId!==b.moduleId||s.version!==b.version||s.locked!==b.locked||s.state!==b.state){add('PROTECTED_INPUT',s.id);continue;}

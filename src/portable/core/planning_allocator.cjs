@@ -19,7 +19,8 @@ function allocate(context,{maxSteps=MAX_STEPS,shouldCancel=()=>false,strategy='P
  const tasks=new Map(),work=new Map(),pred=new Map(),succ=new Map(),degree=new Map(),cutoffs=new Map(context.cutoffs.map(c=>[c.taskId,c]));
  for(const t of snapshot.tasks){if(tasks.has(t.id)||!Object.hasOwn(priority,t.priority))return result('UNKNOWN','TASK_INPUT',null,null,steps);tasks.set(t.id,t);work.set(t.id,{minutes:0,end:-Infinity});pred.set(t.id,[]);succ.set(t.id,[]);degree.set(t.id,0);}
  for(const e of snapshot.dependencies){if(!tasks.has(e.predecessorId)||!tasks.has(e.successorId))return result('UNKNOWN','DEPENDENCY_INPUT',null,null,steps);pred.get(e.successorId).push(e.predecessorId);succ.get(e.predecessorId).push(e.successorId);degree.set(e.successorId,degree.get(e.successorId)+1);}
- const fixed=snapshot.sessions.filter(s=>s.locked||s.state!=='PLANNED'||s.taskId===null||!within(s.interval,horizon));
+ const history=new Set(snapshot.historySessionIds);
+ const fixed=snapshot.sessions.filter(s=>s.locked||s.state!=='PLANNED'||s.planId===null||s.taskId===null||history.has(s.id)||!within(s.interval,horizon));
  const usedIds=new Set(snapshot.sessions.map(s=>s.id)),sessions=[...fixed],reserved=[],successorStart=new Map();
  for(const s of fixed){
   const i=s.interval;if(s.state==='MISSED'||!overlap(i,horizon))continue;

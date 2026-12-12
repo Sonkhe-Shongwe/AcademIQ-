@@ -44,11 +44,11 @@ CREATE TRIGGER session_task_module_update BEFORE UPDATE OF task_id,module_id,wor
  BEGIN SELECT RAISE(ABORT,'SESSION_TASK_MODULE'); END;
 CREATE TRIGGER session_event_no_update BEFORE UPDATE ON session_event BEGIN SELECT RAISE(ABORT,'SESSION_EVENT_IMMUTABLE'); END;
 CREATE TRIGGER session_event_no_delete BEFORE DELETE ON session_event BEGIN SELECT RAISE(ABORT,'SESSION_EVENT_IMMUTABLE'); END;`;
-function snapshot({workspace,tasks,edges,sessions,availability,commitments,deadlines,eligibleTaskIds,activeModuleIds}){
+function snapshot({workspace,tasks,edges,sessions,availability,commitments,deadlines,eligibleTaskIds,activeModuleIds,historySessionIds=[]}){
  if(!workspace||!id(workspace.id)||!version(workspace.version)||typeof workspace.zone!=='string'||!workspace.zone)fail('CONFLICT');
  const w=workspace.id;
- if(![tasks,edges,sessions,availability,commitments,deadlines,eligibleTaskIds,activeModuleIds].every(Array.isArray))fail('INVALID_INPUT');
- if([tasks,edges,sessions,eligibleTaskIds,activeModuleIds].some(x=>x.length>limit))fail('RESOURCE_LIMIT');
+ if(![tasks,edges,sessions,availability,commitments,deadlines,eligibleTaskIds,activeModuleIds,historySessionIds].every(Array.isArray))fail('INVALID_INPUT');
+ if([tasks,edges,sessions,eligibleTaskIds,activeModuleIds,historySessionIds].some(x=>x.length>limit))fail('RESOURCE_LIMIT');
  const projected=workload(w,tasks,edges,sessions),eligible=new Set(eligibleTaskIds),taskIds=new Set(projected.tasks.map(t=>t.id));
  if(eligible.size!==eligibleTaskIds.length||[...eligible].some(k=>!taskIds.has(k)))fail('CONFLICT');
  const work=projected.tasks.map(t=>{
@@ -60,13 +60,15 @@ function snapshot({workspace,tasks,edges,sessions,availability,commitments,deadl
   if(s.plan_id!==null&&!id(s.plan_id))fail('CONFLICT');
   return Object.freeze({id:s.id,moduleId:s.module_id,taskId:s.task_id,planId:s.plan_id,interval:interval({startUtcMs:s.start_utc_ms,endUtcMs:s.end_utc_ms,zone:s.zone}),locked:s.locked===1,state:s.state,version:s.version});
  });
+ const sessionIds=new Set(baseline.map(s=>s.id)),history=new Set(historySessionIds);
+ if(history.size!==historySessionIds.length||[...history].some(k=>!id(k)||!sessionIds.has(k)))fail('CONFLICT');
  // Retain all rows, including inactive dependency endpoints and historical
  // sessions; eligibility is explicit, never silently delete a blocker.
  const moduleIds=new Set(baseline.filter(s=>s.moduleId!==null).map(s=>s.moduleId));
  if(activeModuleIds.some(k=>!moduleIds.has(k)))fail('CONFLICT');
  return Object.freeze({workspaceId:w,workspaceVersion:workspace.version,zone:workspace.zone,
   tasks:Object.freeze(work),dependencies:projected.dependencies,sessions:Object.freeze(baseline),
-  protectedWork:projected.protectedWork,sessionRisks:sessionRisks(baseline,eligibleTaskIds,activeModuleIds),availability:Object.freeze([...availability]),
+  protectedWork:projected.protectedWork,historySessionIds:Object.freeze([...history].sort()),sessionRisks:sessionRisks(baseline,eligibleTaskIds,activeModuleIds),availability:Object.freeze([...availability]),
   commitments:Object.freeze([...commitments]),deadlines:Object.freeze([...deadlines])});
 }
 function planningWorkloadPort({db,w,guard,work,planning,lifecycle}){
@@ -76,10 +78,11 @@ function planningWorkloadPort({db,w,guard,work,planning,lifecycle}){
   if(!workspace)fail('PERMISSION_DENIED');
   const tasks=bounded('SELECT * FROM task WHERE workspace_id=? ORDER BY id LIMIT ?'),
    edges=bounded('SELECT * FROM task_dependency WHERE workspace_id=? ORDER BY predecessor_id,successor_id LIMIT ?'),
-   sessions=bounded('SELECT * FROM study_session WHERE workspace_id=? ORDER BY id LIMIT ?');
+   sessions=bounded('SELECT * FROM study_session WHERE workspace_id=? ORDER BY id LIMIT ?'),
+   historySessionIds=bounded('SELECT DISTINCT session_id FROM session_event WHERE workspace_id=? ORDER BY session_id LIMIT ?').map(r=>r.session_id);
   const moduleIds=[...new Set(sessions.filter(s=>s.module_id!==null).map(s=>s.module_id))];
   const activeModuleIds=moduleIds.filter(k=>lifecycle.activity(k).active);
-  return snapshot({workspace,tasks,edges,sessions,activeModuleIds,availability:planning.list('SetAvailability'),commitments:planning.list('SetCommitment'),deadlines:planning.deadlines(),eligibleTaskIds:tasks.filter(t=>t.state==='OPEN'&&work.taskEligible(t)).map(t=>t.id)});
+  return snapshot({workspace,tasks,edges,sessions,activeModuleIds,historySessionIds,availability:planning.list('SetAvailability'),commitments:planning.list('SetCommitment'),deadlines:planning.deadlines(),eligibleTaskIds:tasks.filter(t=>t.state==='OPEN'&&work.taskEligible(t)).map(t=>t.id)});
  }
  return Object.freeze({read});
 }

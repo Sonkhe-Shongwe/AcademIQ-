@@ -78,7 +78,13 @@ function buildContext(snapshot,request,{digest,shouldCancel=()=>false,preference
  if(request.reason==='MISSED'){
   if(!id(request.missedSessionId)||!snapshot.sessions.some(s=>s.id===request.missedSessionId&&s.state==='MISSED'))fail('CONFLICT');
  }else if(request.missedSessionId!==null)fail('INVALID_INPUT');
- const normalized={contractVersion:1,horizon,reason:request.reason,missedSessionId:request.missedSessionId,preferences:normalizePreferences(preferences,horizon),snapshot};
+ // Trusted storage supplies event-bearing identities. Direct synthetic callers
+ // without event rows may omit the list; explicit malformed lists fail closed.
+ const history=snapshot.historySessionIds===undefined?[]:snapshot.historySessionIds;
+ if(!Array.isArray(history))fail('CONFLICT');if(history.length>MAX_ROWS)fail('RESOURCE_LIMIT');
+ const existing=new Set(snapshot.sessions.map(s=>s.id)),historySet=new Set(history);
+ if(historySet.size!==history.length||history.some(k=>!id(k)||!existing.has(k)))fail('CONFLICT');
+ const normalized={contractVersion:1,horizon,reason:request.reason,missedSessionId:request.missedSessionId,preferences:normalizePreferences(preferences,horizon),snapshot:{...snapshot,historySessionIds:[...historySet].sort()}};
  const serialized=canonical(normalized);
  if(bytes(serialized)>MAX_BYTES)fail('RESOURCE_LIMIT');
  const inputDigest=digest(serialized);if(!hash(inputDigest))fail('INVALID_INPUT');

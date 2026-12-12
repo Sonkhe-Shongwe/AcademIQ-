@@ -38,7 +38,8 @@ function score(context,r){
  }
  // Disruption uses same-task overlapping minutes, not provisional IDs; no
  // credit for historical or unrelated work. Evaluate only movable baseline.
- const original=byTask(snapshot.sessions.filter(s=>!s.locked&&s.interval.startUtcMs>=horizon.startUtcMs&&s.interval.endUtcMs<=horizon.endUtcMs),horizon);
+ const history=new Set(snapshot.historySessionIds);
+ const original=byTask(snapshot.sessions.filter(s=>!s.locked&&s.planId!==null&&!history.has(s.id)&&s.interval.startUtcMs>=horizon.startUtcMs&&s.interval.endUtcMs<=horizon.endUtcMs),horizon);
  const planned=byTask(r.candidate.sessions,horizon);
  let oldMs=0,retainedMs=0;
  for(const [k,rows] of original){oldMs+=rows.reduce((n,i)=>n+i.endUtcMs-i.startUtcMs,0);retainedMs+=intersect(rows,planned.get(k)??[]);}

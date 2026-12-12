@@ -419,12 +419,12 @@
     },
     {
       "path": "src/portable/core/planning_workload.cjs",
-      "purpose": "EV-0232 v14 protected session schema and read-only unified workload candidate",
-      "status": "verified"
+      "purpose": "EV-0232 v14 protected session schema and read-only unified workload candidate; EV-0245 history protection integrated, isolated checks only at new pins",
+      "status": "tested"
     },
     {
       "path": "tests/portable/planning_workload.test.cjs",
-      "purpose": "EV-0232 13 isolated snapshot and read-port cases",
+      "purpose": "EV-0232 13 isolated snapshot and read-port cases; EV-0245 history protection integrated, isolated checks only at new pins",
       "status": "tested"
     },
     {
@@ -444,8 +444,8 @@
     },
     {
       "path": "src/portable/core/planning_context.cjs",
-      "purpose": "EV-0234 bounded canonical scheduler context candidate; trusted digest port",
-      "status": "verified"
+      "purpose": "EV-0234 bounded canonical scheduler context candidate; trusted digest port; EV-0245 history protection integrated, isolated checks only at new pins",
+      "status": "tested"
     },
     {
       "path": "tests/portable/planning_context.test.cjs",
@@ -454,8 +454,8 @@
     },
     {
       "path": "src/portable/core/planning_validator.cjs",
-      "purpose": "EV-0235 independent candidate hard-constraint validator",
-      "status": "verified"
+      "purpose": "EV-0235 independent candidate hard-constraint validator; EV-0245 history protection integrated, isolated checks only at new pins",
+      "status": "tested"
     },
     {
       "path": "tests/portable/planning_validator.test.cjs",
@@ -484,8 +484,8 @@
     },
     {
       "path": "src/portable/core/planning_allocator.cjs",
-      "purpose": "EV-0240 deterministic validated baseline allocator candidate",
-      "status": "verified"
+      "purpose": "EV-0240 deterministic validated baseline allocator candidate; EV-0245 history protection integrated, isolated checks only at new pins",
+      "status": "tested"
     },
     {
       "path": "tests/portable/planning_allocator.test.cjs",
@@ -494,13 +494,13 @@
     },
     {
       "path": "src/portable/core/planning_comparison.cjs",
-      "purpose": "EV-0241 bounded validated strategy comparison and provisional objective",
-      "status": "verified"
+      "purpose": "EV-0241 bounded validated strategy comparison and provisional objective; EV-0245 history protection integrated, isolated checks only at new pins",
+      "status": "tested"
     },
     {
       "path": "tests/portable/planning_comparison.test.cjs",
-      "purpose": "EV-0241 15 isolated comparison tests",
-      "status": "verified"
+      "purpose": "EV-0241 15 isolated comparison tests; EV-0245 history protection integrated, isolated checks only at new pins",
+      "status": "tested"
     },
     {
       "path": "tests/portable/planning_benchmark.test.cjs",
@@ -526,6 +526,11 @@
       "path": "tests/portable/planning_session_delta.test.cjs",
       "purpose": "EV-0244 11/11 isolated synthetic Node checks",
       "status": "tested"
+    },
+    {
+      "path": "tests/portable/planning_history_protection.test.cjs",
+      "purpose": "EV-0245 seven targeted isolated protection checks; Node/SQLite runtime pending",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -534,7 +539,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0243 m242 COMPLETE 96/96 owner-supplied, 6 suites, 13 exact pins, 6 paired benchmarks; max comparison call 29.456 ms, peak RSS 102780928 bytes, sampled incremental private max 10952704 bytes lower bound. M03/FX-11 bounded verified, P3 3/5, 2/3; 11/33 overall, 3/11 closed. TG04 remains open. EV-0244: 11/11 actual isolated Node 22.16.0 synthetic session-delta tests at exact source/test bytes; not integrated, FX-12 open.",
+    "evidenceSummary": "EV-0243 96/96 owner-observed, M03/FX-11 bounded verified. EV-0244 11/11 actual isolated Node session delta. EV-0245 108/108 connector-isolated checks (8 new, 100 rerun), scoped history projection and protected context/allocator/validator/comparison; Node/SQLite and FX-12 pending. P3 3/5, 2/3; 11/33 overall, 3/11 closed; TG04 open.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 22 original delivery checks; P0/P1/P2 3/3 each and P3-C01/FX-10, P3-C02/FX-11 accepted at bounded scope.",
@@ -680,7 +685,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "cf1469c52d4be85061387efbe337d6680349091a",
+      "remoteHeadSha": "333af0692a5ccc115301533c1d3fc90844393944",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -689,7 +694,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0244 P3-M04 active: isolated session delta 11/11; next incorporate trusted manual/history identity into context/allocator, preview/reject/accept lifecycle, fresh version/digest and independent revalidation, atomic scoped write/receipt and session event integration; reviewed cutoff/preference boundary, v14 recovery, FX-12 runtime. M05 and full TG04 open. P3 3/5 verified, 2/3 formal, 11/33 overall, 3/11 closed. No owner-local action pending. R0 ADR-024; no native replay/expansion, installs, CI, live data, paid services, private transfer, release or A7.",
+  "nextAuthorizedAction": "EV-0245 P3-M04 active: trusted history/manual protection integrated in portable scheduling source; 108/108 connector-isolated checks, Node/SQLite pending. Next persistent PreviewPlan/RejectPlan/AcceptPlan lifecycle: workspace version/digest and fresh independently validated candidate, atomic scoped write/receipt, session event integration; reviewed cutoff/preference boundary, v14 recovery and FX-12 runtime. M05/full TG04 open. P3 3/5 verified, 2/3 formal, 11/33 overall, 3/11 closed. No owner-local action pending. R0 ADR-024; no native expansion, installs, CI, live data, paid services, private transfer, release or A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -830,6 +835,10 @@
     {
       "path": "docs/evidence/2026-12-12-EV-0244-p3-m04-session-delta.md",
       "role": "EV-0244 M04 session reconciliation candidate; 11/11 isolated, integration and FX-12 pending"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0245-p3-m04-history-protection.md",
+      "role": "EV-0245 integrated portable manual/event history protection; 108/108 isolated, real runtime pending"
     }
   ],
   "existingGovernance": {
@@ -862,6 +871,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "85ab36e95e89764f2c165d0f2780b93a5856bc8c67e2baf56e173cb79fefce8b"
+    "canonicalSha256": "d3e799b31fa9fbb0a8947686289ede69da46c43c2ab0ebbf77b7db26502e8e16"
   }
 }
