@@ -36,7 +36,7 @@ See [scorecard](PROJECT_STATUS_CURRENT.md), [gate consolidation](implementation/
 
 All original R-01–R-11 remain open; no new risk IDs or closure inferred. R-11: bounded portable academic domain, DB+blob recovery, writable activation, desired reminder fencing and offline migration custody passed EV-0124/0126/0128/0131; native academic v7 custody/epoch and target FX-06 remain pending. R-02/R-09: EV-0133 reported preserved artifacts and 252 cached archives; exact resolved graph/features and extracted source integrity still required before P1 build; no redistribution clearance. R-06/R-07: reported local clean older HEAD at preflight is not current sync, hook or off-device evidence. R-03/R-10: P0 bounded measurements retained; actual representative workload, native scheduling and ordinary-user proof remain applicable later. R-01/R-04/R-05/R-08 retain original mitigations. See [active target plan](implementation/P1_TARGET_VERIFICATION_PLAN.md) and [gate consolidation](implementation/A5_GATE_CONSOLIDATION.md).
 
-## Current residual review (P2 closure EV-0223)
+## Current residual review (P3 closure EV-0266 / P4-M01 EV-0267)
 
 All R-01–R-11 remain open; no new IDs or certification. Prior exact review: [EV-0223 revision](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/RISK_REGISTER.md).
 
@@ -44,10 +44,10 @@ All R-01–R-11 remain open; no new IDs or certification. Prior exact review: [E
 | --- | --- |
 | R-01, R-05 | Typed time, reviewed status and unknowns tested in P2; varied source corpus, source trust, extraction and evidence-linked review remain open. |
 | R-02, R-09 | P1/P2 reviewed 252 desktop dependencies; P2 20 store dependencies and 11,266 unpacked files checked EV-0217. No production redistribution, branding, ordinary-user custody or final rights clearance. |
-| R-03 | P0 sampled envelope retained; representative specialist workloads, full cold/warm protocol and target performance remain open. |
-| R-04 | P3 TG04 independent validation, infeasibility/unknown distinction, DST, durable locks and target benchmark remain open. No optimizer commitment. |
+| R-03 | P0 sampled envelope retained; P3 w265 six Windows pairs, max observed 48.305 ms, sampled incremental private max 12992512 bytes, reserve held; full integrated envelope, controlled idle/cold/warm and general target performance remain open. |
+| R-04 | P3 bounded independent validation, infeasibility/unknown, DST, locks and Windows benchmark passed EV-0266. Identical baseline/comparison digests on six paired workloads; broader TG04 and optimizer disposition remain open. |
 | R-06, R-07, R-08 | Structural validation and expected-HEAD checks retained. Local sync, ACL/hooks and off-device backup unknown; diagnostic generalization and bounded capture limits remain backlog. P2 extra refresh marker repeatedly absent; no third post-readback or COMPLETE runner receipt. Do not replay. |
-| R-10 | Native closed-app reminder delivery and fallback still open; desired intent is not actual delivery. |
-| R-11 | P1 native custody EV-0150, P2 v10–v12 recovery and transaction tests and actual bounded restart EV-0223 retained; broader native migration, scheduler consistency, power-loss, ordinary-user and production recovery open. |
+| R-10 | Native closed-app reminder delivery and fallback still open; desired intent is not actual delivery. P4-M01 isolated outbox candidate 13/13 EV-0267; full store and lost-cancel fence pending. |
+| R-11 | P1 native custody EV-0150, P2 v10–v12 recovery and transaction tests and actual bounded restart EV-0223, P3 v13/v14 proposal and sealed recovery EV-0252/0263 retained; broader native migration, scheduler consistency, power-loss, ordinary-user and production recovery open. |
 
 See [P2 closure](evidence/2026-12-12-EV-0223-p2-bounded-closure.md), [gate consolidation](implementation/A5_GATE_CONSOLIDATION.md), [diagnostic policy](implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md) and [scorecard](PROJECT_STATUS_CURRENT.md). Historical mitigations and evidence retained.

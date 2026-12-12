@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-12: EV-0267 P4-M01 isolated reminder outbox foundation tested.
+Updated 2026-12-12: EV-0268 documentation health maintenance; EV-0267 P4-M01 implementation unchanged.
 
 ## Product development dashboard (primary)
 

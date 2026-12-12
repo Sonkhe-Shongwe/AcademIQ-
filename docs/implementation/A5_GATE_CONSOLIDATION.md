@@ -5,7 +5,7 @@ P3 closure EV-0266 reconciliation: P0/P1/P2/P3 bounded delivery accepted EV-0110
 | Gate | Current bounded evidence | Decisive residual |
 | --- | --- | --- |
 | TG01 | P0 elevated installed offline shell, 2/2 measured journeys (26/26), guarded install/removal and retained DBs; approved sampled envelope passed | Ordinary-user target/accessibility, version-to-version upgrade, full cold/warm and representative integrated resources |
-| TG02 | Reminder intent model | Installed native identity, schedule/cancel, closed-app/offline delivery, reconciliation and fallback |
+| TG02 | Legacy task follow-up intent model; EV-0267 isolated outbox/observation migration candidate 13/13 actual SQLite, not active | Installed native identity, schedule/cancel, closed-app/offline delivery, reconciliation and fallback |
 | TG03 | Generated PDF/table, synthetic corpus, leaf worker termination | Varied held-out corpus, row/cell anchors, review burden, bounded native isolation/resources |
 | TG04 | EV-0239/0243/0252 bounded independent validator, DST/timeout, feasible/overloaded 1/5/10-module pairs and durable proposal/lock/recovery; EV-0260/0263 integrated calendar and approved preferences 630/630 at current preference pins | Windows w265 6/6 target pairs EV-0266; broader formal experiment-group/idle/integrated resource/optimizer disposition remains |
 | TG05 | P0 recovery/custody, P1 v7 scoped DB+blob recovery and native FX-06, P2 v10–v12 scoped migration/transactions/recovery and native FX-09 restart EV-0223 | Broader native migration, scheduler reconciliation, ordinary-user custody and full product integration |

@@ -1,6 +1,6 @@
 # AcademIQ | Documentation index
 
-Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live state](../CONTINUATION_STATE.json) at verified HEAD. This index is navigation, not independent authority. Current scope and next action: consult live state and scorecard; P0/P1/P2 bounded closure retained; P3 portable next. Dated research and evidence are historical.
+Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live state](../CONTINUATION_STATE.json) at verified HEAD. This index is navigation, not independent authority. Current scope and next action: consult live state and scorecard; P0–P3 bounded closure retained; P4 portable active. Dated research and evidence are historical.
 
 ## Current authority, product and delivery
 
@@ -16,6 +16,8 @@ Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live
 - [Diagnostic and verification framework](implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md) (active engineering support; local-first, no CI activation); [completed diagnostic preflight](implementation/ADVF_PREFLIGHT_HANDOFF.md) and [completed P2 workspace handoff](implementation/P2_WORKSPACE_VERIFICATION_HANDOFF.md); historical, not executable authority.
 - **Closed P1:** [Windows target plan](implementation/P1_TARGET_VERIFICATION_PLAN.md), [native academic adapter](../src/native/p1_target/README.md), [completed WSL verification handoff](implementation/P1_WSL_VERIFICATION_HANDOFF.md).
 - **Closed P2:** [closure](evidence/2026-12-12-EV-0223-p2-bounded-closure.md), [portable M05 handoff](implementation/P2_M05_VERIFICATION_HANDOFF.md), [consumed Windows target handoff](implementation/P2_NATIVE_VERIFICATION_HANDOFF.md), [native FX-09 source](../src/native/p2_target/README.md).
+- **Closed P3:** [closure](evidence/2026-12-12-EV-0266-p3-bounded-closure.md), [consumed integrated handoff](implementation/P3_M05_VERIFICATION_HANDOFF.md), [consumed Windows benchmark](implementation/P3_TG04_TARGET_BENCHMARK_PLAN.md).
+- **Active P4:** [implementation and residuals](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md).
 - [Historical P0 native adapter design](implementation/P0_NATIVE_ADAPTER_PROPOSAL.md), [historical feasibility probe](implementation/P0_NATIVE_PROBE_PLAN.md)
 
 ## Adopted A5 blueprint and implementation contracts
@@ -43,6 +45,7 @@ Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live
 ## Continuation and custody
 
 - [Protocol and canonical prompt](continuation/PROTOCOL.md#master-continuation-prompt), [collaboration](continuation/COLLABORATION.md), [toolkit](continuation/README.md)
+- [EV-0267 pre-maintenance snapshot](evidence/history/2026-12-12-EV-0267-continuation.json): exact archived inventory, historical only.
 - [Historical continuation snapshot](evidence/history/2026-12-12-EV-0223-continuation.json): exact pre-maintenance state; not live authority.
 - [Native schema](continuation/state.schema.json), [validator](continuation/validate_state.py), [migration mapping](continuation/MIGRATION_2026-12-09.md), [historical predecessor](evidence/history/2026-12-09-pre-eos-continuation.json)
 - [Operation template](continuation/OPERATION_TEMPLATE.md), [handover template](continuation/HANDOVER_TEMPLATE.md)
