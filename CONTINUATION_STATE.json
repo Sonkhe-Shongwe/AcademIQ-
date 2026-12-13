@@ -632,6 +632,16 @@
       "path": "docs/evidence/history/2026-12-13-EV-0383-pre-maintenance-continuation.json",
       "purpose": "Exact pre-maintenance inventory, no live authority.",
       "status": "verified"
+    },
+    {
+      "path": "src/portable/core/ane_background_session.cjs",
+      "purpose": "EV-0384 actual 17/17 synthetic background-session composition, target adapter and v16 integration pending.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/ane_background_session.test.cjs",
+      "purpose": "EV-0384 17/17 isolated Node checks, synthetic journal and tray surface.",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -640,7 +650,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0382 exact EV-0380 owner-reported TARGET_COMPLETE, 2/2 human observed, 44/44 retained, 18/18 actual readiness, existing binary reused, no compile/repeated application tests, resource and clean child/bridge exit proof. ANE-07 earned 7/9 (77.8%); formal acceptance unchanged.",
+    "evidenceSummary": "EV-0382 actual 2/2 owner-observed elevated popups, 44/44 retained, 18/18 readiness, clean exit and resource proof. EV-0384 17/17 actual isolated Node background-session checks with pinned host/policy; synthetic journal and tray surface only. ANE 7/9 (77.8%); formal acceptance unchanged.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -806,7 +816,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "5dfa57298f9262daae5ebdb112ee751a82ef3178",
+      "remoteHeadSha": "0c3fbe5b8ac6da215133d3277875628c27462292",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -815,7 +825,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0382 ADR-054 fulfilled and consumed: TARGET_COMPLETE, 2/2 actual owner-observed popups, distinct occurrences, mutation fence, restart no replay, child/bridge exit 0, no force; 44/44 reused, no recompile, 18/18 readiness, 125 samples within limits. ANE-07 earned 7/9 (77.8%), +11.1 pp. Next ANE-08: implement explicit consenting background/tray session lifecycle under existing bounded source/no-effect authority, reuse ANE host and presentation primitives, test hide/reopen, consent/quiet/mute, exit, restart and no replay; actual tray target requires applicable separate authority. ANE-09 ordinary-user follows. No replay of ADR-054. P4 2/5,1/3; overall 13/33,4/11; FX-14/15 and fully terminated-process open. No SDK/install/settings/startup, dependencies, production, CI, P5, A7 or release. R0.",
+  "nextAuthorizedAction": "EV-0384 consenting background-session controller implemented and 17/17 isolated Node checks passed against exact existing host/policy blobs; synthetic journal/surface only. ANE-08 remains 0. Next integrate into bounded synthetic v16 host and implement replaceable Windows tray adapter source; verify custody/settlement, consent withdrawal, hide/reopen, exit and restart without replay. Actual tray effects need fresh applicable separate authority; do not replay ADR-054. ANE-09 ordinary-user follows. ANE 7/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 and fully terminated-process open. No SDK/install/settings/startup, dependencies, production, CI, P5, A7 or release. R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -996,6 +1006,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0383-documentation-health.md",
       "role": "EV-0383 documentation synchronization and compaction; no new authority or product evidence."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0384-ane-background-session-source.md",
+      "role": "EV-0384 17/17 actual isolated Node checks, background session source; target and full v16 integration pending; no score change."
     }
   ],
   "existingGovernance": {
@@ -1028,6 +1042,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "ff86eebf1d93eb612de5e43f99172b9727702e259a0d661882ddb83636c29646"
+    "canonicalSha256": "19e7e71b177ef759e6a044b046b8934ef281a7211b30aa21f13f46db99a49dbc"
   }
 }
