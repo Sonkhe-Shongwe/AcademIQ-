@@ -54,3 +54,4 @@ EV-0375 / ADR-052: owner approved exact EV-0374 recovery. [Current handoff](P4_A
 EV-0376: ADR-052 recovery stopped at PRIOR_RESULT_MISMATCH before compilation or popup invocation; malformed final suite hash in expected manifest identified. [Read-only recovery evidence](../evidence/2026-12-13-EV-0376-ane-recovery-evidence-stop.md). No replay.
 
 EV-0377: original owner receipts and 12 log hashes agree; corrected manifest and strict admission functions passed 12/12 local fixture tests. [New recovery handoff](P4_ANE_RECOVERY_V2_HANDOFF.md) held for fresh authority. No actual compile or desktop evidence.
+EV-0378 / ADR-053: exact EV-0377 recovery approved. [Current handoff](P4_ANE_RECOVERY_V2_HANDOFF.md) admitted once; reuse 44/44 only after local revalidation, then corrected compilation and bounded target. No new runtime evidence.

@@ -1,8 +1,8 @@
-# EV-0377 | Corrected evidence recovery (HELD)
+# EV-0378 | Corrected evidence recovery (ADR-053 adopted)
 
-PROPOSED ONLY. Do not execute until explicitly adopted in live state. EV-0372 and EV-0375 consumed. One fresh bounded corrected recovery under all ADR-051 and ADR-052 safeguards. Prior attempts consumed; no replay. Corrected manifest uses exact recovered final SHA-256 and validates all six suite identities, counts, hash formats and original failure stage. Revalidate original local receipt, six suite receipts and log hashes, Windows receipt, archive/runtime/source pins, absent target/compiled markers before reuse. No repeated application tests if admission passes. Compile once with explicit existing System.Core.dll reference; at most two generic app-owned popups from distinct isolated v16 reminders in one interactive session, resource ceiling 350000000 bytes and reserve 500000000 bytes, durable restart no replay, exact child/bridge exit and honest owner observation. Fresh attempt custody only, five-minute bounded target, stop on mismatch or uncertainty, no automatic retry. No SDK, new dependencies, install, system settings, UAC/account/startup/task/service changes, production, CI, release, P5 or A7. R0. Original FX-14/15 and fully terminated-process and ordinary-user obligations preserved. Requires explicit owner adoption before fresh compile or display.
+APPROVED, PREPARED, not issued. Owner adopted exact EV-0377 recovery under ADR-053. Execute once; no replay. EV-0372 and EV-0375 consumed. One fresh bounded corrected recovery under all ADR-051 and ADR-052 safeguards. Prior attempts consumed; no replay. Corrected manifest uses exact recovered final SHA-256 and validates all six suite identities, counts, hash formats and original failure stage. Revalidate original local receipt, six suite receipts and log hashes, Windows receipt, archive/runtime/source pins, absent target/compiled markers before reuse. No repeated application tests if admission passes. Compile once with explicit existing System.Core.dll reference; at most two generic app-owned popups from distinct isolated v16 reminders in one interactive session, resource ceiling 350000000 bytes and reserve 500000000 bytes, durable restart no replay, exact child/bridge exit and honest owner observation. Fresh attempt custody only, five-minute bounded target, stop on mismatch or uncertainty, no automatic retry. No SDK, new dependencies, install, system settings, UAC/account/startup/task/service changes, production, CI, release, P5 or A7. R0. Original FX-14/15 and fully terminated-process and ordinary-user obligations preserved. Explicit owner approval recorded under ADR-053; only this pinned macro is admitted.
 
-Pre-staged command for use only after adoption.
+Current admitted command.
 
 ```powershell
 & {
@@ -18,7 +18,7 @@ while ($null -ne $i) { if (-not $i.Exists -or ($i.Attributes -band [IO.FileAttri
 git -C $root -c http.version=HTTP/1.1 fetch origin main
 if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
 $runnerPath = 'research/probes/p4_ane_recovery_v2/run.py'
-$rev = git -C $root log -1 --format=%H origin/main -- $runnerPath
+$rev = 'f021482426b0374abe2c184ea30fceb732eb0a8a'
 if ($LASTEXITCODE -ne 0 -or $rev -notmatch '^[0-9a-f]{40}$') { throw 'REVISION_UNAVAILABLE' }
 $parent = git -C $root rev-parse "$rev^"
 if ($LASTEXITCODE -ne 0 -or $parent -cne 'ae6bbd091cc806b47fff4363e114cc598cd03a34') { throw 'REVISION_MISMATCH' }

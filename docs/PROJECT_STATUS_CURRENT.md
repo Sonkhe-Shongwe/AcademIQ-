@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0377 original 12/12 log hashes match, corrected recovery manifest, 12/12 local gate fixture tests; fresh target authority pending. ANE 6/9 (66.7%), formal acceptance unchanged.
+Updated 2026-12-13: ADR-053 / EV-0378 exact corrected recovery approved; 44/44 retained subject to local revalidation; compile/display unexecuted. ANE 6/9 (66.7%), formal acceptance unchanged.
 
 ## Product development dashboard (primary)
 
