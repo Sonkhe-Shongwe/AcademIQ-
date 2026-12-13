@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0391 ADR-056 approved exact automatic target; retained 38/38, 15 isolated cases, target PREPARED not ISSUED. ANE 7/9 (77.8%); formal P4 2/5, 1/3.
+Updated 2026-12-13: EV-0392 38/38 reused +15/15 actual changed Node tests; target STOP/TRAY/DELIVERY_UNKNOWN at second popup; ADR-056 consumed, read-only diagnosis. ANE 7/9 (77.8%); formal P4 2/5, 1/3.
 
 ## Product development dashboard (primary)
 
