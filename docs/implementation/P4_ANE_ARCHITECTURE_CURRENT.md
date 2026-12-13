@@ -32,6 +32,8 @@ EV-0382 sampled 125 resource observations: peak combined envelope 249954816 byte
 
 - [Typed session](../../src/portable/core/ane_typed_session.cjs) and [SQLite reference ledger](../../src/portable/core/ane_sqlite_ledger.cjs): EV-0400 10/10 actual no-effect portable tests with unchanged presentation host/policy and synthetic controller/presenter. Explicit Linux-only typed v16 route and matching Rust typed methods are source only; actual native transport and Windows-compatible v16 custody still required. Historical changed-source regressions remain pending.
 
+- [Journal channel](../../src/portable/core/ane_journal_channel.cjs): EV-0401 7/7 actual no-effect reference tests, identity/sequence/resource fences; matching native frame endpoint source only. Actual native transport and v16 custody remain open. [Affected v16 handoff](P4_ANE_TYPED_V16_HANDOFF.md) prepared.
+
 ## Next delivery sequence
 
 1. ANE-07 earned. Reuse EV-0382 and original 44 affected checks at unchanged pins; no repeat compilation or consumed handoff.

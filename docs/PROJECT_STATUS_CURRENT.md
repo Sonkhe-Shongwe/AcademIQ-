@@ -1,10 +1,10 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0400 typed lifecycle 10/10 portable SQLite/reference-host checks; native typed journal operations and v16 opt-in route source only. Native binding/full host and affected regression pending. EV-0398 presenter verified, ADR-058 consumed. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
+Updated 2026-12-13: EV-0401 typed journal channel 7/7 portable SQLite reference tests; native frame endpoint source only. Affected v16 22-check no-effect batch prepared; native transport/full host pending. EV-0398 presenter verified, ADR-058 consumed. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
 
 ## Product development dashboard (primary)
 
-P0/P1/P2/P3 accepted at bounded scope. P4-M01/M02 verified bounded portable; M03–M05 remain partial; ANE-07 actual desktop verified EV-0382; ANE-08 consenting tray verified EV-0395; ANE-09 standard-user presenter verified EV-0398, EV-0400 typed lifecycle 10/10 portable checks, native typed operations/v16 route source only; actual native binding and full host pending; see [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
+P0/P1/P2/P3 accepted at bounded scope. P4-M01/M02 verified bounded portable; M03–M05 remain partial; ANE-07 actual desktop verified EV-0382; ANE-08 consenting tray verified EV-0395; ANE-09 standard-user presenter verified EV-0398, EV-0400 typed lifecycle 10/10, EV-0401 reference channel 7/7 portable; native endpoint source and v16 affected batch prepared, actual native binding/full host pending; see [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
 
 | Package | Deliverable | Implemented milestones | Verified milestones | Formal checks | Closure |
 | --- | --- | ---: | ---: | ---: | --- |

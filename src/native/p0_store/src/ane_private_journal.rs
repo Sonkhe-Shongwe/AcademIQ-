@@ -289,3 +289,101 @@ mod tests {
          assert_eq!(s.claim(&u).unwrap(),"DECLINED");
      }
  }
+
+
+// Bounded synchronous frame endpoint; no transport, launch, renderer or OS effects.
+pub(crate) struct AneJournalEndpoint {
+    storage: Option<AneJournalStorage>,
+    nonce: String,
+    workspace: String,
+    seq: u32,
+    blocked: bool,
+}
+fn channel_integer(s:&str)->StoreResult<i64> {
+    let n=s.parse::<i64>().map_err(|_|StoreError::Guard("ANE_CHANNEL_NUMBER"))?;
+    if n.to_string()!=s{return guard("ANE_CHANNEL_NUMBER");} Ok(n)
+}
+fn channel_ticket(a:&[&str])->StoreResult<AneTicket>{
+    if a.len()!=4{return guard("ANE_CHANNEL_FIELDS");}
+    let t=AneTicket{occurrence:a[0].into(),generation:channel_integer(a[1])?,epoch:channel_integer(a[2])?,trigger:channel_integer(a[3])?};
+    validate_ticket(&t)?;Ok(t)
+}
+fn channel_request(a:&[&str],w:&str)->StoreResult<AneSettlement>{
+    if a.len()!=6{return guard("ANE_CHANNEL_FIELDS");}
+    let q=AneSettlement{request:a[0].into(),workspace:w.into(),ticket:channel_ticket(&a[1..5])?,kind:a[5].into()};
+    validate_request(&q,w)?;Ok(q)
+}
+fn ticket_frame(t:&AneTicket)->String{format!("{}\t{}\t{}\t{}",t.occurrence,t.generation,t.epoch,t.trigger)}
+impl AneJournalEndpoint {
+    pub(crate) fn new(storage:AneJournalStorage,nonce:&str)->StoreResult<Self>{
+        if nonce.len()!=32||!nonce.bytes().all(|c|c.is_ascii_digit()||matches!(c,b'a'..=b'f'))||
+          storage.workspace.is_empty()||storage.workspace.len()>96||!storage.workspace.bytes().all(|c|c.is_ascii_alphanumeric()||c==b'_'||c==b'-'){return guard("ANE_CHANNEL_PROFILE");}
+        let workspace=storage.workspace.clone();
+        Ok(Self{storage:Some(storage),nonce:nonce.into(),workspace,seq:0,blocked:false})
+    }
+    pub(crate) fn handle(&mut self,frame:&str)->StoreResult<String>{
+        if self.blocked||self.storage.is_none()||self.seq>=16384{return guard("ANE_CHANNEL_BLOCKED");}
+        let result=self.handle_inner(frame);
+        if result.is_err(){self.blocked=true;}
+        result
+    }
+    fn handle_inner(&mut self,frame:&str)->StoreResult<String>{
+        if frame.is_empty()||frame.len()>524288||!frame.bytes().all(|c|c==b'\t'||(32..=126).contains(&c)){return guard("ANE_CHANNEL_FRAME");}
+        let fields:Vec<&str>=frame.split('\t').collect();
+        if fields.len()<3||fields[0]!=self.nonce||channel_integer(fields[1])?!=i64::from(self.seq)+1{return guard("ANE_CHANNEL_IDENTITY");}
+        self.seq+=1;
+        let op=fields[2];let a=&fields[3..];
+        let s=self.storage.as_mut().ok_or(StoreError::Guard("ANE_CHANNEL_BLOCKED"))?;
+        let rows:Vec<String>=match op {
+            "HISTORY" if a.is_empty()=>s.history()?.into_iter().map(|r|format!("{}\t{}",ticket_frame(&r.ticket),r.state)).collect(),
+            "SETTLEMENTS" if a.is_empty()=>{
+                let mut out=Vec::new();
+                for r in s.settlement_history()? {
+                    let q=r.settlement;
+                    let review=match(q.kind.as_str(),r.review.as_deref()){
+                        ("STOP",None)=>"",
+                        ("REVIEW",Some(v)) if !v.is_empty()&&v.len()<=64&&v.bytes().all(|c|c.is_ascii_alphanumeric()||c==b'_'||c==b'-')=>v,
+                        _=>return guard("ANE_CHANNEL_REVIEW"),
+                    };
+                    out.push(format!("{}\t{}\t{}\t{}\t{}",q.request,ticket_frame(&q.ticket),q.kind,review,r.outcome));
+                } out
+            },
+            "CLAIM"=>vec![s.claim(&channel_ticket(a)?)?.into()],
+            "RECORD" if a.len()==5=>vec![s.record(&channel_ticket(&a[..4])?,a[4])?.into()],
+            "BEGIN" if a.len()==7=>{
+                let q=channel_request(&a[..6],&self.workspace)?;
+                vec![s.begin_settlement(&q,if a[6].is_empty(){None}else{Some(a[6])})?.into()]
+            },
+            "FINISH" if a.len()==7=>{
+                let q=channel_request(&a[..6],&self.workspace)?;
+                let proved=match a[6]{"0"=>false,"1"=>true,_=>return guard("ANE_CHANNEL_FIELDS")};
+                vec![s.finish_settlement(&q,proved)?.into()]
+            },
+            "CLOSE" if a.is_empty()=>{s.boundary()?;self.storage.take();vec!["CLOSED".into()]},
+            _=>return guard("ANE_CHANNEL_FIELDS"),
+        };
+        let mut reply=format!("{}\t{}\t{}",self.nonce,self.seq,op);
+        for row in rows {reply.push('\n');reply.push_str(&row);}
+        if reply.len()>524288||!reply.bytes().all(|c|c==b'\t'||c==b'\n'||(32..=126).contains(&c)){return guard("ANE_CHANNEL_FRAME");}
+        Ok(reply)
+    }
+}
+#[cfg(test)]
+mod channel_tests {
+    use super::*;
+    #[test]
+    #[ignore = "requires separately admitted ordinary-user Windows target"]
+    fn channel_roundtrip_and_replay_fence(){
+        let path=PathBuf::from(std::env::var_os("ACADEMIQ_FIXTURE_ROOT").expect("Use authorised target runner")).join("ane-channel-native");
+        let s=AneJournalStorage::open(&path,"W",true).unwrap();
+        let n="a".repeat(32);let mut endpoint=AneJournalEndpoint::new(s,&n).unwrap();
+        let h=format!("{n}\t1\tHISTORY");assert_eq!(endpoint.handle(&h).unwrap(),h);
+        let t=format!("occ-{}", "b".repeat(64));let q=format!("{n}\t2\tCLAIM\t{t}\t1\t1\t10");
+        assert_eq!(endpoint.handle(&q).unwrap(),format!("{n}\t2\tCLAIM\nISSUED"));
+        assert!(endpoint.handle(&q).is_err());
+        assert!(endpoint.handle(&format!("{n}\t3\tHISTORY")).is_err());
+        drop(endpoint);
+        let mut s=AneJournalStorage::open(&path,"W",false).unwrap();
+        assert_eq!(s.history().unwrap()[0].state,"UNKNOWN");
+    }
+}
