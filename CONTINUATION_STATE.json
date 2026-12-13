@@ -433,7 +433,7 @@
     },
     {
       "path": "src/portable/workspace/server.cjs",
-      "purpose": "EV-0406 explicit trusted no-effect platform v16/HTTP host source-connected; EV-0402 historical at original pins, affected regression pending.",
+      "purpose": "EV-0407 4/4 actual explicit platform HTTP/restore and 22/22 existing affected HTTP tests at EV-0406 pins, broader regression pending; no native acceptance.",
       "status": "implemented"
     },
     {
@@ -978,22 +978,32 @@
     },
     {
       "path": "tests/portable/ane_platform_workspace_http.test.cjs",
-      "purpose": "EV-0406 four authored actual v16/HTTP/restore cases using POSIX reference driver and durable journal child; not executed.",
-      "status": "implemented"
+      "purpose": "EV-0407 owner-returned 4/4 actual scoped v16/HTTP/restore checks, unchanged source; POSIX reference driver, owned SQLite journal and synthetic presenter.",
+      "status": "tested"
     },
     {
       "path": "research/probes/p4_v16_platform/run.py",
-      "purpose": "EV-0406 pinned 14-suite affected regression batch, prepared not issued.",
+      "purpose": "EV-0406 original attempt consumed, STOP count mismatch after eight PASS suites and successful custody script; no replay; EV-0407 recovery.",
       "status": "implemented"
     },
     {
       "path": "research/probes/p4_v16_platform/launch.ps1",
-      "purpose": "EV-0406 owner-local no-effect batch launcher, prepared not issued.",
+      "purpose": "EV-0406 original attempt consumed, STOP count mismatch after eight PASS suites and successful custody script; no replay; EV-0407 recovery.",
       "status": "implemented"
     },
     {
       "path": "docs/implementation/P4_V16_PLATFORM_VERIFICATION_HANDOFF.md",
-      "purpose": "EV-0406 sole actionable no-effect affected verification handoff.",
+      "purpose": "EV-0407 sole actionable recovery: validate original receipts/logs, run five unexecuted suites only.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_v16_platform_recovery/run.py",
+      "purpose": "EV-0407 exact retained receipt/log validation, custom report parsing and five unexecuted suites only; prepared, not issued.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_v16_platform_recovery/launch.ps1",
+      "purpose": "EV-0407 pinned recovery handoff launcher; prepared not issued.",
       "status": "implemented"
     }
   ],
@@ -1003,7 +1013,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0398 ordinary-user presenter COMPLETE; EV-0404 durable worker 7/7; EV-0405 platform scope 10/10; EV-0406 client contract 6/6 at exact pins, native driver/worker and explicit platform host source only. Four new actual v16 tests plus 152 affected checks prepared, unexecuted. EV-0402 historical at original pins. Native compile/ACL/full target pending. ANE 8/9.",
+    "evidenceSummary": "EV-0398 standard-user presenter COMPLETE; EV-0404 durable worker 7/7; EV-0405 scope 10/10; EV-0406 driver 6/6. EV-0407 owner-returned 35/35 checks in eight PASS suites (4 new platform integration, 22 HTTP, 9 activation), custody script exit 0, 1 TAP file pass, internal ten checks require raw receipt reconciliation. Correct inventory 152; five suites/107 unexecuted. Native compile/ACL/full target pending. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1142,7 +1152,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0406 native driver/worker and explicit platform host source; client 6/6 verified synthetic endpoint, affected regression prepared; native compile/ACL, executable/token/resource admission, native full ordinary-user host/restart pending. Fresh actual target authority required. Original M03-M05/FX-14/15 open.",
+      "summary": "EV-0407 new explicit platform v16/HTTP/restore 4/4 and affected HTTP/activation 31/31 passed at exact EV-0406 revision. Legacy report-count STOP, corrected recovery prepared for raw receipt reconciliation and five unexecuted suites. Native compile/ACL/resource/actual full ordinary-user host remain pending; fresh target authority required.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1169,7 +1179,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "35ffb4f41058d3305c72adbb980090babc9ea24f",
+      "remoteHeadSha": "0f79e1e51a0ecd1fd7f4554738c311ed29671e1c",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1178,7 +1188,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0406 driver contract 6/6 actual synthetic endpoint tests, native fixed-root worker and explicit no-effect platform host source-connected. Execute once the pinned no-effect affected v16/legacy regression batch (14 suites, expected 156 checks including four new actual platform v16/HTTP/restore cases with POSIX reference driver and owned journal) in existing private Ubuntu-24.04 using docs/implementation/P4_V16_PLATFORM_VERIFICATION_HANDOFF.md. PREPARED not ISSUED; existing ADR-024/050, no Windows effects or acquisition. Return receipt; preserve STOP/absent receipt, no replay. Resolve actual regressions, then consolidate native build/ACL/ordinary-user host/presenter/restart verification under applicable fresh authority. Native driver source uncompiled; actual Windows host admission, resource accounting and end-to-end native verification pending. Preserve EV-0398 presenter, no repeat of consumed grants. Original M03-M05/FX-14/15 fully terminated-process open. ANE 8/9, P4 2/5,1/3, overall 13/33,4/11. R0; no production, CI, P5, A7 or release.",
+  "nextAuthorizedAction": "EV-0407 reconciles EV-0406 owner-returned STOP, eight PASS suites 35/35 plus custody script exit 0/one TAP file pass, no reported assertion failures. Original attempt consumed, do not replay. Corrected inventory 152 checks, not 156; custom-report suites require their own parser. Run the sole EV-0407 pinned no-effect recovery handoff docs/implementation/P4_V16_PLATFORM_VERIFICATION_HANDOFF.md once: verify original binding, receipts and raw hashes including ten exact custody PASS markers; retain 45 checks only if verified; execute only five previously unexecuted suites (107 checks). PREPARED not ISSUED, existing ADR-024/050, no native effects/acquisition/CI. Return terminal receipt; preserve STOP or absent result. Then resolve actual residual failures and consolidate native compile/ACL/ordinary-user host/presenter/restart proof under applicable fresh authority. Native source remains uncompiled. Original M03-M05/FX-14/15 open; ANE 8/9, P4 2/5,1/3, overall 13/33,4/11. R0; no production, P5, A7 or release.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1451,6 +1461,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0406-v16-native-custody-driver.md",
       "role": "EV-0406 driver client 6/6 actual synthetic endpoint tests, native worker and no-effect host source; affected regression handoff prepared."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0407-v16-regression-count-reconciliation.md",
+      "role": "EV-0407 owner-returned EV-0406 STOP with eight PASS suites (35 checks), custody script exit 0/one TAP file, count mismatch; recovery prepared, 107 unexecuted checks."
     }
   ],
   "existingGovernance": {
@@ -1483,6 +1497,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "8219b856de93eda563f05e7c89bcc551ad0f1f22993cf9d8baa1b7f5a103aa5f"
+    "canonicalSha256": "b04ee6ff832bd4f02cfab6b0b04f7366be6991d3bf94a68f8731ef8a5f395f81"
   }
 }
