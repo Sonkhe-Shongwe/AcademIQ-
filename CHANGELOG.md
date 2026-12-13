@@ -823,3 +823,7 @@ Isolated quiescence journal, explicit reviewed settlement and durable request fe
 ## 2026-12-13 | EV-0316 combined synthetic desktop candidate
 
 ADR-040 one exact combined batch admitted. Actual v16 due rule to owned Windows popup source, 29/29 receipt unit tests, automatic dismissal/restore/exit and journal settlement candidate prepared; 57-test target batch and actual Windows execution pending. No acceptance change.
+
+## 2026-12-13 | EV-0317 combined launch argument STOP
+
+Preserve STOP ARGUMENTS and incorrect preflight message. Exact source unchanged; corrected direct WSL launch conditional on local absence and integrity checks. No acceptance change.

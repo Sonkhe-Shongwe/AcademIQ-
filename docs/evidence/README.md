@@ -320,6 +320,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0314 | [Custom v16 verification complete](2026-12-13-EV-0314-p4-custom-v16-verification-complete.md) | Owner-launched 25/25, actual v16 10/10, exit 0, no skips or native/product credit; batch consumed |
 | EV-0315 | [Custom quiescence refinement](2026-12-13-EV-0315-p4-custom-quiescence-refinement.md) | 16/16 actual journal tests with doubles, initial fixture failure corrected; 12 refined v16 cases pending; combined desktop slice proposed, no product credit |
 | EV-0316 | [Combined desktop prepared](2026-12-13-EV-0316-p4-combined-desktop-prepared.md) | ADR-040 one batch admitted, 29/29 receipt tests, Python syntax verified, target 57 and one actual popup pending, no product credit |
+| EV-0317 | [Combined launcher argument STOP](2026-12-13-EV-0317-p4-combined-launch-argument-stop.md) | WSL path loss, STOP ARGUMENTS before run; zero target tests/effects; conditional recovery, no product credit |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
