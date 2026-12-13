@@ -74,7 +74,7 @@ internal sealed class Presenter : ApplicationContext {
    string line=null;bool stop,fail;
    lock(gate){fail=invalid;stop=eof;if(commands.Count>0)line=commands.Dequeue();}
    if(fail){Stop(true);return;}
-   if(stop||elapsed.ElapsedMilliseconds>=300000){Stop(false);return;}
+   if(stop||elapsed.ElapsedMilliseconds>=140000){Stop(false);return;}
    if(popup!=null&&elapsed.ElapsedMilliseconds-shownAt>=25000){popup.Close();}
    if(line==null)return;
    if(line=="EXIT"){Stop(false);return;}
@@ -86,7 +86,7 @@ internal sealed class Presenter : ApplicationContext {
     else if(lastClosed!=key){Stop(true);return;}
     Emit("STOPPED",key);return;
    }
-   if(popup!=null||issued.Count>=32||!issued.Add(key)){Stop(true);return;}
+   if(popup!=null||issued.Count>=2||!issued.Add(key)){Stop(true);return;}
    active=key;layoutPassed=false;popup=new Popup();
    popup.FormClosed+=(s,e)=>{
     string closed=active;popup=null;active=null;
@@ -108,6 +108,7 @@ internal static class Program {
  [STAThread] static int Main(string[] args){
   Presenter presenter=null;
   try{
+   if(args.Length==3&&args[0]=="--supervise")return Supervisor.Run(args[1],args[2]);
    int expected;
    if(args.Length!=2||args[0]!="--session"||!int.TryParse(args[1],NumberStyles.None,CultureInfo.InvariantCulture,out expected)||expected<=0)return 2;
    using(var self=Process.GetCurrentProcess()){

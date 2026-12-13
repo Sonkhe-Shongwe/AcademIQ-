@@ -1,0 +1,46 @@
+"use strict";
+// Actual sealed v16, actual ANE loopback application host; simulated presentation only.
+const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {openSessionReminderStore}=require('../../src/portable/core/sqlite_store.cjs');
+const {openSessionReminderController}=require('../../src/portable/core/academic_activation.cjs');
+const {createSessionReminderBackup}=require('../../src/portable/core/private_backup.cjs');
+const {stageSessionReminderRestore}=require('../../src/portable/core/restore_staging.cjs');
+const {createBoundary}=require('../../src/portable/core/command_boundary.cjs');
+const {p4ReminderOperations}=require('../../src/portable/core/academic_records.cjs');
+const {openBoundedAneDesktopWorkspace}=require('../../src/portable/workspace/server.cjs');
+const trigger=Date.UTC(2099,0,1,9),iso=n=>new Date(n).toISOString().replace('.000','');
+const url='/?reminders=1',proof=r=>({...r,noVisibleEffect:true,noFutureEffect:true});
+const root=path.resolve(__dirname,'../../.academiq-local/p4-portable');fs.mkdirSync(root,{recursive:true,mode:0o700});
+function setup(){
+ const dir=fs.mkdtempSync(path.join(root,'ane-wire-host-')),[cust,back,gens,active]=['cust','back','gens','active'].map(n=>path.join(dir,n));for(const p of [cust,back,gens,active])fs.mkdirSync(p,{mode:0o700});
+ const seed=openSessionReminderStore(path.join(dir,'seed.sqlite'));let first;
+ try{seed.initialize('W','Synthetic','UTC');require('../../src/portable/core/file_custody.cjs').openCustody(seed,cust,'W');createSessionReminderBackup(seed,cust,back,'W','Seed');first=stageSessionReminderRestore(path.join(back,'backup-Seed'),gens,'W','First');}finally{seed.close();}
+ return {config:{root:active,generations:gens,workspaceId:'W',boundary:createBoundary(require('../../docs/implementation/A5_REQUEST_SCHEMAS.json')),enabledOperations:p4ReminderOperations},initial:{operationId:'Initial',expected:null,target:first,replacementConfirmed:true}};
+}
+function ticket(html,label){const m=[...html.matchAll(/<form method="post" action="\/command">([\s\S]*?)<\/form>/g)].find(x=>x[1].includes('<button type="submit">'+label+'</button>'));a(m,label);return m[1].match(/name="ticket" value="([^"]+)"/)[1];}
+async function browser(app){
+ const origin=await app.listen();
+ const get=async()=>{const r=await fetch(origin+url,{signal:AbortSignal.timeout(5000)});a.equal(r.status,200);return r.text();};
+ const post=async(html,label,fields={},from=origin)=>{const r=await fetch(origin+'/command',{method:'POST',headers:{Origin:from,'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({ticket:ticket(html,label),...fields}),signal:AbortSignal.timeout(5000)});return {status:r.status,html:await r.text()};};
+ const add=async(label,t=trigger)=>{const r=await post(await get(),'Create reminder',{customLabel:label,policyKind:'EXPLICIT_TRIGGER',trigger:iso(t)});a.equal(r.status,200);return r.html;};
+ return {get,post,add};
+}
+const {createWirePresenter}=require('../../src/portable/core/ane_wire_presenter.cjs');
+const {createHash}=require('node:crypto');
+const ready=Object.freeze({session:'VISIBLE',popupsEnabled:true,backgroundEnabled:false,quiet:false,presentationAvailable:true,resourcesReady:true});
+function fixture(){
+ const {config,initial}=setup();let clock=trigger-1000,policy={...ready},app=null,autoStop=true;
+ const sent=[],queue=[];
+ const wire={ready:()=>true,send:line=>{sent.push(line);if(autoStop&&line.startsWith('STOP ')){const k=line.slice(5);queue.push('CLOSED '+k,'STOPPED '+k);}return true;},receive:()=>queue.length?queue.shift():null};
+ const adapter=createWirePresenter({wire,digest:s=>createHash('sha256').update(s).digest('hex'),workspace:'W',synthetic:true,target:true});
+ return {get app(){return app;},sent,queue,open(create){app=openBoundedAneDesktopWorkspace(config,{synthetic:true,initial:create?initial:null,adapter,now:()=>clock,autoPoll:false,readPolicy:()=>policy});return app;},clock:n=>{clock=n;},policy:p=>{policy=p;},autoStop:b=>{autoStop=b;}};
+}
+async function cleanup(f){try{await f.app.interrupt();}catch(e){if(e.message!=='CUSTOM_HOST_STATE')throw e;}}
+test('bounded target profile with fixture only: distinct status, two attempts, restart no replay',async()=>{
+ const f=fixture();f.open(true);try{
+  let b=await browser(f.app);await b.add('First fixture',trigger);await b.add('Second fixture',trigger+1000);await b.add('Third fixture',trigger+2000);f.clock(trigger+2000);
+  for(let i=0;i<2;i++){a.equal(f.app.poll(),'PENDING');const k=f.sent[i].slice(5);f.queue.push('PRESENTED '+k,'CLOSED '+k);a.equal(f.app.poll(),'PRESENTED');a.match(await b.get(),/App-owned desktop: Presentation receipt recorded/);a.equal(f.app.poll(),'DESKTOP_CLOSED');}
+  a.equal(f.app.poll(),'LIMIT_REACHED');a.equal(f.app.status().mode,'ANE_WINDOWS_OWNED');a.equal(f.app.status().attemptLimit,2);a.match(await b.get(),/Desktop attempts: 2 of 2/);
+  await f.app.close();f.open(false);b=await browser(f.app);a.equal(f.app.poll(),'LIMIT_REACHED');a.equal(f.sent.length,2);
+ }finally{await cleanup(f);}
+});

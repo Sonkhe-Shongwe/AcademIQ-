@@ -1,7 +1,7 @@
 "use strict";
 // Explicit synthetic wire seam; no process launch or real adapter admission.
-function createWirePresenter({wire,digest,workspace,synthetic}){
- if(synthetic!==true||typeof workspace!=='string'||!workspace||typeof digest!=='function'||!wire||!['ready','send','receive'].every(k=>typeof wire[k]==='function'))throw Error('ANE_WIRE_PROFILE');
+function createWirePresenter({wire,digest,workspace,synthetic,target=false}){
+ if(synthetic!==true||typeof target!=='boolean'||typeof workspace!=='string'||!workspace||typeof digest!=='function'||!wire||!['ready','send','receive'].every(k=>typeof wire[k]==='function'))throw Error('ANE_WIRE_PROFILE');
  let active=null,failed=false;const exact=(o,keys)=>!!o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
  const keys=['nonce','workspace','occurrence','generation','epoch','trigger'],ticketKeys=['occurrence','generation','epoch','trigger'];
  function key(r){if(!exact(r,keys)||r.workspace!==workspace||!/^[0-9a-f]{32}$/.test(r.nonce)||!/^occ-[0-9a-f]{64}$/.test(r.occurrence)||!Number.isSafeInteger(r.generation)||r.generation<1||r.generation>2147483647||!Number.isSafeInteger(r.epoch)||r.epoch<1||r.epoch>2147483647||!Number.isSafeInteger(r.trigger)||r.trigger< -62135596800000||r.trigger>253402300799999)throw Error('ANE_WIRE_REQUEST');const h=digest(JSON.stringify(ticketKeys.map(k=>r[k])));if(typeof h!=='string'||!/^[0-9a-f]{64}$/.test(h))throw Error('ANE_WIRE_DIGEST');return r.nonce+' '+h;}
@@ -18,6 +18,6 @@ function createWirePresenter({wire,digest,workspace,synthetic}){
   }catch(e){failed=true;}
   return proof;
  }
- return Object.freeze({kind:'ANE_SYNTHETIC_PRESENTER',begin,observe,stop:r=>settle(r,true),inspect:r=>settle(r,false)});
+ return Object.freeze({kind:target?'ANE_WINDOWS_OWNED_PRESENTER':'ANE_SYNTHETIC_PRESENTER',begin,observe,stop:r=>settle(r,true),inspect:r=>settle(r,false)});
 }
 module.exports={createWirePresenter};

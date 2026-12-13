@@ -28,6 +28,11 @@ function command(action,c,one,checked){
 // Separate from native state and actual delivery observations. No browser delivery capability.
 function customSummary(status){
  if(!status)return '';
+ if(status.mode==='ANE_WINDOWS_OWNED'){
+  if(status.attemptLimit!==2||!Number.isSafeInteger(status.attemptsUsed)||status.attemptsUsed<0||status.attemptsUsed>2)throw Error('ANE_TARGET_STATUS');
+  const note=status.unsettled?'An unresolved desktop presentation blocks changes and further attempts.':status.halted?'Desktop presentation halted.':status.attemptsUsed===2?'Bounded desktop attempt limit reached.':status.policy==='READY'?'Eligible reminders can be presented by the app-owned desktop presenter.':'Presentation deferred: in-app reminders remain available.';
+  return '<section aria-labelledby="custom-delivery-heading"><h2 id="custom-delivery-heading">AcademIQ Notification Engine (bounded desktop trial)</h2><p>Synthetic academic data; actual app-owned popup path, not native OS delivery.</p><p role="status">'+note+'</p><p>Desktop attempts: '+status.attemptsUsed+' of 2.</p></section>';
+ }
  if(status.mode==='ANE_SYNTHETIC_NO_OS'){
   const used=status.attemptsUsed,limit=status.attemptLimit;
   const messages={READY:'Eligible reminders can be processed by the simulated presenter.',POLICY_UNAVAILABLE:'Presentation policy could not be verified. In-app reminders remain available.',SESSION_EXITED:'The session is exited; no popup attempt will be issued.',POPUPS_DISABLED:'Popups are disabled. In-app reminders remain available.',BACKGROUND_DISABLED:'Background presentation is not enabled.',QUIET:'Quiet period: popup attempts are deferred.',PRESENTATION_UNAVAILABLE:'No available presentation adapter. In-app reminders remain available.',RESOURCE_DEFERRED:'Resources not verified or insufficient; presentation deferred.'};
@@ -53,6 +58,11 @@ function customSummary(status){
 function customItem(status,i){
  if(!status)return '';
  const row=status.rows.find(r=>r.occurrenceId===i.occurrenceId&&r.generation===i.generation);
+ if(status.mode==='ANE_WINDOWS_OWNED'){
+  const labels={ISSUED:'Attempt issued',PRESENTED:'Presentation receipt recorded',CLOSED:'Closure receipt recorded',UNKNOWN:'Outcome unknown',FAILED_NO_EFFECT:'Failed without effect',QUIESCENT:'Reviewed and settled'};
+  if(row&&!Object.hasOwn(labels,row.state))throw Error('CUSTOM_STATUS_STATE');
+  return '<p>App-owned desktop: '+(row?labels[row.state]:'No attempt recorded')+'.</p>';
+ }
  if(['SYNTHETIC_WINDOWS_OWNED','SYNTHETIC_WINDOWS_TEST_DOUBLE'].includes(status.mode)){
   const real=status.mode==='SYNTHETIC_WINDOWS_OWNED',prefix=real?'Custom Windows: ':'Adapter test double: ';
   const states={ISSUED:'Attempt pending',PRESENTED:'Presentation receipt recorded',CLOSED:'Closed receipt recorded',UNKNOWN:'Outcome unknown',FAILED_NO_EFFECT:'Failed without effect',QUIESCENT:'Reviewed and settled'};

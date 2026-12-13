@@ -1,10 +1,10 @@
 "use strict";
 // Trusted no-effect presentation lifecycle; platform surface injected, not activated here.
-function createPresentationHost({journal,adapter,workspace,create=false,readPolicy,policyDecision,nonce,now,mono,deadline=45000}){
- if(!journal||!adapter||adapter.kind!=='ANE_SYNTHETIC_PRESENTER'||!['begin','observe'].every(k=>typeof adapter[k]==='function')||!['current','readAcademic','readAt','executeAt','canClose','issueNext','record','history','quiesce','reviewUnknown','restore','close','interrupt'].every(k=>typeof journal[k]==='function')||typeof workspace!=='string'||!workspace||typeof readPolicy!=='function'||typeof policyDecision!=='function'||typeof nonce!=='function'||typeof now!=='function'||typeof mono!=='function'||!Number.isInteger(deadline)||deadline<1||deadline>45000)throw Error('ANE_PRESENTATION_PROFILE');
+function createPresentationHost({journal,adapter,workspace,create=false,readPolicy,policyDecision,nonce,now,mono,deadline=45000,target=false}){
+ if(!journal||!adapter||typeof target!=='boolean'||adapter.kind!==(target?'ANE_WINDOWS_OWNED_PRESENTER':'ANE_SYNTHETIC_PRESENTER')||!['begin','observe'].every(k=>typeof adapter[k]==='function')||!['current','readAcademic','readAt','executeAt','canClose','issueNext','record','history','quiesce','reviewUnknown','restore','close','interrupt'].every(k=>typeof journal[k]==='function')||typeof workspace!=='string'||!workspace||typeof readPolicy!=='function'||typeof policyDecision!=='function'||typeof nonce!=='function'||typeof now!=='function'||typeof mono!=='function'||!Number.isInteger(deadline)||deadline<1||deadline>45000)throw Error('ANE_PRESENTATION_PROFILE');
  const begin=adapter.begin.bind(adapter),observe=adapter.observe.bind(adapter);
  let active=null,halted=false,busy=false,closed=false,suspended=false;
- const limit=32;
+ const limit=target?2:32;
  function guard(){if(closed||busy)throw Error('CUSTOM_UNAVAILABLE');}
  function rows(){const v=journal.history();if(!Array.isArray(v)||v.length>limit)throw Error('ANE_SYNTHETIC_STATUS');return v;}
  function decision(){return policyDecision(readPolicy);}
@@ -21,7 +21,7 @@ function createPresentationHost({journal,adapter,workspace,create=false,readPoli
   if(outcome==='PENDING'){if(active.presented)throw Error('ANE_PRESENTATION_ORDER');return 'PENDING';}
   if(outcome==='PRESENTED'){if(!active.presented){record(active.ticket,'PRESENTED');active.presented=true;}return 'PRESENTED';}
   if(!active.presented)throw Error('ANE_PRESENTATION_ORDER');
-  record(active.ticket,'CLOSED');active=null;return 'SIMULATED_CLOSED';
+  record(active.ticket,'CLOSED');active=null;return target?'DESKTOP_CLOSED':'SIMULATED_CLOSED';
  }
  function poll(){
   guard();busy=true;
@@ -48,7 +48,7 @@ function createPresentationHost({journal,adapter,workspace,create=false,readPoli
    return advance(begin(request));
   }catch(e){return unknown();}finally{busy=false;}
  }
- function status(){guard();const v=rows();return Object.freeze({mode:'ANE_SYNTHETIC_NO_OS',attemptLimit:limit,attemptsUsed:v.length,policy:decision(),halted,unsettled:!journal.canClose(),rows:Object.freeze(v.map(r=>Object.freeze({occurrenceId:r.occurrence,generation:r.generation,state:r.state})))});}
+ function status(){guard();const v=rows();return Object.freeze({mode:target?'ANE_WINDOWS_OWNED':'ANE_SYNTHETIC_NO_OS',attemptLimit:limit,attemptsUsed:v.length,policy:decision(),halted,unsettled:!journal.canClose(),rows:Object.freeze(v.map(r=>Object.freeze({occurrenceId:r.occurrence,generation:r.generation,state:r.state})))});}
  const controller=Object.freeze({current(){guard();return journal.current();},read(e,f){guard();return journal.readAcademic(e,f);},reminderFallback(e,t,o,l){guard();return journal.readAt(e,t,o,l);},execute(e,raw){guard();return journal.executeAt(e,raw);}});
  return Object.freeze({controller,poll,status,
   review(ticket,confirmation){guard();if(active)throw Error('CUSTOM_EFFECT_UNSETTLED');const v=journal.reviewUnknown(ticket,confirmation);if(v==='QUIESCENT'&&journal.canClose())halted=false;return v;},

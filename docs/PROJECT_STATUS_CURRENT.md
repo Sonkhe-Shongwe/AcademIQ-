@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0371 owned-process stdio transport 10/10 actual Node child-process checks; one bounded actual target proposal awaits authority. ANE 6/9 (66.7%) unchanged. Formal acceptance unchanged.
+Updated 2026-12-13: ADR-051 / EV-0372 bounded ANE actual desktop macro approved; Windows supervisor and distinct target profile implemented; 44-check gate and actual demonstration prepared. ANE 6/9 (66.7%) unchanged. Formal acceptance unchanged.
 
 ## Product development dashboard (primary)
 
