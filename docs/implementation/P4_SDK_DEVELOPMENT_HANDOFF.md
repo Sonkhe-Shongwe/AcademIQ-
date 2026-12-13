@@ -66,3 +66,7 @@ EV-0348 completed 6/6 classifier tests, zero component matches, cache parent pre
 ## EV-0350 (current)
 
 EV-0349 STOP CommandNotFoundException, no exports or package evidence. No replay. Use new pinned `bootstrap_route_native.ps1` with RepoRoot, existing Administrator Windows PowerShell x64; scoped fresh ignored route-0350 scratch, two self-tests, stages, no dependency API invocation. Return compact receipt, no retry if STOP. [Evidence](../evidence/2026-12-13-EV-0350-p4-bootstrap-inventory-command-stop.md).
+
+## EV-0351 (current)
+
+EV-0350 preflight WORKSPACE_PATH_UNSAFE STOP, no export or package results. Standalone inventory parked, no replay. No owner-local command currently admitted. Next source-only actual registration helper and no-effect compile/binding admission using proven EV-0343 pattern; retain all ADR-049 safeguards and EV-0348 narrow cache disposition. [Evidence](../evidence/2026-12-13-EV-0351-p4-route-inventory-parked.md).
