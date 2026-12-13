@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0344 isolated SDK compilation successful, exit 0, 4096-byte DLL fingerprint; registration-only proposal awaits authority. No acceptance change.
+Updated 2026-12-13: EV-0345 ADR-049 registration-only feasibility approved; exact vendor source reviewed and ownership contract prepared, runtime preflight pending. No acceptance change.
 
 ## Product development dashboard (primary)
 

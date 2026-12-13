@@ -42,3 +42,7 @@ EV-0342 residual property scope and external licence reviewed; dependency admiss
 ## EV-0344 (current)
 
 EV-0343 COMPILE_READY consumed; exit 0, 4096-byte DLL fingerprint recorded, no runtime effects. Preserve inputs, output and logs; no replay. ADR-048 fulfilled. Next registration-only SDK feasibility proposal in [EV-0344](../evidence/2026-12-13-EV-0344-p4-sdk-compile-ready.md) awaits separate explicit approval. No local command currently admitted; no execution or registration/display/install until applicable grant. P4 active, original acceptance unchanged.
+
+## EV-0345 (current)
+
+ADR-049 adopted; exact pinned Microsoft registration/cleanup implementation reviewed. `RegistrationOwnership.cs` source-only ownership checks; 12 compiled self-tests authored, unexecuted. Owner-local read-only inventory of exact SDK release macros, existing runtime components and icon cache readiness; clipboard redacted receipt. Then complete candidate and target guard review within existing grant; no effect before admission. No replay of ADR-048, Show, install, settings, production or P5. See [EV-0345](../evidence/2026-12-13-EV-0345-p4-sdk-registration-authorized.md).
