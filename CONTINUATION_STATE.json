@@ -45,7 +45,8 @@
         "ADR-050 / EV-0364: owner adopts ANE primary, optional native adapters. Windows-first; ordinary app must not depend on elevation, UAC/OS configuration, WSL, dev tools, machine paths/accounts or internet. Replaceable host/custody/presentation, explicit tray consent, persistent reminder history/recovery and preferences. Original FX-14/15, TG02 and fully terminated-process delivery remain open; hidden window not process exit. Existing R0 tools, synthetic fixtures under ADR-024 only; actual target and final production binding separately admitted. No settings/install/startup/dependencies, production data, CI, P5, A7 or release.",
         "EV-0365: EV-0363 terminal receipt owner-observed STOP/PREFLIGHT/OBSERVER_NOT_READY; taskIssued false, helper and registration NOT_ISSUED, display false. Controller stops before task creation; cleanupVerified false is not cleanup failure. ADR-049 parked, no replay or new native issuance.",
         "ADR-051/052/053 consumed by EV-0373/0376/0379; ADR-054 fulfilled and consumed by EV-0382. No replay. ANE-07 actual two-popup verified at elevated synthetic scope; ANE-08 consenting tray source/no-effect work next, actual tray effects separately approved; ANE-09 ordinary-user evidence outstanding.",
-        "Full prior exact clauses, artifact inventories and receipt pointers preserved in docs/evidence/history/2026-12-13-EV-0383-pre-maintenance-continuation.json at original state blob 0d65d619d0359300dbbd7e5e4cdb5baa20efeab3; historical only, not live authority. Read decision register/phase policy and evidence on demand. No changes to adopted scope, approvals, gates, limitations or counts."
+        "Full prior exact clauses, artifact inventories and receipt pointers preserved in docs/evidence/history/2026-12-13-EV-0383-pre-maintenance-continuation.json at original state blob 0d65d619d0359300dbbd7e5e4cdb5baa20efeab3; historical only, not live authority. Read decision register/phase policy and evidence on demand. No changes to adopted scope, approvals, gates, limitations or counts.",
+        "ADR-055 / EV-0387: Owner explicitly authorises the bounded EV-0386 ANE-08 verification batch under all existing safeguards, exact source 2b9702de60aea941c686ece7cd6e75b2b24ca2f3. One fresh attempt only: 38 affected no-effect checks, one changed-source compile of four pinned native sources using existing signed inbox compiler/references, then at most two distinct generic synthetic reminders in one supervised interactive tray lifecycle. Existing 350000000-byte combined ceiling, 200000000-byte Linux envelope, >=500000000 Windows reserve, 115-second supervisor, 95-second interaction window, identity-bound readiness/receipts, mutation fence, durable no-replay readback, exact owned process settlement and actual human tray/popup observations. Existing private primary-clone/WSL companion and Administrator PowerShell only. No replay, SDK, new dependencies, installs, settings/UAC/account/startup/task/service changes, production data/binding, CI, paid services, P5, A7 or release. Original FX-14/15, fully terminated-process and ordinary-user obligations remain open. PREPARED, not ISSUED."
       ],
       "authorizationRequired": false
     },
@@ -87,7 +88,7 @@
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
     "decisionRegisterRef": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-    "latestAdr": "ADR-054"
+    "latestAdr": "ADR-055"
   },
   "phases": [
     {
@@ -635,7 +636,7 @@
     },
     {
       "path": "src/portable/core/ane_background_session.cjs",
-      "purpose": "EV-0386 target/synthetic background composition; 19/19 isolated V8, actual target pending.",
+      "purpose": "EV-0387 19/19 exact Node checks; actual target pending.",
       "status": "tested"
     },
     {
@@ -690,8 +691,18 @@
     },
     {
       "path": "docs/implementation/P4_ANE_TRAY_TARGET_PROPOSAL_CURRENT.md",
-      "purpose": "EV-0386 exact proposed fresh target scope, not admitted.",
-      "status": "proposed"
+      "purpose": "EV-0386 proposal adopted by ADR-055; executable handoff EV-0387.",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P4_ANE_TRAY_TARGET_HANDOFF.md",
+      "purpose": "EV-0387 ADR-055 current sole target handoff, prepared not issued.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_tray/launch.ps1",
+      "purpose": "EV-0387 exact pinned one-attempt local launcher, structurally inspected, not issued.",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -700,7 +711,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0382 actual 2/2 owner-observed elevated popups and clean exit/resource proof at historical pins. EV-0386 8/8 actual Node tray transport, 19/19 additional V8 background cases, source binding and 38-case gate candidate unexecuted. ANE 7/9; formal counts unchanged.",
+    "evidenceSummary": "EV-0382 actual 2/2 owner-observed elevated popups at historical pins. EV-0387 exact 19/19 Node background and 8/8 tray transport reconfirmed, 15+2 pins match; ADR-055 target PREPARED not ISSUED; full 38-case gate, compile and actual target pending. ANE 7/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -839,7 +850,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0382 ANE-07 verified actual reusable desktop delivery; ADR-054 consumed. EV-0386 ANE-08 source target candidate awaits specific fresh owner grant; 38-case gate, compile and actual tray proof unexecuted. ANE-09 ordinary-user and original FX-14/15/M03-M05 remain open.",
+      "summary": "EV-0387 ADR-055 exact EV-0386 target admitted, PREPARED not ISSUED. Owner-local full 38-case gate, changed-source compile and actual tray/popup observation/settlement pending. ANE-09 ordinary-user and original FX-14/15/M03-M05 open.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -866,7 +877,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "17f0137fb3835012c4e83d8d5d6ad9b05e979aac",
+      "remoteHeadSha": "2b9702de60aea941c686ece7cd6e75b2b24ca2f3",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -875,7 +886,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0386 source-level target tray transport and optional native binding implemented, 8/8 actual Node, 19/19 additional V8. Fresh owner approval required for exact bounded candidate in docs/implementation/P4_ANE_TRAY_TARGET_PROPOSAL_CURRENT.md: one 38-case affected gate, changed-source compile and two actual synthetic hidden-session popups with human tray hide/reopen/exit observations, mutation fence, journal restart no replay, clean settlement/resource checks. Runner candidate unexecuted; verify preflight/pins, no blind retry. No executable handoff admitted, no ADR-054 replay. ANE 7/9; P4 2/5,1/3; overall 13/33,4/11. ANE-09, FX-14/15 and fully terminated-process open. No SDK/install/settings/startup, dependencies, production, CI, P5, A7 or release. R0.",
+  "nextAuthorizedAction": "EV-0387 ADR-055 owner approved exact EV-0386 2b9702de60aea941c686ece7cd6e75b2b24ca2f3; PREPARED not ISSUED. Execute sole docs/implementation/P4_ANE_TRAY_TARGET_HANDOFF.md / research/probes/p4_ane_tray/launch.ps1 once in primary clone Administrator PowerShell. 38 affected checks, changed four-source compile, two hidden-session popups, actual tray hide/reopen/exit, no replay, exact settlement/resource checks; human observations required. Return terminal receipt; reconcile STOP or missing receipt, no replay. ANE 7/9 (77.8%); target 88.9% only on evidence. Formal P4 2/5,1/3; overall 13/33,4/11; ANE-09, FX-14/15 and fully terminated-process open. No SDK/install/settings/startup, dependencies, production, CI, P5, A7 or release. R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1068,6 +1079,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0386-ane-tray-transport-candidate.md",
       "role": "EV-0386 tray transport binding, 8/8 Node and 19/19 V8, 38-case gate and actual target unexecuted; fresh authority required."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0387-ane-tray-target-admitted.md",
+      "role": "EV-0387 ADR-055 exact bounded target admitted; 19/19 actual Node, 8/8 reconfirmed; 38 gate and target pending."
     }
   ],
   "existingGovernance": {
@@ -1100,6 +1115,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "b8aaeab0449d96bd2a226c917cb1506ebaf0a25a1bfd22f4ef9969b68949331f"
+    "canonicalSha256": "21d7d216c44ccb053e130c1261b93a485e9420a9b36b95348d4af527ee5f3829"
   }
 }

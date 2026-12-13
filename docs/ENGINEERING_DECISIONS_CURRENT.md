@@ -220,3 +220,8 @@ ADR-054 / EV-0381: owner expressly adopts exact EV-0380 startup recovery macro u
 [Evidence](evidence/2026-12-13-EV-0381-ane-startup-recovery-admitted.md); [handoff](implementation/P4_ANE_STARTUP_RECOVERY_HANDOFF.md).
 
 ADR-054 disposition (EV-0382): fulfilled and consumed, two actual owner-observed popups with clean exit, no replay; see [receipt](evidence/2026-12-13-EV-0382-ane-reusable-desktop-verified.md). Documentation maintenance EV-0383 adds no decision or authority.
+
+## ADR-055 | Bounded ANE-08 tray verification (adopted 2026-12-13)
+
+ADR-055 / EV-0387: Owner explicitly authorises the bounded EV-0386 ANE-08 verification batch under all existing safeguards, exact source 2b9702de60aea941c686ece7cd6e75b2b24ca2f3. One fresh attempt only: 38 affected no-effect checks, one changed-source compile of four pinned native sources using existing signed inbox compiler/references, then at most two distinct generic synthetic reminders in one supervised interactive tray lifecycle. Existing 350000000-byte combined ceiling, 200000000-byte Linux envelope, >=500000000 Windows reserve, 115-second supervisor, 95-second interaction window, identity-bound readiness/receipts, mutation fence, durable no-replay readback, exact owned process settlement and actual human tray/popup observations. Existing private primary-clone/WSL companion and Administrator PowerShell only. No replay, SDK, new dependencies, installs, settings/UAC/account/startup/task/service changes, production data/binding, CI, paid services, P5, A7 or release. Original FX-14/15, fully terminated-process and ordinary-user obligations remain open. PREPARED, not ISSUED.
+[Evidence](evidence/2026-12-13-EV-0387-ane-tray-target-admitted.md); [handoff](implementation/P4_ANE_TRAY_TARGET_HANDOFF.md).
