@@ -31,7 +31,7 @@ EV-0382 sampled 125 resource observations: peak combined envelope 249954816 byte
 ## Next delivery sequence
 
 1. ANE-07 earned. Reuse EV-0382 and original 44 affected checks at unchanged pins; no repeat compilation or consumed handoff.
-2. ANE-08: [EV-0388](../evidence/2026-12-13-EV-0388-ane-tray-cleanup-stop.md): 38/38 affected tests passed; actual target stopped at final tray intent; child exit 0, bridge exit unforced. Explicit exit/restart and human observations unresolved. ADR-055 consumed; diagnose retained evidence before fresh target authority. Hidden window is not process exit.
+2. ANE-08: [EV-0389](../evidence/2026-12-13-EV-0389-ane-tray-exit-diagnosis.md) recovered actual two popups, three tray transitions, supervisor COMPLETE and resource evidence. EV-0388 STOP preserved; no fourth EXIT frame, no restart proof. Bounded readiness correction 10/10 isolated V8; reuse unchanged gate/binary only after verification, fresh target authority required. Hidden window is not process exit.
 3. ANE-09: verify ordinary-user compatibility through separately admitted evidence, preserving owner-local Administrator PowerShell policy. No product dependency on WSL/dev tools, elevation or system configuration.
 4. Map evidence to original M03–M05 and FX-14/15. Fully terminated-process delivery remains open until explicitly resolved. Formal P4 2/5, 1/3; no P5/A7/release. [Accountability](P4_ANE_ACCOUNTABILITY_CURRENT.md) tracks 7/9, not formal acceptance.
 

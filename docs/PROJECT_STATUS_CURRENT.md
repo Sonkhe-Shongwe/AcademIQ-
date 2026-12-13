@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0388 38/38 affected automated tests, target STOP/CLEANUP/TRAY_INTENT_UNKNOWN; child exit 0 and bridge exit unforced observed. ADR-055 consumed; read-only diagnosis next. ANE 7/9 (77.8%); formal P4 2/5, 1/3.
+Updated 2026-12-13: EV-0389 owner-confirmed two popups and tray reopen; compiler and supervisor COMPLETE, 3 tray receipts, EXIT frame absent; EV-0388 STOP retained. 10/10 isolated recovery tests, fresh target pending. ANE 7/9 (77.8%); formal P4 2/5, 1/3.
 
 ## Product development dashboard (primary)
 
