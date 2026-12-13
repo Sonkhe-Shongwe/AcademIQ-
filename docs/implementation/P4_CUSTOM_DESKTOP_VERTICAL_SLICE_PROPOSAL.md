@@ -1,4 +1,6 @@
-# P4 | Proposed combined desktop reminder vertical slice (EV-0315, not adopted)
+# P4 | Combined desktop reminder vertical slice (EV-0315; adopted in bounded scope ADR-040)
+
+EV-0316 prepared the exact candidate under ADR-040. [Evidence](../evidence/2026-12-13-EV-0316-p4-combined-desktop-prepared.md) and [single handoff](P4_COMBINED_DESKTOP_VERIFICATION_HANDOFF.md) govern execution; original proposal below is preserved.
 
 Purpose: deliver one real due academic reminder from the actual disposable synthetic v16 controller to the existing application-owned custom Windows popup. No standalone timer-only demo. Combine previously demonstrated but separate database and desktop paths. Retain native FX-14/15, all fixed milestones/denominators, UAC configuration, R0 and original safeguards. This is not production integration, a packaged app, or native delivery acceptance.
 
@@ -16,4 +18,4 @@ Explicit grant requested for source implementation, autonomous automated synthet
 
 ## Remaining boundary
 
-Even a complete vertical slice would not establish delivery when entire process is terminated, installed-app/native behavior, full sleep/resume/denial/quiet-hours, multi-user or production finality. No automatic reclassification of FX-14/15. Production integration and unresolved broader acceptance remain separately held. See [EV-0315](../evidence/2026-12-13-EV-0315-p4-custom-quiescence-refinement.md). No executable handoff yet; live state owns next action.
+Even a complete vertical slice would not establish delivery when entire process is terminated, installed-app/native behavior, full sleep/resume/denial/quiet-hours, multi-user or production finality. No automatic reclassification of FX-14/15. Production integration and unresolved broader acceptance remain separately held. See [EV-0315](../evidence/2026-12-13-EV-0315-p4-custom-quiescence-refinement.md). Executable handoff is EV-0316 only; live state owns next action.

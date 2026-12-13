@@ -819,3 +819,7 @@ Owner-launched ADR-039 automated batch 25/25 including 10 actual synthetic v16 c
 ## 2026-12-13 | EV-0315 durable custom cancellation and recovery
 
 Isolated quiescence journal, explicit reviewed settlement and durable request fencing; final 16/16 actual SQLite tests with doubles. Refined v16 suite pending; combined desktop slice proposed, no acceptance change.
+
+## 2026-12-13 | EV-0316 combined synthetic desktop candidate
+
+ADR-040 one exact combined batch admitted. Actual v16 due rule to owned Windows popup source, 29/29 receipt unit tests, automatic dismissal/restore/exit and journal settlement candidate prepared; 57-test target batch and actual Windows execution pending. No acceptance change.
