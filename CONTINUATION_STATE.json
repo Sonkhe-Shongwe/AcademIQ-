@@ -830,13 +830,13 @@
     },
     {
       "path": "src/portable/core/ane_presentation_host.cjs",
-      "purpose": "EV-0368 reusable presentation lifecycle synthetic source; isolated V8 checks passed.",
+      "purpose": "EV-0370 synthetic presentation integration verified at EV-0369 revision; no actual OS effects.",
       "status": "tested"
     },
     {
       "path": "tests/portable/ane_presentation_host.test.cjs",
-      "purpose": "EV-0368 13 isolated presentation lifecycle checks; Node runner pending.",
-      "status": "implemented"
+      "purpose": "EV-0370 synthetic presentation integration verified at EV-0369 revision; no actual OS effects.",
+      "status": "tested"
     },
     {
       "path": "docs/implementation/P4_ANE_ACCOUNTABILITY_CURRENT.md",
@@ -845,18 +845,18 @@
     },
     {
       "path": "src/portable/core/ane_wire_presenter.cjs",
-      "purpose": "EV-0369 synthetic protocol adapter, isolated tests passed.",
+      "purpose": "EV-0370 synthetic presentation integration verified at EV-0369 revision; no actual OS effects.",
       "status": "tested"
     },
     {
       "path": "tests/portable/ane_wire_presenter.test.cjs",
-      "purpose": "EV-0369 13 isolated wire tests, Node runner pending.",
-      "status": "implemented"
+      "purpose": "EV-0370 synthetic presentation integration verified at EV-0369 revision; no actual OS effects.",
+      "status": "tested"
     },
     {
       "path": "tests/portable/ane_presentation_workspace_http.test.cjs",
-      "purpose": "EV-0369 three actual synthetic v16 HTTP journeys, unexecuted.",
-      "status": "implemented"
+      "purpose": "EV-0370 synthetic presentation integration verified at EV-0369 revision; no actual OS effects.",
+      "status": "tested"
     },
     {
       "path": "src/native/ane_presenter/Popup.cs",
@@ -865,13 +865,13 @@
     },
     {
       "path": "research/probes/p4_ane_presentation/run.py",
-      "purpose": "EV-0369 pinned 33-check no-effect batch, unexecuted.",
-      "status": "implemented"
+      "purpose": "EV-0370 synthetic presentation integration verified at EV-0369 revision; no actual OS effects.",
+      "status": "tested"
     },
     {
       "path": "docs/implementation/P4_ANE_PRESENTATION_VERIFICATION_HANDOFF.md",
-      "purpose": "EV-0369 current no-effect verification handoff, PREPARED.",
-      "status": "implemented"
+      "purpose": "EV-0369 handoff consumed by EV-0370; no replay.",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -880,7 +880,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0369 reusable WinForms presenter source (not compiled) and synthetic wire adapter, 13/13 isolated V8 wire tests; 33-check actual synthetic integration batch prepared, not issued. EV-0368 13/13 lifecycle and EV-0367 27/27 retained, no actual desktop or new acceptance. ANE 6/9 (66.7%).",
+    "evidenceSummary": "EV-0370 owner-reported actual synthetic presentation integration COMPLETE 33/33, four suites and outer exit 0 at 49303b6; initial fetch STOP recovered via command-local HTTP/1.1. EV-0369 batch consumed. WinForms candidate uncompiled, owned-process transport outstanding. ANE 6/9 (66.7%); original acceptance unchanged.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1046,7 +1046,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "8ec5afa209a37eaaa74c652ea153f3ee7209e329",
+      "remoteHeadSha": "49303b677d11cd14739b904b6cb454a973d6cc7a",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1055,7 +1055,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0369: reusable WinForms presenter source and synthetic wire adapter implemented, 13/13 isolated V8 checks; actual v16/HTTP 33-check batch PREPARED, not ISSUED, docs/implementation/P4_ANE_PRESENTATION_VERIFICATION_HANDOFF.md. Execute once existing private runtime, return terminal receipt; no replay if STOP/missing. Then implement bounded owned-process transport and seek applicable actual multi-popup target authority; reuse prior resource thresholds, consent and journal. No real presenter compile/activation under this grant, no native SDK, settings/startup/install/dependencies, production binding, CI, P5, A7 or release. ANE 6/9 (66.7%), next 77.8% only after actual popup proof; P4 2/5,1/3, overall 13/33,4/11; original FX-14/15 and fully terminated-process open; R0.",
+  "nextAuthorizedAction": "EV-0370: EV-0369 synthetic presentation integration COMPLETE 33/33 at exact revision, consumed; no replay. Implement bounded owned-process transport within existing no-effect source scope, then combine with applicable authorized actual multi-popup target verification. Preserve resource thresholds, consent, journal, identity and unknown-effect fences; actual presenter compile/activation requires separate applicable authority. ANE 6/9 (66.7%), next 77.8% after actual popup evidence; P4 2/5,1/3, overall 13/33,4/11; original FX-14/15 and fully terminated-process obligation open. No native SDK replay, install/settings/startup, dependencies, production binding, CI, P5, A7 or release. R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1308,6 +1308,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0369-ane-desktop-presenter-candidate.md",
       "role": "EV-0369 reusable desktop presenter candidate and wire adapter, 13/13 isolated checks; actual batch pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0370-ane-presentation-verification-complete.md",
+      "role": "EV-0370 owner-reported COMPLETE 33/33, initial fetch recovered, no actual desktop or formal credit."
     }
   ],
   "existingGovernance": {
@@ -1340,6 +1344,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "46951f4b48c86ad592dfb30eb2e4cd5d9f99ea8740766b696a76d5278ac9d1f8"
+    "canonicalSha256": "a5c7f85a793b6c3ed33a31d21afdff179cacd64a9b9d2d20631540b3ba187fa3"
   }
 }
