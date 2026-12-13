@@ -863,3 +863,7 @@ Read-only diagnostic confirms RESOURCE_RESERVE before display start. Prior 72/72
 ## 2026-12-13 | EV-0326 resource-aware admission
 
 ADR-044 read-only readiness before durable issuance, exact candidate recheck, bounded deferral, safe shutdown and distinct UI status. 67/67 local Node and 7/7 V8 UI. Full 84-test gate and one fresh target pending; original thresholds and historical UNKNOWN preserved.
+
+## 2026-12-13 | EV-0327 resource-aware application-host verification complete
+
+Recovered exact final receipt after terminal closure: 84/84, actual programmatic host COMPLETE, one recorded popup and resource samples within limits. Human observation unreported. ADR-044 consumed, historical UNKNOWN preserved; no source or acceptance change.
