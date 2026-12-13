@@ -88,7 +88,8 @@
         "EV-0365: EV-0363 terminal receipt owner-observed STOP/PREFLIGHT/OBSERVER_NOT_READY; taskIssued false, helper and registration NOT_ISSUED, display false. Controller stops before task creation; cleanupVerified false is not cleanup failure. ADR-049 parked, no replay or new native issuance.",
         "ADR-051 / EV-0372: owner explicitly adopts the exact EV-0371 bounded combined synthetic target macro in P4_ANE_TARGET_PROPOSAL_CURRENT.md. Finish owned process binding and truthful target status, affected no-effect verification before compilation or actual effects, existing signed inbox tools only, one interactive presenter session at most two distinct generic app-owned popups from isolated v16 workspace, owner observation, restart no replay, direct Windows child and bridge exit evidence, resource ceiling 350000000 bytes, Windows reserve >=500000000 bytes, target bounded five minutes, no automatic retry. Preserve all original safeguards/acceptance, R0, no SDK, installation, settings/UAC/account/startup/task/service changes, new dependencies, production data/binding, CI, P5, A7 or release. Owner-local Administrator PowerShell, no standard-user credit from elevation. Exact batch PREPARED, not ISSUED.",
         "EV-0373: ADR-051 exact EV-0372 batch consumed: 44/44 affected checks passed, target PREPARE COMPILE_FAILED before display. Read-only diagnosis only; no replay or new target effects without applicable authority.",
-        "ADR-052 / EV-0375: owner explicitly approves exact EV-0374 corrected recovery macro under all ADR-051 safeguards. Revalidate retained 44/44 gate against original receipt, log hashes, source/runtime pins, archive and absence of prior display/compiled output; no repeated tests if valid. One fresh isolated compile using existing System.Core.dll and signed inbox tools, one interactive presenter session with at most two generic app-owned popups from distinct synthetic v16 reminders, resource limits 350000000 combined bytes and 500000000 Windows reserve, target bounded five minutes, durable restart no replay, exact child/bridge exit and owner observation. New private attempt only; stop on mismatch or uncertainty; no automatic retry. ADR-051 consumed. No SDK, dependencies, installation, settings/UAC/account/startup/task/service changes, production, CI, release, P5 or A7. Original requirements and ordinary-user obligations preserved. R0. Administrator PowerShell owner workflow. Exact EV-0374 source revision 37c995fb531dc4cdfd6b2cf8096e6f04f10b51ff admitted; PREPARED, not ISSUED."
+        "ADR-052 / EV-0375: owner explicitly approves exact EV-0374 corrected recovery macro under all ADR-051 safeguards. Revalidate retained 44/44 gate against original receipt, log hashes, source/runtime pins, archive and absence of prior display/compiled output; no repeated tests if valid. One fresh isolated compile using existing System.Core.dll and signed inbox tools, one interactive presenter session with at most two generic app-owned popups from distinct synthetic v16 reminders, resource limits 350000000 combined bytes and 500000000 Windows reserve, target bounded five minutes, durable restart no replay, exact child/bridge exit and owner observation. New private attempt only; stop on mismatch or uncertainty; no automatic retry. ADR-051 consumed. No SDK, dependencies, installation, settings/UAC/account/startup/task/service changes, production, CI, release, P5 or A7. Original requirements and ordinary-user obligations preserved. R0. Administrator PowerShell owner workflow. Exact EV-0374 source revision 37c995fb531dc4cdfd6b2cf8096e6f04f10b51ff admitted; PREPARED, not ISSUED.",
+        "EV-0376: ADR-052 consumed by PRIOR_RESULT_MISMATCH before compilation or target invocation. Read-only original evidence recovery; no replay or target effects without applicable authority."
       ],
       "authorizationRequired": false
     },
@@ -938,7 +939,7 @@
     },
     {
       "path": "docs/implementation/P4_ANE_RECOVERY_HANDOFF.md",
-      "purpose": "EV-0375 ADR-052 current approved exact recovery handoff; PREPARED, not ISSUED.",
+      "purpose": "EV-0375 ADR-052 consumed by EV-0376; no replay.",
       "status": "implemented"
     }
   ],
@@ -948,7 +949,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0375 ADR-052 corrected recovery approved, seven source pins unchanged. EV-0372 44/44 retained pending local evidence revalidation. Corrected compile/display not executed. ANE 6/9, formal unchanged.",
+    "evidenceSummary": "EV-0376 owner-reported STOP PRIOR_RESULT_MISMATCH, precompile. Source comparison confirmed malformed final-suite expected stdout SHA-256; exact local receipt/hash recovery needed. EV-0372 44/44 pass counts retained, cryptographic reuse not admitted. No new tests or target credit. ANE 6/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1087,7 +1088,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0375 ADR-052 exact recovery admitted; local evidence revalidation, corrected compilation and actual popup proof pending. Tray, ordinary-user, production and original FX-14/15 remain outstanding.",
+      "summary": "EV-0376 prior evidence mismatch precompile; malformed manifest digest; read-only local evidence recovery and corrected gate required. ADR-052 consumed. Real popup, tray, ordinary-user and original obligations open.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1114,7 +1115,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "37c995fb531dc4cdfd6b2cf8096e6f04f10b51ff",
+      "remoteHeadSha": "358041cd153e2e1e2f5424b9529b01052d457910",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1123,7 +1124,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0375 ADR-052 owner approved exact EV-0374 recovery, PREPARED not ISSUED. Execute sole docs/implementation/P4_ANE_RECOVERY_HANDOFF.md once; exact runner source 37c995fb531dc4cdfd6b2cf8096e6f04f10b51ff. Revalidate original 44/44 receipt/logs/unchanged pins, then corrected compile and at most two actual popups, return terminal receipt and observed count. No repeated tests when gate matches; no replay on STOP/missing. ANE 6/9 (66.7%), 77.8% only on verified actual proof. P4 2/5,1/3, overall 13/33,4/11. FX-14/15 and fully terminated-process open. No SDK/install/settings/startup, dependencies, production, CI, P5, A7, release. R0.",
+  "nextAuthorizedAction": "EV-0376: ADR-052 exact recovery consumed, STOP PRIOR_RESULT_MISMATCH before compilation/display. Pinned PRIOR_RESULT final suite stdout digest malformed (62 chars) and differs from EV-0373. Read-only recover exact original WSL result, six suite receipts and log hashes and Windows receipt; reconcile manifest discrepancy and self-test evidence gate before fresh bounded target proposal. Never guess or weaken hash gate, no replay or fresh compile/activation without applicable authority. Prior 44/44 owner-reported pass counts retained, cryptographic reuse pending. ANE 6/9 (66.7%), P4 2/5,1/3; overall 13/33,4/11; FX-14/15 and fully terminated-process open. No SDK/install/settings/startup, dependencies, production, CI, P5, A7, release. R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1400,6 +1401,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0375-ane-recovery-admitted.md",
       "role": "EV-0375 ADR-052 owner adoption of exact EV-0374 bounded recovery; no new runtime evidence."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0376-ane-recovery-evidence-stop.md",
+      "role": "EV-0376 recovery STOP before compilation/display; malformed expected digest and read-only recovery."
     }
   ],
   "existingGovernance": {
@@ -1432,6 +1437,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "27bd7cd88b07e984e24ad88e884e44f5b0d0ab3f49cab22f6d4066b8d6421a03"
+    "canonicalSha256": "884cc777b8811bcc6a2676ec138611d95b3c471032cfaa6dce9d7c7e2cfa7531"
   }
 }

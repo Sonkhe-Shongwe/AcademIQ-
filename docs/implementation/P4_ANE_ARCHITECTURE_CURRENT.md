@@ -50,3 +50,5 @@ EV-0373: owner-reported 44/44 affected checks passed, then PREPARE COMPILE_FAILE
 EV-0374: CS0246 HashSet missing System.Core.dll confirmed; existing assembly present. [Recovery source](../../research/probes/p4_ane_recovery/run.py) preserves exact 44-check gate by receipt/hash/pin revalidation and fresh compile/target attempt. [Held handoff](P4_ANE_RECOVERY_HANDOFF.md) awaits explicit adoption; no compilation/display or new acceptance.
 
 EV-0375 / ADR-052: owner approved exact EV-0374 recovery. [Current handoff](P4_ANE_RECOVERY_HANDOFF.md) admitted once with prior gate revalidation, no repeated tests on match, corrected compile then bounded actual target. Product inputs unchanged; no new runtime evidence yet.
+
+EV-0376: ADR-052 recovery stopped at PRIOR_RESULT_MISMATCH before compilation or popup invocation; malformed final suite hash in expected manifest identified. [Read-only recovery evidence](../evidence/2026-12-13-EV-0376-ane-recovery-evidence-stop.md). No replay.
