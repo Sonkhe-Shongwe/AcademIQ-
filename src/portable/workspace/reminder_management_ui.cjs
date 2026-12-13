@@ -28,6 +28,13 @@ function command(action,c,one,checked){
 // Separate from native state and actual delivery observations. No browser delivery capability.
 function customSummary(status){
  if(!status)return '';
+ if(status.mode==='ANE_SYNTHETIC_NO_OS'){
+  const used=status.attemptsUsed,limit=status.attemptLimit;
+  const messages={READY:'Eligible reminders can be processed by the simulated presenter.',POLICY_UNAVAILABLE:'Presentation policy could not be verified. In-app reminders remain available.',SESSION_EXITED:'The session is exited; no popup attempt will be issued.',POPUPS_DISABLED:'Popups are disabled. In-app reminders remain available.',BACKGROUND_DISABLED:'Background presentation is not enabled.',QUIET:'Quiet period: popup attempts are deferred.',PRESENTATION_UNAVAILABLE:'No available presentation adapter. In-app reminders remain available.',RESOURCE_DEFERRED:'Resources not verified or insufficient; presentation deferred.'};
+  if(limit!==32||!Number.isSafeInteger(used)||used<0||used>limit||!Object.hasOwn(messages,status.policy))throw Error('ANE_SYNTHETIC_STATUS');
+  const note=status.unsettled?'An unresolved simulated delivery blocks changes and further attempts.':status.halted?'Simulation halted; no further attempts will be made.':used===limit?'Synthetic attempt budget reached.':messages[status.policy];
+  return '<section aria-labelledby="custom-delivery-heading"><h2 id="custom-delivery-heading">AcademIQ Notification Engine (synthetic)</h2><p>In-app reminders remain available; no actual OS popup or native delivery is performed.</p><p role="status">'+note+'</p><p>Simulation attempts: '+used+' of '+limit+'.</p></section>';
+ }
  if(status.mode==='SYNTHETIC_REUSABLE_NO_OS'){
   const used=status.attemptsUsed,limit=status.attemptLimit;
   if(!Number.isSafeInteger(used)||!Number.isSafeInteger(limit)||limit!==32||used<0||used>limit)throw Error('CUSTOM_STATUS_BUDGET');

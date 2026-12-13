@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0364 adopts ANE primary (ADR-050); prior native SDK route parked and EV-0363 terminal receipt pending. Existing 102/102 reusable synthetic verification and all earlier evidence retained. No acceptance change.
+Updated 2026-12-13: EV-0365 reconciles native preflight STOP and implements ANE synthetic session policy/host seam; 20/20 isolated V8 checks passed. Actual integrated v16/HTTP/UI and target evidence pending. No acceptance change.
 
 ## Product development dashboard (primary)
 
@@ -104,7 +104,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [ANE architecture](implementation/P4_ANE_ARCHITECTURE_CURRENT.md). Reconcile EV-0363 terminal receipt before new delivery effects. Reuse the custom-session baseline for portable development; original FX-14/15, M03-M05 and target obligations open. No replay/rebuild.
+Next: [ANE architecture](implementation/P4_ANE_ARCHITECTURE_CURRENT.md). EV-0363 settled before effects; native route parked. Verify new ANE source against actual synthetic host before target work. Reuse the custom-session baseline for portable development; original FX-14/15, M03-M05 and target obligations open. No replay/rebuild.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

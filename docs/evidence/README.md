@@ -388,6 +388,8 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 
 | EV-0364 | [ANE architecture adoption](2026-12-13-EV-0364-ane-architecture-adoption.md) | ADR-050 primary custom engine; EV-0363 readiness observed, terminal receipt pending; no product credit |
 
+| EV-0365 | [ANE session policy integration](2026-12-13-EV-0365-ane-session-policy-integration.md) | Native preflight STOP settled; 20/20 isolated V8 checks; actual v16/HTTP/UI pending, no product credit |
+
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
 Previous scorecard and index snapshots remain reachable at [pre-audit revision](https://github.com/Sonkhe-Shongwe/AcademIQ-/tree/d58f0cae4d9cbe62360088577426def7a6b4aaf7).

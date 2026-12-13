@@ -23,9 +23,11 @@ Current source: [session](../../src/portable/core/custom_delivery_session.cjs), 
 
 ## Delivery sequence
 
-1. Reconcile the already-invoked EV-0363 operation using its existing terminal receipt; no replay. Native SDK acquisition/build remains reusable evidence but is not on the critical path.
+1. EV-0365 reconciled EV-0363 STOP before any task/helper/registration/display; no replay. Native SDK evidence retained, route parked.
 2. Consolidate the existing reusable session into a portable product-facing host boundary with explicit custody and presentation interfaces, no-effect synthetic verification under ADR-024. Reuse tested store/controller, avoid replacement database or new dependency. Preserve all earlier guarded experimental profiles.
 3. Obtain applicable target authority for the smallest real multi-reminder user-session journey: app open, hidden/tray, dismiss/acknowledge, restart/recovery, cancellation, permission/mute and low-resource deferral; verify ordinary-user operation by separately admitted evidence, not by changing owner-local Administrator PowerShell policy. No install/startup/production effects without applicable approval.
 4. Map verified results to original M03-M05 and FX-14/15; explicitly resolve original fully terminated-process delivery requirement before awarding any affected check. P4 stays active and 2/5, 1/3; no P5/A7/release. R0.
 
 No production stack/dependency selection, no OS configuration change, no new native experiment or real adapter activation authorized by this direction alone.
+
+EV-0365: added [ANE policy and host seam](../../src/portable/core/ane_session_host.cjs), explicit trusted synthetic workspace profile and notification-centre status. Consent, visible/hidden/exited session, quiet period, presentation and resource availability gate issuance without changing the existing journal. Unknown effects, historical profiles and synthetic 32-attempt limit retained. 20/20 connector V8 policy/delegate tests passed; actual v16/HTTP/UI runtime and standard-user Windows evidence not yet executed. No persisted production preference or real adapter is implied.
