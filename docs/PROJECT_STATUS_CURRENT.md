@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0373 44/44 affected tests PASS; target PREPARE COMPILE_FAILED, no actual display invoked. ANE 6/9 (66.7%), formal acceptance unchanged. Read-only diagnosis next.
+Updated 2026-12-13: EV-0374 confirmed CS0246 missing System.Core.dll, corrected reference and evidence-reuse recovery prepared. 44/44 retained, no fresh compile/display. ANE 6/9 (66.7%), formal acceptance unchanged.
 
 ## Product development dashboard (primary)
 

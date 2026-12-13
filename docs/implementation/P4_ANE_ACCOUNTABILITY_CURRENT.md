@@ -10,7 +10,7 @@ Fixed nine equal-weight objectives; verified = 1, not verified = 0; progress = e
 | ANE-04 | Duplicate prevention | 1 | EV-0367 synthetic |
 | ANE-05 | Cancellation and restart recovery | 1 | EV-0367 synthetic |
 | ANE-06 | Notification preferences and consent | 1 | EV-0367 synthetic policy, not persistent production preferences |
-| ANE-07 | Reusable real desktop popups | 0 | EV-0373 44/44 affected tests passed; Windows compile STOP, actual popup not invoked; diagnosis pending |
+| ANE-07 | Reusable real desktop popups | 0 | EV-0374 confirmed missing System.Core.dll; corrected compile/recovery source prepared; prior 44/44 retained, fresh target authority and proof pending |
 | ANE-08 | Background and tray operation | 0 | Actual consenting tray lifecycle pending |
 | ANE-09 | Ordinary-user compatibility | 0 | Actual standard-user verification pending |
 
