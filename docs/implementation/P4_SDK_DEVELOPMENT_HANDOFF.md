@@ -90,3 +90,7 @@ EV-0354 SELFTEST_READY 32/32, artifact recovered, consumed. No replay. New expli
 ## EV-0356 (current)
 
 Integrated source plus bounded permission exchange, 51 tests expected. Main remains self-test-only. One new pinned `build_registration_candidate.py` in fresh ignored `.academiq-local/p4-sdk-0335/build-0356`, existing absolute Python 3.12 x64, arguments containing commit and absolute git.exe. Preserve original graph/cache and prior artifacts, one offline Build target with exact existing apphost pack and runtime. Validate artifact and apphost/bootstrap staging, execute only isolated managed self-tests. No apphost launch, bootstrap, task, registration or display. Return compact receipt; STOP/unknown preserved, no blind retry. [Evidence](../evidence/2026-12-13-EV-0356-p4-integrated-candidate-build.md).
+
+## EV-0357 (current)
+
+EV-0356 full Build exit 1 NETSDK1112, exact pack not reported; no replay. Read only the package identifier following NETSDK1112 from existing `.academiq-local/p4-sdk-0335/build-0356/compile.stdout.log` and `compile.stderr.log`; no full logs, new build, restore or install. Preserve original inputs and receipts. [Evidence](../evidence/2026-12-13-EV-0357-p4-runtime-pack-build-stop.md).
