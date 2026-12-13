@@ -810,6 +810,21 @@
       "path": "tools/diagnostics/p4_sdk_development/PermissionObservation.cs",
       "purpose": "EV-0355 independent observation decision and ten unrun synthetic assertions.",
       "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/PermissionExchange.cs",
+      "purpose": "EV-0356 bounded independent owner observation exchange and nine tests.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/RegistrationExperiment.cs",
+      "purpose": "EV-0356 integrated native registration experiment source; no CLI admission.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/build_registration_candidate.py",
+      "purpose": "EV-0356 offline build, apphost/bootstrap staging and isolated managed self-tests, target pending.",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -818,7 +833,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0354 owner-launched 32/32 pure tests, exit 0, recovered 29696-byte x64 managed artifact SHA256 DC23E32D4F0D4C913DAE1679E008C0D8FC3A4EFB5DC6B38B1FA5F25789475BE7; EV-0355 new bootstrap and permission decision source uncompiled. No binding/registration/display, no formal acceptance increase.",
+    "evidenceSummary": "EV-0354 32/32 owner-executed pure tests at prior exact artifact; EV-0356 integrated candidate, permission exchange and 51-test build/self-test batch prepared, not executed. Actual native binding, permission, registration, delivery and FX-14/15 pending.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -957,7 +972,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0355: EV-0354 compiled managed candidate 32/32 pure tests passed, prior artifact recovery complete. Actual bootstrap lease and permission decision source added, new code uncompiled. Real independent observer, exact bootstrap/apphost staging, task/one-shot custody and target admission pending; ADR-049 unconsumed; FX-14/15 held.",
+      "summary": "EV-0356: integrated bootstrap/registration/permission exchange/cleanup source prepared, 51 pure tests expected (old 32/32 verified at EV-0354). Actual offline Build/apphost staging and affected tests pending; exact output provenance, task/ACL/platform admission and actual independent Settings observation not yet proven. ADR-049 unconsumed, FX-14/15 held.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -993,7 +1008,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0355 reconciles EV-0354 actual 32/32 pure tests, x64 managed 29696-byte artifact and SHA256, no replay, no native effects. Actual explicit bootstrap lease source and independent Settings observation decision/test source added, nullable contexts corrected for next compile; new code uncompiled. Next complete verified bootstrap/apphost staging, actual independent read-only observer, one-shot launcher/task and registration admission, then one consolidated offline build and affected no-effect test batch. No standalone inventory, no registration before admission, no Show/install/restore/settings changes/production/P5/CI/release/A7. ADR-049 unconsumed, P4 2/5, 1/3; overall 13/33, 4/11; R0.",
+  "nextAuthorizedAction": "EV-0356 integrated RegistrationExperiment and bounded owner permission exchange source, 51 pure tests authored; Main remains self-test-only, no native execution admitted. One fresh pinned build_registration_candidate.py offline Build and isolated managed self-tests under exact existing SDK/graph/host pack, no restore/install/apphost execution. Review actual output hashes/provenance, compile/test receipt and finish exact task/observer/ACL/platform admission before registration. No standalone inventory or replay; ADR-049 unconsumed; no Show/settings/production/P5/CI/release/A7. P4 2/5, 1/3; overall 13/33, 4/11; R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1234,6 +1249,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0355-p4-selftest-complete-bootstrap-source.md",
       "role": "EV-0355 actual EV-0354 self-test receipt and bootstrap/permission source increment."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0356-p4-integrated-candidate-build.md",
+      "role": "EV-0356 integrated experiment source and consolidated offline candidate build prepared."
     }
   ],
   "existingGovernance": {
@@ -1266,6 +1285,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "a84cf9449578399664291410463dbf3b049bb048938640ec21f21f08daa71566"
+    "canonicalSha256": "29bb4ea89d63f1eb3c175949d4c87ada785a2cd273b589ce663b4046ee9ddc57"
   }
 }
