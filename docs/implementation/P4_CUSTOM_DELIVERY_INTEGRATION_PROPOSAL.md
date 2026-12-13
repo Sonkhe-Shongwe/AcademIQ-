@@ -1,6 +1,6 @@
 # P4 | Custom delivery integration proposal (EV-0312; bounded experiment adopted ADR-039)
 
-EV-0314: isolated synthetic experiment verified 25/25 including actual v16 10/10; exact verification batch consumed. Production and actual combined desktop adapter integration remain held. [Result](../evidence/2026-12-13-EV-0314-p4-custom-v16-verification-complete.md). See [current evidence](../evidence/2026-12-13-EV-0313-p4-custom-journal-integration.md). Original proposal below retained.
+EV-0315: bounded durable settlement refinement 16/16; [combined desktop vertical slice proposed](P4_CUSTOM_DESKTOP_VERTICAL_SLICE_PROPOSAL.md), not adopted. EV-0314: isolated synthetic experiment verified 25/25 including actual v16 10/10; exact verification batch consumed. Production and actual combined desktop adapter integration remain held. [Result](../evidence/2026-12-13-EV-0314-p4-custom-v16-verification-complete.md). See [current evidence](../evidence/2026-12-13-EV-0313-p4-custom-journal-integration.md). Original proposal below retained.
 
 ADR-038 permits isolated synthetic research. Original native FX-14/15 and all criteria remain. Custom popup works while an explicitly launched process runs (EV-0311); hiding is not process termination. No UAC/startup changes, no native replay, no new dependencies, no production mutation or OS effects admitted by this proposal.
 

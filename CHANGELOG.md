@@ -815,3 +815,7 @@ ADR-039 admits isolated synthetic integration. Actual SQLite journal 15/15 with 
 ## 2026-12-13 | EV-0314 custom v16 verification complete
 
 Owner-launched ADR-039 automated batch 25/25 including 10 actual synthetic v16 controller cases. Exit 0, no failures/skips; exact batch consumed. Actual combined desktop adapter, production binding and native acceptance remain open.
+
+## 2026-12-13 | EV-0315 durable custom cancellation and recovery
+
+Isolated quiescence journal, explicit reviewed settlement and durable request fencing; final 16/16 actual SQLite tests with doubles. Refined v16 suite pending; combined desktop slice proposed, no acceptance change.
