@@ -39,3 +39,5 @@ EV-0365 adds the trusted synthetic ANE host profile and platform-neutral policy 
 EV-0366: exact Node policy tests 20/20; [current synthetic verification handoff](P4_ANE_VERIFICATION_HANDOFF.md) prepared for actual v16/HTTP/UI (27 checks), not executed. Native route remains parked.
 
 EV-0367 actual synthetic ANE integration COMPLETE 27/27 (4 new journeys, 23 regression); EV-0366 consumed. Next reusable presentation/custody and background-session lifecycle. No actual multi-popup or ordinary-user evidence; original M03-M05 and FX-14/15 unchanged.
+
+EV-0371: bounded owned-process stdio transport verified 10/10 with actual harmless child processes, including exact prior wire adapter. [Target proposal](P4_ANE_TARGET_PROPOSAL_CURRENT.md) awaits approval; Windows launcher/ownership binding, compile and actual display not yet verified. No SDK replay or acceptance change.
