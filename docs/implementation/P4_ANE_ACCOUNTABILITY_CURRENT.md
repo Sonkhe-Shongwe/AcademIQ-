@@ -12,7 +12,7 @@ Fixed nine equal-weight objectives; verified = 1, not verified = 0; progress = e
 | ANE-06 | Notification preferences and consent | 1 | EV-0367 synthetic policy, not persistent production preferences |
 | ANE-07 | Reusable real desktop popups | 1 | EV-0382 TARGET_COMPLETE; 2/2 owner-observed, distinct occurrences, restart no replay, clean exit, resource limits met; elevated synthetic data |
 | ANE-08 | Background and tray operation | 1 | EV-0395 TARGET_COMPLETE; 53 retained +8 actual tests, four callbacks, two distinct popups, explicit exit/restart, resource/settlement; EV-0389 prior human observations |
-| ANE-09 | Ordinary-user compatibility | 0 | EV-0396 Windows-only presenter fixture source, 15 static checks; actual token/target and full host/custody proof pending |
+| ANE-09 | Ordinary-user compatibility | 0 | EV-0397 ADR-058 approved component target; 15 source checks, actual compile/token/lifecycle and full host/custody pending |
 
 Current 8/9 = 88.9%; previous 77.8%; delta +11.1 percentage points. Next target 9/9 = 100% (ANE-09). Formal P4 2/5 (40%), formal P4 checks 1/3, overall 13/33 (39.4%), closed packages 4/11. Fully terminated-process original FX-14/15 obligations remain separate and open.
 

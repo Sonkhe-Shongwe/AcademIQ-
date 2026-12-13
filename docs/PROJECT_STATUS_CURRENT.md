@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0396 Windows-only ordinary-user fixture candidate; 15 static checks, actual target and full host proof pending; ANE 8/9 (88.9%), formal P4 2/5,1/3.
+Updated 2026-12-13: EV-0397 ADR-058 standard-user component target approved, PREPARED not ISSUED; ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
 
 ## Product development dashboard (primary)
 
