@@ -831,3 +831,7 @@ Preserve STOP ARGUMENTS and incorrect preflight message. Exact source unchanged;
 ## 2026-12-13 | EV-0318 combined V16 timing STOP
 
 Corrected target launch passed all 57 regressions; combined vertical slice stopped in V16 before popup. Strict future-only trigger harness defect diagnosed, ADR-040 batch consumed. No acceptance change.
+
+## 2026-12-13 | EV-0319 timing corrected gated batch
+
+ADR-041; shared fresh-time database flow, exact timing tests 9/9, mandatory complete no-effect v16 gate before one fresh combined Windows execution. Target pending, prior attempts retained, no acceptance change.

@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P4 portable ADR-024, native/custom feasibility, ADR-040 one combined synthetic desktop batch)",
+      "title": "Working vertical slices (P4 portable ADR-024, native/custom feasibility, ADR-041 gated corrected synthetic batch)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
@@ -59,7 +59,8 @@
         "EV-0315 ADR-039 source-only settlement refinement complete; 16/16 real journal tests with doubles, 12 actual v16 refined cases authored not executed; separately bounded combined desktop candidate authority requested, no actual effects.",
         "ADR-040 EV-0316: Owner authorises the EV-0315 combined synthetic desktop reminder vertical slice, including implementation, autonomous verification and one bounded Windows execution using existing tools; all safeguards, original requirements and R0 retained, no production data, UAC changes, startup registration, installation or scope reduction; minimise manual intervention. ADR-040 adopts the exact bounded proposal: one disposable v16 integration, one Windows interactive helper and at most one generic application-owned popup, no production binding/migration, native toast/task replay, services, account/settings changes, new dependencies, networking service, CI, release, A7 or phase advancement. No automatic retry; one exact pinned batch only. Exact candidate PREPARED, unexecuted; final receipt tests 29/29 agent-local; one target batch of 57 tests then combined popup admitted.",
         "EV-0317 original EV-0316 launch STOP ARGUMENTS before run; one actual Windows execution not consumed. Conditional exact-source recovery only after absence/ACL/pin/roundtrip checks and exclusive marker; no repeat after any further STOP.",
-        "EV-0318 ADR-040 exact corrected target batch consumed: 57/57 regression pass, Windows prepare receipt accepted by control flow, combined V16 INVALID_INPUT STOP before display. Stale wall-clock trigger defect confirmed by 5/5 actual resolver checks. Preserve attempts; no replay or new Windows execution without separate authority."
+        "EV-0318 ADR-040 exact corrected target batch consumed: 57/57 regression pass, Windows prepare receipt accepted by control flow, combined V16 INVALID_INPUT STOP before display. Stale wall-clock trigger defect confirmed by 5/5 actual resolver checks. Preserve attempts; no replay or new Windows execution without separate authority.",
+        "ADR-041 EV-0319: Owner authorises the EV-0318 timing correction and one fresh bounded combined verification batch; first verify complete database sequence autonomously without Windows effects; preserve all safeguards, evidence, requirements and R0. ADR-041 admits the exact corrected isolated synthetic candidate and one fresh automated target batch only, gated by successful complete database-only verification before Windows compilation or display. No production data/binding, UAC/account/startup changes, native scheduling/replay, installation, dependencies, scope reduction, CI, release, A7 or phase advance. Preserve EV-0316/0317/0318 attempts; no replay. 9/9 exact timing tests agent-local; full database-only test and combined target pending. Mandatory 67-check gate precedes Windows Prepare/Display."
       ],
       "authorizationRequired": false
     },
@@ -101,7 +102,7 @@
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
     "decisionRegisterRef": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-    "latestAdr": "ADR-040"
+    "latestAdr": "ADR-041"
   },
   "phases": [
     {
@@ -786,6 +787,76 @@
       "path": "research/probes/p4_custom_desktop/run.py",
       "purpose": "ADR-040 combined synthetic candidate; exact target unexecuted",
       "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P4_TIMING_CORRECTED_VERIFICATION_HANDOFF.md",
+      "purpose": "ADR-041 one gated corrected batch, unexecuted",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_custom_desktop_timing/custom_session.cjs",
+      "purpose": "ADR-041 isolated corrected timing candidate; target pending",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_custom_desktop_timing/quiescence.test.cjs",
+      "purpose": "ADR-041 isolated corrected timing candidate; target pending",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_custom_desktop_timing/custom_v16.test.cjs",
+      "purpose": "ADR-041 isolated corrected timing candidate; target pending",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_custom_desktop_timing/receipt.cjs",
+      "purpose": "ADR-041 isolated corrected timing candidate; target pending",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_custom_desktop_timing/receipt.test.cjs",
+      "purpose": "ADR-041 isolated corrected timing candidate; target pending",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_custom_desktop_timing/Popup.cs",
+      "purpose": "ADR-041 isolated corrected timing candidate; target pending",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_custom_desktop_timing/windows.ps1",
+      "purpose": "ADR-041 isolated corrected timing candidate; target pending",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_custom_desktop_timing/timing.cjs",
+      "purpose": "ADR-041 isolated corrected timing candidate; target pending",
+      "status": "tested"
+    },
+    {
+      "path": "research/probes/p4_custom_desktop_timing/timing.test.cjs",
+      "purpose": "ADR-041 isolated corrected timing candidate; target pending",
+      "status": "tested"
+    },
+    {
+      "path": "research/probes/p4_custom_desktop_timing/database_flow.cjs",
+      "purpose": "ADR-041 isolated corrected timing candidate; target pending",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_custom_desktop_timing/database_only.test.cjs",
+      "purpose": "ADR-041 isolated corrected timing candidate; target pending",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_custom_desktop_timing/vertical.cjs",
+      "purpose": "ADR-041 isolated corrected timing candidate; target pending",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_custom_desktop_timing/run.py",
+      "purpose": "ADR-041 isolated corrected timing candidate; target pending",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -794,7 +865,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0318 owner-launched corrected EV-0316 target 57/57 regressions (29+16+12), zero fail/skip; combined V16 INVALID_INPUT exit 1, pre-display. Actual pure trigger resolver 5/5 confirms strict future-only configuration and elapsed-clock harness defect; exact failing substep unrecorded. No combined display or formal credit.",
+    "evidenceSummary": "EV-0319 exact timing Node TAP 9/9, syntax parsed JS, corrected shared DB flow and mandatory complete real-clock no-effect v16 gate prepared, not executed; full pinned core unavailable locally. EV-0318 57/57 retained; new target batch 67 checks plus combined display unexecuted. No formal credit.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -933,7 +1004,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "ADR-040 consumed EV-0318: target 57/57 regressions, combined V16 INVALID_INPUT before popup, stale trigger harness defect diagnosed. Corrected target requires new authority; native route parked and production/FX-14/15 held.",
+      "summary": "ADR-040 consumed EV-0318 (57/57, V16 timing STOP). ADR-041 EV-0319 corrected candidate and 9/9 timing tests, complete database-only gate and one fresh bounded target pending; production and FX-14/15 held.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -960,7 +1031,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "85f53bb51846225a519a8f42859af9a0fd696e7c",
+      "remoteHeadSha": "0eb694f34681ef93a6f160d052df360f3bc974db",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -969,7 +1040,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0318 ADR-040 exact batch consumed, 57/57 regressions passed, combined V16 INVALID_INPUT STOP before display; preserve prior evidence/no replay. Await applicable fresh bounded corrected combined candidate authority per docs/evidence/2026-12-13-EV-0318-p4-combined-v16-timing-stop.md; target fresh future trigger/real bounded due wait, no-effect harness regression and precise substages before any actual Windows effects. No production binding, UAC/startup/account changes, native replay, dependencies, installation, scope reduction, P5 progression, CI, release or A7. FX-14/15 held; P4 2/5, 1/3; overall 13/33, 4/11; R0.",
+  "nextAuthorizedAction": "EV-0319 ADR-041 fresh corrected candidate PREPARED, 9/9 exact timing tests agent-local. One automated batch per docs/implementation/P4_TIMING_CORRECTED_VERIFICATION_HANDOFF.md; must pass all 67 tests including actual complete database-only sequence before invoking Windows Prepare/Display. Exact pinned existing tools, fresh private paths, direct WSL argv, no manual tray steps. No prior replay, no retry on STOP. No production binding, UAC/startup/account change, native replay, dependencies, installation, scope reduction, P5 progression, CI, release or A7. FX-14/15 held; P4 2/5, 1/3; overall 13/33, 4/11; R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1142,6 +1213,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0318-p4-combined-v16-timing-stop.md",
       "role": "EV-0318 actual 57/57 regression target evidence and V16 STOP; causal clock defect, exact batch consumed, no combined popup."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0319-p4-timing-corrected-gated-batch.md",
+      "role": "EV-0319 fresh timing correction, exact Node timing 9/9, mandatory database-only gate and combined target pending."
     }
   ],
   "existingGovernance": {
@@ -1174,6 +1249,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "04d43330cd0d02630a77c0def431074da54d4ada5f38329dd91a73e435f98846"
+    "canonicalSha256": "01465d3acb68b82ec14cc4b260608c8396d2b82766e6ffa12eacc334b26b45d5"
   }
 }
