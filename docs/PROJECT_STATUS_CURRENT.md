@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0393 verified STOP/UNKNOWN journal, 53 actual checks retained, 8/8 isolated delivery policy correction; fresh target pending. ANE 7/9 (77.8%); formal P4 2/5, 1/3.
+Updated 2026-12-13: EV-0394 ADR-057 approved exact no-compile recovery, 53 retained tests, eight isolated cases; PREPARED not ISSUED. ANE 7/9 (77.8%); formal P4 2/5, 1/3.
 
 ## Product development dashboard (primary)
 
