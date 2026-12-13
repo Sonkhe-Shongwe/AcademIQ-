@@ -779,3 +779,7 @@ ADR-036 one-time probe consumed. PREPARED followed by HELPER_RESULT_UNVERIFIED; 
 ## 2026-12-13 | EV-0305 P4 read-only diagnostic reconciled
 
 Both helper markers absent, no saved exit code, history disabled and no matching events. Root cause unknown. Instrumented fresh one-shot recovery proposed, requires separate approval; no source or acceptance change.
+
+## 2026-12-13 | EV-0306 instrumented P4 probe prepared
+
+ADR-037 authorises one fresh one-shot test; isolated helper and runner capture early stage, task exit before cleanup and separate observation. Static review passed; Windows execution pending, no acceptance change.

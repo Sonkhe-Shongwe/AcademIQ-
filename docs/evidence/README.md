@@ -309,6 +309,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0303 | [P4 authorised target probe preparation](2026-12-13-EV-0303-p4-authorised-target-probe-preparation.md) | ADR-036 one bounded probe; source reviewed, no Windows compile or native effects; no credit |
 | EV-0304 | [P4 target probe STOP](2026-12-13-EV-0304-p4-target-probe-stop.md) | Owner-observed PREPARED then STOP; bounded cancellation and cleanup verified by runner, delivery unverified; no replay or credit |
 | EV-0305 | [P4 diagnostic reconciled and instrumented recovery proposed](2026-12-13-EV-0305-p4-diagnostic-reconciled.md) | Owner-observed both markers absent, no saved exit, history disabled; root cause unknown; new probe held, no credit |
+| EV-0306 | [P4 authorised instrumented probe preparation](2026-12-13-EV-0306-p4-instrumented-probe-prepared.md) | ADR-037 single fresh probe, source reviewed; 21/21 and 10/10 overlapping static predicates; target unexecuted, no credit |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
