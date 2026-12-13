@@ -843,3 +843,7 @@ ADR-041 exact owner-launched batch 67/67; database-only gate and actual combined
 ## 2026-12-13 | EV-0321 custom application-host integration
 
 ADR-042 synthetic-only application profile, trusted durable delivery journal, explicit host polling/lifecycle and separate status in existing reminder UI. 15/15 journal/host with doubles and 6/6 V8 UI, real HTTP verification pending; no Windows effects or acceptance change.
+
+## 2026-12-13 | EV-0322 synthetic application-host verification complete
+
+ADR-042 exact owner-launched batch 26/26 including four real synthetic v16 HTTP cases and existing regression, exit 0. Batch consumed, actual Windows application-host adapter and native acceptance outstanding. No source or acceptance change.

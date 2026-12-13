@@ -62,7 +62,8 @@
         "EV-0318 ADR-040 exact corrected target batch consumed: 57/57 regression pass, Windows prepare receipt accepted by control flow, combined V16 INVALID_INPUT STOP before display. Stale wall-clock trigger defect confirmed by 5/5 actual resolver checks. Preserve attempts; no replay or new Windows execution without separate authority.",
         "ADR-041 EV-0319: Owner authorises the EV-0318 timing correction and one fresh bounded combined verification batch; first verify complete database sequence autonomously without Windows effects; preserve all safeguards, evidence, requirements and R0. ADR-041 admits the exact corrected isolated synthetic candidate and one fresh automated target batch only, gated by successful complete database-only verification before Windows compilation or display. No production data/binding, UAC/account/startup changes, native scheduling/replay, installation, dependencies, scope reduction, CI, release, A7 or phase advance. Preserve EV-0316/0317/0318 attempts; no replay. 9/9 exact timing tests agent-local; full database-only test and combined target pending. Mandatory 67-check gate precedes Windows Prepare/Display.",
         "EV-0320 ADR-041 exact fresh batch fulfilled and consumed; owner-reported 67/67 including complete no-effect DB gate, combined programmatic COMPLETE and one readable popup confirmed. No replay; original native/production holds retained.",
-        "ADR-042 EV-0321: Owner authorises EV-0320 bounded application-host integration of the verified custom reminder mechanism into AcademIQ, with autonomous synthetic testing, existing tools and R0; preserve all original requirements, safeguards and evidence, no production data, new Windows effects, UAC changes, startup registration, installation or scope reduction; prioritise tangible product development. ADR-042 admits synthetic-only source integration and disposable tests in existing application host and private POSIX runtime. No real adapter activation, native scheduling/replay, production use/binding/migration, new dependencies, Windows/account/settings changes, new services, installation, CI, release, A7 or phase advancement. Prior exact grants consumed. No default profile or acceptance changes. Source integration implemented, 15/15 disk journal/host with doubles, 6/6 V8 UI; actual 4 HTTP and existing 1 regression pending. One no-Windows-effect automated verification batch prepared."
+        "ADR-042 EV-0321: Owner authorises EV-0320 bounded application-host integration of the verified custom reminder mechanism into AcademIQ, with autonomous synthetic testing, existing tools and R0; preserve all original requirements, safeguards and evidence, no production data, new Windows effects, UAC changes, startup registration, installation or scope reduction; prioritise tangible product development. ADR-042 admits synthetic-only source integration and disposable tests in existing application host and private POSIX runtime. No real adapter activation, native scheduling/replay, production use/binding/migration, new dependencies, Windows/account/settings changes, new services, installation, CI, release, A7 or phase advancement. Prior exact grants consumed. No default profile or acceptance changes. Source integration implemented, 15/15 disk journal/host with doubles, 6/6 V8 UI; actual 4 HTTP and existing 1 regression pending. One no-Windows-effect automated verification batch prepared.",
+        "EV-0322 ADR-042 exact no-Windows-effect verification batch fulfilled and consumed; 26/26 including four actual synthetic v16 HTTP integration cases and existing regression. No replay, no actual Windows adapter or production authority."
       ],
       "authorizationRequired": false
     },
@@ -482,8 +483,8 @@
     },
     {
       "path": "src/portable/core/academic_activation.cjs",
-      "purpose": "ADR-042 synthetic application-host integration; EV-0321 evidence, actual HTTP verification pending",
-      "status": "implemented"
+      "purpose": "ADR-042 synthetic application-host integration; EV-0322 exact verification batch 26/26, no native acceptance",
+      "status": "tested"
     },
     {
       "path": "tests/portable/session_reminder_activation.test.cjs",
@@ -522,8 +523,8 @@
     },
     {
       "path": "src/portable/workspace/server.cjs",
-      "purpose": "ADR-042 synthetic application-host integration; EV-0321 evidence, actual HTTP verification pending",
-      "status": "implemented"
+      "purpose": "ADR-042 synthetic application-host integration; EV-0322 exact verification batch 26/26, no native acceptance",
+      "status": "tested"
     },
     {
       "path": "src/portable/workspace/assessment_ui.cjs",
@@ -532,7 +533,7 @@
     },
     {
       "path": "src/portable/workspace/reminder_management_ui.cjs",
-      "purpose": "ADR-042 synthetic application-host integration; EV-0321 evidence, actual HTTP verification pending",
+      "purpose": "ADR-042 synthetic application-host integration; EV-0322 exact verification batch 26/26, no native acceptance",
       "status": "tested"
     },
     {
@@ -862,38 +863,38 @@
     },
     {
       "path": "src/portable/core/custom_delivery_session.cjs",
-      "purpose": "ADR-042 synthetic application-host integration; EV-0321 evidence, actual HTTP verification pending",
+      "purpose": "ADR-042 synthetic application-host integration; EV-0322 exact verification batch 26/26, no native acceptance",
       "status": "tested"
     },
     {
       "path": "src/portable/core/custom_delivery_host.cjs",
-      "purpose": "ADR-042 synthetic application-host integration; EV-0321 evidence, actual HTTP verification pending",
+      "purpose": "ADR-042 synthetic application-host integration; EV-0322 exact verification batch 26/26, no native acceptance",
       "status": "tested"
     },
     {
       "path": "tests/portable/custom_delivery_host.test.cjs",
-      "purpose": "ADR-042 synthetic application-host integration; EV-0321 evidence, actual HTTP verification pending",
+      "purpose": "ADR-042 synthetic application-host integration; EV-0322 exact verification batch 26/26, no native acceptance",
       "status": "tested"
     },
     {
       "path": "tests/portable/custom_delivery_http.test.cjs",
-      "purpose": "ADR-042 synthetic application-host integration; EV-0321 evidence, actual HTTP verification pending",
-      "status": "implemented"
+      "purpose": "ADR-042 synthetic application-host integration; EV-0322 exact verification batch 26/26, no native acceptance",
+      "status": "tested"
     },
     {
       "path": "tests/portable/custom_delivery_ui.test.cjs",
-      "purpose": "ADR-042 synthetic application-host integration; EV-0321 evidence, actual HTTP verification pending",
+      "purpose": "ADR-042 synthetic application-host integration; EV-0322 exact verification batch 26/26, no native acceptance",
       "status": "tested"
     },
     {
       "path": "research/probes/p4_custom_application_host/run.py",
-      "purpose": "ADR-042 synthetic application-host integration; EV-0321 evidence, actual HTTP verification pending",
-      "status": "implemented"
+      "purpose": "ADR-042 synthetic application-host integration; EV-0322 exact verification batch 26/26, no native acceptance",
+      "status": "tested"
     },
     {
       "path": "docs/implementation/P4_CUSTOM_APPLICATION_HOST_VERIFICATION_HANDOFF.md",
-      "purpose": "ADR-042 exact no-Windows-effect verification batch, pending",
-      "status": "implemented"
+      "purpose": "ADR-042 synthetic application-host integration; EV-0322 exact verification batch 26/26, no native acceptance",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -902,7 +903,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0321 source integrated custom-only synthetic application profile, core journal and explicit host lifecycle/UI. Agent Node 15/15 with doubles and V8 UI 6/6; actual 4 real v16 HTTP cases and existing 1 regression authored/pending. No native or formal credit; EV-0320 retained at exact prior source.",
+    "evidenceSummary": "EV-0322 owner-launched exact EV-0321 batch COMPLETE 26/26 (15 host/journal, 6 UI, 4 real synthetic v16 HTTP, 1 existing regression), zero fail/skip/cancel/todo, exit 0. No actual Windows effects or native/formal credit; prior overlapping 21 checks not additive.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1041,7 +1042,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "ADR-041 fulfilled EV-0320 67/67 actual combined synthetic popup. ADR-042 EV-0321 synthetic-only application-host source integration, 15/15 journal/host doubles and 6/6 V8 UI; actual real-host verification pending. New Windows effects, production and FX-14/15 remain held.",
+      "summary": "ADR-041 EV-0320 combined custom popup 67/67; ADR-042 EV-0322 synthetic application-host verification 26/26 complete. Actual Windows adapter in application host requires applicable authority; production and native FX-14/15, M03-M05 held.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1068,7 +1069,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "ad702afdd048cc19c0054a093d38dde18bd50c4e",
+      "remoteHeadSha": "a24a1cad31040e8c33934a914733bbec058f5ddd",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1077,7 +1078,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0321 ADR-042 bounded synthetic application-host source integration implemented; 15/15 actual journal/host with doubles and 6/6 V8 UI, actual host HTTP/runtime pending. Execute one exact no-Windows-effect automated 26-check batch per docs/implementation/P4_CUSTOM_APPLICATION_HOST_VERIFICATION_HANDOFF.md using existing private WSL or exact agent-local source if available, then reconcile; no retry after STOP. No production binding, new Windows effects, UAC/startup/account changes, native replay, dependencies, installation, scope reduction, P5 progression, CI, release or A7. FX-14/15 held; P4 2/5, 1/3; overall 13/33, 4/11; R0.",
+  "nextAuthorizedAction": "EV-0322 ADR-042 exact synthetic application-host verification COMPLETE 26/26, consumed. No replay. Await explicit bounded real-adapter application-host integration authority per docs/evidence/2026-12-13-EV-0322-p4-custom-application-host-verification-complete.md; no-effect automated checks first, at most one separately admitted synthetic actual Windows host popup batch, not standalone. No production binding, UAC/startup/account changes, native replay, dependencies, installation, scope reduction, P5 progression, CI, release or A7. FX-14/15 and M03-M05 held; P4 2/5, 1/3; overall 13/33, 4/11; R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1262,6 +1263,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0321-p4-custom-application-host-integration.md",
       "role": "EV-0321 ADR-042 synthetic application-host source integration, exact tests and pending real HTTP batch."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0322-p4-custom-application-host-verification-complete.md",
+      "role": "EV-0322 exact synthetic application-host verification COMPLETE 26/26; batch consumed; actual Windows host adapter remains held."
     }
   ],
   "existingGovernance": {
@@ -1294,6 +1299,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "01d028221b5d9133f43ec4e47ad5ee25a0fa433fb2b0cfdcac4803549dca0eef"
+    "canonicalSha256": "aa383bd8e11d16c17b2f141116cecc0e3b8956c9e2bf238685f656b9e0e9a1c5"
   }
 }
