@@ -1,4 +1,6 @@
-# EV-0323 | Gated Windows application-host verification (ADR-043)
+# EV-0323 | Gated Windows application-host verification (ADR-043, consumed)
+
+**Do not execute again.** [EV-0324](../evidence/2026-12-13-EV-0324-p4-windows-host-delivery-unknown.md) records 72/72 no-effect checks, AUTO_POLL / DELIVERY_UNKNOWN, exit 1. Only read-only evidence reconciliation is admitted. Historical instructions retained below.
 
 PREPARED, not executed. Parent bc579befa2bcaa64f3f2309b2a0d36045295ec7a, exact containing revision supplied by agent. One fresh bounded batch, no old attempt replay. Administrator PowerShell primary clone, fetch without merge/checkout, verify exact live HEAD. Fresh ignored .academiq-local/p4-custom-0323 directory, protected project-local ACL current SID/SYSTEM/Administrators, no reparse paths. Archive only src/portable/core, src/portable/workspace, docs/implementation/A5_REQUEST_SCHEMAS.json, exact test files in runner PINS and research/probes/p4_windows_application_host. Verify run.py 230c02e51daf519ed9b949d92e322f308fa0c10a, windows.ps1 617d31b369d5d71fe246eebb9ffbeb9501975ca8, Popup.cs e0f971fe7a917e39b969632a1c627fc891ccb54b, parse wrapper; verify Microsoft signature on existing Windows PowerShell. Direct WSL --exec path roundtrip and existence checks; existing private non-root Ubuntu-24.04 runtime. Invoke python3 -S -B exact runner with archive, revision, Linux-form Windows PowerShell path. Runner verifies full tree/test pins and private runtime. Fresh qa/custom-0323; no installation, no settings/startup/native task changes.
 

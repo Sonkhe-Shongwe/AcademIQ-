@@ -851,3 +851,7 @@ ADR-042 exact owner-launched batch 26/26 including four real synthetic v16 HTTP 
 ## 2026-12-13 | EV-0323 owned Windows application-host adapter
 
 ADR-043 async custom Windows host candidate with durable identity/receipt, one-shot limit, pending read and mutation fence, separate test-double status. Exact 43/43 no-effect tests, full gated target pending. No acceptance change.
+
+## 2026-12-13 | EV-0324 Windows application-host delivery unknown
+
+72/72 no-effect gate, actual target STOP AUTO_POLL / DELIVERY_UNKNOWN. Preserve raw evidence and unknown settlement, ADR-043 consumed; read-only diagnosis only. No source or acceptance change.
