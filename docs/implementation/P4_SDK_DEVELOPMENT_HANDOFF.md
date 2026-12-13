@@ -78,3 +78,7 @@ SDK registration lifecycle, real adapter and 13 synthetic tests authored. Librar
 ## EV-0353 (current)
 
 Fresh isolated compile-only batch: `compile_registration.py` in `.academiq-local/p4-sdk-0335/compile-0353`, existing absolute Python 3.12 x64, Administrator PowerShell, arguments exact containing commit and absolute git.exe. Preserve original cache, source, generated inputs and compile-0343 output. Verify runner Git blob and stage raw source by pinned SHA256; no restore/install/load/run, no registration or bootstrap. Self-test-only managed entry point, no real registration mode. Return compact receipt; no blind retry. [Evidence](../evidence/2026-12-13-EV-0353-p4-registration-compile-prepared.md).
+
+## EV-0354 (current)
+
+EV-0353 compile exit 0, artifact predicate STOP, no replay. Run exact pinned `recover_registration_compile.py` in fresh ignored `.academiq-local/p4-sdk-0335/recover-0354`, Administrator PowerShell with existing absolute Python 3.12 x64. Verify old artifact metadata and source/logs, then conditional self-test-only managed entry point on existing 10.0.15 runtime. No rebuild or SDK activation, registration, display. Return compact receipt. [Evidence](../evidence/2026-12-13-EV-0354-p4-managed-compile-recovery.md).
