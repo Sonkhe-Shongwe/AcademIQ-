@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P4 ADR-046 restored-UAC one-shot native feasibility)",
+      "title": "Working vertical slices (P4 stage 43 read-only diagnosis, native effects held)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
@@ -71,7 +71,8 @@
         "EV-0327 ADR-044 exact batch fulfilled and consumed; recovered COMPLETE 84/84, APPLICATION_HOST_COMPLETE target exit 0, one recorded popup and resource samples within limits. Human observation unreported; historical UNKNOWN preserved; no replay or further effects.",
         "ADR-045 EV-0328: Owner authorises EV-0327 reusable custom session reminder service integration including multiple synthetic reminders, durable delivery management and autonomous no-effect verification; preserve original requirements, safeguards, historical evidence and R0; no new Windows effects, production data, system configuration changes, installation or scope reduction; prioritise tangible product development. ADR-045 admits explicit isolated no-effect reusable application-host profile and synthetic tests only. No real adapter activation, production binding, native replay, UAC/startup/account/WSL settings, installation, dependencies, P5, CI, release or A7; previous one-shot authorities remain consumed. 79/79 actual local Node and 10/10 V8 UI; full 102-test no-effect batch pending.",
         "EV-0329 ADR-045 exact no-effect batch fulfilled and consumed, 102/102 including 13 actual synthetic HTTP checks, exit 0. No replay. P4 closure review complete; explicit owner sequence disposition or suitable native target authority required.",
-        "ADR-046 / EV-0330: Owner elects P4 closure before P5, reports owner-managed UAC restoration and restart; screenshots show EnableLUA=1 with non-elevated and Administrator sessions separately. Authorises one fresh bounded synthetic native notification probe with corrected security context, existing tools, R0, preflight and cleanup, preserving least privilege, original requirements and historical evidence. One dedicated temporary identity/shortcut, one limited interactive one-shot task, at most one harmless uniquely labelled synthetic toast, exact owned-object cleanup. No replay of ADR-036/037 or other consumed grants, additional system settings/account/startup/WSL changes, reboot, installation, dependencies, production data/binding, private transfer, CI, deployment/release, A7 or scope reduction. No automatic retry; exact candidate only. Native helper token and actual delivery unverified until execution."
+        "ADR-046 / EV-0330: Owner elects P4 closure before P5, reports owner-managed UAC restoration and restart; screenshots show EnableLUA=1 with non-elevated and Administrator sessions separately. Authorises one fresh bounded synthetic native notification probe with corrected security context, existing tools, R0, preflight and cleanup, preserving least privilege, original requirements and historical evidence. One dedicated temporary identity/shortcut, one limited interactive one-shot task, at most one harmless uniquely labelled synthetic toast, exact owned-object cleanup. No replay of ADR-036/037 or other consumed grants, additional system settings/account/startup/WSL changes, reboot, installation, dependencies, production data/binding, private transfer, CI, deployment/release, A7 or scope reduction. No automatic retry; exact candidate only. Native helper token and actual delivery unverified until execution.",
+        "EV-0331 ADR-046 consumed: exact restored-UAC source recovery and preparation succeeded, helper ran in window with non-elevated limited split token (type 3), stage 43 STOP 0x80131604 before Show, no notification observed, exact cleanup verified by runner. Historical failures retained. Underlying exception not captured; no replay or new effects. Read-only diagnosis/source-only proposal under ADR-035; any fresh target operation requires separate explicit approval."
       ],
       "authorizationRequired": false
     },
@@ -1006,17 +1007,17 @@
     },
     {
       "path": "tools/diagnostics/p4_restored_uac_probe/run.ps1",
-      "purpose": "ADR-046 EV-0330 exact new one-shot candidate; source review only, actual Windows unexecuted.",
+      "purpose": "ADR-046 EV-0331 consumed one-shot source; actual stage 43 STOP, correct limited token, no delivery; historical only, do not execute.",
       "status": "implemented"
     },
     {
       "path": "tools/diagnostics/p4_restored_uac_probe/probe_helper.cs",
-      "purpose": "ADR-046 EV-0330 exact new one-shot candidate; source review only, actual Windows unexecuted.",
+      "purpose": "ADR-046 EV-0331 consumed one-shot source; actual stage 43 STOP, correct limited token, no delivery; historical only, do not execute.",
       "status": "implemented"
     },
     {
       "path": "docs/implementation/P4_RESTORED_UAC_PROBE_HANDOFF.md",
-      "purpose": "ADR-046 EV-0330 exact new one-shot candidate; source review only, actual Windows unexecuted.",
+      "purpose": "ADR-046 EV-0331 consumed one-shot source; actual stage 43 STOP, correct limited token, no delivery; historical only, do not execute.",
       "status": "implemented"
     }
   ],
@@ -1026,7 +1027,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0330 owner-reported UAC restoration and shell contexts; 19 source invariant assertions, fresh ADR-046 target pending. EV-0329 102/102 retained; EV-0307 STOP and EV-0324 UNKNOWN unchanged; no formal credit.",
+    "evidenceSummary": "EV-0331 actual stage 43 STOP (80131604), limited helper token passed, no visible delivery, runner cleanup true, ADR-046 consumed. EV-0329 102/102 retained, prior failures/UNKNOWN retained; no formal credit.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1165,7 +1166,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "ADR-046 admits one fresh exact synthetic probe after owner-reported UAC restoration. Actual helper token and delivery, installed FX-14/15 and M03-M05 remain open; no broader target or production authority.",
+      "summary": "ADR-046 consumed: actual limited-token guard passed, stage 43 settings getter failure before Show, no observed delivery. Inner exception unrecorded. Fresh target effects held; FX-14/15 and M03-M05 open.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1192,7 +1193,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "8d44aa470be721f16e55866d7d6eb6cc042d4bf7",
+      "remoteHeadSha": "aa9362a7dc94c134b3242526417977e73347485f",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1201,7 +1202,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0330 ADR-046 fresh restored-UAC one-shot native probe PREPARED, unexecuted. Owner-local Windows Administrator PowerShell, exact pinned handoff docs/implementation/P4_RESTORED_UAC_PROBE_HANDOFF.md; verify UAC and full administrator split token, helper limited token, one unique synthetic toast observation, scheduler receipt and exact cleanup. No prior replay, no repeat after STOP/interruption; report allowlisted receipt. P4 remains active; FX-14/15, M03-M05 and broader TG holds retained. No system changes, installation, production, P5, CI, release or A7. P4 2/5, 1/3; overall 13/33, 4/11; R0.",
+  "nextAuthorizedAction": "EV-0331 ADR-046 consumed, actual stage 43 STOP 0x80131604, limited-token gate passed, no Show or visible delivery, cleanup true. Review source and any existing public-safe target diagnostics read-only under ADR-035; underlying InnerException missing, do not infer permission denial. Fresh diagnostic candidate must capture bounded inner HRESULT/type chain and preserve notification permission gate; separate exact owner approval before any new target effects. P4 remains active, no P5, replay, settings/account changes, installation, production, CI, release or A7. FX-14/15, M03-M05 open; P4 2/5, 1/3, overall 13/33 and 4/11; R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1422,6 +1423,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0330-p4-restored-uac-probe-prepared.md",
       "role": "EV-0330 owner UAC restoration and ADR-046 one fresh bounded candidate; source review only, target pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0331-p4-native-setting-stop.md",
+      "role": "EV-0331 actual restored-UAC probe STOP and consumed authority, limited helper proved, no delivery."
     }
   ],
   "existingGovernance": {
@@ -1454,6 +1459,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "b94455e2a4f89c6af65f8ef8ff840f3d3eae4a4b54e1ff476fd991a22ac957b4"
+    "canonicalSha256": "2180bef0dc2984b80eeabf040187bd60c5ddefc5399b7ddad7e297680d03f2e6"
   }
 }

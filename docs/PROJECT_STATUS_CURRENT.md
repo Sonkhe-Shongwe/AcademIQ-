@@ -104,7 +104,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [EV-0330](evidence/2026-12-13-EV-0330-p4-restored-uac-probe-prepared.md) ADR-046 exact restored-UAC probe, source prepared and Windows execution pending. Owner keeps P4 active; prior attempts consumed, no replay. Original FX-14/15 and M03-M05 open; no new acceptance credit. [Handoff](implementation/P4_RESTORED_UAC_PROBE_HANDOFF.md).
+Next: [EV-0331](evidence/2026-12-13-EV-0331-p4-native-setting-stop.md) ADR-046 consumed, correct limited token, stage 43 settings getter STOP, no delivery, cleanup true. Read-only diagnosis/source proposal only; no fresh target effects without separate approval. P4 remains active, FX-14/15 and M03-M05 open, no new acceptance credit.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

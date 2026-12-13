@@ -879,3 +879,7 @@ Exact 102/102 no-effect batch, including 13 actual synthetic HTTP cases, exit 0.
 ## 2026-12-13 | EV-0330 restored-UAC native probe
 
 Owner-managed UAC restoration reconciled. ADR-046 one new bounded native candidate with explicit token evidence, unique R330 observation and prior safeguards. Source-only verification, Windows pending, no acceptance change.
+
+## 2026-12-13 | EV-0331 restored-UAC native settings STOP
+
+ADR-046 consumed; actual helper privilege guard passed, settings getter exception before Show, no delivery observed and runner cleanup verified. Read-only diagnosis next; no new product credit.
