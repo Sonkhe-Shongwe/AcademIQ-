@@ -903,3 +903,7 @@ ADR-048 project-local pinned official package restore/audit and no-effect compil
 ## 2026-12-13 | EV-0336 documentation health
 
 Consolidated stale P4 routing, scorecard and policy; preserved exact prior state, all grants and evidence. Existing SDK acquisition receipt pending, no replay or acceptance change.
+
+## 2026-12-13 | EV-0337 SDK audit STOP
+
+Restore exit 0, 16 packages, audit STOP before signatures. Existing cache preserved; distinguish archive/content hashes before corrected verification. No acceptance change.
