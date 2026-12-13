@@ -775,3 +775,7 @@ ADR-036 explicitly authorises one EV-0302 feasibility probe. Dedicated C# helper
 ## 2026-12-13 | EV-0304 P4 target probe STOP
 
 ADR-036 one-time probe consumed. PREPARED followed by HELPER_RESULT_UNVERIFIED; cancellation sentinel absent and cleanup verified by runner. Read-only retained marker/event diagnosis next; no replay or acceptance change.
+
+## 2026-12-13 | EV-0305 P4 read-only diagnostic reconciled
+
+Both helper markers absent, no saved exit code, history disabled and no matching events. Root cause unknown. Instrumented fresh one-shot recovery proposed, requires separate approval; no source or acceptance change.
