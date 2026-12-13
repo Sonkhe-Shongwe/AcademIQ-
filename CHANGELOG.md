@@ -871,3 +871,7 @@ Recovered exact final receipt after terminal closure: 84/84, actual programmatic
 ## 2026-12-13 | EV-0328 reusable custom session service
 
 ADR-045 explicit no-effect application-host profile, independent durable issuance/receipt per reminder, serialized lifecycle, 32-attempt persistent synthetic workspace budget, restart reconciliation and distinct UI status. 79/79 Node and 10/10 V8 UI, full 102-test no-effect batch pending. No new Windows effects or acceptance change.
+
+## 2026-12-13 | EV-0329 reusable custom session verification complete
+
+Exact 102/102 no-effect batch, including 13 actual synthetic HTTP cases, exit 0. ADR-045 consumed. Original native/installed acceptance remains open; sequence disposition proposed. No source or acceptance change.

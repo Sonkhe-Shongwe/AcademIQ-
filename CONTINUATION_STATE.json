@@ -69,7 +69,8 @@
         "EV-0325 read-only diagnosis returned RESOURCE_RESERVE at Windows pre-display preflight, issuance present and receipt absent; historical UNKNOWN retained. Proposed pre-issuance resource admission and one fresh synthetic batch require applicable authority.",
         "ADR-044 EV-0326: Owner authorises EV-0325 resource-aware admission correction and one fresh bounded synthetic application-host verification batch; autonomous verification before Windows execution; preserve existing memory thresholds, safeguards, historical evidence, original requirements and R0; no system configuration changes, production data or scope reduction. ADR-044 admits bounded synthetic-only source correction, read-only resource readiness and disposable no-effect tests, then one exact target batch with at most one generic popup only after all no-effect tests pass. No old attempt replay or historical settlement; no production binding, UAC/startup/account/WSL configuration changes, native replay, dependencies, installation, P5, CI, release or A7. 67/67 Node checks and 7/7 V8 UI; full 84-test gate and one fresh resource-aware target prepared, unexecuted.",
         "EV-0327 ADR-044 exact batch fulfilled and consumed; recovered COMPLETE 84/84, APPLICATION_HOST_COMPLETE target exit 0, one recorded popup and resource samples within limits. Human observation unreported; historical UNKNOWN preserved; no replay or further effects.",
-        "ADR-045 EV-0328: Owner authorises EV-0327 reusable custom session reminder service integration including multiple synthetic reminders, durable delivery management and autonomous no-effect verification; preserve original requirements, safeguards, historical evidence and R0; no new Windows effects, production data, system configuration changes, installation or scope reduction; prioritise tangible product development. ADR-045 admits explicit isolated no-effect reusable application-host profile and synthetic tests only. No real adapter activation, production binding, native replay, UAC/startup/account/WSL settings, installation, dependencies, P5, CI, release or A7; previous one-shot authorities remain consumed. 79/79 actual local Node and 10/10 V8 UI; full 102-test no-effect batch pending."
+        "ADR-045 EV-0328: Owner authorises EV-0327 reusable custom session reminder service integration including multiple synthetic reminders, durable delivery management and autonomous no-effect verification; preserve original requirements, safeguards, historical evidence and R0; no new Windows effects, production data, system configuration changes, installation or scope reduction; prioritise tangible product development. ADR-045 admits explicit isolated no-effect reusable application-host profile and synthetic tests only. No real adapter activation, production binding, native replay, UAC/startup/account/WSL settings, installation, dependencies, P5, CI, release or A7; previous one-shot authorities remain consumed. 79/79 actual local Node and 10/10 V8 UI; full 102-test no-effect batch pending.",
+        "EV-0329 ADR-045 exact no-effect batch fulfilled and consumed, 102/102 including 13 actual synthetic HTTP checks, exit 0. No replay. P4 closure review complete; explicit owner sequence disposition or suitable native target authority required."
       ],
       "authorizationRequired": false
     },
@@ -529,8 +530,8 @@
     },
     {
       "path": "src/portable/workspace/server.cjs",
-      "purpose": "ADR-045 EV-0328 reusable no-effect synthetic application-host service; full HTTP verification pending",
-      "status": "implemented"
+      "purpose": "ADR-045 EV-0329 exact reusable synthetic application-host verification complete 102/102; no actual Windows effects/native acceptance",
+      "status": "tested"
     },
     {
       "path": "src/portable/workspace/assessment_ui.cjs",
@@ -539,7 +540,7 @@
     },
     {
       "path": "src/portable/workspace/reminder_management_ui.cjs",
-      "purpose": "ADR-045 EV-0328 reusable no-effect synthetic application-host service; full HTTP verification pending",
+      "purpose": "ADR-045 EV-0329 exact reusable synthetic application-host verification complete 102/102; no actual Windows effects/native acceptance",
       "status": "tested"
     },
     {
@@ -889,7 +890,7 @@
     },
     {
       "path": "tests/portable/custom_delivery_ui.test.cjs",
-      "purpose": "ADR-045 EV-0328 reusable no-effect synthetic application-host service; full HTTP verification pending",
+      "purpose": "ADR-045 EV-0329 exact reusable synthetic application-host verification complete 102/102; no actual Windows effects/native acceptance",
       "status": "tested"
     },
     {
@@ -904,7 +905,7 @@
     },
     {
       "path": "src/portable/core/custom_windows_host.cjs",
-      "purpose": "ADR-045 EV-0328 reusable no-effect synthetic application-host service; full HTTP verification pending",
+      "purpose": "ADR-045 EV-0329 exact reusable synthetic application-host verification complete 102/102; no actual Windows effects/native acceptance",
       "status": "tested"
     },
     {
@@ -984,23 +985,23 @@
     },
     {
       "path": "tests/portable/custom_reusable_host.test.cjs",
-      "purpose": "ADR-045 EV-0328 reusable no-effect synthetic application-host service; full HTTP verification pending",
+      "purpose": "ADR-045 EV-0329 exact reusable synthetic application-host verification complete 102/102; no actual Windows effects/native acceptance",
       "status": "tested"
     },
     {
       "path": "tests/portable/custom_reusable_http.test.cjs",
-      "purpose": "ADR-045 EV-0328 reusable no-effect synthetic application-host service; full HTTP verification pending",
-      "status": "implemented"
+      "purpose": "ADR-045 EV-0329 exact reusable synthetic application-host verification complete 102/102; no actual Windows effects/native acceptance",
+      "status": "tested"
     },
     {
       "path": "research/probes/p4_reusable_custom_session/run.py",
-      "purpose": "ADR-045 EV-0328 reusable no-effect synthetic application-host service; full HTTP verification pending",
-      "status": "implemented"
+      "purpose": "ADR-045 EV-0329 exact reusable synthetic application-host verification complete 102/102; no actual Windows effects/native acceptance",
+      "status": "tested"
     },
     {
       "path": "docs/implementation/P4_REUSABLE_CUSTOM_SESSION_VERIFICATION_HANDOFF.md",
-      "purpose": "ADR-045 exact 102-test no-effect verification handoff, pending",
-      "status": "implemented"
+      "purpose": "ADR-045 EV-0329 exact reusable synthetic application-host verification complete 102/102; no actual Windows effects/native acceptance",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -1009,7 +1010,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0328 reusable no-effect application-host profile with independent durable receipts, serialized multiple reminders, persistent 32-attempt budget and restart reconciliation; 79/79 Node/SQLite tests and 10/10 V8 UI assertions passed, 13 actual HTTP cases pending. EV-0327 actual one-shot evidence preserved; no new effects or formal credit.",
+    "evidenceSummary": "EV-0329 exact owner-launched reusable session no-effect batch COMPLETE 102/102, nine suites including 13 actual synthetic HTTP cases, zero fail/cancel/skip/todo, outer exit 0. No new Windows effects/native/formal credit; EV-0327 actual one-shot and historical UNKNOWN retained.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1148,7 +1149,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0327 actual one-shot programmatic COMPLETE; ADR-045 EV-0328 reusable synthetic service integrated, 79 Node and 10 UI checks, full 102-test no-effect verification pending. New Windows effects and production/native FX-14/15, M03-M05 held.",
+      "summary": "EV-0329 ADR-045 102/102 reusable no-effect verification complete. Actual native/installed FX-14/15 and M03-M05 remain blocked by parked EV-0308 route and authority; sequence disposition required. No new Windows effects or production authority.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1175,7 +1176,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "36d5ba8dae1ed176cf7c2d9cd324139340bfd550",
+      "remoteHeadSha": "f843bfc34d0a9184fe4f6db3031772ec60d53220",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1184,7 +1185,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0328 ADR-045 reusable synthetic custom session source implemented; 79/79 local Node and 10/10 V8 UI. Execute one exact 102-test no-effect batch per docs/implementation/P4_REUSABLE_CUSTOM_SESSION_VERIFICATION_HANDOFF.md; 13 actual HTTP cases pending. No Windows adapter activation or new effects, prior grants consumed, no replay after STOP. No historical settlement, production binding, settings/startup, native replay, dependencies, installation, scope reduction, P5, CI, release or A7. FX-14/15 and M03-M05 held; P4 2/5, 1/3; overall 13/33, 4/11; R0.",
+  "nextAuthorizedAction": "EV-0329 ADR-045 reusable synthetic service verification COMPLETE 102/102, consumed. P4 closure review identifies outstanding FX-14/15 and M03-M05; native route parked under EV-0308. Await explicit owner sequence disposition per docs/evidence/2026-12-13-EV-0329-p4-reusable-custom-session-verification-complete.md: recommended bounded portable P5 progression with P4 remaining open and all original acceptance retained, or keep P4 active pending suitable authorized native target. No isolated custom popup reruns, old replay, historical settlement, new Windows effects, production binding, UAC/startup/account/WSL changes, installation, dependencies, scope reduction, CI, release or A7. P4 2/5, 1/3; overall 13/33, 4/11; R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1397,6 +1398,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0328-p4-reusable-custom-session.md",
       "role": "EV-0328 ADR-045 reusable synthetic session source, persistent budget, exact local verification and pending actual HTTP."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0329-p4-reusable-custom-session-verification-complete.md",
+      "role": "EV-0329 exact 102/102 reusable service no-effect verification, consumed; fixed P4 closure residuals and proposed sequence disposition."
     }
   ],
   "existingGovernance": {
@@ -1429,6 +1434,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "cd4f8e5a7c17b411e47aef9c5395adfa20987bed14767f6551e23f9d5f55299c"
+    "canonicalSha256": "18c2aa706e2361435163aed8fd641265110fd5273862783b63c7dc4af8760880"
   }
 }
