@@ -387,3 +387,7 @@ mod tests {
 // Trusted synthetic backup bundle adapter.
 #[path = "private_backup.rs"]
 pub mod private_backup;
+
+// Trusted v16 Windows file custody primitives; no controller binding yet.
+#[path = "v16_private_files.rs"]
+pub(crate) mod v16_private_files;

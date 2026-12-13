@@ -8,7 +8,7 @@ use rusqlite::{Transaction, TransactionBehavior, params};
 const SCHEMA: &str = include_str!("ane_journal_schema.sql");
 const RECOVER: &str = "UPDATE attempt SET state='UNKNOWN' WHERE state IN ('ISSUED','PRESENTED'); UPDATE settlement SET outcome='UNKNOWN' WHERE outcome='PENDING'";
 
-fn ordinary_owner() -> StoreResult<()> {
+pub(super) fn ordinary_owner() -> StoreResult<()> {
     no_thread_token()?;
     let token = process_token(TOKEN_QUERY)?;
     let user = UserSid::current()?;
