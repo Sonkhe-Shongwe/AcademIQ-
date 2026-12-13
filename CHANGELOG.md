@@ -799,3 +799,7 @@ ADR-038 explicitly authorises bounded synthetic custom popup/tray development an
 ## 2026-12-13 | EV-0310 custom popup partial and guided correction
 
 EV-0309 actual compilation and 14/14 tests, one hidden-main custom popup and dismissal; incomplete interaction timed out, null exit code. Preserve STOP, prepare guided visible cancellation and reliable process-code capture, no acceptance change.
+
+## 2026-12-13 | EV-0311 guided popup target reconciled
+
+Actual cancellation, hidden-main popup and tray exit verified, 14/14 model tests, exit code captured. STOP reopen false; clipped layout recorded. Preserve evidence, no replay or acceptance change.

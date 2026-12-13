@@ -1,4 +1,6 @@
-# EV-0310 | Guided custom popup verification
+# EV-0310 | Guided custom popup verification (consumed)
+
+**Do not execute.** Actual target receipt: [EV-0311](../evidence/2026-12-13-EV-0311-p4-guided-popup-target-reconciled.md).
 
 Use the exact containing commit supplied by the agent; expected parent 11c3b539bbbe8a3403d8ba691a4a91df9b03d91f. This is a distinct corrected candidate under ADR-038, not EV-0309 replay. Existing primary clone, Administrator Windows PowerShell, fresh ignored .academiq-local/p4-custom-0310 only. Fetch without merging, archive only research/probes/p4_custom_popup_guided, validate all three blob hashes, parse script, then run once. Preserve earlier attempts. No settings changes or installation.
 
