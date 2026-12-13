@@ -40,7 +40,7 @@ EV-0382 sampled 125 resource observations: peak combined envelope 249954816 byte
 
 - [v16 platform custody scope](../../src/portable/core/v16_platform_custody.cjs): EV-0405 10/10 actual isolated real-file/synthetic driver tests; activation, backup, restore, custody, SQLite and guards source-connected to an explicit trusted synthetic profile. Original POSIX guards retained for unscoped paths. Actual Windows driver, affected v16 regression and integrated host remain required. No target or production admission.
 
-- [v16 custody driver](../../src/portable/core/v16_driver.cjs): EV-0406 6/6 synthetic endpoint contract tests, native fixed-root worker and explicit platform application host source-connected. Native compilation/ACL/resource and target effects unverified; EV-0407 explicit platform 4/4 and 31 affected checks passed; [recovery handoff](P4_V16_PLATFORM_VERIFICATION_HANDOFF.md) updated EV-0408 after WSL_PATH before Python; guarded bridge prepared for prior raw-log reconciliation and five unexecuted suites. Windows directory synchronization is custody recheck, not POSIX fsync or a power-loss guarantee.
+- [v16 custody driver](../../src/portable/core/v16_driver.cjs): EV-0406 6/6 synthetic endpoint contract tests, native fixed-root worker and explicit platform application host source-connected. Native compilation/ACL/resource and target effects unverified; EV-0407 explicit platform 4/4 and 31 affected checks passed; [recovery handoff](P4_V16_PLATFORM_VERIFICATION_HANDOFF.md) updated EV-0409 for read-only receipt reconciliation after duplicate start refusal; earlier recovery outcome UNKNOWN. Windows directory synchronization is custody recheck, not POSIX fsync or a power-loss guarantee.
 
 ## Next delivery sequence
 
