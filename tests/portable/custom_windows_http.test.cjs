@@ -5,9 +5,9 @@ const {setup,browser,trigger}=require('./custom_windows_fixture.cjs');
 const pre={status:'PREPARED',exeHash:'b'.repeat(64),session:1,administrator:true};
 const receipt=r=>JSON.stringify({status:'COMPLETE',...r,exeHash:pre.exeHash,session:1,pid:123,exitCode:0,samples:15,peakBytes:200000000,minReserveBytes:600000000,app:{...r,session:1,pid:123,popupCount:1,hidden:true,visible:true,layout:true,dismissed:true,restored:true,trayDisposed:true,mainDisposed:true,timerDisposed:true}});
 const deferred=()=>{let resolve;const promise=new Promise(r=>{resolve=r;});return {promise,resolve};};
-function fixture(){const {config,initial}=setup();let app,clock=trigger-1000,calls=0,reply=receipt;
- const adapter={kind:'SYNTHETIC_WINDOWS_TEST_DOUBLE',prepared:pre,present:r=>{calls++;return reply(r);}};
- return {get app(){return app;},config,adapter,open(create,autoPoll=false){app=openSyntheticWindowsWorkspace(config,{synthetic:true,initial:create?initial:null,adapter,now:()=>clock,autoPoll});return app;},clock:v=>{clock=v;},calls:()=>calls,reply:f=>{reply=f;}};
+function fixture(){const {config,initial}=setup();let app,clock=trigger-1000,calls=0,reply=receipt,checks=0,ready=()=>({status:'READY',exeHash:pre.exeHash,session:pre.session,reserveBytes:600000000,combinedBytes:200000000});
+ const adapter={kind:'SYNTHETIC_WINDOWS_TEST_DOUBLE',prepared:pre,readiness:()=>{checks++;return ready();},present:r=>{calls++;return reply(r);}};
+ return {get app(){return app;},config,adapter,open(create,autoPoll=false){app=openSyntheticWindowsWorkspace(config,{synthetic:true,initial:create?initial:null,adapter,now:()=>clock,autoPoll});return app;},clock:v=>{clock=v;},calls:()=>calls,reply:f=>{reply=f;},ready:f=>{ready=f;},checks:()=>checks};
 }
 async function cleanup(f){try{await f.app.interrupt();}catch(e){if(e.message!=='CUSTOM_HOST_STATE')throw e;}}
 test('actual HTTP: read while pending, fenced cancellation, receipt, restart and no replay',async()=>{
@@ -34,4 +34,21 @@ test('actual HTTP: automatic host polling and isolated profile',async()=>{
  a.equal(f.calls(),1);a.match(await b.get(),/Adapter test double: Closed receipt recorded/);await f.app.close();
  a.throws(()=>openSyntheticCustomWorkspace(f.config,{synthetic:true,adapter:{kind:'SYNTHETIC_NO_OS',present(){},stop(){},inspect(){}}}));f.open(false);await f.app.listen();a.equal(await f.app.poll(),'LIMIT_REACHED');
  }finally{await cleanup(f);}
+});
+
+test('actual HTTP: low memory status, no issuance, cancellation during deferral',async()=>{
+ const f=fixture();f.ready(()=>({status:'DEFERRED',exeHash:pre.exeHash,session:pre.session,reserveBytes:499999999,combinedBytes:200000000}));f.open(true);
+ try{const b=await browser(f.app);await b.add('Deferred synthetic');a.equal(await f.app.poll(),'IDLE');a.equal(f.checks(),0);f.clock(trigger);
+ a.equal(await f.app.poll(),'RESOURCE_DEFERRED');a.equal(f.app.status().resourceDeferred,true);a.deepEqual(f.app.status().rows,[]);a.equal(f.calls(),0);
+ const html=await b.get();a.match(html,/Reminder delivery deferred/);a.match(html,/No attempt has been issued/);
+ a.equal((await b.post(html,'Cancel reminder',{confirmed:'yes'})).status,200);a.equal(await f.app.poll(),'IDLE');a.equal(f.app.status().resourceDeferred,false);a.equal(f.calls(),0);
+ }finally{await cleanup(f);}
+});
+test('actual HTTP: readiness pending permits cancellation and graceful shutdown without delivery',async()=>{
+ const f=fixture(),d=deferred();f.ready(()=>d.promise);f.open(true);
+ try{const b=await browser(f.app);await b.add('Checking synthetic');f.clock(trigger);const pending=f.app.poll();
+ a.equal((await b.post(await b.get(),'Cancel reminder',{confirmed:'yes'})).status,200);await f.app.close();
+ d.resolve({status:'READY',exeHash:pre.exeHash,session:pre.session,reserveBytes:600000000,combinedBytes:200000000});
+ a.equal(await pending,'SUSPENDED');a.equal(f.calls(),0);f.open(false);await f.app.listen();a.equal(await f.app.poll(),'IDLE');a.deepEqual(f.app.status().rows,[]);
+ }finally{d.resolve(null);await cleanup(f);}
 });

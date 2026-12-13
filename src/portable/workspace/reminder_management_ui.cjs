@@ -30,7 +30,7 @@ function customSummary(status){
  if(!status)return '';
  if(['SYNTHETIC_WINDOWS_OWNED','SYNTHETIC_WINDOWS_TEST_DOUBLE'].includes(status.mode)){
   const real=status.mode==='SYNTHETIC_WINDOWS_OWNED';
-  const note=status.unsettled?'An unresolved custom delivery blocks changes and further attempts. Trusted review is required.':status.halted?'Custom delivery is halted; no further attempts will be made.':'This explicitly launched session allows at most one custom delivery attempt.';
+  const note=status.unsettled?'An unresolved custom delivery blocks changes and further attempts. Trusted review is required.':status.halted?'Custom delivery is halted; no further attempts will be made.':status.resourceDeferred?'Reminder delivery deferred: available resources are insufficient or could not be verified. No attempt has been issued.':'This explicitly launched session allows at most one custom delivery attempt.';
   return '<section aria-labelledby="custom-delivery-heading"><h2 id="custom-delivery-heading">Custom Windows session (synthetic)</h2><p>'+(real?'Bounded application-owned Windows popup; not native delivery.':'No Windows effects: adapter test double.')+'</p><p role="status">'+note+'</p><p>Refresh to view the recorded outcome.</p></section>';
  }
  if(status.mode!=='SYNTHETIC_NO_OS')throw Error('CUSTOM_STATUS_MODE');

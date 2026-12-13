@@ -104,7 +104,7 @@ function openIntegratedWorkspace(controller,workspaceId,{now=Date.now}={}){
 function openSyntheticCustomWorkspace(config,options={}){return openCustomWorkspaceInternal(config,options,false);}
 function openSyntheticWindowsWorkspace(config,options={}){return openCustomWorkspaceInternal(config,options,true);}
 function openCustomWorkspaceInternal(config,{synthetic=false,initial=null,adapter,now=Date.now,autoPoll=true}={},windows){
- if(synthetic!==true||process.platform!=='linux'||!config||typeof config.root!=='string'||typeof config.workspaceId!=='string'||typeof autoPoll!=='boolean'||typeof now!=='function'||!adapter||typeof adapter.present!=='function'||(windows?!['SYNTHETIC_WINDOWS_OWNED','SYNTHETIC_WINDOWS_TEST_DOUBLE'].includes(adapter.kind):adapter.kind!=='SYNTHETIC_NO_OS'||typeof adapter.stop!=='function'||typeof adapter.inspect!=='function'))throw Error('CUSTOM_SYNTHETIC_PROFILE');
+ if(synthetic!==true||process.platform!=='linux'||!config||typeof config.root!=='string'||typeof config.workspaceId!=='string'||typeof autoPoll!=='boolean'||typeof now!=='function'||!adapter||typeof adapter.present!=='function'||(windows?!['SYNTHETIC_WINDOWS_OWNED','SYNTHETIC_WINDOWS_TEST_DOUBLE'].includes(adapter.kind)||typeof adapter.readiness!=='function':adapter.kind!=='SYNTHETIC_NO_OS'||typeof adapter.stop!=='function'||typeof adapter.inspect!=='function'))throw Error('CUSTOM_SYNTHETIC_PROFILE');
  const {openSessionReminderController}=require('../core/academic_activation.cjs');
  const {attachSyntheticDelivery}=require('../core/custom_delivery_host.cjs');
  const {attachWindowsDelivery}=require('../core/custom_windows_host.cjs');
@@ -126,7 +126,7 @@ function openCustomWorkspaceInternal(config,{synthetic=false,initial=null,adapte
   async function shutdown(interrupt){
    if(!['NEW','RUNNING'].includes(phase))throw Error('CUSTOM_HOST_STATE');
    if(!interrupt&&!delivery.canClose())throw Error('CUSTOM_EFFECT_UNSETTLED');
-   const wasRunning=phase==='RUNNING';phase='STOPPING';if(timer){clearInterval(timer);timer=null;}
+   const wasRunning=phase==='RUNNING';phase='STOPPING';if(windows)delivery.suspend();if(timer){clearInterval(timer);timer=null;}
    try{if(wasRunning)await app.close();}finally{try{if(interrupt)await delivery.interrupt();else delivery.close();}finally{phase='CLOSED';}}
   }
   return Object.freeze({

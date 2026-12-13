@@ -15,3 +15,5 @@ test('unknown outcome clearly fences changes',()=>{const h=render(status([record
 test('stale generation status not projected onto current item',()=>a(render(status([record('CLOSED',1)])).includes('No simulated attempt recorded')));
 test('existing escaping and management controls retained',()=>{const h=render(status());a(h.includes('Unsafe &lt;label&gt;'));a(h.includes('Cancel reminder'));a(h.includes('Create reminder'));});
 test('halted mode visible without asserting delivery',()=>{const h=render(status([],{halted:true}));a(h.includes('Simulation is halted'));a(h.includes('No simulated attempt recorded'));});
+
+test('Windows deferred resource notice is separate from unknown state and native delivery',()=>{const h=render({mode:'SYNTHETIC_WINDOWS_OWNED',rows:[],resourceDeferred:true});a(h.includes('Reminder delivery deferred'));a(h.includes('No attempt has been issued'));a(h.includes('Native scheduling not attempted'));a(!h.includes('An unresolved custom delivery blocks changes'));});

@@ -859,3 +859,7 @@ ADR-043 async custom Windows host candidate with durable identity/receipt, one-s
 ## 2026-12-13 | EV-0325 resource reserve diagnosis
 
 Read-only diagnostic confirms RESOURCE_RESERVE before display start. Prior 72/72 evidence and UNKNOWN journal retained; resource-aware admission proposed. No source or acceptance change.
+
+## 2026-12-13 | EV-0326 resource-aware admission
+
+ADR-044 read-only readiness before durable issuance, exact candidate recheck, bounded deferral, safe shutdown and distinct UI status. 67/67 local Node and 7/7 V8 UI. Full 84-test gate and one fresh target pending; original thresholds and historical UNKNOWN preserved.

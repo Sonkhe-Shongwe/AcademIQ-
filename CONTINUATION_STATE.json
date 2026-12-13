@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P4 portable ADR-024, native/custom feasibility, ADR-043 gated Windows application-host integration)",
+      "title": "Working vertical slices (P4 portable ADR-024, native/custom feasibility, ADR-044 resource-aware application-host admission)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
@@ -66,7 +66,8 @@
         "EV-0322 ADR-042 exact no-Windows-effect verification batch fulfilled and consumed; 26/26 including four actual synthetic v16 HTTP integration cases and existing regression. No replay, no actual Windows adapter or production authority.",
         "ADR-043 EV-0323: Owner authorises EV-0322 bounded real Windows adapter integration into the AcademIQ application host, with autonomous no-effect verification first and one bounded synthetic Windows execution; preserve original requirements, safeguards, evidence and R0; no production data, UAC changes, startup registration, installation or scope reduction; minimise manual intervention. ADR-043 admits isolated synthetic-only application-host owned adapter source and disposable tests, then one exact target batch with at most one generic popup only after all no-effect tests pass. No production use/binding/migration, native scheduling/replay, account/settings changes, new dependencies/services, installation, CI, release, A7 or phase advancement. Prior exact grants consumed. No default profile change. Exact 43/43 agent-local no-effect checks, mandatory full 72-test no-effect gate and one synthetic actual host target prepared, unexecuted.",
         "EV-0324 ADR-043 exact batch consumed: 72/72 no-effect checks, target AUTO_POLL DELIVERY_UNKNOWN exit 1. Preserve unknown; no replay, only read-only diagnostic reconciliation.",
-        "EV-0325 read-only diagnosis returned RESOURCE_RESERVE at Windows pre-display preflight, issuance present and receipt absent; historical UNKNOWN retained. Proposed pre-issuance resource admission and one fresh synthetic batch require applicable authority."
+        "EV-0325 read-only diagnosis returned RESOURCE_RESERVE at Windows pre-display preflight, issuance present and receipt absent; historical UNKNOWN retained. Proposed pre-issuance resource admission and one fresh synthetic batch require applicable authority.",
+        "ADR-044 EV-0326: Owner authorises EV-0325 resource-aware admission correction and one fresh bounded synthetic application-host verification batch; autonomous verification before Windows execution; preserve existing memory thresholds, safeguards, historical evidence, original requirements and R0; no system configuration changes, production data or scope reduction. ADR-044 admits bounded synthetic-only source correction, read-only resource readiness and disposable no-effect tests, then one exact target batch with at most one generic popup only after all no-effect tests pass. No old attempt replay or historical settlement; no production binding, UAC/startup/account/WSL configuration changes, native replay, dependencies, installation, P5, CI, release or A7. 67/67 Node checks and 7/7 V8 UI; full 84-test gate and one fresh resource-aware target prepared, unexecuted."
       ],
       "authorizationRequired": false
     },
@@ -108,7 +109,7 @@
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
     "decisionRegisterRef": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-    "latestAdr": "ADR-043"
+    "latestAdr": "ADR-044"
   },
   "phases": [
     {
@@ -526,7 +527,7 @@
     },
     {
       "path": "src/portable/workspace/server.cjs",
-      "purpose": "ADR-043 EV-0323 synthetic Windows application-host integration; full no-effect and actual target pending",
+      "purpose": "ADR-044 EV-0326 resource-aware synthetic application-host admission; full gate/target pending",
       "status": "implemented"
     },
     {
@@ -536,8 +537,8 @@
     },
     {
       "path": "src/portable/workspace/reminder_management_ui.cjs",
-      "purpose": "ADR-043 EV-0323 synthetic Windows application-host integration; full no-effect and actual target pending",
-      "status": "implemented"
+      "purpose": "ADR-044 EV-0326 resource-aware synthetic application-host admission; full gate/target pending",
+      "status": "tested"
     },
     {
       "path": "tests/portable/integrated_workspace_http.test.cjs",
@@ -866,7 +867,7 @@
     },
     {
       "path": "src/portable/core/custom_delivery_session.cjs",
-      "purpose": "ADR-042 synthetic application-host integration; EV-0322 exact verification batch 26/26, no native acceptance",
+      "purpose": "ADR-044 EV-0326 resource-aware synthetic application-host admission; full gate/target pending",
       "status": "tested"
     },
     {
@@ -886,7 +887,7 @@
     },
     {
       "path": "tests/portable/custom_delivery_ui.test.cjs",
-      "purpose": "ADR-042 synthetic application-host integration; EV-0322 exact verification batch 26/26, no native acceptance",
+      "purpose": "ADR-044 EV-0326 resource-aware synthetic application-host admission; full gate/target pending",
       "status": "tested"
     },
     {
@@ -901,7 +902,7 @@
     },
     {
       "path": "src/portable/core/custom_windows_host.cjs",
-      "purpose": "ADR-043 EV-0323 synthetic Windows application-host integration; full no-effect and actual target pending",
+      "purpose": "ADR-044 EV-0326 resource-aware synthetic application-host admission; full gate/target pending",
       "status": "tested"
     },
     {
@@ -911,7 +912,7 @@
     },
     {
       "path": "tests/portable/custom_windows_host.test.cjs",
-      "purpose": "ADR-043 EV-0323 synthetic Windows application-host integration; full no-effect and actual target pending",
+      "purpose": "ADR-044 EV-0326 resource-aware synthetic application-host admission; full gate/target pending",
       "status": "tested"
     },
     {
@@ -926,8 +927,8 @@
     },
     {
       "path": "tests/portable/custom_windows_http.test.cjs",
-      "purpose": "ADR-043 EV-0324 72/72 no-effect gate passed, actual target unknown",
-      "status": "tested"
+      "purpose": "ADR-044 EV-0326 resource-aware synthetic application-host admission; full gate/target pending",
+      "status": "implemented"
     },
     {
       "path": "research/probes/p4_windows_application_host/Popup.cs",
@@ -953,6 +954,31 @@
       "path": "docs/implementation/P4_WINDOWS_APPLICATION_HOST_VERIFICATION_HANDOFF.md",
       "purpose": "ADR-043 one gated target handoff, pending",
       "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_windows_application_resource/Popup.cs",
+      "purpose": "ADR-044 EV-0326 resource-aware synthetic application-host admission; full gate/target pending",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_windows_application_resource/windows.ps1",
+      "purpose": "ADR-044 EV-0326 resource-aware synthetic application-host admission; full gate/target pending",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_windows_application_resource/target.cjs",
+      "purpose": "ADR-044 EV-0326 resource-aware synthetic application-host admission; full gate/target pending",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_windows_application_resource/run.py",
+      "purpose": "ADR-044 EV-0326 resource-aware synthetic application-host admission; full gate/target pending",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P4_RESOURCE_AWARE_VERIFICATION_HANDOFF.md",
+      "purpose": "ADR-044 exact one gated target handoff, pending",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -961,7 +987,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0325 owner read-only diagnostic identifies RESOURCE_RESERVE at Windows pre-display reserve gate (500000000 bytes), exit 1, display-start absent, issuance present and receipt absent. Pinned control flow supports no popup child launch from this invocation; historical UNKNOWN retained. 72/72 no-effect tests unchanged; no new tests/formal credit.",
+    "evidenceSummary": "EV-0326 resource admission implemented before durable issuance; exact 67/67 Node/SQLite tests with doubles and 7/7 V8 UI; actual 10 HTTP cases in full 84-test gate and Windows target pending. EV-0325 historical UNKNOWN preserved; no formal credit.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1100,7 +1126,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0325 diagnostic confirms Windows RESOURCE_RESERVE before display start; EV-0324 72/72 no-effect gate, ADR-043 consumed. Historical UNKNOWN retained. Resource-aware admission correction and fresh target require applicable authority; production and native FX-14/15, M03-M05 held.",
+      "summary": "EV-0325 historical RESOURCE_RESERVE/UNKNOWN preserved; ADR-044 EV-0326 resource-aware admission implemented, 67 Node and 7 UI pass, full 84-test gate and one fresh target pending. Production/native FX-14/15, M03-M05 held.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1127,7 +1153,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "495298b743face6189a1b9c2c165a2a3967d4ffa",
+      "remoteHeadSha": "9a402fd9f1badb7767022e60c44ceb7935b27188",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1136,7 +1162,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0325 RESOURCE_RESERVE pre-display failure diagnosed; ADR-043 consumed and historical UNKNOWN preserved. Await explicit bounded resource-aware admission correction and fresh synthetic target authority per docs/evidence/2026-12-13-EV-0325-p4-resource-reserve-diagnosis.md; no-effect verification first, retain original thresholds and final recheck. No old replay, historical settlement, cleanup, production binding, UAC/startup/account or WSL configuration changes, native replay, dependencies, installation, scope reduction, P5 progression, CI, release or A7. FX-14/15 and M03-M05 held; P4 2/5, 1/3; overall 13/33, 4/11; R0.",
+  "nextAuthorizedAction": "EV-0326 ADR-044 resource-aware candidate PREPARED; 67/67 local Node and 7/7 V8 UI. Execute one exact gated batch per docs/implementation/P4_RESOURCE_AWARE_VERIFICATION_HANDOFF.md; all 84 no-effect checks before Windows Prepare/readiness/display, at most one generic popup; safe unissued STOP on resource deferral, no retry. No old replay or historical settlement, production binding, UAC/startup/account/WSL configuration changes, native replay, dependencies, installation, scope reduction, P5 progression, CI, release or A7. FX-14/15 and M03-M05 held; P4 2/5, 1/3; overall 13/33, 4/11; R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1337,6 +1363,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0325-p4-resource-reserve-diagnosis.md",
       "role": "EV-0325 read-only resource reserve diagnosis and proposed pre-issuance admission; historical UNKNOWN preserved."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0326-p4-resource-aware-admission.md",
+      "role": "EV-0326 resource-aware admission, exact local tests, unchanged thresholds and fresh gated target pending."
     }
   ],
   "existingGovernance": {
@@ -1369,6 +1399,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "cd2427a43782cd7a536c88696f823dae8c888a2c3e69a531ad690aa4f537385d"
+    "canonicalSha256": "d124c2066c6f27eee2715cc36abc5cd4ef0871198b0ad1695205f1d03ea6a1a3"
   }
 }

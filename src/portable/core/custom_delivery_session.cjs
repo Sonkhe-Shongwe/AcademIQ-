@@ -64,12 +64,20 @@ function openCustomSession({controller,root,workspace,create=false,synthetic=fal
    db.prepare("INSERT INTO attempt VALUES(?,?,?,?,'ISSUED')").run(id,i.generation,e,i.triggerUtcMs);
    return Object.freeze({occurrence:id,generation:i.generation,epoch:e,trigger:i.triggerUtcMs});});
  });}
- function issueNext(now){return run(()=>{
+ function peekNext(now){return run(()=>{
   if(!instant(now))fail('CUSTOM_INPUT');const e=epoch();
   return tx(()=>{if(active()||db.prepare('SELECT COUNT(*) n FROM attempt').get().n>=1000)return null;
    const prior=db.prepare('SELECT 1 FROM attempt WHERE occurrence=? AND generation>=?');
    const i=projection(e,now).find(row=>allowed(row,now)&&!prior.get(row.occurrenceId,row.generation));
    if(!i||epoch()!==e)return null;
+   return Object.freeze({occurrence:i.occurrenceId,generation:i.generation,epoch:e,trigger:i.triggerUtcMs});});
+ });}
+ function issueNext(now,expected=null){return run(()=>{
+  if(!instant(now))fail('CUSTOM_INPUT');const e=epoch();
+  return tx(()=>{if(active()||db.prepare('SELECT COUNT(*) n FROM attempt').get().n>=1000)return null;
+   const prior=db.prepare('SELECT 1 FROM attempt WHERE occurrence=? AND generation>=?');
+   const i=projection(e,now).find(row=>allowed(row,now)&&!prior.get(row.occurrenceId,row.generation));
+   if(!i||epoch()!==e||expected&&(expected.occurrence!==i.occurrenceId||expected.generation!==i.generation||expected.epoch!==e||expected.trigger!==i.triggerUtcMs))return null;
    db.prepare("INSERT INTO attempt VALUES(?,?,?,?,'ISSUED')").run(i.occurrenceId,i.generation,e,i.triggerUtcMs);
    return Object.freeze({occurrence:i.occurrenceId,generation:i.generation,epoch:e,trigger:i.triggerUtcMs});});
  });}
@@ -113,7 +121,7 @@ function openCustomSession({controller,root,workspace,create=false,synthetic=fal
   });
  }
  function shutdown(interrupt){return run(()=>{if(!interrupt)idle();try{controller.close();}finally{closed=true;try{db.close();}finally{release();}}});}
- return Object.freeze({issue,issueNext,record,
+ return Object.freeze({issue,peekNext,issueNext,record,
   current(){return run(()=>controller.current());},
   readAcademic(e,fn){return run(()=>controller.read(e,fn));},
   readAt(e,now,offset=0,limit=100){return run(()=>controller.reminderFallback(e,now,offset,limit));},
