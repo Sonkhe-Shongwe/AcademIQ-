@@ -70,3 +70,7 @@ EV-0349 STOP CommandNotFoundException, no exports or package evidence. No replay
 ## EV-0351 (current)
 
 EV-0350 preflight WORKSPACE_PATH_UNSAFE STOP, no export or package results. Standalone inventory parked, no replay. No owner-local command currently admitted. Next source-only actual registration helper and no-effect compile/binding admission using proven EV-0343 pattern; retain all ADR-049 safeguards and EV-0348 narrow cache disposition. [Evidence](../evidence/2026-12-13-EV-0351-p4-route-inventory-parked.md).
+
+## EV-0352 (current)
+
+SDK registration lifecycle, real adapter and 13 synthetic tests authored. Library project unchanged; no entry point, real admission implementation or owner-local command. Preserve previous compile and all receipts. Next exact runtime/permission/ownership admission and one batched no-effect compile runner; no standalone inventory replay. [Evidence](../evidence/2026-12-13-EV-0352-p4-registration-lifecycle-source.md).
