@@ -722,48 +722,8 @@
       "status": "implemented"
     },
     {
-      "path": "tools/diagnostics/p4_sdk_development/audit_existing.ps1",
-      "purpose": "ADR-048 corrected independent signature/content audit of existing pinned packages, no restore/build.",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/p4_sdk_development/audit_process.ps1",
-      "purpose": "EV-0339 ADR-048 fresh no-effect archive verification with direct process capture and prerequisite exit-code self-test; target pending.",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/p4_sdk_development/review_inputs.py",
-      "purpose": "EV-0340 read-only verified archive/extracted cache and public licence evidence collection; generated input inventory only; target pending.",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/p4_sdk_development/review_generated.py",
-      "purpose": "EV-0341 read-only generated asset/import/restore diagnostic evidence collection, source-only target pending.",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/p4_sdk_development/compile_isolated.py",
-      "purpose": "EV-0343 bounded isolated Compile target with exact input preflight and output fingerprint; target pending.",
-      "status": "implemented"
-    },
-    {
       "path": "tools/diagnostics/p4_sdk_development/RegistrationOwnership.cs",
       "purpose": "EV-0345 read-only explicit identity/COM ownership and visible cleanup contract, source-only; compiled checks pending.",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/p4_sdk_development/component_inventory.ps1",
-      "purpose": "EV-0348 supplemental read-only component inventory, actual target receipt pending.",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/p4_sdk_development/bootstrap_route_inventory.ps1",
-      "purpose": "EV-0349 read-only exact modern bootstrap selector/export and targeted component scope inventory; target pending.",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/p4_sdk_development/bootstrap_route_native.ps1",
-      "purpose": "EV-0350 causal read-only export-resolution correction using existing PowerShell/.NET; target pending.",
       "status": "implemented"
     },
     {
@@ -792,16 +752,6 @@
       "status": "implemented"
     },
     {
-      "path": "tools/diagnostics/p4_sdk_development/compile_registration.py",
-      "purpose": "EV-0353 isolated compile-only runner using existing graph and exact source pins.",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/p4_sdk_development/recover_registration_compile.py",
-      "purpose": "EV-0354 existing managed artifact readback and conditional self-test-only execution; target pending.",
-      "status": "implemented"
-    },
-    {
       "path": "tools/diagnostics/p4_sdk_development/RuntimeBootstrapLease.cs",
       "purpose": "EV-0355 explicit bootstrap and shutdown source; unreachable from entry point.",
       "status": "implemented"
@@ -819,16 +769,6 @@
     {
       "path": "tools/diagnostics/p4_sdk_development/RegistrationExperiment.cs",
       "purpose": "EV-0356 integrated native registration experiment source; no CLI admission.",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/p4_sdk_development/build_registration_candidate.py",
-      "purpose": "EV-0356 offline build, apphost/bootstrap staging and isolated managed self-tests, target pending.",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/p4_sdk_development/build_registration_corrected.py",
-      "purpose": "EV-0358 one causal offline framework-version correction; target pending.",
       "status": "implemented"
     },
     {
@@ -850,6 +790,11 @@
       "path": "tools/diagnostics/p4_sdk_development/recover_runtime_pack_origins.py",
       "purpose": "EV-0361 targeted no-build existing runtime-pack manifest origin recovery.",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/history/2026-12-13-EV-0362-pre-maintenance-continuation.json",
+      "purpose": "Exact pre-maintenance state snapshot, historical only.",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -858,7 +803,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0360 exact guarded candidate build and 65/65 pure tests, 78848-byte artifact SHA256 0EC7433CD22761027A7DA3329FC87446441E82E3605C77EFB4FB540F00117C5B, 47 outputs, 38/40 binary origins. EV-0361 no-build exact pack manifest recovery prepared. No native effects or formal credit.",
+    "evidenceSummary": "EV-0360 exact guarded candidate 65/65, Build exit 0, no diagnostics; EV-0361 47/47 output and 40/40 origin matches, Windows SDK Ref 10.0.19041.57. EV-0362 reconciled receipt; no native effects, formal credit unchanged.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -997,7 +942,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0361: integrated native candidate Build and 65/65 pure tests passed, 38/40 origins matched. Two Windows SDK runtime-pack DLL origins unresolved; targeted manifest recovery prepared, no rebuild. Actual controller/platform/binding/registration/permission/cleanup pending. ADR-049 unconsumed; FX-14/15 held.",
+      "summary": "EV-0362: EV-0360 integrated Build and 65/65 passed; EV-0361 all 40 binary origins and 47 outputs verified, no replay. Macro 1 actual final admission, binding, registration, independent permission and cleanup pending under unconsumed ADR-049. Display/integration effects require separate applicable authority; FX-14/15 held.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1033,7 +978,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0361 reconciles EV-0360 exact integrated Build exit 0, zero diagnostics and 65/65 pure tests, 47 outputs/42 unchanged dependencies, 38/40 binary origins; native admission held for Microsoft.Windows.SDK.NET.dll and WinRT.Runtime.dll. No rebuild or retest. One fresh pinned read-only recover_runtime_pack_origins.py using actual deps pack version, exact SDK/asset folder roots and RuntimeList.xml byte matches, new origins-0361 receipt, preserve original. Review receipt and final controller before registration under unconsumed ADR-049. If STOP no blind scan/retry. No Show/restore/install/settings/production/P5/CI/release/A7. P4 2/5,1/3; overall 13/33,4/11; R0.",
+  "nextAuthorizedAction": "EV-0362: EV-0361 ORIGINS_READY consumed; exact EV-0360 guarded candidate Build and 65/65 tests, 47/47 outputs and 40/40 origins verified. No replay/rebuild. Owner-directed three-macro target starts at Macro 1: review final controller, exact platform/permission/custody/cleanup admission and execute one ADR-049 registration-only attempt if admitted; verify binding, independent permission, cleanup or decisive blocker. Macro 2 actual notification delivery and reminder integration requires separate applicable authority; Macro 3 original M03 acceptance, conditional 60% P4. Consolidate work, no speculative gates or micro-task churn; stop on real blockers or mandatory approval, no bypass/replay. No Show/restore/install/settings/production/P5/CI/release/A7 under current grant. P4 2/5,1/3; overall 13/33,4/11; R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1204,32 +1149,8 @@
       "role": "EV-0336 documentation health, pending acquisition receipt and preserved source/acceptance."
     },
     {
-      "path": "docs/evidence/2026-12-13-EV-0337-p4-sdk-audit-stop.md",
-      "role": "EV-0337 owner terminal STOP after successful SDK restore; no compile or target effects."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0338-p4-sdk-hash-diagnosis.md",
-      "role": "EV-0338 owner hash diagnostic and corrected verification gate; target audit pending."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0339-p4-sdk-process-capture-stop.md",
-      "role": "EV-0339 SDK audit STOP reconciled and distinct capture correction; no formal credit."
-    },
-    {
       "path": "docs/evidence/2026-12-13-EV-0340-p4-sdk-audit-ready.md",
       "role": "EV-0340 EV-0339 owner-reported 16/16 audit passed, licence/build-input review pending."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0341-p4-sdk-input-review-ready.md",
-      "role": "EV-0341 extracted file and licence review receipt reconciliation, residual admission review."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0342-p4-sdk-generated-review-ready.md",
-      "role": "EV-0342 generated input structural review receipt, residual admission requirements."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0343-p4-sdk-compile-admitted.md",
-      "role": "EV-0343 dependency admission, isolated compile candidate, no product credit."
     },
     {
       "path": "docs/evidence/2026-12-13-EV-0344-p4-sdk-compile-ready.md",
@@ -1260,36 +1181,12 @@
       "role": "EV-0351 actual EV-0350 preflight STOP; parked inventory route and source-first recovery disposition."
     },
     {
-      "path": "docs/evidence/2026-12-13-EV-0352-p4-registration-lifecycle-source.md",
-      "role": "EV-0352 source-only SDK registration lifecycle, adapter and tests; no native effects or credit."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0353-p4-registration-compile-prepared.md",
-      "role": "EV-0353 runtime admission primitives and managed compile candidate, target compile pending."
-    },
-    {
       "path": "docs/evidence/2026-12-13-EV-0354-p4-managed-compile-recovery.md",
       "role": "EV-0354 actual compile receipt and artifact validator STOP, no-rebuild self-test recovery prepared."
     },
     {
-      "path": "docs/evidence/2026-12-13-EV-0355-p4-selftest-complete-bootstrap-source.md",
-      "role": "EV-0355 actual EV-0354 self-test receipt and bootstrap/permission source increment."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0356-p4-integrated-candidate-build.md",
-      "role": "EV-0356 integrated experiment source and consolidated offline candidate build prepared."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0357-p4-runtime-pack-build-stop.md",
-      "role": "EV-0357 actual full Build NETSDK1112 STOP, preserve evidence and read missing pack name from existing logs."
-    },
-    {
       "path": "docs/evidence/2026-12-13-EV-0358-p4-framework-version-correction.md",
       "role": "EV-0358 exact missing pack and SDK source-backed correction."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0359-p4-candidate-build-verified-native-admission.md",
-      "role": "EV-0359 EV-0358 build and 51/51 receipt, Singleton naming correction and native admission source."
     },
     {
       "path": "docs/evidence/2026-12-13-EV-0360-p4-native-controller-prepared.md",
@@ -1298,6 +1195,14 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0361-p4-native-build-verified-origin-recovery.md",
       "role": "EV-0361 verified integrated candidate 65/65 and two unresolved runtime-pack origins."
+    },
+    {
+      "path": "docs/evidence/history/2026-12-13-EV-0362-pre-maintenance-continuation.json",
+      "role": "Exact pre-EV-0362 state; historical artifact and receipt pointers retained, not live authority."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0362-documentation-health-macro-routing.md",
+      "role": "EV-0361 actual 40/40 origin recovery reconciled and owner-directed three macro cadence, no native effects."
     }
   ],
   "existingGovernance": {
@@ -1330,6 +1235,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "1048187e9b59ba5ec0870d8508897878517879e7bc55692ed9d1390918dd103d"
+    "canonicalSha256": "3d952688c8e2851008590c316fff56949cbdc6f881daa7c0d1876a5114b4705e"
   }
 }
