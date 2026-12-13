@@ -22,3 +22,7 @@ Original acquisition completed restore, then STOP EV-0337; **do not execute acqu
 ## EV-0339 (current)
 
 EV-0338 STOP at SDK consumed; do not replay. Both prior SDK logs show 10.0.404 and no visible stderr; historical exit unknown. Fresh `audit_process.ps1` under existing ADR-048, exact containing commit/blob pin, same binary extraction and parser preflight, fresh ignored `.academiq-local/p4-sdk-0335/audit-0339`. Run once only; direct .NET process capture verifies exit 0 and 37 before SDK or NuGet operations; same 600-second budget, original lock/cache/archives preserved. Return allowlisted JSON. No restore/build/effects; review actual licence and extracted build inputs before compile. No retry on STOP or unsettled.
+
+## EV-0340 (current)
+
+EV-0339 audit AUDIT_READY, 16/16 passed and consumed; no replay. Use exact containing commit/blob of `review_inputs.py` in fresh ignored `.academiq-local/p4-sdk-0335/review-0340` with existing Administrator Windows Python 3.12, `-I -B`; no installs. Read-only archive and extracted cache verification, public vendor licence text collection, generated input hash inventory. Return JSON only; never upload cache/logs or generated input contents. No restore/build/effects. Exact BuildTools licence URL review, terms, generated-input integrity and prior vulnerability evidence review still required before compile. Preserve STOP without replay.
