@@ -50,7 +50,8 @@
         "ADR-037 EV-0306: Owner explicitly authorises one fresh bounded instrumented native notification probe as proposed EV-0305. One dedicated temporary per-user Start shortcut/AUMID, one one-shot limited interactive delivery task, at most one harmless synthetic toast, exact owned-object cleanup. Administrator PowerShell for owner commands; normal limited helper, existing signed tools and R0 only. No replay of ADR-036 or EV-0306, no cancellation sentinel repeat, no history enablement, settings change, installation, token manipulation, policy bypass, credentials, reboot, unrelated tasks, real/private data, paid services, CI, deployment/release or A7. Original TG01/TG02/TG05, FX-14/15 and all other requirements retained. Any further attempt or broader effect needs separate applicable approval. EV-0306 candidate prepared, not executed. Exact handoff only.",
         "EV-0307 ADR-037 consumed: owner-observed stage 33 STOP, helper launched, scheduler receipt saved, exact cleanup verified by runner; conflicting notification observation retained, no delivery credit. Read-only context classification under ADR-035 only; no replay or new effects.",
         "EV-0308 EV-0307 read-only classification completed: disabled Admin Approval Mode on reference host strongly explains stage 33 stop. ADR-036/037 consumed; native route blocked pending explicit owner environment/scope disposition. No setting change, reboot, replay, new effect or acceptance credit.",
-        "ADR-038 EV-0309: Owner explicitly authorises bounded custom desktop notification and background system tray prototype development and verification using existing tools, R0, preserving all original requirements and safeguards. No UAC changes, automatic startup registration or scope reductions. Interpret as isolated synthetic application-owned popup/tray effects during an explicit, bounded user-launched prototype only. No WinRT toast or old scheduler replay, service/task/startup registration, installer, system settings change, privilege bypass, account changes, reboot, real academic data, new dependencies, paid services, CI, release or A7. No production integration or irreversible stack commitment. Original FX-14/15, TG01/02/05, resource and privacy obligations retained. Exact prototype prepared; target unexecuted."
+        "ADR-038 EV-0309: Owner explicitly authorises bounded custom desktop notification and background system tray prototype development and verification using existing tools, R0, preserving all original requirements and safeguards. No UAC changes, automatic startup registration or scope reductions. Interpret as isolated synthetic application-owned popup/tray effects during an explicit, bounded user-launched prototype only. No WinRT toast or old scheduler replay, service/task/startup registration, installer, system settings change, privilege bypass, account changes, reboot, real academic data, new dependencies, paid services, CI, release or A7. No production integration or irreversible stack commitment. Original FX-14/15, TG01/02/05, resource and privacy obligations retained. Exact prototype prepared; target unexecuted.",
+        "EV-0310: EV-0309 executed once, 14/14 target self-tests and one hidden-main custom popup/dismissal observed; STOP from incomplete manual flow/timeout and null child exit code. ADR-038 bounded guided correction prepared, new attempt only; no replay or broader effects."
       ],
       "authorizationRequired": false
     },
@@ -637,6 +638,26 @@
       "path": "research/probes/p4_custom_popup/run.ps1",
       "purpose": "ADR-038 isolated custom popup/tray prototype source; target unexecuted",
       "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P4_CUSTOM_POPUP_GUIDED_HANDOFF.md",
+      "purpose": "EV-0310 guided verification handoff",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_custom_popup_guided/ReminderModel.cs",
+      "purpose": "ADR-038 guided correction, target unexecuted",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_custom_popup_guided/PopupPrototype.cs",
+      "purpose": "ADR-038 guided correction, target unexecuted",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_custom_popup_guided/run.ps1",
+      "purpose": "ADR-038 guided correction, target unexecuted",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -645,7 +666,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0309 ADR-038 custom popup/tray research source prepared; 16/16 and 6/6 overlapping static predicates, 14 C# assertions authored 0 executed; Windows compile/actual interaction pending. Native EV-0304-0308 preserved, EV-0300 20/20 and EV-0301 22/22 retained. No product credit.",
+    "evidenceSummary": "EV-0310 owner-observed EV-0309 compile, 14/14 self-tests, hidden-main custom popup x1 and dismissal, 123 samples 26.218496 MB private peak/706.883584 MB reserve, STOP incomplete flow/timeout, exit null. Guided correction 12/12 static predicates, revised runtime unexecuted; EV-0304-0308 native failures retained. No product credit.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -811,7 +832,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "2ed18dc046a36009b28a3c6e5f614f4a9bc09cc3",
+      "remoteHeadSha": "11c3b539bbbe8a3403d8ba691a4a91df9b03d91f",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -820,7 +841,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0309 ADR-038 isolated synthetic custom popup/tray PREPARED, unexecuted. Use docs/implementation/P4_CUSTOM_POPUP_PROTOTYPE_HANDOFF.md at exact containing revision, Administrator Windows PowerShell, fresh ignored path, source hash/parser/rights/resource preflight, compile and 14 self-tests then single explicit demo; return allowlisted JSON or STOP. No UAC/account changes, auto startup, old scheduler replay, production integration, new dependencies, scope reduction, CI, release or A7. Native FX-14/15 held; P4 2/5, 1/3; overall 13/33, 4/11; R0.",
+  "nextAuthorizedAction": "EV-0310 EV-0309 executed and STOP preserved; custom popup/dismissal confirmed, incomplete tray flow and null exit code. One distinct corrected guided candidate under ADR-038 prepared, unexecuted. Use docs/implementation/P4_CUSTOM_POPUP_GUIDED_HANDOFF.md at containing revision only; fresh ignored path, hash/parser/rights preflight, 14 self-tests then explicit guided demo. No automatic retry, UAC/account changes, startup, scheduler, production integration, scope reduction, CI or release. Native FX-14/15 held; P4 2/5, 1/3; overall 13/33, 4/11; R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -957,6 +978,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0309-p4-custom-popup-prototype.md",
       "role": "EV-0309 ADR-038 bounded custom popup/tray prototype prepared; Windows runtime unexecuted; native route still parked."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0310-p4-custom-popup-partial-and-guided-correction.md",
+      "role": "EV-0310 EV-0309 actual target partial STOP, 14/14 model tests, custom popup observed, guided corrected source prepared."
     }
   ],
   "existingGovernance": {
@@ -989,6 +1014,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "c481d43c3d0e55a080573d4722e53160dac9a9d2dff7fc1ca7f0fdd96cdacbc3"
+    "canonicalSha256": "8380b6466e3f1e8316bdd59724cef70a97ce863f38aa10cc91caa3d944228223"
   }
 }

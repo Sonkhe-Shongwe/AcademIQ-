@@ -795,3 +795,7 @@ Read-only host context confirms disabled Admin Approval Mode, a documented expla
 ## 2026-12-13 | EV-0309 custom popup/tray prototype
 
 ADR-038 explicitly authorises bounded synthetic custom popup/tray development and verification without UAC or startup changes. Isolated WinForms source, lifecycle and UI prototype prepared; target unexecuted, native acceptance unchanged.
+
+## 2026-12-13 | EV-0310 custom popup partial and guided correction
+
+EV-0309 actual compilation and 14/14 tests, one hidden-main custom popup and dismissal; incomplete interaction timed out, null exit code. Preserve STOP, prepare guided visible cancellation and reliable process-code capture, no acceptance change.

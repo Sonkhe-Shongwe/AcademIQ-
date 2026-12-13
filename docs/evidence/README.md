@@ -313,6 +313,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0307 | [P4 stage 33 token stop](2026-12-13-EV-0307-p4-stage33-token-stop.md) | Actual helper launch, saved exit 33, stage 33, cleanup verified by runner; owner notification observation attribution unresolved; no acceptance credit |
 | EV-0308 | [P4 host security context reconciled](2026-12-13-EV-0308-p4-uac-context-reconciled.md) | Read-only context confirms disabled Admin Approval Mode; documented explanation for stage 33, route parked pending explicit decision; no acceptance credit |
 | EV-0309 | [P4 custom popup/tray prototype prepared](2026-12-13-EV-0309-p4-custom-popup-prototype.md) | ADR-038 bounded synthetic source, 16/16 and 6/6 overlapping static predicates; 14 authored runtime checks unexecuted, no product credit |
+| EV-0310 | [Custom popup partial and guided correction](2026-12-13-EV-0310-p4-custom-popup-partial-and-guided-correction.md) | 14/14 actual self-tests, hidden-main popup x1/dismissed, 123 resource samples, STOP incomplete tray flow/exit null; guided correction 12/12 static, unexecuted, no credit |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

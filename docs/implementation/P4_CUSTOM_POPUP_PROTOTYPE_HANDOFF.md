@@ -1,4 +1,6 @@
-# P4 | EV-0309 custom popup/tray prototype handoff
+# P4 | EV-0309 custom popup/tray prototype handoff (consumed)
+
+**Do not execute.** See [EV-0310](../evidence/2026-12-13-EV-0310-p4-custom-popup-partial-and-guided-correction.md) and live state.
 
 ADR-038 allows isolated bounded synthetic verification. No UAC changes, no startup registration, no old probe replay. Use the exact containing revision supplied by agent; expected parent 2ed18dc046a36009b28a3c6e5f614f4a9bc09cc3. Existing primary clone, Administrator Windows PowerShell 5.1, fresh ignored .academiq-local/p4-custom-0309/ only. Preserve old attempts. No install or dependency download. Archive only research/probes/p4_custom_popup, verify all three blob hashes and parse the runner before invoking once. If any step stops, preserve and report, no automatic retry.
 
