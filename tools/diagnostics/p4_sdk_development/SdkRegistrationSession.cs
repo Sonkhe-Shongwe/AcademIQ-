@@ -60,6 +60,8 @@ internal sealed class SdkRegistrationSession : IRegistrationOperations
         return true;
     }
 
+    internal string CandidateIdentity => identity;
+
     public bool Prepare()
     {
         if (prepared || issued) return false;

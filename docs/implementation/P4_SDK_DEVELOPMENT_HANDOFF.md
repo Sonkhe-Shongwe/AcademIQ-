@@ -102,3 +102,7 @@ Exact missing Microsoft.Windows.SDK.NET.Ref pack; one corrected build_registrati
 ## EV-0359 (current)
 
 EV-0358 CANDIDATE_BUILD_READY, 51/51, exact output fingerprints retained; no replay. NativeLaunchAdmission source and guarded entry point added, 65 tests expected, uncompiled. Correct Singleton family MicrosoftCorporationII.WinAppRuntime.Singleton; earlier filters missed it. No local command admitted. Finish outer task/observer controller, independent output provenance and changed-source compilation using the corrected Build approach. No native effects before admission. [Evidence](../evidence/2026-12-13-EV-0359-p4-candidate-build-verified-native-admission.md).
+
+## EV-0360 (current)
+
+Native controller source authored, not admitted to execute. Run exact pinned `build_native_admission.py` from fresh ignored build-0360, existing absolute Python 3.12 x64 and git.exe, Administrator PowerShell, containing commit argument. Uses proven corrected Build, 65 pure tests and output-origin review; no native launch. Return compact receipt. Do not execute `run_registration_experiment.ps1` until exact output and controller admission reviewed. [Evidence](../evidence/2026-12-13-EV-0360-p4-native-controller-prepared.md).

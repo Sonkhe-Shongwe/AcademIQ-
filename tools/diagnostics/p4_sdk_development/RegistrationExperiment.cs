@@ -119,7 +119,7 @@ internal static class RegistrationExperiment
         {
             if(!InWindow(plan) || plan.DeadlineUtc-DateTimeOffset.UtcNow<=TimeSpan.FromSeconds(30))
                 throw new InvalidOperationException("REGISTRATION_WINDOW_EXPIRED");
-            PrivateAttemptFiles.CreateJson(Path.Combine(directory,"registration.issue.json"),new { status="ISSUED" });
+            PrivateAttemptFiles.CreateJson(Path.Combine(directory,"registration.issue.json"),new { status="ISSUED",identity=session.CandidateIdentity,exeHash=plan.ExeHash });
             session.Register();
         }
         public bool VerifyOwnership()=>session.VerifyOwnership();
