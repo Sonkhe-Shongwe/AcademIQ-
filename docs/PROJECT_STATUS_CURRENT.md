@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0407 explicit platform v16/HTTP/restore 4/4 and existing HTTP/activation 31/31 passed; custody script successful TAP file but count mismatch STOP. Corrected 152-check inventory; five unexecuted suites recovery prepared. Native compile/ACL/full target pending. EV-0402 v16/HTTP 22/22 historical at original pins; EV-0404 durable worker 7/7 retained. EV-0398 presenter verified, ADR-058 consumed. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
+Updated 2026-12-13: EV-0408 recovery launcher WSL_PATH before Python; guarded bridge resume prepared, no new test credit. EV-0407 35/35 named checks passed and custody TAP file pass; 107 unexecuted. Native compile/ACL/full target pending. EV-0402 v16/HTTP 22/22 historical at original pins; EV-0404 durable worker 7/7 retained. EV-0398 presenter verified, ADR-058 consumed. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
 
 ## Product development dashboard (primary)
 

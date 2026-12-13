@@ -993,17 +993,27 @@
     },
     {
       "path": "docs/implementation/P4_V16_PLATFORM_VERIFICATION_HANDOFF.md",
-      "purpose": "EV-0407 sole actionable recovery: validate original receipts/logs, run five unexecuted suites only.",
+      "purpose": "EV-0408 sole actionable bridge handoff; original WSL_PATH failure preserved.",
       "status": "implemented"
     },
     {
       "path": "research/probes/p4_v16_platform_recovery/run.py",
-      "purpose": "EV-0407 exact retained receipt/log validation, custom report parsing and five unexecuted suites only; prepared, not issued.",
+      "purpose": "EV-0407 exact runner retained; EV-0408 guarded resume of unstarted Linux verification only after absence of prior attempt is checked.",
       "status": "implemented"
     },
     {
       "path": "research/probes/p4_v16_platform_recovery/launch.ps1",
-      "purpose": "EV-0407 pinned recovery handoff launcher; prepared not issued.",
+      "purpose": "EV-0407 Windows launcher consumed at WSL_PATH before Python invocation; retain attempt directory, do not replay.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_v16_platform_recovery/bridge.py",
+      "purpose": "EV-0408 path conversion inside WSL; four actual local mocked conversion tests, no actual WSL validation.",
+      "status": "tested"
+    },
+    {
+      "path": "research/probes/p4_v16_platform_recovery/resume.ps1",
+      "purpose": "EV-0408 reuses original pinned archive and runner; guarded resume, prepared not issued.",
       "status": "implemented"
     }
   ],
@@ -1013,7 +1023,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0398 standard-user presenter COMPLETE; EV-0404 durable worker 7/7; EV-0405 scope 10/10; EV-0406 driver 6/6. EV-0407 owner-returned 35/35 checks in eight PASS suites (4 new platform integration, 22 HTTP, 9 activation), custody script exit 0, 1 TAP file pass, internal ten checks require raw receipt reconciliation. Correct inventory 152; five suites/107 unexecuted. Native compile/ACL/full target pending. ANE 8/9.",
+    "evidenceSummary": "EV-0407 35/35 named checks, custody TAP pass pending raw markers; 107 unexecuted. EV-0408 WSL_PATH stopped before recovery Python call; no new test credit. Four local mocked path checks, exact bridge pin. Original artifacts retained. Native compile/ACL/full target pending. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1152,7 +1162,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0407 new explicit platform v16/HTTP/restore 4/4 and affected HTTP/activation 31/31 passed at exact EV-0406 revision. Legacy report-count STOP, corrected recovery prepared for raw receipt reconciliation and five unexecuted suites. Native compile/ACL/resource/actual full ordinary-user host remain pending; fresh target authority required.",
+      "summary": "EV-0407 platform integration 4/4 and 31/31 affected passed, custody file pass/count STOP. EV-0408 recovery launcher WSL_PATH before Python, guarded bridge prepared. 107 unexecuted checks and raw log reconciliation pending. Native compile/ACL/full ordinary-user target still pending, fresh target authority required.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1179,7 +1189,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "0f79e1e51a0ecd1fd7f4554738c311ed29671e1c",
+      "remoteHeadSha": "37730c73c216005c43963d673fd7f35d76e69506",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1188,7 +1198,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0407 reconciles EV-0406 owner-returned STOP, eight PASS suites 35/35 plus custody script exit 0/one TAP file pass, no reported assertion failures. Original attempt consumed, do not replay. Corrected inventory 152 checks, not 156; custom-report suites require their own parser. Run the sole EV-0407 pinned no-effect recovery handoff docs/implementation/P4_V16_PLATFORM_VERIFICATION_HANDOFF.md once: verify original binding, receipts and raw hashes including ten exact custody PASS markers; retain 45 checks only if verified; execute only five previously unexecuted suites (107 checks). PREPARED not ISSUED, existing ADR-024/050, no native effects/acquisition/CI. Return terminal receipt; preserve STOP or absent result. Then resolve actual residual failures and consolidate native compile/ACL/ordinary-user host/presenter/restart proof under applicable fresh authority. Native source remains uncompiled. Original M03-M05/FX-14/15 open; ANE 8/9, P4 2/5,1/3, overall 13/33,4/11. R0; no production, P5, A7 or release.",
+  "nextAuthorizedAction": "EV-0408 reconciles EV-0407 Windows launcher WSL_PATH failure before Python invocation. Original launcher consumed; do not rerun or delete the existing attempt. Sole guarded bridge resume in docs/implementation/P4_V16_PLATFORM_VERIFICATION_HANDOFF.md PREPARED not ISSUED, existing ADR-024/050 no-effect scope. Reuse original pinned Windows archive/runner, convert paths within WSL and verify round-trip/files and absence of prior Linux ane-0407 attempt, then invoke unchanged pinned recovery to reconcile 45 retained checks and run 107 unexecuted only. If any prior receipt/attempt or path/bridge STOP/absence exists, preserve and reconcile; no blind replay. No native effects/acquisition/CI. Then resolve actual residual failures and consolidate native compile/ACL/ordinary-user host/presenter/restart proof under fresh applicable authority. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11. Original M03-M05/FX-14/15 open. R0; no production, P5, A7 or release.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1465,6 +1475,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0407-v16-regression-count-reconciliation.md",
       "role": "EV-0407 owner-returned EV-0406 STOP with eight PASS suites (35 checks), custody script exit 0/one TAP file, count mismatch; recovery prepared, 107 unexecuted checks."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0408-wsl-path-bridge-recovery.md",
+      "role": "EV-0408 owner-returned WSL_PATH stop before Python; guarded bridge recovery prepared, 4 mocked checks passed."
     }
   ],
   "existingGovernance": {
@@ -1497,6 +1511,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "b04ee6ff832bd4f02cfab6b0b04f7366be6991d3bf94a68f8731ef8a5f395f81"
+    "canonicalSha256": "5789e738f8f63c6bd96c96e121afabd68daf1dfc89cd7deafc2600aad38d896e"
   }
 }
