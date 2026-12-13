@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0390 automatic tray candidate, 5/5 isolated driver plus 10/10 prior readiness, 38/38 prior gate retained; actual exit/restart pending fresh approval. ANE 7/9 (77.8%); formal P4 2/5, 1/3.
+Updated 2026-12-13: EV-0391 ADR-056 approved exact automatic target; retained 38/38, 15 isolated cases, target PREPARED not ISSUED. ANE 7/9 (77.8%); formal P4 2/5, 1/3.
 
 ## Product development dashboard (primary)
 
