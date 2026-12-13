@@ -25,14 +25,28 @@ function command(action,c,one,checked){
  }else throw Error('INVALID_FORM');
  return {ruleId:c.ruleId,target,policy,enabled:true};
 }
+// Separate from native state and actual delivery observations. No browser delivery capability.
+function customSummary(status){
+ if(!status)return '';
+ if(status.mode!=='SYNTHETIC_NO_OS')throw Error('CUSTOM_STATUS_MODE');
+ const note=status.unsettled?'An unresolved simulated delivery blocks changes and further attempts. Trusted host review is required.':status.halted?'Simulation is halted; no further attempts will be made.':'Session reminder simulation is available while this explicitly launched host is running.';
+ return '<section aria-labelledby="custom-delivery-heading"><h2 id="custom-delivery-heading">Custom session reminders (synthetic)</h2><p>No Windows notification is sent by this profile. Native delivery is unchanged.</p><p role="status">'+note+'</p><p>Refresh this page to view recorded simulation outcomes.</p></section>';
+}
+function customItem(status,i){
+ if(!status)return '';
+ const row=status.rows.find(r=>r.occurrenceId===i.occurrenceId&&r.generation===i.generation);
+ const labels={ISSUED:'Simulated attempt issued',PRESENTED:'Simulated presentation recorded',CLOSED:'Simulated delivery closed',UNKNOWN:'Simulated outcome unknown',FAILED_NO_EFFECT:'Simulated attempt failed without effect',QUIESCENT:'Simulated attempt reviewed and settled'};
+ if(row&&!Object.hasOwn(labels,row.state))throw Error('CUSTOM_STATUS_STATE');
+ return '<p>Custom session: '+(row?labels[row.state]:'No simulated attempt recorded')+'.</p>';
+}
 function renderManagement(a,q,ui,now){
  if(q.getAll('reminders').length!==1||q.get('reminders')!=='1'||[...q.keys()].some(k=>!['reminders','offset'].includes(k))||q.getAll('offset').length>1)throw Error('INVALID_FORM');
  const raw=q.get('offset')??'0';if(!/^(0|[1-9][0-9]{0,3})$/.test(raw)||Number(raw)>1000)throw Error('INVALID_FORM');
  const page=a.reminderFallback(now,Number(raw),20),view=renderReminderPage(page,20,i=>{
   const r=a.reminderRule(i.ruleId);if(!r)throw Error('CONFLICT');
-  return '<details><summary>Manage reminder</summary>'+configureForm(ui,i.target,r)+(!i.acknowledged?ui.form('AcknowledgeReminder',{occurrenceId:i.occurrenceId,generation:i.generation},'','Acknowledge reminder'):'')+ui.form('CancelReminder',{ruleId:i.ruleId},confirm,'Cancel reminder')+'</details>';
+  return customItem(ui.customDelivery,i)+'<details><summary>Manage reminder</summary>'+configureForm(ui,i.target,r)+(!i.acknowledged?ui.form('AcknowledgeReminder',{occurrenceId:i.occurrenceId,generation:i.generation},'','Acknowledge reminder'):'')+ui.form('CancelReminder',{ruleId:i.ruleId},confirm,'Cancel reminder')+'</details>';
  });
  const link=(n,label)=>'<a href="'+url+(n?'&amp;offset='+n:'')+'">'+label+'</a>';
- return view.html+'<nav aria-label="Reminder pages">'+link(0,'Refresh from first page')+(view.previousOffset===null?'':link(view.previousOffset,'Previous page'))+(view.nextOffset===null?'':link(view.nextOffset,'Next page'))+'</nav><section><h2>Create custom reminder</h2>'+configureForm(ui,{kind:'CUSTOM'})+'</section>';
+ return customSummary(ui.customDelivery)+view.html+'<nav aria-label="Reminder pages">'+link(0,'Refresh from first page')+(view.previousOffset===null?'':link(view.previousOffset,'Previous page'))+(view.nextOffset===null?'':link(view.nextOffset,'Next page'))+'</nav><section><h2>Create custom reminder</h2>'+configureForm(ui,{kind:'CUSTOM'})+'</section>';
 }
 module.exports={configureForm,command,renderManagement,url};

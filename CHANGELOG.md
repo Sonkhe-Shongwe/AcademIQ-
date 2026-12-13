@@ -839,3 +839,7 @@ ADR-041; shared fresh-time database flow, exact timing tests 9/9, mandatory comp
 ## 2026-12-13 | EV-0320 combined custom desktop verification complete
 
 ADR-041 exact owner-launched batch 67/67; database-only gate and actual combined custom popup complete, one readable popup confirmed, all combined flags true, sampled resource limits met. Batch consumed, original native acceptance held. No source or acceptance change.
+
+## 2026-12-13 | EV-0321 custom application-host integration
+
+ADR-042 synthetic-only application profile, trusted durable delivery journal, explicit host polling/lifecycle and separate status in existing reminder UI. 15/15 journal/host with doubles and 6/6 V8 UI, real HTTP verification pending; no Windows effects or acceptance change.

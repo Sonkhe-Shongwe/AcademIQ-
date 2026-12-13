@@ -35,14 +35,18 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
  const input=(name,label,value='',type='text',required=false)=>'<label>'+esc(label)+'<input name="'+name+'" type="'+type+'" value="'+esc(value)+'"'+(required?' required':'')+'></label>';
  const options=(rows,selected)=>rows.map(r=>'<option value="'+esc(r.id)+'"'+(r.id===selected?' selected':'')+'>'+esc(r.label)+'</option>').join('');
  const formFor=v=>(action,ctx,fields,button)=>'<form method="post" action="/command"><input type="hidden" name="ticket" value="'+esc(ticket(action,ctx,v))+'">'+fields+'<button type="submit">'+esc(button)+'</button></form>';
- function page(url){return store.transaction(w,tx=>{
+ function page(url){
+  const customDelivery=session?.customDelivery&&url.searchParams.has('reminders')?session.customDelivery.status():null;
+  return store.transaction(w,tx=>{
   const a=tx.academic,v=tx.getVersion(w),q=url.searchParams;
-  const ui={esc,link,input,options,form:formFor(v),assessment,taskManagement,taskDependencies,calendar};
+  const ui={esc,link,input,options,form:formFor(v),assessment,taskManagement,taskDependencies,calendar,customDelivery};
   if(session)ui.reminderForm=target=>reminderUI.configureForm(ui,target);
   return html(session&&q.has('reminders')?reminderUI.renderManagement(a,q,ui,session.now()):render(a,q,ui));
  });}
  function html(body){return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AcademIQ | Academic workspace</title><style>'+css+'</style><a class="skip" href="#main">Skip to content</a><header><strong>AcademIQ</strong> · Academic workspace'+(session?'<nav aria-label="Main navigation"><a href="/">Programmes</a><a href="/?overview=1">Today &amp; Overview</a><a href="/?work=1">Independent tasks</a><a href="/?calendar=1">Calendar</a><a href="/?reminders=1">Reminders</a></nav>':'')+'</header><main id="main" tabindex="-1">'+body+'</main></html>';}
  function command(form){const t=verify(form.get('ticket')??''),c=t.context,action=t.action,one=(k,optional=false)=>{const a=form.getAll(k);if(optional&&a.length===0)return '';if(a.length!==1)throw Error('INVALID_FORM');return a[0];};let payload,where='/',previewRequest=false,planRequest=false,taskReview=null,createdTask=false;
+ // All command/preview paths, including trusted transaction-backed previews, share the custom fence.
+ if(session?.customDelivery&&!session.customDelivery.canClose())throw Error('CUSTOM_EFFECT_UNSETTLED');
  if(action==='AcceptPlan'){if(!calendar)throw Error('INVALID_FORM');const p=calendarUI.acceptPayload(c,form);if(p.expectedWorkspaceVersion!==t.version)throw Error('INVALID_FORM');dispatch.execute(JSON.stringify({contractVersion:1,workspaceId:w,commandId:t.commandId,operation:action,expectedVersions:{[w]:t.version},payload:p}),{workspaceId:w,enabledOperations});return calendarUI.url(c.view);}
  const expected=store.transaction(w,tx=>{
   if(tx.getVersion(w)!==t.version)throw Error('STALE_VERSION');const a=tx.academic;
@@ -86,7 +90,7 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
  if(previewRequest){const result=preview.execute(raw,context);return {review:html(assessmentUI.renderReview(result,c,{esc,link,form:formFor(expected[w]),reminderManagement:!!session}))};}
  const result=dispatch.execute(raw,context);if(createdTask)where=taskUI.url(c.moduleId,result.recordIds[0]);if(action==='CreateProgramme')where=link('programme',result.recordIds[0]);if(action==='RegisterAssessment')where+='&assessment='+encodeURIComponent(result.recordIds[0]);return where;}
  const send=(res,code,body)=>{res.writeHead(code,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'});res.end(body);};
- const error=(res,e)=>send(res,session&&e.message==='STALE_STORE_EPOCH'?409:400,html('<h1>Request not completed</h1><p role="alert">'+esc(['STALE_VERSION','INVALID_INPUT','PERMISSION_DENIED','CONFLICT','NOT_FOUND','INVALID_FORM','RESOURCE_LIMIT','STALE_STORE_EPOCH'].includes(e.code??e.message)?e.code??e.message:'REQUEST_FAILED')+'</p><a href="/">Return to workspace</a>'));
+ const error=(res,e)=>send(res,session&&e.message==='STALE_STORE_EPOCH'?409:400,html('<h1>Request not completed</h1><p role="alert">'+esc(['STALE_VERSION','INVALID_INPUT','PERMISSION_DENIED','CONFLICT','NOT_FOUND','INVALID_FORM','RESOURCE_LIMIT','STALE_STORE_EPOCH','CUSTOM_EFFECT_UNSETTLED','CUSTOM_UNAVAILABLE'].includes(e.code??e.message)?e.code??e.message:'REQUEST_FAILED')+'</p><a href="/">Return to workspace</a>'));
  const server=http.createServer(async(req,res)=>{try{if(!origin||req.headers.host!==new URL(origin).host||session&&(req.headers.origin&&req.headers.origin!==origin||req.headers['sec-fetch-site']==='cross-site')){send(res,403,'Forbidden');return;}const url=new URL(req.url,origin);if(url.origin!==origin)throw Error('INVALID_FORM');if(req.method==='GET'&&url.pathname==='/'){send(res,200,page(url));return;}if(req.method!=='POST'||url.pathname!=='/command'||req.headers.origin!==origin||req.headers['content-type']!=='application/x-www-form-urlencoded'){send(res,403,'Forbidden');return;}let size=0,chunks=[];for await(const b of req){size+=b.length;if(size>16384){send(res,413,'Request too large');return;}chunks.push(b);}const where=command(new URLSearchParams(Buffer.concat(chunks).toString('utf8')));if(typeof where==='object'){send(res,200,where.review);return;}res.writeHead(303,{Location:where,'Cache-Control':'no-store'});res.end();}catch(e){error(res,e);}});
  return {listen(){return new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',()=>{origin='http://127.0.0.1:'+server.address().port;resolve(origin);});});},close(){return new Promise((resolve,reject)=>server.close(e=>{try{store.close();}catch(err){reject(err);return;}e?reject(e):resolve();}));}};
 }
@@ -96,5 +100,46 @@ function openIntegratedWorkspace(controller,workspaceId,{now=Date.now}={}){
  if(!controller||typeof workspaceId!=='string'||typeof now!=='function')throw Error('INVALID_PROFILE');
  return openWorkspaceInternal(null,{assessment:true,personalTargets:true,taskManagement:true,taskDependencies:true,calendar:true},{controller,workspaceId,now});
 }
+// Explicit trusted synthetic host; no CLI, HTTP or default-profile switch.
+function openSyntheticCustomWorkspace(config,{synthetic=false,initial=null,adapter,now=Date.now,autoPoll=true}={}){
+ if(synthetic!==true||process.platform!=='linux'||!config||typeof config.root!=='string'||typeof config.workspaceId!=='string'||typeof autoPoll!=='boolean'||typeof now!=='function'||!adapter||adapter.kind!=='SYNTHETIC_NO_OS'||typeof adapter.present!=='function'||typeof adapter.stop!=='function'||typeof adapter.inspect!=='function')throw Error('CUSTOM_SYNTHETIC_PROFILE');
+ const {openSessionReminderController}=require('../core/academic_activation.cjs');
+ const {attachSyntheticDelivery}=require('../core/custom_delivery_host.cjs');
+ const controller=openSessionReminderController({...config,syntheticCustomOnly:true});
+ let delivery;
+ try{
+  const selected=controller.current(),create=selected===null;
+  if(create!==!!initial)throw Error('CUSTOM_INITIAL_REQUIRED');
+  const journalRoot=path.join(config.root,'custom-delivery');
+  if(create){
+   fs.mkdirSync(journalRoot,{mode:0o700});
+   const fd=fs.openSync(config.root,'r');try{fs.fsyncSync(fd);}finally{fs.closeSync(fd);}
+  }
+  delivery=attachSyntheticDelivery({controller,root:journalRoot,workspace:config.workspaceId,create,adapter,now});
+  if(create)delivery.activateInitial(initial);
+  const app=openWorkspaceInternal(null,{assessment:true,personalTargets:true,taskManagement:true,taskDependencies:true,calendar:true},{controller:delivery.controller,workspaceId:config.workspaceId,now,customDelivery:delivery});
+  let phase='NEW',timer=null;
+  const running=()=>{if(phase!=='RUNNING')throw Error('CUSTOM_HOST_NOT_RUNNING');};
+  async function shutdown(interrupt){
+   if(!['NEW','RUNNING'].includes(phase))throw Error('CUSTOM_HOST_STATE');
+   if(!interrupt&&!delivery.canClose())throw Error('CUSTOM_EFFECT_UNSETTLED');
+   const wasRunning=phase==='RUNNING';phase='STOPPING';if(timer){clearInterval(timer);timer=null;}
+   try{if(wasRunning)await app.close();}finally{try{interrupt?delivery.interrupt():delivery.close();}finally{phase='CLOSED';}}
+  }
+  return Object.freeze({
+   async listen(){
+    if(phase!=='NEW')throw Error('CUSTOM_HOST_STATE');phase='STARTING';
+    let origin;try{origin=await app.listen();}catch(e){phase='NEW';throw e;}
+    phase='RUNNING';
+    if(autoPoll){timer=setInterval(()=>{if(phase==='RUNNING')delivery.poll();},1000);timer.unref();}
+    return origin;
+   },
+   poll(){running();return delivery.poll();},
+   status(){running();return delivery.status();},
+   review(ticket,confirmation){running();return delivery.review(ticket,confirmation);},
+   close(){return shutdown(false);},interrupt(){return shutdown(true);}
+  });
+ }catch(e){try{if(delivery)delivery.interrupt();else controller.close();}catch(ignored){}throw e;}
+}
 if(require.main===module){const dir=process.argv[2];if(!dir||!fs.statSync(dir).isDirectory())throw Error('Explicit private synthetic workspace directory required');if(process.argv.length>4||process.argv[3]!==undefined&&!['--assessment','--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]))throw Error('INVALID_PROFILE');const app=openWorkspace(path.join(dir,'workspace.sqlite'),{assessment:['--assessment','--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]),personalTargets:['--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]),taskManagement:['--tasks','--dependencies','--calendar'].includes(process.argv[3]),taskDependencies:['--dependencies','--calendar'].includes(process.argv[3]),calendar:process.argv[3]==='--calendar'});app.listen().then(url=>console.log(url));process.on('SIGTERM',()=>app.close().then(()=>process.exit(0)));}
-module.exports={openWorkspace,openIntegratedWorkspace};
+module.exports={openWorkspace,openIntegratedWorkspace,openSyntheticCustomWorkspace};

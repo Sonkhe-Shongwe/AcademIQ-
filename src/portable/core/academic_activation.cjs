@@ -127,7 +127,8 @@ function reconcile(file,w,op,high,assessment=false){
   db.exec('COMMIT');begun=false;
  }catch(e){if(begun)db.exec('ROLLBACK');throw e;}finally{db.close();}
 }
-function openControllerInternal({root:base,generations:gens,workspaceId:w,boundary,enabledOperations},assessment){
+function openControllerInternal({root:base,generations:gens,workspaceId:w,boundary,enabledOperations,syntheticCustomOnly=false},assessment){
+ if(typeof syntheticCustomOnly!=='boolean'||syntheticCustomOnly&&assessment!==16)fail('ACTIVATION_PROFILE');
  const validateGeneration=assessment===16?validateSessionReminderGeneration:assessment===14?validateWorkloadGeneration:assessment===13?validatePlanningGeneration:assessment===12?validateTaskDependencyGeneration:assessment===11?validateTaskManagementGeneration:assessment===10?validatePersonalTargetGeneration:assessment?validateAssessmentGeneration:validateAcademicGeneration,validateBackup=assessment===16?validateSessionReminderBackup:assessment===14?validateWorkloadBackup:assessment===13?validatePlanningBackup:assessment===12?validateTaskDependencyBackup:assessment===11?validateTaskManagementBackup:assessment===10?validatePersonalTargetBackup:assessment?validateAssessmentBackup:validateAcademicBackup,createBackup=assessment===16?createSessionReminderBackup:assessment===14?createWorkloadBackup:assessment===13?createPlanningBackup:assessment===12?createTaskDependencyBackup:assessment===11?createTaskManagementBackup:assessment===10?createPersonalTargetBackup:assessment?createAssessmentBackup:createAcademicBackup,openStore=assessment===16?openSessionReminderStore:assessment===14?openWorkloadStore:assessment===13?openPlanningStore:assessment===12?openTaskDependencyStore:assessment===11?openTaskManagementStore:assessment===10?openPersonalTargetStore:assessment?openAssessmentStore:openAcademicStore,schema=assessment===16?sessionReminderMigrations:assessment===14?workloadMigrations:assessment===13?planningMigrations:assessment===12?taskDependencyMigrations:assessment===11?taskManagementMigrations:assessment===10?personalTargetMigrations:assessment?assessmentMigrations:academicMigrations;
  root(base);root(gens);if(!id(w)||base===gens||base.startsWith(gens+path.sep)||gens.startsWith(base+path.sep)||!Array.isArray(enabledOperations)||!boundary)fail('ACTIVATION_SCOPE');
  // A separate SQLite RESERVED writer lock is held for controller lifetime.
@@ -156,7 +157,7 @@ function openControllerInternal({root:base,generations:gens,workspaceId:w,bounda
   }catch(e){s.close();throw e;}
  }
  try{
-  const marker=path.join(base,'assessment-profile.json'),profile=json({schemaVersion:assessment===16?16:assessment===14?14:assessment===13?13:assessment===12?12:assessment===11?11:assessment===10?10:9,workspaceId:w});
+  const marker=path.join(base,'assessment-profile.json'),profile=json({schemaVersion:assessment===16?16:assessment===14?14:assessment===13?13:assessment===12?12:assessment===11?11:assessment===10?10:9,workspaceId:w,...(syntheticCustomOnly?{deliveryMode:'SYNTHETIC_CUSTOM_ONLY'}:{})});
   if(assessment){
    if(exists(marker)){if(!read(marker,1024).equals(profile))fail('ACTIVATION_PROFILE');}
    else {if(names(base).some(n=>!['lease.sqlite','lease.sqlite-journal','lease.sqlite-wal','lease.sqlite-shm'].includes(n)))fail('ACTIVATION_PROFILE');writeNew(marker,profile);}
@@ -175,6 +176,8 @@ function openControllerInternal({root:base,generations:gens,workspaceId:w,bounda
   ...(assessment===16?{
    reminderScope(epoch,raw){return run(epoch,()=>createReminderScopeReader({boundary,store,handlers:p4ReminderHandlers()}).read(raw,ctx));},
    reminderFallback(epoch,now,offset=0,limit=50){return run(epoch,()=>store.transaction(w,tx=>tx.academic.reminderFallback(now,offset,limit)));},
+  }:{}),
+  ...(assessment===16&&!syntheticCustomOnly?{
    // All worker calls carry the active epoch, including late responses/recovery.
    reminderList(epoch,after='',limit=100){return run(epoch,()=>store.reminderWorker(w).list(after,limit));},
    reminderIssue(epoch,id,now){return run(epoch,()=>{
