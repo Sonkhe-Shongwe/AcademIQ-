@@ -13,16 +13,17 @@ internal static class RegistrationCompileHost
             int lifecycle=RegistrationLifecycleTests.SelfTest();
             int ownership=RegistrationOwnership.SelfTest(Path.GetFullPath("synthetic-registration.exe"));
             int runtime=RuntimeAdmissionChecks.SelfTest();
+            int permission=PermissionObservation.SelfTest();
             Console.WriteLine(JsonSerializer.Serialize(new {
-                evidence="EV-0353",status="SELFTEST_PASS",lifecycle,ownership,runtime,
-                total=lifecycle+ownership+runtime,bootstrapExecuted=false,registrationExecuted=false,
+                evidence="EV-0355",status="SELFTEST_PASS",lifecycle,ownership,runtime,permission,
+                total=lifecycle+ownership+runtime+permission,bootstrapExecuted=false,registrationExecuted=false,
                 displayExecuted=false}));
-            return lifecycle==13 && ownership==12 && runtime==7 ? 0 : 1;
+            return lifecycle==13 && ownership==12 && runtime==7 && permission==10 ? 0 : 1;
         }
         catch(Exception e)
         {
             Console.WriteLine(JsonSerializer.Serialize(new {
-                evidence="EV-0353",status="SELFTEST_STOP",hresult=e.HResult,
+                evidence="EV-0355",status="SELFTEST_STOP",hresult=e.HResult,
                 bootstrapExecuted=false,registrationExecuted=false,displayExecuted=false}));
             return 1;
         }

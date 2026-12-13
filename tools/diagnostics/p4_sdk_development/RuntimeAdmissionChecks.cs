@@ -1,3 +1,4 @@
+#nullable enable
 // EV-0353 / ADR-049. Native readback primitives, not wired to an effect-capable entry point.
 using System;
 using System.Collections.Generic;
@@ -116,6 +117,13 @@ internal static class RuntimeAdmissionChecks
     {
         uint n=0;
         return GetCurrentPackageFullName(ref n,IntPtr.Zero)==NoPackage;
+    }
+    // No dynamic package graph is required both before activation and after supported shutdown.
+    internal static bool DynamicGraphEmpty()
+    {
+        uint bytes=0;
+        int rc=GetCurrentPackageInfo(DynamicHeadDirect,ref bytes,IntPtr.Zero,out uint count);
+        return (rc==NoPackage || rc==0) && bytes==0 && count==0;
     }
     internal static bool ExactFramework(string? family,string? fullName,uint arch,ulong version,uint flags) =>
         string.Equals(family,Family,StringComparison.OrdinalIgnoreCase) &&

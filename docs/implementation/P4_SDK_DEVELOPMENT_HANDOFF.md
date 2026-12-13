@@ -82,3 +82,7 @@ Fresh isolated compile-only batch: `compile_registration.py` in `.academiq-local
 ## EV-0354 (current)
 
 EV-0353 compile exit 0, artifact predicate STOP, no replay. Run exact pinned `recover_registration_compile.py` in fresh ignored `.academiq-local/p4-sdk-0335/recover-0354`, Administrator PowerShell with existing absolute Python 3.12 x64. Verify old artifact metadata and source/logs, then conditional self-test-only managed entry point on existing 10.0.15 runtime. No rebuild or SDK activation, registration, display. Return compact receipt. [Evidence](../evidence/2026-12-13-EV-0354-p4-managed-compile-recovery.md).
+
+## EV-0355 (current)
+
+EV-0354 SELFTEST_READY 32/32, artifact recovered, consumed. No replay. New explicit SDK bootstrap lease and independent permission decision source added, 10 further tests authored and nullable contexts enabled. No target command yet: finish actual read-only observer, verified runtime/apphost staging, one-shot task/launcher admission and consolidate affected no-effect build. No native effects until all safeguards admitted. [Evidence](../evidence/2026-12-13-EV-0355-p4-selftest-complete-bootstrap-source.md).

@@ -1,3 +1,4 @@
+#nullable enable
 // EV-0345 / ADR-049 source-only ownership contract; no entry point or OS writes.
 // The future launcher must independently establish runtime, token, scope and one-shot custody.
 using System;

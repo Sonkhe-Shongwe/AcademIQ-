@@ -1,3 +1,4 @@
+#nullable enable
 // EV-0352 / ADR-049. Actual SDK registration adapter; no executable entry point.
 // No target admission implementation is supplied yet. Do not wire to CLI or invoke.
 using System;
