@@ -783,3 +783,7 @@ Both helper markers absent, no saved exit code, history disabled and no matching
 ## 2026-12-13 | EV-0306 instrumented P4 probe prepared
 
 ADR-037 authorises one fresh one-shot test; isolated helper and runner capture early stage, task exit before cleanup and separate observation. Static review passed; Windows execution pending, no acceptance change.
+
+## 2026-12-13 | EV-0307 instrumented native probe reconciled
+
+ADR-037 consumed, actual helper launch and stage 33 STOP with exit 33 saved before cleanup. Owner reported one notification; no attributable Show evidence. Read-only account/UAC context classification next; no replay or acceptance change.

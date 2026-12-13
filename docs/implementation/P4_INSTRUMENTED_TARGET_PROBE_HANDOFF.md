@@ -1,6 +1,6 @@
 # P4 | EV-0306 / ADR-037 instrumented one-shot handoff
 
-**One attempt only.** Live state admits the new exact candidate; EV-0303/0304/0305 are consumed history. Do not execute old probe. Expected parent 3a34de9d24032b0f0a746411e2cf3a4174d8f0c0. Pin the containing commit supplied by the agent; verify both Git blobs before launch. [Evidence and authority](../evidence/2026-12-13-EV-0306-p4-instrumented-probe-prepared.md).
+**Consumed: do not execute.** EV-0307 records the actual stage 33 STOP and cleanup. Historical handoff only; ADR-037 no longer admits execution. EV-0303/0304/0305 also consumed. Do not execute old probe. Expected parent 3a34de9d24032b0f0a746411e2cf3a4174d8f0c0. Pin the containing commit supplied by the agent; verify both Git blobs before launch. [Evidence and authority](../evidence/2026-12-13-EV-0306-p4-instrumented-probe-prepared.md).
 
 - Helper `tools/diagnostics/p4_instrumented_probe/probe_helper.cs` blob `b6a1b996c3b11bd16166953f22edeb5b96841584`.
 - Runner `tools/diagnostics/p4_instrumented_probe/run.ps1` blob `ffdd4416fb95b798351d22ade9ae9a85f2e2a837`.
