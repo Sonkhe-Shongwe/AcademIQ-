@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: ADR-053 / EV-0378 exact corrected recovery approved; 44/44 retained subject to local revalidation; compile/display unexecuted. ANE 6/9 (66.7%), formal acceptance unchanged.
+Updated 2026-12-13: EV-0379 44/44 reused, zero repeated tests, corrected compile passed by control flow; CHILD_START STOP, Windows child exit 0 and bridge exit observed. ANE 6/9 (66.7%), formal acceptance unchanged. Read-only startup diagnosis next.
 
 ## Product development dashboard (primary)
 

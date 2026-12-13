@@ -55,3 +55,5 @@ EV-0376: ADR-052 recovery stopped at PRIOR_RESULT_MISMATCH before compilation or
 
 EV-0377: original owner receipts and 12 log hashes agree; corrected manifest and strict admission functions passed 12/12 local fixture tests. [New recovery handoff](P4_ANE_RECOVERY_V2_HANDOFF.md) held for fresh authority. No actual compile or desktop evidence.
 EV-0378 / ADR-053: exact EV-0377 recovery approved. [Current handoff](P4_ANE_RECOVERY_V2_HANDOFF.md) admitted once; reuse 44/44 only after local revalidation, then corrected compilation and bounded target. No new runtime evidence.
+
+EV-0379: 44 retained checks admitted, zero repeated tests; compile passed by control flow; CHILD_START STOP before delivery. Windows child exit code 0, bridge exit observed, no bridge force; full supervisor evidence pending. [Receipt](../evidence/2026-12-13-EV-0379-ane-startup-stop.md). No replay.
