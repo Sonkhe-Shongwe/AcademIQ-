@@ -1,8 +1,8 @@
-# EV-0380 | Startup recovery and binary reuse (HELD)
+# EV-0381 | Startup recovery and binary reuse (ADR-054 adopted)
 
-PROPOSED ONLY. Do not execute until explicit owner approval is recorded in live state. One fresh bounded startup recovery under all ADR-051/052/053 safeguards. Earlier attempts consumed; no replay. Revalidate original 44/44 gate, exact EV-0377 compilation/target receipts, source/runtime/archive pins, target log hashes, zero shows/closures and clean direct-child settlement; verify existing 18432-byte executable SHA-256 caa4c96107fece18caf1cc65d9b13c38cade0b4203986ba10dc1d3460964897e, copy only into new protected attempt and rehash. No compilation, no repeated application tests. Run only 18 changed readiness checks with existing pinned Node before any target launch. Use fresh heartbeat progression under monotonic observation; keep strict process identity and resource gates. One interactive presenter session, at most two generic app-owned popups from distinct isolated v16 reminders, exact presentation/closure, mutation fence, restart no replay, direct Windows child/bridge exit and owner observation. Existing 350000000-byte combined ceiling, 500000000-byte Windows reserve, five-minute target bound. Stop on mismatch or uncertainty, no automatic retry. No SDK, installation, dependencies, OS/clock/WSL/settings/UAC/account/startup/task/service changes, production, CI, P5, A7 or release. R0. Original FX-14/15, fully terminated-process and ordinary-user obligations remain open. Requires explicit owner approval before fresh target activation.
+APPROVED, PREPARED, not issued. Owner adopted exact EV-0380 recovery under ADR-054. Execute once; no replay. One fresh bounded startup recovery under all ADR-051/052/053 safeguards. Earlier attempts consumed; no replay. Revalidate original 44/44 gate, exact EV-0377 compilation/target receipts, source/runtime/archive pins, target log hashes, zero shows/closures and clean direct-child settlement; verify existing 18432-byte executable SHA-256 caa4c96107fece18caf1cc65d9b13c38cade0b4203986ba10dc1d3460964897e, copy only into new protected attempt and rehash. No compilation, no repeated application tests. Run only 18 changed readiness checks with existing pinned Node before any target launch. Use fresh heartbeat progression under monotonic observation; keep strict process identity and resource gates. One interactive presenter session, at most two generic app-owned popups from distinct isolated v16 reminders, exact presentation/closure, mutation fence, restart no replay, direct Windows child/bridge exit and owner observation. Existing 350000000-byte combined ceiling, 500000000-byte Windows reserve, five-minute target bound. Stop on mismatch or uncertainty, no automatic retry. No SDK, installation, dependencies, OS/clock/WSL/settings/UAC/account/startup/task/service changes, production, CI, P5, A7 or release. R0. Original FX-14/15, fully terminated-process and ordinary-user obligations remain open. Explicit owner approval recorded under ADR-054; only this pinned macro is admitted.
 
-Pre-staged command for use only after adoption.
+Current admitted command.
 
 ```powershell
 & {
@@ -18,7 +18,7 @@ while ($null -ne $i) { if (-not $i.Exists -or ($i.Attributes -band [IO.FileAttri
 git -C $root -c http.version=HTTP/1.1 fetch origin main
 if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
 $runnerPath = 'research/probes/p4_ane_startup_recovery/run.py'
-$rev = git -C $root log -1 --format=%H origin/main -- $runnerPath
+$rev = '50551e3a48553dd971601db498e6d22f1957fc3e'
 if ($LASTEXITCODE -ne 0 -or $rev -notmatch '^[0-9a-f]{40}$') { throw 'REVISION_UNAVAILABLE' }
 $parent = git -C $root rev-parse "$rev^"
 if ($LASTEXITCODE -ne 0 -or $parent -cne 'da1a1502fe8f9ad982a36d4fd14972a88d100c40') { throw 'REVISION_MISMATCH' }

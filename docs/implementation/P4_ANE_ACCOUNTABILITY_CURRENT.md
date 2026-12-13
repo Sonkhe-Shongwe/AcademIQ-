@@ -21,3 +21,4 @@ Each continuation must deliver a meaningful product increment, integrated verifi
 EV-0379: compiler and evidence admission passed; startup readiness STOP, actual desktop delivery unverified; no accountability increment.
 
 EV-0380: compiled binary verified, resource/cleanup diagnosis passed, clock-offset defect addressed by monotonic readiness; 18/18 connector fixture checks. Actual delivery remains unverified, no accountability increment.
+EV-0381: ADR-054 approved binary reuse and corrected readiness target. Actual delivery remains unverified; accountability unchanged.

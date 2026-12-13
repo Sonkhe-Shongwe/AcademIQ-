@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0380 startup diagnosis verified binary and zero issuance/clean exit; likely cross-clock defect addressed, 18/18 readiness fixture checks; fresh binary-reuse target authority pending. ANE 6/9 (66.7%), formal acceptance unchanged.
+Updated 2026-12-13: EV-0381 ADR-054 approved startup recovery using exact existing binary, 44/44 retained subject to revalidation and 18 targeted readiness checks. Actual delivery unexecuted. ANE 6/9 (66.7%), formal acceptance unchanged.
 
 ## Product development dashboard (primary)
 
