@@ -1,6 +1,6 @@
 # EV-0397 | Standard-user presenter verification (ADR-058)
 
-APPROVED, PREPARED, not ISSUED. Execute once from primary clone in 64-bit Administrator Windows PowerShell. No manual clicks or prompts. Do not interact with the synthetic windows. Return terminal JSON, copied to clipboard. STOP or absent receipt: preserve evidence and do not retry.
+HISTORICAL ONLY: ADR-058 fulfilled and consumed by EV-0398 COMPLETE. Do not execute or replay. Original pinned command retained below for provenance.
 
 ```powershell
 $ErrorActionPreference = 'Stop'

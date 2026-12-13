@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P4 ANE-08 consenting background/tray lifecycle)",
+      "title": "Working vertical slices (P4 ANE-09 full ordinary-user host and custody)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
@@ -52,7 +52,8 @@
         "EV-0392 ADR-056 consumed by STOP/TRAY/DELIVERY_UNKNOWN at TARGET_SECOND_HIDDEN_POPUP; 38/38 gate reused and 15/15 changed tests passed; process exit observed, second delivery settlement unknown. No replay. Read-only diagnosis and source/no-effect corrections only; fresh target authority required.",
         "ADR-057 / EV-0394: Owner explicitly authorises EV-0393 automatic delivery recovery reusing the verified binary and previous tests under all existing safeguards. Exact candidate 8723354709b28d5218f9b4e6ad4c7bedaf417243, one fresh bounded synthetic attempt only. Revalidate all 53 prior checks and archive/source/runtime bindings, retained logs and historical UNKNOWN journal; verify 24576-byte binary SHA-256 9178acd78ee8faff6044975fbcbc5791b07698a8d6a3acb6451321ddcc40b7e8 and current elevated interactive session/reserve, copy exact binary to fresh protected custody, no compilation. Eight changed actual Node checks before target. Existing two-popup limit, four exact owned callbacks, explicit exit and restart/no replay, consent, mutation fence, resource ceiling 350000000, Linux envelope 200000000, reserve 500000000, 95/115-second bounds, exact process settlement. Preserve prior human observations separately and historical UNKNOWN without clearing/replay. No global input, new human prompts, automatic retries, SDK/install/settings/startup/dependencies/production/CI/P5/A7/release; R0. ADR-055/056 consumed. If recovery STOP, park this route for review. PREPARED not ISSUED.",
         "EV-0395 ADR-057 fulfilled and consumed: owner-returned exact EV-0393 COMPLETE/TARGET_COMPLETE exit 0, 53 retained +8 new actual checks, four automatic callbacks, two distinct popups, explicit exit/restart no replay, consent/mutation/resource/process proof; historical UNKNOWN preserved. ANE-08 earned, ANE-09 next under source/no-effect authority; actual standard-user target requires separate admission. No replay.",
-        "ADR-058 / EV-0397: Owner explicitly authorises EV-0396 fully automatic standard-user verification under all existing safeguards. Exact candidate d833c0e165cb48991423bdbe7a57470ba76f9dca. One isolated helper compile with signed existing inbox compiler, 15 no-effect self-test assertions, one normal Explorer open via existing Administrator PowerShell, asInvoker/no UIAccess, actual query-only same-user medium non-elevated token verification for helper, supervisor and presenter; two synthetic popup cycles and four owned tray callbacks, independent receipts, exact process settlement. Reuse 24576-byte EV-0395 binary with exact SHA-256 and prior receipt; 61 historical checks retained, no repeat. Existing resource ceiling 350000000, reserve 500000000, 50/150 MB helper/engineering shell caps within reserved 200 MB, 95/115/140 second bounds. No WSL runtime in new fixture, no token manipulation, tasks, services, settings/UAC/account/startup changes, installation, dependencies, production, CI, P5, A7 or release; R0. Component proof only, no automatic full ordinary-user host/custody or ANE-09 credit. No replay or automatic retries. PREPARED not ISSUED."
+        "ADR-058 / EV-0397: Owner explicitly authorises EV-0396 fully automatic standard-user verification under all existing safeguards. Exact candidate d833c0e165cb48991423bdbe7a57470ba76f9dca. One isolated helper compile with signed existing inbox compiler, 15 no-effect self-test assertions, one normal Explorer open via existing Administrator PowerShell, asInvoker/no UIAccess, actual query-only same-user medium non-elevated token verification for helper, supervisor and presenter; two synthetic popup cycles and four owned tray callbacks, independent receipts, exact process settlement. Reuse 24576-byte EV-0395 binary with exact SHA-256 and prior receipt; 61 historical checks retained, no repeat. Existing resource ceiling 350000000, reserve 500000000, 50/150 MB helper/engineering shell caps within reserved 200 MB, 95/115/140 second bounds. No WSL runtime in new fixture, no token manipulation, tasks, services, settings/UAC/account/startup changes, installation, dependencies, production, CI, P5, A7 or release; R0. Component proof only, no automatic full ordinary-user host/custody or ANE-09 credit. No replay or automatic retries. PREPARED not ISSUED.",
+        "EV-0398 ADR-058 fulfilled and consumed: owner-returned exact EV-0396 COMPLETE/STANDARD_PRESENTER_COMPLETE, 15/15 new self-tests, 61 retained not replayed, binary reused, helper/supervisor/presenter limited tokens, medium integrity 8192, two popups, four callbacks, exit codes 0, verified supervisor receipt, 122 samples, peak 252563968 bytes, minimum reserve 660783104 bytes. Windows-only component fixture; fullApplicationVerified false. No replay or new target effects."
       ],
       "authorizationRequired": false
     },
@@ -827,27 +828,27 @@
     },
     {
       "path": "docs/implementation/P4_ANE_STANDARD_USER_PROPOSAL_CURRENT.md",
-      "purpose": "EV-0396 ordinary-user presentation fixture candidate; actual compile/self-test/target pending separate authority.",
+      "purpose": "EV-0398 exact standard-user presenter component COMPLETE; 15 self-tests and actual target, owner-returned evidence; not full app.",
       "status": "implemented"
     },
     {
       "path": "research/probes/p4_ane_standard_user/StandardFixture.cs",
-      "purpose": "EV-0396 ordinary-user presentation fixture candidate; actual compile/self-test/target pending separate authority.",
-      "status": "implemented"
+      "purpose": "EV-0398 exact standard-user presenter component COMPLETE; 15 self-tests and actual target, owner-returned evidence; not full app.",
+      "status": "tested"
     },
     {
       "path": "research/probes/p4_ane_standard_user/asInvoker.manifest",
-      "purpose": "EV-0396 ordinary-user presentation fixture candidate; actual compile/self-test/target pending separate authority.",
-      "status": "implemented"
+      "purpose": "EV-0398 exact standard-user presenter component COMPLETE; 15 self-tests and actual target, owner-returned evidence; not full app.",
+      "status": "tested"
     },
     {
       "path": "research/probes/p4_ane_standard_user/launch.ps1",
-      "purpose": "EV-0396 ordinary-user presentation fixture candidate; actual compile/self-test/target pending separate authority.",
-      "status": "implemented"
+      "purpose": "EV-0398 exact standard-user presenter component COMPLETE; 15 self-tests and actual target, owner-returned evidence; not full app.",
+      "status": "tested"
     },
     {
       "path": "docs/implementation/P4_ANE_STANDARD_USER_HANDOFF.md",
-      "purpose": "EV-0397 sole admitted standard-user presenter handoff; prepared not issued.",
+      "purpose": "EV-0398 ADR-058 consumed, historical only, no replay.",
       "status": "implemented"
     }
   ],
@@ -857,7 +858,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0395 actual 61 checks, automatic tray TARGET_COMPLETE. EV-0396 15 source predicates, 15 self-tests authored. EV-0397 ADR-058 approved standard-user component batch, exact source pins verified; compile/self-test/target pending. ANE 8/9.",
+    "evidenceSummary": "EV-0395 61 retained checks and ANE-08 earned; EV-0398 15 new actual owner-returned self-tests and successful non-elevated Windows presenter lifecycle. 76 retained/new; component only, full application unverified. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -996,7 +997,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0397 ADR-058 exact standard-user component batch admitted; actual compile/self-test/token/target pending. Full ordinary-user host/custody and original M03-M05/FX-14/15 outstanding.",
+      "summary": "EV-0398 ADR-058 consumed, ordinary-user presenter component verified; full ordinary-user host/custody and original M03-M05/FX-14/15 outstanding. Fresh target authority required for new effects.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1023,7 +1024,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "d833c0e165cb48991423bdbe7a57470ba76f9dca",
+      "remoteHeadSha": "95229b3fabe05cbfe782613ff06e0654be852bb9",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1032,7 +1033,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0397 ADR-058 approved exact EV-0396 d833c0e165cb48991423bdbe7a57470ba76f9dca; PREPARED not ISSUED. Execute sole docs/implementation/P4_ANE_STANDARD_USER_HANDOFF.md once from primary clone Administrator PowerShell. One signed inbox helper compile and 15 self-test assertions, exact EV-0395 presenter reuse, actual non-elevated same-user medium tokens of helper/supervisor/presenter, two synthetic popups, four callbacks, clean exit and resource receipts. No prompts, WSL, tasks, token manipulation, settings/install/dependencies, replay or retries. Return JSON; reconcile STOP or missing receipt. Component-only scope; full ordinary-user host/custody unverified, no automatic ANE-09 credit. ANE 8/9, P4 2/5,1/3, overall 13/33,4/11. Original M03-M05/FX-14/15 fully terminated-process open. R0; no production, CI, P5, A7 or release.",
+  "nextAuthorizedAction": "EV-0398 ADR-058 fulfilled and consumed; no replay. Advance ANE-09 by implementing and verifying bounded replaceable Windows ordinary-user host/custody integration at source/no-effect scope under ADR-024/035/050. Reuse exact verified presenter and prior 76 checks at unchanged pins; existing POSIX custody must not be bypassed. Independently test affected interfaces and prepare coherent target candidate only if needed, with separate authority before actual Windows effects. Preserve fullApplicationVerified false until actual integration proof; original M03-M05/FX-14/15 and fully terminated-process delivery open. ANE 8/9, formal P4 2/5,1/3, overall 13/33,4/11. R0; no production, CI, P5, A7, release.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1269,6 +1270,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0397-ane-standard-user-admitted.md",
       "role": "EV-0397 ADR-058 owner approval and exact source pins; target prepared not issued."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0398-ane-standard-user-presenter-verified.md",
+      "role": "EV-0398 actual owner-returned standard-user presenter COMPLETE, ADR-058 consumed; full ordinary-user host/custody pending."
     }
   ],
   "existingGovernance": {
@@ -1301,6 +1306,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "a54d72c3dd96560d03357c5e1bd6bad30cf5b44c94f0ba67978fe7f9328270a1"
+    "canonicalSha256": "d4726129affd2bff9c98f9a7d16d97625404fb5af761d6f1a7d2ebc048e10f24"
   }
 }
