@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0384 consenting background-session controller, 17/17 actual isolated synthetic tests; EV-0382 actual two-popup desktop verification retained. ANE 7/9 (77.8%); next v16 host integration and tray adapter source. Formal P4 2/5, 1/3; original acceptance unchanged.
+Updated 2026-12-13: EV-0385 explicit synthetic v16 background host and tray surface source; 19/19 Node, 33 additional V8 cases, 3/3 stubbed wiring; actual v16 HTTP and Windows target pending. EV-0382 actual two-popup evidence retained. ANE 7/9 (77.8%); formal P4 2/5, 1/3.
 
 ## Product development dashboard (primary)
 
@@ -106,7 +106,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [ANE architecture](implementation/P4_ANE_ARCHITECTURE_CURRENT.md). EV-0363 settled before effects; native route parked. EV-0367 actual synthetic host verified. EV-0384 background-session source verified in synthetic fixture; integrate with bounded v16 host and implement replaceable tray adapter; target effects require applicable authority. Reuse the custom-session baseline for portable development; original FX-14/15, M03-M05 and target obligations open. No replay/rebuild.
+Next: [ANE architecture](implementation/P4_ANE_ARCHITECTURE_CURRENT.md). EV-0363 settled before effects; native route parked. EV-0367 actual synthetic host verified. EV-0385 background host and tray surface source implemented; actual v16 HTTP and native transport binding pending; target effects require fresh applicable authority. Reuse the custom-session baseline for portable development; original FX-14/15, M03-M05 and target obligations open. No replay/rebuild.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

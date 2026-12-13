@@ -4,7 +4,7 @@ const {createPresentationHost}=require('./ane_presentation_host.cjs');
 // Trusted session composition. Synthetic surface only; no renderer or OS capability.
 function createBackgroundSession({presentation,surface,readEnvironment}){
  if(!presentation||presentation.target===true||surface?.kind!=='ANE_SYNTHETIC_TRAY'||typeof surface.transition!=='function'||typeof readEnvironment!=='function')throw Error('ANE_BACKGROUND_PROFILE');
- let window='VISIBLE',phase='ACTIVE',background=false,popups=false,busy=false;
+ let window='VISIBLE',phase='ACTIVE',background=false,popups=false,busy=false,journalClosed=false;
  function readPolicy(){
   const e=readEnvironment(),keys=['quiet','presentationAvailable','resourcesReady'];
   if(!e||typeof e!=='object'||Array.isArray(e)||Object.keys(e).length!==keys.length||!keys.every(k=>Object.hasOwn(e,k)&&typeof e[k]==='boolean'))throw Error('ANE_BACKGROUND_ENVIRONMENT');
@@ -23,7 +23,7 @@ function createBackgroundSession({presentation,surface,readEnvironment}){
   if(phase==='FAULTED')return 'SURFACE_UNKNOWN';
   if(phase==='ACTIVE'){phase='EXITING';background=false;host.suspend();}
   if(!host.canClose()){host.poll();if(!host.canClose())return 'EXIT_BLOCKED_UNSETTLED';}
-  try{host.close();}catch(e){return 'EXIT_BLOCKED_UNSETTLED';}
+  try{host.close();journalClosed=true;}catch(e){return 'EXIT_BLOCKED_UNSETTLED';}
   // Do not poll or close the already-closed journal on a surface failure.
   try{if(surface.transition(window,'EXITED')!=='EXITED')throw Error('ANE_BACKGROUND_SURFACE');window='EXITED';phase='EXITED';return 'EXITED';}
   catch(e){phase='FAULTED';return 'SURFACE_UNKNOWN';}
@@ -41,6 +41,8 @@ function createBackgroundSession({presentation,surface,readEnvironment}){
   closeMain:()=>guard(()=>{active();return background?window==='HIDDEN'?'HIDDEN':move('HIDDEN'):exit();}),
   reopen:()=>guard(()=>{active();return window==='VISIBLE'?'VISIBLE':move('VISIBLE');}),
   exit:()=>guard(exit),
+  canClose:()=>guard(()=>phase==='ACTIVE'&&host.canClose()),
+  interrupt:()=>guard(()=>{if(!journalClosed){host.interrupt();journalClosed=true;}if(phase!=='EXITED'){phase='FAULTED';}return 'INTERRUPTED';}),
   poll:()=>guard(()=>phase==='ACTIVE'?host.poll():phase==='EXITING'?'EXIT_PENDING':phase==='EXITED'?'SESSION_EXITED':'SURFACE_UNKNOWN'),
   review:(...args)=>guard(()=>{if(!['ACTIVE','EXITING'].includes(phase))throw Error('ANE_BACKGROUND_INACTIVE');return host.review(...args);}),
   activateInitial:(...args)=>guard(()=>{active();return host.activateInitial(...args);}),
