@@ -30,3 +30,7 @@ EV-0339 audit AUDIT_READY, 16/16 passed and consumed; no replay. Use exact conta
 ## EV-0341 (current)
 
 EV-0340 REVIEW_READY consumed; 16 packages, 1,869 extracted files, five licence texts hash matched. No repeat. Obtain exact public BuildTools licence from `https://aka.ms/WinSDKLicenseURL` (agent download inaccessible), no licence acceptance on owner's behalf. Fresh ignored `.academiq-local/p4-sdk-0335/review-0341` exact pinned `review_generated.py`, existing Administrator Windows Python 3.12 `-I -B`; read-only structured generated import/asset and restore diagnostic report, no raw paths/logs or MSBuild evaluation. Review output and exact terms before compile. No replay/restore/build/effects. Stop on failure.
+
+## EV-0342 (current)
+
+EV-0341 STRUCTURE_READY consumed; 16 libraries, 1885 listed assets, 29 direct imports scoped, clean restore diagnostic evidence. No replay. Exact external BuildTools licence from signed nuspec URL remains pending; agent web/container inaccessible. Review remaining NuGetPackageRoot, ItemGroup and SourceRoot scope from pinned generated props with read-only redacted report. No MSBuild evaluation, build or effects before admission. ADR-048 unchanged.

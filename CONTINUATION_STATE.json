@@ -78,7 +78,8 @@
         "ADR-048 / EV-0335: Owner explicitly authorises project-local official pinned Microsoft.WindowsAppSDK 2.7.2 NuGet graph acquisition, dependency/licence verification and bounded no-effect compilation of isolated helper, R0. No global or runtime installation, application registration, notification display, configuration change, production data, replay, P5, CI, release or A7. Acquisition-only gate first, review exact graph, signature/hash, vulnerability and licence evidence before no-effect compile under same authority. No bootstrap activation or running built artifact. No production dependency selection.",
         "EV-0339: EV-0338 audit STOP at SDK, 0/16, no restore/build/effects; correct SDK shown in both saved stdout logs, no visible stderr, historical child exit unrecorded. New bounded process-capture correction under existing ADR-048, no replay, no change to grant. Audit-only fresh attempt after self-tests, no build until signature/content/licence and extracted-input review.",
         "EV-0340: EV-0339 audit AUDIT_READY, 16/16 owner-reported independent hash/signature checks, 0/37 self-tests, SDK 10.0.404, unchanged lock, no restore/build/effects. Exact audit consumed; no replay. ADR-048 read-only licence and extracted-input review pending; compile gated, no registration/display.",
-        "EV-0341: EV-0340 REVIEW_READY, 16 packages / 1869 extracted files, 5/5 licence text hashes independently matched, generated fingerprints inventoried. External BuildTools exact linked terms and generated structure/restore evidence review still pending; no compile before admission, no effects."
+        "EV-0341: EV-0340 REVIEW_READY, 16 packages / 1869 extracted files, 5/5 licence text hashes independently matched, generated fingerprints inventoried. External BuildTools exact linked terms and generated structure/restore evidence review still pending; no compile before admission, no effects.",
+        "EV-0342: EV-0341 STRUCTURE_READY consumed, 16 libraries, 1885 listed assets, 2 known target graphs, 29 direct imports, successful restore/no diagnostic codes. Review NuGetPackageRoot/ItemGroup/SourceRoot residual scope and exact linked BuildTools terms before compile; no replay."
       ],
       "authorizationRequired": false
     },
@@ -743,7 +744,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0341 EV-0340 REVIEW_READY, owner-reported 1869 extracted payloads / 16 packages, agent recalculated 5/5 licence hashes, five generated hashes recorded. Exact external terms and generated structure/restore vulnerability review pending. No formal credit.",
+    "evidenceSummary": "EV-0342 EV-0341 owner-reported STRUCTURE_READY, 16 libraries, 1885 listed assets, 2 known graphs, 29 direct imports scoped, restore success/no diagnostic codes. Residual generated property scope and exact external BuildTools terms pending. No product credit.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -882,7 +883,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0341 verified extracted package inventory, 5/5 licence texts; residual external BuildTools licence and generated asset/import/restore evidence review pending. Compile gated; registration/display/FX-14/15 held.",
+      "summary": "EV-0342 structural review passed, residual generated property scope and exact external BuildTools terms pending; compile gated; registration/display/FX-14/15 held.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -909,7 +910,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "00b216fe0e8451d3475ae82c65f57c075640d385",
+      "remoteHeadSha": "8b9517489b70ebfcd0256bad07d0102459b9e0cc",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -918,7 +919,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0341: EV-0340 consumed, 16/16 extracted package comparisons and 1869 files, 5/5 licence texts independently rehashed. Obtain exact public BuildTools licence from signed nuspec link https://aka.ms/WinSDKLicenseURL (agent download unavailable), review terms. Fresh pinned review_generated.py in ignored review-0341 with existing Administrator Windows Python 3.12 -I -B, read-only generated hashes/asset/import and restore diagnostic evidence. No restore/build/effects, no replay. Review results before authorised no-effect compile; P4 active 2/5, 1/3; overall 13/33, 4/11; R0.",
+  "nextAuthorizedAction": "EV-0342: EV-0341 consumed STRUCTURE_READY; 16 libraries, 1885 listed assets, 29 scoped imports, clean original restore diagnostic evidence. Obtain exact public BuildTools licence from https://aka.ms/WinSDKLicenseURL or report unavailable; review residual NuGetPackageRoot/ItemGroup/SourceRoot via read-only pinned generated props (redacted scope only). No re-run of audits, no build before admission. Then bounded no-effect compile under ADR-048. No registration/display/install/P5/CI/release. P4 2/5, 1/3; overall 13/33, 4/11; R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1107,6 +1108,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0341-p4-sdk-input-review-ready.md",
       "role": "EV-0341 extracted file and licence review receipt reconciliation, residual admission review."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0342-p4-sdk-generated-review-ready.md",
+      "role": "EV-0342 generated input structural review receipt, residual admission requirements."
     }
   ],
   "existingGovernance": {
@@ -1139,6 +1144,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "a222eef9cb99a39c45c060a8186824d08851b23df7f9a54fcdea69781f923769"
+    "canonicalSha256": "6fce13e88ab950dbbd574f1f538fa071518ee131c08e3df5028a2901284fd38f"
   }
 }

@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0341 1,869 extracted files / 16 packages matched, 5/5 licence text hashes matched; residual external terms and generated input review pending. No acceptance change.
+Updated 2026-12-13: EV-0342 generated structure ready, 16 libraries, 29 scoped imports, original restore diagnostics clean; residual property scope and exact external licence pending. No acceptance change.
 
 ## Product development dashboard (primary)
 
