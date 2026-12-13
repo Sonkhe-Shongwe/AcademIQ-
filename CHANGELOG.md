@@ -875,3 +875,7 @@ ADR-045 explicit no-effect application-host profile, independent durable issuanc
 ## 2026-12-13 | EV-0329 reusable custom session verification complete
 
 Exact 102/102 no-effect batch, including 13 actual synthetic HTTP cases, exit 0. ADR-045 consumed. Original native/installed acceptance remains open; sequence disposition proposed. No source or acceptance change.
+
+## 2026-12-13 | EV-0330 restored-UAC native probe
+
+Owner-managed UAC restoration reconciled. ADR-046 one new bounded native candidate with explicit token evidence, unique R330 observation and prior safeguards. Source-only verification, Windows pending, no acceptance change.

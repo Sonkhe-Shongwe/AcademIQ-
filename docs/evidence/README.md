@@ -333,6 +333,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0327 | [Resource-aware host verification complete](2026-12-13-EV-0327-p4-resource-aware-host-verification-complete.md) | Recovered 84/84, actual application-host programmatic COMPLETE, target exit 0, one recorded popup; human observation unreported; ADR-044 consumed, no native credit |
 | EV-0328 | [Reusable custom session service](2026-12-13-EV-0328-p4-reusable-custom-session.md) | ADR-045 source integrated, 79 Node and 10 V8 UI checks; actual HTTP pending in 102-test no-effect batch, no native credit |
 | EV-0329 | [Reusable custom session verification complete](2026-12-13-EV-0329-p4-reusable-custom-session-verification-complete.md) | 102/102, 13 actual synthetic HTTP, exit 0, ADR-045 consumed; no new Windows effects/native credit; closure residuals reviewed |
+| EV-0330 | [Restored-UAC native probe prepared](2026-12-13-EV-0330-p4-restored-uac-probe-prepared.md) | ADR-046 one fresh bounded candidate; 19 source invariant checks, Windows pending, no native credit |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
