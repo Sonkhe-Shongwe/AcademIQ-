@@ -787,3 +787,7 @@ ADR-037 authorises one fresh one-shot test; isolated helper and runner capture e
 ## 2026-12-13 | EV-0307 instrumented native probe reconciled
 
 ADR-037 consumed, actual helper launch and stage 33 STOP with exit 33 saved before cleanup. Owner reported one notification; no attributable Show evidence. Read-only account/UAC context classification next; no replay or acceptance change.
+
+## 2026-12-13 | EV-0308 P4 host security context reconciled
+
+Read-only host context confirms disabled Admin Approval Mode, a documented explanation for the stage 33 limited-token stop. Current route parked pending explicit environment/scope decision; no configuration changes or acceptance credit.

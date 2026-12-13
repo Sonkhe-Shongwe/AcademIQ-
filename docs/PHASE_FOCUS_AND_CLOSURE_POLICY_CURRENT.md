@@ -50,3 +50,5 @@ ADR-036 / EV-0303 admits one bounded EV-0302 synthetic native feasibility probe:
 EV-0304/0305: ADR-036 consumed; read-only diagnostic complete, root cause unknown. ADR-037 / EV-0306 expressly admits one fresh instrumented EV-0305 feasibility probe in its exact bounded envelope, one temporary identity, one task, at most one synthetic toast and exact cleanup, no A replay, no history enablement or broader effects. Existing Administrator PowerShell workflow and all original scope/acceptance/rights restrictions retained. [Handoff](implementation/P4_INSTRUMENTED_TARGET_PROBE_HANDOFF.md) prepared; actual target unexecuted.
 
 EV-0307: ADR-037 consumed, stage 33 STOP reconciled. Read-only account/UAC context review under ADR-035 only; no further target effects, security-policy changes or replay. All existing requirements and holds retained.
+
+EV-0308: read-only classification complete, current native route parked pending explicit owner environment/scope decision. ADR-036/037 consumed. No automatic host settings change, restart, fresh probe or P5 progression; original scope, safeguards and acceptance retained.
