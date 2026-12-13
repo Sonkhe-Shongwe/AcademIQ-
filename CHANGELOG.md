@@ -907,3 +907,7 @@ Consolidated stale P4 routing, scorecard and policy; preserved exact prior state
 ## 2026-12-13 | EV-0337 SDK audit STOP
 
 Restore exit 0, 16 packages, audit STOP before signatures. Existing cache preserved; distinguish archive/content hashes before corrected verification. No acceptance change.
+
+## 2026-12-13 | EV-0338 SDK audit correction
+
+Hash type mismatch diagnosed from all 16 packages; original STOP retained. Existing archives pinned; independent signature/content verification gate prepared. No restore replay or acceptance change.

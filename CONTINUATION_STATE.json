@@ -712,6 +712,11 @@
       "path": "docs/evidence/history/2026-12-13-EV-0336-pre-maintenance-continuation.json",
       "purpose": "Exact pre-EV-0336 historical state with all prior artifact metadata and authority; not live permission.",
       "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/audit_existing.ps1",
+      "purpose": "ADR-048 corrected independent signature/content audit of existing pinned packages, no restore/build.",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -720,7 +725,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0337 restore exit 0, 16 packages, audit STOP hash mismatch before signatures; no compile. EV-0333 stage 43 STOP, limited token and cleanup; EV-0329 102/102 synthetic. No formal credit.",
+    "evidenceSummary": "EV-0338 16/16 metadata/sidecar raw archive matches, 0 lock-sidecar; corrected audit source 10 invariant checks, target pending. EV-0337 restore success/audit STOP, EV-0333 native STOP, EV-0329 synthetic 102/102 retained. No formal credit.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -859,7 +864,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "ADR-048 restore exit 0, 16 packages; audit STOP hash mismatch, signatures 0/16. Existing cache read-only diagnosis first; compile pending; registration/display/FX-14/15 held.",
+      "summary": "EV-0338 hash-type mismatch diagnosed, 16 archives pinned. Independent signature/content audit and licence review pending; compile gated; registration/display/FX-14/15 held.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -886,7 +891,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "f9c2c6ecf190439660aeaa21acd66887c233e3d9",
+      "remoteHeadSha": "fccf69a626a96ad77ebe7bbd60a6992a63f75fb4",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -895,7 +900,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0337: EV-0335 restore exit 0, 16 resolved packages, lock SHA256 A259AECA38C348758761C8D01DC379C0A12DD2FCB7CAC43641A1C2FBB68492ED, PACKAGE_AUDIT STOP PACKAGE_CONTENT_HASH_MISMATCH, 0 signatures verified, final exit 1. Preserve existing acquisition and lock; no restore replay. Read-only compare lock contentHash, .nupkg.metadata contentHash, .nupkg.sha512 and actual archive SHA512 to isolate mismatch; use independently verified NuGet content hash and signatures before licence review and authorised no-effect compilation. No registration, bootstrap activation, install, display or system changes. P4 active; no P5, production, CI, release or A7. FX-14/15 and M03-M05 open. P4 2/5, 1/3; overall 13/33, 4/11; R0.",
+  "nextAuthorizedAction": "EV-0338: owner read-only hash diagnostic confirms 16/16 lock-to-metadata and sidecar-to-raw-archive matches, 0/16 lock-to-sidecar matches, official source recorded for 16/16, unchanged lock SHA256. Corrected audit-only runner prepared under ADR-048; preserve cache/lock, no restore replay. Verify exact 16 archive SHA256 pins and lock, use .NET 10 NuGet verify --all and compare independently reported content hash to lock; collect licence metadata from signed archive. Owner-local one bounded batch, clipboard receipt, no build before review. No registration, bootstrap activation, display, install or system changes. Use exact handoff docs/implementation/P4_SDK_DEVELOPMENT_HANDOFF.md. P4 active; no P5, production, CI, release or A7. FX-14/15 and M03-M05 open. P4 2/5, 1/3; overall 13/33, 4/11; R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1068,6 +1073,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0337-p4-sdk-audit-stop.md",
       "role": "EV-0337 owner terminal STOP after successful SDK restore; no compile or target effects."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0338-p4-sdk-hash-diagnosis.md",
+      "role": "EV-0338 owner hash diagnostic and corrected verification gate; target audit pending."
     }
   ],
   "existingGovernance": {
@@ -1100,6 +1109,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "4a4c327747edf346bac6a39b3e7507dc4160d0a46f4fcf832bb980388eb43b37"
+    "canonicalSha256": "ef3f8adb3853e769a758adcb6644d3bfd2f5cc4fdadd3c797b314594d3b579f3"
   }
 }
