@@ -328,6 +328,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0322 | [Custom application-host verification complete](2026-12-13-EV-0322-p4-custom-application-host-verification-complete.md) | 26/26, real synthetic HTTP and regression passed, exit 0, ADR-042 batch consumed; no Windows effects/native credit |
 | EV-0323 | [Owned Windows application-host adapter](2026-12-13-EV-0323-p4-windows-application-host-adapter.md) | ADR-043 source integrated, 43/43 local no-effect checks; 72-test gate and one actual target pending, no product credit |
 | EV-0324 | [Windows host delivery unknown](2026-12-13-EV-0324-p4-windows-host-delivery-unknown.md) | 72/72 no-effect gate, target AUTO_POLL DELIVERY_UNKNOWN exit 1; consumed, read-only diagnosis, no native credit |
+| EV-0325 | [Resource reserve diagnosis](2026-12-13-EV-0325-p4-resource-reserve-diagnosis.md) | RESOURCE_RESERVE pre-display rejection, historical UNKNOWN retained, correction proposed, no new product credit |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

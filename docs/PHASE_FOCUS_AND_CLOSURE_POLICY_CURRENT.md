@@ -70,3 +70,5 @@ EV-0322: ADR-042 exact synthetic application-host batch fulfilled and consumed, 
 ADR-043 / EV-0323 admits bounded synthetic Windows application-host adapter source, mandatory 72-test no-effect gate then one exact target with one generic popup maximum, R0. No production, native replay, UAC/startup/settings, installation, dependencies, scope change, P5, CI, release or A7. Original criteria retained. [Handoff](implementation/P4_WINDOWS_APPLICATION_HOST_VERIFICATION_HANDOFF.md).
 
 EV-0324: ADR-043 exact batch consumed, no-effect gate 72/72 and actual target AUTO_POLL DELIVERY_UNKNOWN. Preserve unknown and original receipts; read-only diagnosis only, no replay or settlement, no new Windows effects or acceptance change. [Evidence](evidence/2026-12-13-EV-0324-p4-windows-host-delivery-unknown.md).
+
+EV-0325: read-only evidence identifies RESOURCE_RESERVE before display start. Preserve historical UNKNOWN and consumed ADR-043; no retry, settlement or threshold reduction. Proposed resource-aware admission and fresh target require applicable grant. [Evidence](evidence/2026-12-13-EV-0325-p4-resource-reserve-diagnosis.md). Live state owns action.

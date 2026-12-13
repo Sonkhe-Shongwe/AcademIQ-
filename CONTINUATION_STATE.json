@@ -65,7 +65,8 @@
         "ADR-042 EV-0321: Owner authorises EV-0320 bounded application-host integration of the verified custom reminder mechanism into AcademIQ, with autonomous synthetic testing, existing tools and R0; preserve all original requirements, safeguards and evidence, no production data, new Windows effects, UAC changes, startup registration, installation or scope reduction; prioritise tangible product development. ADR-042 admits synthetic-only source integration and disposable tests in existing application host and private POSIX runtime. No real adapter activation, native scheduling/replay, production use/binding/migration, new dependencies, Windows/account/settings changes, new services, installation, CI, release, A7 or phase advancement. Prior exact grants consumed. No default profile or acceptance changes. Source integration implemented, 15/15 disk journal/host with doubles, 6/6 V8 UI; actual 4 HTTP and existing 1 regression pending. One no-Windows-effect automated verification batch prepared.",
         "EV-0322 ADR-042 exact no-Windows-effect verification batch fulfilled and consumed; 26/26 including four actual synthetic v16 HTTP integration cases and existing regression. No replay, no actual Windows adapter or production authority.",
         "ADR-043 EV-0323: Owner authorises EV-0322 bounded real Windows adapter integration into the AcademIQ application host, with autonomous no-effect verification first and one bounded synthetic Windows execution; preserve original requirements, safeguards, evidence and R0; no production data, UAC changes, startup registration, installation or scope reduction; minimise manual intervention. ADR-043 admits isolated synthetic-only application-host owned adapter source and disposable tests, then one exact target batch with at most one generic popup only after all no-effect tests pass. No production use/binding/migration, native scheduling/replay, account/settings changes, new dependencies/services, installation, CI, release, A7 or phase advancement. Prior exact grants consumed. No default profile change. Exact 43/43 agent-local no-effect checks, mandatory full 72-test no-effect gate and one synthetic actual host target prepared, unexecuted.",
-        "EV-0324 ADR-043 exact batch consumed: 72/72 no-effect checks, target AUTO_POLL DELIVERY_UNKNOWN exit 1. Preserve unknown; no replay, only read-only diagnostic reconciliation."
+        "EV-0324 ADR-043 exact batch consumed: 72/72 no-effect checks, target AUTO_POLL DELIVERY_UNKNOWN exit 1. Preserve unknown; no replay, only read-only diagnostic reconciliation.",
+        "EV-0325 read-only diagnosis returned RESOURCE_RESERVE at Windows pre-display preflight, issuance present and receipt absent; historical UNKNOWN retained. Proposed pre-issuance resource admission and one fresh synthetic batch require applicable authority."
       ],
       "authorizationRequired": false
     },
@@ -960,7 +961,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0324 owner-launched exact EV-0323 batch 72/72 no-effect tests, zero fail/skip/cancel/todo; actual target STOP AUTO_POLL / DELIVERY_UNKNOWN, exit 1. Exact cause and external settlement unknown. No native/formal credit.",
+    "evidenceSummary": "EV-0325 owner read-only diagnostic identifies RESOURCE_RESERVE at Windows pre-display reserve gate (500000000 bytes), exit 1, display-start absent, issuance present and receipt absent. Pinned control flow supports no popup child launch from this invocation; historical UNKNOWN retained. 72/72 no-effect tests unchanged; no new tests/formal credit.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1099,7 +1100,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0324 ADR-043 exact batch consumed: 72/72 no-effect including new HTTP, actual target AUTO_POLL DELIVERY_UNKNOWN, external settlement and root cause unknown; read-only diagnosis only. Production and native FX-14/15, M03-M05 held.",
+      "summary": "EV-0325 diagnostic confirms Windows RESOURCE_RESERVE before display start; EV-0324 72/72 no-effect gate, ADR-043 consumed. Historical UNKNOWN retained. Resource-aware admission correction and fresh target require applicable authority; production and native FX-14/15, M03-M05 held.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1126,7 +1127,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "e8b84f90261f91c7efcaae825011badf466a0496",
+      "remoteHeadSha": "495298b743face6189a1b9c2c165a2a3967d4ffa",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1135,7 +1136,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0324 ADR-043 exact batch consumed; 72/72 no-effect checks passed, target AUTO_POLL DELIVERY_UNKNOWN exit 1. Only read-only targeted reconciliation of existing private receipts and marker inventory per docs/evidence/2026-12-13-EV-0324-p4-windows-host-delivery-unknown.md; preserve unknown, no replay, no cleanup or settlement. Actual new Windows effects require separate applicable authority after diagnosis. No production binding, UAC/startup/account changes, native replay, dependencies, installation, scope reduction, P5 progression, CI, release or A7. FX-14/15 and M03-M05 held; P4 2/5, 1/3; overall 13/33, 4/11; R0.",
+  "nextAuthorizedAction": "EV-0325 RESOURCE_RESERVE pre-display failure diagnosed; ADR-043 consumed and historical UNKNOWN preserved. Await explicit bounded resource-aware admission correction and fresh synthetic target authority per docs/evidence/2026-12-13-EV-0325-p4-resource-reserve-diagnosis.md; no-effect verification first, retain original thresholds and final recheck. No old replay, historical settlement, cleanup, production binding, UAC/startup/account or WSL configuration changes, native replay, dependencies, installation, scope reduction, P5 progression, CI, release or A7. FX-14/15 and M03-M05 held; P4 2/5, 1/3; overall 13/33, 4/11; R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1332,6 +1333,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0324-p4-windows-host-delivery-unknown.md",
       "role": "EV-0324 exact 72/72 no-effect gate, actual target STOP with unknown delivery; consumed, read-only diagnostic pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0325-p4-resource-reserve-diagnosis.md",
+      "role": "EV-0325 read-only resource reserve diagnosis and proposed pre-issuance admission; historical UNKNOWN preserved."
     }
   ],
   "existingGovernance": {
@@ -1364,6 +1369,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "4b7653b22da1e6454ec3a2c678f0bcb447061b1df84c64eb8dfdc9bad671c3c4"
+    "canonicalSha256": "cd2427a43782cd7a536c88696f823dae8c888a2c3e69a531ad690aa4f537385d"
   }
 }

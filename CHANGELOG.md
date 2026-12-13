@@ -855,3 +855,7 @@ ADR-043 async custom Windows host candidate with durable identity/receipt, one-s
 ## 2026-12-13 | EV-0324 Windows application-host delivery unknown
 
 72/72 no-effect gate, actual target STOP AUTO_POLL / DELIVERY_UNKNOWN. Preserve raw evidence and unknown settlement, ADR-043 consumed; read-only diagnosis only. No source or acceptance change.
+
+## 2026-12-13 | EV-0325 resource reserve diagnosis
+
+Read-only diagnostic confirms RESOURCE_RESERVE before display start. Prior 72/72 evidence and UNKNOWN journal retained; resource-aware admission proposed. No source or acceptance change.
