@@ -760,6 +760,11 @@
       "path": "tools/diagnostics/p4_sdk_development/bootstrap_route_inventory.ps1",
       "purpose": "EV-0349 read-only exact modern bootstrap selector/export and targeted component scope inventory; target pending.",
       "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/bootstrap_route_native.ps1",
+      "purpose": "EV-0350 causal read-only export-resolution correction using existing PowerShell/.NET; target pending.",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -907,7 +912,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0349: ADR-049 unconsumed; cache disposition adopted, parent present. EV-0348 current-account components zero; prior inventory discrepancy unresolved. Exact vendor modern route may not require DDLM; selector/export and targeted package scope evidence pending, exact binding, permission and cleanup not admitted. No native effects; FX-14/15 held.",
+      "summary": "EV-0350: ADR-049 unconsumed; EV-0349 read-only route inspection STOP CommandNotFoundException, probable Python lookup; no exports/package results. Fresh non-Python bounded correction pending. Exact binding, permission and cleanup admission incomplete; FX-14/15 held.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -943,7 +948,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0349 reconciles EV-0348 actual 6/6 classifier tests, zero returned components, cache absent/parent present; no repeat. Exact SDK modern bootstrap branch bypasses DDLM when TryCreatePackageDependency2 selector supported; no assumption Main/Singleton/notification platform ready. Run bounded read-only route selector/seven export and targeted current-user vs machine package query; then reconcile route, exact candidate/compile and independent permission/cleanup admission under ADR-049. No legacy fallback, registration before admission, manual cache creation/deletion, Show/install/restore/settings/production/P5/CI/release/A7. P4 2/5, 1/3; overall 13/33, 4/11; R0.",
+  "nextAuthorizedAction": "EV-0350 reconciles EV-0349 CommandNotFoundException STOP before exports or package results, probable python.exe lookup failure; no effects, no replay. Fresh bounded read-only PowerShell/.NET native export resolution candidate with scoped scratch and two self-tests, stage reporting, then previously unexecuted targeted package queries. ADR-049 unconsumed, cache disposition retained. No registration before exact binding/identity/independent permission/cleanup admission. If STOP park inventory route; no blind retry. No Show/install/restore/settings/production/P5/CI/release/A7. P4 2/5, 1/3; overall 13/33, 4/11; R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1160,6 +1165,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0349-p4-bootstrap-route-review.md",
       "role": "EV-0349 supplemental receipt and exact modern bootstrap route review; no effects or acceptance."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0350-p4-bootstrap-inventory-command-stop.md",
+      "role": "EV-0350 actual EV-0349 STOP and distinct no-Python correction; no effects or acceptance."
     }
   ],
   "existingGovernance": {
@@ -1192,6 +1201,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "54110556fb877a45a4f8ca3fe01d4184f2ab1ed1cc0c44a2bf88c5afcb387774"
+    "canonicalSha256": "d7c9a563f2e7c22f40fab661917ac831915f1c9d562d800e77480ea113fdfd22"
   }
 }

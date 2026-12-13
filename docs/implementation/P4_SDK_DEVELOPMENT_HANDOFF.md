@@ -62,3 +62,7 @@ EV-0348: Owner expressly approves incidental creation of standard per-user Windo
 ## EV-0349 (current)
 
 EV-0348 completed 6/6 classifier tests, zero component matches, cache parent present. Do not repeat. Exact SDK modern route may bypass DDLM. Run pinned `bootstrap_route_inventory.ps1` in Administrator Windows PowerShell 5.1 x64 using existing Python 3.12 x64; read-only OS export resolution, targeted current-account versus machine-wide package identity only. No dependency API invocation, restore, install, registration or display. Return compact JSON. No blind repeated scan if unresolved. [Evidence](../evidence/2026-12-13-EV-0349-p4-bootstrap-route-review.md).
+
+## EV-0350 (current)
+
+EV-0349 STOP CommandNotFoundException, no exports or package evidence. No replay. Use new pinned `bootstrap_route_native.ps1` with RepoRoot, existing Administrator Windows PowerShell x64; scoped fresh ignored route-0350 scratch, two self-tests, stages, no dependency API invocation. Return compact receipt, no retry if STOP. [Evidence](../evidence/2026-12-13-EV-0350-p4-bootstrap-inventory-command-stop.md).
