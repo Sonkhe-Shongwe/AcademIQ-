@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0348 owner approves incidental SDK cache creation only; supplemental component inventory prepared. No acceptance change.
+Updated 2026-12-13: EV-0349 supplemental inventory reconciled; exact modern bootstrap route identified, target route evidence pending. No acceptance change.
 
 ## Product development dashboard (primary)
 
@@ -104,7 +104,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [EV-0348](evidence/2026-12-13-EV-0348-p4-cache-disposition-component-inventory.md) supplemental read-only component inventory, then exact candidate/binding/permission/cleanup review under ADR-049.
+Next: [EV-0349](evidence/2026-12-13-EV-0349-p4-bootstrap-route-review.md) bounded route selector/export and targeted package scope inventory; then candidate/binding/permission/cleanup admission.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).
