@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0342 generated structure ready, 16 libraries, 29 scoped imports, original restore diagnostics clean; residual property scope and exact external licence pending. No acceptance change.
+Updated 2026-12-13: EV-0343 dependency admission complete for isolated SDK Compile under ADR-048; actual compilation pending, native delivery held. No acceptance change.
 
 ## Product development dashboard (primary)
 

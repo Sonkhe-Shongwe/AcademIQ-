@@ -34,3 +34,7 @@ EV-0340 REVIEW_READY consumed; 16 packages, 1,869 extracted files, five licence 
 ## EV-0342 (current)
 
 EV-0341 STRUCTURE_READY consumed; 16 libraries, 1885 listed assets, 29 direct imports scoped, clean restore diagnostic evidence. No replay. Exact external BuildTools licence from signed nuspec URL remains pending; agent web/container inaccessible. Review remaining NuGetPackageRoot, ItemGroup and SourceRoot scope from pinned generated props with read-only redacted report. No MSBuild evaluation, build or effects before admission. ADR-048 unchanged.
+
+## EV-0343 (current)
+
+EV-0342 residual property scope and external licence reviewed; dependency admission for isolated Compile only. Exact containing commit/blob of `compile_isolated.py` in fresh ignored `.academiq-local/p4-sdk-0335/compile-0343`, Administrator Windows x64 existing Python 3.12 `-I -B`, no new installs. Verify pins, preflight exact cache and generated inputs, resource reserve, SDK, one Compile target without restore, fresh intermediate/output, no load/run or external effects. Separate stdout/stderr private, clipboard allowlisted receipt. Preserve STOP/unknown no replay. Review DLL evidence before separate registration authority. ADR-048 unchanged.
