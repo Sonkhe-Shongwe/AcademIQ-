@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0368 reusable ANE presentation lifecycle and synthetic host seam implemented; 13/13 isolated V8 checks. [ANE accountability](implementation/P4_ANE_ACCOUNTABILITY_CURRENT.md) 6/9 (66.7%), unchanged; actual desktop proof pending. Formal acceptance unchanged.
+Updated 2026-12-13: EV-0369 reusable WinForms presenter candidate and synthetic wire adapter implemented, 13/13 isolated V8 checks; 33-check actual synthetic batch prepared. ANE 6/9 (66.7%) unchanged; target unverified. Formal acceptance unchanged.
 
 ## Product development dashboard (primary)
 
