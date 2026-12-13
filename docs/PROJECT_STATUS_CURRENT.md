@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0362 reconciles 65/65 tests and 40/40 binary origins; Macro 1 native registration admission next. No acceptance change.
+Updated 2026-12-13: EV-0363 prepares the one-shot Macro 1 registration handoff after source review; actual target evidence pending. EV-0360/0361 counts retained; no acceptance change.
 
 ## Product development dashboard (primary)
 
