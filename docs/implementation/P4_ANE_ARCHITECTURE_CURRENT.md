@@ -17,7 +17,7 @@ Adopted direction: ADR-050 / EV-0364. Primary in-app and app-owned desktop sessi
 | Portable intent, reconciliation, restart | EV-0298, EV-0300 | Actual external finality and complete acceptance |
 | App-owned popup | EV-0320 67/67 and owner observed | General installed/standard-user and reusable lifecycle |
 | Real application host | EV-0327 84/84 and one programmatic popup | Human observation not recorded in this run |
-| Reusable custom session | EV-0329 102/102 including 13 HTTP | Synthetic only; no real multi-popup proof |
+| Reusable custom session | EV-0329 102/102 including 13 HTTP | EV-0382 actual two-popup verification complete at bounded elevated scope; consenting tray, ordinary-user and production proof pending |
 
 Current source: [session](../../src/portable/core/custom_delivery_session.cjs), [host](../../src/portable/core/custom_windows_host.cjs), [workspace](../../src/portable/workspace/server.cjs). Current reusable host is Linux-only synthetic; POSIX UID/mode/file custody is not a Windows production implementation. Preserve those guards; provide separate verified platform custody rather than bypass them. The 32-attempt limit belongs to the existing synthetic profile, not a production decision. No automatic native/custom double delivery. Existing resource thresholds and security boundaries remain.
 
@@ -60,3 +60,5 @@ EV-0379: 44 retained checks admitted, zero repeated tests; compile passed by con
 
 EV-0380: existing binary hash and zero prior issuance/clean exit confirmed; cross-clock age check is strong causal hypothesis. Monotonic readiness 18/18 connector V8 fixture checks, exact source pins, named diagnostics. [Startup recovery](P4_ANE_STARTUP_RECOVERY_HANDOFF.md) proposes binary reuse and targeted actual demonstration, held for fresh authority.
 EV-0381 / ADR-054: exact EV-0380 startup recovery approved. [Current handoff](P4_ANE_STARTUP_RECOVERY_HANDOFF.md) admitted once: revalidate 44/44 and compiled binary, run 18 changed readiness checks, then bounded actual desktop target. No compile or repeated application tests. No new runtime evidence.
+
+EV-0382: [actual reusable desktop receipt](../evidence/2026-12-13-EV-0382-ane-reusable-desktop-verified.md) confirms 44/44 evidence reuse, exact binary reuse, 18/18 readiness tests, 2/2 actual owner-observed distinct popups, mutation fence, restart no replay, child/bridge cleanup and resource compliance. ADR-054 fulfilled and consumed; ANE-07 earned, 7/9. Next consenting background/tray lifecycle, then ordinary-user proof. No formal P4 change, no replay or native/production authority.
