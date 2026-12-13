@@ -50,3 +50,7 @@ ADR-049 adopted; exact pinned Microsoft registration/cleanup implementation revi
 ## EV-0346 (read-only inventory)
 
 Live state next action unchanged. Use the exact published `runtime_inventory.ps1` source, Administrator Windows PowerShell 5.1 x64, primary clone and existing verified `.academiq-local/p4-sdk-0335/packages`. Parse the pinned script before invoking it once. Return only the compact JSON; no restore, installation, bootstrap, registration or display. `INVENTORY_READY` means collection finished, not runtime admission. Review macros, package versions, architecture/status and cache readiness before finishing candidate. See [EV-0346](../evidence/2026-12-13-EV-0346-p4-runtime-inventory-prepared.md).
+
+## EV-0347 (current)
+
+EV-0346 inventory completed after launcher/elevation STOPs; no repeat. Exact 2.7.2 stable macros and x64 framework confirmed; Main/Singleton/DDLM not returned and current state incomplete. Icon cache absent; exact SDK UnregisterAll creates missing directory even with explicit icon. No manual creation/deletion or registration pending explicit disposition. See [EV-0347](../evidence/2026-12-13-EV-0347-p4-runtime-inventory-reconciled.md). No new effects or acceptance.

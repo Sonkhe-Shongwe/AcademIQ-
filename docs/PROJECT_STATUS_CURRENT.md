@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0346 read-only runtime inventory prepared under ADR-049; EV-0344 compile passed, target inventory and registration candidate pending. No acceptance change.
+Updated 2026-12-13: EV-0347 inventory completed; exact SDK release/x64 framework confirmed, shared icon-cache cleanup admission held. No acceptance change.
 
 ## Product development dashboard (primary)
 
@@ -104,7 +104,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [EV-0346](evidence/2026-12-13-EV-0346-p4-runtime-inventory-prepared.md) read-only current-account SDK runtime inventory under ADR-049. No restore/compile replay or native effects until exact binding, identity, permission and cleanup preconditions are met.
+Next: [EV-0347](evidence/2026-12-13-EV-0347-p4-runtime-inventory-reconciled.md) narrow owner disposition of incidental SDK cache creation; read-only component clarification and source preparation permitted under ADR-049. No registration until all admission conditions met.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).
