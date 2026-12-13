@@ -1,0 +1,1525 @@
+{
+  "schemaVersion": "2.0.0",
+  "frameworkVersion": "0.6.3",
+  "minCompatibleFrameworkVersion": "0.6.3",
+  "repositoryIdentity": {
+    "id": "academiq-1489848071",
+    "displayName": "AcademIQ",
+    "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
+    "defaultBranch": "main",
+    "visibility": "public"
+  },
+  "project": {
+    "name": "academiq",
+    "displayName": "AcademIQ",
+    "pluginVersion": "0.6.3",
+    "repositoryScope": "Institution-independent academic organizer; owner-adopted A4 design and A5 blueprint; phased A6 independently testable portable implementation under ADR-024, with applicable gates and restricted-work boundaries retained."
+  },
+  "currentPhase": {
+    "id": "A6",
+    "name": "Application development",
+    "status": "in_progress"
+  },
+  "activePackage": {
+    "id": "A6",
+    "title": "Working vertical slices",
+    "status": "in_progress"
+  },
+  "authorization": {
+    "authorizedPhases": [
+      "A2",
+      "A6"
+    ],
+    "nextAuthorizedPackage": {
+      "id": "A6",
+      "phase": "A6",
+      "title": "Working vertical slices (P4 ADR-050 ANE synthetic integration)",
+      "prerequisites": [
+        "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
+        "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
+        "ADR-027 exact installer grant and ADR-028/029/030 one-time WSL setup, APT and recovery grants consumed; ADR-031 bounded FX-06 and ADR-032 FX-09 purposes fulfilled. No replay or extension. Full original clauses retained in docs/ENGINEERING_DECISIONS_CURRENT.md, docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md and EV-0158 parent state; no alteration of approval boundaries.",
+        "EV-0156 temporary hold fulfilled EV-0167: 37 targeted self-tests, 269 new product checks, 92 retained at owner-attested provenance. P2/P3 bounded accepted EV-0223/0266; P4 portable ADR-024 only. No replay, CI activation or broader authority.",
+        "EV-0223 P2 and EV-0266 P3 bounded closure accepted; ADR-032/034 purposes fulfilled, no replay or extension. P4 portable ADR-024 only, applicable TG02/TG05 and FX-13/14/15 retained; native FX-14 held.",
+        "ADR-033 owner explicitly adopts EV-0255 optional per-proposal preferences under existing ADR-024, no migration/default persistence/new operation or scope/denominator change; original P3 obligations and existing holds retained.",
+        "ADR-034 bounded Windows TG04 synthetic benchmark authority fulfilled EV-0266; w264/w265 consumed, no replay or extension. P3 accepted at bounded scope; P4 portable intent/outbox under ADR-024 only; applicable TG02/TG05, native delivery and broader holds retained.",
+        "EV-0266 P3 bounded delivery accepted 5/5 milestones and 3/3 formal, 630/630 portable and six actual Windows pairs. P4-M01 original FX-13 durable intent/outbox under ADR-024; no FX-14 native delivery authority.",
+        "ADR-035 EV-0301 owner explicitly authorises bounded native Windows notification feasibility/prototype using existing tools and synthetic data, R0, no installations, settings changes or reboot. Actual target experiments require applicable separate approval. No OS effects, privilege exception, new dependencies, production/private data, paid service, CI, release or A7. Preserve TG01/TG02/TG05, original fixtures and resource limits.",
+        "ADR-036 EV-0303 owner explicitly authorises one exact EV-0302 bounded synthetic native target probe: one temporary dedicated identity/shortcut, up to two one-shot interactive tasks, least-privilege helper via normal scheduler, one harmless synthetic toast and exact owned-object cleanup. Administrator PowerShell owner workflow. Existing tools R0, no install, unrelated settings, credentials, policy bypass, reboot, private data, paid services, CI, release or A7; fail closed, no replay. Broader target effects and full FX-14/15 held.",
+        "EV-0304 ADR-036 one-time probe consumed (PREPARED then STOP HELPER_RESULT_UNVERIFIED); runner cleanupVerified true. No replay or new effects. Read-only diagnosis only; any new target attempt requires separate applicable approval.",
+        "EV-0305 EV-0304 read-only diagnostic completed: both markers absent, no saved exit code, history disabled, no matching events. Root cause unresolved; no further effects or replay. Instrumented fresh one-shot proposal requires separate explicit approval.",
+        "ADR-037 EV-0306: Owner explicitly authorises one fresh bounded instrumented native notification probe as proposed EV-0305. One dedicated temporary per-user Start shortcut/AUMID, one one-shot limited interactive delivery task, at most one harmless synthetic toast, exact owned-object cleanup. Administrator PowerShell for owner commands; normal limited helper, existing signed tools and R0 only. No replay of ADR-036 or EV-0306, no cancellation sentinel repeat, no history enablement, settings change, installation, token manipulation, policy bypass, credentials, reboot, unrelated tasks, real/private data, paid services, CI, deployment/release or A7. Original TG01/TG02/TG05, FX-14/15 and all other requirements retained. Any further attempt or broader effect needs separate applicable approval. EV-0306 candidate prepared, not executed. Exact handoff only.",
+        "EV-0307 ADR-037 consumed: owner-observed stage 33 STOP, helper launched, scheduler receipt saved, exact cleanup verified by runner; conflicting notification observation retained, no delivery credit. Read-only context classification under ADR-035 only; no replay or new effects.",
+        "EV-0308 EV-0307 read-only classification completed: disabled Admin Approval Mode on reference host strongly explains stage 33 stop. ADR-036/037 consumed; native route blocked pending explicit owner environment/scope disposition. No setting change, reboot, replay, new effect or acceptance credit.",
+        "ADR-038 EV-0309: Owner explicitly authorises bounded custom desktop notification and background system tray prototype development and verification using existing tools, R0, preserving all original requirements and safeguards. No UAC changes, automatic startup registration or scope reductions. Interpret as isolated synthetic application-owned popup/tray effects during an explicit, bounded user-launched prototype only. No WinRT toast or old scheduler replay, service/task/startup registration, installer, system settings change, privilege bypass, account changes, reboot, real academic data, new dependencies, paid services, CI, release or A7. No production integration or irreversible stack commitment. Original FX-14/15, TG01/02/05, resource and privacy obligations retained. Exact prototype prepared; target unexecuted.",
+        "EV-0310: EV-0309 executed once, 14/14 target self-tests and one hidden-main custom popup/dismissal observed; STOP from incomplete manual flow/timeout and null child exit code. ADR-038 bounded guided correction prepared, new attempt only; no replay or broader effects.",
+        "EV-0311 EV-0310 attempt consumed, custom popup and explicit tray exit observed, 14/14 tests, exit 1 captured, STOP reopened false and clipped popup. Preserve evidence; source-only refinement/assessment next under ADR-038; no repeat or broader effects.",
+        "EV-0312 ADR-038 source refinement and adapter boundary assessment complete; isolated policy 34/34 actual V8 synthetic assertions, layout/restore source-only. Await applicable authority for isolated synthetic v16 store/controller integration and durable journal, no production or Windows effects.",
+        "ADR-039 EV-0313: Owner explicitly authorises bounded custom notification integration experiments using the existing synthetic v16 database and reminder controller, automated verification, R0, existing safeguards; no production data, Windows configuration changes, startup registration or scope reductions. ADR-039 admits isolated disposable synthetic store/controller and separate durable custom journal candidate and tests only, including existing private POSIX companion execution. No actual OS popup, native scheduling/replay, production binding/migration, new packages, startup, UAC/account changes, new service, installation, CI, release or A7. All original requirements and holds retained. Candidate implemented; journal 15/15 real SQLite with controller double, actual v16 suite 10 authored not run; one bounded automated batch admitted.",
+        "EV-0314 ADR-039 synthetic integration batch fulfilled: owner-reported 25/25 actual SQLite tests, including 10 actual v16 controller cases; exact run consumed. Real adapter/OS effects and production integration remain held.",
+        "EV-0315 ADR-039 source-only settlement refinement complete; 16/16 real journal tests with doubles, 12 actual v16 refined cases authored not executed; separately bounded combined desktop candidate authority requested, no actual effects.",
+        "ADR-040 EV-0316: Owner authorises the EV-0315 combined synthetic desktop reminder vertical slice, including implementation, autonomous verification and one bounded Windows execution using existing tools; all safeguards, original requirements and R0 retained, no production data, UAC changes, startup registration, installation or scope reduction; minimise manual intervention. ADR-040 adopts the exact bounded proposal: one disposable v16 integration, one Windows interactive helper and at most one generic application-owned popup, no production binding/migration, native toast/task replay, services, account/settings changes, new dependencies, networking service, CI, release, A7 or phase advancement. No automatic retry; one exact pinned batch only. Exact candidate PREPARED, unexecuted; final receipt tests 29/29 agent-local; one target batch of 57 tests then combined popup admitted.",
+        "EV-0317 original EV-0316 launch STOP ARGUMENTS before run; one actual Windows execution not consumed. Conditional exact-source recovery only after absence/ACL/pin/roundtrip checks and exclusive marker; no repeat after any further STOP.",
+        "EV-0318 ADR-040 exact corrected target batch consumed: 57/57 regression pass, Windows prepare receipt accepted by control flow, combined V16 INVALID_INPUT STOP before display. Stale wall-clock trigger defect confirmed by 5/5 actual resolver checks. Preserve attempts; no replay or new Windows execution without separate authority.",
+        "ADR-041 EV-0319: Owner authorises the EV-0318 timing correction and one fresh bounded combined verification batch; first verify complete database sequence autonomously without Windows effects; preserve all safeguards, evidence, requirements and R0. ADR-041 admits the exact corrected isolated synthetic candidate and one fresh automated target batch only, gated by successful complete database-only verification before Windows compilation or display. No production data/binding, UAC/account/startup changes, native scheduling/replay, installation, dependencies, scope reduction, CI, release, A7 or phase advance. Preserve EV-0316/0317/0318 attempts; no replay. 9/9 exact timing tests agent-local; full database-only test and combined target pending. Mandatory 67-check gate precedes Windows Prepare/Display.",
+        "EV-0320 ADR-041 exact fresh batch fulfilled and consumed; owner-reported 67/67 including complete no-effect DB gate, combined programmatic COMPLETE and one readable popup confirmed. No replay; original native/production holds retained.",
+        "ADR-042 EV-0321: Owner authorises EV-0320 bounded application-host integration of the verified custom reminder mechanism into AcademIQ, with autonomous synthetic testing, existing tools and R0; preserve all original requirements, safeguards and evidence, no production data, new Windows effects, UAC changes, startup registration, installation or scope reduction; prioritise tangible product development. ADR-042 admits synthetic-only source integration and disposable tests in existing application host and private POSIX runtime. No real adapter activation, native scheduling/replay, production use/binding/migration, new dependencies, Windows/account/settings changes, new services, installation, CI, release, A7 or phase advancement. Prior exact grants consumed. No default profile or acceptance changes. Source integration implemented, 15/15 disk journal/host with doubles, 6/6 V8 UI; actual 4 HTTP and existing 1 regression pending. One no-Windows-effect automated verification batch prepared.",
+        "EV-0322 ADR-042 exact no-Windows-effect verification batch fulfilled and consumed; 26/26 including four actual synthetic v16 HTTP integration cases and existing regression. No replay, no actual Windows adapter or production authority.",
+        "ADR-043 EV-0323: Owner authorises EV-0322 bounded real Windows adapter integration into the AcademIQ application host, with autonomous no-effect verification first and one bounded synthetic Windows execution; preserve original requirements, safeguards, evidence and R0; no production data, UAC changes, startup registration, installation or scope reduction; minimise manual intervention. ADR-043 admits isolated synthetic-only application-host owned adapter source and disposable tests, then one exact target batch with at most one generic popup only after all no-effect tests pass. No production use/binding/migration, native scheduling/replay, account/settings changes, new dependencies/services, installation, CI, release, A7 or phase advancement. Prior exact grants consumed. No default profile change. Exact 43/43 agent-local no-effect checks, mandatory full 72-test no-effect gate and one synthetic actual host target prepared, unexecuted.",
+        "EV-0324 ADR-043 exact batch consumed: 72/72 no-effect checks, target AUTO_POLL DELIVERY_UNKNOWN exit 1. Preserve unknown; no replay, only read-only diagnostic reconciliation.",
+        "EV-0325 read-only diagnosis returned RESOURCE_RESERVE at Windows pre-display preflight, issuance present and receipt absent; historical UNKNOWN retained. Proposed pre-issuance resource admission and one fresh synthetic batch require applicable authority.",
+        "ADR-044 EV-0326: Owner authorises EV-0325 resource-aware admission correction and one fresh bounded synthetic application-host verification batch; autonomous verification before Windows execution; preserve existing memory thresholds, safeguards, historical evidence, original requirements and R0; no system configuration changes, production data or scope reduction. ADR-044 admits bounded synthetic-only source correction, read-only resource readiness and disposable no-effect tests, then one exact target batch with at most one generic popup only after all no-effect tests pass. No old attempt replay or historical settlement; no production binding, UAC/startup/account/WSL configuration changes, native replay, dependencies, installation, P5, CI, release or A7. 67/67 Node checks and 7/7 V8 UI; full 84-test gate and one fresh resource-aware target prepared, unexecuted.",
+        "EV-0327 ADR-044 exact batch fulfilled and consumed; recovered COMPLETE 84/84, APPLICATION_HOST_COMPLETE target exit 0, one recorded popup and resource samples within limits. Human observation unreported; historical UNKNOWN preserved; no replay or further effects.",
+        "ADR-045 EV-0328: Owner authorises EV-0327 reusable custom session reminder service integration including multiple synthetic reminders, durable delivery management and autonomous no-effect verification; preserve original requirements, safeguards, historical evidence and R0; no new Windows effects, production data, system configuration changes, installation or scope reduction; prioritise tangible product development. ADR-045 admits explicit isolated no-effect reusable application-host profile and synthetic tests only. No real adapter activation, production binding, native replay, UAC/startup/account/WSL settings, installation, dependencies, P5, CI, release or A7; previous one-shot authorities remain consumed. 79/79 actual local Node and 10/10 V8 UI; full 102-test no-effect batch pending.",
+        "EV-0329 ADR-045 exact no-effect batch fulfilled and consumed, 102/102 including 13 actual synthetic HTTP checks, exit 0. No replay. P4 closure review complete; explicit owner sequence disposition or suitable native target authority required.",
+        "ADR-046 / EV-0330: Owner elects P4 closure before P5, reports owner-managed UAC restoration and restart; screenshots show EnableLUA=1 with non-elevated and Administrator sessions separately. Authorises one fresh bounded synthetic native notification probe with corrected security context, existing tools, R0, preflight and cleanup, preserving least privilege, original requirements and historical evidence. One dedicated temporary identity/shortcut, one limited interactive one-shot task, at most one harmless uniquely labelled synthetic toast, exact owned-object cleanup. No replay of ADR-036/037 or other consumed grants, additional system settings/account/startup/WSL changes, reboot, installation, dependencies, production data/binding, private transfer, CI, deployment/release, A7 or scope reduction. No automatic retry; exact candidate only. Native helper token and actual delivery unverified until execution.",
+        "EV-0331 ADR-046 consumed: exact restored-UAC source recovery and preparation succeeded, helper ran in window with non-elevated limited split token (type 3), stage 43 STOP 0x80131604 before Show, no notification observed, exact cleanup verified by runner. Historical failures retained. Underlying exception not captured; no replay or new effects. Read-only diagnosis/source-only proposal under ADR-035; any fresh target operation requires separate explicit approval.",
+        "ADR-047 / EV-0332: Owner authorises bounded stage 43 diagnosis and exception instrumentation, followed by one fresh synthetic native diagnostic probe if justified. Documentation confirms Setting may throw for incomplete registration; EV-0331 outer reflection error alone cannot classify it. One exact new candidate with bounded allowlisted exception chain, explicit settings outcome and seven compiled no-effect instrumentation assertions before external effects; one temporary dedicated shortcut/identity, one limited interactive one-shot task, at most one unique generic synthetic toast only if Setting explicitly Enabled, exact cleanup. Existing tools R0, no blind retry, no consumed grant replay, settings/account/startup/WSL changes, installation/dependencies, reboot, production data/binding, private transfer, scope reduction, P5, CI, release or A7. Original requirements and permission/token guards retained.",
+        "EV-0333 ADR-047 consumed: actual EV-0332 source verification, preparation and compiled seven-assertion gate passed by runner; limited token verified, stage 43 STOP inner 0x80070490 ERROR_NOT_FOUND, no setting, no Show, no visible delivery, exact cleanup true. No replay. Owner elects continued P4 registration investigation. Repeated temporary shortcut-only WinRT route parked; new registration effects, dependency acquisition or installation require separate explicit authority.",
+        "ADR-048 / EV-0335: Owner explicitly authorises project-local official pinned Microsoft.WindowsAppSDK 2.7.2 NuGet graph acquisition, dependency/licence verification and bounded no-effect compilation of isolated helper, R0. No global or runtime installation, application registration, notification display, configuration change, production data, replay, P5, CI, release or A7. Acquisition-only gate first, review exact graph, signature/hash, vulnerability and licence evidence before no-effect compile under same authority. No bootstrap activation or running built artifact. No production dependency selection.",
+        "EV-0339: EV-0338 audit STOP at SDK, 0/16, no restore/build/effects; correct SDK shown in both saved stdout logs, no visible stderr, historical child exit unrecorded. New bounded process-capture correction under existing ADR-048, no replay, no change to grant. Audit-only fresh attempt after self-tests, no build until signature/content/licence and extracted-input review.",
+        "EV-0340: EV-0339 audit AUDIT_READY, 16/16 owner-reported independent hash/signature checks, 0/37 self-tests, SDK 10.0.404, unchanged lock, no restore/build/effects. Exact audit consumed; no replay. ADR-048 read-only licence and extracted-input review pending; compile gated, no registration/display.",
+        "EV-0341: EV-0340 REVIEW_READY, 16 packages / 1869 extracted files, 5/5 licence text hashes independently matched, generated fingerprints inventoried. External BuildTools exact linked terms and generated structure/restore evidence review still pending; no compile before admission, no effects.",
+        "EV-0342: EV-0341 STRUCTURE_READY consumed, 16 libraries, 1885 listed assets, 2 known target graphs, 29 direct imports, successful restore/no diagnostic codes. Review NuGetPackageRoot/ItemGroup/SourceRoot residual scope and exact linked BuildTools terms before compile; no replay.",
+        "EV-0343: owner screenshot resolves residual generated property scope; owner-supplied exact requested RTF Windows SDK EULAID WIN10SDK.RTM.AUG_2018_en-US reviewed, development/test/compile terms support bounded local use. Admission only for isolated Compile under ADR-048, no distribution or runtime authority. Prior audit/review consumed; one fresh compilation candidate pending.",
+        "EV-0344: EV-0343 COMPILE_READY, owner-reported compile exit 0, 4096-byte DLL SHA256 A81DE2F5608D2270740F0C40C88FDBB5297F44D4F1758CB287D0A427E96CCDD1, post-input integrity true, no restore/run/registration/display. ADR-048 bounded purpose fulfilled, no replay. New executable/runtime/registration proposal requires separate explicit approval, no Show.",
+        "ADR-049 / EV-0345: Owner explicitly approves EV-0344 bounded SDK registration-only feasibility: develop/compile one isolated framework-dependent unpackaged helper with existing verified SDK graph, explicit runtime binding without restore or install, one least-privilege registration experiment, one temporary limited interactive task if necessary, dedicated identity with absence/ownership readback, independent read-only permission evidence, supported exact owned cleanup and verified task removal. Administrator PowerShell; no notification display/Show, scheduling/cancellation, direct policy edits, unrelated registry changes, new dependencies, system/account/UAC/startup changes, production data, paid services, CI/release/P5/A7 or scope reduction. No replay. No runtime effect before exact version/runtime, identity, permission inspection path and cleanup admission; unknown remains unknown. Preserve all evidence and R0.",
+        "EV-0348: Owner expressly approves incidental creation of standard per-user Windows App SDK cache directory through supported SDK registration and cleanup only, leave directory in place, verify dedicated AcademIQ object cleanup, preserve all existing safeguards, acceptance requirements and R0. This is a narrow amendment to ADR-049, not a new attempt or broader grant. No manual directory creation/removal, no other shared effects admitted; original exact binding, least privilege, permission, ownership, cleanup, no Show/install/settings/production/P5/CI/release/A7 and no replay conditions remain.",
+        "ADR-050 / EV-0364: owner adopts AcademIQ-owned Notification Engine (ANE) as primary reminder delivery direction; native OS notification adapters optional integrations, not required by the core. Windows-first, not machine-specific: ordinary application operation must not depend on administrator privileges, UAC changes, Windows notification configuration, development tools, WSL, particular accounts/paths, or internet. Use replaceable host/custody/presentation adapters, explicit tray-running consent, persistent reminder history and recovery, and respect user notification preferences. Existing ordinary-user evidence is incomplete. Existing owner-local Administrator PowerShell development workflow unchanged. Preserve original FX-14/15, TG02 and closed-process delivery obligations as open pending explicit acceptance disposition; no false equivalence of hidden window and terminated process, no denominator/credit change. ADR-049 parked for new execution; EV-0363 invocation observed at readiness, terminal outcome unknown, reconcile before external effects or replay. After settlement, reuse EV-0320/0327/0329 and develop portable ANE integration under ADR-024 with existing R0 tools, synthetic fixtures and no new OS effects, install/startup/settings/dependencies, production data, CI, release, P5 or A7. Native target effects and final production binding require applicable authority.",
+        "EV-0365: EV-0363 terminal receipt owner-observed STOP/PREFLIGHT/OBSERVER_NOT_READY; taskIssued false, helper and registration NOT_ISSUED, display false. Controller stops before task creation; cleanupVerified false is not cleanup failure. ADR-049 parked, no replay or new native issuance.",
+        "ADR-051 / EV-0372: owner explicitly adopts the exact EV-0371 bounded combined synthetic target macro in P4_ANE_TARGET_PROPOSAL_CURRENT.md. Finish owned process binding and truthful target status, affected no-effect verification before compilation or actual effects, existing signed inbox tools only, one interactive presenter session at most two distinct generic app-owned popups from isolated v16 workspace, owner observation, restart no replay, direct Windows child and bridge exit evidence, resource ceiling 350000000 bytes, Windows reserve >=500000000 bytes, target bounded five minutes, no automatic retry. Preserve all original safeguards/acceptance, R0, no SDK, installation, settings/UAC/account/startup/task/service changes, new dependencies, production data/binding, CI, P5, A7 or release. Owner-local Administrator PowerShell, no standard-user credit from elevation. Exact batch PREPARED, not ISSUED.",
+        "EV-0373: ADR-051 exact EV-0372 batch consumed: 44/44 affected checks passed, target PREPARE COMPILE_FAILED before display. Read-only diagnosis only; no replay or new target effects without applicable authority.",
+        "ADR-052 / EV-0375: owner explicitly approves exact EV-0374 corrected recovery macro under all ADR-051 safeguards. Revalidate retained 44/44 gate against original receipt, log hashes, source/runtime pins, archive and absence of prior display/compiled output; no repeated tests if valid. One fresh isolated compile using existing System.Core.dll and signed inbox tools, one interactive presenter session with at most two generic app-owned popups from distinct synthetic v16 reminders, resource limits 350000000 combined bytes and 500000000 Windows reserve, target bounded five minutes, durable restart no replay, exact child/bridge exit and owner observation. New private attempt only; stop on mismatch or uncertainty; no automatic retry. ADR-051 consumed. No SDK, dependencies, installation, settings/UAC/account/startup/task/service changes, production, CI, release, P5 or A7. Original requirements and ordinary-user obligations preserved. R0. Administrator PowerShell owner workflow. Exact EV-0374 source revision 37c995fb531dc4cdfd6b2cf8096e6f04f10b51ff admitted; PREPARED, not ISSUED.",
+        "EV-0376: ADR-052 consumed by PRIOR_RESULT_MISMATCH before compilation or target invocation. Read-only original evidence recovery; no replay or target effects without applicable authority.",
+        "ADR-053 / EV-0378: owner expressly adopts exact EV-0377 corrected evidence recovery macro under ADR-051/052 safeguards. Earlier attempts consumed, no replay. Validate corrected manifest, original receipts, twelve log hashes, source/runtime/archive pins and absent prior display/compiled artifact before reusing 44/44 tests. No repeated application tests on match. One fresh isolated compile using existing signed inbox tools and System.Core.dll; one interactive presenter session at most two generic app-owned popups from distinct isolated v16 reminders; 350000000-byte combined ceiling, 500000000-byte Windows reserve, five-minute target bound, exact child/bridge exit, restart no replay, owner observation. Fresh private custody; stop on mismatch or uncertainty, no automatic retry. No SDK, dependencies, install, settings/UAC/account/startup/task/service changes, production, CI, P5, A7 or release. Original FX-14/15, fully terminated-process and ordinary-user obligations remain open. R0. Administrator PowerShell owner workflow. Exact source f021482426b0374abe2c184ea30fceb732eb0a8a. PREPARED, not ISSUED.",
+        "EV-0379 ADR-053 consumed by CHILD_START STOP after successful evidence reuse and compile. Read-only diagnosis; no replay or fresh target effects without applicable authority.",
+        "ADR-054 / EV-0381: owner expressly adopts exact EV-0380 startup recovery macro under all ADR-051/052/053 safeguards. Earlier attempts consumed; no replay. One fresh bounded target attempt: revalidate original 44/44 tests, previous compilation/startup receipts, archive/runtime/source/log hashes, exact existing 18432-byte binary SHA-256 caa4c96107fece18caf1cc65d9b13c38cade0b4203986ba10dc1d3460964897e, zero prior shows/closures and clean process settlement. Copy only into fresh protected attempt and rehash. No compilation or repeated application tests. Run 18 changed readiness tests before actual target; one interactive session at most two generic app-owned popups driven by distinct isolated v16 reminders, resource ceiling 350000000 bytes, Windows reserve >=500000000 bytes, five-minute target bound, exact presentation/closure, mutation fence, restart no replay, direct child/bridge exit and owner observation. Stop on mismatch or uncertainty; no automatic retry. No SDK, installation, dependencies, OS/clock/WSL/settings/UAC/account/startup/task/service changes, production, CI, P5, A7 or release. Original FX-14/15, fully terminated-process and ordinary-user obligations preserved. R0. Administrator PowerShell owner workflow. Exact source 50551e3a48553dd971601db498e6d22f1957fc3e. PREPARED, not ISSUED.",
+        "EV-0382 ADR-054 fulfilled and consumed, 2/2 actual owner-observed reusable desktop notifications; ANE-07 earned. No replay; next ANE-08 consenting tray lifecycle source/no-effect work only under applicable existing authority, real tray effects separately admitted."
+      ],
+      "authorizationRequired": false
+    },
+    "approvalRequiredFor": [
+      "A7 or later phase",
+      "production work beyond phased portable A6, bounded native P0 and ADR-031 bounded P1 synthetic target grant and ADR-032 bounded P2 synthetic target grant; irreversible native platform commitments; installer execution beyond ADR-027 exact synthetic candidate",
+      "scope or acceptance denominator change",
+      "private document/data transfer or publication",
+      "paid services",
+      "global installation or unrelated repository changes",
+      "destructive operations, force push or history rewrite",
+      "deployment or release",
+      "public disclosure beyond approved public-safe A6 checkpoints"
+    ]
+  },
+  "requirementsAndAcceptance": {
+    "specRefs": [
+      "docs/MASTER_SPECIFICATION.md",
+      "docs/requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md",
+      "docs/design/DESIGN_BRIEF.md",
+      "docs/PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md",
+      "docs/SECURITY_PRIVACY_AND_DATA_CUSTODY.md",
+      "docs/implementation/A5_IMPLEMENTATION_BLUEPRINT.md",
+      "docs/implementation/A5_DELIVERY_MATRIX.json",
+      "docs/implementation/A5_PHYSICAL_MODEL.json",
+      "docs/implementation/A5_COMMAND_CONTRACTS.json",
+      "docs/implementation/A5_DATA_AND_RECOVERY.md",
+      "docs/implementation/A5_TECHNICAL_GATE_PLAN.json",
+      "docs/implementation/A5_FEASIBILITY_AND_RESOURCE_PLAN.md",
+      "docs/implementation/A5_REQUEST_SCHEMAS.json",
+      "docs/implementation/A5_ACCEPTANCE_FIXTURES.json",
+      "docs/implementation/A5_READINESS_REVIEW.md",
+      "docs/implementation/A5_GATE_CONSOLIDATION.md"
+    ],
+    "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
+    "summary": "AC 0/12; foundation 0/4; original delivery checks 13/33, packages 4/11, P0-P3 bounded accepted. P4 2/5 implemented and verified, 1/3 checks (FX-13/P4-C01 bounded portable). All 8 TG and 37 full groups open. Optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+  },
+  "architectureAndDecisions": {
+    "architectureRef": "docs/ARCHITECTURE.md",
+    "decisionRegisterRef": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+    "latestAdr": "ADR-054"
+  },
+  "phases": [
+    {
+      "id": "A0",
+      "name": "Product discovery",
+      "status": "accepted",
+      "packages": [
+        {
+          "id": "A0",
+          "title": "Documentary discovery baseline",
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "name": "Product requirements",
+      "status": "accepted",
+      "packages": [
+        {
+          "id": "A1",
+          "title": "Requirements baseline",
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "Technical feasibility",
+      "status": "in_progress",
+      "packages": [
+        {
+          "id": "A2.4",
+          "title": "Conditional recommendation; TG01-TG08 outstanding",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "System architecture",
+      "status": "accepted",
+      "packages": [
+        {
+          "id": "A3",
+          "title": "Provisional logical architecture only",
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "UI/UX and visual identity",
+      "status": "accepted",
+      "packages": [
+        {
+          "id": "A4.1",
+          "title": "Representative interactive design prototype",
+          "status": "verified"
+        },
+        {
+          "id": "A4.2",
+          "title": "Design review and refinement",
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "Implementation blueprint",
+      "status": "accepted",
+      "packages": [
+        {
+          "id": "A5",
+          "title": "Implementation blueprint",
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "name": "Application development",
+      "status": "in_progress",
+      "packages": [
+        {
+          "id": "A6",
+          "title": "Working vertical slices",
+          "status": "in_progress"
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "name": "Integrated acceptance",
+      "status": "not_started",
+      "packages": [
+        {
+          "id": "A7",
+          "title": "Independent integrated acceptance",
+          "status": "not_started"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "purpose": "Provisional logical architecture baseline",
+      "status": "accepted"
+    },
+    {
+      "path": "docs/design/DESIGN_BRIEF.md",
+      "purpose": "Historical A4 design input; adopted preview under ADR-021 controls implementation design; provisional technology/features not independently adopted",
+      "status": "proposed"
+    },
+    {
+      "path": "design/prototype-next/README.md",
+      "purpose": "Owner-adopted verified A4 design baseline; executable preview not production",
+      "status": "accepted"
+    },
+    {
+      "path": "docs/implementation/A5_IMPLEMENTATION_BLUEPRINT.md",
+      "purpose": "Owner-adopted A5 blueprint; runtime obligations retained",
+      "status": "accepted"
+    },
+    {
+      "path": "docs/implementation/A5_DELIVERY_MATRIX.json",
+      "purpose": "Adopted 33 P-series check identities; conditional P8 disposition pending",
+      "status": "accepted"
+    },
+    {
+      "path": "docs/implementation/A5_PHYSICAL_MODEL.json",
+      "purpose": "Proposed physical SQLite relational catalog",
+      "status": "proposed"
+    },
+    {
+      "path": "docs/implementation/A5_COMMAND_CONTRACTS.json",
+      "purpose": "Adopted A5 scoped contract inventory; ADR-033 preferences verified EV-0263, actual P4 v16 bounded command and host EV-0294/0296.",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/A5_DATA_AND_RECOVERY.md",
+      "purpose": "B2 physical design and recovery protocol",
+      "status": "proposed"
+    },
+    {
+      "path": "docs/implementation/A5_TECHNICAL_GATE_PLAN.json",
+      "purpose": "Proposed technical gate experiment register",
+      "status": "proposed"
+    },
+    {
+      "path": "docs/implementation/A5_FEASIBILITY_AND_RESOURCE_PLAN.md",
+      "purpose": "B3 feasibility, resource and rights decision plan",
+      "status": "proposed"
+    },
+    {
+      "path": "docs/implementation/A5_REQUEST_SCHEMAS.json",
+      "purpose": "Adopted A5 closed request schemas; preferences EV-0263 and actual P4 integration EV-0294/0296 at exact contract.",
+      "status": "verified"
+    },
+    {
+      "path": "docs/implementation/A5_ACCEPTANCE_FIXTURES.json",
+      "purpose": "Proposed synthetic fixture expectations and acceptance trace",
+      "status": "proposed"
+    },
+    {
+      "path": "docs/implementation/A5_READINESS_REVIEW.md",
+      "purpose": "B4 implementation readiness and feasibility handoff",
+      "status": "proposed"
+    },
+    {
+      "path": "docs/implementation/A5_GATE_CONSOLIDATION.md",
+      "purpose": "Consolidated gate residuals and proposed phased route",
+      "status": "proposed"
+    },
+    {
+      "path": "src/portable/core/command_boundary.cjs",
+      "purpose": "Portable P0 production command boundary and transaction coordinator; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/README.md",
+      "purpose": "Portable core integration and limitations",
+      "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/sqlite_store.cjs",
+      "purpose": "Explicit v15/v16 SQLite profiles, actual v16 lifecycle and legacy isolation verified EV-0294; earlier migrations preserved.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/storage_guards.cjs",
+      "purpose": "Portable schema and private POSIX database path guards; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/core/file_custody.cjs",
+      "purpose": "Trusted portable private staging and promotion/reconciliation; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/core/private_backup.cjs",
+      "purpose": "EV-0289 explicit v16 sealed backup, independent validation and reminder lineage; older profile regressions retained.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/restore_staging.cjs",
+      "purpose": "Sealed v16 staging verified EV-0289; active selection/older restore separately verified EV-0291.",
+      "status": "tested"
+    },
+    {
+      "path": "docs/implementation/LOCAL_WORKSPACE_CURRENT.md",
+      "purpose": "Owner-adopted permanent local workspace policy",
+      "status": "accepted"
+    },
+    {
+      "path": "src/native/p0_store/README.md",
+      "purpose": "Native store source and limitations",
+      "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/assessment_records.cjs",
+      "purpose": "EV-0279 actual v15 assessment lifecycle integration tested",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/assessment_review.cjs",
+      "purpose": "EV-0279 actual v15 exact reviewed impact and confirmation integration tested",
+      "status": "tested"
+    },
+    {
+      "path": "docs/implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md",
+      "purpose": "EV-0156 canonical diagnostic framework policy",
+      "status": "accepted"
+    },
+    {
+      "path": "src/portable/core/task_transactions.cjs",
+      "purpose": "EV-0285 linked-session lifecycle and reviewed impact in actual v16 store; 8/8 new and 191/191 affected checks, older profiles retained.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/workspace/task_ui.cjs",
+      "purpose": "EV-0296 actual integrated v16 reminder management HTTP journey and affected UI regression; exact tested blob 72847fa69ae6d3020a6a50fff6cddffd94d83abd. Browser/keyboard remains pending.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/workspace/dependency_ui.cjs",
+      "purpose": "v12 dependency and reopening task presentation candidate; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/workspace/overview_ui.cjs",
+      "purpose": "v12 read-only overview presentation candidate; EV-0252 bounded owner-observed runtime at exact pin",
+      "status": "verified"
+    },
+    {
+      "path": "docs/evidence/history/2026-12-12-EV-0223-continuation.json",
+      "purpose": "Exact historical EV-0223 state with all original artifact metadata and roles; no executable authority",
+      "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/planning_workload.cjs",
+      "purpose": "Actual v16 session retirement and reminder lifecycle verified EV-0283/0294; legacy profiles preserved.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/planning_proposals.cjs",
+      "purpose": "EV-0298 Actual v16 reminder-aware proposal preview and acceptance/rejection; legacy preview shape unchanged.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/planning_session_events.cjs",
+      "purpose": "Actual v16 direct lifecycle and integrated completion verified EV-0294/0296.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/planning_manual_sessions.cjs",
+      "purpose": "Actual v16 manual session lifecycle and integrated creation verified EV-0294/0296.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/workspace/calendar_ui.cjs",
+      "purpose": "EV-0298 Actual calendar review displays count and affected session times, no automatic replacement reminder; HTTP verified, browser pending.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/workspace/calendar_capacity.cjs",
+      "purpose": "EV-0255 read-only trusted context capacity projection; isolated tests; EV-0257 m256 core/HTTP passed at current pin, browser stage pending; EV-0260 bounded integrated core/HTTP/browser runtime at exact pins",
+      "status": "verified"
+    },
+    {
+      "path": "docs/implementation/P3_PREFERENCE_CONTRACT_PROPOSAL.md",
+      "purpose": "ADR-033 approved, implemented EV-0261, bounded portable verified EV-0263",
+      "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/reminder_outbox.cjs",
+      "purpose": "Durable v15/v16 outbox/observation schema and atomic intent trigger; actual integration EV-0282/0294, no native adapter activation.",
+      "status": "tested"
+    },
+    {
+      "path": "docs/implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md",
+      "purpose": "Current P4 capability, evidence, limits and source entry points; historical receipts retained.",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/history/2026-12-12-EV-0267-continuation.json",
+      "purpose": "Exact pre-maintenance EV-0267 state, retained full inventory and original roles",
+      "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/reminder_command.cjs",
+      "purpose": "EV-0286 internal SESSION opt-in command candidate, 9/9 isolated SQLite +14/14 retained command regressions, default denial and public admission hold preserved.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/reminder_lifecycle.cjs",
+      "purpose": "EV-0285 linked-session lifecycle and reviewed impact in actual v16 store; 8/8 new and 191/191 affected checks, older profiles retained.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/work_lifecycle.cjs",
+      "purpose": "EV-0279 actual v15 task and legacy work lifecycle integration tested",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/academic_records.cjs",
+      "purpose": "EV-0294 actual v16 fallback read composition verified, prior profiles regression-tested.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/reminder_dispatcher.cjs",
+      "purpose": "EV-0277 explicit v15 reminder handlers and trusted draft version scope reader, 10/10 bounded actual dispatcher tests",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/reminder_reconciliation.cjs",
+      "purpose": "EV-0281 issued payload includes pinned trigger and target version; 15/15 isolated affected suite.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/reminder_worker.cjs",
+      "purpose": "EV-0282 actual fixed-store worker integration, scoped scan, issue/receipt/restart and command/snapshot/close lease verified.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_worker_full_store.test.cjs",
+      "purpose": "EV-0282 5/5 actual full-store worker cases passed at exact EV-0281 source.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/session_retirement.cjs",
+      "purpose": "EV-0298 Shared retirement inspection for reviewed impact and atomic suppression; actual v16 tested.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/session_retirement_store.test.cjs",
+      "purpose": "EV-0294 18/18 actual store cases including retirement and v15 fallback denial.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/session_reminder_projection.cjs",
+      "purpose": "EV-0288 actual explicit v16 trusted scoped session-start projection, retirement and linked eligibility; no native/controller activation.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/session_linked_reminder_store.test.cjs",
+      "purpose": "EV-0294 10/10 actual v16 linked cases including reviewed withdrawal fallback.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/session_reminder_custody.test.cjs",
+      "purpose": "EV-0289 10 actual sealed v15-to-v16 migration, backup, restore staging, interruption, tamper and history-preservation cases.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/academic_activation.cjs",
+      "purpose": "ADR-042 synthetic application-host integration; EV-0322 exact verification batch 26/26, no native acceptance",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/session_reminder_activation.test.cjs",
+      "purpose": "EV-0294 9/9 actual controller cases, including two new FX-15 cases.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/reminder_fallback.cjs",
+      "purpose": "EV-0294 read-only latest-generation projection, 8/8 component and actual v16 integration verified.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/reminder_fallback_read.cjs",
+      "purpose": "EV-0294 scoped labels and time-zone read verified in actual v16 and components.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/workspace/reminder_fallback_ui.cjs",
+      "purpose": "EV-0296 actual integrated v16 reminder management HTTP journey and affected UI regression; exact tested blob 05d60602f18c671b6fbc88d574d6e8c3f0c4df43. Browser/keyboard remains pending.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/workspace/reminder_workspace.cjs",
+      "purpose": "EV-0294 explicit v16 read-only epoch-bound loopback host; 1/1 actual HTTP journey. Existing v14 workspace unchanged; browser blocked.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_workspace_http.test.cjs",
+      "purpose": "EV-0294 actual HTTP 1/1 journey, pagination, request denial, no writes, restore fence.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/reminder_workspace_browser.py",
+      "purpose": "EV-0294 eight browser checks authored; navigation blocked before assertions by Chromium administrator policy; no pass.",
+      "status": "implemented"
+    },
+    {
+      "path": "src/portable/workspace/server.cjs",
+      "purpose": "ADR-045 EV-0329 exact reusable synthetic application-host verification complete 102/102; no actual Windows effects/native acceptance",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/workspace/assessment_ui.cjs",
+      "purpose": "EV-0299 V16 assessment correction/withdrawal review exposes active linked reminder count; legacy text preserved.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/workspace/reminder_management_ui.cjs",
+      "purpose": "ADR-045 EV-0329 exact reusable synthetic application-host verification complete 102/102; no actual Windows effects/native acceptance",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/integrated_workspace_http.test.cjs",
+      "purpose": "EV-0299 Actual integrated journey verifies preview does not mutate and correct linked count before confirmation.",
+      "status": "tested"
+    },
+    {
+      "path": "docs/evidence/history/2026-12-12-EV-0296-continuation.json",
+      "purpose": "Exact pre-audit EV-0296 native state and all original artifact metadata; historical only, no live authority.",
+      "status": "implemented"
+    },
+    {
+      "path": "tests/portable/reminder_workspace_fixture.cjs",
+      "purpose": "EV-0298 Synthetic v16 fixture supports real controller reopen; exact test helper.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/integrated_plan_reminder_http.test.cjs",
+      "purpose": "EV-0298 Actual same-host plan/replan/restart/reminder retirement, unknown and stale/replay fixture.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/integrated_workspace_browser_host.cjs",
+      "purpose": "EV-0299 Synthetic stdin-only test host, actual HTTP start/restart/stop verified.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/integrated_workspace_browser.py",
+      "purpose": "EV-0300 owner-observed exact b299 browser journey 20/20 COMPLETE at d3110d9; raw log not independently inspected.",
+      "status": "tested"
+    },
+    {
+      "path": "src/native/p4_target/scheduled_toast_model.cjs",
+      "purpose": "EV-0301 Synthetic WinRT request/receipt model 8/8; no live OS/worker integration.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/native/p4_scheduled_toast_model.test.cjs",
+      "purpose": "EV-0301 Eight synthetic model cases including actual v16 persisted worker with synthetic receipts, 22/22 affected batch.",
+      "status": "tested"
+    },
+    {
+      "path": "docs/implementation/P4_NATIVE_FEASIBILITY_PLAN.md",
+      "purpose": "ADR-035 bounded native feasibility, options, read-only inventory and remaining target approval.",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P4_NATIVE_TARGET_PROBE_PROPOSAL.md",
+      "purpose": "EV-0302 proposed bounded alternative native target experiment, not approved or implemented.",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P4_CUSTOM_DELIVERY_INTEGRATION_PROPOSAL.md",
+      "purpose": "Proposed isolated synthetic custom delivery integration boundary, not adopted",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P4_CUSTOM_DESKTOP_VERTICAL_SLICE_PROPOSAL.md",
+      "purpose": "Proposed single bounded combined desktop slice, not adopted",
+      "status": "proposed"
+    },
+    {
+      "path": "src/portable/core/custom_delivery_session.cjs",
+      "purpose": "ADR-044 EV-0327 exact resource-aware synthetic verification complete; actual programmatic target, no native acceptance",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/custom_delivery_host.cjs",
+      "purpose": "ADR-042 synthetic application-host integration; EV-0322 exact verification batch 26/26, no native acceptance",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/custom_delivery_host.test.cjs",
+      "purpose": "ADR-042 synthetic application-host integration; EV-0322 exact verification batch 26/26, no native acceptance",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/custom_delivery_http.test.cjs",
+      "purpose": "ADR-042 synthetic application-host integration; EV-0322 exact verification batch 26/26, no native acceptance",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/custom_delivery_ui.test.cjs",
+      "purpose": "ADR-045 EV-0329 exact reusable synthetic application-host verification complete 102/102; no actual Windows effects/native acceptance",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/custom_windows_host.cjs",
+      "purpose": "ADR-045 EV-0329 exact reusable synthetic application-host verification complete 102/102; no actual Windows effects/native acceptance",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/custom_windows_receipt.cjs",
+      "purpose": "ADR-043 EV-0323 synthetic Windows application-host integration; full no-effect and actual target pending",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/custom_windows_host.test.cjs",
+      "purpose": "ADR-044 EV-0327 exact resource-aware synthetic verification complete; actual programmatic target, no native acceptance",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/custom_windows_receipt.test.cjs",
+      "purpose": "ADR-043 EV-0323 synthetic Windows application-host integration; full no-effect and actual target pending",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/custom_windows_fixture.cjs",
+      "purpose": "ADR-043 EV-0324 72/72 no-effect gate passed, actual target unknown",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/custom_windows_http.test.cjs",
+      "purpose": "ADR-044 EV-0327 exact resource-aware synthetic verification complete; actual programmatic target, no native acceptance",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/custom_reusable_host.test.cjs",
+      "purpose": "ADR-045 EV-0329 exact reusable synthetic application-host verification complete 102/102; no actual Windows effects/native acceptance",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/custom_reusable_http.test.cjs",
+      "purpose": "ADR-045 EV-0329 exact reusable synthetic application-host verification complete 102/102; no actual Windows effects/native acceptance",
+      "status": "tested"
+    },
+    {
+      "path": "docs/implementation/P4_NOTIFICATION_REGISTRATION_PROPOSAL.md",
+      "purpose": "Proposed registration feasibility route, no executable grant.",
+      "status": "proposed"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/AcademIQ.P4.SdkProbe.csproj",
+      "purpose": "ADR-048 exact acquisition gate / compile-surface; acquisition and actual compilation pending.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/NotificationContract.cs",
+      "purpose": "ADR-048 exact acquisition gate / compile-surface; acquisition and actual compilation pending.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/NuGet.Config",
+      "purpose": "ADR-048 exact acquisition gate / compile-surface; acquisition and actual compilation pending.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/acquire.ps1",
+      "purpose": "ADR-048 exact acquisition gate / compile-surface; acquisition and actual compilation pending.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/global.json",
+      "purpose": "ADR-048 exact acquisition gate / compile-surface; acquisition and actual compilation pending.",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P4_SDK_DEVELOPMENT_HANDOFF.md",
+      "purpose": "EV-0365 native STOP reconciled; ADR-049 parked, historical only.",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/history/2026-12-13-EV-0336-pre-maintenance-continuation.json",
+      "purpose": "Exact pre-EV-0336 historical state with all prior artifact metadata and authority; not live permission.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/RegistrationOwnership.cs",
+      "purpose": "EV-0345 read-only explicit identity/COM ownership and visible cleanup contract, source-only; compiled checks pending.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/RegistrationLifecycle.cs",
+      "purpose": "EV-0352 bounded registration lifecycle and fail-closed settlement.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/SdkRegistrationSession.cs",
+      "purpose": "EV-0352 actual SDK adapter source, not wired to execution.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/RegistrationLifecycleTests.cs",
+      "purpose": "EV-0352 thirteen synthetic lifecycle tests, unexecuted.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/RuntimeAdmissionChecks.cs",
+      "purpose": "EV-0353 exact graph and limited token readback primitives.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/RegistrationCompileHost.cs",
+      "purpose": "EV-0353 self-test-only managed entry point.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/RuntimeBootstrapLease.cs",
+      "purpose": "EV-0355 explicit bootstrap and shutdown source; unreachable from entry point.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/PermissionObservation.cs",
+      "purpose": "EV-0355 independent observation decision and ten unrun synthetic assertions.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/PermissionExchange.cs",
+      "purpose": "EV-0356 bounded independent owner observation exchange and nine tests.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/RegistrationExperiment.cs",
+      "purpose": "EV-0356 integrated native registration experiment source; no CLI admission.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/NativeLaunchAdmission.cs",
+      "purpose": "EV-0359 concrete guarded native entry and package/task/ACL/inventory admission source, not compiled or admitted for execution.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/build_native_admission.py",
+      "purpose": "EV-0360 guarded candidate offline build and dependency origin review, no native launch.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/run_registration_experiment.ps1",
+      "purpose": "EV-0360 bounded task and owner observation controller, source only and not execution-admitted.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/recover_runtime_pack_origins.py",
+      "purpose": "EV-0361 targeted no-build existing runtime-pack manifest origin recovery.",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/history/2026-12-13-EV-0362-pre-maintenance-continuation.json",
+      "purpose": "Exact pre-maintenance state snapshot, historical only.",
+      "status": "verified"
+    },
+    {
+      "path": "docs/implementation/P4_ANE_ARCHITECTURE_CURRENT.md",
+      "purpose": "ADR-050 adopted ANE primary direction and reuse boundaries; no production evidence.",
+      "status": "proposed"
+    },
+    {
+      "path": "src/portable/core/ane_session_host.cjs",
+      "purpose": "EV-0365 portable ANE policy/host seam, isolated V8 tests, actual host pending.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/ane_session_host.test.cjs",
+      "purpose": "EV-0365 exact isolated policy/delegate test suite, Node runner pending.",
+      "status": "implemented"
+    },
+    {
+      "path": "tests/portable/ane_workspace_http.test.cjs",
+      "purpose": "EV-0367 four actual synthetic ANE HTTP journeys passed, exact EV-0366 source.",
+      "status": "tested"
+    },
+    {
+      "path": "research/probes/p4_ane_integration/run.py",
+      "purpose": "EV-0367 27/27 no-effect batch fulfilled and consumed.",
+      "status": "tested"
+    },
+    {
+      "path": "docs/implementation/P4_ANE_VERIFICATION_HANDOFF.md",
+      "purpose": "EV-0366 historical verification handoff, consumed EV-0367; no replay.",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/core/ane_presentation_host.cjs",
+      "purpose": "EV-0370 synthetic presentation integration verified at EV-0369 revision; no actual OS effects.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/ane_presentation_host.test.cjs",
+      "purpose": "EV-0370 synthetic presentation integration verified at EV-0369 revision; no actual OS effects.",
+      "status": "tested"
+    },
+    {
+      "path": "docs/implementation/P4_ANE_ACCOUNTABILITY_CURRENT.md",
+      "purpose": "EV-0368 fixed supplemental ANE accountability scorecard and valuable continuation direction.",
+      "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/ane_wire_presenter.cjs",
+      "purpose": "EV-0370 synthetic presentation integration verified at EV-0369 revision; no actual OS effects.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/ane_wire_presenter.test.cjs",
+      "purpose": "EV-0370 synthetic presentation integration verified at EV-0369 revision; no actual OS effects.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/ane_presentation_workspace_http.test.cjs",
+      "purpose": "EV-0370 synthetic presentation integration verified at EV-0369 revision; no actual OS effects.",
+      "status": "tested"
+    },
+    {
+      "path": "src/native/ane_presenter/Popup.cs",
+      "purpose": "EV-0369 reusable desktop presenter source candidate; uncompiled, no activation.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_presentation/run.py",
+      "purpose": "EV-0370 synthetic presentation integration verified at EV-0369 revision; no actual OS effects.",
+      "status": "tested"
+    },
+    {
+      "path": "docs/implementation/P4_ANE_PRESENTATION_VERIFICATION_HANDOFF.md",
+      "purpose": "EV-0369 handoff consumed by EV-0370; no replay.",
+      "status": "verified"
+    },
+    {
+      "path": "src/portable/core/ane_owned_process_wire.cjs",
+      "purpose": "EV-0371 bounded direct-child stdio transport, 10/10 actual harmless Node child-process checks.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/ane_owned_process_wire.test.cjs",
+      "purpose": "EV-0371 actual child-process tests with exact prior adapter, 10/10.",
+      "status": "tested"
+    },
+    {
+      "path": "docs/implementation/P4_ANE_TARGET_PROPOSAL_CURRENT.md",
+      "purpose": "ADR-051 adopted bounded target proposal, use current handoff.",
+      "status": "implemented"
+    },
+    {
+      "path": "src/native/ane_presenter/Supervisor.cs",
+      "purpose": "EV-0372 Windows direct ownership and resource supervisor source, uncompiled.",
+      "status": "implemented"
+    },
+    {
+      "path": "tests/portable/ane_desktop_profile_http.test.cjs",
+      "purpose": "EV-0372 new bounded target profile no-effect fixture, unexecuted.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_target/prepare.ps1",
+      "purpose": "EV-0372 compile-only preflight source.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_target/target.cjs",
+      "purpose": "EV-0372 two-popup actual target runner, unexecuted.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_target/run.py",
+      "purpose": "EV-0372 pinned 44-check gate and target runner, unexecuted.",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P4_ANE_TARGET_HANDOFF.md",
+      "purpose": "EV-0372 consumed by EV-0373; no replay.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_recovery/prepare.ps1",
+      "purpose": "Corrected compile reference and monitor metadata; unexecuted.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_recovery/target.cjs",
+      "purpose": "Exact prior target logic with fresh private directory; unexecuted.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_recovery/run.py",
+      "purpose": "EV-0374 revalidate retained 44-check gate and run corrected target only after authority; unexecuted.",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P4_ANE_RECOVERY_HANDOFF.md",
+      "purpose": "EV-0375 ADR-052 consumed by EV-0376; no replay.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_recovery_v2/run.py",
+      "purpose": "Corrected exact manifest and strict gate, functions fixture-tested.",
+      "status": "tested"
+    },
+    {
+      "path": "research/probes/p4_ane_recovery_v2/prepare.ps1",
+      "purpose": "Corrected compile recovery in fresh custody; unexecuted.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_recovery_v2/target.cjs",
+      "purpose": "Prior target logic in fresh custody; unexecuted.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_recovery_v2/selftest.py",
+      "purpose": "Published fixture harness; extracted function tests 12/12, direct import harness not run here.",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P4_ANE_RECOVERY_V2_HANDOFF.md",
+      "purpose": "EV-0378 consumed by EV-0379; no replay.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_startup_recovery/readiness.cjs",
+      "purpose": "Monotonic readiness guard, exact connector fixture tests 18/18.",
+      "status": "tested"
+    },
+    {
+      "path": "research/probes/p4_ane_startup_recovery/readiness.test.cjs",
+      "purpose": "18 exact readiness fixture tests executed in V8 with Node assertion/test doubles.",
+      "status": "tested"
+    },
+    {
+      "path": "research/probes/p4_ane_startup_recovery/target.cjs",
+      "purpose": "Corrected target startup and named diagnostics, syntax reviewed; target unexecuted.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_startup_recovery/prepare.ps1",
+      "purpose": "Exact existing binary revalidation and protected copy, no compilation; unexecuted.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_startup_recovery/run.py",
+      "purpose": "Revalidation and 18 changed checks gate startup recovery; unexecuted.",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P4_ANE_STARTUP_RECOVERY_HANDOFF.md",
+      "purpose": "EV-0381 fulfilled and consumed by EV-0382; no replay.",
+      "status": "implemented"
+    }
+  ],
+  "verification": {
+    "lastRunAt": "2026-12-09",
+    "validatorCommand": "python docs/continuation/validate_state.py",
+    "status": "pending",
+    "checksPassed": 0,
+    "checksFailed": 0,
+    "evidenceSummary": "EV-0382 exact EV-0380 owner-reported TARGET_COMPLETE, 2/2 human observed, 44/44 retained, 18/18 actual readiness, existing binary reused, no compile/repeated application tests, resource and clean child/bridge exit proof. ANE-07 earned 7/9 (77.8%); formal acceptance unchanged.",
+    "unexecutedChecks": [
+      "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
+      "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
+      "TG01-TG08 (37 full experiment groups incomplete)",
+      "AC-01-AC-12 and F-01-F-04 formal acceptance",
+      "Broader accessibility, supported-target runtime and rights verification"
+    ],
+    "approvedVerificationCommands": [
+      "python docs/continuation/validate_state.py",
+      "node tests/portable/academic_records.test.cjs",
+      "node tests/portable/sqlite_store.test.cjs",
+      "node tests/portable/module_records.test.cjs",
+      "node tests/portable/source_records.test.cjs",
+      "node tests/portable/revision_records.test.cjs",
+      "node tests/portable/academic_lifecycle.test.cjs",
+      "node tests/portable/work_lifecycle.test.cjs",
+      "python tests/portable/workspace_http.py",
+      "python tests/portable/workspace_browser.py",
+      "node tests/portable/academic_backup.test.cjs",
+      "node tests/portable/private_backup.test.cjs",
+      "node tests/portable/restore_staging.test.cjs",
+      "node tests/portable/academic_activation.test.cjs",
+      "node tests/portable/academic_migration_interruption.test.cjs",
+      "node tests/portable/academic_migration_custody.test.cjs",
+      "node tests/portable/assessment_records.test.cjs"
+    ],
+    "checkedCriteria": [
+      "P0-C01",
+      "P0-C02",
+      "P0-C03",
+      "P1-C01",
+      "P1-C02",
+      "P1-C03",
+      "P2-C01",
+      "P2-C02",
+      "P2-C03",
+      "P3-C01",
+      "P3-C02",
+      "P3-C03",
+      "P4-C01"
+    ],
+    "sourceRevision": {
+      "headSha": null,
+      "treeHash": null,
+      "sourceTreeSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "workingTreeClean": false
+    }
+  },
+  "knownLimitations": [
+    {
+      "id": "AQ-A2-DEBT",
+      "severity": "high",
+      "summary": "TG01-TG08 runtime and rights gates outstanding; A2 conditional only.",
+      "mitigation": "Retain applicable gate prerequisites; ADR-024 phased portable, ADR-026 closed bounded native P0, ADR-031/032 bounded synthetic P1/P2 Windows follow-ups and ADR-034 P3 Windows benchmark fulfilled. No irreversible native or release commitment without evidence and authority."
+    },
+    {
+      "id": "AQ-EOS-RUNTIME",
+      "severity": "medium",
+      "summary": "Native schema retained; project-local runtime evidence incomplete. Antigravity no longer required for ChatGPT connector delivery.",
+      "mitigation": "ADR-022 adopted: native governance required; external runtime optional for connector route unless applicable; preserve hooks/configuration, no local runtime/custody claim."
+    },
+    {
+      "id": "AQ-CUSTODY",
+      "severity": "medium",
+      "summary": "Owner showed local unpublished Claude alternative; user directed retirement. Connector cannot remove or verify local files/branch.",
+      "mitigation": "Exclude from active development; owner may move to local archive outside repo and retire branch safely. No merge, publication or destructive reset."
+    },
+    {
+      "id": "AQ-P0-TARGET-RESIDUALS",
+      "severity": "medium",
+      "summary": "Bounded elevated synthetic P0 passes; ordinary-user compatibility, general long-path support, actual specialist workloads, full cold/warm statistics, version-to-version installer upgrade and final rights remain unverified.",
+      "mitigation": "Preserve applicable TG01/05/07/08, AC/F and existing P9/P10 obligations; no production readiness/redistribution claim. Administrator-only owner workflow retained. Preserve P0 artifacts and v2 source; ADR-031 separate P1 synthetic target purpose fulfilled; no replay."
+    },
+    {
+      "id": "AQ-P1-M01-PORTABLE",
+      "severity": "medium",
+      "summary": "P1 5/5 bounded portable milestones verified; 3/3 original formal delivery checks accepted EV-0129/0150. Portable synthetic loopback and scoped source/revision/academic lifecycle, backup and migration custody limits retained. Windows fixed M1 elevated synthetic target, 36/36 native tests, actual restart/restore/review and guarded readback passed; no general native academic migration, native reminder delivery, broader accessibility, production use or ordinary-user proof. P0 native v2 unchanged.",
+      "mitigation": "Retain all broader applicable TG/AC/F and later P2/P4/P5/P9/P10 obligations; no automatic full-gate or production credit. Preserve EV-0131, EV-0146 and EV-0150 evidence; do not replay unchanged tests. ADR-031 purpose fulfilled; P2/P3 subsequently accepted EV-0223/0266; P4 portable under ADR-024."
+    },
+    {
+      "id": "AQ-P2-M01-CANDIDATE",
+      "severity": "high",
+      "summary": "EV-0177 M01 and EV-0186 M02/FX-07 verified bounded portable. Manual editor excludes evidence-linked/unsupported precision; session-bound confirmation and evidence-linked review remain limitations. Assessment-linked reminder integration subsequently verified at bounded v15/v16 scope EV-0279/0294/0296, not native delivery.",
+      "mitigation": "Preserve evidence-linked and broader reminder/integration requirements; actual native delivery and ordinary-user/accessibility proof remain open."
+    },
+    {
+      "id": "AQ-ADVF-LOCAL",
+      "severity": "high",
+      "summary": "EV-0167 actual owner-observed gated dispatch complete: 37/37 targeted local self-tests, 269/269 new checks, 92 retained, 361/361 at pinned candidate. Immediate operational purpose fulfilled; generalized new-revision runner/impact selection, hard cross-platform termination, escaped-session containment and host/self-test streaming caps not established.",
+      "mitigation": "Retain historical private evidence; no replay. Use lean bounded affected-scope checks on new revisions, fresh binding and review on changed source. No further diagnostic expansion as a prerequisite; no CI or raw transfer."
+    },
+    {
+      "id": "AQ-P2-M02-CANDIDATE",
+      "severity": "medium",
+      "summary": "EV-0186 M02 and FX-07/P2-C01 verified bounded portable, 369/369 exact pins. Owner-observed terminal result, raw local receipts not independently inspected; date/time input uses browser fill after keyboard focus.",
+      "mitigation": "Preserve evidence and opt-in profiles; broader keyboard input/accessibility, ordinary-user, production and later integration obligations remain. No replay."
+    },
+    {
+      "id": "AQ-P2-M03-CANDIDATE",
+      "severity": "medium",
+      "summary": "EV-0199 M03 verified bounded portable, 409/409 owner-observed. FX-08/P2-C02 subsequently accepted EV-0206; raw local receipts not independently inspected. Association moves, objective P7, broader accessibility/native/ordinary-user and later integration obligations retained.",
+      "mitigation": "Preserve pinned evidence; broader association, P7, accessibility, ordinary-user and integration obligations remain. No replay."
+    },
+    {
+      "id": "AQ-P2-TARGET-RESIDUALS",
+      "severity": "medium",
+      "summary": "EV-0223 bounded P2 acceptance: actual elevated synthetic Windows restart and owner manual keyboard confirmation; extra per-launch refresh marker absent in repeated runner stops; exact third log and post-third readback unverified, no COMPLETE receipt. Native fixed fixture/read-only date-only and unknown scope only; no general target, ordinary-user, accessibility or production proof.",
+      "mitigation": "Preserve all evidence and non-blocking refresh observation issue; no P2 replay. Address broader applicable TG/AC/F and integration requirements in later authorized work. ADR-032 consumed, no extension."
+    },
+    {
+      "id": "AQ-P3-TARGET-RESIDUALS",
+      "severity": "medium",
+      "summary": "EV-0266 bounded P3 accepted, 630/630 portable and six actual Windows pairs; measured private memory sampled lower bound, ambient concurrent session only, no full TG04, same-day cutoff unresolved conservatively, no general target/accessibility/ordinary-user proof.",
+      "mitigation": "Retain original TG04/AC/F and later integration obligations; no replay or authority extension. ADR-034 fulfilled."
+    },
+    {
+      "id": "AQ-P4-M01-CANDIDATE",
+      "severity": "medium",
+      "summary": "EV-0304/0305 ADR-036 consumed, incomplete evidence. EV-0307 ADR-037 consumed, actual launch and stage 33 stop with saved exit, cleanup confirmed by runner; owner notification attribution unresolved. EV-0308 disabled Admin Approval Mode documented strong explanation for stage 33, individual helper token booleans not captured.",
+      "mitigation": "Native route parked, preserve token guard and portable fallback. ADR-038 separately admits isolated custom popup/tray feasibility, no UAC or startup changes or scope reduction. Actual native FX-14/15 still held."
+    }
+  ],
+  "blockers": [
+    {
+      "id": "AQ-TG",
+      "summary": "TG01-TG08 remain open; ADR-024 portable A6, bounded native P0 and P1/P2 synthetic Windows follow-ups, P3 Windows microbenchmark under ADR-034 fulfilled; applicable evidence retained. Full production-native acceptance/irreversible commitments blocked.",
+      "severity": "high",
+      "blockingTarget": "Applicable native, dependency, integration and acceptance commitments"
+    },
+    {
+      "id": "AQ-A7-HOLD",
+      "summary": "A7 integrated acceptance and release require separate authority; native commitments remain held",
+      "severity": "high",
+      "blockingTarget": "A7 and restricted platform work"
+    },
+    {
+      "id": "AQ-P4-TARGET-AUTHORITY",
+      "severity": "high",
+      "summary": "EV-0382 ANE-07 verified actual reusable desktop delivery; ADR-054 consumed. ANE-08 consenting tray and ANE-09 ordinary-user evidence, production binding and original FX-14/15/M03-M05 obligations open. Actual new target effects require applicable authority.",
+      "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
+    }
+  ],
+  "interruptedOperation": null,
+  "branchOwnership": {
+    "activeBranch": "main",
+    "ownerAgent": "unassigned",
+    "leaseAcquiredAt": "",
+    "ownedPaths": [],
+    "concurrentModificationGuard": true
+  },
+  "checkpoints": {
+    "local": {
+      "initialized": false,
+      "branch": "main",
+      "headSha": null,
+      "treeHash": null,
+      "dirty": false,
+      "unpushedCommits": 0,
+      "remoteSyncState": "unknown",
+      "checkpointTag": null
+    },
+    "published": {
+      "remoteName": "origin",
+      "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
+      "visibility": "public",
+      "remoteHeadSha": "ff5b53626a0e09cfec9e650b7b291cd5a733e0e0",
+      "publishedTag": null,
+      "remotePublished": true,
+      "synchronized": false,
+      "remoteSyncSource": "live_remote_verified",
+      "remoteSyncState": "unknown"
+    },
+    "globallyInstalled": false
+  },
+  "nextAuthorizedAction": "EV-0382 ADR-054 fulfilled and consumed: TARGET_COMPLETE, 2/2 actual owner-observed popups, distinct occurrences, mutation fence, restart no replay, child/bridge exit 0, no force; 44/44 reused, no recompile, 18/18 readiness, 125 samples within limits. ANE-07 earned 7/9 (77.8%), +11.1 pp. Next ANE-08: implement explicit consenting background/tray session lifecycle under existing bounded source/no-effect authority, reuse ANE host and presentation primitives, test hide/reopen, consent/quiet/mute, exit, restart and no replay; actual tray target requires applicable separate authority. ANE-09 ordinary-user follows. No replay of ADR-054. P4 2/5,1/3; overall 13/33,4/11; FX-14/15 and fully terminated-process open. No SDK/install/settings/startup, dependencies, production, CI, P5, A7 or release. R0.",
+  "historicalContextRefs": [
+    {
+      "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
+      "role": "Exact historical state; not live authority."
+    },
+    {
+      "path": "docs/continuation/MIGRATION_2026-12-09.md",
+      "role": "Migration mapping and authority preservation"
+    },
+    {
+      "path": "docs/evidence/2026-12-10-EV-0110-p0-bounded-closure.md",
+      "role": "EV-0110 P0 bounded acceptance and P1 portable routing, no scope or denominator change"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0150-p1-bounded-closure.md",
+      "role": "EV-0150 P1 bounded closure, C03 accepted, P2 portable next"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-EV-0167-p2-regression-complete.md",
+      "role": "EV-0167 361/361 pinned regression reconciled; immediate diagnostic hold fulfilled; resume P2-M01"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0223-p2-bounded-closure.md",
+      "role": "EV-0223 original FX-09 and bounded P2 closure; P3 portable next"
+    },
+    {
+      "path": "docs/evidence/history/2026-12-12-EV-0223-continuation.json",
+      "role": "Exact historical state; not live authority."
+    },
+    {
+      "path": "docs/evidence/README.md",
+      "role": "Complete evidence chronology; retrieve applicable dated records on demand"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0266-p3-bounded-closure.md",
+      "role": "EV-0266 P3 bounded closure, actual Windows six paired benchmark pass, ADR-034 fulfilled, P4 portable next"
+    },
+    {
+      "path": "docs/evidence/history/2026-12-12-EV-0267-continuation.json",
+      "role": "Exact historical state; not live authority."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0268-documentation-health-maintenance.md",
+      "role": "EV-0268 documentation health audit and synchronization; no product/authority change."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0279-p4-actual-full-store-verification.md",
+      "role": "EV-0279 exact uploaded public tree; 27/27 actual full-store after legacy guard correction, 113 reminder fixture and 93 legacy checks; non-session slice verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0282-p4-full-store-worker-pass.md",
+      "role": "Historical receipt; consult exact record for scope, evidence and superseded actions."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0288-p4-v16-session-admission.md",
+      "role": "Historical receipt; consult exact record for scope, evidence and superseded actions."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0289-p4-sealed-v16-custody.md",
+      "role": "Historical receipt; consult exact record for scope, evidence and superseded actions."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0290-p4-bounded-v16-epoch-controller.md",
+      "role": "Historical receipt; consult exact record for scope, evidence and superseded actions."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0291-p4-older-snapshot-epoch-fence.md",
+      "role": "Historical receipt; consult exact record for scope, evidence and superseded actions."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0294-p4-actual-fallback-and-http.md",
+      "role": "Historical receipt; consult exact record for scope, evidence and superseded actions."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0296-integrated-v16-reminder-workspace.md",
+      "role": "Historical receipt; consult exact record for scope, evidence and superseded actions."
+    },
+    {
+      "path": "docs/evidence/history/2026-12-12-EV-0296-continuation.json",
+      "role": "Exact EV-0296 prior state, all original artifact purposes and historical references retained."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0297-documentation-health-audit.md",
+      "role": "EV-0297 structural audit and live-document reconciliation; no new product evidence or authority."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0298-p4-planning-reconciliation-and-fx13-closure.md",
+      "role": "EV-0298 actual same-host planner/restart and bounded portable FX-13 closure, 99/99 targeted."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0300-p4-integrated-browser-pass.md",
+      "role": "EV-0300 owner-observed b299 20/20 COMPLETE; no replay; native authority outstanding."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0301-p4-native-feasibility.md",
+      "role": "EV-0301 ADR-035 bounded feasibility and synthetic model 22/22; actual target effects held."
+    },
+    {
+      "path": "docs/evidence/2026-12-12-EV-0302-p4-native-inventory-and-route-review.md",
+      "role": "EV-0302 owner-observed read-only inventory complete; alternative target probe proposed, no effects or new authority."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0304-p4-target-probe-stop.md",
+      "role": "EV-0304 owner-observed target probe STOP, preparation/cancellation/cleanup evidence, read-only diagnosis and consumed authority."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0307-p4-stage33-token-stop.md",
+      "role": "EV-0307 ADR-037 consumed, actual helper launch and stage 33 stop; receipt saved, notification attribution unresolved, read-only context classification next."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0308-p4-uac-context-reconciled.md",
+      "role": "EV-0308 read-only context completed; disabled Admin Approval Mode explains stage 33, current route parked pending explicit decision."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0311-p4-guided-popup-target-reconciled.md",
+      "role": "EV-0311 actual guided prototype partial STOP; custom popup, cancellation, tray exit and resource evidence preserved; reopen/layout residuals."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0314-p4-custom-v16-verification-complete.md",
+      "role": "EV-0314 actual synthetic v16 integration verification complete 25/25, exact batch consumed, raw evidence owner-local."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0320-p4-combined-desktop-verification-complete.md",
+      "role": "EV-0320 exact corrected combined target COMPLETE 67/67, owner popup confirmation, resource evidence, consumed; no native credit."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0322-p4-custom-application-host-verification-complete.md",
+      "role": "EV-0322 exact synthetic application-host verification COMPLETE 26/26; batch consumed; actual Windows host adapter remains held."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0324-p4-windows-host-delivery-unknown.md",
+      "role": "EV-0324 exact 72/72 no-effect gate, actual target STOP with unknown delivery; consumed, read-only diagnostic pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0325-p4-resource-reserve-diagnosis.md",
+      "role": "EV-0325 read-only resource reserve diagnosis and proposed pre-issuance admission; historical UNKNOWN preserved."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0327-p4-resource-aware-host-verification-complete.md",
+      "role": "EV-0327 recovered exact 84/84 and actual application-host programmatic completion; ADR-044 consumed; human observation unreported."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0329-p4-reusable-custom-session-verification-complete.md",
+      "role": "EV-0329 exact 102/102 reusable service no-effect verification, consumed; fixed P4 closure residuals and proposed sequence disposition."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0331-p4-native-setting-stop.md",
+      "role": "EV-0331 actual restored-UAC probe STOP and consumed authority, limited helper proved, no delivery."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0333-p4-registration-route-review.md",
+      "role": "EV-0333 actual settings diagnostic STOP, inner HRESULT and registration route review; consumed authority."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0334-p4-sdk-readiness.md",
+      "role": "EV-0334 owner read-only readiness and exact upstream source review; acquisition and target effects not authorised."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0335-p4-sdk-development-prepared.md",
+      "role": "EV-0335 ADR-048 SDK acquisition gate, source only, owner receipt pending."
+    },
+    {
+      "path": "docs/evidence/history/2026-12-13-EV-0336-pre-maintenance-continuation.json",
+      "role": "Exact pre-maintenance state and full historical inventory; retrieve on demand; no executable authority."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0336-documentation-health.md",
+      "role": "EV-0336 documentation health, pending acquisition receipt and preserved source/acceptance."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0340-p4-sdk-audit-ready.md",
+      "role": "EV-0340 EV-0339 owner-reported 16/16 audit passed, licence/build-input review pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0344-p4-sdk-compile-ready.md",
+      "role": "EV-0344 compile receipt reconciled, registration-only proposal awaits explicit authority."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0345-p4-sdk-registration-authorized.md",
+      "role": "EV-0345 adopted ADR-049 bounded registration-only authority and exact vendor source review."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0347-p4-runtime-inventory-reconciled.md",
+      "role": "EV-0347 actual owner-reported SDK inventory, preflight failures and cleanup blocker; no native effects or acceptance."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0348-p4-cache-disposition-component-inventory.md",
+      "role": "EV-0348 owner cache disposition and supplemental component inventory preparation; no native effects or acceptance."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0349-p4-bootstrap-route-review.md",
+      "role": "EV-0349 supplemental receipt and exact modern bootstrap route review; no effects or acceptance."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0350-p4-bootstrap-inventory-command-stop.md",
+      "role": "EV-0350 actual EV-0349 STOP and distinct no-Python correction; no effects or acceptance."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0351-p4-route-inventory-parked.md",
+      "role": "EV-0351 actual EV-0350 preflight STOP; parked inventory route and source-first recovery disposition."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0354-p4-managed-compile-recovery.md",
+      "role": "EV-0354 actual compile receipt and artifact validator STOP, no-rebuild self-test recovery prepared."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0358-p4-framework-version-correction.md",
+      "role": "EV-0358 exact missing pack and SDK source-backed correction."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0360-p4-native-controller-prepared.md",
+      "role": "EV-0360 outer controller source and guarded candidate changed-source build prepared."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0361-p4-native-build-verified-origin-recovery.md",
+      "role": "EV-0361 verified integrated candidate 65/65 and two unresolved runtime-pack origins."
+    },
+    {
+      "path": "docs/evidence/history/2026-12-13-EV-0362-pre-maintenance-continuation.json",
+      "role": "Exact pre-EV-0362 state; historical artifact and receipt pointers retained, not live authority."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0362-documentation-health-macro-routing.md",
+      "role": "EV-0361 actual 40/40 origin recovery reconciled and owner-directed three macro cadence, no native effects."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0363-p4-registration-admitted.md",
+      "role": "EV-0363 registration-only source review and one-shot handoff PREPARED, not ISSUED; owner-local target evidence pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0364-ane-architecture-adoption.md",
+      "role": "EV-0364 ADR-050 architecture adoption; interrupted EV-0363 readiness observation and terminal settlement pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0365-ane-session-policy-integration.md",
+      "role": "EV-0365 native STOP settled, ANE synthetic policy/host implemented, isolated checks."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0366-ane-integration-verification-handoff.md",
+      "role": "EV-0366 exact Node 20/20 and actual integration handoff prepared, no acceptance."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0367-ane-integration-verification-complete.md",
+      "role": "EV-0367 owner-reported COMPLETE 27/27 at EV-0366 revision; integration verified synthetic, batch consumed."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0368-ane-reusable-presentation-lifecycle.md",
+      "role": "EV-0368 reusable presentation lifecycle implementation and isolated checks; fixed 6/9 supplemental measure."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0369-ane-desktop-presenter-candidate.md",
+      "role": "EV-0369 reusable desktop presenter candidate and wire adapter, 13/13 isolated checks; actual batch pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0370-ane-presentation-verification-complete.md",
+      "role": "EV-0370 owner-reported COMPLETE 33/33, initial fetch recovered, no actual desktop or formal credit."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0371-ane-owned-process-transport.md",
+      "role": "EV-0371 actual no-effect owned-child process verification 10/10; target proposal awaiting authority."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0372-ane-desktop-target-admitted.md",
+      "role": "EV-0372 owner-approved ADR-051, bounded target implementation and handoff prepared."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0373-ane-target-compile-stop.md",
+      "role": "EV-0373 44/44 owner-reported PASS, compile STOP, read-only diagnosis."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0374-ane-compile-diagnosis-recovery.md",
+      "role": "EV-0374 confirmed compile cause and prepared bounded recovery, awaiting authority."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0375-ane-recovery-admitted.md",
+      "role": "EV-0375 ADR-052 owner adoption of exact EV-0374 bounded recovery; no new runtime evidence."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0376-ane-recovery-evidence-stop.md",
+      "role": "EV-0376 recovery STOP before compilation/display; malformed expected digest and read-only recovery."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0377-ane-recovery-gate-corrected.md",
+      "role": "EV-0377 original hashes recovered, manifest corrected, strict gate fixture 12/12; fresh authority pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0378-ane-corrected-evidence-recovery-admitted.md",
+      "role": "EV-0378 ADR-053 owner adoption of exact EV-0377 recovery; pins and manifest confirmed."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0379-ane-startup-stop.md",
+      "role": "EV-0379 44/44 reused, compilation passed, startup STOP, read-only diagnosis."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0380-ane-startup-diagnosis-and-recovery.md",
+      "role": "EV-0380 owner diagnostic, monotonic readiness 18/18, binary reuse prepared; fresh authority pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0381-ane-startup-recovery-admitted.md",
+      "role": "EV-0381 ADR-054 owner adoption of exact EV-0380 startup recovery; source pins and prior receipt verified."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0382-ane-reusable-desktop-verified.md",
+      "role": "EV-0382 bounded actual two-popup verification, ANE-07 earned, next ANE-08."
+    }
+  ],
+  "existingGovernance": {
+    "overlayMode": true,
+    "preservedFiles": [
+      "AGENTS.md",
+      "START_HERE.md",
+      "GEMINI.md",
+      "docs/continuation/PROTOCOL.md",
+      "docs/MASTER_SPECIFICATION.md",
+      "docs/ACCEPTANCE_CRITERIA.md",
+      "docs/DEVELOPMENT_ROADMAP.md",
+      "docs/PROJECT_STATUS_CURRENT.md",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md"
+    ],
+    "ciPipelines": [],
+    "branchProtectionsDetected": false,
+    "migratedFromSchemaVersion": "academiq-pilotodin-continuation:2"
+  },
+  "environmentSnapshot": {
+    "capturedAt": "2026-12-11",
+    "os": "Owner-reported EV-0133 Windows 10.0.26300 x64; WSL Ubuntu-24.04 portable companion per EV-0124/0131; current local state not independently inspected",
+    "shell": "Administrator PowerShell mandatory for owner-local host actions; non-root WSL tests; one-time APT root grant consumed. Connector route for current audit.",
+    "tools": {
+      "Engineering-OS": "0.6.3 reported installed; AcademIQ activation pending",
+      "Windows target": "EV-0133 owner-reported Rust/Cargo 1.99.1, x64 MSVC 14.51.36231, SDK 10.0.26100.0, WebView2 machine registration 158.0.4370.61, Python 3.12.3; 252 cached archives verified per owner; bounded native build/tests and actual launch/restart passed EV-0146/0150. Current local environment unverified. EV-0217 owner-observed P2 offline build and 13/13, Python SQLite 3.45.1; EV-0223 bounded restart accepted. Current local state unknown. EV-0266 owner-observed win32 x64 Node v24.22.0 exact upstream executable checksum, Python 3.12.3, six synthetic pairs. Not current runtime inventory or new execution grant.",
+      "Portable companion": "EV-0124/0131 Node 22.16.0, SQLite 3.49.1, Python 3.12.3, Playwright 1.57.0, Chromium 143.0.7499.4; setup grants consumed"
+    },
+    "ecosystemCounts": {}
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "canonicalSha256": "195e3aac5b4801aa06a213f7df73a939b80841306f5cc27f3f79f909aaa77f0d"
+  }
+}

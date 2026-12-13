@@ -1,6 +1,6 @@
 # AcademIQ | Documentation index
 
-Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live state](../CONTINUATION_STATE.json) at verified HEAD. This index is navigation, not independent authority. Current scope and next action: consult live state and scorecard; P0–P3 bounded closure retained; P4 active; ADR-050 ANE primary, native route parked; EV-0363 terminal receipt pending. Dated research and evidence are historical.
+Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live state](../CONTINUATION_STATE.json) at verified HEAD. This index is navigation, not independent authority. Current scope and next action: consult live state and scorecard; P0–P3 bounded closure retained; P4 active; ADR-050 ANE primary, native route parked; EV-0382 reusable desktop verified, ANE 7/9; next consenting background/tray lifecycle. No executable target handoff currently admitted. Dated research and evidence are historical.
 
 ## Current authority, product and delivery
 
@@ -17,7 +17,7 @@ Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live
 - **Closed P1:** [Windows target plan](implementation/P1_TARGET_VERIFICATION_PLAN.md), [native academic adapter](../src/native/p1_target/README.md), [completed WSL verification handoff](implementation/P1_WSL_VERIFICATION_HANDOFF.md).
 - **Closed P2:** [closure](evidence/2026-12-12-EV-0223-p2-bounded-closure.md), [portable M05 handoff](implementation/P2_M05_VERIFICATION_HANDOFF.md), [consumed Windows target handoff](implementation/P2_NATIVE_VERIFICATION_HANDOFF.md), [native FX-09 source](../src/native/p2_target/README.md).
 - **Closed P3:** [closure](evidence/2026-12-12-EV-0266-p3-bounded-closure.md), [consumed integrated handoff](implementation/P3_M05_VERIFICATION_HANDOFF.md), [consumed Windows benchmark](implementation/P3_TG04_TARGET_BENCHMARK_PLAN.md).
-- **Active P4:** [implementation and residuals](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md), [ANE architecture](implementation/P4_ANE_ARCHITECTURE_CURRENT.md), [parked SDK handoff](implementation/P4_SDK_DEVELOPMENT_HANDOFF.md), [registration proposal](implementation/P4_NOTIFICATION_REGISTRATION_PROPOSAL.md), [integrated workspace evidence](evidence/2026-12-12-EV-0296-integrated-v16-reminder-workspace.md), [portable entry points](../src/portable/README.md).
+- **Active P4:** [implementation and residuals](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md), [ANE architecture](implementation/P4_ANE_ARCHITECTURE_CURRENT.md), [ANE accountability](implementation/P4_ANE_ACCOUNTABILITY_CURRENT.md), [verified desktop evidence](evidence/2026-12-13-EV-0382-ane-reusable-desktop-verified.md), [consumed desktop handoff](implementation/P4_ANE_STARTUP_RECOVERY_HANDOFF.md), [parked SDK handoff](implementation/P4_SDK_DEVELOPMENT_HANDOFF.md), [portable entry points](../src/portable/README.md).
 - [Historical P0 native adapter design](implementation/P0_NATIVE_ADAPTER_PROPOSAL.md), [historical feasibility probe](implementation/P0_NATIVE_PROBE_PLAN.md)
 
 ## Adopted A5 blueprint and implementation contracts
@@ -43,6 +43,8 @@ Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live
 - [Evidence register](evidence/README.md) links dated receipts, public-safe results and research probes; owner-local raw evidence separate. [Changelog](../CHANGELOG.md) preserves history.
 
 ## Continuation and custody
+
+- [EV-0383 exact pre-maintenance state](evidence/history/2026-12-13-EV-0383-pre-maintenance-continuation.json): historical inventory and all prior approval clauses; no executable authority.
 
 - [Protocol and canonical prompt](continuation/PROTOCOL.md#master-continuation-prompt), [collaboration](continuation/COLLABORATION.md), [toolkit](continuation/README.md)
 - [EV-0267 pre-maintenance snapshot](evidence/history/2026-12-12-EV-0267-continuation.json): exact archived inventory, historical only.

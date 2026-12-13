@@ -14,13 +14,9 @@ Fixed nine equal-weight objectives; verified = 1, not verified = 0; progress = e
 | ANE-08 | Background and tray operation | 0 | Actual consenting tray lifecycle pending |
 | ANE-09 | Ordinary-user compatibility | 0 | Actual standard-user verification pending |
 
-Current 7/9 = 77.8%; previous 66.7%; delta +11.1 percentage points. Targets 7/9 = 77.8%, 8/9 = 88.9%, 9/9 = 100%. No inferred completion timeframe. Formal P4 2/5 (40%), formal P4 checks 1/3, overall 13/33 (39.4%), closed packages 4/11. Fully terminated-process original FX-14/15 obligations remain separate and open.
+Current 7/9 = 77.8%; previous 66.7%; delta +11.1 percentage points. Next targets 8/9 = 88.9%, 9/9 = 100%. No inferred completion timeframe. Formal P4 2/5 (40%), formal P4 checks 1/3, overall 13/33 (39.4%), closed packages 4/11. Fully terminated-process original FX-14/15 obligations remain separate and open.
 
 Each continuation must deliver a meaningful product increment, integrated verification, or resolution of a genuine blocker. Combine implementation, affected verification and checkpoint; avoid repeated preparation or unnecessary owner actions. Mandatory evidence, safeguards and existing authority remain.
 
-EV-0379: compiler and evidence admission passed; startup readiness STOP, actual desktop delivery unverified; no accountability increment.
 
-EV-0380: compiled binary verified, resource/cleanup diagnosis passed, clock-offset defect addressed by monotonic readiness; 18/18 connector fixture checks. Actual delivery remains unverified, no accountability increment.
-EV-0381: ADR-054 approved binary reuse and corrected readiness target. Actual delivery remains unverified; accountability unchanged.
-
-EV-0382: ANE-07 earned, actual two-popup delivery verified with owner observation, 44 retained checks and 18/18 changed readiness checks, no recompilation. Next ANE-08 then ANE-09; formal P4 unchanged.
+Latest decisive evidence: [EV-0382](../evidence/2026-12-13-EV-0382-ane-reusable-desktop-verified.md). Historical chronology is in the [evidence register](../evidence/README.md), not a second live task queue. [Exact prior scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/5dfa57298f9262daae5ebdb112ee751a82ef3178/docs/implementation/P4_ANE_ACCOUNTABILITY_CURRENT.md) preserves earlier snapshots. EV-0383 documentation-only; no earned credit or scope change.

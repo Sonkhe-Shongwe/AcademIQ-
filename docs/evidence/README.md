@@ -349,80 +349,45 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0343 | [SDK compile admitted](2026-12-13-EV-0343-p4-sdk-compile-admitted.md) | External licence and property scope reviewed, isolated Compile candidate pending target; no formal credit |
 | EV-0344 | [SDK compile ready](2026-12-13-EV-0344-p4-sdk-compile-ready.md) | Isolated Compile exit 0, artifact fingerprint; registration-only proposal held for authority, no formal credit |
 | EV-0345 | [SDK registration approved](2026-12-13-EV-0345-p4-sdk-registration-authorized.md) | ADR-049 adopted; exact source review, read-only ownership contract prepared, no native effects or formal credit |
-
 | EV-0346 | [Runtime inventory prepared](2026-12-13-EV-0346-p4-runtime-inventory-prepared.md) | Read-only source prepared, four archive pins and ownership separators checked; target execution pending, no native effects or credit |
-
 | EV-0347 | [Runtime inventory reconciled](2026-12-13-EV-0347-p4-runtime-inventory-reconciled.md) | Owner-reported 4/4, exact release and x64 framework; cache cleanup blocker, no native effects or credit |
-
 | EV-0348 | [Cache disposition and component inventory](2026-12-13-EV-0348-p4-cache-disposition-component-inventory.md) | Narrow owner approval, supplemental read-only source prepared; no native effects or credit |
-
 | EV-0349 | [Bootstrap route review](2026-12-13-EV-0349-p4-bootstrap-route-review.md) | EV-0348 6/6 and empty inventory, exact modern route selector; bounded target inspection prepared, no effects or credit |
-
 | EV-0350 | [Route inventory command STOP](2026-12-13-EV-0350-p4-bootstrap-inventory-command-stop.md) | EV-0349 probable Python resolution failure; fresh no-Python source prepared, no native effects or credit |
-
 | EV-0351 | [Workspace STOP and parked inventory](2026-12-13-EV-0351-p4-route-inventory-parked.md) | EV-0350 actual preflight STOP; no replay, source-first candidate next; no effects or credit |
-
 | EV-0352 | [Registration lifecycle source](2026-12-13-EV-0352-p4-registration-lifecycle-source.md) | Actual SDK adapter and lifecycle source, 13 tests authored; no executable or acceptance |
-
 | EV-0353 | [Registration compile prepared](2026-12-13-EV-0353-p4-registration-compile-prepared.md) | Native readback primitives, strict absence, self-test-only entry point, offline compile runner; no acceptance |
-
 | EV-0354 | [Managed compile recovery](2026-12-13-EV-0354-p4-managed-compile-recovery.md) | Compile exit 0, artifact predicate STOP preserved; no-rebuild readback and conditional pure tests prepared |
-
 | EV-0355 | [Managed self-tests complete and bootstrap source](2026-12-13-EV-0355-p4-selftest-complete-bootstrap-source.md) | 32/32 actual pure tests; explicit bootstrap and permission decision source, no native acceptance |
-
 | EV-0356 | [Integrated registration candidate](2026-12-13-EV-0356-p4-integrated-candidate-build.md) | Actual experiment and permission exchange source, 51-test build/staging batch prepared; no native acceptance |
-
 | EV-0357 | [Runtime pack build STOP](2026-12-13-EV-0357-p4-runtime-pack-build-stop.md) | Full Build exit 1 NETSDK1112; missing pack identifier required, no replay or credit |
-
 | EV-0358 | [Framework-version correction](2026-12-13-EV-0358-p4-framework-version-correction.md) | Exact missing pack, exact SDK source-backed correction, no acceptance |
-
 | EV-0359 | [Candidate build verified and native admission](2026-12-13-EV-0359-p4-candidate-build-verified-native-admission.md) | Full Build and 51/51 tests, stable Singleton naming correction, guarded entry source; no native acceptance |
-
 | EV-0360 | [Native controller prepared](2026-12-13-EV-0360-p4-native-controller-prepared.md) | Outer controller source, guarded candidate build and 65-test target; no native acceptance |
-
 | EV-0361 | [Native build verified and origin recovery](2026-12-13-EV-0361-p4-native-build-verified-origin-recovery.md) | 65/65 tests, 38/40 origins, targeted no-build manifest recovery; no native acceptance |
-
 | EV-0362 | [Documentation health and macro routing](2026-12-13-EV-0362-documentation-health-macro-routing.md) | EV-0361 40/40 origins reconciled; single handoff and three-macro cadence; no native effects or credit |
-
 | EV-0363 | [Macro 1 registration-only handoff](2026-12-13-EV-0363-p4-registration-admitted.md) | PREPARED; no target effects or acceptance; exact owner-local run pending |
-
 | EV-0364 | [ANE architecture adoption](2026-12-13-EV-0364-ane-architecture-adoption.md) | ADR-050 primary custom engine; EV-0363 readiness observed, terminal receipt pending; no product credit |
-
 | EV-0365 | [ANE session policy integration](2026-12-13-EV-0365-ane-session-policy-integration.md) | Native preflight STOP settled; 20/20 isolated V8 checks; actual v16/HTTP/UI pending, no product credit |
-
 | EV-0366 | [ANE integration verification prepared](2026-12-13-EV-0366-ane-integration-verification-handoff.md) | Exact Node 20/20, same policy checks; 27 actual integration/regression checks prepared, pending |
-
 | EV-0367 | [ANE integration verification complete](2026-12-13-EV-0367-ane-integration-verification-complete.md) | Owner-reported COMPLETE 27/27, 6/6 suites, exit 0; no native or formal acceptance credit |
-
 | EV-0368 | [ANE reusable presentation lifecycle](2026-12-13-EV-0368-ane-reusable-presentation-lifecycle.md) | Source integrated into explicit synthetic host, 13/13 isolated checks; target pending; accountability 6/9 |
-
 | EV-0369 | [ANE desktop presenter candidate](2026-12-13-EV-0369-ane-desktop-presenter-candidate.md) | Reusable WinForms source and wire adapter, 13/13 isolated checks; 33-check batch pending; accountability 6/9 |
-
 | EV-0370 | [ANE presentation verification complete](2026-12-13-EV-0370-ane-presentation-verification-complete.md) | Owner-reported COMPLETE 33/33; fetch recovered; no actual desktop or formal acceptance credit |
-
 | EV-0371 | [ANE owned-process transport](2026-12-13-EV-0371-ane-owned-process-transport.md) | 10/10 actual harmless Node child-process checks; target proposal awaits approval; no desktop credit |
-
 | EV-0372 | [ANE desktop target admitted](2026-12-13-EV-0372-ane-desktop-target-admitted.md) | ADR-051 approved; 44-check gate and two-popup target prepared, not executed |
-
 | EV-0373 | [ANE target compile STOP](2026-12-13-EV-0373-ane-target-compile-stop.md) | 44/44 PASS; PREPARE COMPILE_FAILED; no replay, read-only diagnosis |
-
 | EV-0374 | [ANE compile diagnosis and recovery](2026-12-13-EV-0374-ane-compile-diagnosis-recovery.md) | Confirmed CS0246; corrected reference; 44-check reuse gate prepared; authority pending |
-
 | EV-0375 | [ANE recovery admitted](2026-12-13-EV-0375-ane-recovery-admitted.md) | ADR-052 exact EV-0374 recovery approved, prepared, not issued |
-
 | EV-0376 | [ANE recovery evidence STOP](2026-12-13-EV-0376-ane-recovery-evidence-stop.md) | PRIOR_RESULT_MISMATCH; malformed expected digest; no compile/display; read-only diagnosis |
-
 | EV-0377 | [ANE recovery gate corrected](2026-12-13-EV-0377-ane-recovery-gate-corrected.md) | 12/12 original hashes matched, 12/12 gate fixture tests, fresh authority pending |
-
 | EV-0378 | [ANE corrected evidence recovery admitted](2026-12-13-EV-0378-ane-corrected-evidence-recovery-admitted.md) | ADR-053 exact EV-0377 recovery approved, prepared, not issued |
-
 | EV-0379 | [ANE startup STOP](2026-12-13-EV-0379-ane-startup-stop.md) | 44/44 reused, compile passed, CHILD_START STOP; no replay |
-
 | EV-0380 | [ANE startup diagnosis and recovery](2026-12-13-EV-0380-ane-startup-diagnosis-and-recovery.md) | Binary integrity/cleanup verified; likely cross-clock defect corrected, 18/18 fixture checks, fresh authority pending |
-
 | EV-0381 | [ANE startup recovery admitted](2026-12-13-EV-0381-ane-startup-recovery-admitted.md) | ADR-054 exact EV-0380 recovery approved, prepared, not issued |
-
 | EV-0382 | [ANE reusable desktop verified](2026-12-13-EV-0382-ane-reusable-desktop-verified.md) | TARGET_COMPLETE, 2/2 owner-observed, 18/18 readiness, 44 reused; ANE 7/9 |
+
+| EV-0383 | [Documentation health](2026-12-13-EV-0383-documentation-health.md) | Exact state archive; current routing synchronized; no product/authority change |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

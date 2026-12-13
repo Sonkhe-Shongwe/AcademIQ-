@@ -1,10 +1,10 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0382 reusable desktop notifications verified, 2/2 actual owner-observed; 44/44 reused, 18/18 readiness, exact binary reuse, resource/cleanup proof. ANE 7/9 (77.8%), next consenting tray lifecycle. Formal acceptance unchanged.
+Updated 2026-12-13: EV-0383 documentation maintenance only; EV-0382 actual two-popup desktop verification retained. ANE 7/9 (77.8%); next consenting tray lifecycle. Formal P4 2/5, 1/3; original acceptance unchanged.
 
 ## Product development dashboard (primary)
 
-P0/P1/P2/P3 accepted at bounded scope. P4-M01/M02 verified bounded portable; M04/M05 fallback and integrated management active under ADR-024; see [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
+P0/P1/P2/P3 accepted at bounded scope. P4-M01/M02 verified bounded portable; M03–M05 remain partial; ANE-07 actual desktop verified, consenting tray next under ADR-024/050; see [fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
 
 | Package | Deliverable | Implemented milestones | Verified milestones | Formal checks | Closure |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -21,6 +21,8 @@ P0/P1/P2/P3 accepted at bounded scope. P4-M01/M02 verified bounded portable; M04
 | P10 | Packaging and release readiness | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 
 Packages formally closed: 4/11 (36.4%). Original delivery checks earned: 13/33 (39.4%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
+
+Supplemental notification engine: [ANE scorecard](implementation/P4_ANE_ACCOUNTABILITY_CURRENT.md) 7/9 verified; this is not formal P4 acceptance.
 
 ## Active P4 milestone evidence
 
