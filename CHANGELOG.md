@@ -891,3 +891,7 @@ ADR-047 one fresh justified instrumented candidate, permission gate preserved, b
 ## 2026-12-13 | EV-0333 registration route review
 
 Reconcile ADR-047 actual STOP inner ERROR_NOT_FOUND, preserve limited-token and cleanup proof; park shortcut-only route; supported registration readiness proposal, no new effects or acceptance credit.
+
+## 2026-12-13 | EV-0334 SDK readiness
+
+Owner inventory and exact upstream release source review; pinned SDK acquisition proposed, independent permission proof required; no new effects or acceptance change.
