@@ -326,6 +326,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0320 | [Combined desktop verification complete](2026-12-13-EV-0320-p4-combined-desktop-verification-complete.md) | 67/67 including no-effect DB gate, combined custom popup confirmed by owner, exit 0, resource samples within limits; ADR-041 consumed, no native/product credit |
 | EV-0321 | [Custom application-host integration](2026-12-13-EV-0321-p4-custom-application-host-integration.md) | ADR-042 actual source integration synthetic-only; 15/15 journal/host doubles, 6/6 V8 UI; real HTTP pending, no native/product credit |
 | EV-0322 | [Custom application-host verification complete](2026-12-13-EV-0322-p4-custom-application-host-verification-complete.md) | 26/26, real synthetic HTTP and regression passed, exit 0, ADR-042 batch consumed; no Windows effects/native credit |
+| EV-0323 | [Owned Windows application-host adapter](2026-12-13-EV-0323-p4-windows-application-host-adapter.md) | ADR-043 source integrated, 43/43 local no-effect checks; 72-test gate and one actual target pending, no product credit |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

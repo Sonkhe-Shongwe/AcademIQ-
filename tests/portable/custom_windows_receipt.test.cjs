@@ -1,0 +1,12 @@
+"use strict";
+const {test}=require('node:test'),a=require('node:assert/strict');
+const {requestFor,parse,prepared,completed}=require('../../src/portable/core/custom_windows_receipt.cjs');
+const t={occurrence:'occ-'+'a'.repeat(64),generation:1,epoch:1,trigger:10};
+const r=requestFor(t),p={status:'PREPARED',exeHash:'b'.repeat(64),session:1,administrator:true};
+const o={status:'COMPLETE',...r,exeHash:p.exeHash,session:1,pid:123,exitCode:0,samples:20,peakBytes:120000000,minReserveBytes:600000000,app:{...r,session:1,pid:123,popupCount:1,hidden:true,visible:true,layout:true,dismissed:true,restored:true,trayDisposed:true,mainDisposed:true,timerDisposed:true}};
+test('exact success and unique nonce',()=>{a(prepared(p));a(completed(parse(JSON.stringify(o)),r,p));a.notEqual(requestFor(t).nonce,r.nonce);a.equal(requestFor(t).ticket,r.ticket);a.notEqual(requestFor({...t,generation:2}).ticket,r.ticket);});
+test('bad ticket denied',()=>{for(const x of [{...t,occurrence:'bad'},{...t,generation:0},{...t,epoch:1.5},{...t,trigger:NaN},{...t,extra:1}])a.throws(()=>requestFor(x),/TICKET/);});
+test('strict bounded JSON',()=>{for(const x of ['x','[]','null','{"a":1,"a":2}','{ "a": 1 }',' '.repeat(8193)])a.throws(()=>parse(x));});
+test('preflight fail closed',()=>{for(const x of [{...p,administrator:false},{...p,session:0},{...p,exeHash:'x'},{...p,extra:1}])a(!prepared(x));});
+for(const [name,patch] of Object.entries({nonce:{nonce:'0'.repeat(32)},ticket:{ticket:'0'.repeat(64)},binary:{exeHash:'0'.repeat(64)},session:{session:2},pid:{pid:0},exit:{exitCode:1},samples:{samples:0},memory:{peakBytes:350000001},reserve:{minReserveBytes:499999999},unknown:{status:'STOP'},extra:{extra:true}}))test('reject '+name,()=>a(!completed({...o,...patch},r,p)));
+for(const [name,patch] of Object.entries({childPid:{pid:124},childNonce:{nonce:'0'.repeat(32)},childTicket:{ticket:'0'.repeat(64)},childSession:{session:2},duplicate:{popupCount:2},hidden:{hidden:false},visible:{visible:false},layout:{layout:false},dismissed:{dismissed:false},restore:{restored:false},tray:{trayDisposed:false},main:{mainDisposed:false},timer:{timerDisposed:false},extra:{extra:true}}))test('reject '+name,()=>a(!completed({...o,app:{...o.app,...patch}},r,p)));

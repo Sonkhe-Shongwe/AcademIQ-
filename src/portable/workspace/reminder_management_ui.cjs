@@ -28,6 +28,11 @@ function command(action,c,one,checked){
 // Separate from native state and actual delivery observations. No browser delivery capability.
 function customSummary(status){
  if(!status)return '';
+ if(['SYNTHETIC_WINDOWS_OWNED','SYNTHETIC_WINDOWS_TEST_DOUBLE'].includes(status.mode)){
+  const real=status.mode==='SYNTHETIC_WINDOWS_OWNED';
+  const note=status.unsettled?'An unresolved custom delivery blocks changes and further attempts. Trusted review is required.':status.halted?'Custom delivery is halted; no further attempts will be made.':'This explicitly launched session allows at most one custom delivery attempt.';
+  return '<section aria-labelledby="custom-delivery-heading"><h2 id="custom-delivery-heading">Custom Windows session (synthetic)</h2><p>'+(real?'Bounded application-owned Windows popup; not native delivery.':'No Windows effects: adapter test double.')+'</p><p role="status">'+note+'</p><p>Refresh to view the recorded outcome.</p></section>';
+ }
  if(status.mode!=='SYNTHETIC_NO_OS')throw Error('CUSTOM_STATUS_MODE');
  const note=status.unsettled?'An unresolved simulated delivery blocks changes and further attempts. Trusted host review is required.':status.halted?'Simulation is halted; no further attempts will be made.':'Session reminder simulation is available while this explicitly launched host is running.';
  return '<section aria-labelledby="custom-delivery-heading"><h2 id="custom-delivery-heading">Custom session reminders (synthetic)</h2><p>No Windows notification is sent by this profile. Native delivery is unchanged.</p><p role="status">'+note+'</p><p>Refresh this page to view recorded simulation outcomes.</p></section>';
@@ -35,6 +40,12 @@ function customSummary(status){
 function customItem(status,i){
  if(!status)return '';
  const row=status.rows.find(r=>r.occurrenceId===i.occurrenceId&&r.generation===i.generation);
+ if(['SYNTHETIC_WINDOWS_OWNED','SYNTHETIC_WINDOWS_TEST_DOUBLE'].includes(status.mode)){
+  const real=status.mode==='SYNTHETIC_WINDOWS_OWNED',prefix=real?'Custom Windows: ':'Adapter test double: ';
+  const states={ISSUED:'Attempt pending',PRESENTED:'Presentation receipt recorded',CLOSED:'Closed receipt recorded',UNKNOWN:'Outcome unknown',FAILED_NO_EFFECT:'Failed without effect',QUIESCENT:'Reviewed and settled'};
+  if(row&&!Object.hasOwn(states,row.state))throw Error('CUSTOM_STATUS_STATE');
+  return '<p>'+prefix+(row?states[row.state]:'No attempt recorded')+'.</p>';
+ }
  const labels={ISSUED:'Simulated attempt issued',PRESENTED:'Simulated presentation recorded',CLOSED:'Simulated delivery closed',UNKNOWN:'Simulated outcome unknown',FAILED_NO_EFFECT:'Simulated attempt failed without effect',QUIESCENT:'Simulated attempt reviewed and settled'};
  if(row&&!Object.hasOwn(labels,row.state))throw Error('CUSTOM_STATUS_STATE');
  return '<p>Custom session: '+(row?labels[row.state]:'No simulated attempt recorded')+'.</p>';

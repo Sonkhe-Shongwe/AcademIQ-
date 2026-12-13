@@ -847,3 +847,7 @@ ADR-042 synthetic-only application profile, trusted durable delivery journal, ex
 ## 2026-12-13 | EV-0322 synthetic application-host verification complete
 
 ADR-042 exact owner-launched batch 26/26 including four real synthetic v16 HTTP cases and existing regression, exit 0. Batch consumed, actual Windows application-host adapter and native acceptance outstanding. No source or acceptance change.
+
+## 2026-12-13 | EV-0323 owned Windows application-host adapter
+
+ADR-043 async custom Windows host candidate with durable identity/receipt, one-shot limit, pending read and mutation fence, separate test-double status. Exact 43/43 no-effect tests, full gated target pending. No acceptance change.

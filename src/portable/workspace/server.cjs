@@ -101,21 +101,24 @@ function openIntegratedWorkspace(controller,workspaceId,{now=Date.now}={}){
  return openWorkspaceInternal(null,{assessment:true,personalTargets:true,taskManagement:true,taskDependencies:true,calendar:true},{controller,workspaceId,now});
 }
 // Explicit trusted synthetic host; no CLI, HTTP or default-profile switch.
-function openSyntheticCustomWorkspace(config,{synthetic=false,initial=null,adapter,now=Date.now,autoPoll=true}={}){
- if(synthetic!==true||process.platform!=='linux'||!config||typeof config.root!=='string'||typeof config.workspaceId!=='string'||typeof autoPoll!=='boolean'||typeof now!=='function'||!adapter||adapter.kind!=='SYNTHETIC_NO_OS'||typeof adapter.present!=='function'||typeof adapter.stop!=='function'||typeof adapter.inspect!=='function')throw Error('CUSTOM_SYNTHETIC_PROFILE');
+function openSyntheticCustomWorkspace(config,options={}){return openCustomWorkspaceInternal(config,options,false);}
+function openSyntheticWindowsWorkspace(config,options={}){return openCustomWorkspaceInternal(config,options,true);}
+function openCustomWorkspaceInternal(config,{synthetic=false,initial=null,adapter,now=Date.now,autoPoll=true}={},windows){
+ if(synthetic!==true||process.platform!=='linux'||!config||typeof config.root!=='string'||typeof config.workspaceId!=='string'||typeof autoPoll!=='boolean'||typeof now!=='function'||!adapter||typeof adapter.present!=='function'||(windows?!['SYNTHETIC_WINDOWS_OWNED','SYNTHETIC_WINDOWS_TEST_DOUBLE'].includes(adapter.kind):adapter.kind!=='SYNTHETIC_NO_OS'||typeof adapter.stop!=='function'||typeof adapter.inspect!=='function'))throw Error('CUSTOM_SYNTHETIC_PROFILE');
  const {openSessionReminderController}=require('../core/academic_activation.cjs');
  const {attachSyntheticDelivery}=require('../core/custom_delivery_host.cjs');
+ const {attachWindowsDelivery}=require('../core/custom_windows_host.cjs');
  const controller=openSessionReminderController({...config,syntheticCustomOnly:true});
  let delivery;
  try{
   const selected=controller.current(),create=selected===null;
   if(create!==!!initial)throw Error('CUSTOM_INITIAL_REQUIRED');
-  const journalRoot=path.join(config.root,'custom-delivery');
+  const journalRoot=path.join(config.root,windows?'custom-windows-delivery':'custom-delivery');
   if(create){
    fs.mkdirSync(journalRoot,{mode:0o700});
    const fd=fs.openSync(config.root,'r');try{fs.fsyncSync(fd);}finally{fs.closeSync(fd);}
   }
-  delivery=attachSyntheticDelivery({controller,root:journalRoot,workspace:config.workspaceId,create,adapter,now});
+  delivery=(windows?attachWindowsDelivery:attachSyntheticDelivery)({controller,root:journalRoot,workspace:config.workspaceId,create,adapter,now});
   if(create)delivery.activateInitial(initial);
   const app=openWorkspaceInternal(null,{assessment:true,personalTargets:true,taskManagement:true,taskDependencies:true,calendar:true},{controller:delivery.controller,workspaceId:config.workspaceId,now,customDelivery:delivery});
   let phase='NEW',timer=null;
@@ -124,7 +127,7 @@ function openSyntheticCustomWorkspace(config,{synthetic=false,initial=null,adapt
    if(!['NEW','RUNNING'].includes(phase))throw Error('CUSTOM_HOST_STATE');
    if(!interrupt&&!delivery.canClose())throw Error('CUSTOM_EFFECT_UNSETTLED');
    const wasRunning=phase==='RUNNING';phase='STOPPING';if(timer){clearInterval(timer);timer=null;}
-   try{if(wasRunning)await app.close();}finally{try{interrupt?delivery.interrupt():delivery.close();}finally{phase='CLOSED';}}
+   try{if(wasRunning)await app.close();}finally{try{if(interrupt)await delivery.interrupt();else delivery.close();}finally{phase='CLOSED';}}
   }
   return Object.freeze({
    async listen(){
@@ -139,7 +142,7 @@ function openSyntheticCustomWorkspace(config,{synthetic=false,initial=null,adapt
    review(ticket,confirmation){running();return delivery.review(ticket,confirmation);},
    close(){return shutdown(false);},interrupt(){return shutdown(true);}
   });
- }catch(e){try{if(delivery)delivery.interrupt();else controller.close();}catch(ignored){}throw e;}
+ }catch(e){try{if(delivery){const result=delivery.interrupt();if(result&&typeof result.catch==='function')result.catch(()=>{});}else controller.close();}catch(ignored){}throw e;}
 }
 if(require.main===module){const dir=process.argv[2];if(!dir||!fs.statSync(dir).isDirectory())throw Error('Explicit private synthetic workspace directory required');if(process.argv.length>4||process.argv[3]!==undefined&&!['--assessment','--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]))throw Error('INVALID_PROFILE');const app=openWorkspace(path.join(dir,'workspace.sqlite'),{assessment:['--assessment','--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]),personalTargets:['--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]),taskManagement:['--tasks','--dependencies','--calendar'].includes(process.argv[3]),taskDependencies:['--dependencies','--calendar'].includes(process.argv[3]),calendar:process.argv[3]==='--calendar'});app.listen().then(url=>console.log(url));process.on('SIGTERM',()=>app.close().then(()=>process.exit(0)));}
-module.exports={openWorkspace,openIntegratedWorkspace,openSyntheticCustomWorkspace};
+module.exports={openWorkspace,openIntegratedWorkspace,openSyntheticCustomWorkspace,openSyntheticWindowsWorkspace};
