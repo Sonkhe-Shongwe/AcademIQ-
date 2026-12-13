@@ -7,7 +7,10 @@ const integer=n=>Number.isInteger(n)&&n>0&&n<=2147483647;
 const instant=n=>Number.isSafeInteger(n)&&n>=-62135596800000&&n<=253402300799999;
 const occurrence=s=>typeof s==='string'&&/^occ-[a-f0-9]{64}$/.test(s);
 const fail=code=>{throw Error(code);};
-function openCustomSession({controller,root,workspace,create=false,synthetic=false,syntheticAdapter}){
+function openCustomSession(options){return openCustomSessionInternal(options,false);}
+function openTypedCustomSession(options){return openCustomSessionInternal(options,true);}
+function openCustomSessionInternal({controller,root,workspace,create=false,synthetic=false,syntheticAdapter},typed){
+ if(typed&&syntheticAdapter?.kind!=='ANE_SYNTHETIC_PRESENTER')fail('ANE_TYPED_NO_EFFECT_ONLY');
  if(synthetic!==true||typeof workspace!=='string'||!workspace||workspace.length>256||!controller||typeof root!=='string')fail('CUSTOM_SCOPE');
  if(!syntheticAdapter||typeof syntheticAdapter.stop!=='function'||typeof syntheticAdapter.inspect!=='function')fail('CUSTOM_SYNTHETIC_ADAPTER');
  const stop=syntheticAdapter.stop.bind(syntheticAdapter),inspect=syntheticAdapter.inspect.bind(syntheticAdapter);
@@ -36,6 +39,11 @@ function openCustomSession({controller,root,workspace,create=false,synthetic=fal
   // Prior effects are not proved absent by process exit. Recovery is conservative and durable.
   tx(()=>db.exec("UPDATE attempt SET state='UNKNOWN' WHERE state IN ('ISSUED','PRESENTED'); UPDATE settlement SET outcome='UNKNOWN' WHERE outcome='PENDING'"));
  }catch(e){try{db.close();}finally{release();}throw e;}
+ if(typed){
+  try{const {createSqliteLedger}=require('./ane_sqlite_ledger.cjs'),{createTypedSession}=require('./ane_typed_session.cjs');
+   return createTypedSession({controller,ledger:createSqliteLedger(db,()=>{try{db.close();}finally{release();}}),workspace,adapter:syntheticAdapter,synthetic:true});
+  }catch(e){try{db.close();}finally{release();}throw e;}
+ }
  function run(fn){if(closed||busy)fail('CUSTOM_UNAVAILABLE');busy=true;try{return fn();}finally{busy=false;}}
  function epoch(){const e=controller.current()?.epoch;if(!integer(e))fail('CUSTOM_EPOCH');return e;}
  const active=()=>!!db.prepare("SELECT 1 FROM attempt WHERE state IN ('ISSUED','PRESENTED','UNKNOWN') LIMIT 1").get();
@@ -138,4 +146,4 @@ function openCustomSession({controller,root,workspace,create=false,synthetic=fal
   close(){return shutdown(false);},interrupt(){return shutdown(true);}
  });
 }
-module.exports={openCustomSession};
+module.exports={openCustomSession,openTypedCustomSession};

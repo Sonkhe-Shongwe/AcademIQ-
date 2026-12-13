@@ -151,3 +151,141 @@ mod tests {
         }).unwrap();
     }
 }
+
+
+ // Typed journal contract for trusted host use. No arbitrary SQL crosses the boundary.
+ use rusqlite::OptionalExtension;
+ #[derive(Clone, Debug, PartialEq, Eq)]
+ pub(crate) struct AneTicket { pub occurrence:String, pub generation:i64, pub epoch:i64, pub trigger:i64 }
+ #[derive(Debug, PartialEq, Eq)]
+ pub(crate) struct AneAttempt { pub ticket:AneTicket, pub state:String }
+ #[derive(Clone, Debug, PartialEq, Eq)]
+ pub(crate) struct AneSettlement { pub request:String, pub workspace:String, pub ticket:AneTicket, pub kind:String }
+ #[derive(Debug, PartialEq, Eq)]
+ pub(crate) struct AneSettlementRow { pub settlement:AneSettlement, pub review:Option<String>, pub outcome:String }
+
+ fn validate_ticket(t:&AneTicket)->StoreResult<()> {
+     if t.occurrence.len()!=68 || !t.occurrence.starts_with("occ-") ||
+         !t.occurrence.as_bytes()[4..].iter().all(|c|c.is_ascii_digit()||matches!(*c,b'a'..=b'f')) ||
+         !(1..=2147483647).contains(&t.generation) || !(1..=2147483647).contains(&t.epoch) ||
+         !(-62135596800000..=253402300799999).contains(&t.trigger) {
+         return guard("ANE_TICKET");
+     }
+     Ok(())
+ }
+ fn validate_request(q:&AneSettlement,workspace:&str)->StoreResult<()> {
+     validate_ticket(&q.ticket)?;
+     let bytes=q.request.as_bytes();
+     if q.workspace!=workspace || !matches!(q.kind.as_str(),"STOP"|"REVIEW") || bytes.len()!=36 ||
+        !bytes.iter().enumerate().all(|(i,c)|if matches!(i,8|13|18|23){*c==b'-'}else{c.is_ascii_digit()||matches!(*c,b'a'..=b'f')}) {
+         return guard("ANE_SETTLEMENT_IDENTITY");
+     }
+     Ok(())
+ }
+ fn ticket_row(row:&rusqlite::Row<'_>,offset:usize)->rusqlite::Result<AneTicket> {
+     Ok(AneTicket{occurrence:row.get(offset)?,generation:row.get(offset+1)?,epoch:row.get(offset+2)?,trigger:row.get(offset+3)?})
+ }
+ fn state_for(tx:&Transaction<'_>,t:&AneTicket)->StoreResult<Option<String>> {
+     Ok(tx.query_row("SELECT state FROM attempt WHERE occurrence=? AND generation=? AND epoch=? AND trigger=?",
+         params![&t.occurrence,t.generation,t.epoch,t.trigger],|r|r.get(0)).optional()?)
+ }
+ fn update_state(tx:&Transaction<'_>,t:&AneTicket,from:&str,to:&str)->StoreResult<()> {
+     if tx.execute("UPDATE attempt SET state=? WHERE occurrence=? AND generation=? AND epoch=? AND trigger=? AND state=?",
+         params![to,&t.occurrence,t.generation,t.epoch,t.trigger,from])?!=1 {return guard("ANE_STATE_CAS");}
+     Ok(())
+ }
+ impl AneJournalStorage {
+     pub(crate) fn history(&mut self)->StoreResult<Vec<AneAttempt>> {
+         self.transaction(|tx|{
+             let mut stmt=tx.prepare("SELECT occurrence,generation,epoch,trigger,state FROM attempt ORDER BY occurrence,generation LIMIT 1001")?;
+             let rows=stmt.query_map([],|r|Ok(AneAttempt{ticket:ticket_row(r,0)?,state:r.get(4)?}))?.collect::<Result<Vec<_>,_>>()?;
+             if rows.len()>1000 {return guard("ANE_JOURNAL_LIMIT");}
+             for r in &rows {validate_ticket(&r.ticket)?;if !matches!(r.state.as_str(),"ISSUED"|"PRESENTED"|"CLOSED"|"UNKNOWN"|"FAILED_NO_EFFECT"|"QUIESCENT"){return guard("ANE_JOURNAL_STATE");}}
+             Ok(rows)
+         })
+     }
+     pub(crate) fn claim(&mut self,t:&AneTicket)->StoreResult<&'static str> {
+         validate_ticket(t)?;
+         self.transaction(|tx|{
+             if tx.prepare("SELECT 1 FROM attempt WHERE state IN ('ISSUED','PRESENTED','UNKNOWN') LIMIT 1")?.exists([])? ||
+                 tx.query_row("SELECT COUNT(*) FROM attempt",[],|r|r.get::<_,i64>(0))?>=1000 ||
+                 tx.prepare("SELECT 1 FROM attempt WHERE occurrence=? AND generation>=?")?.exists(params![&t.occurrence,t.generation])? {return Ok("DECLINED");}
+             tx.execute("INSERT INTO attempt VALUES(?,?,?,?,'ISSUED')",params![&t.occurrence,t.generation,t.epoch,t.trigger])?;
+             Ok("ISSUED")
+         })
+     }
+     pub(crate) fn record(&mut self,t:&AneTicket,outcome:&str)->StoreResult<&'static str> {
+         validate_ticket(t)?;
+         if !matches!(outcome,"PRESENTED"|"CLOSED"|"UNKNOWN"|"FAILED_NO_EFFECT"){return guard("ANE_RECEIPT");}
+         self.transaction(|tx|{
+             let Some(state)=state_for(tx,t)? else{return Ok("STALE")};
+             if state==outcome {return Ok("DUPLICATE");}
+             if !matches!((state.as_str(),outcome),("ISSUED","PRESENTED"|"UNKNOWN"|"FAILED_NO_EFFECT")|("PRESENTED","CLOSED"|"UNKNOWN")){return Ok("STALE");}
+             update_state(tx,t,&state,outcome)?;
+             Ok("RECORDED")
+         })
+     }
+     pub(crate) fn begin_settlement(&mut self,q:&AneSettlement,review:Option<&str>)->StoreResult<&'static str> {
+         validate_request(q,&self.workspace)?;
+         if !match (q.kind.as_str(),review){("STOP",None)=>true,("REVIEW",Some(s))=>!s.is_empty()&&s.len()<=64&&s.bytes().all(|c|c.is_ascii_alphanumeric()||c==b'_'||c==b'-'),_=>false}{return guard("ANE_REVIEW_REQUIRED");}
+         let t=&q.ticket;
+         self.transaction(|tx|{
+             let Some(state)=state_for(tx,t)? else{return Ok("STALE")};
+             if !matches!((q.kind.as_str(),state.as_str()),("STOP","ISSUED"|"PRESENTED")|("REVIEW","UNKNOWN"))||
+                 tx.prepare("SELECT 1 FROM settlement WHERE occurrence=? AND generation=? AND kind=?")?.exists(params![&t.occurrence,t.generation,&q.kind])? {return Ok("STALE");}
+             update_state(tx,t,&state,"UNKNOWN")?;
+             tx.execute("INSERT INTO settlement VALUES(?,?,?,?,?,?,?,'PENDING')",params![&q.request,&t.occurrence,t.generation,t.epoch,t.trigger,&q.kind,review])?;
+             Ok("PENDING")
+         })
+     }
+     pub(crate) fn finish_settlement(&mut self,q:&AneSettlement,proved:bool)->StoreResult<&'static str> {
+         validate_request(q,&self.workspace)?;
+         let t=&q.ticket;
+         self.transaction(|tx|{
+             if state_for(tx,t)?.as_deref()!=Some("UNKNOWN"){return guard("ANE_SETTLEMENT_STATE");}
+             let result=if proved{"QUIESCENT"}else{"UNKNOWN"};
+             if tx.execute("UPDATE settlement SET outcome=? WHERE request=? AND occurrence=? AND generation=? AND epoch=? AND trigger=? AND kind=? AND outcome='PENDING'",
+                 params![result,&q.request,&t.occurrence,t.generation,t.epoch,t.trigger,&q.kind])?!=1{return guard("ANE_SETTLEMENT_CAS");}
+             if proved{update_state(tx,t,"UNKNOWN","QUIESCENT")?;}
+             Ok(result)
+         })
+     }
+     pub(crate) fn settlement_history(&mut self)->StoreResult<Vec<AneSettlementRow>> {
+         let workspace=self.workspace.clone();
+         self.transaction(|tx|{
+             let mut stmt=tx.prepare("SELECT request,occurrence,generation,epoch,trigger,kind,review,outcome FROM settlement ORDER BY rowid LIMIT 2001")?;
+             let rows=stmt.query_map([],|r|Ok(AneSettlementRow{settlement:AneSettlement{request:r.get(0)?,workspace:workspace.clone(),ticket:ticket_row(r,1)?,kind:r.get(5)?},review:r.get(6)?,outcome:r.get(7)?}))?.collect::<Result<Vec<_>,_>>()?;
+             if rows.len()>2000{return guard("ANE_JOURNAL_LIMIT");}
+             for r in &rows{validate_request(&r.settlement,&workspace)?;if !matches!(r.outcome.as_str(),"PENDING"|"UNKNOWN"|"QUIESCENT"){return guard("ANE_SETTLEMENT_STATE");}}
+             Ok(rows)
+         })
+     }
+ }
+
+ #[cfg(test)]
+ mod typed_tests {
+     use super::*;
+     #[test]
+     #[ignore = "requires separately authorised ordinary-user Windows target"]
+     fn typed_claim_and_settlement_roundtrip() {
+         let path=PathBuf::from(std::env::var_os("ACADEMIQ_FIXTURE_ROOT").expect("Use authorised target runner")).join("ane-typed-native");
+         let mut s=AneJournalStorage::open(&path,"W",true).unwrap();
+         let t=AneTicket{occurrence:format!("occ-{}","a".repeat(64)),generation:1,epoch:1,trigger:10};
+         let u=AneTicket{occurrence:format!("occ-{}","b".repeat(64)),..t.clone()};
+         assert_eq!(s.claim(&t).unwrap(),"ISSUED");
+         assert_eq!(s.claim(&u).unwrap(),"DECLINED");
+         assert_eq!(s.record(&t,"CLOSED").unwrap(),"STALE");
+         assert_eq!(s.record(&t,"PRESENTED").unwrap(),"RECORDED");
+         let q=AneSettlement{request:"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa".into(),workspace:"W".into(),ticket:t.clone(),kind:"STOP".into()};
+         assert_eq!(s.begin_settlement(&q,None).unwrap(),"PENDING");
+         assert_eq!(s.history().unwrap()[0].state,"UNKNOWN");
+         assert_eq!(s.finish_settlement(&q,true).unwrap(),"QUIESCENT");
+         assert_eq!(s.settlement_history().unwrap()[0].outcome,"QUIESCENT");
+         assert_eq!(s.claim(&t).unwrap(),"DECLINED");
+         assert_eq!(s.claim(&u).unwrap(),"ISSUED");
+         drop(s);
+         let mut s=AneJournalStorage::open(&path,"W",false).unwrap();
+         assert_eq!(s.history().unwrap().iter().find(|r|r.ticket==u).unwrap().state,"UNKNOWN");
+         assert_eq!(s.claim(&u).unwrap(),"DECLINED");
+     }
+ }

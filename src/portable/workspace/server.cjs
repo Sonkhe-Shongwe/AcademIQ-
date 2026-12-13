@@ -109,7 +109,9 @@ function openSyntheticAnePresentationWorkspace(config,options={}){return openCus
 function openSyntheticAneBackgroundWorkspace(config,options={}){return openCustomWorkspaceInternal(config,options,false,false,true,true,false,true);}
 function openBoundedAneTrayWorkspace(config,options={}){return openCustomWorkspaceInternal(config,options,false,false,true,true,true,true);}
 function openBoundedAneDesktopWorkspace(config,options={}){return openCustomWorkspaceInternal(config,options,false,false,true,true,true);}
-function openCustomWorkspaceInternal(config,{synthetic=false,initial=null,adapter,now=Date.now,autoPoll=true,readPolicy,surface,readEnvironment}={},windows,reusable=false,ane=false,presentation=false,target=false,background=false){
+function openSyntheticAneTypedWorkspace(config,options={}){return openCustomWorkspaceInternal(config,options,false,false,true,true,false,false,true);}
+function openCustomWorkspaceInternal(config,{synthetic=false,initial=null,adapter,now=Date.now,autoPoll=true,readPolicy,surface,readEnvironment}={},windows,reusable=false,ane=false,presentation=false,target=false,background=false,typed=false){
+ if(typed&&(target||!presentation||background))throw Error('ANE_TYPED_NO_EFFECT_ONLY');
  if(background&&(surface?.kind!==(target?'ANE_WINDOWS_OWNED_TRAY':'ANE_SYNTHETIC_TRAY')||typeof surface.transition!=='function'||target&&typeof surface.intent!=='function'||typeof readEnvironment!=='function'))throw Error('ANE_BACKGROUND_PROFILE');
  if(ane&&!background&&typeof readPolicy!=='function')throw Error('ANE_SYNTHETIC_PROFILE');
  if(synthetic!==true||process.platform!=='linux'||!config||typeof config.root!=='string'||typeof config.workspaceId!=='string'||typeof autoPoll!=='boolean'||typeof now!=='function'||!adapter||(presentation?typeof adapter.begin!=='function'||typeof adapter.observe!=='function':typeof adapter.present!=='function')||(presentation?adapter.kind!==(target?'ANE_WINDOWS_OWNED_PRESENTER':'ANE_SYNTHETIC_PRESENTER')||typeof adapter.stop!=='function'||typeof adapter.inspect!=='function':windows?!(reusable?adapter.kind==='SYNTHETIC_REUSABLE_NO_OS':['SYNTHETIC_WINDOWS_OWNED','SYNTHETIC_WINDOWS_TEST_DOUBLE'].includes(adapter.kind))||typeof adapter.readiness!=='function':adapter.kind!=='SYNTHETIC_NO_OS'||typeof adapter.stop!=='function'||typeof adapter.inspect!=='function'))throw Error('CUSTOM_SYNTHETIC_PROFILE');
@@ -121,15 +123,15 @@ function openCustomWorkspaceInternal(config,{synthetic=false,initial=null,adapte
  try{
   const selected=controller.current(),create=selected===null;
   if(create!==!!initial)throw Error('CUSTOM_INITIAL_REQUIRED');
-  const journalRoot=path.join(config.root,target?(background?'ane-tray-bounded':'ane-desktop-bounded'):presentation?'ane-presentation-synthetic':ane?'ane-synthetic-delivery':reusable?'custom-reusable-delivery':windows?'custom-windows-delivery':'custom-delivery');
+  const journalRoot=path.join(config.root,typed?'ane-typed-synthetic':target?(background?'ane-tray-bounded':'ane-desktop-bounded'):presentation?'ane-presentation-synthetic':ane?'ane-synthetic-delivery':reusable?'custom-reusable-delivery':windows?'custom-windows-delivery':'custom-delivery');
   if(create){
    fs.mkdirSync(journalRoot,{mode:0o700});
    const fd=fs.openSync(config.root,'r');try{fs.fsyncSync(fd);}finally{fs.closeSync(fd);}
   }
   if(presentation){
-   const {openCustomSession}=require('../core/custom_delivery_session.cjs');
+   const {openCustomSession,openTypedCustomSession}=require('../core/custom_delivery_session.cjs');
    const {createPresentationHost}=require('../core/ane_presentation_host.cjs');
-   const journal=openCustomSession({controller,root:journalRoot,workspace:config.workspaceId,create,synthetic:true,syntheticAdapter:adapter});
+   const journal=(typed?openTypedCustomSession:openCustomSession)({controller,root:journalRoot,workspace:config.workspaceId,create,synthetic:true,syntheticAdapter:adapter});
    try{const profile={journal,adapter,workspace:config.workspaceId,create,nonce:()=>randomUUID().replace(/-/g,''),now,mono:()=>performance.now(),target};
     delivery=background?require('../core/ane_background_session.cjs').createBackgroundSession({presentation:profile,surface,readEnvironment}):createPresentationHost({...profile,readPolicy,policyDecision:require('../core/ane_session_host.cjs').presentationPolicy});}
    catch(e){journal.interrupt();throw e;}
@@ -171,4 +173,4 @@ function openCustomWorkspaceInternal(config,{synthetic=false,initial=null,adapte
  }catch(e){try{if(delivery){const result=delivery.interrupt();if(result&&typeof result.catch==='function')result.catch(()=>{});}else controller.close();}catch(ignored){}throw e;}
 }
 if(require.main===module){const dir=process.argv[2];if(!dir||!fs.statSync(dir).isDirectory())throw Error('Explicit private synthetic workspace directory required');if(process.argv.length>4||process.argv[3]!==undefined&&!['--assessment','--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]))throw Error('INVALID_PROFILE');const app=openWorkspace(path.join(dir,'workspace.sqlite'),{assessment:['--assessment','--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]),personalTargets:['--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]),taskManagement:['--tasks','--dependencies','--calendar'].includes(process.argv[3]),taskDependencies:['--dependencies','--calendar'].includes(process.argv[3]),calendar:process.argv[3]==='--calendar'});app.listen().then(url=>console.log(url));process.on('SIGTERM',()=>app.close().then(()=>process.exit(0)));}
-module.exports={openWorkspace,openIntegratedWorkspace,openSyntheticCustomWorkspace,openSyntheticWindowsWorkspace,openSyntheticReusableWorkspace,openSyntheticAneWorkspace,openSyntheticAnePresentationWorkspace,openBoundedAneDesktopWorkspace,openSyntheticAneBackgroundWorkspace,openBoundedAneTrayWorkspace};
+module.exports={openWorkspace,openIntegratedWorkspace,openSyntheticCustomWorkspace,openSyntheticWindowsWorkspace,openSyntheticReusableWorkspace,openSyntheticAneWorkspace,openSyntheticAnePresentationWorkspace,openBoundedAneDesktopWorkspace,openSyntheticAneBackgroundWorkspace,openBoundedAneTrayWorkspace,openSyntheticAneTypedWorkspace};
