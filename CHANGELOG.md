@@ -807,3 +807,7 @@ Actual cancellation, hidden-main popup and tray exit verified, 14/14 model tests
 ## 2026-12-13 | EV-0312 automation-first custom policy and layout refinement
 
 Isolated policy final 34/34 V8 synthetic assertions, layout/restore source refinement and bounded synthetic store integration proposal. No Windows replay or acceptance change.
+
+## 2026-12-13 | EV-0313 durable custom journal
+
+ADR-039 admits isolated synthetic integration. Actual SQLite journal 15/15 with controller double; actual v16 tests authored pending, one automated batch. No scope or acceptance change.

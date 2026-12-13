@@ -316,6 +316,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0310 | [Custom popup partial and guided correction](2026-12-13-EV-0310-p4-custom-popup-partial-and-guided-correction.md) | 14/14 actual self-tests, hidden-main popup x1/dismissed, 123 resource samples, STOP incomplete tray flow/exit null; guided correction 12/12 static, unexecuted, no credit |
 | EV-0311 | [Guided popup target reconciled](2026-12-13-EV-0311-p4-guided-popup-target-reconciled.md) | Actual 14/14, cancellation, popup x1/dismissal, tray exit, exit code 1; STOP reopen false and clipped layout; no product credit |
 | EV-0312 | [Custom policy and layout refinement](2026-12-13-EV-0312-p4-custom-policy-and-layout.md) | 34/34 executed V8 synthetic assertions; source-only UI refinement, isolated integration proposal, no acceptance credit |
+| EV-0313 | [Custom journal and v16 candidate](2026-12-13-EV-0313-p4-custom-journal-integration.md) | ADR-039; real journal 15/15 with double, actual v16 10 authored pending; no native/product credit |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
