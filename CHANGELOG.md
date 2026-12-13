@@ -883,3 +883,7 @@ Owner-managed UAC restoration reconciled. ADR-046 one new bounded native candida
 ## 2026-12-13 | EV-0331 restored-UAC native settings STOP
 
 ADR-046 consumed; actual helper privilege guard passed, settings getter exception before Show, no delivery observed and runner cleanup verified. Read-only diagnosis next; no new product credit.
+
+## 2026-12-13 | EV-0332 native settings diagnostic
+
+ADR-047 one fresh justified instrumented candidate, permission gate preserved, bounded error chain, explicit settings outcomes and compiled self-test gate. Source checks only; target pending, no acceptance change.
