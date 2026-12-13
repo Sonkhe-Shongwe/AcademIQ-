@@ -899,3 +899,7 @@ Owner inventory and exact upstream release source review; pinned SDK acquisition
 ## 2026-12-13 | EV-0335 pinned SDK development
 
 ADR-048 project-local pinned official package restore/audit and no-effect compile admitted; acquisition gate and inert library prepared, no execution or acceptance change.
+
+## 2026-12-13 | EV-0336 documentation health
+
+Consolidated stale P4 routing, scorecard and policy; preserved exact prior state, all grants and evidence. Existing SDK acquisition receipt pending, no replay or acceptance change.

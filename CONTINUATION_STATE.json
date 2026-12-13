@@ -579,16 +579,6 @@
       "status": "tested"
     },
     {
-      "path": "tools/diagnostics/p4_browser_handoff.py",
-      "purpose": "EV-0300 owner-observed exact b299 runner COMPLETE, expected marker and browser version matched; no replay.",
-      "status": "tested"
-    },
-    {
-      "path": "docs/implementation/P4_BROWSER_VERIFICATION_HANDOFF.md",
-      "purpose": "EV-0300 b299 consumed; historical only, no repeat or new authority.",
-      "status": "implemented"
-    },
-    {
       "path": "src/native/p4_target/scheduled_toast_model.cjs",
       "purpose": "EV-0301 Synthetic WinRT request/receipt model 8/8; no live OS/worker integration.",
       "status": "tested"
@@ -596,11 +586,6 @@
     {
       "path": "tests/native/p4_scheduled_toast_model.test.cjs",
       "purpose": "EV-0301 Eight synthetic model cases including actual v16 persisted worker with synthetic receipts, 22/22 affected batch.",
-      "status": "tested"
-    },
-    {
-      "path": "tools/diagnostics/p4_native_preflight.ps1",
-      "purpose": "EV-0302 owner-observed read-only inventory complete at exact f78cf3b; zero native effects; consumed, no replay.",
       "status": "tested"
     },
     {
@@ -614,264 +599,14 @@
       "status": "implemented"
     },
     {
-      "path": "tools/diagnostics/p4_target_probe/probe_helper.cs",
-      "purpose": "EV-0303 ADR-036 source-reviewed isolated native feasibility probe; Windows syntax/build and execution pending.",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/p4_target_probe/run.ps1",
-      "purpose": "EV-0303 ADR-036 source-reviewed isolated native feasibility probe; Windows syntax/build and execution pending.",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/implementation/P4_NATIVE_TARGET_PROBE_HANDOFF.md",
-      "purpose": "EV-0304 consumed ADR-036 handoff, STOP and cleanup reported; historical, no replay.",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/implementation/P4_INSTRUMENTED_TARGET_PROBE_HANDOFF.md",
-      "purpose": "EV-0306 exact one-time owner-local handoff, unexecuted",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/p4_instrumented_probe/probe_helper.cs",
-      "purpose": "ADR-037 instrumented synthetic helper; source reviewed, target unexecuted",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/p4_instrumented_probe/run.ps1",
-      "purpose": "ADR-037 one-shot runner and pre-cleanup receipt; source reviewed, target unexecuted",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/implementation/P4_CUSTOM_POPUP_PROTOTYPE_HANDOFF.md",
-      "purpose": "EV-0309 owner-local single bounded prototype verification handoff",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p4_custom_popup/ReminderModel.cs",
-      "purpose": "ADR-038 isolated custom popup/tray prototype source; target unexecuted",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p4_custom_popup/PopupPrototype.cs",
-      "purpose": "ADR-038 isolated custom popup/tray prototype source; target unexecuted",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p4_custom_popup/run.ps1",
-      "purpose": "ADR-038 isolated custom popup/tray prototype source; target unexecuted",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/implementation/P4_CUSTOM_POPUP_GUIDED_HANDOFF.md",
-      "purpose": "EV-0310 guided verification handoff",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p4_custom_popup_guided/ReminderModel.cs",
-      "purpose": "ADR-038 guided correction, target unexecuted",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p4_custom_popup_guided/PopupPrototype.cs",
-      "purpose": "ADR-038 guided correction, target unexecuted",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p4_custom_popup_guided/run.ps1",
-      "purpose": "ADR-038 guided correction, target unexecuted",
-      "status": "implemented"
-    },
-    {
       "path": "docs/implementation/P4_CUSTOM_DELIVERY_INTEGRATION_PROPOSAL.md",
       "purpose": "Proposed isolated synthetic custom delivery integration boundary, not adopted",
       "status": "implemented"
     },
     {
-      "path": "research/probes/p4_custom_delivery/popup_planner.cjs",
-      "purpose": "ADR-038 isolated custom delivery research source; no production binding",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p4_custom_delivery/popup_planner.test.cjs",
-      "purpose": "ADR-038 isolated custom delivery research source; no production binding",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p4_custom_delivery/PopupPrototype.cs",
-      "purpose": "ADR-038 isolated custom delivery research source; no production binding",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p4_custom_delivery/ReminderModel.cs",
-      "purpose": "ADR-038 isolated custom delivery research source; no production binding",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/implementation/P4_CUSTOM_JOURNAL_VERIFICATION_HANDOFF.md",
-      "purpose": "EV-0313 one automated synthetic verification batch",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p4_custom_integration/custom_session.cjs",
-      "purpose": "ADR-039 isolated synthetic integration candidate/test runner; EV-0314 25/25 owner-launched batch",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_integration/custom_session.test.cjs",
-      "purpose": "ADR-039 isolated synthetic integration candidate/test runner; EV-0314 25/25 owner-launched batch",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_integration/custom_v16.test.cjs",
-      "purpose": "ADR-039 isolated synthetic integration candidate/test runner; EV-0314 25/25 owner-launched batch",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_integration/run.py",
-      "purpose": "ADR-039 isolated synthetic integration candidate/test runner; EV-0314 25/25 owner-launched batch",
-      "status": "tested"
-    },
-    {
       "path": "docs/implementation/P4_CUSTOM_DESKTOP_VERTICAL_SLICE_PROPOSAL.md",
       "purpose": "Proposed single bounded combined desktop slice, not adopted",
       "status": "proposed"
-    },
-    {
-      "path": "research/probes/p4_custom_quiescence/custom_session.cjs",
-      "purpose": "ADR-039 isolated settlement candidate; exact journal tests 16/16, refined actual v16 pending",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_quiescence/quiescence.test.cjs",
-      "purpose": "ADR-039 isolated settlement candidate; exact journal tests 16/16, refined actual v16 pending",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_quiescence/custom_v16.test.cjs",
-      "purpose": "ADR-039 isolated settlement candidate; exact journal tests 16/16, refined actual v16 pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/implementation/P4_COMBINED_DESKTOP_VERIFICATION_HANDOFF.md",
-      "purpose": "EV-0316 exact one-batch handoff, unexecuted",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop/custom_session.cjs",
-      "purpose": "ADR-040 combined synthetic candidate; exact target unexecuted",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop/quiescence.test.cjs",
-      "purpose": "ADR-040 combined synthetic candidate; exact target unexecuted",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop/custom_v16.test.cjs",
-      "purpose": "ADR-040 combined synthetic candidate; exact target unexecuted",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop/receipt.cjs",
-      "purpose": "ADR-040 combined synthetic candidate; exact target unexecuted",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop/receipt.test.cjs",
-      "purpose": "ADR-040 combined synthetic candidate; exact target unexecuted",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop/Popup.cs",
-      "purpose": "ADR-040 combined synthetic candidate; exact target unexecuted",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop/windows.ps1",
-      "purpose": "ADR-040 combined synthetic candidate; exact target unexecuted",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop/vertical.cjs",
-      "purpose": "ADR-040 combined synthetic candidate; exact target unexecuted",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop/run.py",
-      "purpose": "ADR-040 combined synthetic candidate; exact target unexecuted",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/implementation/P4_TIMING_CORRECTED_VERIFICATION_HANDOFF.md",
-      "purpose": "ADR-041 one gated corrected batch, unexecuted",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop_timing/custom_session.cjs",
-      "purpose": "ADR-041 exact isolated candidate; EV-0320 combined synthetic target verification complete, not native acceptance",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop_timing/quiescence.test.cjs",
-      "purpose": "ADR-041 exact isolated candidate; EV-0320 combined synthetic target verification complete, not native acceptance",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop_timing/custom_v16.test.cjs",
-      "purpose": "ADR-041 exact isolated candidate; EV-0320 combined synthetic target verification complete, not native acceptance",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop_timing/receipt.cjs",
-      "purpose": "ADR-041 exact isolated candidate; EV-0320 combined synthetic target verification complete, not native acceptance",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop_timing/receipt.test.cjs",
-      "purpose": "ADR-041 exact isolated candidate; EV-0320 combined synthetic target verification complete, not native acceptance",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop_timing/Popup.cs",
-      "purpose": "ADR-041 exact isolated candidate; EV-0320 combined synthetic target verification complete, not native acceptance",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop_timing/windows.ps1",
-      "purpose": "ADR-041 exact isolated candidate; EV-0320 combined synthetic target verification complete, not native acceptance",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop_timing/timing.cjs",
-      "purpose": "ADR-041 exact isolated candidate; EV-0320 combined synthetic target verification complete, not native acceptance",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop_timing/timing.test.cjs",
-      "purpose": "ADR-041 exact isolated candidate; EV-0320 combined synthetic target verification complete, not native acceptance",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop_timing/database_flow.cjs",
-      "purpose": "ADR-041 exact isolated candidate; EV-0320 combined synthetic target verification complete, not native acceptance",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop_timing/database_only.test.cjs",
-      "purpose": "ADR-041 exact isolated candidate; EV-0320 combined synthetic target verification complete, not native acceptance",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop_timing/vertical.cjs",
-      "purpose": "ADR-041 exact isolated candidate; EV-0320 combined synthetic target verification complete, not native acceptance",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_desktop_timing/run.py",
-      "purpose": "ADR-041 exact isolated candidate; EV-0320 combined synthetic target verification complete, not native acceptance",
-      "status": "tested"
     },
     {
       "path": "src/portable/core/custom_delivery_session.cjs",
@@ -896,16 +631,6 @@
     {
       "path": "tests/portable/custom_delivery_ui.test.cjs",
       "purpose": "ADR-045 EV-0329 exact reusable synthetic application-host verification complete 102/102; no actual Windows effects/native acceptance",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_custom_application_host/run.py",
-      "purpose": "ADR-042 synthetic application-host integration; EV-0322 exact verification batch 26/26, no native acceptance",
-      "status": "tested"
-    },
-    {
-      "path": "docs/implementation/P4_CUSTOM_APPLICATION_HOST_VERIFICATION_HANDOFF.md",
-      "purpose": "ADR-042 synthetic application-host integration; EV-0322 exact verification batch 26/26, no native acceptance",
       "status": "tested"
     },
     {
@@ -939,56 +664,6 @@
       "status": "tested"
     },
     {
-      "path": "research/probes/p4_windows_application_host/Popup.cs",
-      "purpose": "ADR-043 EV-0323 synthetic Windows application-host integration; full no-effect and actual target pending",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p4_windows_application_host/windows.ps1",
-      "purpose": "ADR-043 EV-0323 synthetic Windows application-host integration; full no-effect and actual target pending",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p4_windows_application_host/target.cjs",
-      "purpose": "ADR-043 EV-0323 synthetic Windows application-host integration; full no-effect and actual target pending",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p4_windows_application_host/run.py",
-      "purpose": "ADR-043 EV-0323 synthetic Windows application-host integration; full no-effect and actual target pending",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/implementation/P4_WINDOWS_APPLICATION_HOST_VERIFICATION_HANDOFF.md",
-      "purpose": "ADR-043 one gated target handoff, pending",
-      "status": "implemented"
-    },
-    {
-      "path": "research/probes/p4_windows_application_resource/Popup.cs",
-      "purpose": "ADR-044 EV-0327 exact resource-aware synthetic verification complete; actual programmatic target, no native acceptance",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_windows_application_resource/windows.ps1",
-      "purpose": "ADR-044 EV-0327 exact resource-aware synthetic verification complete; actual programmatic target, no native acceptance",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_windows_application_resource/target.cjs",
-      "purpose": "ADR-044 EV-0327 exact resource-aware synthetic verification complete; actual programmatic target, no native acceptance",
-      "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_windows_application_resource/run.py",
-      "purpose": "ADR-044 EV-0327 exact resource-aware synthetic verification complete; actual programmatic target, no native acceptance",
-      "status": "tested"
-    },
-    {
-      "path": "docs/implementation/P4_RESOURCE_AWARE_VERIFICATION_HANDOFF.md",
-      "purpose": "ADR-044 EV-0327 exact resource-aware synthetic verification complete; actual programmatic target, no native acceptance",
-      "status": "tested"
-    },
-    {
       "path": "tests/portable/custom_reusable_host.test.cjs",
       "purpose": "ADR-045 EV-0329 exact reusable synthetic application-host verification complete 102/102; no actual Windows effects/native acceptance",
       "status": "tested"
@@ -997,46 +672,6 @@
       "path": "tests/portable/custom_reusable_http.test.cjs",
       "purpose": "ADR-045 EV-0329 exact reusable synthetic application-host verification complete 102/102; no actual Windows effects/native acceptance",
       "status": "tested"
-    },
-    {
-      "path": "research/probes/p4_reusable_custom_session/run.py",
-      "purpose": "ADR-045 EV-0329 exact reusable synthetic application-host verification complete 102/102; no actual Windows effects/native acceptance",
-      "status": "tested"
-    },
-    {
-      "path": "docs/implementation/P4_REUSABLE_CUSTOM_SESSION_VERIFICATION_HANDOFF.md",
-      "purpose": "ADR-045 EV-0329 exact reusable synthetic application-host verification complete 102/102; no actual Windows effects/native acceptance",
-      "status": "tested"
-    },
-    {
-      "path": "tools/diagnostics/p4_restored_uac_probe/run.ps1",
-      "purpose": "ADR-046 EV-0331 consumed one-shot source; actual stage 43 STOP, correct limited token, no delivery; historical only, do not execute.",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/p4_restored_uac_probe/probe_helper.cs",
-      "purpose": "ADR-046 EV-0331 consumed one-shot source; actual stage 43 STOP, correct limited token, no delivery; historical only, do not execute.",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/implementation/P4_RESTORED_UAC_PROBE_HANDOFF.md",
-      "purpose": "ADR-046 EV-0331 consumed one-shot source; actual stage 43 STOP, correct limited token, no delivery; historical only, do not execute.",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/p4_settings_probe/run.ps1",
-      "purpose": "ADR-047 consumed EV-0333; actual stage 43 inner ERROR_NOT_FOUND; historical only, do not execute.",
-      "status": "implemented"
-    },
-    {
-      "path": "tools/diagnostics/p4_settings_probe/probe_helper.cs",
-      "purpose": "ADR-047 consumed EV-0333; actual stage 43 inner ERROR_NOT_FOUND; historical only, do not execute.",
-      "status": "implemented"
-    },
-    {
-      "path": "docs/implementation/P4_SETTINGS_DIAGNOSTIC_HANDOFF.md",
-      "purpose": "ADR-047 consumed EV-0333; actual stage 43 inner ERROR_NOT_FOUND; historical only, do not execute.",
-      "status": "implemented"
     },
     {
       "path": "docs/implementation/P4_NOTIFICATION_REGISTRATION_PROPOSAL.md",
@@ -1072,6 +707,11 @@
       "path": "docs/implementation/P4_SDK_DEVELOPMENT_HANDOFF.md",
       "purpose": "ADR-048 exact acquisition gate / compile-surface; acquisition and actual compilation pending.",
       "status": "implemented"
+    },
+    {
+      "path": "docs/evidence/history/2026-12-13-EV-0336-pre-maintenance-continuation.json",
+      "purpose": "Exact pre-EV-0336 historical state with all prior artifact metadata and authority; not live permission.",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1080,7 +720,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0335 12 source invariant checks; pinned SDK acquisition/graph/license review and compile pending. EV-0334 existing runtime inventory and permission ambiguity; EV-0333 stage 43 inner ERROR_NOT_FOUND, ADR-047 consumed. No formal credit.",
+    "evidenceSummary": "EV-0336 doc maintenance only. EV-0335 source pins 5/5 and parser passed by owner screenshot, acquisition invocation boundary reached; terminal receipt pending, no build. EV-0333 stage 43 STOP, limited token and cleanup; EV-0329 102/102 synthetic. No formal credit.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1219,7 +859,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "ADR-048 admits exact pinned SDK acquisition and gated no-effect compile; graph/licence and actual compilation pending. Registration, permission proof, display and FX-14/15 held.",
+      "summary": "ADR-048 exact acquisition/compile grant; owner launcher source preflight passed, invocation boundary reached, terminal receipt pending. No rerun. Graph/licence and compile pending; registration, permission proof, display and FX-14/15 held.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1246,7 +886,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "c3b42c9d36f8c4d371dbc3a2576d6b052e1d158a",
+      "remoteHeadSha": "f57248e11b6a5433341723b206b9081beb1d846e",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1255,7 +895,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0335 ADR-048 acquisition-only candidate prepared, not executed. Run exact pinned handoff docs/implementation/P4_SDK_DEVELOPMENT_HANDOFF.md once in owner-local Administrator PowerShell: official feed, fresh project-local cache, exact SDK 10.0.404, lock graph, NuGet-recorded content hash and archive SHA256/signature checks, allowlisted licence metadata and clipboard receipt. Review resolved graph/licences before no-effect library compilation already authorised; no further approval required for bounded compile. No registration, display, bootstrap activation, installation, system changes, prior replay, production, P5, CI, release or A7. P4 active, FX-14/15 and M03-M05 open; 2/5, 1/3, 13/33, 4/11; R0.",
+  "nextAuthorizedAction": "EV-0336 documentation-only checkpoint. ADR-048 / EV-0335 acquisition launcher reached source preflight PASS and invocation boundary in owner screenshot; no terminal acquisition receipt yet. Do not launch again, overwrite scratch, or assume restore finished. Reconcile existing clipboard/terminal receipt (or read-only status if interrupted), then review locked dependency graph, signatures, audit and licences before no-effect compilation under the existing grant. Registration, bootstrap activation, display, installation and system changes remain held. P4 active, FX-14/15 and M03-M05 open; no P5, production, CI, release or A7. P4 2/5, 1/3; overall 13/33, 4/11; R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1330,10 +970,6 @@
       "role": "Historical receipt; consult exact record for scope, evidence and superseded actions."
     },
     {
-      "path": "docs/evidence/2026-12-12-EV-0295-product-consolidation-review.md",
-      "role": "EV-0295 actual product surface inventory and offline walkthrough, no new product or acceptance credit; prioritize coherent P4 portable user journey."
-    },
-    {
       "path": "docs/evidence/2026-12-12-EV-0296-integrated-v16-reminder-workspace.md",
       "role": "Historical receipt; consult exact record for scope, evidence and superseded actions."
     },
@@ -1350,10 +986,6 @@
       "role": "EV-0298 actual same-host planner/restart and bounded portable FX-13 closure, 99/99 targeted."
     },
     {
-      "path": "docs/evidence/2026-12-12-EV-0299-p4-browser-handoff.md",
-      "role": "EV-0299 actual assessment reminder-impact review, 36/36 affected; browser-only b299 prepared, unexecuted."
-    },
-    {
       "path": "docs/evidence/2026-12-12-EV-0300-p4-integrated-browser-pass.md",
       "role": "EV-0300 owner-observed b299 20/20 COMPLETE; no replay; native authority outstanding."
     },
@@ -1366,20 +998,8 @@
       "role": "EV-0302 owner-observed read-only inventory complete; alternative target probe proposed, no effects or new authority."
     },
     {
-      "path": "docs/evidence/2026-12-13-EV-0303-p4-authorised-target-probe-preparation.md",
-      "role": "EV-0303 ADR-036 single probe approval and source-reviewed preparation; no Windows execution."
-    },
-    {
       "path": "docs/evidence/2026-12-13-EV-0304-p4-target-probe-stop.md",
       "role": "EV-0304 owner-observed target probe STOP, preparation/cancellation/cleanup evidence, read-only diagnosis and consumed authority."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0305-p4-diagnostic-reconciled.md",
-      "role": "EV-0305 read-only diagnostic completed; missing markers and disabled history, root cause unknown, bounded instrumented recovery proposal not authorised."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0306-p4-instrumented-probe-prepared.md",
-      "role": "EV-0306 ADR-037 one instrumented probe explicitly authorised, source-prepared only; exact handoff and prior failure retained."
     },
     {
       "path": "docs/evidence/2026-12-13-EV-0307-p4-stage33-token-stop.md",
@@ -1390,64 +1010,20 @@
       "role": "EV-0308 read-only context completed; disabled Admin Approval Mode explains stage 33, current route parked pending explicit decision."
     },
     {
-      "path": "docs/evidence/2026-12-13-EV-0309-p4-custom-popup-prototype.md",
-      "role": "EV-0309 ADR-038 bounded custom popup/tray prototype prepared; Windows runtime unexecuted; native route still parked."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0310-p4-custom-popup-partial-and-guided-correction.md",
-      "role": "EV-0310 EV-0309 actual target partial STOP, 14/14 model tests, custom popup observed, guided corrected source prepared."
-    },
-    {
       "path": "docs/evidence/2026-12-13-EV-0311-p4-guided-popup-target-reconciled.md",
       "role": "EV-0311 actual guided prototype partial STOP; custom popup, cancellation, tray exit and resource evidence preserved; reopen/layout residuals."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0312-p4-custom-policy-and-layout.md",
-      "role": "EV-0312 automated pure custom delivery policy experiment and source-only UI refinement; actual store integration proposal, no credit."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0313-p4-custom-journal-integration.md",
-      "role": "EV-0313 ADR-039 synthetic integration candidate; real journal tests 15/15, actual v16 suite pending."
     },
     {
       "path": "docs/evidence/2026-12-13-EV-0314-p4-custom-v16-verification-complete.md",
       "role": "EV-0314 actual synthetic v16 integration verification complete 25/25, exact batch consumed, raw evidence owner-local."
     },
     {
-      "path": "docs/evidence/2026-12-13-EV-0315-p4-custom-quiescence-refinement.md",
-      "role": "EV-0315 durable synthetic quiescence refinement 16/16, 12 actual v16 tests pending, combined desktop slice proposed."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0316-p4-combined-desktop-prepared.md",
-      "role": "EV-0316 ADR-040 one combined desktop candidate prepared; actual receipt unit tests 29/29, target pending."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0317-p4-combined-launch-argument-stop.md",
-      "role": "EV-0317 initial combined launcher argument STOP before run, bounded conditional correction; actual target unexecuted."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0318-p4-combined-v16-timing-stop.md",
-      "role": "EV-0318 actual 57/57 regression target evidence and V16 STOP; causal clock defect, exact batch consumed, no combined popup."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0319-p4-timing-corrected-gated-batch.md",
-      "role": "EV-0319 fresh timing correction, exact Node timing 9/9, mandatory database-only gate and combined target pending."
-    },
-    {
       "path": "docs/evidence/2026-12-13-EV-0320-p4-combined-desktop-verification-complete.md",
       "role": "EV-0320 exact corrected combined target COMPLETE 67/67, owner popup confirmation, resource evidence, consumed; no native credit."
     },
     {
-      "path": "docs/evidence/2026-12-13-EV-0321-p4-custom-application-host-integration.md",
-      "role": "EV-0321 ADR-042 synthetic application-host source integration, exact tests and pending real HTTP batch."
-    },
-    {
       "path": "docs/evidence/2026-12-13-EV-0322-p4-custom-application-host-verification-complete.md",
       "role": "EV-0322 exact synthetic application-host verification COMPLETE 26/26; batch consumed; actual Windows host adapter remains held."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0323-p4-windows-application-host-adapter.md",
-      "role": "EV-0323 ADR-043 owned async Windows adapter application-host source, exact 43/43 local tests; one gated target pending."
     },
     {
       "path": "docs/evidence/2026-12-13-EV-0324-p4-windows-host-delivery-unknown.md",
@@ -1458,32 +1034,16 @@
       "role": "EV-0325 read-only resource reserve diagnosis and proposed pre-issuance admission; historical UNKNOWN preserved."
     },
     {
-      "path": "docs/evidence/2026-12-13-EV-0326-p4-resource-aware-admission.md",
-      "role": "EV-0326 resource-aware admission, exact local tests, unchanged thresholds and fresh gated target pending."
-    },
-    {
       "path": "docs/evidence/2026-12-13-EV-0327-p4-resource-aware-host-verification-complete.md",
       "role": "EV-0327 recovered exact 84/84 and actual application-host programmatic completion; ADR-044 consumed; human observation unreported."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0328-p4-reusable-custom-session.md",
-      "role": "EV-0328 ADR-045 reusable synthetic session source, persistent budget, exact local verification and pending actual HTTP."
     },
     {
       "path": "docs/evidence/2026-12-13-EV-0329-p4-reusable-custom-session-verification-complete.md",
       "role": "EV-0329 exact 102/102 reusable service no-effect verification, consumed; fixed P4 closure residuals and proposed sequence disposition."
     },
     {
-      "path": "docs/evidence/2026-12-13-EV-0330-p4-restored-uac-probe-prepared.md",
-      "role": "EV-0330 owner UAC restoration and ADR-046 one fresh bounded candidate; source review only, target pending."
-    },
-    {
       "path": "docs/evidence/2026-12-13-EV-0331-p4-native-setting-stop.md",
       "role": "EV-0331 actual restored-UAC probe STOP and consumed authority, limited helper proved, no delivery."
-    },
-    {
-      "path": "docs/evidence/2026-12-13-EV-0332-p4-settings-diagnostic-prepared.md",
-      "role": "EV-0332 ADR-047 bounded stage 43 diagnostic candidate, source-only checks; Windows target pending."
     },
     {
       "path": "docs/evidence/2026-12-13-EV-0333-p4-registration-route-review.md",
@@ -1496,6 +1056,14 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0335-p4-sdk-development-prepared.md",
       "role": "EV-0335 ADR-048 SDK acquisition gate, source only, owner receipt pending."
+    },
+    {
+      "path": "docs/evidence/history/2026-12-13-EV-0336-pre-maintenance-continuation.json",
+      "role": "Exact pre-maintenance state and full historical inventory; retrieve on demand; no executable authority."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0336-documentation-health.md",
+      "role": "EV-0336 documentation health, pending acquisition receipt and preserved source/acceptance."
     }
   ],
   "existingGovernance": {
@@ -1528,6 +1096,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "42f8a37017adeefa6c965909c1a5f576d3673a75de584fcf8ee44811d9085f20"
+    "canonicalSha256": "2d7708fda2fbc5bb782a6a091c0fe70e0172d56f618d821c43dc20360042f289"
   }
 }

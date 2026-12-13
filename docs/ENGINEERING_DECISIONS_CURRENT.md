@@ -1,6 +1,6 @@
 # AcademIQ | Decision register
 
-**Current decision:** ADR-024 governs phased portable A6. Bounded P0/P1 closed EV-0110/0150; ADR-027 and ADR-028/029/030 consumed, ADR-031 purpose fulfilled. ADR-022/023 retain applicable runtime/feasibility scope. EV-0156 owner-approved local-first diagnostic support and temporary P2 feature hold are governed by [ADVF policy](implementation/DIAGNOSTIC_FRAMEWORK_CURRENT.md). Read native state for live routing. No new installation, CI activation, native expansion, production, release or A7 authority.
+**Current decision:** ADR-024 governs phased portable A6; P0–P3 bounded closure retained. P4 remains active. ADR-048 permits only pinned project-local SDK acquisition, dependency/licence review and no-effect compilation; see [live state](../CONTINUATION_STATE.json) for pending receipt and [phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) for holds. ADR-035 feasibility retained within its limits; prior one-shot grants are historical, not executable. No registration, installation, display, production, CI, release or A7 authority. Decision history below preserves exact decisions at adoption; later dispositions control.
 
 | ID | Decision | Status |
 | --- | --- | --- |

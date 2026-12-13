@@ -1,6 +1,6 @@
 # AcademIQ | Documentation index
 
-Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live state](../CONTINUATION_STATE.json) at verified HEAD. This index is navigation, not independent authority. Current scope and next action: consult live state and scorecard; P0–P3 bounded closure retained; P4 portable active. Dated research and evidence are historical.
+Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live state](../CONTINUATION_STATE.json) at verified HEAD. This index is navigation, not independent authority. Current scope and next action: consult live state and scorecard; P0–P3 bounded closure retained; P4 active; live state controls bounded SDK acquisition/compile and pending receipt. Dated research and evidence are historical.
 
 ## Current authority, product and delivery
 
@@ -17,7 +17,7 @@ Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live
 - **Closed P1:** [Windows target plan](implementation/P1_TARGET_VERIFICATION_PLAN.md), [native academic adapter](../src/native/p1_target/README.md), [completed WSL verification handoff](implementation/P1_WSL_VERIFICATION_HANDOFF.md).
 - **Closed P2:** [closure](evidence/2026-12-12-EV-0223-p2-bounded-closure.md), [portable M05 handoff](implementation/P2_M05_VERIFICATION_HANDOFF.md), [consumed Windows target handoff](implementation/P2_NATIVE_VERIFICATION_HANDOFF.md), [native FX-09 source](../src/native/p2_target/README.md).
 - **Closed P3:** [closure](evidence/2026-12-12-EV-0266-p3-bounded-closure.md), [consumed integrated handoff](implementation/P3_M05_VERIFICATION_HANDOFF.md), [consumed Windows benchmark](implementation/P3_TG04_TARGET_BENCHMARK_PLAN.md).
-- **Active P4:** [implementation and residuals](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md), [integrated workspace evidence](evidence/2026-12-12-EV-0296-integrated-v16-reminder-workspace.md), [portable entry points](../src/portable/README.md).
+- **Active P4:** [implementation and residuals](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md), [SDK handoff (only if admitted by live state)](implementation/P4_SDK_DEVELOPMENT_HANDOFF.md), [registration proposal](implementation/P4_NOTIFICATION_REGISTRATION_PROPOSAL.md), [integrated workspace evidence](evidence/2026-12-12-EV-0296-integrated-v16-reminder-workspace.md), [portable entry points](../src/portable/README.md).
 - [Historical P0 native adapter design](implementation/P0_NATIVE_ADAPTER_PROPOSAL.md), [historical feasibility probe](implementation/P0_NATIVE_PROBE_PLAN.md)
 
 ## Adopted A5 blueprint and implementation contracts
