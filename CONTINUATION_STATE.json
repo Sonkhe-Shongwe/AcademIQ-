@@ -780,6 +780,21 @@
       "path": "tools/diagnostics/p4_sdk_development/RegistrationLifecycleTests.cs",
       "purpose": "EV-0352 thirteen synthetic lifecycle tests, unexecuted.",
       "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/RuntimeAdmissionChecks.cs",
+      "purpose": "EV-0353 exact graph and limited token readback primitives.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/RegistrationCompileHost.cs",
+      "purpose": "EV-0353 self-test-only managed entry point.",
+      "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/compile_registration.py",
+      "purpose": "EV-0353 isolated compile-only runner using existing graph and exact source pins.",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -927,7 +942,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0352: ADR-049 unconsumed; SDK lifecycle/adapter source implemented, no executable or real admission. Exact runtime binding/notification platform, independent permission path, limited token, one-shot custody, ownership/cleanup and offline compile pending. FX-14/15 held.",
+      "summary": "EV-0353: ADR-049 unconsumed; runtime readback/token source and self-test-only managed compile candidate prepared. Actual offline compile, self-tests, bootstrap binding, independent permission method, real admission/custody and apphost staging pending; FX-14/15 held.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -963,7 +978,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0352 actual SDK registration lifecycle/adapter and 13 no-effect tests authored, no entry point or actual admission implementation. Standalone inventory parked; retain existing compile graph/ownership. Next implement exact bootstrap/graph and least-privilege admission, independent read-only permission path, durable one-shot custody and offline compile runner using EV-0343; review existing ownership absence and cleanup guards and icon URI projection. No runtime effects before admission, no Show/install/restore/settings/production/P5/CI/release/A7. P4 2/5, 1/3; overall 13/33, 4/11; R0.",
+  "nextAuthorizedAction": "EV-0353 runtime readback/token/selector and exact graph checks, strict file absence, self-test-only managed entry point (32 authored checks) and isolated compile-only runner prepared. Execute one fresh pinned compile_registration.py with existing absolute Python 3.12 x64, exact Git source pins, original graph/cache and generated inputs, no restore/install/load/run. Review artifact and receipt; actual bootstrap invocation, independent permission path, full admission/custody and native apphost still outstanding. No standalone inventory replay or registration before admission, no Show/settings/production/P5/CI/release/A7. P4 2/5, 1/3; overall 13/33, 4/11; R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1192,6 +1207,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0352-p4-registration-lifecycle-source.md",
       "role": "EV-0352 source-only SDK registration lifecycle, adapter and tests; no native effects or credit."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0353-p4-registration-compile-prepared.md",
+      "role": "EV-0353 runtime admission primitives and managed compile candidate, target compile pending."
     }
   ],
   "existingGovernance": {
@@ -1224,6 +1243,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "3b3c04d220ab62fe7dd70a84a16828f0e190d17e2b77b4f4d944ac022870a5ba"
+    "canonicalSha256": "c3074530aa80ad5e5837a80e262d71dec189eb9ed65bd39358a27ff3452863a8"
   }
 }

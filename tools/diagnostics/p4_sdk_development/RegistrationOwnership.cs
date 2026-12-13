@@ -42,6 +42,15 @@ internal static class RegistrationOwnership
         return key != null;
     }
 
+    // Absence must distinguish a missing object from an inaccessible one.
+    // Access or unexpected filesystem errors propagate; callers fail closed.
+    private static bool FileObjectAbsent(string path)
+    {
+        try { _ = File.GetAttributes(path); return false; }
+        catch (FileNotFoundException) { return true; }
+        catch (DirectoryNotFoundException) { return true; }
+    }
+
     internal static bool IdentityAbsent(string id, string executable, string localIconCache)
     {
         if (!IsCandidateIdentity(id) || !Path.IsPathFullyQualified(executable))
@@ -53,7 +62,7 @@ internal static class RegistrationOwnership
             !Exists(Registry.CurrentUser, AppIds + pathKey) &&
             !Exists(Registry.LocalMachine, AppIds + pathKey) &&
             !Exists(Registry.CurrentUser, Settings + id) &&
-            !File.Exists(Path.Combine(localIconCache, id + ".png"));
+            FileObjectAbsent(Path.Combine(localIconCache, id + ".png"));
     }
 
     internal static HashSet<string> SnapshotClasses(RegistryKey root)

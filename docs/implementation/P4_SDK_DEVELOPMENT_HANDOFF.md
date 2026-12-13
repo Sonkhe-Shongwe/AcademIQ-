@@ -74,3 +74,7 @@ EV-0350 preflight WORKSPACE_PATH_UNSAFE STOP, no export or package results. Stan
 ## EV-0352 (current)
 
 SDK registration lifecycle, real adapter and 13 synthetic tests authored. Library project unchanged; no entry point, real admission implementation or owner-local command. Preserve previous compile and all receipts. Next exact runtime/permission/ownership admission and one batched no-effect compile runner; no standalone inventory replay. [Evidence](../evidence/2026-12-13-EV-0352-p4-registration-lifecycle-source.md).
+
+## EV-0353 (current)
+
+Fresh isolated compile-only batch: `compile_registration.py` in `.academiq-local/p4-sdk-0335/compile-0353`, existing absolute Python 3.12 x64, Administrator PowerShell, arguments exact containing commit and absolute git.exe. Preserve original cache, source, generated inputs and compile-0343 output. Verify runner Git blob and stage raw source by pinned SHA256; no restore/install/load/run, no registration or bootstrap. Self-test-only managed entry point, no real registration mode. Return compact receipt; no blind retry. [Evidence](../evidence/2026-12-13-EV-0353-p4-registration-compile-prepared.md).
