@@ -38,3 +38,7 @@ EV-0341 STRUCTURE_READY consumed; 16 libraries, 1885 listed assets, 29 direct im
 ## EV-0343 (current)
 
 EV-0342 residual property scope and external licence reviewed; dependency admission for isolated Compile only. Exact containing commit/blob of `compile_isolated.py` in fresh ignored `.academiq-local/p4-sdk-0335/compile-0343`, Administrator Windows x64 existing Python 3.12 `-I -B`, no new installs. Verify pins, preflight exact cache and generated inputs, resource reserve, SDK, one Compile target without restore, fresh intermediate/output, no load/run or external effects. Separate stdout/stderr private, clipboard allowlisted receipt. Preserve STOP/unknown no replay. Review DLL evidence before separate registration authority. ADR-048 unchanged.
+
+## EV-0344 (current)
+
+EV-0343 COMPILE_READY consumed; exit 0, 4096-byte DLL fingerprint recorded, no runtime effects. Preserve inputs, output and logs; no replay. ADR-048 fulfilled. Next registration-only SDK feasibility proposal in [EV-0344](../evidence/2026-12-13-EV-0344-p4-sdk-compile-ready.md) awaits separate explicit approval. No local command currently admitted; no execution or registration/display/install until applicable grant. P4 active, original acceptance unchanged.
