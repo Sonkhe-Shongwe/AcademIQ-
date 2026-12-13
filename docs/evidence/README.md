@@ -338,6 +338,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0332 | [Settings diagnostic prepared](2026-12-13-EV-0332-p4-settings-diagnostic-prepared.md) | ADR-047 fresh justified candidate, bounded inner chain/permission result, seven compiled assertions pending, source checks only; no formal credit |
 | EV-0333 | [Registration route review](2026-12-13-EV-0333-p4-registration-route-review.md) | ADR-047 consumed; seven compiled gate assertions, limited token, stage 43 inner ERROR_NOT_FOUND, no delivery, cleanup true; route parked; no formal credit |
 | EV-0334 | [SDK readiness](2026-12-13-EV-0334-p4-sdk-readiness.md) | .NET 10, matching runtime 2.7.2 detected, searched SDK cache empty; exact release permission ambiguity; no new effects or formal credit |
+| EV-0335 | [SDK acquisition prepared](2026-12-13-EV-0335-p4-sdk-development-prepared.md) | ADR-048 project-local restore/audit and gated no-effect compile; 12 source invariants, actual acquisition pending, no product credit |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

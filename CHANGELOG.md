@@ -895,3 +895,7 @@ Reconcile ADR-047 actual STOP inner ERROR_NOT_FOUND, preserve limited-token and 
 ## 2026-12-13 | EV-0334 SDK readiness
 
 Owner inventory and exact upstream release source review; pinned SDK acquisition proposed, independent permission proof required; no new effects or acceptance change.
+
+## 2026-12-13 | EV-0335 pinned SDK development
+
+ADR-048 project-local pinned official package restore/audit and no-effect compile admitted; acquisition gate and inert library prepared, no execution or acceptance change.

@@ -17,3 +17,7 @@ Read-only readiness/source assessment within ADR-035 and existing R0 tools; no o
 ## Readiness result EV-0334
 
 EV-0334 read-only owner inventory confirms x64 PowerShell, .NET SDK 10.0.404, .NET/WindowsDesktop 10.0.15, x64 WindowsAppRuntime.2 and Main.2 2.7.2.0, matching runtime records status 0; no matching development packages in searched NuGet caches. Microsoft stable SDK 2.7.2 published 2026-12-08; exact release source Setting initializes zero (Enabled) and does not visibly check query return. Registration-only candidate proposed; package acquisition and target registration require separate bounded grants; no display on unknown or SDK default alone. [Evidence](../evidence/2026-12-13-EV-0334-p4-sdk-readiness.md). Proposed next step: project-local official pinned NuGet acquisition and source-only/no-effect compile under separate explicit authority, no registration or runtime installation. Registration-only target requires further exact grant. No production stack selected.
+
+## ADR-048 / EV-0335
+
+Project-local acquisition and no-effect compile adopted within exact limits; [acquisition handoff](P4_SDK_DEVELOPMENT_HANDOFF.md) first. No permission ambiguity resolution yet, registration/display still held.
