@@ -433,6 +433,8 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 
 | EV-0405 | [Explicit v16 platform custody binding](2026-12-13-EV-0405-v16-platform-custody-binding.md) | 10/10 scope tests; six v16 core modules source-connected, syntax only; actual Windows driver and affected runtime pending |
 
+| EV-0406 | [Native v16 custody driver and explicit platform host](2026-12-13-EV-0406-v16-native-custody-driver.md) | Client 6/6, native worker/host source; 156-expected-check regression batch prepared |
+
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
 Previous scorecard and index snapshots remain reachable at [pre-audit revision](https://github.com/Sonkhe-Shongwe/AcademIQ-/tree/d58f0cae4d9cbe62360088577426def7a6b4aaf7).

@@ -138,3 +138,154 @@ mod tests{
         active.database_family("snapshot.sqlite",false).unwrap();
     }
 }
+
+
+// Synthetic fixed-root worker. Cooperative trusted host, no renderer or SQL API.
+const CHUNK:usize=65536;
+const FRAME:usize=524288;
+fn uint(s:&str,max:usize)->StoreResult<usize>{
+    let n=s.parse::<usize>().map_err(|_|StoreError::Guard("V16_WIRE_NUMBER"))?;
+    if n>max||n.to_string()!=s{return guard("V16_WIRE_NUMBER");}Ok(n)
+}
+fn unhex(s:&str)->StoreResult<Vec<u8>>{
+    if s.is_empty()||s.len()>CHUNK*2||s.len()%2!=0||!s.bytes().all(|b|b.is_ascii_digit()||(b'a'..=b'f').contains(&b)){return guard("V16_WIRE_CHUNK");}
+    (0..s.len()).step_by(2).map(|i|u8::from_str_radix(&s[i..i+2],16).map_err(|_|StoreError::Guard("V16_WIRE_CHUNK"))).collect()
+}
+fn hex(b:&[u8])->String{b.iter().map(|x|format!("{x:02x}")).collect()}
+enum Transfer { None, Read(Vec<u8>,usize), Write(Vec<u8>,usize) }
+struct V16Worker {
+    roots:[V16PrivateDirectory;2], transfer:Transfer, probes:BTreeSet<String>,
+}
+impl V16Worker {
+    fn parts<'a>(r:&'a str)->StoreResult<(usize,Vec<&'a str>)>{
+        let mut it=r.split('/');
+        let i=match it.next(){Some("0")=>0,Some("1")=>1,_=>return guard("V16_WIRE_ROOT")};
+        let parts:Vec<_>=it.collect();if parts.len()>24{return guard("V16_WIRE_PATH");}
+        for p in &parts{leaf(p)?;}Ok((i,parts))
+    }
+    fn directory(&self,r:&str)->StoreResult<V16PrivateDirectory>{
+        let (i,parts)=Self::parts(r)?;
+        self.roots[i].boundary()?;
+        let mut d=V16PrivateDirectory::open(&self.roots[i].root.path)?;
+        for p in parts {d=d.child(p,false)?;}Ok(d)
+    }
+    fn parent<'a>(&self,r:&'a str)->StoreResult<(V16PrivateDirectory,&'a str)>{
+        let (base,name)=r.rsplit_once('/').ok_or(StoreError::Guard("V16_WIRE_PATH"))?;
+        leaf(name)?;Ok((self.directory(base)?,name))
+    }
+    fn exists(&self,r:&str)->StoreResult<bool>{
+        if matches!(r,"0"|"1"){self.directory(r)?;return Ok(true);}
+        let (d,n)=self.parent(r)?;
+        if !d.present(n)?{return Ok(false);}
+        let p=d.root.path.join(n);
+        let m=io(fs::symlink_metadata(&p))?;
+        let f=open_checked(&p,m.is_dir(),true)?;
+        check_acl(&f,&d.root.user,m.is_dir())?;
+        Ok(true)
+    }
+    fn finish_snapshot(&self,r:&str)->StoreResult<()>{
+        let(d,n)=self.parent(r)?;
+        if n!="snapshot.sqlite"{return guard("V16_SNAPSHOT_NAME");}
+        d.database_family(n,false)?;
+        for suffix in ["-wal","-shm","-journal"]{if d.present(&format!("{n}{suffix}"))?{return guard("V16_SNAPSHOT_SIDECAR");}}
+        let bytes=d.read(n,MAX_BYTES)?.ok_or(StoreError::Guard("V16_SNAPSHOT_MISSING"))?;
+        if bytes.len()<100||&bytes[..16]!=b"SQLite format 3\0"||bytes[18]!=1||bytes[19]!=1{return guard("V16_SNAPSHOT_FORMAT");}
+        let f=io(OpenOptions::new().read(true).write(true).access_mode(0xc0000000|READ_CONTROL|READ_ATTRIBUTES).share_mode(1).custom_flags(OPEN_REPARSE_POINT).open(d.root.path.join(n)))?;
+        check_info(&f,false)?;check_acl(&f,&d.root.user,false)?;io(f.sync_all())?;drop(f);
+        d.database_family(n,false)
+    }
+    fn promote(&self,source:&str,target:&str,digest:&str,len:usize)->StoreResult<()>{
+        if len==0||len>8*1024*1024||!digest_ok(digest){return guard("V16_PROMOTION");}
+        let (a,s) = self.parent(source)?;let(b,t)=self.parent(target)?;
+        if !s.ends_with(".stage")||t!=format!("{digest}.blob"){return guard("V16_PROMOTION");}
+        let x=a.read(s,len)?;let y=b.read(t,len)?;
+        for v in [&x,&y].into_iter().flatten(){if v.len()!=len||hash(v)!=digest{return guard("V16_PROMOTION_INTEGRITY");}}
+        match (x,y){
+            (Some(x),None)=>a.move_new(s,&b,t,&x)?,
+            (Some(_),Some(_))=>{io(fs::remove_file(a.root.path.join(s)))?;a.boundary()?;},
+            (None,Some(_))=>{},
+            _=>return guard("V16_PROMOTION_MISSING"),
+        }
+        if a.present(s)?||b.read(t,len)?.is_none_or(|v|v.len()!=len||hash(&v)!=digest){return guard("V16_PROMOTION_UNKNOWN");}
+        Ok(())
+    }
+    fn command(&mut self,op:&str,a:&[&str])->StoreResult<String>{
+        ordinary_owner()?;
+        for r in &self.roots{r.boundary()?;}
+        let ok=||Ok("OK".to_owned());
+        match (&mut self.transfer,op,a){
+            (Transfer::Read(bytes,off),"PULL",[start,size])=>{
+                let n=uint(size,CHUNK)?;if uint(start,MAX_BYTES)?!=*off||n==0||n>bytes.len()-*off{return guard("V16_WIRE_CHUNK");}
+                let out=hex(&bytes[*off..*off+n]);*off+=n;return Ok(out);
+            },
+            (Transfer::Read(bytes,off),"READ_END",[]) if *off==bytes.len()=>{self.transfer=Transfer::None;return ok();},
+            (Transfer::Write(bytes,limit),"PUSH",[start,data])=>{
+                let chunk=unhex(data)?;
+                if uint(start,MAX_BYTES)?!=bytes.len()||chunk.len()>*limit-bytes.len(){return guard("V16_WIRE_CHUNK");}
+                bytes.extend(chunk);return ok();
+            },
+            (Transfer::Write(bytes,limit),"WRITE_END",[_])|(Transfer::Write(bytes,limit),"MOVE",[_,_]) if bytes.len()==*limit=>{},
+            (Transfer::None,_,_)=>{},
+            _=>return guard("V16_WIRE_STATE"),
+        }
+        match (op,a){
+            ("READY",[])|("CLOSE",[])=>ok(),
+            ("DIR",[r])|("SYNC",[r])=>{self.directory(r)?.boundary()?;ok()},
+            ("EXISTS",[r])=>Ok(if self.exists(r)?{"1"}else{"0"}.into()),
+            ("LIST",[r])=>Ok(self.directory(r)?.names()?.join("|")),
+            ("MKDIR",[r])=>{let(d,n)=self.parent(r)?;d.child(n,true)?;ok()},
+            ("DB",[r])=>{let(d,n)=self.parent(r)?;d.database_family(n,true)?;ok()},
+            ("RESERVE",[r])=>{let(d,n)=self.parent(r)?;d.reserve_database(n)?;ok()},
+            ("SNAPSHOT",[r])=>{self.finish_snapshot(r)?;ok()},
+            ("READ",[r,max])=>{let(d,n)=self.parent(r)?;let b=d.read(n,uint(max,MAX_BYTES)?)?.ok_or(StoreError::Guard("V16_FILE_MISSING"))?;let len=b.len();self.transfer=Transfer::Read(b,0);Ok(len.to_string())},
+            ("WRITE",[size])=>{let n=uint(size,MAX_BYTES)?;self.transfer=Transfer::Write(Vec::with_capacity(n),n);ok()},
+            ("WRITE_END",[r])=>{let Transfer::Write(b,_)=std::mem::replace(&mut self.transfer,Transfer::None)else{return guard("V16_WIRE_STATE")};let(d,n)=self.parent(r)?;d.write_new(n,&b)?;ok()},
+            ("MOVE",[source,target])=>{let Transfer::Write(bytes,_)=std::mem::replace(&mut self.transfer,Transfer::None)else{return guard("V16_WIRE_STATE")};let(a,s)=self.parent(source)?;let(b,t)=self.parent(target)?;a.move_new(s,&b,t,&bytes)?;ok()},
+            ("PROMOTE",[s,t,d,n])=>{self.promote(s,t,d,uint(n,8*1024*1024)?)?;ok()},
+            ("PROBE",[r,name])=>{
+                let suffix=name.strip_prefix(".verify-").ok_or(StoreError::Guard("V16_PROBE_NAME"))?;
+                if suffix.len()!=32||!suffix.bytes().all(|c|c.is_ascii_digit()||(b'a'..=b'f').contains(&c))||self.probes.len()>=1000{return guard("V16_PROBE_NAME");}
+                self.directory(r)?.child(name,true)?;self.probes.insert(format!("{r}/{name}"));ok()
+            },
+            ("REMOVE_PROBE",[r])=>{
+                if !self.probes.contains(*r){return guard("V16_PROBE_SCOPE");}
+                let d=self.directory(r)?;
+                if d.names()?!=vec!["snapshot.sqlite".to_owned()]{return guard("V16_PROBE_INVENTORY");}
+                self.finish_snapshot(&format!("{r}/snapshot.sqlite"))?;
+                io(fs::remove_file(d.root.path.join("snapshot.sqlite")))?;
+                let path=d.root.path.clone();drop(d);io(fs::remove_dir(path))?;
+                self.probes.remove(*r);ok()
+            },
+            _=>guard("V16_WIRE_OPERATION"),
+        }
+    }
+}
+pub(crate) fn serve_v16_custody(active:&Path,generations:&Path,nonce:&str)->StoreResult<()>{
+    use std::io::{Read,Write};
+    ordinary_owner()?;
+    if nonce.len()!=32||!nonce.bytes().all(|c|c.is_ascii_digit()||(b'a'..=b'f').contains(&c)){return guard("V16_WIRE_IDENTITY");}
+    // Roots must be independent, pre-admitted private directories.
+    let a=active.to_str().ok_or(StoreError::Guard("V16_WIRE_ROOT"))?.to_ascii_lowercase();
+    let g=generations.to_str().ok_or(StoreError::Guard("V16_WIRE_ROOT"))?.to_ascii_lowercase();
+    if a==g||a.starts_with(&(g.clone()+"\\"))||g.starts_with(&(a+"\\")){return guard("V16_WIRE_ROOT");}
+    let mut worker=V16Worker{roots:[V16PrivateDirectory::open(active)?,V16PrivateDirectory::open(generations)?],transfer:Transfer::None,probes:BTreeSet::new()};
+    let stdin=std::io::stdin();let stdout=std::io::stdout();let mut reader=stdin.lock();let mut writer=stdout.lock();
+    for seq in 1..=65536usize{
+        let mut header=[0u8;4];io(reader.read_exact(&mut header))?;
+        let size=u32::from_be_bytes(header) as usize;if size==0||size>FRAME{return guard("V16_WIRE_FRAME");}
+        let mut raw=vec![0;size];io(reader.read_exact(&mut raw))?;
+        if !raw.iter().all(|b|*b==9||(32..=126).contains(b)){return guard("V16_WIRE_FRAME");}
+        let frame=std::str::from_utf8(&raw).map_err(|_|StoreError::Guard("V16_WIRE_FRAME"))?;
+        let fields:Vec<_>=frame.split('\t').collect();
+        if fields.len()<3||fields[0]!=nonce||uint(fields[1],65536)?!=seq||(seq==1)!=(fields[2]=="READY"){return guard("V16_WIRE_IDENTITY");}
+        let op=fields[2];let value=worker.command(op,&fields[3..])?;
+        let reply=format!("{nonce}\t{seq}\t{op}\t{value}");
+        if reply.len()>FRAME{return guard("V16_WIRE_FRAME");}
+        if op=="CLOSE"{
+            drop(worker);io(writer.write_all(&(reply.len() as u32).to_be_bytes()))?;io(writer.write_all(reply.as_bytes()))?;io(writer.flush())?;
+            let mut extra=[0];if io(reader.read(&mut extra))?!=0{return guard("V16_WIRE_AFTER_CLOSE");}return Ok(());
+        }
+        io(writer.write_all(&(reply.len() as u32).to_be_bytes()))?;io(writer.write_all(reply.as_bytes()))?;io(writer.flush())?;
+    }
+    guard("V16_WIRE_LIMIT")
+}

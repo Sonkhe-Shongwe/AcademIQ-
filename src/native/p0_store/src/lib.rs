@@ -179,3 +179,10 @@ pub mod private_path;
 pub fn serve_ane_journal_worker(path:&std::path::Path,workspace:&str,nonce:&str,create:bool)->StoreResult<()> {
     private_path::private_store::ane_private_journal::serve_ane_journal(path,workspace,nonce,create)
 }
+
+
+// Bounded synthetic Windows v16 custody worker. Not a production entry point.
+#[cfg(windows)]
+pub fn serve_v16_custody_worker(active:&std::path::Path,generations:&std::path::Path,nonce:&str)->StoreResult<()>{
+    private_path::private_store::file_custody::v16_private_files::serve_v16_custody(active,generations,nonce)
+}
