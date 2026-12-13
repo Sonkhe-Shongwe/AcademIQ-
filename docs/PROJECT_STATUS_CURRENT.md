@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0374 confirmed CS0246 missing System.Core.dll, corrected reference and evidence-reuse recovery prepared. 44/44 retained, no fresh compile/display. ANE 6/9 (66.7%), formal acceptance unchanged.
+Updated 2026-12-13: ADR-052 / EV-0375 exact corrected recovery approved; 44/44 retained subject to local evidence revalidation, no new compile/display yet. ANE 6/9 (66.7%), formal acceptance unchanged.
 
 ## Product development dashboard (primary)
 

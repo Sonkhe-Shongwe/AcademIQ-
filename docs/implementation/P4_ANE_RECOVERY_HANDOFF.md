@@ -1,10 +1,10 @@
-# EV-0374 | Corrected compile recovery (HELD)
+# EV-0375 | Corrected compile recovery (ADR-052 adopted)
 
-PROPOSED ONLY. Do not execute until explicit owner adoption is recorded in live state. The previous EV-0372 batch remains consumed. [Recovery proposal](P4_ANE_TARGET_PROPOSAL_CURRENT.md).
+APPROVED, PREPARED, not issued. Owner adopted exact EV-0374 recovery under ADR-052. Execute once; no replay. The previous EV-0372 batch remains consumed. [Recovery proposal](P4_ANE_TARGET_PROPOSAL_CURRENT.md).
 
-One fresh bounded corrected recovery, under all ADR-051 safeguards, with no replay of EV-0372. Revalidate the prior exact 44/44 gate using original WSL binding, receipt, six suite receipts and log hashes, original Windows archive hash, owner receipt, compile diagnostic and absence of display/compiled artifact; fail closed on mismatch. Reuse unchanged core/workspace/WinForms/supervisor/test pins and existing pinned runtime; no repeated tests if admission passes. Compile isolated presenter once with explicit existing inbox System.Core.dll reference, retain compiler monitor and diagnostic codes, then at most two generic app-owned popups in one interactive session driven by distinct disposable v16 reminders, presentation/closure, mutation fence, restart no replay, exact Windows direct child and bridge exit, owner observation, 350000000-byte ceiling and 500000000-byte reserve, bounded target five minutes. New private attempt directories only; no overwrite or automatic retry. R0, no SDK, new dependencies, installations, settings/UAC/account/startup/task/service changes, production, CI, P5, A7 or release. Original FX-14/15, fully terminated-process and ordinary-user obligations remain open. Requires explicit owner approval before any compile or display.
+One fresh bounded corrected recovery, under all ADR-051 safeguards, with no replay of EV-0372. Revalidate the prior exact 44/44 gate using original WSL binding, receipt, six suite receipts and log hashes, original Windows archive hash, owner receipt, compile diagnostic and absence of display/compiled artifact; fail closed on mismatch. Reuse unchanged core/workspace/WinForms/supervisor/test pins and existing pinned runtime; no repeated tests if admission passes. Compile isolated presenter once with explicit existing inbox System.Core.dll reference, retain compiler monitor and diagnostic codes, then at most two generic app-owned popups in one interactive session driven by distinct disposable v16 reminders, presentation/closure, mutation fence, restart no replay, exact Windows direct child and bridge exit, owner observation, 350000000-byte ceiling and 500000000-byte reserve, bounded target five minutes. New private attempt directories only; no overwrite or automatic retry. R0, no SDK, new dependencies, installations, settings/UAC/account/startup/task/service changes, production, CI, P5, A7 or release. Original FX-14/15, fully terminated-process and ordinary-user obligations remain open. Explicit owner approval recorded under ADR-052; only this pinned macro is admitted.
 
-Historical pre-staged command for use only after adoption. No manual editing; preserves both previous and new attempts.
+Current admitted command. No manual editing; preserves both previous and new attempts.
 
 ```powershell
 & {
@@ -20,7 +20,7 @@ while ($null -ne $i) { if (-not $i.Exists -or ($i.Attributes -band [IO.FileAttri
 git -C $root -c http.version=HTTP/1.1 fetch origin main
 if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
 $runnerPath = 'research/probes/p4_ane_recovery/run.py'
-$rev = git -C $root log -1 --format=%H origin/main -- $runnerPath
+$rev = '37c995fb531dc4cdfd6b2cf8096e6f04f10b51ff'
 if ($LASTEXITCODE -ne 0 -or $rev -notmatch '^[0-9a-f]{40}$') { throw 'REVISION_UNAVAILABLE' }
 $parent = git -C $root rev-parse "$rev^"
 if ($LASTEXITCODE -ne 0 -or $parent -cne 'ca2c08f2030da57160f2b3f62a71970a69ce21e3') { throw 'REVISION_MISMATCH' }
