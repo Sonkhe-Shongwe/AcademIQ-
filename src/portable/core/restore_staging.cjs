@@ -1,4 +1,5 @@
 "use strict";
+const {platformActive,platformCall,isV16Custody}=require('./v16_platform_custody.cjs');
 // Trusted portable restore staging and sealed-generation selection. Not live activation.
 const fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto');
@@ -8,8 +9,8 @@ const hash=b=>createHash('sha256').update(b).digest('hex'),json=o=>Buffer.from(J
 const id=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(s);
 const digest=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
 const fail=s=>{throw Error(s);};
-const exists=p=>{try{fs.lstatSync(p);return true;}catch(e){if(e.code==='ENOENT')return false;throw e;}};
-function mkdir(p){fs.mkdirSync(p,{mode:0o700});syncDir(path.dirname(p));privateDir(p);}
+const exists=p=>platformCall('exists',[p],()=>{try{fs.lstatSync(p);return true;}catch(e){if(e.code==='ENOENT')return false;throw e;}});
+function mkdir(p){platformCall('mkdir',[p],()=>fs.mkdirSync(p,{mode:0o700}));syncDir(path.dirname(p));privateDir(p);}
 function generation(r,k){if(!id(k))fail('RESTORE_SCOPE');return path.join(r,'generation-'+k);}
 function tree(dir,w){if(!id(w))fail('RESTORE_SCOPE');const c=path.join(dir,'custody'),base=path.join(c,w);for(const p of [dir,c,base,...['manifests','stages','blobs'].map(n=>path.join(base,n))])privateDir(p);exact(names(c),[w]);exact(names(base),['manifests','stages','blobs']);return base;}
 const inventoryFor=profile=>profile===16?sessionReminderInventory:profile===15?reminderInventory:profile===14?workloadInventory:profile===13?planningInventory:profile===12?taskDependencyInventory:profile===11?taskManagementInventory:profile===10?personalTargetInventory:profile===9?assessmentInventory:profile?academicInventory:inventory;
@@ -31,7 +32,7 @@ function history(r,w){root(r);if(!id(w))fail('RESTORE_SCOPE');const p=journal(r)
  return {p,rows,prior};}
 function readSelected(r,w,academic){const {prior}=history(r,w);if(!prior)return null;const v=verifyGeneration(r,w,prior.generation,academic);if(v.manifestSha256!==prior.manifestSha256)fail('SELECTION_DIGEST');return Object.freeze({...v,sequence:prior.sequence});}
 function select(r,w,req,academic){const {operationId:op,expectedGeneration,expectedDigest,targetGeneration,targetDigest,replacementConfirmed}=req;if(replacementConfirmed!==true||!id(op)||!id(targetGeneration)||!digest(targetDigest))fail('RESTORE_CONFIRMATION');const {p,rows,prior}=history(r,w);const current=readSelected(r,w,academic),existing=rows.find(x=>x.operationId===op);if(existing){if(existing.generation!==targetGeneration||existing.manifestSha256!==targetDigest||existing.previousGeneration!==expectedGeneration||existing.previousDigest!==expectedDigest)fail('SELECTION_MISMATCH');if(existing.sequence!==current.sequence)fail('STALE_SELECTION');return current;}
- if(expectedGeneration!==(current?.generation??null)||expectedDigest!==(current?.manifestSha256??null)||targetGeneration===current?.generation)fail('STALE_SELECTION');const target=verifyGeneration(r,w,targetGeneration,academic);if(target.manifestSha256!==targetDigest)fail('SELECTION_DIGEST');if(rows.length>=999)fail('SELECTION_LIMIT');const b=json(record(w,rows.length+1,op,prior,target)),intent=path.join(p,'intent-'+op+'.json'),dest=path.join(p,commitName(rows.length+1));if(exists(intent)){if(!read(intent,2048).equals(b))fail('SELECTION_MISMATCH');}else writeNew(intent,b);if(exists(dest))fail('SELECTION_CONFLICT');fs.renameSync(intent,dest);syncDir(p);return readSelected(r,w,academic);}
+ if(expectedGeneration!==(current?.generation??null)||expectedDigest!==(current?.manifestSha256??null)||targetGeneration===current?.generation)fail('STALE_SELECTION');const target=verifyGeneration(r,w,targetGeneration,academic);if(target.manifestSha256!==targetDigest)fail('SELECTION_DIGEST');if(rows.length>=999)fail('SELECTION_LIMIT');const b=json(record(w,rows.length+1,op,prior,target)),intent=path.join(p,'intent-'+op+'.json'),dest=path.join(p,commitName(rows.length+1));if(exists(intent)){if(!read(intent,2048).equals(b))fail('SELECTION_MISMATCH');}else writeNew(intent,b);if(exists(dest))fail('SELECTION_CONFLICT');platformCall('moveNew',[intent,dest,b],()=>fs.renameSync(intent,dest));syncDir(p);return readSelected(r,w,academic);}
 const stageRestore=(b,r,w,k)=>stage(b,r,w,k,false);
 const validateGeneration=(r,w,k)=>verifyGeneration(r,w,k,false);
 const readSelection=(r,w)=>readSelected(r,w,false);

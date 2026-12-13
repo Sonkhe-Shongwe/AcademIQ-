@@ -1,4 +1,5 @@
 "use strict";
+const {platformActive,platformCall,isV16Custody}=require('./v16_platform_custody.cjs');
 // Explicit P0 and P1 private directory bundles; trusted core, serialized custody writers only.
 const fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto'),{DatabaseSync}=require('node:sqlite');
@@ -11,10 +12,10 @@ const id=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(s);
 const digest=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
 const fail=s=>{throw Error(s);};
 const json=o=>Buffer.from(JSON.stringify(o));
-function root(p){if(typeof p!=='string'||!path.isAbsolute(p)||p!==path.resolve(p)||typeof process.getuid!=='function')fail('PRIVATE_CUSTODY_UNVERIFIED');privateDir(p);}
-function names(p){const a=fs.readdirSync(p).sort();if(a.length>3004)fail('BACKUP_LIMIT');return a;}
+function root(p){if(typeof p!=='string'||!path.isAbsolute(p)||p!==path.resolve(p)||!platformActive()&&typeof process.getuid!=='function')fail('PRIVATE_CUSTODY_UNVERIFIED');privateDir(p);}
+function names(p){const a=platformCall('list',[p],()=>fs.readdirSync(p)).sort();if(a.length>3004)fail('BACKUP_LIMIT');return a;}
 function exact(actual,expected){if(JSON.stringify(actual)!==JSON.stringify([...expected].sort()))fail('BACKUP_INVENTORY');}
-function snapshot(file,w,academic){const schema=academic===16?sessionReminderMigrations:academic===15?reminderMigrations:academic===14?workloadMigrations:academic===13?planningMigrations:academic===12?taskDependencyMigrations:academic===11?taskManagementMigrations:academic===10?personalTargetMigrations:academic===9?assessmentMigrations:academic===8?assessmentMigrations.slice(0,8):academic===6?academicMigrations.slice(0,6):academic?academicMigrations:migrations;const db=new DatabaseSync(file,{readOnly:true});try{
+function snapshot(file,w,academic){const schema=academic===16?sessionReminderMigrations:academic===15?reminderMigrations:academic===14?workloadMigrations:academic===13?planningMigrations:academic===12?taskDependencyMigrations:academic===11?taskManagementMigrations:academic===10?personalTargetMigrations:academic===9?assessmentMigrations:academic===8?assessmentMigrations.slice(0,8):academic===6?academicMigrations.slice(0,6):academic?academicMigrations:migrations;if(platformActive())assertPrivateDatabase(file);const db=new DatabaseSync(file,{readOnly:true});try{
  const v=db.prepare('PRAGMA user_version').get().user_version;if(v!==schema.length)fail('BACKUP_SCHEMA');assertSchema(db,schema,v);
  if(db.prepare('PRAGMA integrity_check').all().some(r=>r.integrity_check!=='ok')||db.prepare('PRAGMA foreign_key_check').all().length)fail('DATABASE_INTEGRITY');
  const ledger=db.prepare('SELECT version,checksum FROM schema_migration ORDER BY version').all();if(ledger.length!==v||ledger.some((r,i)=>r.version!==i+1||r.checksum!==hash(schema[i])))fail('MIGRATION_LEDGER');
@@ -31,11 +32,12 @@ function manifest(b,r,w){if(!id(r.id)||r.workspace_id!==w||r.kind!=='FILE_PROMOT
 function closedAssessmentSnapshot(file,raw){
  if(raw.length<100||!raw.subarray(0,16).equals(Buffer.from('SQLite format 3\0'))||raw[18]!==1||raw[19]!==1)fail('ASSESSMENT_SNAPSHOT_FORMAT');
  for(const suffix of ['-wal','-shm','-journal']){
-  try{fs.lstatSync(file+suffix);}catch(e){if(e.code==='ENOENT')continue;throw e;}
+  if(platformActive()){if(!platformCall('exists',[file+suffix],()=>false))continue;}else{try{fs.lstatSync(file+suffix);}catch(e){if(e.code==='ENOENT')continue;throw e;}}
   fail('ASSESSMENT_SNAPSHOT_SIDECAR');
  }
 }
 function inventory(dir,w,source,copy=true,academic=false){
+ if(platformActive()&&academic!==16)fail('V16_PLATFORM_PROFILE');
  const file=path.join(dir,'snapshot.sqlite'),db=read(file,DB_MAX);
  if(academic===16||academic===15||academic===14||academic===13||academic===12||academic===11||academic===10||academic===9||academic===8)closedAssessmentSnapshot(file,db);
  const {version,rows,registered}=snapshot(file,w,academic),entries=[],seen=new Set();let total=db.length;
@@ -66,9 +68,9 @@ function validate(dir,w,academic){root(dir);if(!id(w))fail('BACKUP_SCOPE');const
  const b=read(path.join(dir,'manifest.json'),MANIFEST),marker=read(path.join(dir,'complete.json'),1024);if(!marker.equals(json({version:1,manifestSha256:hash(b)})))fail('BACKUP_MARKER');
  const actual=inventory(dir,w,null,true,academic);if(!b.equals(json(actual)))fail('BACKUP_MANIFEST');exact(listed,['snapshot.sqlite','manifest.json','complete.json',...actual.files.map(x=>x.name)]);return Object.freeze({state:'VERIFIED',schemaVersion:actual.schemaVersion,files:actual.files.length,manifestSha256:hash(b)});
 }
-function create(store,custodyRoot,backupRoot,w,k,academic){root(custodyRoot);root(backupRoot);if(!id(w)||!id(k)||custodyRoot===backupRoot||custodyRoot.startsWith(backupRoot+path.sep)||backupRoot.startsWith(custodyRoot+path.sep))fail('BACKUP_SCOPE');
+function create(store,custodyRoot,backupRoot,w,k,academic){if(platformActive()&&academic!==16)fail('V16_PLATFORM_PROFILE');root(custodyRoot);root(backupRoot);if(!id(w)||!id(k)||custodyRoot===backupRoot||custodyRoot.startsWith(backupRoot+path.sep)||backupRoot.startsWith(custodyRoot+path.sep))fail('BACKUP_SCOPE');
  const source=path.join(custodyRoot,w);for(const p of [source,...['manifests','stages','blobs'].map(n=>path.join(source,n))])privateDir(p);
- const dir=path.join(backupRoot,'backup-'+k);fs.mkdirSync(dir,{mode:0o700});syncDir(backupRoot);
+ const dir=path.join(backupRoot,'backup-'+k);platformCall('mkdir',[dir],()=>fs.mkdirSync(dir,{mode:0o700}));syncDir(backupRoot);
  return store.withSnapshot(w,path.join(dir,'snapshot.sqlite'),()=>{syncDir(dir);const m=inventory(dir,w,source,true,academic),b=json(m);if(b.length>MANIFEST)fail('BACKUP_LIMIT');writeNew(path.join(dir,'manifest.json'),b);
   const verified=inventory(dir,w,null,true,academic);if(!b.equals(json(verified)))fail('BACKUP_MANIFEST');exact(names(dir),['snapshot.sqlite','manifest.json',...m.files.map(x=>x.name)]);
   writeNew(path.join(dir,'complete.json'),json({version:1,manifestSha256:hash(b)}));return validate(dir,w,academic);});
@@ -106,6 +108,7 @@ const sessionReminderInventory=(dir,w,source,copy=true)=>inventory(dir,w,source,
 // Explicit offline v6 profile. Caller must serialize all DB/custody writers.
 // Does not mutate the source database, migrate it or admit v6 into v7 restore.
 function createOfflineBackup(file,custodyRoot,backupRoot,w,k,profile){
+ if(platformActive())fail('V16_PLATFORM_PROFILE');
  assertPrivateDatabase(file);if(!fs.existsSync(file))fail('BACKUP_SCHEMA');
  const db=new DatabaseSync(file,{readOnly:true});
  try{

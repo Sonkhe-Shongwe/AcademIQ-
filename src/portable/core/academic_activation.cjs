@@ -1,4 +1,5 @@
 "use strict";
+const {platformActive,platformCall,isV16Custody}=require('./v16_platform_custody.cjs');
 // Trusted single-controller portable academic activation; no renderer paths,
 // native scheduler, worker process integration or power-loss claim.
 const fs=require('node:fs'),path=require('node:path');
@@ -18,8 +19,8 @@ const id=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(s);
 const digest=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
 const fail=s=>{throw Error(s);};
 const LIMIT=2147483647,MAX_EPOCH=100,MAX_RULES=1000,RECORD_MAX=512*1024;
-const exists=p=>{try{fs.lstatSync(p);return true;}catch(e){if(e.code==='ENOENT')return false;throw e;}};
-function mkdir(p){fs.mkdirSync(p,{mode:0o700});syncDir(path.dirname(p));privateDir(p);}
+const exists=p=>platformCall('exists',[p],()=>{try{fs.lstatSync(p);return true;}catch(e){if(e.code==='ENOENT')return false;throw e;}});
+function mkdir(p){platformCall('mkdir',[p],()=>fs.mkdirSync(p,{mode:0o700}));syncDir(path.dirname(p));privateDir(p);}
 function child(p){if(!exists(p))mkdir(p);privateDir(p);return p;}
 const occurrence=(w,k)=>'occ-'+hash(JSON.stringify([w,k,'single']));
 const publicSelection=r=>r?Object.freeze({epoch:r.epoch,generation:r.generation,manifestSha256:r.manifestSha256}):null;
@@ -28,12 +29,12 @@ function canonicalWater(map){return [...map.entries()].sort((a,b)=>a[0]<b[0]?-1:
 function water(rows){if(!Array.isArray(rows)||rows.length>MAX_RULES)fail('ACTIVATION_RULE_LIMIT');const m=new Map();for(const row of rows){if(!Array.isArray(row)||row.length!==2||!/^occ-[a-f0-9]{64}$/.test(row[0])||!Number.isInteger(row[1])||row[1]<1||row[1]>LIMIT||m.has(row[0]))fail('ACTIVATION_WATER');m.set(...row);}if(!same(rows,canonicalWater(m)))fail('ACTIVATION_WATER');return m;}
 function merge(m,rows){for(const [k,n] of water(rows))m.set(k,Math.max(m.get(k)||0,n));if(m.size>MAX_RULES)fail('ACTIVATION_RULE_LIMIT');return m;}
 function readWater(db,w){const rows=db.prepare('SELECT occurrence_id,MAX(generation) AS generation FROM reminder_intent WHERE workspace_id=? GROUP BY occurrence_id ORDER BY occurrence_id LIMIT 1001').all(w).map(r=>[r.occurrence_id,r.generation]);water(rows);return rows;}
-function databaseWater(file,w){const db=new DatabaseSync(file,{readOnly:true});try{return readWater(db,w);}finally{db.close();}}
+function databaseWater(file,w){if(platformActive())assertPrivateDatabase(file);const db=new DatabaseSync(file,{readOnly:true});try{return readWater(db,w);}finally{db.close();}}
 // Conservative v16 activation gate: do not discard an uncertain external effect.
 // A trusted adapter's final receipts are inputs, never inferred from a timeout.
 // Pending unissued schedules are harmless and will be superseded by suppression.
 function assertRestoreSafe(file,w){
- const db=new DatabaseSync(file,{readOnly:true});try{
+ if(platformActive())assertPrivateDatabase(file);const db=new DatabaseSync(file,{readOnly:true});try{
   if(db.prepare(`SELECT 1 FROM reminder_operation s LEFT JOIN reminder_operation c
    ON c.workspace_id=s.workspace_id AND c.occurrence_id=s.occurrence_id AND c.generation=s.generation AND c.kind='CANCEL'
    WHERE s.workspace_id=? AND s.kind='SCHEDULE' AND COALESCE((
@@ -46,7 +47,7 @@ function assertRestoreSafe(file,w){
 // Capacity is checked on the verified sealed target before making a copy.
 // Absent historical identities remain in the journal high-water map.
 function assertRestoreCapacity(file,w,high){
- const db=new DatabaseSync(file,{readOnly:true});try{
+ if(platformActive())assertPrivateDatabase(file);const db=new DatabaseSync(file,{readOnly:true});try{
   const rows=readWater(db,w),combined=merge(new Map(high),rows);
   for(const [k] of rows)if(combined.get(k)>=LIMIT)fail('ACTIVATION_GENERATION_LIMIT');
   if(db.prepare('SELECT 1 FROM reminder_rule WHERE workspace_id=? AND version>=? LIMIT 1').get(w,LIMIT))fail('ACTIVATION_REMINDER');
@@ -67,9 +68,9 @@ function history(j,w,assessment=false){const all=names(j);if(all.length>1000||al
 function verifyLive(store,dir,w,assessment=false){
  // Snapshot under the existing trusted lease; verify the live inventory without
  // writing into the sealed generation. Only delete a generated successful probe.
- const temp=fs.mkdtempSync(path.join(dir,'.verify-'));
+ const temp=platformCall('makeProbe',[dir],()=>fs.mkdtempSync(path.join(dir,'.verify-')));
  const out=store.withSnapshot(w,path.join(temp,'snapshot.sqlite'),()=>{(assessment===16?sessionReminderInventory:assessment===14?workloadInventory:assessment===13?planningInventory:assessment===12?taskDependencyInventory:assessment===11?taskManagementInventory:assessment===10?personalTargetInventory:assessment?assessmentInventory:academicInventory)(temp,w,path.join(dir,'custody',w),false);return databaseWater(path.join(temp,'snapshot.sqlite'),w);});
- fs.rmSync(temp,{recursive:true});return out;
+ platformCall('removeProbe',[temp],()=>fs.rmSync(temp,{recursive:true}));return out;
 }
 function copyCandidate(gens,dir,w,target,assessment=false){
  const validate=assessment===16?validateSessionReminderGeneration:assessment===14?validateWorkloadGeneration:assessment===13?validatePlanningGeneration:assessment===12?validateTaskDependencyGeneration:assessment===11?validateTaskManagementGeneration:assessment===10?validatePersonalTargetGeneration:assessment?validateAssessmentGeneration:validateAcademicGeneration,inventory=assessment===16?sessionReminderInventory:assessment===14?workloadInventory:assessment===13?planningInventory:assessment===12?taskDependencyInventory:assessment===11?taskManagementInventory:assessment===10?personalTargetInventory:assessment?assessmentInventory:academicInventory;
@@ -128,6 +129,7 @@ function reconcile(file,w,op,high,assessment=false){
  }catch(e){if(begun)db.exec('ROLLBACK');throw e;}finally{db.close();}
 }
 function openControllerInternal({root:base,generations:gens,workspaceId:w,boundary,enabledOperations,syntheticCustomOnly=false},assessment){
+ if(platformActive()&&(assessment!==16||syntheticCustomOnly!==true))fail('V16_PLATFORM_PROFILE');
  if(typeof syntheticCustomOnly!=='boolean'||syntheticCustomOnly&&assessment!==16)fail('ACTIVATION_PROFILE');
  const validateGeneration=assessment===16?validateSessionReminderGeneration:assessment===14?validateWorkloadGeneration:assessment===13?validatePlanningGeneration:assessment===12?validateTaskDependencyGeneration:assessment===11?validateTaskManagementGeneration:assessment===10?validatePersonalTargetGeneration:assessment?validateAssessmentGeneration:validateAcademicGeneration,validateBackup=assessment===16?validateSessionReminderBackup:assessment===14?validateWorkloadBackup:assessment===13?validatePlanningBackup:assessment===12?validateTaskDependencyBackup:assessment===11?validateTaskManagementBackup:assessment===10?validatePersonalTargetBackup:assessment?validateAssessmentBackup:validateAcademicBackup,createBackup=assessment===16?createSessionReminderBackup:assessment===14?createWorkloadBackup:assessment===13?createPlanningBackup:assessment===12?createTaskDependencyBackup:assessment===11?createTaskManagementBackup:assessment===10?createPersonalTargetBackup:assessment?createAssessmentBackup:createAcademicBackup,openStore=assessment===16?openSessionReminderStore:assessment===14?openWorkloadStore:assessment===13?openPlanningStore:assessment===12?openTaskDependencyStore:assessment===11?openTaskManagementStore:assessment===10?openPersonalTargetStore:assessment?openAssessmentStore:openAcademicStore,schema=assessment===16?sessionReminderMigrations:assessment===14?workloadMigrations:assessment===13?planningMigrations:assessment===12?taskDependencyMigrations:assessment===11?taskManagementMigrations:assessment===10?personalTargetMigrations:assessment?assessmentMigrations:academicMigrations;
  root(base);root(gens);if(!id(w)||base===gens||base.startsWith(gens+path.sep)||gens.startsWith(base+path.sep)||!Array.isArray(enabledOperations)||!boundary)fail('ACTIVATION_SCOPE');
@@ -135,7 +137,7 @@ function openControllerInternal({root:base,generations:gens,workspaceId:w,bounda
  // All admitted operations use this facade; arbitrary direct opens are outside
  // this trusted-core boundary. Kernel releases lock on process termination.
  const lockFile=path.join(base,'lease.sqlite');assertPrivateDatabase(lockFile);
- if(!exists(lockFile)){try{fs.closeSync(fs.openSync(lockFile,'wx',0o600));syncDir(base);}catch(e){if(e.code!=='EEXIST')throw e;}}
+ if(!exists(lockFile)){try{platformCall('reserveDatabase',[lockFile],()=>fs.closeSync(fs.openSync(lockFile,'wx',0o600)));syncDir(base);}catch(e){if(e.code!=='EEXIST')throw e;}}
  assertPrivateDatabase(lockFile);const lease=new DatabaseSync(lockFile);let locked=false,closed=false,store=null,selected=null,busy=false;
  function release(){try{if(locked)lease.exec('ROLLBACK');}finally{locked=false;lease.close();}}
  try{lease.exec('PRAGMA busy_timeout=0; BEGIN IMMEDIATE');locked=true;}catch(e){lease.close();fail('ACTIVATION_LEASE_BUSY');}
@@ -163,7 +165,7 @@ function openControllerInternal({root:base,generations:gens,workspaceId:w,bounda
    else {if(names(base).some(n=>!['lease.sqlite','lease.sqlite-journal','lease.sqlite-wal','lease.sqlite-shm'].includes(n)))fail('ACTIVATION_PROFILE');writeNew(marker,profile);}
   }else if(exists(marker))fail('ACTIVATION_PROFILE');
   j=child(path.join(base,'journal'));preserved=child(path.join(base,'preserved'));selected=history(j,w,assessment).at(-1)||null;if(selected)store=openActive(selected);}catch(e){release();throw e;}
- function available(){if(closed||busy||!locked)fail('ACTIVATION_UNAVAILABLE');const actual=history(j,w,assessment).at(-1)||null;if(!same(actual,selected)||!!store!==!!selected)fail('ACTIVATION_REOPEN_REQUIRED');}
+ function available(){if(closed||busy||!locked)fail('ACTIVATION_UNAVAILABLE');if(platformActive())assertPrivateDatabase(lockFile);const actual=history(j,w,assessment).at(-1)||null;if(!same(actual,selected)||!!store!==!!selected)fail('ACTIVATION_REOPEN_REQUIRED');}
  function at(epoch){available();if(!selected||epoch!==selected.epoch)fail('STALE_STORE_EPOCH');}
  function run(epoch,f){at(epoch);busy=true;try{return f();}finally{busy=false;}}
  const ctx=Object.freeze({workspaceId:w,enabledOperations:Object.freeze([...enabledOperations])});
@@ -219,7 +221,7 @@ function openControllerInternal({root:base,generations:gens,workspaceId:w,bounda
     const intent=path.join(j,'intent-'+op+'.json'),dest=path.join(j,'commit-'+String(rec.epoch).padStart(4,'0')+'.json');
     writeNew(intent,b);if(exists(dest))fail('ACTIVATION_CONFLICT');
     if(store){store.close();store=null;}
-    fs.renameSync(intent,dest);syncDir(j);
+    platformCall('moveNew',[intent,dest,b],()=>fs.renameSync(intent,dest));syncDir(j);
     selected=rec;store=openActive(rec);return publicSelection(selected);
    }finally{busy=false;}
   },
@@ -234,4 +236,6 @@ const openTaskDependencyController=q=>openControllerInternal(q,12);
 const openPlanningController=q=>openControllerInternal(q,13);
 const openWorkloadController=q=>openControllerInternal(q,14);
 const openSessionReminderController=q=>openControllerInternal(q,16);
-module.exports={openSessionReminderController,openWorkloadController,openPlanningController,openTaskDependencyController,openController,openAssessmentController,openPersonalTargetController,openTaskManagementController};
+// Explicit trusted synthetic entry point; driver must be admitted independently.
+function openPlatformSessionReminderController(config,custody){if(!isV16Custody(custody)||config?.syntheticCustomOnly!==true)fail('V16_PLATFORM_PROFILE');return custody.wrap(()=>openControllerInternal(config,16));}
+module.exports={openPlatformSessionReminderController,openSessionReminderController,openWorkloadController,openPlanningController,openTaskDependencyController,openController,openAssessmentController,openPersonalTargetController,openTaskManagementController};

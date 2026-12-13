@@ -1,4 +1,5 @@
 "use strict";
+const {platformActive,platformCall,isV16Custody}=require('./v16_platform_custody.cjs');
 const fs=require('node:fs');
 const path=require('node:path');
 const {DatabaseSync}=require('node:sqlite');
@@ -7,6 +8,7 @@ const fail=code=>{throw new Error(code);};
 // verification is a separate target gate, not inferred from Windows mode bits.
 function assertPrivateDatabase(file){
  if(typeof file!=='string'||!path.isAbsolute(file)||file!==path.resolve(file)||file.includes('\0'))fail('TRUSTED_PATH_REQUIRED');
+ if(platformActive())return platformCall('assertDatabase',[file],()=>false);
  if(typeof process.getuid!=='function')fail('PRIVATE_CUSTODY_UNVERIFIED');
  const root=path.dirname(file),owner=process.getuid(),dir=fs.lstatSync(root);
  if(!dir.isDirectory()||dir.uid!==owner||(dir.mode&0o077)!==0||fs.realpathSync(root)!==root)fail('PRIVATE_DIRECTORY_REQUIRED');

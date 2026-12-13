@@ -1,4 +1,5 @@
 "use strict";
+const {platformActive,platformCall,isV16Custody}=require('./v16_platform_custody.cjs');
 // Portable, trusted-core-only SQLite adapter; no renderer path or SQL API.
 const {DatabaseSync}=require('node:sqlite');
 const {createHash}=require('node:crypto');
@@ -55,9 +56,10 @@ function migrate(db,file,migrations){
 }
 function boundedJson(v){if(!v||typeof v!=='object'||Array.isArray(v))fail('INVALID_RESULT');const s=JSON.stringify(v);if(typeof s!=='string'||Buffer.byteLength(s)>65536)fail('RESULT_LIMIT');return s;}
 function openStoreInternal(file,academicEnabled,assessmentEnabled=false,personalTargets=false,taskManagement=false,taskDependencies=false,planningEnabled=false,workloadEnabled=false,reminderEnabled=false,sessionRetirementEnabled=false){
+ if(platformActive()&&!sessionRetirementEnabled)fail('V16_PLATFORM_PROFILE');
  const migrationsForStore=sessionRetirementEnabled?sessionReminderMigrations:reminderEnabled?reminderMigrations:workloadEnabled?workloadMigrations:planningEnabled?planningMigrations:taskDependencies?taskDependencyMigrations:taskManagement?taskManagementMigrations:personalTargets?personalTargetMigrations:assessmentEnabled?assessmentMigrations:academicEnabled?academicMigrations:migrations;
  assertPrivateDatabase(file);
- if(!fs.existsSync(file))fs.closeSync(fs.openSync(file,'wx',0o600));
+ if(!platformCall('exists',[file],()=>fs.existsSync(file)))platformCall('reserveDatabase',[file],()=>fs.closeSync(fs.openSync(file,'wx',0o600)));
  assertPrivateDatabase(file);
  const db=new DatabaseSync(file);let busy=false,closed=false;
  try{db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=1000;');
@@ -75,7 +77,7 @@ function openStoreInternal(file,academicEnabled,assessmentEnabled=false,personal
   ledger(db,version(db),assessmentMigrations);assertSchema(db,assessmentMigrations,version(db));
   if(db.prepare('SELECT count(*) n FROM custody_operation').get().n||db.prepare('SELECT count(*) n FROM document_blob').get().n)fail('P2_CUSTODY_UPGRADE_REQUIRED');
  }migrate(db,file,migrationsForStore);db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;');}catch(e){db.close();throw e;}
- const available=()=>{if(closed||busy)fail('STORE_UNAVAILABLE');};
+ const available=()=>{if(closed||busy)fail('STORE_UNAVAILABLE');if(platformActive())assertPrivateDatabase(file);};
  const workspace=w=>db.prepare('SELECT id,name,zone,version FROM workspace WHERE id=?').get(w);
  function validateWorkspace(w,name,zone){if(!id(w)||typeof name!=='string'||!name.trim()||name.length>200||typeof zone!=='string'||zone.length>100)fail('INVALID_WORKSPACE');try{new Intl.DateTimeFormat('en',{timeZone:zone});}catch{fail('INVALID_ZONE');}}
  return Object.freeze({
@@ -109,14 +111,14 @@ function openStoreInternal(file,academicEnabled,assessmentEnabled=false,personal
      updateWorkspace(expected,name,zone){guard();validateWorkspace(w,name,zone);if(changed||!integer(expected)||expected===2147483647)fail('INVALID_VERSION');if(db.prepare('UPDATE workspace SET name=?,zone=?,version=version+1 WHERE id=? AND version=?').run(name,zone,w,expected).changes!==1)fail('STALE_VERSION');invalidate();changed=true;},
      appendEvent(k,kind,payload){guard();if(!changed||!id(k)||!id(kind)||eventCommand)fail('INVALID_EVENT');db.prepare('INSERT INTO domain_event SELECT ?,COALESCE(MAX(seq),0)+1,?,?,?,?,?,? FROM domain_event WHERE workspace_id=?').run(w,k,kind,w,workspace(w).version,Date.now(),boundedJson(payload),w);eventCommand=k;}
     });
-    const out=callback(tx);if(out&&typeof out.then==='function')fail('ASYNC_TRANSACTION');if(changed&&(!receipt||eventCommand!==receipt))fail('MISSING_ATOMIC_RECEIPT_EVENT');db.exec('COMMIT');started=false;return out;
+    const out=callback(tx);if(out&&typeof out.then==='function')fail('ASYNC_TRANSACTION');if(changed&&(!receipt||eventCommand!==receipt))fail('MISSING_ATOMIC_RECEIPT_EVENT');db.exec('COMMIT');started=false;if(platformActive())assertPrivateDatabase(file);return out;
    }catch(e){if(started)db.exec('ROLLBACK');throw e;}finally{live=false;busy=false;}
   },
   // Trusted synchronous snapshot lease. Caller serializes all custody writers.
-  withSnapshot(w,dest,callback){available();if(!id(w)||!workspace(w)||typeof callback!=='function')fail('INVALID_SCOPE');assertPrivateDatabase(dest);if(fs.existsSync(dest))fail('SNAPSHOT_EXISTS');
-   busy=true;try{if(db.prepare('PRAGMA page_count').get().page_count*db.prepare('PRAGMA page_size').get().page_size>32*1024*1024)fail('SNAPSHOT_LIMIT');db.prepare('VACUUM INTO ?').run(dest);fs.chmodSync(dest,0o600);const fd=fs.openSync(dest,'r');try{fs.fsyncSync(fd);}finally{fs.closeSync(fd);}const out=callback();if(out&&typeof out.then==='function')fail('ASYNC_SNAPSHOT');return out;}finally{busy=false;}
+  withSnapshot(w,dest,callback){available();if(!id(w)||!workspace(w)||typeof callback!=='function')fail('INVALID_SCOPE');assertPrivateDatabase(dest);if(platformCall('exists',[dest],()=>fs.existsSync(dest)))fail('SNAPSHOT_EXISTS');
+   busy=true;try{if(db.prepare('PRAGMA page_count').get().page_count*db.prepare('PRAGMA page_size').get().page_size>32*1024*1024)fail('SNAPSHOT_LIMIT');db.prepare('VACUUM INTO ?').run(dest);platformCall('finishSnapshot',[dest],()=>{fs.chmodSync(dest,0o600);const fd=fs.openSync(dest,'r');try{fs.fsyncSync(fd);}finally{fs.closeSync(fd);}});if(platformActive()){assertPrivateDatabase(file);assertPrivateDatabase(dest);}const out=callback();if(out&&typeof out.then==='function')fail('ASYNC_SNAPSHOT');return out;}finally{busy=false;}
   },
-  close(){available();db.close();closed=true;}
+  close(){if(platformActive()){if(closed||busy)fail('STORE_UNAVAILABLE');}else available();db.close();closed=true;}
  });
 }
 const openStore=file=>openStoreInternal(file,false);
