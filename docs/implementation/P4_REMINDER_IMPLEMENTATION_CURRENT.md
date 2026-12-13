@@ -35,3 +35,5 @@ The [evidence register](../evidence/README.md) retains EV-0267 through EV-0362, 
 [Exact pre-maintenance P4 guide](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/f57248e11b6a5433341723b206b9081beb1d846e/docs/implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md) preserves the complete previous chronology and source pointers.
 
 EV-0365 adds the trusted synthetic ANE host profile and platform-neutral policy gating; existing journal/custody and renderer authority unchanged. See [ANE architecture](P4_ANE_ARCHITECTURE_CURRENT.md). No actual integrated or native credit.
+
+EV-0366: exact Node policy tests 20/20; [current synthetic verification handoff](P4_ANE_VERIFICATION_HANDOFF.md) prepared for actual v16/HTTP/UI (27 checks), not executed. Native route remains parked.

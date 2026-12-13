@@ -31,3 +31,5 @@ Current source: [session](../../src/portable/core/custom_delivery_session.cjs), 
 No production stack/dependency selection, no OS configuration change, no new native experiment or real adapter activation authorized by this direction alone.
 
 EV-0365: added [ANE policy and host seam](../../src/portable/core/ane_session_host.cjs), explicit trusted synthetic workspace profile and notification-centre status. Consent, visible/hidden/exited session, quiet period, presentation and resource availability gate issuance without changing the existing journal. Unknown effects, historical profiles and synthetic 32-attempt limit retained. 20/20 connector V8 policy/delegate tests passed; actual v16/HTTP/UI runtime and standard-user Windows evidence not yet executed. No persisted production preference or real adapter is implied.
+
+EV-0366: independently reran exact 20 policy cases in Node, 20/20 (same checks, not additive). Added four actual synthetic ANE HTTP journeys and one 27-check affected batch using existing runtime. [Current verification handoff](P4_ANE_VERIFICATION_HANDOFF.md) prepared, not issued. Full integrated result still pending; no new product credit.

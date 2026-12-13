@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0365 reconciles native preflight STOP and implements ANE synthetic session policy/host seam; 20/20 isolated V8 checks passed. Actual integrated v16/HTTP/UI and target evidence pending. No acceptance change.
+Updated 2026-12-13: EV-0366 exact ANE policy 20/20 independently confirmed in Node; actual integration and affected regression batch prepared (27 checks), not run. No acceptance change.
 
 ## Product development dashboard (primary)
 
