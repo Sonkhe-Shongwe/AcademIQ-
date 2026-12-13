@@ -835,3 +835,7 @@ Corrected target launch passed all 57 regressions; combined vertical slice stopp
 ## 2026-12-13 | EV-0319 timing corrected gated batch
 
 ADR-041; shared fresh-time database flow, exact timing tests 9/9, mandatory complete no-effect v16 gate before one fresh combined Windows execution. Target pending, prior attempts retained, no acceptance change.
+
+## 2026-12-13 | EV-0320 combined custom desktop verification complete
+
+ADR-041 exact owner-launched batch 67/67; database-only gate and actual combined custom popup complete, one readable popup confirmed, all combined flags true, sampled resource limits met. Batch consumed, original native acceptance held. No source or acceptance change.
