@@ -811,3 +811,7 @@ Isolated policy final 34/34 V8 synthetic assertions, layout/restore source refin
 ## 2026-12-13 | EV-0313 durable custom journal
 
 ADR-039 admits isolated synthetic integration. Actual SQLite journal 15/15 with controller double; actual v16 tests authored pending, one automated batch. No scope or acceptance change.
+
+## 2026-12-13 | EV-0314 custom v16 verification complete
+
+Owner-launched ADR-039 automated batch 25/25 including 10 actual synthetic v16 controller cases. Exit 0, no failures/skips; exact batch consumed. Actual combined desktop adapter, production binding and native acceptance remain open.

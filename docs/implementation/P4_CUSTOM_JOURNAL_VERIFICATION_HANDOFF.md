@@ -1,4 +1,6 @@
-# EV-0313 | One automated verification batch (ADR-039)
+# EV-0313 | One automated verification batch (ADR-039, consumed)
+
+**Do not execute again.** [EV-0314](../evidence/2026-12-13-EV-0314-p4-custom-v16-verification-complete.md) records COMPLETE 25/25, exit 0. Historical instructions retained below.
 
 Execute only the containing pinned revision admitted by live state. Exact parent 58f2b0f36e9c94a77c0b986a53239e7067a1a700. Administrator PowerShell in existing primary clone; use existing default non-root Ubuntu-24.04 WSL private companion, no installation or settings changes. Fetch without checkout/merge, create fresh ignored .academiq-local/p4-custom-0313, git archive only src/portable/core, docs/implementation/A5_REQUEST_SCHEMAS.json and research/probes/p4_custom_integration. Extract runner and verify its exact Git blob c94529a9d93daa2d60dbd00966c6b6d8f03c5593 before launch. Invoke python3 -S -B through WSL with archive converted via wslpath, and exact containing revision. Do not replay on STOP/interruption. Preserve raw outputs and all earlier attempts.
 
