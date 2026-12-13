@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0394 ADR-057 approved exact no-compile recovery, 53 retained tests, eight isolated cases; PREPARED not ISSUED. ANE 7/9 (77.8%); formal P4 2/5, 1/3.
+Updated 2026-12-13: EV-0395 actual automatic TARGET_COMPLETE; ANE-08 earned, 53 retained +8 actual tests, explicit exit/restart and clean settlement. ANE 8/9 (88.9%); ANE-09 next. Formal P4 2/5, 1/3 unchanged.
 
 ## Product development dashboard (primary)
 

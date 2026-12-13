@@ -50,7 +50,8 @@
         "EV-0388 ADR-055 consumed by owner-returned STOP/CLEANUP/TRAY_INTENT_UNKNOWN, 38/38 affected automated tests passed, child exit observed code 0 and bridge exit observed not forced; owner observations null, explicit tray exit and restart unverified. No replay. Read-only retained evidence reconciliation and source/no-effect correction permitted; fresh target authority required.",
         "ADR-056 / EV-0391: Owner explicitly authorises the EV-0390 fully automatic ANE-08 verification batch under all existing safeguards, exact candidate 3c064c6442f9969908c5d4784c7e92ddd4897edf. One fresh bounded attempt: revalidate retained 38/38 affected gate, source/runtime/archive and 12 suite plus two target log hashes, run 15 changed actual Node tests, compile the four isolated test-only native sources with existing signed inbox compiler/references, then one owned supervised interactive synthetic session with at most two distinct notifications, automatic closure, four ordered nonce-bound actual owned WinForms callbacks and independent intent/transition receipts. Explicit exit, journal restart/no replay, exact owned process settlement, mutation fencing, existing 350000000-byte combined ceiling, 200000000-byte Linux envelope, 500000000-byte reserve, 95-second interaction and 115-second supervisor limits. Prior EV-0389 human observations retained, not new human observations or newly demonstrated shell visibility. No global input injection, automatic retry, replay ADR-055, SDK, new dependencies, install, settings/UAC/account/startup/task/service changes, production, CI, paid services, P5, A7 or release. Administrator PowerShell and private WSL existing custody; R0. Original FX-14/15, fully terminated-process and ordinary-user obligations remain. PREPARED not ISSUED.",
         "EV-0392 ADR-056 consumed by STOP/TRAY/DELIVERY_UNKNOWN at TARGET_SECOND_HIDDEN_POPUP; 38/38 gate reused and 15/15 changed tests passed; process exit observed, second delivery settlement unknown. No replay. Read-only diagnosis and source/no-effect corrections only; fresh target authority required.",
-        "ADR-057 / EV-0394: Owner explicitly authorises EV-0393 automatic delivery recovery reusing the verified binary and previous tests under all existing safeguards. Exact candidate 8723354709b28d5218f9b4e6ad4c7bedaf417243, one fresh bounded synthetic attempt only. Revalidate all 53 prior checks and archive/source/runtime bindings, retained logs and historical UNKNOWN journal; verify 24576-byte binary SHA-256 9178acd78ee8faff6044975fbcbc5791b07698a8d6a3acb6451321ddcc40b7e8 and current elevated interactive session/reserve, copy exact binary to fresh protected custody, no compilation. Eight changed actual Node checks before target. Existing two-popup limit, four exact owned callbacks, explicit exit and restart/no replay, consent, mutation fence, resource ceiling 350000000, Linux envelope 200000000, reserve 500000000, 95/115-second bounds, exact process settlement. Preserve prior human observations separately and historical UNKNOWN without clearing/replay. No global input, new human prompts, automatic retries, SDK/install/settings/startup/dependencies/production/CI/P5/A7/release; R0. ADR-055/056 consumed. If recovery STOP, park this route for review. PREPARED not ISSUED."
+        "ADR-057 / EV-0394: Owner explicitly authorises EV-0393 automatic delivery recovery reusing the verified binary and previous tests under all existing safeguards. Exact candidate 8723354709b28d5218f9b4e6ad4c7bedaf417243, one fresh bounded synthetic attempt only. Revalidate all 53 prior checks and archive/source/runtime bindings, retained logs and historical UNKNOWN journal; verify 24576-byte binary SHA-256 9178acd78ee8faff6044975fbcbc5791b07698a8d6a3acb6451321ddcc40b7e8 and current elevated interactive session/reserve, copy exact binary to fresh protected custody, no compilation. Eight changed actual Node checks before target. Existing two-popup limit, four exact owned callbacks, explicit exit and restart/no replay, consent, mutation fence, resource ceiling 350000000, Linux envelope 200000000, reserve 500000000, 95/115-second bounds, exact process settlement. Preserve prior human observations separately and historical UNKNOWN without clearing/replay. No global input, new human prompts, automatic retries, SDK/install/settings/startup/dependencies/production/CI/P5/A7/release; R0. ADR-055/056 consumed. If recovery STOP, park this route for review. PREPARED not ISSUED.",
+        "EV-0395 ADR-057 fulfilled and consumed: owner-returned exact EV-0393 COMPLETE/TARGET_COMPLETE exit 0, 53 retained +8 new actual checks, four automatic callbacks, two distinct popups, explicit exit/restart no replay, consent/mutation/resource/process proof; historical UNKNOWN preserved. ANE-08 earned, ANE-09 next under source/no-effect authority; actual standard-user target requires separate admission. No replay."
       ],
       "authorizationRequired": false
     },
@@ -800,12 +801,12 @@
     },
     {
       "path": "research/probes/p4_ane_auto_recovery/environment.test.cjs",
-      "purpose": "EV-0393 automatic recovery candidate; unchanged native/core, fresh effect authority required.",
+      "purpose": "EV-0395 actual Node 8/8 passed at exact source.",
       "status": "tested"
     },
     {
       "path": "research/probes/p4_ane_auto_recovery/launch.ps1",
-      "purpose": "EV-0393 automatic recovery candidate; unchanged native/core, fresh effect authority required.",
+      "purpose": "EV-0394 fulfilled and consumed EV-0395; historical only, no replay.",
       "status": "implemented"
     },
     {
@@ -815,12 +816,12 @@
     },
     {
       "path": "research/probes/p4_ane_auto_recovery/target.cjs",
-      "purpose": "EV-0393 automatic recovery candidate; unchanged native/core, fresh effect authority required.",
-      "status": "implemented"
+      "purpose": "EV-0395 actual elevated synthetic TARGET_COMPLETE, four callbacks, two closed popups, explicit exit/restart; no replay.",
+      "status": "tested"
     },
     {
       "path": "docs/implementation/P4_ANE_AUTO_RECOVERY_HANDOFF.md",
-      "purpose": "EV-0394 sole admitted automatic recovery handoff; prepared not issued.",
+      "purpose": "EV-0394 fulfilled and consumed EV-0395; historical only, no replay.",
       "status": "implemented"
     }
   ],
@@ -830,7 +831,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0393 53 prior actual tests, diagnostic STOP/UNKNOWN and eight isolated recovery tests. EV-0394 ADR-057 approved exact no-compile automatic recovery, 29 file+2 subtree pins verified, actual changed suite and target pending. ANE 7/9.",
+    "evidenceSummary": "EV-0395 owner-returned COMPLETE/TARGET_COMPLETE exit 0, 53 reused +8 new actual tests, 4/4 automated callbacks, 2/2 distinct popups, explicit exit/restart/mutation/consent, child and bridge exit 0 unforced, 124 samples peak 251310592 reserve 627658752; historical UNKNOWN retained. ANE 8/9 (88.9%), elevated synthetic scope. Formal original checks unchanged.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -969,7 +970,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0394 ADR-057 exact no-compile recovery admitted; owner-local reuse validation, eight changed checks and automatic exit/restart pending. Historical STOP/UNKNOWN preserved, park on further STOP; no replay.",
+      "summary": "EV-0395 ANE-08 earned, ADR-057 fulfilled/consumed. ANE-09 actual ordinary-user token/target proof and original M03-M05/FX-14/15 outstanding; separate actual target authority required, no replay.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -996,7 +997,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "8723354709b28d5218f9b4e6ad4c7bedaf417243",
+      "remoteHeadSha": "a3615314f67d540eb41fae36e6765c1383d337ff",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1005,7 +1006,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0394 ADR-057 approved exact EV-0393 8723354709b28d5218f9b4e6ad4c7bedaf417243; PREPARED not ISSUED. Execute sole docs/implementation/P4_ANE_AUTO_RECOVERY_HANDOFF.md once in primary clone Administrator PowerShell; validate 53 retained tests, binary, historical journal/logs and current session/resource, eight actual changed tests, fresh automatic two-popup four-callback target, explicit exit/restart/no replay. No manual clicks, no compile, no historical UNKNOWN clearing. Return terminal JSON; STOP or missing receipt park route for review, no retry. ANE 7/9 (77.8%); P4 2/5,1/3; overall 13/33,4/11. ANE-09, FX-14/15 and fully terminated-process open. R0; no SDK/install/settings/startup, dependencies, production, CI, P5, A7 or release.",
+  "nextAuthorizedAction": "EV-0395 ADR-057 fulfilled and consumed; ANE-08 earned, 8/9 (88.9%). No replay. Advance ANE-09 ordinary-user compatibility: develop and verify a bounded standard-user target route under existing source/no-effect authority; preserve Administrator PowerShell engineering entrypoint, verify actual non-elevated token and target behavior, no account/UAC/settings/install changes, no WSL/dev tools/elevation dependency for ordinary app use; obtain separate applicable actual target approval before effects. Reuse 61 checks/binary where exact dependencies permit. Original M03-M05/FX-14/15 and fully terminated-process open; P4 2/5,1/3, overall 13/33,4/11 unchanged. R0, no production, CI, SDK, dependencies, P5, A7 or release.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1230,6 +1231,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0394-ane-delivery-recovery-admitted.md",
       "role": "EV-0394 ADR-057 exact recovery approval, 31 pins matched, prepared not issued."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0395-ane-automatic-tray-verified.md",
+      "role": "EV-0395 actual automatic tray target verified; 61 retained/new checks, ANE-08 earned, ADR-057 consumed."
     }
   ],
   "existingGovernance": {
@@ -1262,6 +1267,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "54df060b3620c5022f7dfb17da7f95a8a6cbd47b781c25aeb71bc9b3b5bc7d0e"
+    "canonicalSha256": "9976387ddc695cee5e14f5c1f549d9531c0b549412c38b9e8a938725d9706529"
   }
 }
