@@ -52,3 +52,5 @@ EV-0304/0305: ADR-036 consumed; read-only diagnostic complete, root cause unknow
 EV-0307: ADR-037 consumed, stage 33 STOP reconciled. Read-only account/UAC context review under ADR-035 only; no further target effects, security-policy changes or replay. All existing requirements and holds retained.
 
 EV-0308: read-only classification complete, current native route parked pending explicit owner environment/scope decision. ADR-036/037 consumed. No automatic host settings change, restart, fresh probe or P5 progression; original scope, safeguards and acceptance retained.
+
+ADR-038 / EV-0309: explicitly admits bounded synthetic custom desktop popup/tray prototype development and verification, existing tools R0, no UAC change, automatic startup registration or scope reduction. No native WinRT or scheduler replay, production integration or additional authority. Original FX-14/15 and all gates/acceptance retained. [Handoff](implementation/P4_CUSTOM_POPUP_PROTOTYPE_HANDOFF.md).

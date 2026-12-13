@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P4 portable ADR-024, native feasibility ADR-035; ADR-036/037 consumed)",
+      "title": "Working vertical slices (P4 portable ADR-024, ADR-035 feasibility, ADR-038 bounded custom popup prototype)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
@@ -49,7 +49,8 @@
         "EV-0305 EV-0304 read-only diagnostic completed: both markers absent, no saved exit code, history disabled, no matching events. Root cause unresolved; no further effects or replay. Instrumented fresh one-shot proposal requires separate explicit approval.",
         "ADR-037 EV-0306: Owner explicitly authorises one fresh bounded instrumented native notification probe as proposed EV-0305. One dedicated temporary per-user Start shortcut/AUMID, one one-shot limited interactive delivery task, at most one harmless synthetic toast, exact owned-object cleanup. Administrator PowerShell for owner commands; normal limited helper, existing signed tools and R0 only. No replay of ADR-036 or EV-0306, no cancellation sentinel repeat, no history enablement, settings change, installation, token manipulation, policy bypass, credentials, reboot, unrelated tasks, real/private data, paid services, CI, deployment/release or A7. Original TG01/TG02/TG05, FX-14/15 and all other requirements retained. Any further attempt or broader effect needs separate applicable approval. EV-0306 candidate prepared, not executed. Exact handoff only.",
         "EV-0307 ADR-037 consumed: owner-observed stage 33 STOP, helper launched, scheduler receipt saved, exact cleanup verified by runner; conflicting notification observation retained, no delivery credit. Read-only context classification under ADR-035 only; no replay or new effects.",
-        "EV-0308 EV-0307 read-only classification completed: disabled Admin Approval Mode on reference host strongly explains stage 33 stop. ADR-036/037 consumed; native route blocked pending explicit owner environment/scope disposition. No setting change, reboot, replay, new effect or acceptance credit."
+        "EV-0308 EV-0307 read-only classification completed: disabled Admin Approval Mode on reference host strongly explains stage 33 stop. ADR-036/037 consumed; native route blocked pending explicit owner environment/scope disposition. No setting change, reboot, replay, new effect or acceptance credit.",
+        "ADR-038 EV-0309: Owner explicitly authorises bounded custom desktop notification and background system tray prototype development and verification using existing tools, R0, preserving all original requirements and safeguards. No UAC changes, automatic startup registration or scope reductions. Interpret as isolated synthetic application-owned popup/tray effects during an explicit, bounded user-launched prototype only. No WinRT toast or old scheduler replay, service/task/startup registration, installer, system settings change, privilege bypass, account changes, reboot, real academic data, new dependencies, paid services, CI, release or A7. No production integration or irreversible stack commitment. Original FX-14/15, TG01/02/05, resource and privacy obligations retained. Exact prototype prepared; target unexecuted."
       ],
       "authorizationRequired": false
     },
@@ -91,7 +92,7 @@
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
     "decisionRegisterRef": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-    "latestAdr": "ADR-037"
+    "latestAdr": "ADR-038"
   },
   "phases": [
     {
@@ -616,6 +617,26 @@
       "path": "tools/diagnostics/p4_instrumented_probe/run.ps1",
       "purpose": "ADR-037 one-shot runner and pre-cleanup receipt; source reviewed, target unexecuted",
       "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P4_CUSTOM_POPUP_PROTOTYPE_HANDOFF.md",
+      "purpose": "EV-0309 owner-local single bounded prototype verification handoff",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_custom_popup/ReminderModel.cs",
+      "purpose": "ADR-038 isolated custom popup/tray prototype source; target unexecuted",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_custom_popup/PopupPrototype.cs",
+      "purpose": "ADR-038 isolated custom popup/tray prototype source; target unexecuted",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_custom_popup/run.ps1",
+      "purpose": "ADR-038 isolated custom popup/tray prototype source; target unexecuted",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -624,7 +645,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0308 owner-observed read-only policy classification: Admin Approval Mode disabled, administrator shell confirmed, built-in Administrator RID false. Microsoft RunLevel limitation explains EV-0307 stage 33 stop; exact helper token booleans not captured. EV-0300 20/20 and EV-0301 22/22 retained; no product credit.",
+    "evidenceSummary": "EV-0309 ADR-038 custom popup/tray research source prepared; 16/16 and 6/6 overlapping static predicates, 14 C# assertions authored 0 executed; Windows compile/actual interaction pending. Native EV-0304-0308 preserved, EV-0300 20/20 and EV-0301 22/22 retained. No product credit.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -744,7 +765,7 @@
       "id": "AQ-P4-M01-CANDIDATE",
       "severity": "medium",
       "summary": "EV-0304/0305 ADR-036 consumed, incomplete evidence. EV-0307 ADR-037 consumed, actual launch and stage 33 stop with saved exit, cleanup confirmed by runner; owner notification attribution unresolved. EV-0308 disabled Admin Approval Mode documented strong explanation for stage 33, individual helper token booleans not captured.",
-      "mitigation": "Park current native route; retain token guard and portable fallback. Owner environment/scope decision required; no UAC change, restart, account change or further effect without separate authority."
+      "mitigation": "Native route parked, preserve token guard and portable fallback. ADR-038 separately admits isolated custom popup/tray feasibility, no UAC or startup changes or scope reduction. Actual native FX-14/15 still held."
     }
   ],
   "blockers": [
@@ -763,7 +784,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "ADR-036/037 consumed. EV-0307 actual launch, stage 33 stop; EV-0308 disabled Admin Approval Mode strongly explains guard failure. Current host route parked; explicit owner environment/scope decision required. No attributable native delivery, broader FX-14/15 and further effects held.",
+      "summary": "ADR-036/037 consumed; EV-0308 disabled Admin Approval Mode strongly explains stage 33. Current native route parked, no native delivery proof. ADR-038 separately admits isolated synthetic custom popup/tray prototype, not native acceptance. Broader FX-14/15 held.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -790,7 +811,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "c8218917dcd17b35f193444b788b29ba58c1754b",
+      "remoteHeadSha": "2ed18dc046a36009b28a3c6e5f614f4a9bc09cc3",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -799,7 +820,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0308 read-only host context classification complete; current limited-token native route parked, ADR-036/037 consumed. Await explicit owner decision on restoring normal Windows Admin Approval Mode (separate machine-wide authority and reboot; then read-only verification), using an already suitable target, or preserving current environment and explicit scope/sequence disposition. No automatic settings change, replay, new probe or P5 progression. See docs/evidence/2026-12-13-EV-0308-p4-uac-context-reconciled.md. FX-14/15 held; P4 2/5, 1/3; overall 13/33, 4/11; R0.",
+  "nextAuthorizedAction": "EV-0309 ADR-038 isolated synthetic custom popup/tray PREPARED, unexecuted. Use docs/implementation/P4_CUSTOM_POPUP_PROTOTYPE_HANDOFF.md at exact containing revision, Administrator Windows PowerShell, fresh ignored path, source hash/parser/rights/resource preflight, compile and 14 self-tests then single explicit demo; return allowlisted JSON or STOP. No UAC/account changes, auto startup, old scheduler replay, production integration, new dependencies, scope reduction, CI, release or A7. Native FX-14/15 held; P4 2/5, 1/3; overall 13/33, 4/11; R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -932,6 +953,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0308-p4-uac-context-reconciled.md",
       "role": "EV-0308 read-only context completed; disabled Admin Approval Mode explains stage 33, current route parked pending explicit decision."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0309-p4-custom-popup-prototype.md",
+      "role": "EV-0309 ADR-038 bounded custom popup/tray prototype prepared; Windows runtime unexecuted; native route still parked."
     }
   ],
   "existingGovernance": {
@@ -964,6 +989,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "d90cf2ea64e1c93c087f133774fb89511ec52ad520ae5893a86852a8a46e868c"
+    "canonicalSha256": "c481d43c3d0e55a080573d4722e53160dac9a9d2dff7fc1ca7f0fdd96cdacbc3"
   }
 }

@@ -791,3 +791,7 @@ ADR-037 consumed, actual helper launch and stage 33 STOP with exit 33 saved befo
 ## 2026-12-13 | EV-0308 P4 host security context reconciled
 
 Read-only host context confirms disabled Admin Approval Mode, a documented explanation for the stage 33 limited-token stop. Current route parked pending explicit environment/scope decision; no configuration changes or acceptance credit.
+
+## 2026-12-13 | EV-0309 custom popup/tray prototype
+
+ADR-038 explicitly authorises bounded synthetic custom popup/tray development and verification without UAC or startup changes. Isolated WinForms source, lifecycle and UI prototype prepared; target unexecuted, native acceptance unchanged.
