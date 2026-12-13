@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0357 reconciles full Build NETSDK1112 STOP; prior 32/32 retained; missing pack name needed from existing log. No acceptance change.
+Updated 2026-12-13: EV-0358 exact Windows SDK Ref pack mismatch identified; one causal offline correction prepared. No acceptance change.
 
 ## Product development dashboard (primary)
 
@@ -104,7 +104,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [EV-0357](evidence/2026-12-13-EV-0357-p4-runtime-pack-build-stop.md) recover missing pack identifier from saved log and select causal offline packaging correction; no replay.
+Next: [EV-0358](evidence/2026-12-13-EV-0358-p4-framework-version-correction.md) one corrected offline Build and conditional 51 tests; park full Build route if failure.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

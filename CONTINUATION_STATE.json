@@ -825,6 +825,11 @@
       "path": "tools/diagnostics/p4_sdk_development/build_registration_candidate.py",
       "purpose": "EV-0356 offline build, apphost/bootstrap staging and isolated managed self-tests, target pending.",
       "status": "implemented"
+    },
+    {
+      "path": "tools/diagnostics/p4_sdk_development/build_registration_corrected.py",
+      "purpose": "EV-0358 one causal offline framework-version correction; target pending.",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -833,7 +838,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0354 32/32 exact historical pure tests; EV-0356 full Build exit 1 NETSDK1112, 1869 extracted/5 generated/15 staged source checks, existing apphost template hash, no self-tests or native effects. EV-0357 missing pack name needed from existing log. No formal acceptance increase.",
+    "evidenceSummary": "EV-0354 32/32 exact historical pure tests; EV-0356 Build exit 1 NETSDK1112; EV-0357 owner screenshot Microsoft.Windows.SDK.NET.Ref; EV-0358 exact SDK source causal correction prepared, target unverified. No formal credit.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -972,7 +977,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0357: EV-0356 full Build exit 1 NETSDK1112; exact runtime pack not reported. Prior EV-0354 32/32 retained, 51-test candidate unverified. Existing logs required for causal offline correction; native registration/admission pending, ADR-049 unconsumed; FX-14/15 held.",
+      "summary": "EV-0358: exact missing Windows SDK Ref pack confirmed; global RuntimeFrameworkVersion mismatch causal candidate, one corrected offline Build and 51 pure tests pending. Prior 32/32 retained. Native admission outstanding; ADR-049 unconsumed, FX-14/15 held.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1008,7 +1013,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0357 reconciles EV-0356 Build STOP NETSDK1112, exit 1, 1869 payloads/5 generated/15 source checks, apphost template present; no self-tests or effects. No replay. Read only exact missing runtime-pack name from existing private compile stdout/stderr (allowlisted identifier, no full logs); then select causal offline framework-dependent packaging correction with existing graph/tools, no restore/install. Preserve EV-0354 32/32 exact historical pass. Actual registration entry point/platform/observer/task/custody admission outstanding; ADR-049 unconsumed. No Show/settings/production/P5/CI/release/A7. P4 2/5, 1/3; overall 13/33, 4/11; R0.",
+  "nextAuthorizedAction": "EV-0358 exact missing pack Microsoft.Windows.SDK.NET.Ref from EV-0357 screenshot; exact SDK v10.0.404 source confirms global runtime version override applies to framework pack selection. One fresh corrected offline Build using build_registration_corrected.py, remove global override, TargetLatestRuntimePatch=true, explicit download disablement, exact existing apphost hash and runtimeconfig 10.0.15; same source pins and 51 conditional pure tests. No restore/install/apphost/bootstrap/registration/display. If Build fails park full Build route, preserve logs; no blind retry. ADR-049 unconsumed; platform/task/observer/custody admission outstanding. P4 2/5, 1/3; overall 13/33, 4/11; R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1257,6 +1262,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0357-p4-runtime-pack-build-stop.md",
       "role": "EV-0357 actual full Build NETSDK1112 STOP, preserve evidence and read missing pack name from existing logs."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0358-p4-framework-version-correction.md",
+      "role": "EV-0358 exact missing pack and SDK source-backed correction."
     }
   ],
   "existingGovernance": {
@@ -1289,6 +1298,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "e4a312e0b6748c4dbc83294af08ee0fac325e7bb82ace7c4528d37132758e0da"
+    "canonicalSha256": "280acbe707c2703895381eaba0ebd185a00523e52813794b91bc5a3115aa50dc"
   }
 }
