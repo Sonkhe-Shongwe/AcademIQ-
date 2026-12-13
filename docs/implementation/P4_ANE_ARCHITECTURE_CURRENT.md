@@ -57,3 +57,5 @@ EV-0377: original owner receipts and 12 log hashes agree; corrected manifest and
 EV-0378 / ADR-053: exact EV-0377 recovery approved. [Current handoff](P4_ANE_RECOVERY_V2_HANDOFF.md) admitted once; reuse 44/44 only after local revalidation, then corrected compilation and bounded target. No new runtime evidence.
 
 EV-0379: 44 retained checks admitted, zero repeated tests; compile passed by control flow; CHILD_START STOP before delivery. Windows child exit code 0, bridge exit observed, no bridge force; full supervisor evidence pending. [Receipt](../evidence/2026-12-13-EV-0379-ane-startup-stop.md). No replay.
+
+EV-0380: existing binary hash and zero prior issuance/clean exit confirmed; cross-clock age check is strong causal hypothesis. Monotonic readiness 18/18 connector V8 fixture checks, exact source pins, named diagnostics. [Startup recovery](P4_ANE_STARTUP_RECOVERY_HANDOFF.md) proposes binary reuse and targeted actual demonstration, held for fresh authority.

@@ -19,3 +19,5 @@ Current 6/9 = 66.7%; previous 66.7%; delta 0 percentage points. Targets 7/9 = 77
 Each continuation must deliver a meaningful product increment, integrated verification, or resolution of a genuine blocker. Combine implementation, affected verification and checkpoint; avoid repeated preparation or unnecessary owner actions. Mandatory evidence, safeguards and existing authority remain.
 
 EV-0379: compiler and evidence admission passed; startup readiness STOP, actual desktop delivery unverified; no accountability increment.
+
+EV-0380: compiled binary verified, resource/cleanup diagnosis passed, clock-offset defect addressed by monotonic readiness; 18/18 connector fixture checks. Actual delivery remains unverified, no accountability increment.

@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0379 44/44 reused, zero repeated tests, corrected compile passed by control flow; CHILD_START STOP, Windows child exit 0 and bridge exit observed. ANE 6/9 (66.7%), formal acceptance unchanged. Read-only startup diagnosis next.
+Updated 2026-12-13: EV-0380 startup diagnosis verified binary and zero issuance/clean exit; likely cross-clock defect addressed, 18/18 readiness fixture checks; fresh binary-reuse target authority pending. ANE 6/9 (66.7%), formal acceptance unchanged.
 
 ## Product development dashboard (primary)
 
