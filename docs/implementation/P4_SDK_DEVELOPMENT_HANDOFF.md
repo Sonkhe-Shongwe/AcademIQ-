@@ -54,3 +54,7 @@ Live state next action unchanged. Use the exact published `runtime_inventory.ps1
 ## EV-0347 (current)
 
 EV-0346 inventory completed after launcher/elevation STOPs; no repeat. Exact 2.7.2 stable macros and x64 framework confirmed; Main/Singleton/DDLM not returned and current state incomplete. Icon cache absent; exact SDK UnregisterAll creates missing directory even with explicit icon. No manual creation/deletion or registration pending explicit disposition. See [EV-0347](../evidence/2026-12-13-EV-0347-p4-runtime-inventory-reconciled.md). No new effects or acceptance.
+
+## EV-0348 (current)
+
+EV-0348: Owner expressly approves incidental creation of standard per-user Windows App SDK cache directory through supported SDK registration and cleanup only, leave directory in place, verify dedicated AcademIQ object cleanup, preserve all existing safeguards, acceptance requirements and R0. This is a narrow amendment to ADR-049, not a new attempt or broader grant. No manual directory creation/removal, no other shared effects admitted; original exact binding, least privilege, permission, ownership, cleanup, no Show/install/settings/production/P5/CI/release/A7 and no replay conditions remain. Run only the new pinned `component_inventory.ps1` in Administrator Windows PowerShell 5.1 x64 from primary clone. Parse before execution, return compact JSON. No repeat EV-0346, no native effect. See [EV-0348](../evidence/2026-12-13-EV-0348-p4-cache-disposition-component-inventory.md).
