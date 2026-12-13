@@ -344,6 +344,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0338 | [SDK hash diagnosis](2026-12-13-EV-0338-p4-sdk-hash-diagnosis.md) | 16/16 metadata and archive sidecar matches; corrected independent audit prepared; no compile or formal credit |
 | EV-0339 | [SDK capture STOP and correction](2026-12-13-EV-0339-p4-sdk-process-capture-stop.md) | SDK 10.0.404 shown, audit 0/16; direct process capture correction pending, no formal credit |
 | EV-0340 | [SDK audit ready](2026-12-13-EV-0340-p4-sdk-audit-ready.md) | Owner-reported 16/16 verified, capture self-tests passed, licence/build-input review pending; no formal credit |
+| EV-0341 | [SDK extracted-input review](2026-12-13-EV-0341-p4-sdk-input-review-ready.md) | 1,869 files/16 packages matched, 5/5 licence text hashes; residual admission review pending, no formal credit |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

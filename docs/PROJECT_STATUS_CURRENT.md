@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0340 owner-reported SDK audit 16/16 passed; licence and extracted/generated build-input review pending. No acceptance change.
+Updated 2026-12-13: EV-0341 1,869 extracted files / 16 packages matched, 5/5 licence text hashes matched; residual external terms and generated input review pending. No acceptance change.
 
 ## Product development dashboard (primary)
 
