@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0360 native controller source and guarded candidate offline build prepared; 65 tests and provenance pending. No acceptance change.
+Updated 2026-12-13: EV-0361 integrated Build and 65/65 verified, two runtime-pack origins outstanding; no-build manifest recovery prepared. No acceptance change.
 
 ## Product development dashboard (primary)
 
@@ -104,7 +104,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [EV-0360](evidence/2026-12-13-EV-0360-p4-native-controller-prepared.md) changed-source offline Build and 65 tests; review origins and controller before native admission.
+Next: [EV-0361](evidence/2026-12-13-EV-0361-p4-native-build-verified-origin-recovery.md) recover two runtime-pack origins from existing exact manifests; no rebuild or native launch before admission.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

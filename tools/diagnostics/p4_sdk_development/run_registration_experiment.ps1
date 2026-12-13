@@ -1,4 +1,4 @@
-# EV-0360 / ADR-049. SOURCE ONLY until exact build/receipt reviewed and admitted.
+# EV-0361 / ADR-049. SOURCE ONLY until exact build/receipt reviewed and admitted.
 # Run only in Administrator Windows PowerShell, with the exact pinned candidate hashes.
 param(
  [Parameter(Mandatory=$true)][string]$RepoRoot,
@@ -10,7 +10,7 @@ param(
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 $ProgressPreference='SilentlyContinue'
-$r=[ordered]@{evidence='EV-0360';status='STOP';stage='PREFLIGHT';reason='UNKNOWN';taskIssued=$false;taskReadback='NOT_ISSUED';taskExit=$null;cleanupVerified=$false;helperSettlement='NOT_ISSUED';registration='NOT_ISSUED';permission='UNKNOWN';displayExecuted=$false}
+$r=[ordered]@{evidence='EV-0361';status='STOP';stage='PREFLIGHT';reason='UNKNOWN';taskIssued=$false;taskReadback='NOT_ISSUED';taskExit=$null;cleanupVerified=$false;helperSettlement='NOT_ISSUED';registration='NOT_ISSUED';permission='UNKNOWN';displayExecuted=$false}
 function Require([bool]$ok,[string]$code){if(-not $ok){throw $code}}
 function Hash([string]$p){(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash}
 function TextHash([string]$s){
@@ -87,7 +87,7 @@ try{
  $root=(Resolve-Path -LiteralPath $RepoRoot).ProviderPath
  $local=Join-Path $root '.academiq-local\p4-sdk-0335';Plain $local $true
  $build=Join-Path $local 'build-0360';Plain $build $true
- $inventoryFile=Join-Path $build 'output.inventory.json';$originFile=Join-Path $build 'output.origins.json'
+ $inventoryFile=Join-Path $build 'output.inventory.json';$originFile=Join-Path (Join-Path $local 'origins-0361') 'output.origins.json'
  Plain $inventoryFile $false;Plain $originFile $false
  Require ((Hash $inventoryFile) -ceq $InventorySha256 -and (Hash $originFile) -ceq $OriginsSha256) 'BUILD_RECEIPT_CHANGED'
  $inv=ReadJson $inventoryFile;$origins=ReadJson $originFile

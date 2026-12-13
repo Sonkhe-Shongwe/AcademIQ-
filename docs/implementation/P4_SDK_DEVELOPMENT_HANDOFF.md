@@ -106,3 +106,7 @@ EV-0358 CANDIDATE_BUILD_READY, 51/51, exact output fingerprints retained; no rep
 ## EV-0360 (current)
 
 Native controller source authored, not admitted to execute. Run exact pinned `build_native_admission.py` from fresh ignored build-0360, existing absolute Python 3.12 x64 and git.exe, Administrator PowerShell, containing commit argument. Uses proven corrected Build, 65 pure tests and output-origin review; no native launch. Return compact receipt. Do not execute `run_registration_experiment.ps1` until exact output and controller admission reviewed. [Evidence](../evidence/2026-12-13-EV-0360-p4-native-controller-prepared.md).
+
+## EV-0361 (current)
+
+EV-0360 integrated Build and 65/65 passed, 47 outputs, 38/40 origins; no replay. One exact pinned `recover_runtime_pack_origins.py` in fresh ignored origins-0361 with existing absolute Python 3.12 x64, Administrator PowerShell. Verify existing output inventory and selected runtime-pack deps/manifest bytes only; no rebuild or native launch. New origin file consumed by updated controller only after receipt review and admission. [Evidence](../evidence/2026-12-13-EV-0361-p4-native-build-verified-origin-recovery.md).
