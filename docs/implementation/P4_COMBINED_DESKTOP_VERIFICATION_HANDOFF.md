@@ -1,4 +1,6 @@
-# EV-0316 | Single combined desktop verification (ADR-040)
+# EV-0316 | Single combined desktop verification (ADR-040, consumed)
+
+**Do not execute.** EV-0318 reconciles the corrected launch: 57/57 regression pass, V16 INVALID_INPUT, no display invocation. See [EV-0318](../evidence/2026-12-13-EV-0318-p4-combined-v16-timing-stop.md). Original and recovery instructions below are historical; no further execution authorised.
 
 ## EV-0317 recovery (current; supersedes original launch instructions)
 

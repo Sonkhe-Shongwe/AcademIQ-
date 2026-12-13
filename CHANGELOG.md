@@ -827,3 +827,7 @@ ADR-040 one exact combined batch admitted. Actual v16 due rule to owned Windows 
 ## 2026-12-13 | EV-0317 combined launch argument STOP
 
 Preserve STOP ARGUMENTS and incorrect preflight message. Exact source unchanged; corrected direct WSL launch conditional on local absence and integrity checks. No acceptance change.
+
+## 2026-12-13 | EV-0318 combined V16 timing STOP
+
+Corrected target launch passed all 57 regressions; combined vertical slice stopped in V16 before popup. Strict future-only trigger harness defect diagnosed, ADR-040 batch consumed. No acceptance change.
