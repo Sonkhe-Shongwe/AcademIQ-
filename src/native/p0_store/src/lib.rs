@@ -172,3 +172,10 @@ pub mod upgrade;
 // Windows-only trusted synthetic storage path/ACL boundary.
 #[cfg(windows)]
 pub mod private_path;
+
+
+// Synthetic engineering entry point, no product or target launch authority.
+#[cfg(windows)]
+pub fn serve_ane_journal_worker(path:&std::path::Path,workspace:&str,nonce:&str,create:bool)->StoreResult<()> {
+    private_path::private_store::ane_private_journal::serve_ane_journal(path,workspace,nonce,create)
+}

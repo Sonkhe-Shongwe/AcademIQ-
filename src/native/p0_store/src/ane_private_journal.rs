@@ -387,3 +387,39 @@ mod channel_tests {
         assert_eq!(s.history().unwrap()[0].state,"UNKNOWN");
     }
 }
+
+
+// Length-prefixed stdio worker candidate. Only the trusted synthetic host may
+// launch it with a pre-admitted private root. No renderer/OS presentation API.
+pub(crate) fn serve_ane_journal(path:&Path, workspace:&str, nonce:&str, create:bool)->StoreResult<()> {
+    use std::io::{Read,Write};
+    // Reject malformed startup identities before any private storage creation.
+    if nonce.len()!=32||!nonce.bytes().all(|c|c.is_ascii_digit()||matches!(c,b'a'..=b'f'))||
+        workspace.is_empty()||workspace.len()>96||!workspace.bytes().all(|c|c.is_ascii_alphanumeric()||c==b'_'||c==b'-')||
+        path.file_name().and_then(|n|n.to_str())!=Some("ane-journal"){return guard("ANE_WORKER_PROFILE");}
+    let parent=path.parent().ok_or(StoreError::Guard("ANE_WORKER_PROFILE"))?;
+    let _private_parent=PrivateRoot::open(parent)?;
+    let mut endpoint=AneJournalEndpoint::new(AneJournalStorage::open(path,workspace,create)?,nonce)?;
+    let input=std::io::stdin();
+    let output=std::io::stdout();
+    let mut reader=input.lock();let mut writer=output.lock();
+    for _ in 0..16384 {
+        let mut header=[0u8;4];
+        reader.read_exact(&mut header).map_err(|_|StoreError::Guard("ANE_WORKER_READ"))?;
+        let size=u32::from_be_bytes(header) as usize;
+        if size==0||size>524288{return guard("ANE_WORKER_FRAME");}
+        let mut data=vec![0u8;size];
+        reader.read_exact(&mut data).map_err(|_|StoreError::Guard("ANE_WORKER_READ"))?;
+        let frame=std::str::from_utf8(&data).map_err(|_|StoreError::Guard("ANE_WORKER_FRAME"))?;
+        let reply=endpoint.handle(frame)?;
+        writer.write_all(&(reply.len() as u32).to_be_bytes()).and_then(|_|writer.write_all(reply.as_bytes())).and_then(|_|writer.flush()).map_err(|_|StoreError::Guard("ANE_WORKER_WRITE"))?;
+        if endpoint.storage.is_none(){
+            // CLOSE receipt is emitted only after storage lease release.
+            // Require transport EOF and refuse another frame.
+            let mut extra=[0u8;1];
+            if reader.read(&mut extra).map_err(|_|StoreError::Guard("ANE_WORKER_READ"))?!=0{return guard("ANE_WORKER_AFTER_CLOSE");}
+            return Ok(());
+        }
+    }
+    guard("ANE_WORKER_LIMIT")
+}
