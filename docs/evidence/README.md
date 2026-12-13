@@ -392,6 +392,8 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 
 | EV-0366 | [ANE integration verification prepared](2026-12-13-EV-0366-ane-integration-verification-handoff.md) | Exact Node 20/20, same policy checks; 27 actual integration/regression checks prepared, pending |
 
+| EV-0367 | [ANE integration verification complete](2026-12-13-EV-0367-ane-integration-verification-complete.md) | Owner-reported COMPLETE 27/27, 6/6 suites, exit 0; no native or formal acceptance credit |
+
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
 Previous scorecard and index snapshots remain reachable at [pre-audit revision](https://github.com/Sonkhe-Shongwe/AcademIQ-/tree/d58f0cae4d9cbe62360088577426def7a6b4aaf7).
