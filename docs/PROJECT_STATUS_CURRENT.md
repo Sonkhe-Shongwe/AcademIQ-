@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0376 ADR-052 recovery stopped PRIOR_RESULT_MISMATCH before compilation/display. Confirmed malformed expected digest; original evidence recovery pending. ANE 6/9 (66.7%), formal acceptance unchanged.
+Updated 2026-12-13: EV-0377 original 12/12 log hashes match, corrected recovery manifest, 12/12 local gate fixture tests; fresh target authority pending. ANE 6/9 (66.7%), formal acceptance unchanged.
 
 ## Product development dashboard (primary)
 

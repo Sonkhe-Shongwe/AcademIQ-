@@ -18,3 +18,9 @@ EV-0372 consumed at PREPARE COMPILE_FAILED; EV-0373 diagnosis confirmed CS0246 m
 [Current approved recovery handoff](P4_ANE_RECOVERY_HANDOFF.md). Do not run historical EV-0372 command.
 
 EV-0376: ADR-052 consumed, STOP PRIOR_RESULT_MISMATCH. No compilation or target invocation. Read-only recovery of original receipt/hash required; no repeat of historical command.
+
+
+## EV-0377 corrected evidence recovery (proposed)
+
+Original evidence recovered, final SHA-256 corrected, 12/12 local gate fixture checks passed. One fresh bounded corrected recovery under all ADR-051 and ADR-052 safeguards. Prior attempts consumed; no replay. Corrected manifest uses exact recovered final SHA-256 and validates all six suite identities, counts, hash formats and original failure stage. Revalidate original local receipt, six suite receipts and log hashes, Windows receipt, archive/runtime/source pins, absent target/compiled markers before reuse. No repeated application tests if admission passes. Compile once with explicit existing System.Core.dll reference; at most two generic app-owned popups from distinct isolated v16 reminders in one interactive session, resource ceiling 350000000 bytes and reserve 500000000 bytes, durable restart no replay, exact child/bridge exit and honest owner observation. Fresh attempt custody only, five-minute bounded target, stop on mismatch or uncertainty, no automatic retry. No SDK, new dependencies, install, system settings, UAC/account/startup/task/service changes, production, CI, release, P5 or A7. R0. Original FX-14/15 and fully terminated-process and ordinary-user obligations preserved. Requires explicit owner adoption before fresh compile or display.
+[Held handoff](P4_ANE_RECOVERY_V2_HANDOFF.md).

@@ -941,6 +941,31 @@
       "path": "docs/implementation/P4_ANE_RECOVERY_HANDOFF.md",
       "purpose": "EV-0375 ADR-052 consumed by EV-0376; no replay.",
       "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_recovery_v2/run.py",
+      "purpose": "Corrected exact manifest and strict gate, functions fixture-tested.",
+      "status": "tested"
+    },
+    {
+      "path": "research/probes/p4_ane_recovery_v2/prepare.ps1",
+      "purpose": "Corrected compile recovery in fresh custody; unexecuted.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_recovery_v2/target.cjs",
+      "purpose": "Prior target logic in fresh custody; unexecuted.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_recovery_v2/selftest.py",
+      "purpose": "Published fixture harness; extracted function tests 12/12, direct import harness not run here.",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P4_ANE_RECOVERY_V2_HANDOFF.md",
+      "purpose": "EV-0377 held fresh recovery handoff, not authorised.",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -949,7 +974,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0376 owner-reported STOP PRIOR_RESULT_MISMATCH, precompile. Source comparison confirmed malformed final-suite expected stdout SHA-256; exact local receipt/hash recovery needed. EV-0372 44/44 pass counts retained, cryptographic reuse not admitted. No new tests or target credit. ANE 6/9.",
+    "evidenceSummary": "EV-0377 original owner receipts agree, 12/12 recomputed hashes match, corrected manifest and 12/12 local gate fixture checks passed; exact function blob matched. Prior 44/44 retained, no actual prior gate rerun or compile/display. Await fresh authority. ANE 6/9, formal unchanged.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1088,7 +1113,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0376 prior evidence mismatch precompile; malformed manifest digest; read-only local evidence recovery and corrected gate required. ADR-052 consumed. Real popup, tray, ordinary-user and original obligations open.",
+      "summary": "EV-0377 corrected manifest and gate fixture checks 12/12; owner evidence 12/12 log hashes match. Fresh bounded recovery authority pending. Actual popup, tray, ordinary-user and original requirements remain open.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1115,7 +1140,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "358041cd153e2e1e2f5424b9529b01052d457910",
+      "remoteHeadSha": "ae6bbd091cc806b47fff4363e114cc598cd03a34",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1124,7 +1149,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0376: ADR-052 exact recovery consumed, STOP PRIOR_RESULT_MISMATCH before compilation/display. Pinned PRIOR_RESULT final suite stdout digest malformed (62 chars) and differs from EV-0373. Read-only recover exact original WSL result, six suite receipts and log hashes and Windows receipt; reconcile manifest discrepancy and self-test evidence gate before fresh bounded target proposal. Never guess or weaken hash gate, no replay or fresh compile/activation without applicable authority. Prior 44/44 owner-reported pass counts retained, cryptographic reuse pending. ANE 6/9 (66.7%), P4 2/5,1/3; overall 13/33,4/11; FX-14/15 and fully terminated-process open. No SDK/install/settings/startup, dependencies, production, CI, P5, A7, release. R0.",
+  "nextAuthorizedAction": "EV-0377: original WSL/Windows receipts agree, all 12 owner-recomputed log hashes match; corrected exact manifest, all 64-char digests, strict gate 12/12 local fixture tests (function blob matched). Await explicit adoption of fresh bounded EV-0377 recovery in docs/implementation/P4_ANE_RECOVERY_V2_HANDOFF.md; no replay of ADR-051/052 consumed attempts. On approval revalidate actual prior evidence then compile once with existing System.Core.dll and at most two actual generic popups; no repeated application tests if gate matches. No fresh compile/display yet. ANE 6/9 (66.7%), target 77.8%, P4 2/5,1/3, overall 13/33,4/11. FX-14/15 and fully terminated-process open. No SDK/install/settings/startup, dependencies, production, CI, P5, A7, release. R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1405,6 +1430,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0376-ane-recovery-evidence-stop.md",
       "role": "EV-0376 recovery STOP before compilation/display; malformed expected digest and read-only recovery."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0377-ane-recovery-gate-corrected.md",
+      "role": "EV-0377 original hashes recovered, manifest corrected, strict gate fixture 12/12; fresh authority pending."
     }
   ],
   "existingGovernance": {
@@ -1437,6 +1466,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "884cc777b8811bcc6a2676ec138611d95b3c471032cfaa6dce9d7c7e2cfa7531"
+    "canonicalSha256": "c45cd49690c80b744950aab2fa2af3a6b7cdb2694c4694e658e6ad6848ee2dad"
   }
 }

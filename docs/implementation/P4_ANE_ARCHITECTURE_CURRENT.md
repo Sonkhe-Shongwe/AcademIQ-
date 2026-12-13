@@ -52,3 +52,5 @@ EV-0374: CS0246 HashSet missing System.Core.dll confirmed; existing assembly pre
 EV-0375 / ADR-052: owner approved exact EV-0374 recovery. [Current handoff](P4_ANE_RECOVERY_HANDOFF.md) admitted once with prior gate revalidation, no repeated tests on match, corrected compile then bounded actual target. Product inputs unchanged; no new runtime evidence yet.
 
 EV-0376: ADR-052 recovery stopped at PRIOR_RESULT_MISMATCH before compilation or popup invocation; malformed final suite hash in expected manifest identified. [Read-only recovery evidence](../evidence/2026-12-13-EV-0376-ane-recovery-evidence-stop.md). No replay.
+
+EV-0377: original owner receipts and 12 log hashes agree; corrected manifest and strict admission functions passed 12/12 local fixture tests. [New recovery handoff](P4_ANE_RECOVERY_V2_HANDOFF.md) held for fresh authority. No actual compile or desktop evidence.
