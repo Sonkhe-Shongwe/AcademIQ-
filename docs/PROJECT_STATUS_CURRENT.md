@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0395 actual automatic TARGET_COMPLETE; ANE-08 earned, 53 retained +8 actual tests, explicit exit/restart and clean settlement. ANE 8/9 (88.9%); ANE-09 next. Formal P4 2/5, 1/3 unchanged.
+Updated 2026-12-13: EV-0396 Windows-only ordinary-user fixture candidate; 15 static checks, actual target and full host proof pending; ANE 8/9 (88.9%), formal P4 2/5,1/3.
 
 ## Product development dashboard (primary)
 

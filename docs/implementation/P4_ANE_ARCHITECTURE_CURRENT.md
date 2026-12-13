@@ -32,7 +32,7 @@ EV-0382 sampled 125 resource observations: peak combined envelope 249954816 byte
 
 1. ANE-07 earned. Reuse EV-0382 and original 44 affected checks at unchanged pins; no repeat compilation or consumed handoff.
 2. ANE-08 earned: [EV-0395](../evidence/2026-12-13-EV-0395-ane-automatic-tray-verified.md), actual elevated synthetic automatic TARGET_COMPLETE, two distinct popups, four callbacks, explicit exit/restart, 61 retained/new tests, 124 resource samples; prior human observations and historical UNKNOWN preserved. No replay. Hidden window is not process exit.
-3. ANE-09: verify ordinary-user compatibility through separately admitted evidence, preserving owner-local Administrator PowerShell policy. No product dependency on WSL/dev tools, elevation or system configuration.
+3. ANE-09: [EV-0396 standard-user Windows-only fixture](P4_ANE_STANDARD_USER_PROPOSAL_CURRENT.md) prepared at source; actual token and presentation proof needs separately admitted target. Full native application host/custody ordinary-user portability remains distinct and unverified. Administrator PowerShell engineering entrypoint preserved.
 4. Map evidence to original M03–M05 and FX-14/15. Fully terminated-process delivery remains open until explicitly resolved. Formal P4 2/5, 1/3; no P5/A7/release. [Accountability](P4_ANE_ACCOUNTABILITY_CURRENT.md) tracks 8/9, not formal acceptance.
 
 ## Evidence and authority
