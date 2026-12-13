@@ -1,0 +1,11 @@
+# EV-0333 | Stage 43 diagnostic reconciled and registration route reviewed
+
+Expected parent `63a8f2d21c0049cc13e99c2465af0ec3d14a7671`. Owner screenshot transcribed public-safe; raw receipts not independently retrieved. Runner `8d4cf22514849f10867f3486bd1de2143249e084`, helper `21b6e25a280309feba1f963f44ce74c7279b6f86`. Source preflight, PREPARED and Observe, final exit 1. PREPARED requires compiled instrumentation gate PASS_7; seven assertions passed by runner implication, not separate raw log inspection.
+
+```json
+{"status":"STOP","reason":"NOTIFICATION_NOT_CONFIRMED","phase":"Observe","receipt":"SAVED","taskReadback":"OWNED","taskState":3,"runInWindow":true,"lastTaskResult":43,"entry":"ENTERED","tokenElevated":false,"tokenAdminRole":false,"tokenElevationType":3,"lastStage":43,"failureStage":43,"failureHresult":"80131604","errorChain":"CHAIN REFLECTION:80131604,OTHER:80070490","notificationSetting":"ABSENT","claim":"VALID_LIMITED","result":"ABSENT","showReturn":"UNKNOWN","ownerObservation":"NONE_OBSERVED","cleanupVerified":true,"fullFixturePassed":false}
+```
+
+EV-0333 ADR-047 consumed: actual EV-0332 source verification, preparation and compiled seven-assertion gate passed by runner; limited token verified, stage 43 STOP inner 0x80070490 ERROR_NOT_FOUND, no setting, no Show, no visible delivery, exact cleanup true. No replay. Owner elects continued P4 registration investigation. Repeated temporary shortcut-only WinRT route parked; new registration effects, dependency acquisition or installation require separate explicit authority.
+
+The inner HRESULT identifies missing element, not a returned denial or proof of exactly which registration record is absent. The repeated stage 43 result after corrected UAC and validated limited token supports parking unchanged shortcut-only route. [Registration proposal](../implementation/P4_NOTIFICATION_REGISTRATION_PROPOSAL.md) distinguishes documented facts and inference; no further target effects authorised here. Previous EV-0307, EV-0331 and EV-0324 UNKNOWN preserved. No product code change, no new tests executed in this continuation; no formal credit. Local unpublished work unknown. P4 2/5, 1/3, overall 13/33, packages 4/11, R0.

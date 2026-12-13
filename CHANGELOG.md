@@ -887,3 +887,7 @@ ADR-046 consumed; actual helper privilege guard passed, settings getter exceptio
 ## 2026-12-13 | EV-0332 native settings diagnostic
 
 ADR-047 one fresh justified instrumented candidate, permission gate preserved, bounded error chain, explicit settings outcomes and compiled self-test gate. Source checks only; target pending, no acceptance change.
+
+## 2026-12-13 | EV-0333 registration route review
+
+Reconcile ADR-047 actual STOP inner ERROR_NOT_FOUND, preserve limited-token and cleanup proof; park shortcut-only route; supported registration readiness proposal, no new effects or acceptance credit.

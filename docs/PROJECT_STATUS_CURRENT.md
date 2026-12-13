@@ -104,7 +104,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [EV-0332](evidence/2026-12-13-EV-0332-p4-settings-diagnostic-prepared.md) ADR-047 exact one-shot settings diagnostic prepared, target pending. Prior limited token verified EV-0331, inner error missing; no replay. P4 active; FX-14/15 and M03-M05 open. [Handoff](implementation/P4_SETTINGS_DIAGNOSTIC_HANDOFF.md).
+Next: [EV-0333](evidence/2026-12-13-EV-0333-p4-registration-route-review.md) ADR-047 consumed, inner ERROR_NOT_FOUND before Show, no delivery; temporary shortcut-only route parked. [Registration proposal](implementation/P4_NOTIFICATION_REGISTRATION_PROPOSAL.md) read-only readiness review only, no fresh effects without explicit authority. P4 active, original FX-14/15 and M03-M05 open.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

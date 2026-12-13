@@ -336,6 +336,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0330 | [Restored-UAC native probe prepared](2026-12-13-EV-0330-p4-restored-uac-probe-prepared.md) | ADR-046 one fresh bounded candidate; 19 source invariant checks, Windows pending, no native credit |
 | EV-0331 | [Native settings STOP](2026-12-13-EV-0331-p4-native-setting-stop.md) | ADR-046 consumed, actual limited token passed, stage 43 wrapper error, no notification, cleanup true; no formal credit |
 | EV-0332 | [Settings diagnostic prepared](2026-12-13-EV-0332-p4-settings-diagnostic-prepared.md) | ADR-047 fresh justified candidate, bounded inner chain/permission result, seven compiled assertions pending, source checks only; no formal credit |
+| EV-0333 | [Registration route review](2026-12-13-EV-0333-p4-registration-route-review.md) | ADR-047 consumed; seven compiled gate assertions, limited token, stage 43 inner ERROR_NOT_FOUND, no delivery, cleanup true; route parked; no formal credit |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
