@@ -86,7 +86,8 @@
         "EV-0348: Owner expressly approves incidental creation of standard per-user Windows App SDK cache directory through supported SDK registration and cleanup only, leave directory in place, verify dedicated AcademIQ object cleanup, preserve all existing safeguards, acceptance requirements and R0. This is a narrow amendment to ADR-049, not a new attempt or broader grant. No manual directory creation/removal, no other shared effects admitted; original exact binding, least privilege, permission, ownership, cleanup, no Show/install/settings/production/P5/CI/release/A7 and no replay conditions remain.",
         "ADR-050 / EV-0364: owner adopts AcademIQ-owned Notification Engine (ANE) as primary reminder delivery direction; native OS notification adapters optional integrations, not required by the core. Windows-first, not machine-specific: ordinary application operation must not depend on administrator privileges, UAC changes, Windows notification configuration, development tools, WSL, particular accounts/paths, or internet. Use replaceable host/custody/presentation adapters, explicit tray-running consent, persistent reminder history and recovery, and respect user notification preferences. Existing ordinary-user evidence is incomplete. Existing owner-local Administrator PowerShell development workflow unchanged. Preserve original FX-14/15, TG02 and closed-process delivery obligations as open pending explicit acceptance disposition; no false equivalence of hidden window and terminated process, no denominator/credit change. ADR-049 parked for new execution; EV-0363 invocation observed at readiness, terminal outcome unknown, reconcile before external effects or replay. After settlement, reuse EV-0320/0327/0329 and develop portable ANE integration under ADR-024 with existing R0 tools, synthetic fixtures and no new OS effects, install/startup/settings/dependencies, production data, CI, release, P5 or A7. Native target effects and final production binding require applicable authority.",
         "EV-0365: EV-0363 terminal receipt owner-observed STOP/PREFLIGHT/OBSERVER_NOT_READY; taskIssued false, helper and registration NOT_ISSUED, display false. Controller stops before task creation; cleanupVerified false is not cleanup failure. ADR-049 parked, no replay or new native issuance.",
-        "ADR-051 / EV-0372: owner explicitly adopts the exact EV-0371 bounded combined synthetic target macro in P4_ANE_TARGET_PROPOSAL_CURRENT.md. Finish owned process binding and truthful target status, affected no-effect verification before compilation or actual effects, existing signed inbox tools only, one interactive presenter session at most two distinct generic app-owned popups from isolated v16 workspace, owner observation, restart no replay, direct Windows child and bridge exit evidence, resource ceiling 350000000 bytes, Windows reserve >=500000000 bytes, target bounded five minutes, no automatic retry. Preserve all original safeguards/acceptance, R0, no SDK, installation, settings/UAC/account/startup/task/service changes, new dependencies, production data/binding, CI, P5, A7 or release. Owner-local Administrator PowerShell, no standard-user credit from elevation. Exact batch PREPARED, not ISSUED."
+        "ADR-051 / EV-0372: owner explicitly adopts the exact EV-0371 bounded combined synthetic target macro in P4_ANE_TARGET_PROPOSAL_CURRENT.md. Finish owned process binding and truthful target status, affected no-effect verification before compilation or actual effects, existing signed inbox tools only, one interactive presenter session at most two distinct generic app-owned popups from isolated v16 workspace, owner observation, restart no replay, direct Windows child and bridge exit evidence, resource ceiling 350000000 bytes, Windows reserve >=500000000 bytes, target bounded five minutes, no automatic retry. Preserve all original safeguards/acceptance, R0, no SDK, installation, settings/UAC/account/startup/task/service changes, new dependencies, production data/binding, CI, P5, A7 or release. Owner-local Administrator PowerShell, no standard-user credit from elevation. Exact batch PREPARED, not ISSUED.",
+        "EV-0373: ADR-051 exact EV-0372 batch consumed: 44/44 affected checks passed, target PREPARE COMPILE_FAILED before display. Read-only diagnosis only; no replay or new target effects without applicable authority."
       ],
       "authorizationRequired": false
     },
@@ -916,7 +917,7 @@
     },
     {
       "path": "docs/implementation/P4_ANE_TARGET_HANDOFF.md",
-      "purpose": "EV-0372 current exact target handoff PREPARED.",
+      "purpose": "EV-0372 consumed by EV-0373; no replay.",
       "status": "implemented"
     }
   ],
@@ -926,7 +927,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0372 ADR-051 approved, bounded real target profile and Windows supervisor source implemented, 44 affected checks and two-popup actual target prepared not run; EV-0370 33/33 and EV-0371 10/10 retained. ANE 6/9 (66.7%), no formal credit.",
+    "evidenceSummary": "EV-0373 owner-reported 44/44 affected no-effect checks at EV-0372 exact revision; target PREPARE COMPILE_FAILED wrapper exit 1, no actual display invoked. Compiler diagnostic not yet captured; exact batch consumed, no replay. ANE 6/9; formal acceptance unchanged.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1065,7 +1066,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0372 ADR-051 exact bounded target approved; 44-check gate and actual target unexecuted. Broader tray, ordinary-user and production proof still held; original FX-14/15 and fully terminated-process requirement remain open.",
+      "summary": "EV-0373 44/44 PASS, target PREPARE COMPILE_FAILED, no display. ADR-051 consumed. Read-only compiler log diagnosis before corrected target proposal. Tray, ordinary-user, production and original FX-14/15 obligations open.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1092,7 +1093,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "bda9b4b77a9791ed0e7bebf1026db4eeddead90a",
+      "remoteHeadSha": "bf00d6a31f17ef4997b065fb6111f2373d6182e4",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1101,7 +1102,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0372 ADR-051 approved exact EV-0371 macro; bounded actual desktop profile and Windows supervisor source implemented. Execute sole prepared docs/implementation/P4_ANE_TARGET_HANDOFF.md once in designated primary clone, 44 affected checks gate compile and two actual generic popups, resource and direct Windows child/bridge exit proof, report owner-observed count. PREPARED, not ISSUED; no replay if STOP/missing. ANE 6/9 (66.7%) → 7/9 only on earned actual proof, P4 2/5,1/3; overall 13/33,4/11. Original FX-14/15 and fully terminated-process open. No native SDK, settings/install/startup/tasks/services, production binding, dependencies, CI, P5, A7 or release. R0.",
+  "nextAuthorizedAction": "EV-0373: EV-0372 44/44 affected checks PASS, target PREPARE COMPILE_FAILED, display not invoked. ADR-051 exact batch consumed; no replay. Read-only inspect existing .academiq-local/p4-ane-0372/windows-attempt/compile.stdout and compile.stderr; determine actual compiler or monitor failure, preserve all passed evidence and propose smallest corrected target recovery under applicable authority. No fresh compile/activation until applicable grant. ANE 6/9 (66.7%), P4 2/5,1/3, overall 13/33,4/11; FX-14/15 and fully terminated-process open. No SDK, settings/install/startup, dependencies, production, CI, P5, A7 or release. R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1366,6 +1367,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0372-ane-desktop-target-admitted.md",
       "role": "EV-0372 owner-approved ADR-051, bounded target implementation and handoff prepared."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0373-ane-target-compile-stop.md",
+      "role": "EV-0373 44/44 owner-reported PASS, compile STOP, read-only diagnosis."
     }
   ],
   "existingGovernance": {
@@ -1398,6 +1403,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "a65dd98e930c22fd81222498f5492a123c81b7f4781e4906ebdac3ddae56e4f4"
+    "canonicalSha256": "fa6efb71d8c1825d831e1b85ea5e1612b68a9473db134742d5b665e59184d91a"
   }
 }

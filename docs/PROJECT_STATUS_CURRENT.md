@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: ADR-051 / EV-0372 bounded ANE actual desktop macro approved; Windows supervisor and distinct target profile implemented; 44-check gate and actual demonstration prepared. ANE 6/9 (66.7%) unchanged. Formal acceptance unchanged.
+Updated 2026-12-13: EV-0373 44/44 affected tests PASS; target PREPARE COMPILE_FAILED, no actual display invoked. ANE 6/9 (66.7%), formal acceptance unchanged. Read-only diagnosis next.
 
 ## Product development dashboard (primary)
 

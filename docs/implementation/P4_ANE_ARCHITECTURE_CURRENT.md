@@ -45,3 +45,5 @@ EV-0370: 33/33 actual synthetic presentation integration and affected checks com
 EV-0371: [owned-process stdio transport](../../src/portable/core/ane_owned_process_wire.cjs) implemented; 10/10 actual Node child-process checks, including two exact reminder identities through the unchanged wire adapter. No Windows launch or compilation; direct-child exit is not cross-WSL cleanup evidence. [Combined target proposal](P4_ANE_TARGET_PROPOSAL_CURRENT.md) awaits applicable explicit approval. No replay of EV-0370; accountability unchanged pending actual target proof.
 
 EV-0372 / ADR-051: approved bounded actual desktop macro. New two-attempt real target profile, Windows-side owned supervisor and [single handoff](P4_ANE_TARGET_HANDOFF.md) prepared. 44 affected no-effect checks gate compilation and target. Actual tests, target, human observation and standard-user proof pending; no credit.
+
+EV-0373: owner-reported 44/44 affected checks passed, then PREPARE COMPILE_FAILED. Actual display not invoked. Exact ADR-051 batch consumed, no replay. Read-only compile log diagnosis next. [Receipt](../evidence/2026-12-13-EV-0373-ane-target-compile-stop.md).
