@@ -25,17 +25,18 @@ internal static class Supervisor {
   internal bool Ended{get{lock(gate){return ended;}}}
   internal bool Bad{get{lock(gate){return bad;}}}
  }
- internal static int Run(string expectedHash,string sessionText){
+ internal static int Run(string expectedHash,string sessionText,string trayNonce=null){
   const long LinuxEnvelope=200000000,Ceiling=350000000,Minimum=500000000;
   Process child=null;int session=0,pid=0,shows=0,closed=0,samples=0,code=-1;long peak=0,min=long.MaxValue;
   bool forced=false,exited=false,normal=false;string active=null,phase="NONE",reason="PREFLIGHT",dir=null;
   try{
+   if(trayNonce!=null&&!Regex.IsMatch(trayNonce,@"\A[0-9a-f]{32}\z"))throw new Exception();
    if(!Regex.IsMatch(expectedHash,@"\A[0-9a-f]{64}\z")||!int.TryParse(sessionText,NumberStyles.None,CultureInfo.InvariantCulture,out session)||session<=0)throw new Exception();
    using(var self=Process.GetCurrentProcess()){
     string exe=self.MainModule.FileName;dir=Path.GetDirectoryName(exe);
     if(self.SessionId!=session||!Environment.UserInteractive||Hash(exe)!=expectedHash||File.Exists(Path.Combine(dir,"ready.json"))||File.Exists(Path.Combine(dir,"ready.next"))||File.Exists(Path.Combine(dir,"supervisor.receipt.json")))throw new Exception();
     reason="RESOURCE";if(Reserve()<Minimum||self.PrivateMemorySize64+LinuxEnvelope>Ceiling)throw new Exception();
-    var si=new ProcessStartInfo(exe,"--session "+sessionText){UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,WorkingDirectory=dir};
+    var si=new ProcessStartInfo(exe,trayNonce==null?"--session "+sessionText:"--tray-session "+sessionText+" "+trayNonce){UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,WorkingDirectory=dir};
     reason="CHILD_START";child=Process.Start(si);if(child==null)throw new Exception();var handle=child.Handle;pid=child.Id;
     if(child.SessionId!=session)throw new Exception();
     var input=new Pipe(Console.In);var output=new Pipe(child.StandardOutput);var errors=new Pipe(child.StandardError);

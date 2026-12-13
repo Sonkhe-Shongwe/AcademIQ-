@@ -31,7 +31,7 @@ EV-0382 sampled 125 resource observations: peak combined envelope 249954816 byte
 ## Next delivery sequence
 
 1. ANE-07 earned. Reuse EV-0382 and original 44 affected checks at unchanged pins; no repeat compilation or consumed handoff.
-2. ANE-08: [EV-0385](../evidence/2026-12-13-EV-0385-ane-background-host-tray-source.md) adds the explicit synthetic v16 background host and [WinForms tray surface](../../src/native/ane_presenter/TraySurface.cs) source; 19/19 actual Node, 33 additional V8 cases and 3/3 stubbed wiring. Actual v16 HTTP unexecuted; native surface uncompiled/unbound. Complete bounded tray transport binding, batch actual HTTP and separately admitted target verification. Hidden window is not process exit.
+2. ANE-08: [EV-0386](../evidence/2026-12-13-EV-0386-ane-tray-transport-candidate.md) binds trusted target profile and native tray mailbox source, 8/8 Node and 19/19 additional V8; 38 affected checks and actual compile/target unexecuted. [Fresh target proposal](P4_ANE_TRAY_TARGET_PROPOSAL_CURRENT.md) awaits explicit approval. Hidden window is not process exit.
 3. ANE-09: verify ordinary-user compatibility through separately admitted evidence, preserving owner-local Administrator PowerShell policy. No product dependency on WSL/dev tools, elevation or system configuration.
 4. Map evidence to original M03–M05 and FX-14/15. Fully terminated-process delivery remains open until explicitly resolved. Formal P4 2/5, 1/3; no P5/A7/release. [Accountability](P4_ANE_ACCOUNTABILITY_CURRENT.md) tracks 7/9, not formal acceptance.
 

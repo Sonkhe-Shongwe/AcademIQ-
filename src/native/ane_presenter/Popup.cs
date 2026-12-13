@@ -49,7 +49,9 @@ internal sealed class Presenter : ApplicationContext {
  readonly object gate=new object();
  Popup popup; string active,lastClosed; long shownAt; bool eof,invalid,stopping,layoutPassed;
  internal bool Failed {get;private set;}
- internal Presenter(){
+ readonly TrayMailbox tray;
+ internal Presenter(string trayNonce=null){
+  if(trayNonce!=null)tray=new TrayMailbox(trayNonce);
   timer.Interval=50;timer.Tick+=(s,e)=>Tick();timer.Start();
   var reader=new Thread(ReadCommands);reader.IsBackground=true;reader.Start();
  }
@@ -75,6 +77,7 @@ internal sealed class Presenter : ApplicationContext {
    lock(gate){fail=invalid;stop=eof;if(commands.Count>0)line=commands.Dequeue();}
    if(fail){Stop(true);return;}
    if(stop||elapsed.ElapsedMilliseconds>=140000){Stop(false);return;}
+   if(tray!=null)tray.Tick();
    if(popup!=null&&elapsed.ElapsedMilliseconds-shownAt>=25000){popup.Close();}
    if(line==null)return;
    if(line=="EXIT"){Stop(false);return;}
@@ -100,6 +103,7 @@ internal sealed class Presenter : ApplicationContext {
  internal void Stop(bool fail){
   if(stopping)return;stopping=true;Failed=fail;
   timer.Stop();timer.Dispose();
+  if(tray!=null)tray.Dispose();
   if(popup!=null&&!popup.IsDisposed){popup.Close();if(popup!=null){popup.Dispose();popup=null;}}
   ExitThread();
  }
@@ -109,13 +113,15 @@ internal static class Program {
   Presenter presenter=null;
   try{
    if(args.Length==3&&args[0]=="--supervise")return Supervisor.Run(args[1],args[2]);
+   if(args.Length==4&&args[0]=="--tray-supervise")return Supervisor.Run(args[1],args[2],args[3]);
    int expected;
-   if(args.Length!=2||args[0]!="--session"||!int.TryParse(args[1],NumberStyles.None,CultureInfo.InvariantCulture,out expected)||expected<=0)return 2;
+   bool trayMode=args.Length==3&&args[0]=="--tray-session"&&Regex.IsMatch(args[2],@"\A[0-9a-f]{32}\z");
+   if(!(trayMode||args.Length==2&&args[0]=="--session")||!int.TryParse(args[1],NumberStyles.None,CultureInfo.InvariantCulture,out expected)||expected<=0)return 2;
    using(var self=Process.GetCurrentProcess()){
     if(self.SessionId!=expected||!Environment.UserInteractive)return 3;
     Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);
     Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
-    presenter=new Presenter();Application.Run(presenter);
+    presenter=new Presenter(trayMode?args[2]:null);Application.Run(presenter);
     return presenter.Failed?1:0;
    }
   }catch{return 1;}

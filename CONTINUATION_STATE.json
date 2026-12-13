@@ -425,7 +425,7 @@
     },
     {
       "path": "src/portable/workspace/server.cjs",
-      "purpose": "EV-0385 explicit synthetic background profile source and 3/3 stubbed wiring checks; actual v16 HTTP pending. Prior EV-0329/0370 exact evidence retained.",
+      "purpose": "EV-0386 explicit target tray workspace and trusted intent source; actual v16 HTTP pending.",
       "status": "implemented"
     },
     {
@@ -570,7 +570,7 @@
     },
     {
       "path": "src/native/ane_presenter/Popup.cs",
-      "purpose": "EV-0369 reusable desktop presenter source candidate; uncompiled, no activation.",
+      "purpose": "EV-0386 optional tray presenter mode; uncompiled. Prior EV-0382 exact historical popup proof retained.",
       "status": "implemented"
     },
     {
@@ -590,7 +590,7 @@
     },
     {
       "path": "src/native/ane_presenter/Supervisor.cs",
-      "purpose": "EV-0372 Windows direct ownership and resource supervisor source, uncompiled.",
+      "purpose": "EV-0386 optional owned tray supervisor mode; uncompiled. Prior EV-0382 exact historical proof retained.",
       "status": "implemented"
     },
     {
@@ -635,7 +635,7 @@
     },
     {
       "path": "src/portable/core/ane_background_session.cjs",
-      "purpose": "EV-0385 19/19 actual Node checks; trusted interruption and synthetic background host composition.",
+      "purpose": "EV-0386 target/synthetic background composition; 19/19 isolated V8, actual target pending.",
       "status": "tested"
     },
     {
@@ -652,6 +652,46 @@
       "path": "src/native/ane_presenter/TraySurface.cs",
       "purpose": "EV-0385 replaceable WinForms tray surface source, not compiled or activated; native host/transport binding pending.",
       "status": "implemented"
+    },
+    {
+      "path": "src/native/ane_presenter/TrayMailbox.cs",
+      "purpose": "EV-0386 WinForms mailbox binding source; uncompiled/unexecuted.",
+      "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/ane_tray_transport.cjs",
+      "purpose": "EV-0386 8/8 actual Node transport tests, no Windows effects.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/ane_tray_mailbox.cjs",
+      "purpose": "EV-0386 bounded filesystem mailbox source; actual exchange unexecuted.",
+      "status": "implemented"
+    },
+    {
+      "path": "tests/portable/ane_tray_transport.test.cjs",
+      "purpose": "EV-0386 exact 8/8 Node cases.",
+      "status": "tested"
+    },
+    {
+      "path": "research/probes/p4_ane_tray/prepare.ps1",
+      "purpose": "EV-0386 bounded target candidate source, unexecuted; fresh approval required.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_tray/target.cjs",
+      "purpose": "EV-0386 bounded target candidate source, unexecuted; fresh approval required.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_tray/run.py",
+      "purpose": "EV-0386 bounded target candidate source, unexecuted; fresh approval required.",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P4_ANE_TRAY_TARGET_PROPOSAL_CURRENT.md",
+      "purpose": "EV-0386 exact proposed fresh target scope, not admitted.",
+      "status": "proposed"
     }
   ],
   "verification": {
@@ -660,7 +700,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0382 2/2 owner-observed elevated popups, 44 retained, 18 readiness, resource/exit proof. EV-0385 19/19 actual isolated Node, 33 additional V8 policy/presentation cases and 3/3 stubbed host wiring. Actual v16 HTTP and Windows tray adapter unverified; ANE 7/9; formal counts unchanged.",
+    "evidenceSummary": "EV-0382 actual 2/2 owner-observed elevated popups and clean exit/resource proof at historical pins. EV-0386 8/8 actual Node tray transport, 19/19 additional V8 background cases, source binding and 38-case gate candidate unexecuted. ANE 7/9; formal counts unchanged.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -799,7 +839,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0382 ANE-07 verified actual reusable desktop delivery; ADR-054 consumed. ANE-08 consenting tray and ANE-09 ordinary-user evidence, production binding and original FX-14/15/M03-M05 obligations open. Actual new target effects require applicable authority.",
+      "summary": "EV-0382 ANE-07 verified actual reusable desktop delivery; ADR-054 consumed. EV-0386 ANE-08 source target candidate awaits specific fresh owner grant; 38-case gate, compile and actual tray proof unexecuted. ANE-09 ordinary-user and original FX-14/15/M03-M05 remain open.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -826,7 +866,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "337d8101c6c56401a302bc24d20800faf6b5b6f9",
+      "remoteHeadSha": "17f0137fb3835012c4e83d8d5d6ad9b05e979aac",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -835,7 +875,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0385 synthetic background host and replaceable WinForms tray surface source implemented; 19/19 actual Node, 33 additional V8 cases and 3/3 stubbed wiring checks passed; three actual v16 HTTP cases unexecuted, native surface uncompiled/unbound. Next complete bounded tray host/transport source binding and batch actual v16 HTTP verification with a single separately applicable fresh tray target admission; existing private companion and verified presenter primitives only. No ADR-054 replay. ANE-08 and ANE-09 actual proof outstanding, ANE 7/9; P4 2/5,1/3; overall 13/33,4/11. Original FX-14/15 and fully terminated-process open. No SDK/install/settings/startup, dependencies, production, CI, P5, A7 or release. R0.",
+  "nextAuthorizedAction": "EV-0386 source-level target tray transport and optional native binding implemented, 8/8 actual Node, 19/19 additional V8. Fresh owner approval required for exact bounded candidate in docs/implementation/P4_ANE_TRAY_TARGET_PROPOSAL_CURRENT.md: one 38-case affected gate, changed-source compile and two actual synthetic hidden-session popups with human tray hide/reopen/exit observations, mutation fence, journal restart no replay, clean settlement/resource checks. Runner candidate unexecuted; verify preflight/pins, no blind retry. No executable handoff admitted, no ADR-054 replay. ANE 7/9; P4 2/5,1/3; overall 13/33,4/11. ANE-09, FX-14/15 and fully terminated-process open. No SDK/install/settings/startup, dependencies, production, CI, P5, A7 or release. R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1024,6 +1064,10 @@
     {
       "path": "docs/evidence/2026-12-13-EV-0385-ane-background-host-tray-source.md",
       "role": "EV-0385 background host integration source, 19/19 Node, 33 additional V8 cases and 3 stubbed wiring cases; target and actual HTTP pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-13-EV-0386-ane-tray-transport-candidate.md",
+      "role": "EV-0386 tray transport binding, 8/8 Node and 19/19 V8, 38-case gate and actual target unexecuted; fresh authority required."
     }
   ],
   "existingGovernance": {
@@ -1056,6 +1100,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "67e4049f368961d05f1050f0b560b71e8f7226bd61d405ba1f18261101d4b05d"
+    "canonicalSha256": "b8aaeab0449d96bd2a226c917cb1506ebaf0a25a1bfd22f4ef9969b68949331f"
   }
 }

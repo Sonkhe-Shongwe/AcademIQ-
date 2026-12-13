@@ -3,14 +3,14 @@ const {presentationPolicy}=require('./ane_session_host.cjs');
 const {createPresentationHost}=require('./ane_presentation_host.cjs');
 // Trusted session composition. Synthetic surface only; no renderer or OS capability.
 function createBackgroundSession({presentation,surface,readEnvironment}){
- if(!presentation||presentation.target===true||surface?.kind!=='ANE_SYNTHETIC_TRAY'||typeof surface.transition!=='function'||typeof readEnvironment!=='function')throw Error('ANE_BACKGROUND_PROFILE');
+ if(!presentation||typeof presentation.target!=='boolean'&&presentation.target!==undefined||surface?.kind!==(presentation.target===true?'ANE_WINDOWS_OWNED_TRAY':'ANE_SYNTHETIC_TRAY')||typeof surface.transition!=='function'||typeof readEnvironment!=='function')throw Error('ANE_BACKGROUND_PROFILE');
  let window='VISIBLE',phase='ACTIVE',background=false,popups=false,busy=false,journalClosed=false;
  function readPolicy(){
   const e=readEnvironment(),keys=['quiet','presentationAvailable','resourcesReady'];
   if(!e||typeof e!=='object'||Array.isArray(e)||Object.keys(e).length!==keys.length||!keys.every(k=>Object.hasOwn(e,k)&&typeof e[k]==='boolean'))throw Error('ANE_BACKGROUND_ENVIRONMENT');
   return {session:phase==='ACTIVE'?window:'EXITED',popupsEnabled:popups,backgroundEnabled:background,...e};
  }
- const host=createPresentationHost({...presentation,target:false,readPolicy,policyDecision:presentationPolicy});
+ const host=createPresentationHost({...presentation,target:presentation.target===true,readPolicy,policyDecision:presentationPolicy});
  function guard(fn){if(busy)throw Error('ANE_BACKGROUND_BUSY');busy=true;try{return fn();}finally{busy=false;}}
  function active(){if(phase!=='ACTIVE')throw Error('ANE_BACKGROUND_INACTIVE');}
  function move(next){
@@ -47,7 +47,7 @@ function createBackgroundSession({presentation,surface,readEnvironment}){
   review:(...args)=>guard(()=>{if(!['ACTIVE','EXITING'].includes(phase))throw Error('ANE_BACKGROUND_INACTIVE');return host.review(...args);}),
   activateInitial:(...args)=>guard(()=>{active();return host.activateInitial(...args);}),
   controller:Object.freeze({current:()=>guard(()=>{active();return host.controller.current();}),read:(...a)=>guard(()=>{active();return host.controller.read(...a);}),reminderFallback:(...a)=>guard(()=>{active();return host.controller.reminderFallback(...a);}),execute:(...a)=>guard(()=>{active();return host.controller.execute(...a);})}),
-  status:()=>guard(()=>Object.freeze({mode:'ANE_SYNTHETIC_TRAY',phase,window:phase==='FAULTED'?'UNKNOWN':window,backgroundConsent:background,popupConsent:popups,delivery:phase==='ACTIVE'||phase==='EXITING'?host.status():null}))
+  status:()=>guard(()=>Object.freeze({mode:presentation.target===true?'ANE_WINDOWS_OWNED_TRAY':'ANE_SYNTHETIC_TRAY',phase,window:phase==='FAULTED'?'UNKNOWN':window,backgroundConsent:background,popupConsent:popups,delivery:phase==='ACTIVE'||phase==='EXITING'?host.status():null}))
  });
 }
 module.exports={createBackgroundSession};

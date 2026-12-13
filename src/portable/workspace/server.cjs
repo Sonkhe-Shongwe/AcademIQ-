@@ -107,9 +107,10 @@ function openSyntheticReusableWorkspace(config,options={}){return openCustomWork
 function openSyntheticAneWorkspace(config,options={}){return openCustomWorkspaceInternal(config,options,false,false,true);}
 function openSyntheticAnePresentationWorkspace(config,options={}){return openCustomWorkspaceInternal(config,options,false,false,true,true);}
 function openSyntheticAneBackgroundWorkspace(config,options={}){return openCustomWorkspaceInternal(config,options,false,false,true,true,false,true);}
+function openBoundedAneTrayWorkspace(config,options={}){return openCustomWorkspaceInternal(config,options,false,false,true,true,true,true);}
 function openBoundedAneDesktopWorkspace(config,options={}){return openCustomWorkspaceInternal(config,options,false,false,true,true,true);}
 function openCustomWorkspaceInternal(config,{synthetic=false,initial=null,adapter,now=Date.now,autoPoll=true,readPolicy,surface,readEnvironment}={},windows,reusable=false,ane=false,presentation=false,target=false,background=false){
- if(background&&(surface?.kind!=='ANE_SYNTHETIC_TRAY'||typeof surface.transition!=='function'||typeof readEnvironment!=='function'))throw Error('ANE_BACKGROUND_PROFILE');
+ if(background&&(surface?.kind!==(target?'ANE_WINDOWS_OWNED_TRAY':'ANE_SYNTHETIC_TRAY')||typeof surface.transition!=='function'||target&&typeof surface.intent!=='function'||typeof readEnvironment!=='function'))throw Error('ANE_BACKGROUND_PROFILE');
  if(ane&&!background&&typeof readPolicy!=='function')throw Error('ANE_SYNTHETIC_PROFILE');
  if(synthetic!==true||process.platform!=='linux'||!config||typeof config.root!=='string'||typeof config.workspaceId!=='string'||typeof autoPoll!=='boolean'||typeof now!=='function'||!adapter||(presentation?typeof adapter.begin!=='function'||typeof adapter.observe!=='function':typeof adapter.present!=='function')||(presentation?adapter.kind!==(target?'ANE_WINDOWS_OWNED_PRESENTER':'ANE_SYNTHETIC_PRESENTER')||typeof adapter.stop!=='function'||typeof adapter.inspect!=='function':windows?!(reusable?adapter.kind==='SYNTHETIC_REUSABLE_NO_OS':['SYNTHETIC_WINDOWS_OWNED','SYNTHETIC_WINDOWS_TEST_DOUBLE'].includes(adapter.kind))||typeof adapter.readiness!=='function':adapter.kind!=='SYNTHETIC_NO_OS'||typeof adapter.stop!=='function'||typeof adapter.inspect!=='function'))throw Error('CUSTOM_SYNTHETIC_PROFILE');
  const {openSessionReminderController}=require('../core/academic_activation.cjs');
@@ -120,7 +121,7 @@ function openCustomWorkspaceInternal(config,{synthetic=false,initial=null,adapte
  try{
   const selected=controller.current(),create=selected===null;
   if(create!==!!initial)throw Error('CUSTOM_INITIAL_REQUIRED');
-  const journalRoot=path.join(config.root,target?'ane-desktop-bounded':presentation?'ane-presentation-synthetic':ane?'ane-synthetic-delivery':reusable?'custom-reusable-delivery':windows?'custom-windows-delivery':'custom-delivery');
+  const journalRoot=path.join(config.root,target?(background?'ane-tray-bounded':'ane-desktop-bounded'):presentation?'ane-presentation-synthetic':ane?'ane-synthetic-delivery':reusable?'custom-reusable-delivery':windows?'custom-windows-delivery':'custom-delivery');
   if(create){
    fs.mkdirSync(journalRoot,{mode:0o700});
    const fd=fs.openSync(config.root,'r');try{fs.fsyncSync(fd);}finally{fs.closeSync(fd);}
@@ -163,10 +164,11 @@ function openCustomWorkspaceInternal(config,{synthetic=false,initial=null,adapte
    poll(){running();return delivery.poll();},
    status(){running();return delivery.status();},
    review(ticket,confirmation){running();return delivery.review(ticket,confirmation);},
+   ...(target&&background?{async handleTrayIntent(){running();let intent;try{intent=surface.intent();}catch(e){await shutdown(true);throw e;}if(intent===null)return 'IDLE';if(intent==='REOPEN')return delivery.reopen();if(intent==='CLOSE_MAIN')return backgroundFinish(delivery.closeMain());if(intent==='EXIT')return backgroundFinish(delivery.exit());await shutdown(true);throw Error('TRAY_INTENT_UNKNOWN');}}:{}),
    ...(background?{setPopupConsent(value){running();return delivery.setPopupConsent(value);},setBackgroundConsent(value){running();return delivery.setBackgroundConsent(value);},reopen(){running();return delivery.reopen();},async closeMain(){running();return backgroundFinish(delivery.closeMain());}}:{}),
    close(){return shutdown(false);},interrupt(){return shutdown(true);}
   });
  }catch(e){try{if(delivery){const result=delivery.interrupt();if(result&&typeof result.catch==='function')result.catch(()=>{});}else controller.close();}catch(ignored){}throw e;}
 }
 if(require.main===module){const dir=process.argv[2];if(!dir||!fs.statSync(dir).isDirectory())throw Error('Explicit private synthetic workspace directory required');if(process.argv.length>4||process.argv[3]!==undefined&&!['--assessment','--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]))throw Error('INVALID_PROFILE');const app=openWorkspace(path.join(dir,'workspace.sqlite'),{assessment:['--assessment','--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]),personalTargets:['--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]),taskManagement:['--tasks','--dependencies','--calendar'].includes(process.argv[3]),taskDependencies:['--dependencies','--calendar'].includes(process.argv[3]),calendar:process.argv[3]==='--calendar'});app.listen().then(url=>console.log(url));process.on('SIGTERM',()=>app.close().then(()=>process.exit(0)));}
-module.exports={openWorkspace,openIntegratedWorkspace,openSyntheticCustomWorkspace,openSyntheticWindowsWorkspace,openSyntheticReusableWorkspace,openSyntheticAneWorkspace,openSyntheticAnePresentationWorkspace,openBoundedAneDesktopWorkspace,openSyntheticAneBackgroundWorkspace};
+module.exports={openWorkspace,openIntegratedWorkspace,openSyntheticCustomWorkspace,openSyntheticWindowsWorkspace,openSyntheticReusableWorkspace,openSyntheticAneWorkspace,openSyntheticAnePresentationWorkspace,openBoundedAneDesktopWorkspace,openSyntheticAneBackgroundWorkspace,openBoundedAneTrayWorkspace};
