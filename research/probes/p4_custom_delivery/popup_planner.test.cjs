@@ -1,0 +1,42 @@
+"use strict";
+const {createPopupPlanner}=require("./popup_planner.cjs");
+function testPlanner(create){
+ let n=0;function check(name,fn){if(fn()!==true)throw Error(name);n++;}
+ const id="occ-"+"a".repeat(64),id2="occ-"+"b".repeat(64);
+ const item={occurrenceId:id,generation:1,triggerUtcMs:10,acknowledged:false,deliveryObserved:false,priorNativeUnsettled:false,nativeState:"NOT_ATTEMPTED",timing:"DUE"};
+ const snap=(patch={},rows=[item])=>({epoch:1,workspace:"synthetic",customOnly:true,items:rows,...patch});
+ const make=(limit=100)=>create({epoch:1,workspace:"synthetic",customOnly:true,limit});
+ const deny=(patch)=>make().claim(snap({},[{...item,...patch}]),id,10)===null;
+ check("due admitted",()=>!!make().claim(snap(),id,10));
+ check("future refused",()=>make().claim(snap(),id,9)===null);
+ check("acknowledged refused",()=>deny({acknowledged:true}));
+ check("observed refused",()=>deny({deliveryObserved:true}));
+ check("older unknown refused",()=>deny({priorNativeUnsettled:true}));
+ for(const nativeState of ["REGISTERED","UNKNOWN","FAILED"])check("native "+nativeState,()=>deny({nativeState}));
+ for(const nativeState of ["UNSUPPORTED","ABSENT"])check("settled "+nativeState,()=>!deny({nativeState}));
+ check("epoch fenced",()=>make().claim(snap({epoch:2}),id,10)===null);
+ check("workspace fenced",()=>make().claim(snap({workspace:"other"}),id,10)===null);
+ check("mode fenced",()=>make().claim(snap({customOnly:false}),id,10)===null);
+ check("duplicate projection refused",()=>make().claim(snap({},[item,item]),id,10)===null);
+ check("claim exclusive",()=>{const p=make();return !!p.claim(snap(),id,10)&&p.claim(snap(),id,10)===null;});
+ check("changed generation suppressed",()=>{const p=make(),t=p.claim(snap(),id,10);return !p.authorize(t,snap({},[{...item,generation:2}]),10)&&p.state(t)==="SUPPRESSED";});
+ check("withdrawn suppressed",()=>{const p=make(),t=p.claim(snap(),id,10);return !p.authorize(t,snap({},[]),10);});
+ check("changed time suppressed",()=>{const p=make(),t=p.claim(snap(),id,10);return !p.authorize(t,snap({},[{...item,triggerUtcMs:9}]),10);});
+ check("native race suppressed",()=>{const p=make(),t=p.claim(snap(),id,10);return !p.authorize(t,snap({},[{...item,nativeState:"REGISTERED"}]),10);});
+ check("authorize once",()=>{const p=make(),t=p.claim(snap(),id,10);return p.authorize(t,snap(),10)&&!p.authorize(t,snap(),10);});
+ check("forged ticket refused",()=>{const p=make(),t=p.claim(snap(),id,10);return !p.authorize({...t},snap(),10);});
+ check("unknown fences replay",()=>{const p=make(),t=p.claim(snap(),id,10);return p.authorize(t,snap(),10)&&p.settle(t,"UNKNOWN")&&p.claim(snap(),id,10)===null&&!p.settle(t,"PRESENTED");});
+ check("presentation not native delivery",()=>{const p=make(),t=p.claim(snap(),id,10);return p.authorize(t,snap(),10)&&p.settle(t,"PRESENTED")&&p.state(t)==="PRESENTED";});
+ check("close fences issued",()=>{const p=make(),t=p.claim(snap(),id,10);p.authorize(t,snap(),10);p.close();return p.state(t)==="UNKNOWN"&&p.claim(snap(),id,10)===null;});
+ check("close fences claimed",()=>{const p=make(),t=p.claim(snap(),id,10);p.close();return p.state(t)==="SUPPRESSED"&&!p.authorize(t,snap(),10);});
+ check("bounded capacity",()=>{const p=make(1);return !!p.claim(snap(),id,10)&&p.claim(snap({},[{...item,occurrenceId:id2}]),id2,10)===null;});
+ check("malformed fields denied",()=>deny({generation:0})&&deny({acknowledged:0})&&deny({triggerUtcMs:NaN}));
+ check("failed no effect still no replay",()=>{const p=make(),t=p.claim(snap(),id,10);return p.authorize(t,snap(),10)&&p.settle(t,"FAILED_NO_EFFECT")&&p.claim(snap(),id,10)===null;});
+ for(const outcome of ["ISSUED","UNKNOWN","PRESENTED"])check("custom replacement fenced "+outcome,()=>{const p=make(),ticket=p.claim(snap(),id,10);p.authorize(ticket,snap(),10);if(outcome!=="ISSUED")p.settle(ticket,outcome);return p.claim(snap({},[{...item,generation:2}]),id,10)===null;});
+ check("settled no effect allows newer",()=>{const p=make(),ticket=p.claim(snap(),id,10);p.authorize(ticket,snap(),10);p.settle(ticket,"FAILED_NO_EFFECT");return !!p.claim(snap({},[{...item,generation:2}]),id,10);});
+ check("older projection fenced",()=>{const p=make(),ticket=p.claim(snap({},[{...item,generation:2}]),id,10);p.authorize(ticket,snap({},[{...item,generation:2}]),10);p.settle(ticket,"FAILED_NO_EFFECT");return p.claim(snap(),id,10)===null;});
+ check("claimed prior fences replacement",()=>{const p=make();p.claim(snap(),id,10);return p.claim(snap({},[{...item,generation:2}]),id,10)===null;});
+ return n;
+}
+const count=testPlanner(createPopupPlanner);
+console.log(JSON.stringify({status:"PASS",checks:count}));

@@ -803,3 +803,7 @@ EV-0309 actual compilation and 14/14 tests, one hidden-main custom popup and dis
 ## 2026-12-13 | EV-0311 guided popup target reconciled
 
 Actual cancellation, hidden-main popup and tray exit verified, 14/14 model tests, exit code captured. STOP reopen false; clipped layout recorded. Preserve evidence, no replay or acceptance change.
+
+## 2026-12-13 | EV-0312 automation-first custom policy and layout refinement
+
+Isolated policy final 34/34 V8 synthetic assertions, layout/restore source refinement and bounded synthetic store integration proposal. No Windows replay or acceptance change.
