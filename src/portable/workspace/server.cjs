@@ -105,9 +105,10 @@ function openSyntheticCustomWorkspace(config,options={}){return openCustomWorksp
 function openSyntheticWindowsWorkspace(config,options={}){return openCustomWorkspaceInternal(config,options,true);}
 function openSyntheticReusableWorkspace(config,options={}){return openCustomWorkspaceInternal(config,options,true,true);}
 function openSyntheticAneWorkspace(config,options={}){return openCustomWorkspaceInternal(config,options,false,false,true);}
-function openCustomWorkspaceInternal(config,{synthetic=false,initial=null,adapter,now=Date.now,autoPoll=true,readPolicy}={},windows,reusable=false,ane=false){
+function openSyntheticAnePresentationWorkspace(config,options={}){return openCustomWorkspaceInternal(config,options,false,false,true,true);}
+function openCustomWorkspaceInternal(config,{synthetic=false,initial=null,adapter,now=Date.now,autoPoll=true,readPolicy}={},windows,reusable=false,ane=false,presentation=false){
  if(ane&&typeof readPolicy!=='function')throw Error('ANE_SYNTHETIC_PROFILE');
- if(synthetic!==true||process.platform!=='linux'||!config||typeof config.root!=='string'||typeof config.workspaceId!=='string'||typeof autoPoll!=='boolean'||typeof now!=='function'||!adapter||typeof adapter.present!=='function'||(windows?!(reusable?adapter.kind==='SYNTHETIC_REUSABLE_NO_OS':['SYNTHETIC_WINDOWS_OWNED','SYNTHETIC_WINDOWS_TEST_DOUBLE'].includes(adapter.kind))||typeof adapter.readiness!=='function':adapter.kind!=='SYNTHETIC_NO_OS'||typeof adapter.stop!=='function'||typeof adapter.inspect!=='function'))throw Error('CUSTOM_SYNTHETIC_PROFILE');
+ if(synthetic!==true||process.platform!=='linux'||!config||typeof config.root!=='string'||typeof config.workspaceId!=='string'||typeof autoPoll!=='boolean'||typeof now!=='function'||!adapter||(presentation?typeof adapter.begin!=='function'||typeof adapter.observe!=='function':typeof adapter.present!=='function')||(presentation?adapter.kind!=='ANE_SYNTHETIC_PRESENTER'||typeof adapter.stop!=='function'||typeof adapter.inspect!=='function':windows?!(reusable?adapter.kind==='SYNTHETIC_REUSABLE_NO_OS':['SYNTHETIC_WINDOWS_OWNED','SYNTHETIC_WINDOWS_TEST_DOUBLE'].includes(adapter.kind))||typeof adapter.readiness!=='function':adapter.kind!=='SYNTHETIC_NO_OS'||typeof adapter.stop!=='function'||typeof adapter.inspect!=='function'))throw Error('CUSTOM_SYNTHETIC_PROFILE');
  const {openSessionReminderController}=require('../core/academic_activation.cjs');
  const {attachSyntheticDelivery}=require('../core/custom_delivery_host.cjs');
  const {attachWindowsDelivery,attachReusableDelivery}=require('../core/custom_windows_host.cjs');
@@ -116,13 +117,21 @@ function openCustomWorkspaceInternal(config,{synthetic=false,initial=null,adapte
  try{
   const selected=controller.current(),create=selected===null;
   if(create!==!!initial)throw Error('CUSTOM_INITIAL_REQUIRED');
-  const journalRoot=path.join(config.root,ane?'ane-synthetic-delivery':reusable?'custom-reusable-delivery':windows?'custom-windows-delivery':'custom-delivery');
+  const journalRoot=path.join(config.root,presentation?'ane-presentation-synthetic':ane?'ane-synthetic-delivery':reusable?'custom-reusable-delivery':windows?'custom-windows-delivery':'custom-delivery');
   if(create){
    fs.mkdirSync(journalRoot,{mode:0o700});
    const fd=fs.openSync(config.root,'r');try{fs.fsyncSync(fd);}finally{fs.closeSync(fd);}
   }
-  delivery=(reusable?attachReusableDelivery:windows?attachWindowsDelivery:attachSyntheticDelivery)({controller,root:journalRoot,workspace:config.workspaceId,create,adapter,now});
-  if(ane)delivery=require('../core/ane_session_host.cjs').wrapAneDelivery(delivery,readPolicy);
+  if(presentation){
+   const {openCustomSession}=require('../core/custom_delivery_session.cjs');
+   const {createPresentationHost}=require('../core/ane_presentation_host.cjs');
+   const journal=openCustomSession({controller,root:journalRoot,workspace:config.workspaceId,create,synthetic:true,syntheticAdapter:adapter});
+   try{delivery=createPresentationHost({journal,adapter,workspace:config.workspaceId,create,readPolicy,policyDecision:require('../core/ane_session_host.cjs').presentationPolicy,nonce:()=>randomUUID().replace(/-/g,''),now,mono:()=>performance.now()});}
+   catch(e){journal.interrupt();throw e;}
+  }else{
+   delivery=(reusable?attachReusableDelivery:windows?attachWindowsDelivery:attachSyntheticDelivery)({controller,root:journalRoot,workspace:config.workspaceId,create,adapter,now});
+   if(ane)delivery=require('../core/ane_session_host.cjs').wrapAneDelivery(delivery,readPolicy);
+  }
   if(create)delivery.activateInitial(initial);
   const app=openWorkspaceInternal(null,{assessment:true,personalTargets:true,taskManagement:true,taskDependencies:true,calendar:true},{controller:delivery.controller,workspaceId:config.workspaceId,now,customDelivery:delivery});
   let phase='NEW',timer=null;
@@ -130,7 +139,7 @@ function openCustomWorkspaceInternal(config,{synthetic=false,initial=null,adapte
   async function shutdown(interrupt){
    if(!['NEW','RUNNING'].includes(phase))throw Error('CUSTOM_HOST_STATE');
    if(!interrupt&&!delivery.canClose())throw Error('CUSTOM_EFFECT_UNSETTLED');
-   const wasRunning=phase==='RUNNING';phase='STOPPING';if(windows)delivery.suspend();if(timer){clearInterval(timer);timer=null;}
+   const wasRunning=phase==='RUNNING';phase='STOPPING';if(windows||presentation)delivery.suspend();if(timer){clearInterval(timer);timer=null;}
    try{if(wasRunning)await app.close();}finally{try{if(interrupt)await delivery.interrupt();else delivery.close();}finally{phase='CLOSED';}}
   }
   return Object.freeze({
@@ -149,4 +158,4 @@ function openCustomWorkspaceInternal(config,{synthetic=false,initial=null,adapte
  }catch(e){try{if(delivery){const result=delivery.interrupt();if(result&&typeof result.catch==='function')result.catch(()=>{});}else controller.close();}catch(ignored){}throw e;}
 }
 if(require.main===module){const dir=process.argv[2];if(!dir||!fs.statSync(dir).isDirectory())throw Error('Explicit private synthetic workspace directory required');if(process.argv.length>4||process.argv[3]!==undefined&&!['--assessment','--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]))throw Error('INVALID_PROFILE');const app=openWorkspace(path.join(dir,'workspace.sqlite'),{assessment:['--assessment','--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]),personalTargets:['--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]),taskManagement:['--tasks','--dependencies','--calendar'].includes(process.argv[3]),taskDependencies:['--dependencies','--calendar'].includes(process.argv[3]),calendar:process.argv[3]==='--calendar'});app.listen().then(url=>console.log(url));process.on('SIGTERM',()=>app.close().then(()=>process.exit(0)));}
-module.exports={openWorkspace,openIntegratedWorkspace,openSyntheticCustomWorkspace,openSyntheticWindowsWorkspace,openSyntheticReusableWorkspace,openSyntheticAneWorkspace};
+module.exports={openWorkspace,openIntegratedWorkspace,openSyntheticCustomWorkspace,openSyntheticWindowsWorkspace,openSyntheticReusableWorkspace,openSyntheticAneWorkspace,openSyntheticAnePresentationWorkspace};

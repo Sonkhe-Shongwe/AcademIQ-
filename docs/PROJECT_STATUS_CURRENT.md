@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-13: EV-0367 ANE actual synthetic integration 27/27, all six suites PASS, outer exit 0. Native route parked; reusable desktop presentation and ordinary-user proof next. No acceptance change.
+Updated 2026-12-13: EV-0368 reusable ANE presentation lifecycle and synthetic host seam implemented; 13/13 isolated V8 checks. [ANE accountability](implementation/P4_ANE_ACCOUNTABILITY_CURRENT.md) 6/9 (66.7%), unchanged; actual desktop proof pending. Formal acceptance unchanged.
 
 ## Product development dashboard (primary)
 
