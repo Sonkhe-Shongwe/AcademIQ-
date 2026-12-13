@@ -17,3 +17,8 @@ test('existing escaping and management controls retained',()=>{const h=render(st
 test('halted mode visible without asserting delivery',()=>{const h=render(status([],{halted:true}));a(h.includes('Simulation is halted'));a(h.includes('No simulated attempt recorded'));});
 
 test('Windows deferred resource notice is separate from unknown state and native delivery',()=>{const h=render({mode:'SYNTHETIC_WINDOWS_OWNED',rows:[],resourceDeferred:true});a(h.includes('Reminder delivery deferred'));a(h.includes('No attempt has been issued'));a(h.includes('Native scheduling not attempted'));a(!h.includes('An unresolved custom delivery blocks changes'));});
+
+const reusable=(rows=[],extra={})=>({mode:'SYNTHETIC_REUSABLE_NO_OS',rows,attemptsUsed:rows.length,attemptLimit:32,...extra});
+test('reusable UI displays durable budget and simulated outcome, never real delivery',()=>{const h=render(reusable([record('CLOSED')]));a(h.includes('Workspace attempts: 1 of 32'));a(h.includes('No Windows effects'));a(h.includes('Simulated delivery closed'));a(h.includes('Native scheduling not attempted'));});
+test('reusable UI distinguishes deferral, exhausted budget and unresolved effect',()=>{a(render(reusable([],{resourceDeferred:true})).includes('No new attempt has been issued'));a(render(reusable([],{attemptsUsed:32})).includes('budget reached'));a(render(reusable([record('UNKNOWN')],{unsettled:true})).includes('blocks changes and further attempts'));});
+test('reusable UI rejects invalid budget',()=>{let threw=false;try{render(reusable([],{attemptsUsed:33}));}catch(e){threw=e.message==='CUSTOM_STATUS_BUDGET';}a(threw);});

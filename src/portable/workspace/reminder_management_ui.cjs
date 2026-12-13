@@ -28,6 +28,12 @@ function command(action,c,one,checked){
 // Separate from native state and actual delivery observations. No browser delivery capability.
 function customSummary(status){
  if(!status)return '';
+ if(status.mode==='SYNTHETIC_REUSABLE_NO_OS'){
+  const used=status.attemptsUsed,limit=status.attemptLimit;
+  if(!Number.isSafeInteger(used)||!Number.isSafeInteger(limit)||limit!==32||used<0||used>limit)throw Error('CUSTOM_STATUS_BUDGET');
+  const note=status.unsettled?'An unresolved simulated delivery blocks changes and further attempts.':status.halted?'Simulation halted; no further attempts will be made.':used===limit?'Synthetic workspace attempt budget reached; no further delivery attempts.':status.resourceDeferred?'Reminder delivery deferred: available resources are insufficient or could not be verified. No new attempt has been issued.':'Eligible reminders are processed one at a time.';
+  return '<section aria-labelledby="custom-delivery-heading"><h2 id="custom-delivery-heading">Reusable session reminders (synthetic)</h2><p>No Windows effects: adapter test double. Native delivery is unchanged.</p><p>Workspace attempts: '+used+' of '+limit+' (persist across restart).</p><p role="status">'+note+'</p><p>Refresh to view recorded simulation outcomes.</p></section>';
+ }
  if(['SYNTHETIC_WINDOWS_OWNED','SYNTHETIC_WINDOWS_TEST_DOUBLE'].includes(status.mode)){
   const real=status.mode==='SYNTHETIC_WINDOWS_OWNED';
   const note=status.unsettled?'An unresolved custom delivery blocks changes and further attempts. Trusted review is required.':status.halted?'Custom delivery is halted; no further attempts will be made.':status.resourceDeferred?'Reminder delivery deferred: available resources are insufficient or could not be verified. No attempt has been issued.':'This explicitly launched session allows at most one custom delivery attempt.';

@@ -867,3 +867,7 @@ ADR-044 read-only readiness before durable issuance, exact candidate recheck, bo
 ## 2026-12-13 | EV-0327 resource-aware application-host verification complete
 
 Recovered exact final receipt after terminal closure: 84/84, actual programmatic host COMPLETE, one recorded popup and resource samples within limits. Human observation unreported. ADR-044 consumed, historical UNKNOWN preserved; no source or acceptance change.
+
+## 2026-12-13 | EV-0328 reusable custom session service
+
+ADR-045 explicit no-effect application-host profile, independent durable issuance/receipt per reminder, serialized lifecycle, 32-attempt persistent synthetic workspace budget, restart reconciliation and distinct UI status. 79/79 Node and 10/10 V8 UI, full 102-test no-effect batch pending. No new Windows effects or acceptance change.
