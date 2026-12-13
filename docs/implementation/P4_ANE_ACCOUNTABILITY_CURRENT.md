@@ -11,7 +11,7 @@ Fixed nine equal-weight objectives; verified = 1, not verified = 0; progress = e
 | ANE-05 | Cancellation and restart recovery | 1 | EV-0367 synthetic |
 | ANE-06 | Notification preferences and consent | 1 | EV-0367 synthetic policy, not persistent production preferences |
 | ANE-07 | Reusable real desktop popups | 1 | EV-0382 TARGET_COMPLETE; 2/2 owner-observed, distinct occurrences, restart no replay, clean exit, resource limits met; elevated synthetic data |
-| ANE-08 | Background and tray operation | 0 | EV-0387 ADR-055 admitted; 19/19 background +8/8 transport Node, full 38-case gate and actual tray target pending |
+| ANE-08 | Background and tray operation | 0 | EV-0388 38/38 affected checks, actual target STOP at final tray intent; explicit exit/restart and human observations unresolved |
 | ANE-09 | Ordinary-user compatibility | 0 | Actual standard-user verification pending |
 
 Current 7/9 = 77.8%; previous 66.7%; delta +11.1 percentage points. Next targets 8/9 = 88.9%, 9/9 = 100%. No inferred completion timeframe. Formal P4 2/5 (40%), formal P4 checks 1/3, overall 13/33 (39.4%), closed packages 4/11. Fully terminated-process original FX-14/15 obligations remain separate and open.
