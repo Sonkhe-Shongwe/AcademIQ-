@@ -1,0 +1,31 @@
+# P4 | AcademIQ Notification Engine (ANE)
+
+Adopted direction: ADR-050 / EV-0364. Primary in-app and app-owned desktop session notifications, optional platform integrations. This is a direction decision, not verified production functionality or approval to discard original acceptance.
+
+## Product contract
+
+- Core owns durable intent, generation and epoch checks, due/overdue timing, acknowledgement, cancellation and recovery; existing v16 controller and outbox remain authoritative.
+- Trusted host owns exclusive delivery session, bounded resource admission and presentation lifecycle; no renderer/HTTP capability to invoke arbitrary platform effects. Distinguish issued, presented, closed, unknown and acknowledged. No automatic replay of unknown effects.
+- Primary notification centre remains useful even without a display adapter. Use explicit user consent for app-owned popups and tray-running; respect in-app mute, quiet periods and desktop restrictions. Never use a custom popup to circumvent a user's notification preference. Show missed reminders after restart/resume without claiming historical delivery.
+- Ordinary app use must be standard-user, offline and independent of machine-specific configuration, UAC, WSL, dev tools, hardcoded account/path or native SDK presence. Windows-first supported profile; other OS adapters are future options, not promised support.
+- Closing the main window while a consenting tray session runs is not process exit. Fully terminated process cannot deliver by itself. Native scheduling or another OS-supported mechanism is optional integration; closed-process requirement stays outstanding pending an explicit acceptance disposition. No silent change to FX-14/15 or counts.
+
+## Reuse and actual gaps
+
+| Existing capability | Evidence | Gap |
+| --- | --- | --- |
+| Portable intent, reconciliation, restart | EV-0298, EV-0300 | Actual external finality and complete acceptance |
+| App-owned popup | EV-0320 67/67 and owner observed | General installed/standard-user and reusable lifecycle |
+| Real application host | EV-0327 84/84 and one programmatic popup | Human observation not recorded in this run |
+| Reusable custom session | EV-0329 102/102 including 13 HTTP | Synthetic only; no real multi-popup proof |
+
+Current source: [session](../../src/portable/core/custom_delivery_session.cjs), [host](../../src/portable/core/custom_windows_host.cjs), [workspace](../../src/portable/workspace/server.cjs). Current reusable host is Linux-only synthetic; POSIX UID/mode/file custody is not a Windows production implementation. Preserve those guards; provide separate verified platform custody rather than bypass them. The 32-attempt limit belongs to the existing synthetic profile, not a production decision. No automatic native/custom double delivery. Existing resource thresholds and security boundaries remain.
+
+## Delivery sequence
+
+1. Reconcile the already-invoked EV-0363 operation using its existing terminal receipt; no replay. Native SDK acquisition/build remains reusable evidence but is not on the critical path.
+2. Consolidate the existing reusable session into a portable product-facing host boundary with explicit custody and presentation interfaces, no-effect synthetic verification under ADR-024. Reuse tested store/controller, avoid replacement database or new dependency. Preserve all earlier guarded experimental profiles.
+3. Obtain applicable target authority for the smallest real multi-reminder user-session journey: app open, hidden/tray, dismiss/acknowledge, restart/recovery, cancellation, permission/mute and low-resource deferral; verify ordinary-user operation by separately admitted evidence, not by changing owner-local Administrator PowerShell policy. No install/startup/production effects without applicable approval.
+4. Map verified results to original M03-M05 and FX-14/15; explicitly resolve original fully terminated-process delivery requirement before awarding any affected check. P4 stays active and 2/5, 1/3; no P5/A7/release. R0.
+
+No production stack/dependency selection, no OS configuration change, no new native experiment or real adapter activation authorized by this direction alone.

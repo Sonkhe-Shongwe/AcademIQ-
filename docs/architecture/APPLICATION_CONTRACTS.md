@@ -35,7 +35,11 @@ Provider-neutral request: operation enum (extract facts, map curriculum, compare
 
 Input snapshot: versioned remaining tasks and durations, priorities, due/personal cutoff distinctions, dependency graph, explicit availability, fixed commitments/locks, completed work, preferences, time zone and finite horizon. Validate inputs, reject cycles and unsupported times. Candidate solution: plan intervals, unscheduled tasks and reason/shortfall, objective metadata, solver status, timeout/limits and input digest. Independently validate positive half-open intervals, availability, overlap, deadlines/cutoffs, dependencies and preserved locked/completed records. Separate no valid candidate, feasible, optimal if proven, and unknown/time-limited. Greedy baseline plus bounded constraint optimizer candidate; no optimality claim without proof. Objective proposed: hard feasibility first, then priority-weighted completed/allocated work, deadline risk, minimal disruption and preferences; weights/partial allocation rules await review and benchmarks. Never move official due dates, infer capacity or silently relax constraints. User confirms proposal and base versions checked before applying.
 
-## Native notification port
+## Notification ports (ADR-050)
+
+Primary ANE session delivery owns durable reminder intent, presentation lifecycle and history. Native notification scheduling remains an optional independent adapter; never activate native and custom delivery for the same occurrence without proven reconciliation. [ANE architecture](../implementation/P4_ANE_ARCHITECTURE_CURRENT.md) owns direction, boundaries and remaining proof.
+
+### Native notification port
 
 Desired intent -> platform adapter schedule/cancel/query capabilities with stable occurrence/generation identity. Return explicit registered/cancelled/unsupported/failed/unknown observations; registration not delivery. Native API selection and install identity conditional on TG02; do not use immediate-only desktop toast as proof of future closed-app behavior. On unsupported delivery show in-app status; no false guarantee. [Recovery semantics](CONSISTENCY_AND_RECOVERY.md).
 
