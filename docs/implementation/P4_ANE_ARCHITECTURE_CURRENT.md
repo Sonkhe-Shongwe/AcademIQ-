@@ -28,11 +28,13 @@ EV-0382 sampled 125 resource observations: peak combined envelope 249954816 byte
 - [Workspace](../../src/portable/workspace/server.cjs): explicit synthetic and bounded actual target profiles, truthful delivery status. POSIX UID/mode/file custody remains Linux-only; do not bypass it for Windows production. Existing synthetic 32-attempt and actual trial two-attempt limits are not production decisions.
 - [WinForms presenter](../../src/native/ane_presenter/Popup.cs), [Windows supervisor](../../src/native/ane_presenter/Supervisor.cs), [monotonic readiness](../../research/probes/p4_ane_startup_recovery/readiness.cjs): verified bounded target path. Readiness uses observed heartbeat progression rather than cross-OS wall-clock age. Do not weaken identity, resource or unknown-effect gates. No automatic native/custom double delivery.
 
+- [Windows private journal candidate](../../src/native/p0_store/src/ane_private_journal.rs): EV-0399 existing native private root and SQLite guards, same portable journal schema, 7/7 actual portable SQLite checks; native compile and full host binding pending. Existing POSIX path not weakened.
+
 ## Next delivery sequence
 
 1. ANE-07 earned. Reuse EV-0382 and original 44 affected checks at unchanged pins; no repeat compilation or consumed handoff.
 2. ANE-08 earned: [EV-0395](../evidence/2026-12-13-EV-0395-ane-automatic-tray-verified.md), actual elevated synthetic automatic TARGET_COMPLETE, two distinct popups, four callbacks, explicit exit/restart, 61 retained/new tests, 124 resource samples; prior human observations and historical UNKNOWN preserved. No replay. Hidden window is not process exit.
-3. ANE-09: [EV-0398 standard-user Windows-only fixture](../evidence/2026-12-13-EV-0398-ane-standard-user-presenter-verified.md) COMPLETE; actual limited medium tokens, presentation and lifecycle proved, ADR-058 consumed. No replay. Full native application host/custody ordinary-user portability remains distinct and unverified. Administrator PowerShell engineering entrypoint preserved.
+3. ANE-09: [EV-0398 standard-user Windows-only fixture](../evidence/2026-12-13-EV-0398-ane-standard-user-presenter-verified.md) COMPLETE; actual limited medium tokens, presentation and lifecycle proved, ADR-058 consumed. No replay. EV-0399 adds native journal custody source and 7/7 portable SQLite checks; native compilation, target ACL and trusted v16 host/controller binding remain distinct and unverified. Administrator PowerShell engineering entrypoint preserved.
 4. Map evidence to original M03–M05 and FX-14/15. Fully terminated-process delivery remains open until explicitly resolved. Formal P4 2/5, 1/3; no P5/A7/release. [Accountability](P4_ANE_ACCOUNTABILITY_CURRENT.md) tracks 8/9, not formal acceptance.
 
 ## Evidence and authority

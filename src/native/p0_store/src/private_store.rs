@@ -352,3 +352,7 @@ mod tests {
 // Trusted native synthetic staged-file custody.
 #[path = "file_custody.rs"]
 pub mod file_custody;
+
+// Bounded Windows ANE journal storage candidate; no product wiring.
+#[path = "ane_private_journal.rs"]
+pub(crate) mod ane_private_journal;

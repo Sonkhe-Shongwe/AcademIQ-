@@ -12,9 +12,9 @@ Fixed nine equal-weight objectives; verified = 1, not verified = 0; progress = e
 | ANE-06 | Notification preferences and consent | 1 | EV-0367 synthetic policy, not persistent production preferences |
 | ANE-07 | Reusable real desktop popups | 1 | EV-0382 TARGET_COMPLETE; 2/2 owner-observed, distinct occurrences, restart no replay, clean exit, resource limits met; elevated synthetic data |
 | ANE-08 | Background and tray operation | 1 | EV-0395 TARGET_COMPLETE; 53 retained +8 actual tests, four callbacks, two distinct popups, explicit exit/restart, resource/settlement; EV-0389 prior human observations |
-| ANE-09 | Ordinary-user compatibility | 0 | EV-0398 actual ordinary-user presenter COMPLETE, 15 new +61 retained, medium limited tokens, two popups, four callbacks, clean exit; full host/custody pending |
+| ANE-09 | Ordinary-user compatibility | 0 | EV-0398 actual ordinary-user presenter COMPLETE, 15 new +61 retained, medium limited tokens, two popups, four callbacks, clean exit; EV-0399 native journal source and 7/7 portable SQLite checks, native compile/ACL and full host integration pending |
 
-Current 8/9 = 88.9%; previous 77.8%; delta +11.1 percentage points. Next target 9/9 = 100% (ANE-09). Formal P4 2/5 (40%), formal P4 checks 1/3, overall 13/33 (39.4%), closed packages 4/11. Fully terminated-process original FX-14/15 obligations remain separate and open.
+Current 8/9 = 88.9%; previous checkpoint 8/9 = 88.9%; delta 0 percentage points. Last earned increase EV-0395 (+11.1 percentage points). Next target 9/9 = 100% (ANE-09). Formal P4 2/5 (40%), formal P4 checks 1/3, overall 13/33 (39.4%), closed packages 4/11. Fully terminated-process original FX-14/15 obligations remain separate and open.
 
 Each continuation must deliver a meaningful product increment, integrated verification, or resolution of a genuine blocker. Combine implementation, affected verification and checkpoint; avoid repeated preparation or unnecessary owner actions. Mandatory evidence, safeguards and existing authority remain.
 
