@@ -98,3 +98,7 @@ EV-0356 full Build exit 1 NETSDK1112, exact pack not reported; no replay. Read o
 ## EV-0358 (current)
 
 Exact missing Microsoft.Windows.SDK.NET.Ref pack; one corrected build_registration_corrected.py in fresh ignored build-0358, same existing absolute Python 3.12 x64 and exact Git pins. Remove global RuntimeFrameworkVersion, use TargetLatestRuntimePatch, disable pack downloads and retain exact runtimeconfig and apphost checks. No restore/install or native effects. Return compact receipt including missing pack names on failure; park full Build route if unsuccessful. [Evidence](../evidence/2026-12-13-EV-0358-p4-framework-version-correction.md).
+
+## EV-0359 (current)
+
+EV-0358 CANDIDATE_BUILD_READY, 51/51, exact output fingerprints retained; no replay. NativeLaunchAdmission source and guarded entry point added, 65 tests expected, uncompiled. Correct Singleton family MicrosoftCorporationII.WinAppRuntime.Singleton; earlier filters missed it. No local command admitted. Finish outer task/observer controller, independent output provenance and changed-source compilation using the corrected Build approach. No native effects before admission. [Evidence](../evidence/2026-12-13-EV-0359-p4-candidate-build-verified-native-admission.md).
