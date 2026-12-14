@@ -1,6 +1,6 @@
 # P4 ANE full ordinary-user target | consolidated candidate
 
-EV-0431 narrow recovery candidate, **ADMITTED under ADR-063 / EV-0432, PREPARED, NOT ISSUED**. ADR-062 consumed by EV-0430; no old command replay. Original EV-0428 application snapshot remains unchanged. Cargo completion marker recovered; historical resource/settlement UNKNOWN.
+EV-0431 narrow recovery candidate, **ADR-063 CONSUMED at EV-0433; BUILD PREPARED, TARGET ENTRY STOP; DO NOT REPLAY**. ADR-062 consumed by EV-0430; no old command replay. Original EV-0428 application snapshot remains unchanged. Cargo completion marker recovered; historical resource/settlement UNKNOWN.
 
 ## Historical admitted corrected attempt
 
@@ -38,21 +38,9 @@ From existing Administrator PowerShell primary clone, fetch origin/main, identif
 
 ## EV-0431 narrow recovery scope
 
-[Evidence](../evidence/2026-12-14-EV-0431-ane-cargo-completion-recovery.md) records owner diagnostic, exact regression and C# binary pins, Cargo finished marker and absent final receipts. Proposed one-time entrypoint `research/probes/p4_ane_recovery_0431/run.ps1` at exact containing recovery commit, with `-CandidateRevision` set to recovery revision. It will verify existing project-local attempt and no current relevant compiler/scoped process, preserve prior logs and copies of both existing Rust binaries, validate original source/receipt/archive/runtime/graph evidence, revalidate only the two Rust workers with the same locked offline Cargo cache (may rebuild if necessary) under unchanged limits and new resource/cleanup receipt, then recheck graph/source and write only previously absent prepared/build/target receipts. Original `a6f3384bc0fdf83480a4068b3efd3537de94386a` remains product revision; recovery revision binds the new handoff. No 68-test or C# replay; no historical settlement pass; no resource waiver. New recovery subdirectory under p4-ane-0428, existing compiler cache permitted to change only during new bounded Rust invocation. Prior p4-ane-0419 and WSL artifacts retained. ADR-063 records exact owner approval for the historical UNKNOWN disposition, scoped cache writes and one remaining build/target invocation. Run the command below once.
+[Evidence](../evidence/2026-12-14-EV-0431-ane-cargo-completion-recovery.md) records owner diagnostic, exact regression and C# binary pins, Cargo finished marker and absent final receipts. Proposed one-time entrypoint `research/probes/p4_ane_recovery_0431/run.ps1` at exact containing recovery commit, with `-CandidateRevision` set to recovery revision. It will verify existing project-local attempt and no current relevant compiler/scoped process, preserve prior logs and copies of both existing Rust binaries, validate original source/receipt/archive/runtime/graph evidence, revalidate only the two Rust workers with the same locked offline Cargo cache (may rebuild if necessary) under unchanged limits and new resource/cleanup receipt, then recheck graph/source and write only previously absent prepared/build/target receipts. Original `a6f3384bc0fdf83480a4068b3efd3537de94386a` remains product revision; recovery revision binds the new handoff. No 68-test or C# replay; no historical settlement pass; no resource waiver. New recovery subdirectory under p4-ane-0428, existing compiler cache permitted to change only during new bounded Rust invocation. Prior p4-ane-0419 and WSL artifacts retained. ADR-063 consumed; no command replay.
 
-## Owner command (one narrow recovery invocation only)
 
-```powershell
-$ErrorActionPreference = 'Stop'
-git -c http.version=HTTP/1.1 fetch origin main
-if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
-$rev = 'e7949393443c04fcf7c286d6ca70e7fa21e0933a'
-$ref = "${rev}:research/probes/p4_ane_recovery_0431/run.ps1"
-$pin = git rev-parse $ref
-if ($LASTEXITCODE -ne 0 -or $pin -cne '72aeecd0bec40d3c9305ad027640e7928b67c6a4') { throw 'ENTRYPOINT_PIN' }
-$source = git show $ref
-if ($LASTEXITCODE -ne 0) { throw 'ENTRYPOINT_READ' }
-& ([scriptblock]::Create(($source -join "`n"))) -CandidateRevision $rev
-```
+## EV-0433 recovery boundary
 
-Return terminal result COMPLETE or STOP, or last stage if absent. Preserve all evidence; no retry. Close unneeded ordinary applications manually if desired before invocation; do not terminate compiler processes or change settings.
+[EV-0433](../evidence/2026-12-14-EV-0433-ane-build-recovery-pass-target-entry-stop.md) records actual fresh Rust success with unchanged worker hashes, retained 68 checks and observer, prepared receipt, then target issued STOP at helper identity line 51. Preserve all existing artifacts. Read-only collect line-51 exception chain, outer/target claim-entry-ready-receipt presence, existing terminal receipts, scoped process census and prepared digest. No positive target settlement or acceptance inferred. No compile or test replay. Reconcile before any corrected target-only candidate and fresh exact approval.

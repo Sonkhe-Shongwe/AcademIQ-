@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-14: EV-0432 / ADR-063 admits exact narrow cached Rust recovery and original EV-0428 target. Historical supervision UNKNOWN retained; prior regression/C# evidence to be revalidated, not replayed. PREPARED not ISSUED. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
+Updated 2026-12-14: EV-0433 fresh Rust recovery PASS, both worker hashes unchanged, 68 checks and C# reused, PREPARED; target issued STOP at HELPER_IDENTITY line 51, actual settlement pending. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
 
 ## Product development dashboard (primary)
 
@@ -106,7 +106,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [ADR-063 / EV-0432](evidence/2026-12-14-EV-0432-ane-narrow-recovery-admitted.md), [admitted narrow recovery](implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md), one exact invocation and reconcile actual result. Original FX-14/15 and M03-M05 remain open.
+Next: [EV-0433 build PASS / target STOP](evidence/2026-12-14-EV-0433-ane-build-recovery-pass-target-entry-stop.md), read-only exception/receipt/process reconciliation, then earliest necessary target-only recovery. Original FX-14/15 and M03-M05 remain open.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).
