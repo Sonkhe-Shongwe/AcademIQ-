@@ -473,6 +473,8 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 
 | EV-0425 | [Windows read-only preflight passed](2026-12-14-EV-0425-ane-windows-preflight-pass.md) | Owner-returned PREFLIGHT_PASS at EV-0424 pin; no attempt created; full approval pending |
 
+| EV-0426 | [ADR-061 full ANE batch admitted](2026-12-14-EV-0426-ane-full-batch-admitted.md) | Exact full approval after preflight PASS, nine pins; PREPARED not ISSUED |
+
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
 Previous scorecard and index snapshots remain reachable at [pre-audit revision](https://github.com/Sonkhe-Shongwe/AcademIQ-/tree/d58f0cae4d9cbe62360088577426def7a6b4aaf7).

@@ -1,6 +1,6 @@
 # AcademIQ | Decision register
 
-**Current decision:** ADR-024 phased portable A6, ADR-046 original P4 closure before P5, ADR-050 ANE primary. ADR-051–060 consumed. EV-0424 Python alias preflight recovery source, no-effect preflight permitted, fresh exact build/target approval pending. Original FX-14/15, TG/AC/F and production obligations retained. No acquisition, install, settings, CI, P5, A7 or release. [Live state](../CONTINUATION_STATE.json) controls action and [phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) controls holds.
+**Current decision:** ADR-024 phased portable A6, ADR-046 original P4 closure before P5, ADR-050 ANE primary. ADR-051–060 consumed. ADR-061 / EV-0426 admits one exact EV-0424 full batch `be59de854a1a77c6a8c163016a66ccf5448a9e29` after EV-0425 preflight PASS, PREPARED not ISSUED. Original FX-14/15, TG/AC/F and production obligations retained. No acquisition, install, settings, CI, P5, A7 or release. [Live state](../CONTINUATION_STATE.json) controls action and [phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) controls holds.
 
 | ID | Decision | Status |
 | --- | --- | --- |
@@ -262,3 +262,8 @@ ADR-060 / EV-0423: Owner explicitly authorises one corrected EV-0422 verificatio
 [Evidence](evidence/2026-12-14-EV-0423-ane-corrected-target-admitted.md); [handoff](implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md).
 
 ADR-060 disposition (EV-0424): consumed at PYTHON_IDENTITY before attempt creation. Genuine Python 3.12.3 plus application alias confirmed; corrected explicit profile-relative path and no-effect preflight mode. [Evidence](evidence/2026-12-14-EV-0424-ane-python-alias-recovery.md). Fresh exact full batch approval required; no replay.
+
+## ADR-061 | Full ANE verification after preflight PASS (adopted 2026-12-14)
+
+ADR-061 / EV-0426: Owner explicitly authorises one full EV-0424 offline build and ordinary-user Windows verification batch at exact candidate be59de854a1a77c6a8c163016a66ccf5448a9e29 (tree f13963bda70a0810cda458ced75f7b8738a6b387), following EV-0425 PREFLIGHT_PASS, under unchanged ADR-059 safeguards, resource limits and acceptance requirements. ADR-059/060 consumed by earlier preflight STOPs; no replay. Exact private custody, lock/review/cache/runtime checks, 68 affected WSL assertions, signed inbox C# and locked offline Rust two-worker build, build-only 1000000000-byte job cap, 500000000 reserve, 900-second Rust limit, all other stage limits retained. One ordinary-user synthetic Explorer target only after genuine PREPARED receipt, 350000000 combined cap, 500000000 reserve, 95/115-second bounds, two popups/four owned callbacks, consent/mutation/restart, exact process settlement and paired receipts. No acquisition/install/settings/global changes/CI/production/P5/A7/release, R0. PREPARED not ISSUED; STOP/UNKNOWN reconcile, no retry. Original FX-14/15 and formal obligations retained.
+[Evidence](evidence/2026-12-14-EV-0426-ane-full-batch-admitted.md); [handoff](implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md).

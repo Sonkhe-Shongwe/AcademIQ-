@@ -57,7 +57,8 @@
         "ADR-059 / EV-0421: Owner expressly authorises one bounded EV-0420 offline build and ordinary-user Windows synthetic verification at exact candidate 3f8cf27016478f8bb45d83fb73a6d99c8d0fb12e (tree 28abc305ca2ee9c36ff2d9a878ed511413e141dc). Existing protected primary clone and private WSL companion; 68 affected no-effect checks, retained review/lock/cache/rights and exact Node/presenter pins; signed inbox C# observer build and locked offline one-job Rust build of only two workers. Build-only job committed-memory ceiling 1000000000 bytes, reserve >=500000000, 900-second Rust cap, active limit 16; all candidate stage deadlines retained. Single ordinary-user Explorer launch after genuine PREPARED receipt and revalidation, existing 350000000-byte combined target limit, 500000000 reserve, 95/115-second bounds, two synthetic popups, four owned callbacks, consent/mutation fence, durable restart/no replay, independently settled processes, paired receipts and actual launcher exit. No new dependency acquisition, installation, settings/UAC/account/startup/task/service changes, production data, global input, CI, paid services, P5, A7 or release. Original FX-14/15, fully terminated-process, formal P4/TG/AC/F and rights obligations retained. R0. PREPARED for one owner invocation, not ISSUED; STOP/UNKNOWN reconcile before further action, no automatic replay.",
         "EV-0422: ADR-059 consumed by owner-returned STOP/PREFLIGHT/BATCH_EXCEPTION. Read-only diagnostic reports MethodNotFound, System.Object[] op_BitwiseAnd at Plain() line 6, with attempt directory, build claim/start, prepared and target claim all absent. No compiler or target issuance reached; historical failure retained. Corrected source only; fresh applicable approval required for exact new candidate. No replay.",
         "ADR-060 / EV-0423: Owner explicitly authorises one corrected EV-0422 verification attempt at exact candidate afb1333ef0e6440cf4a0230f8990067a1dc5f4fe (tree 8c33ae315ce1b1f19f1976ba579ae05eb17badcb), under unchanged ADR-059 safeguards, resource limits and acceptance requirements. Prior ADR-059 consumed by preflight STOP, no replay; absent attempt/claim flags retained. Scalar path self-check before creation; exact private custody, lock/review/cache/runtime checks, 68 affected WSL assertions, signed inbox C# and locked offline Rust two-worker build, build-only 1000000000-byte job cap, 500000000 reserve, 900-second Rust limit, all other limits retained. One ordinary-user synthetic Explorer target only after genuine PREPARED receipt, 350000000 combined cap, 500000000 reserve, 95/115-second bounds, two popups/four owned callbacks, consent/mutation/restart, exact process settlement and paired receipts. No acquisition/install/settings/global changes/CI/production/P5/A7/release, R0. PREPARED not ISSUED; STOP/UNKNOWN reconcile, no retry. Original FX-14/15 and formal obligations retained.",
-        "EV-0424: ADR-060 consumed by owner-returned STOP/PREFLIGHT/PYTHON/PYTHON_IDENTITY, targetBoundaryReached=false, noReplay=true. Read-only owner diagnostic reports genuine per-user Python 3.12.3 plus WindowsApps application alias, attempt directory absent. Previous scalar path check passed to Python substep; build and target not reached. No replay or machine modifications. Corrected source uses profile-relative explicit Python installation, retained scalar and runtime checks and read-only preflight mode. Fresh exact approval required for any build/target invocation."
+        "EV-0424: ADR-060 consumed by owner-returned STOP/PREFLIGHT/PYTHON/PYTHON_IDENTITY, targetBoundaryReached=false, noReplay=true. Read-only owner diagnostic reports genuine per-user Python 3.12.3 plus WindowsApps application alias, attempt directory absent. Previous scalar path check passed to Python substep; build and target not reached. No replay or machine modifications. Corrected source uses profile-relative explicit Python installation, retained scalar and runtime checks and read-only preflight mode. Fresh exact approval required for any build/target invocation.",
+        "ADR-061 / EV-0426: Owner explicitly authorises one full EV-0424 offline build and ordinary-user Windows verification batch at exact candidate be59de854a1a77c6a8c163016a66ccf5448a9e29 (tree f13963bda70a0810cda458ced75f7b8738a6b387), following EV-0425 PREFLIGHT_PASS, under unchanged ADR-059 safeguards, resource limits and acceptance requirements. ADR-059/060 consumed by earlier preflight STOPs; no replay. Exact private custody, lock/review/cache/runtime checks, 68 affected WSL assertions, signed inbox C# and locked offline Rust two-worker build, build-only 1000000000-byte job cap, 500000000 reserve, 900-second Rust limit, all other stage limits retained. One ordinary-user synthetic Explorer target only after genuine PREPARED receipt, 350000000 combined cap, 500000000 reserve, 95/115-second bounds, two popups/four owned callbacks, consent/mutation/restart, exact process settlement and paired receipts. No acquisition/install/settings/global changes/CI/production/P5/A7/release, R0. PREPARED not ISSUED; STOP/UNKNOWN reconcile, no retry. Original FX-14/15 and formal obligations retained."
       ],
       "authorizationRequired": false
     },
@@ -1157,7 +1158,7 @@
     },
     {
       "path": "docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md",
-      "purpose": "EV-0425 preflight passed on exact EV-0424 candidate; fresh exact full build/target approval pending.",
+      "purpose": "ADR-061 / EV-0426 preflight-verified exact EV-0424 candidate admitted, one pinned full owner invocation, no replay.",
       "status": "implemented"
     },
     {
@@ -1187,7 +1188,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0425 owner-returned actual Windows PowerShell 5.1 PREFLIGHT_PASS, Python 3.12.3 x64, attemptExists=false, targetBoundaryReached=false, exact EV-0424 candidate and entrypoint pin matched. No build, affected regression or ordinary-user target issued. Prior evidence retained. ANE 8/9.",
+    "evidenceSummary": "EV-0426 ADR-061 exact full batch admission, nine source pins match preflight-tested candidate and live tree. EV-0425 actual owner-returned Windows preflight PASS retained, no attempt created. No new execution, compilation or acceptance credit. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1326,7 +1327,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0425 owner-returned actual Windows PREFLIGHT_PASS at exact EV-0424 candidate; prior path and Python identity defects resolved at preflight scope. Fresh exact full build/target approval still required, current dependency/cache and native execution pending.",
+      "summary": "ADR-061 exact full EV-0424 approval recorded after EV-0425 actual preflight PASS. Authority cleared only for this one attempt. Current dependency/cache, 68 affected checks, native build and ordinary-user target pending. ADR-059/060 consumed.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1353,7 +1354,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "be59de854a1a77c6a8c163016a66ccf5448a9e29",
+      "remoteHeadSha": "62404ff3b3f3fae402ec184f933556f57e135718",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1362,7 +1363,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0425 reconciled owner-returned Windows PREFLIGHT_PASS at exact EV-0424 candidate be59de854a1a77c6a8c163016a66ccf5448a9e29; no attempt created or target reached. Obtain fresh explicit approval for one full build and ordinary-user target at that unchanged candidate under ADR-059 safeguards (1 GB build job, 500 MB reserve, 900-second Rust cap, 68 affected tests, 350 MB target). Then record approval and issue exact pinned command without -PreflightOnly. No replay of ADR-059/060; no acquisition/install/settings/CI/production/P5/A7/release. R0. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11. Original FX-14/15 open.",
+  "nextAuthorizedAction": "ADR-061 / EV-0426 admits exact EV-0424 candidate be59de854a1a77c6a8c163016a66ccf5448a9e29 for one full bounded owner invocation after EV-0425 preflight PASS under unchanged ADR-059 safeguards. PREPARED not ISSUED. Run pinned Administrator PowerShell handoff in docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md once from existing primary clone, without -PreflightOnly. Return sanitized terminal receipt; STOP/UNKNOWN preserve and reconcile, no replay. On qualifying COMPLETE reconcile actual build and ordinary-user custody/resources/paired receipt evidence before ANE-09 credit. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11. Original FX-14/15 open; no acquisition/settings/CI/production/P5/A7/release; R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1711,6 +1712,10 @@
     {
       "path": "docs/evidence/2026-12-14-EV-0425-ane-windows-preflight-pass.md",
       "role": "EV-0425 owner-returned actual Windows read-only PREFLIGHT_PASS at EV-0424 exact candidate; attempt absent, no target boundary; full approval pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-14-EV-0426-ane-full-batch-admitted.md",
+      "role": "ADR-061 exact owner approval for EV-0424 following actual EV-0425 preflight PASS; PREPARED not ISSUED."
     }
   ],
   "existingGovernance": {
@@ -1743,6 +1748,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "42df612f1a9b01732b9fb63077837b0d795f5ba943cdf8df4d23b2f19b551658"
+    "canonicalSha256": "a6471a1cedd1320f6c9807d3817c7975379d1d7fbf54f92643464d9a82207342"
   }
 }
