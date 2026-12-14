@@ -1,0 +1,14 @@
+"use strict";
+const {test}=require('node:test'),a=require('node:assert/strict'),path=require('node:path');
+const {createProcessAdmission}=require('./process_admission.cjs');
+const nonce='a'.repeat(64),pin={file:path.resolve('fixture.exe'),sha256:'b'.repeat(64)};
+function fixture(reply=x=>x+'\tOK'+(x.includes('FINISH')?'\t12\t300000000\t600000000':'')){const calls=[],pins=Object.fromEntries(['custody','journal','supervisor','presenter'].map(r=>[r,{...pin}]));const o=createProcessAdmission({exchange:x=>{calls.push(x);return reply(x);},pins,nonce});return {o,calls,pins};}
+test('checks, admits and rechecks exact PID, settles then permits new instance',()=>{const {o,calls}=fixture();a.equal(o.admit(),true);a.equal(o.admitProcess('custody',42,pin),true);a.equal(o.admitProcess('custody',42,pin),true);a.equal(o.settle('custody'),true);a.equal(o.admitProcess('custody',43,pin),true);a.equal(o.settle('custody'),true);a.equal(o.finish(),true);a.deepEqual(o.report(),{samples:12,peakCombinedBytes:300000000,minimumReserveBytes:600000000});a.equal(o.admit(),false);a.deepEqual(calls.map(x=>x.split('\t').slice(1)),[['CHECK','-','0'],['ADMIT','custody','42'],['ADMIT','custody','42'],['SETTLE','custody','42'],['ADMIT','custody','43'],['SETTLE','custody','43'],['FINISH','-','0']]);});
+test('mismatched binary pin fences without querying',()=>{const {o,calls}=fixture();a.equal(o.admitProcess('journal',4,{...pin,sha256:'c'.repeat(64)}),false);a.equal(o.admit(),false);a.equal(calls.length,0);});
+test('PID replacement requires exact clean settlement',()=>{const {o}=fixture();a.equal(o.admitProcess('journal',4,pin),true);a.equal(o.admitProcess('journal',5,pin),false);a.equal(o.settle('journal'),false);});
+test('one PID cannot occupy two roles',()=>{const {o}=fixture();a.equal(o.admitProcess('journal',4,pin),true);a.equal(o.admitProcess('custody',4,pin),false);});
+test('observer wrong nonce or reply denies and permanently fences',()=>{const {o,calls}=fixture(x=>x.replace(nonce,'c'.repeat(64))+'\tOK');a.equal(o.admit(),false);a.equal(o.admit(),false);a.equal(calls.length,1);});
+test('observer exception and nonzero settlement deny',()=>{const {o}=fixture(x=>{if(x.includes('SETTLE'))throw Error('exit');return x+'\tOK';});a.equal(o.admitProcess('journal',4,pin),true);a.equal(o.settle('journal'),false);a.deepEqual(o.status(),{fenced:true,active:1});});
+test('finish fails while a process is still held',()=>{const {o}=fixture();a.equal(o.admitProcess('journal',4,pin),true);a.equal(o.finish(),false);});
+test('immutable executable pins and invalid role/PID',()=>{const {o,pins}=fixture();pins.journal.sha256='d'.repeat(64);a.equal(o.admitProcess('journal',1,pin),true);a.equal(o.admitProcess('other',3,pin),false);const p=fixture().o;a.equal(p.admitProcess('journal',0,pin),false);});
+test('invalid aggregate resource receipt cannot complete',()=>{const {o}=fixture(x=>x+'\tOK\t1\t350000001\t600000000');a.equal(o.finish(),false);a.equal(o.report(),null);});
