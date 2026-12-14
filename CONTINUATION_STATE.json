@@ -64,7 +64,8 @@
         "EV-0462 source-only attribution implementation in OuterJob.cs: bounded job PID snapshots, PID+creation identity and membership checks, exact-path image candidates, bounded history, first violating sample and predicate mask before cleanup, private sidecar with missing/unreadable/overflow counters. Original nine-instance, eight-active, memory/reserve, token, deadline and settlement predicates unchanged. Ten actual pure projection tests in V8 and ten source safeguard checks passed. C# compilation, Windows API semantics, timing and resource impact unverified; no OS helper verified. Historical target pins are superseded for new work, not replayable. docs/evidence/2026-12-15-EV-0462-ane-process-attribution-source.md",
         "EV-0463 observer-only build/full ordinary-user attribution candidate prepared in source, not issued. Exact 112→117 source inventory (ten changed, five added, zero removed), 114→117 since EV-0458 (one changed, three added), 24/24 evidence pins, 75/75 src/native blobs unchanged. Actual Linux Python 12/12 synthetic staging tests at exact source/test blobs, compiler stub only; first test run had missing ProcessObserver.cs fixture, corrected without production source change. Reconcile all three prior issued STOPs before copying, preserve prior workspaces, retain host/custody/journal/presenter pins, compile observer alone with historical bounded compiler job, validate build provenance, fresh NoProfile full target, optional bounded attribution report after settlement. No acceptance gate change, no native compile/staging/target performed. PowerShell parser/runtime, Windows attribution coverage and overhead unverified. ADR-070 consumed. docs/evidence/2026-12-15-EV-0463-ane-attribution-verification-candidate.md",
         "ADR-071 / EV-0464: one-use exact owner approval for EV-0463 candidate d19ed801bd613ec55c7253704a688ed659fe7e63, runner b41428c484b8718f3a31db60649601c8da275bd9. PREPARED, not ISSUED. Fresh protected .academiq-local/p4-ane-0463/.academiq-local/p4-ane-0434 only. Reconcile three prior issued STOPs and preserve prior workspaces. Compile observer only using pinned recovery job helper, 60-second compiler bound, historical build-only 1000000000-byte cap and 500000000-byte reserve. Reuse host, custody, journal and presenter subject to local preflight. One full ordinary-user target with bounded attribution; no historical regression replay, automatic retry, Rust build, settings, installs, CI, private transfer, P5, A7 or release. R0. Original target 350000000 aggregate, 500000000 reserve, 150000000 parent, 50000000 helper, eight-active/nine-total job limits, 95/115-second target bounds and all acceptance predicates unchanged. STOP/UNKNOWN preserve and reconcile, no replay. docs/evidence/2026-12-15-EV-0464-ane-attribution-target-admitted.md",
-        "EV-0465 reconciles EV-0464/ADR-071 issued STOP, authority consumed. Corrected observer compiled/staged and target issued per owner-returned terminal projection; raw build provenance unavailable to connector. Outer RESOURCE_OR_JOB/HOST_OBSERVE; first violated predicate TOTAL_PROCESSES at sample 67, total 11, active 9 despite configured active cap 8, limitTerminations 0. Terminal total 11, active 0, host exit 1, forced cleanup, limited token and assignment before resume true. Aggregate peak 276017152 bytes (184320000 job + 91697152 external), minimum reserve 962191360, first-fault reserve 1097826304; memory/reserve pass. 67 snapshots; nine distinct observed identities: host 1, observer 1, custody 1, journal 0, presenter image 2, System32 conhost candidates 4, OpenConsole/unknown/unreadable images 0. Two cumulative instances unreconciled; verified OS helpers 0; list/identity/overflow counters 0. No targetFailure projected; no inference of delivery, restart or clean settlement. docs/evidence/2026-12-15-EV-0465-ane-console-host-attribution-stop.md"
+        "EV-0465 reconciles EV-0464/ADR-071 issued STOP, authority consumed. Corrected observer compiled/staged and target issued per owner-returned terminal projection; raw build provenance unavailable to connector. Outer RESOURCE_OR_JOB/HOST_OBSERVE; first violated predicate TOTAL_PROCESSES at sample 67, total 11, active 9 despite configured active cap 8, limitTerminations 0. Terminal total 11, active 0, host exit 1, forced cleanup, limited token and assignment before resume true. Aggregate peak 276017152 bytes (184320000 job + 91697152 external), minimum reserve 962191360, first-fault reserve 1097826304; memory/reserve pass. 67 snapshots; nine distinct observed identities: host 1, observer 1, custody 1, journal 0, presenter image 2, System32 conhost candidates 4, OpenConsole/unknown/unreadable images 0. Two cumulative instances unreconciled; verified OS helpers 0; list/identity/overflow counters 0. No targetFailure projected; no inference of delivery, restart or clean settlement. docs/evidence/2026-12-15-EV-0465-ane-console-host-attribution-stop.md",
+        "EV-0466 source-only console allocation correction. Outer host uses DETACHED_PROCESS with suspended/unicode flags; Node observer/bootstrap/custody/journal/presenter supervisor launches use explicit Windows-only console detachment, retain three redirected pipes, references, admission, abort and settlement. Shared portable default unchanged. Separate presenter source candidate binds inherited pipe streams explicitly for a future GUI-subsystem build, original presenter source and evidence retained. 10/10 pure V8 option checks, 12/12 static original supervisor guard checks, 11/11 static route checks. No new executable, C# build or runtime verification. Exact Node bundled libuv source could not be obtained; upstream behavior corroborates only. Two historical identities remain unknown. docs/evidence/2026-12-15-EV-0466-ane-console-allocation-correction.md"
       ],
       "authorizationRequired": false
     },
@@ -1331,6 +1332,21 @@
       "path": "research/probes/p4_ane_0463/launch.ps1",
       "purpose": "EV-0463 fresh-shell target and optional bounded post-settlement attribution projection; Windows unverified.",
       "status": "implemented"
+    },
+    {
+      "path": "src/portable/core/ane_owned_spawn_options.cjs",
+      "purpose": "EV-0466 explicit Windows-only console-detachment option policy; pure tests only.",
+      "status": "tested"
+    },
+    {
+      "path": "research/probes/p4_ane_console_recovery/Popup.cs",
+      "purpose": "EV-0466 separate GUI presenter source candidate, uncompiled.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_console_recovery/OwnedStdio.cs",
+      "purpose": "EV-0466 inherited pipe stream binding source, uncompiled.",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1339,7 +1355,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0465 actual owner-returned STOP: 11 cumulative, first fault TOTAL_PROCESSES, active 9, four conhost path candidates, two unobserved, 276017152 aggregate and 962191360 reserve pass; terminal active 0 forced. ANE 8/9.",
+    "evidenceSummary": "EV-0466: 10/10 pure spawn-option checks, 12/12 static safeguard and 11/11 route checks; source-only console prevention, observer/presenter uncompiled, no native acceptance. EV-0465 count STOP retained.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1478,7 +1494,7 @@
     {
       "id": "AQ-P4-PROCESS-CHANNEL",
       "severity": "high",
-      "summary": "EV-0465 count-only predicate confirmed; four console-host path candidates among nine observed identities, two unreconciled, active 9 vs cap 8. Console allocation prevention design only; no target authority.",
+      "summary": "EV-0466 console allocation correction source prepared, new presenter build provenance and target integration outstanding. Windows detachment, job membership and GUI pipe behavior unverified; two prior identities unknown.",
       "blockingTarget": "ANE-09 and original P4 M03-M05/FX-14/15"
     }
   ],
@@ -1505,7 +1521,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "055ae2f399ff32534626e17902bf67592ae5611e",
+      "remoteHeadSha": "0b304852b66f58caca088534bfd72d2e0908df17",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1514,7 +1530,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0465 issued STOP and attribution reconciled; ADR-071 consumed. Source-only assess console-allocation prevention at all intentional process launch sites, compare native detached creation and stdio preservation semantics, and design a bounded correction preserving exact nine-total/eight-active acceptance, all resource, identity and settlement gates. Distinguish observed path candidates from authenticated helpers; two identities remain unknown. Consider existing local evidence only if available, no new telemetry activation. No native compilation, staging, new target, automatic retry, historical regression replay, settings or acceptance changes without applicable separate authority. If exact process contract is infeasible, present evidence-based proposed disposition for explicit owner decision, not an automatic exemption. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
+  "nextAuthorizedAction": "EV-0466 console prevention source candidate implemented, not executable. Complete one source-verified recovery batch for observer and GUI-subsystem presenter-only compilation, three retained host/Rust binaries, exact fresh workspace and prior STOP custody. Bind newly compiled presenter digest and PE subsystem to protected provenance, launcher, host claim and independent observer; do not remove hardcoded historical pin without equivalent build-derived identity. Retain existing presenter functionality and verify inherited pipes, exact outer-job membership despite libuv detached bypass of its own auxiliary job, active<=8 and total==9, original resource, attribution and settlement requirements. Run affected no-effect tests where available; no native compilation/staging/target or retry until exact separate owner approval. No count relaxation, breakaway, telemetry activation, historical regression replay, settings, P5/A7/release. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2027,6 +2043,10 @@
     {
       "path": "docs/evidence/2026-12-15-EV-0465-ane-console-host-attribution-stop.md",
       "role": "EV-0465 consumed ADR-071 actual attribution STOP; four conhost path candidates, two unreconciled identities; no acceptance."
+    },
+    {
+      "path": "docs/evidence/2026-12-15-EV-0466-ane-console-allocation-correction.md",
+      "role": "EV-0466 scoped console detachment and separate GUI presenter source candidate; pure/static checks only; no native authority."
     }
   ],
   "existingGovernance": {
@@ -2059,6 +2079,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "0675e2e673da9d4a5951a89e43f8082fcce90784ea2fb52993e4b4e7be388ff6"
+    "canonicalSha256": "4a6f4d7094cd5282d95bd966294de37ab262a1a45693f5d050378264710e6a8d"
   }
 }

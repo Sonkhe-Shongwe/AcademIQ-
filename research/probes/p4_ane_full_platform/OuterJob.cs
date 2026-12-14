@@ -177,7 +177,8 @@ internal static class OuterJob {
     Need(File.ReadAllText(Path.Combine(dir,"parent.ready"),Encoding.ASCII)==nonce+" "+me.Id,"PARENT_READY");
     stage="JOB_SETUP";attribution=new Attribution(dir);externalPeak=External(parent,self);Need(Available()>=Reserve,"RESERVE");job=CreateJobObject(IntPtr.Zero,null);Need(job!=IntPtr.Zero,"JOB_CREATE");Limit(job,AlignedCap(Ceiling-externalPeak));
     stage="HOST_CREATE";var si=new Startup();si.size=(uint)Marshal.SizeOf(typeof(Startup));IntPtr env=EnvBlock(dir);
-    try{Need(CreateProcessW(node,new StringBuilder("\""+node+"\" \""+entry+"\" "+nonce),IntPtr.Zero,IntPtr.Zero,false,0x08000404,env,dir,ref si,out child),"HOST_CREATE");}finally{Marshal.FreeHGlobal(env);}
+    // CREATE_SUSPENDED | CREATE_UNICODE_ENVIRONMENT | DETACHED_PROCESS; never request job breakaway.
+    try{Need(CreateProcessW(node,new StringBuilder("\""+node+"\" \""+entry+"\" "+nonce),IntPtr.Zero,IntPtr.Zero,false,0x0000040c,env,dir,ref si,out child),"HOST_CREATE");}finally{Marshal.FreeHGlobal(env);}
     stage="HOST_ASSIGN";Need(AssignProcessToJobObject(job,child.process),"JOB_ASSIGN");bool inJob;Need(IsProcessInJob(child.process,job,out inJob)&&inJob,"JOB_MEMBERSHIP");assigned=true;
     long cap=AlignedCap(Ceiling-externalPeak);
     stage="HOST_OBSERVE";while(true){

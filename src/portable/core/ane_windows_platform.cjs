@@ -14,8 +14,8 @@ function pinned(p,h){
  const s=fs.lstatSync(p);if(!s.isFile()||s.isSymbolicLink()||s.nlink!==1||s.size<1||s.size>32*1024*1024||fs.realpathSync.native(p)!==p)fail();
  if(createHash('sha256').update(fs.readFileSync(p)).digest('hex')!==h)fail();
 }
-function openWindowsAnePlatform({fixture,config,executables,env,admit,admitProcess,synthetic=false}){
- if(process.platform!=='win32'||synthetic!==true||typeof admit!=='function'||typeof admitProcess!=='function'||admit()!==true||typeof fixture!=='string'||path.resolve(fixture)!==fixture||path.basename(fixture)!=='v16-fixture'||!config||!executables||!env||typeof env!=='object'||typeof config.workspaceId!=='string'||!/^[A-Za-z0-9_-]{1,96}$/.test(config.workspaceId))fail();
+function openWindowsAnePlatform({fixture,config,executables,env,admit,admitProcess,synthetic=false,consoleDetached=false}){
+ if(typeof consoleDetached!=='boolean'||process.platform!=='win32'||synthetic!==true||typeof admit!=='function'||typeof admitProcess!=='function'||admit()!==true||typeof fixture!=='string'||path.resolve(fixture)!==fixture||path.basename(fixture)!=='v16-fixture'||!config||!executables||!env||typeof env!=='object'||typeof config.workspaceId!=='string'||!/^[A-Za-z0-9_-]{1,96}$/.test(config.workspaceId))fail();
  const active=path.join(fixture,'active'),data=path.join(fixture,'fixture-data'),generations=path.join(data,'generations');
  if(config.root!==active||config.generations!==generations)fail();
  const files=Object.freeze({custody:Object.freeze({...executables.custody}),journal:Object.freeze({...executables.journal})});
@@ -23,10 +23,10 @@ function openWindowsAnePlatform({fixture,config,executables,env,admit,admitProce
  function verify(role){if(admit()!==true)fail();pinned(files[role].file,files[role].sha256);}
  function child(role){return pid=>admit()===true&&admitProcess(role,pid,files[role])===true;}
  verify('custody');verify('journal');
- const cw=openV16CustodyWorker({roots:[active,data],executable:files.custody.file,cwd:fixture,env:childEnv,admit,admitChild:child('custody'),synthetic:true});
+ const cw=openV16CustodyWorker({roots:[active,data],executable:files.custody.file,cwd:fixture,env:childEnv,admit,admitChild:child('custody'),synthetic:true,consoleDetached});
  try{
   const p=composePlatformSession({custodyWorker:cw,workspace:config.workspaceId,admit,openJournal({workspace,create}){
-   verify('journal');const nonce=randomUUID().replaceAll('-','');return openOwnedJournalLedger({nonce,workspace,synthetic:true,admit,processOptions:{file:files.journal.file,args:[path.join(active,'ane-journal'),workspace,nonce,create?'create':'open'],cwd:fixture,env:childEnv,admitChild:child('journal'),startupFrame:'AQ-ADMIT\t'+nonce+'\n',timeoutMs:5000}});
+   verify('journal');const nonce=randomUUID().replaceAll('-','');return openOwnedJournalLedger({nonce,workspace,synthetic:true,admit,processOptions:{file:files.journal.file,args:[path.join(active,'ane-journal'),workspace,nonce,create?'create':'open'],cwd:fixture,env:childEnv,admitChild:child('journal'),startupFrame:'AQ-ADMIT\t'+nonce+'\n',timeoutMs:5000,consoleDetached}});
   }});
   profiles.set(p,Object.freeze({root:active,generations,workspaceId:config.workspaceId}));return p;
  }catch(e){cw.abort();throw e;}

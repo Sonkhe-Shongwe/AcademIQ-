@@ -1,6 +1,7 @@
 "use strict";
 // Windows-only, explicitly admitted synthetic fixture. No CLI or automatic launch.
 const fs=require('node:fs'),path=require('node:path'),{spawn}=require('node:child_process'),{createHash,randomBytes}=require('node:crypto');
+const {ownedSpawnOptions}=require('../../../src/portable/core/ane_owned_spawn_options.cjs');
 const {createPresenterIdentity,runObservedJourney}=require('./observed_journey.cjs');
 const {openWindowsObserver}=require('./windows_observer.cjs');
 const {runPlatformScenario}=require('./scenario.cjs');
@@ -19,7 +20,7 @@ function read(dir,name){const p=path.join(dir,name),s=fs.lstatSync(p);if(!s.isFi
 async function openPresenter({dir,pin,session,env,observer}){
  if(observer.admit()!==true||pin.sha256!==PresenterHash||pin.file!==path.join(dir,'AcademIQ.ANE.exe')||fs.realpathSync.native(pin.file)!==pin.file||fs.statSync(pin.file).size!==24576||digest(fs.readFileSync(pin.file))!==PresenterHash||['ready.json','ready.next','supervisor.receipt.json'].some(n=>fs.existsSync(path.join(dir,n))))fail();
  const nonce=randomBytes(16).toString('hex'),mail=path.join(dir,'tray-'+nonce);fs.mkdirSync(mail,{mode:0o700});
- const child=spawn(pin.file,['--tray-auto-supervise',pin.sha256,String(session),nonce],{cwd:dir,env,stdio:['pipe','pipe','pipe'],shell:false,windowsHide:true});
+ const child=spawn(pin.file,['--tray-auto-supervise',pin.sha256,String(session),nonce],ownedSpawnOptions(dir,env,true));
  const wire=bindOwnedProcessWire({child,admit:observer.admit,lifetimeMs:115000,shutdownMs:5000});
  try{
   const identity=createPresenterIdentity({observer,pin,session,supervisorPid:child.pid});

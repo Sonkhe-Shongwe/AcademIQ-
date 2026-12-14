@@ -316,3 +316,5 @@ ADR-071 / EV-0464: one-use exact owner approval for EV-0463 candidate d19ed801bd
 [EV-0464](evidence/2026-12-15-EV-0464-ane-attribution-target-admitted.md). No new native acceptance.
 
 ADR-071 disposition: consumed by issued count-only STOP, [EV-0465](evidence/2026-12-15-EV-0465-ane-console-host-attribution-stop.md). Four console-host path candidates, two identities unreconciled. No authority or acceptance change.
+
+EV-0466 source-only correction: [EV-0466](evidence/2026-12-15-EV-0466-ane-console-allocation-correction.md). Console detachment scoped to full target; GUI presenter candidate requires protected new build provenance, original acceptance unchanged. ADR-071 remains consumed.
