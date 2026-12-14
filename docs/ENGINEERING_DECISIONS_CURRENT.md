@@ -328,3 +328,5 @@ ADR-072 / EV-0468: exact one-use owner approval for EV-0467 candidate c0a858e783
 [EV-0468](evidence/2026-12-15-EV-0468-ane-console-free-target-admitted.md). No native acceptance yet.
 
 ADR-072 disposition: consumed by issued reserve STOP, [EV-0469](evidence/2026-12-15-EV-0469-ane-console-recovery-reserve-stop.md). Existing compiled artifacts to be preserved; no fresh authority, no lowered limits, no new acceptance.
+
+EV-0470 recovery disposition: [EV-0470](evidence/2026-12-15-EV-0470-ane-reserve-only-recovery.md) reserve-only failure confirmed; five binaries recovered. New no-build candidate source only, original acceptance unchanged, extra starting headroom proposed; no fresh authority.
