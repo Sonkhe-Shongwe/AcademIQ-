@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-14: EV-0426 / ADR-061 admits exact EV-0424 full batch after EV-0425 actual preflight PASS, PREPARED not ISSUED. 68 affected checks, native build and ordinary-user target pending. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
+Updated 2026-12-14: EV-0427 actual build stopped at BUILD_JOB_READBACK after source staging, ADR-061 consumed, no regression/compiler/target reached. Empty-job numeric diagnostic pending; preserve attempt. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
 
 ## Product development dashboard (primary)
 
@@ -106,7 +106,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [ADR-061 / EV-0426](evidence/2026-12-14-EV-0426-ane-full-batch-admitted.md), [admitted full batch](implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md). One exact pinned owner invocation; reconcile terminal evidence. Original FX-14/15 and M03-M05 remain open.
+Next: [EV-0427 build job STOP](evidence/2026-12-14-EV-0427-ane-build-job-readback-stop.md), exact empty-job limit readback diagnostic, then supported correction and fresh authority. Original FX-14/15 and M03-M05 remain open.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

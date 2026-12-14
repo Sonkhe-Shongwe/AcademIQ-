@@ -1,8 +1,8 @@
 # P4 ANE full ordinary-user target | consolidated candidate
 
-EV-0424 corrected source candidate, **ADMITTED under ADR-061 / EV-0426, PREPARED, NOT ISSUED**. ADR-059 and ADR-060 consumed by preflight STOP; old commands retired. Entry point `research/probes/p4_ane_full_platform/build_and_launch.ps1` at exact containing commit. EV-0425 records owner-returned PREFLIGHT_PASS at exact EV-0424 candidate `be59de854a1a77c6a8c163016a66ccf5448a9e29`. Exact full build/target approval recorded.
+EV-0424 corrected source candidate, **ADR-061 CONSUMED at EV-0427 BUILD_JOB_READBACK STOP; DO NOT REPLAY**. ADR-059 and ADR-060 consumed by preflight STOP; old commands retired. Entry point `research/probes/p4_ane_full_platform/build_and_launch.ps1` at exact containing commit. EV-0425 records owner-returned PREFLIGHT_PASS at exact EV-0424 candidate `be59de854a1a77c6a8c163016a66ccf5448a9e29`. Former exact approval consumed.
 
-## Single admitted full attempt
+## Historical admitted full attempt
 
 - Administrator PowerShell x64, existing Python 3.12.3 x64, Node v24.22.0 win32 x64 with EV-0266 SHA-256 ba93f9a70bd86fce3ebbb39ec758501458453467aa92a34a0a3602d1e3fc2b9c; exact prior EV-0395/0398 presenter 24576 bytes SHA-256 9178acd78ee8faff6044975fbcbc5791b07698a8d6a3acb6451321ddcc40b7e8. No installation or runtime acquisition.
 - Stage exact tracked scope at approved candidate in new protected ignored .academiq-local/p4-ane-0419; existing reviewed store lock 697ad05da12c7125a862e3839a858865cff412f520b8071df8e5a7992d154730, review ZIP 34309709eb118c9c9d7720af8cc2b144fd904ef39ba41d75c891642104f0b4d0, retained integrated package feature manifest, exact current reviewed cache/unpacked bytes and selected graph before/after build. Native store tree 1312345b2a767ec4216437e9f2244dd25d6e2e45; existing installed 1.99.1-x86_64-pc-windows-msvc, no lock regeneration or new dependencies. Verify signed inbox C# compiler, existing manifest, preserve originals and prior artifacts.
@@ -12,7 +12,7 @@ EV-0424 corrected source candidate, **ADMITTED under ADR-061 / EV-0426, PREPARED
 
 ## Execution boundary
 
-Current owner-local toolchain, rights/cache and actual Windows implementation have not been verified here. This is an executable source candidate, not an executed build or a guaranteed pass. No manually fabricated prepared.json or separate trial run. Run the pinned full invocation below once under ADR-061. Read-only preflight passed (EV-0425); no further preflight-only rerun required. Return sanitized terminal result only; retain private logs locally. STOP/UNKNOWN requires reconciliation before any new attempt. No acquisition/install/settings/CI/production data/P5/A7/release; R0. ANE-09 closure only on qualifying evidence, original FX-14/15 and formal P4 obligations separate.
+Current owner-local toolchain, rights/cache and actual Windows implementation have not been verified here. This is an executable source candidate, not an executed build or a guaranteed pass. No manually fabricated prepared.json or separate trial run. Old full invocation retired; preserve the failed attempt. Read-only preflight passed (EV-0425); no further preflight-only rerun required. Return sanitized terminal result only; retain private logs locally. STOP/UNKNOWN requires reconciliation before any new attempt. No acquisition/install/settings/CI/production data/P5/A7/release; R0. ANE-09 closure only on qualifying evidence, original FX-14/15 and formal P4 obligations separate.
 
 
 ## Recovery boundary
@@ -28,19 +28,7 @@ From existing Administrator PowerShell primary clone, fetch origin/main, identif
 
 [Owner-returned PREFLIGHT_PASS](../evidence/2026-12-14-EV-0425-ane-windows-preflight-pass.md) confirms initial Windows setup and Python 3.12.3 x64. Attempt absent, target not reached. Full build and target candidate unchanged, exact revision `be59de854a1a77c6a8c163016a66ccf5448a9e29`. Fresh exact approval recorded in EV-0426; no build/cache or product acceptance inferred.
 
-## Owner command (one full invocation only)
 
-```powershell
-$ErrorActionPreference = 'Stop'
-git -c http.version=HTTP/1.1 fetch origin main
-if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
-$rev = 'be59de854a1a77c6a8c163016a66ccf5448a9e29'
-$ref = "${rev}:research/probes/p4_ane_full_platform/build_and_launch.ps1"
-$pin = git rev-parse $ref
-if ($LASTEXITCODE -ne 0 -or $pin -cne 'e5157d67634b9f9dfe99748d5ffbe341ad9c9978') { throw 'ENTRYPOINT_PIN' }
-$source = git show $ref
-if ($LASTEXITCODE -ne 0) { throw 'ENTRYPOINT_READ' }
-& ([scriptblock]::Create(($source -join "`n"))) -CandidateRevision $rev
-```
+## EV-0427 recovery
 
-Return sanitized terminal JSON (COMPLETE or STOP) or last stage if output absent. No rerun; preserve local evidence.
+[EV-0427](../evidence/2026-12-14-EV-0427-ane-build-job-readback-stop.md) records actual build STOP. Diagnose empty jobs using the exact staged build_job.py pin, original cap and page-aligned-down cap; return numeric readback fields, with zero active processes. Preserve the failed workspace. No child launch, no compilation, no target, no persistent settings, no old invocation replay. Fresh exact authority after correction.
