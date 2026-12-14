@@ -25,7 +25,7 @@ try{
  $step='PRIMARY_CLONE';$roots=@(git rev-parse --show-toplevel);Need ($LASTEXITCODE -eq 0 -and $roots.Count -eq 1 -and $roots[0] -is [string]) 'PRIMARY_CLONE';$root=[IO.Path]::GetFullPath($roots[0])
  $step='REPOSITORY';$origins=@(git -C $root remote get-url origin);Need ($LASTEXITCODE -eq 0 -and $origins.Count -eq 1) 'REPOSITORY';$origin=$origins[0];Need ($origin -in @('https://github.com/Sonkhe-Shongwe/AcademIQ-.git','https://github.com/Sonkhe-Shongwe/AcademIQ-','git@github.com:Sonkhe-Shongwe/AcademIQ-.git')) 'REPOSITORY'
  git -C $root merge-base --is-ancestor $CandidateRevision origin/main;Need ($LASTEXITCODE -eq 0) 'REVISION_NOT_PUBLISHED'
- $step='ATTEMPT_CUSTODY';$work=Join-Path $root '.academiq-local\p4-ane-0428';$dir=Join-Path $work 'windows-attempt';$source=Join-Path $dir 'source';Plain $dir;Plain $source;Plain (Join-Path $dir 'tmp')
+ $step='ATTEMPT_CUSTODY';$work=Join-Path $root '.academiq-local\p4-ane-0434';$dir=Join-Path $work 'windows-attempt';$source=Join-Path $dir 'source';Plain $dir;Plain $source;Plain (Join-Path $dir 'tmp')
  Need ((Get-Acl -LiteralPath $work).AreAccessRulesProtected) 'WORKSPACE_ACL'
  $step='PREPARED_RECEIPTS';$prepPath=Join-Path $work 'prepared.json';Plain $prepPath;$prep=Get-Content -LiteralPath $prepPath -Raw|ConvertFrom-Json
  Need ($prep.status -ceq 'PREPARED' -and $prep.revision -ceq $CandidateRevision -and $prep.offlineBuildVerified -eq $true -and $prep.affectedRegressionPassed -eq $true -and $prep.rightsAndCacheVerified -eq $true) 'BUILD_RECEIPT'
@@ -48,7 +48,9 @@ try{
  $stage='LAUNCH';$step='EXPLORER_OPEN';$exe=Join-Path $dir $names.observer;$issuedAt=[DateTime]::UtcNow;$issued=$true;$watch=[Diagnostics.Stopwatch]::StartNew();$app.ShellExecute($exe,('--outer '+$arg),$dir,'open',1)
  $stage='OBSERVE_ENTRY';$step='HELPER_IDENTITY';$entry=Join-Path $dir 'outer.entry';$line=$null
  while($watch.Elapsed.TotalSeconds -lt 5 -and $null -eq $line){if(Test-Path -LiteralPath $entry){try{$line=[IO.File]::ReadAllText($entry)}catch [IO.IOException]{}};if($null -eq $line){Start-Sleep -Milliseconds 50}}
- Need ($null -ne $line -and $line -cmatch ('^'+$nonce+' ([0-9]+)$')) 'ENTRY_UNKNOWN';$helper=[Diagnostics.Process]::GetProcessById([int]$Matches[1]);$handle=$helper.Handle
+ Need ($null -ne $line -and $line -cmatch ('^'+$nonce+' ([0-9]+)$')) 'ENTRY_UNKNOWN';$helperPid=[int]$Matches[1]
+ if(Test-Path -LiteralPath (Join-Path $dir 'outer.receipt.json')){throw 'HELPER_EARLY_STOP'}
+ try{$helper=[Diagnostics.Process]::GetProcessById($helperPid);$handle=$helper.Handle}catch{if(Test-Path -LiteralPath (Join-Path $dir 'outer.receipt.json')){throw 'HELPER_EARLY_STOP'};throw}
  Need ($helper.SessionId -eq $session -and $helper.StartTime.ToUniversalTime() -ge $issuedAt.AddSeconds(-1) -and $helper.MainModule.FileName -ieq $exe -and (Hash $exe) -ceq $hashes.observer) 'HELPER_IDENTITY';$owned=$true
  Save (Join-Path $dir 'parent.ready') ($nonce+' '+$helper.Id)
  $stage='OBSERVE_EXIT';$step='HELPER_SETTLEMENT';while(-not $helper.WaitForExit(100)){if($watch.Elapsed.TotalSeconds -ge 130){throw 'OUTER_DEADLINE'};$parent.Refresh();if($parent.PrivateMemorySize64 -gt 150000000){throw 'PARENT_RESOURCE'}}
@@ -60,5 +62,7 @@ try{
  $failure=$_
  if($issued -and $null -ne $dir){try{if(-not (Test-Path -LiteralPath (Join-Path $dir 'stop.request'))){Save (Join-Path $dir 'stop.request') 'STOP'}}catch{};if($owned -and $null -ne $helper){try{if(-not $helper.WaitForExit(6000)){$helper.Kill();[void]$helper.WaitForExit(5000)}}catch{}}}
  $reason=$failure.Exception.Message;if($reason -cnotmatch '^[A-Z_]{1,64}$'){$reason='WINDOWS_EXCEPTION'}
- [ordered]@{status='STOP';stage=$stage;step=$step;reason=$reason;errorType=$failure.Exception.GetType().Name;line=$failure.InvocationInfo.ScriptLineNumber;issued=$issued;noReplay=$true}|ConvertTo-Json -Compress
+ $out=[ordered]@{status='STOP';stage=$stage;step=$step;reason=$reason;errorType=$failure.Exception.GetType().Name;line=$failure.InvocationInfo.ScriptLineNumber;issued=$issued;noReplay=$true}
+ if($issued -and $null -ne $dir){try{$r=Join-Path $dir 'outer.receipt.json';if((Test-Path -LiteralPath $r -PathType Leaf) -and (Get-Item -LiteralPath $r).Length -le 8192){$v=Get-Content -LiteralPath $r -Raw|ConvertFrom-Json;if($v.nonce -ceq $nonce -and $v.status -ceq 'STOP'){$out.outer=$v}}}catch{}}
+ $out|ConvertTo-Json -Depth 5 -Compress
 }finally{if($null -ne $helper){$helper.Dispose()}}

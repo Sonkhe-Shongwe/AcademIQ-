@@ -65,7 +65,8 @@
         "EV-0430: ADR-062 consumed by owner-returned STOP at compile_workers / BUILD_RESOURCE after staging, pinned Windows runtime and presenter, cache review, 68/68 affected WSL checks and successful C# observer build stage. Target boundary false. Rust failure predicate covers reserve, peak or reported termination count; exact values at failure not captured. Preserve .academiq-local/p4-ane-0428 and WSL qa/ane-0428, as well as prior p4-ane-0419. No replay, no resource waiver. Recover existing Rust log tail, observer receipt, regression receipt digest and terminal/claim state; current available RAM is not historical failure evidence. Failure cleanup attempted by source but actual complete process settlement not independently established. Reconcile and reuse verified evidence/output where admissible; fresh exact authority for remaining build/target effects.",
         "EV-0431: owner-returned Cargo log ends Finished dev profile target(s) in 26.37s; compiler emitted five warnings, no error in returned tail. Observer-build receipt reports exit 0, zero active, peak 9728000, min reserve 1001893888, aligned cap 999997440, 4 samples, 3 total; binary SHA-256 e328c59e5213577ff7fddfa6fab2a3d9c5e05a4dd55bb9a988ec3f536c6dcc5d, empty log hash e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855. Regression receipt SHA-256 35b8bf871f1d38a9551ecf1da574b1cb78a7af49d96b58c1c02fa087970736e6. Prepared and Rust receipt absent, current available 1289 MiB (not historical failure sample). Historical resource predicate and settlement UNKNOWN, ADR-062 consumed, no inferred successful Rust job or target. Proposed fresh authority: exact EV-0431 recovery runner against original EV-0428 product snapshot; verify current compiler/scoped process census, unchanged prior source and receipts, archive and output pins; preserve old logs and copies of existing binaries, permit only existing Cargo target cache writes for one bounded locked offline two-worker revalidation with same 1 GB ceiling and 500 MB reserve, <=900s; current graph pre/post review, new numeric failure/settlement receipt; reuse 68 checks and C# binary, add only previously absent build/target receipts after qualifying fresh success, then one original ordinary-user target under unchanged limits. No retrospective clearance, no replay or acquisition/settings/CI/production/P5/A7/release.",
         "ADR-063 / EV-0432: owner explicitly authorises one EV-0431 cached Rust build revalidation and original EV-0428 ordinary-user Windows target at exact recovery commit e7949393443c04fcf7c286d6ca70e7fa21e0933a and original product a6f3384bc0fdf83480a4068b3efd3537de94386a. Historical Rust BUILD_RESOURCE failure and settlement UNKNOWN preserved; not retroactively cleared. ADR-062 consumed. Current compiler/scoped process census, retained source/archive/receipt/output pin validation, original regression and C# evidence reuse mandatory. Preserve old logs and copies of existing binaries, prior p4-ane-0419 and WSL evidence. Only scoped existing p4-ane-0428 Cargo target cache writes, recovery-0431 logs and previously absent build/target receipts allowed. One locked offline two-worker Cargo build, same page-floored 1 GB upper bound, 16 active process cap, 500 MB reserve, 900-second Rust cap; graph pre/post review and fresh positive exit/settlement mandatory. Original ordinary-user target once after genuine PREPARED receipt, unchanged 350 MB total, 500 MB reserve, 95/115-second bounds and all original acceptance checks. No 68-test/C# replay, no resource waiver, no acquisition/install/settings/CI/production/P5/A7/release, R0. PREPARED not ISSUED; STOP/UNKNOWN reconcile, no retry.",
-        "EV-0433: ADR-063 consumed. Owner-returned recovery PREPARED at original EV-0428 and exact EV-0431 recovery; 68 regression checks and observer reused, fresh Rust exit 0, active processes 0, worker hashes unchanged, pre/post graph review completed. Target issued then STOP / OBSERVE_ENTRY / HELPER_IDENTITY / WINDOWS_EXCEPTION / MethodInvocationException / line 51; noReplay=true. Launcher reached outer.entry nonce/PID check and process lookup/handle access, did not reach parent.ready write in source sequence. Exact exception, outer/target receipts, actual host and target settlement unknown; cleanup stop request attempted by source, not independently observed. Preserve entire p4-ane-0428, prepared and recovery receipts, old failures and WSL evidence. Read-only error history, entry/ready/receipt file presence and returned receipts, scoped current process census and prepared digest only. Do not launch, terminate, delete, modify, compile, rerun or infer target acceptance. Reconcile before any correction/new authority."
+        "EV-0433: ADR-063 consumed. Owner-returned recovery PREPARED at original EV-0428 and exact EV-0431 recovery; 68 regression checks and observer reused, fresh Rust exit 0, active processes 0, worker hashes unchanged, pre/post graph review completed. Target issued then STOP / OBSERVE_ENTRY / HELPER_IDENTITY / WINDOWS_EXCEPTION / MethodInvocationException / line 51; noReplay=true. Launcher reached outer.entry nonce/PID check and process lookup/handle access, did not reach parent.ready write in source sequence. Exact exception, outer/target receipts, actual host and target settlement unknown; cleanup stop request attempted by source, not independently observed. Preserve entire p4-ane-0428, prepared and recovery receipts, old failures and WSL evidence. Read-only error history, entry/ready/receipt file presence and returned receipts, scoped current process census and prepared digest only. Do not launch, terminate, delete, modify, compile, rerun or infer target acceptance. Reconcile before any correction/new authority.",
+        "EV-0434: owner-returned diagnostic confirms GetProcessById ArgumentException, helper PID not running; outer.entry present, parent.ready and outer.ready absent, outer.receipt STOP/OUTER_EXCEPTION, limitedToken=true, hostPid=0, assignedBeforeResume=false, total/active/termination/sample counts zero; target entry/receipt absent, stop.request present and current scoped executable census zero. No host creation reported, prior helper exit code not observed; do not claim historical positive settlement. Prepared SHA-256 d6afe62427a90f8ef9fbbeaea2d7c8087b310d4fed93de9ee48a4a78fcbfe605. ADR-063 consumed. Likely source defect: medium-token supervisor used .NET Framework Process properties on elevated parent inside handshake; exact suppressed exception unknown. Source correction uses held query/synchronize handles, native creation/session/PID/private-memory checks, preserves caps and deadlines, reports failure stage/HResult/native error. One proposed fresh corrected supervisor compile (combined C# executable only, 60s/1 GB cap/500 MB reserve) and one ordinary-user synthetic target in new protected p4-ane-0434 after revalidating original prepared and six receipt digests, four reused binaries, old scope and current scoped census. No Rust/Cargo, WSL 68-test replay or old attempt modification; target entry only workspace guard changed, launcher surfaces early STOP. Same 350 MB total, 500 MB reserve, all original acceptance requirements; no acquisition/install/settings/CI/production/P5/A7/release. Fresh exact approval required."
       ],
       "authorizationRequired": false
     },
@@ -1135,7 +1136,7 @@
     },
     {
       "path": "research/probes/p4_ane_full_platform/OuterJob.cs",
-      "purpose": "EV-0428 floor initial and shrinking target job budgets to system page size, strict readback and unchanged aggregate/reserve limits; native compile pending.",
+      "purpose": "EV-0434 held limited-query process handles replace cross-integrity managed parent properties; stage/error diagnostics; Windows compile/runtime pending.",
       "status": "implemented"
     },
     {
@@ -1150,8 +1151,8 @@
     },
     {
       "path": "research/probes/p4_ane_full_platform/target_entry.cjs",
-      "purpose": "EV-0428 new isolated attempt custody path (and candidate parent where applicable); existing build/target contract retained.",
-      "status": "implemented"
+      "purpose": "EV-0434 new attempt path guard only, exact staged blob passed Node syntax check.",
+      "status": "tested"
     },
     {
       "path": "research/probes/p4_ane_full_platform/receipt_cli.cjs",
@@ -1160,12 +1161,12 @@
     },
     {
       "path": "research/probes/p4_ane_full_platform/launch_observed.ps1",
-      "purpose": "EV-0428 new isolated attempt custody path (and candidate parent where applicable); existing build/target contract retained.",
+      "purpose": "EV-0434 preserves early outer STOP receipt, distinct protected attempt; Windows runtime pending.",
       "status": "implemented"
     },
     {
       "path": "docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md",
-      "purpose": "EV-0433 verified build recovery retained; consumed target failed at helper identity, read-only reconciliation pending; no compile replay.",
+      "purpose": "EV-0434 target entry reconciliation and bounded corrected supervisor build/target-only recovery, fresh approval required.",
       "status": "implemented"
     },
     {
@@ -1202,6 +1203,16 @@
       "path": "research/probes/p4_ane_recovery_0431/run.ps1",
       "purpose": "EV-0431 one-use recovery handoff, fresh authority required, no target until valid prepared receipt.",
       "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_recovery_0434/stage.py",
+      "purpose": "EV-0434 prepared receipt/binary/source revalidation and corrected C# supervisor-only build; no Cargo/WSL replay; source-only.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_recovery_0434/run.ps1",
+      "purpose": "EV-0434 one-use protected target recovery entrypoint with current scoped process census; fresh approval required.",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1210,7 +1221,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0433 actual owner-returned PREPARED, regressionChecks=68, reusedObserver=true, fresh Rust exit=0 active=0 total=3 peak=10072064 min reserve=1087004672 effective cap=999997440; both worker hashes unchanged. Original target issued STOP at OBSERVE_ENTRY/HELPER_IDENTITY, MethodInvocationException line 51; exact exception and settlement unknown. ANE 8/9.",
+    "evidenceSummary": "EV-0434 owner-returned diagnostic: helper PID no longer running, limitedToken true, hostPid=0, zero samples/processes, parent/target entry absent, current scoped live processes 0, prepared SHA-256 d6afe62427a90f8ef9fbbeaea2d7c8087b310d4fed93de9ee48a4a78fcbfe605. 35 source consistency checks and exact target_entry Node v22.16.0 syntax PASS; Python/PowerShell/C# execution unverified. Prior 68 tests/Rust receipts retained; ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1349,7 +1360,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "ADR-063 consumed: build recovery PREPARED, original target issued and stopped at HELPER_IDENTITY line 51. Exact exception and target settlement unknown. Reconcile existing files/processes before correction and fresh target-only authority.",
+      "summary": "EV-0434 helper stopped before host creation per owner diagnostic; current scoped census zero, historical exit code not observed. Exact internal exception suppressed; likely cross-integrity parent query defect addressed in source. Fresh exact authority for one corrected C# helper build and target only; no Rust/regression replay.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1376,7 +1387,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "ed3622c176b4e89be09175085efdd210434b37e1",
+      "remoteHeadSha": "0345ebe893e41d2fb656da776710c8243d8b7529",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1385,7 +1396,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0433 preserve all prepared build evidence, ADR-063 consumed. Read-only recover exact line-51 exception and inner cause, outer.entry/parent.ready/outer.ready/outer.receipt/target.entry/target.receipt/stop.request presence and existing receipt contents, scoped current process census and prepared.json SHA-256. No restart, compiler or regression replay, deletion, process termination, settings change or target issuance. Reconcile actual settlement and diagnose helper identity before designing earliest necessary target-only recovery; fresh exact approval needed for any target effect. Prior Rust historical UNKNOWN remains, fresh Rust settlement verified at owner-returned scope. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11. FX-14/15 open; R0.",
+  "nextAuthorizedAction": "EV-0434 reconciled ADR-063 consumed target STOP before host creation per receipt, current scoped census zero; helper exit code not observed, exact internal exception unknown. Corrected held query-only external supervision and early STOP diagnostics, new protected p4-ane-0434. Fresh explicit exact approval for one corrected combined C# supervisor compile only (signed inbox, same 1 GB upper bound/500 MB reserve, 60s), affected target entry syntax and one full ordinary-user target after validated retained prepared d6afe62427a90f8ef9fbbeaea2d7c8087b310d4fed93de9ee48a4a78fcbfe605 and original binary/source/receipt pins; same 350 MB target/500 MB reserve/95/115s and all original criteria. No Rust/WSL regression replay, no old attempt modification, no automatic retry. Reuse 68 prior regression results and two Rust workers. No acquisition/install/settings/CI/production/P5/A7/release; R0. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1766,6 +1777,10 @@
     {
       "path": "docs/evidence/2026-12-14-EV-0433-ane-build-recovery-pass-target-entry-stop.md",
       "role": "EV-0433 owner-returned fresh supervised Rust recovery PASS, unchanged workers, prepared; actual issued target entry STOP; settlement unknown."
+    },
+    {
+      "path": "docs/evidence/2026-12-14-EV-0434-ane-supervisor-entry-recovery.md",
+      "role": "EV-0434 owner diagnostic confirms helper stopped before host creation, prepared receipt pin, least-privilege external process observation correction and target-only recovery source."
     }
   ],
   "existingGovernance": {
@@ -1798,6 +1813,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "8f358a04f283fddba3e26e40da1edc0ac7c542a59a8640899406d43fcaf8c62f"
+    "canonicalSha256": "a2e8294371f10ca9e0f108a7ab7e300726051ae9e0bb26303540c541e71de8c8"
   }
 }

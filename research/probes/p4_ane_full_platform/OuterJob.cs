@@ -45,26 +45,58 @@ internal static class OuterJob {
  static Accounting Account(IntPtr job){Accounting a;Need(QueryInformationJobObject(job,1,out a,(uint)Marshal.SizeOf(typeof(Accounting)),IntPtr.Zero),"JOB_ACCOUNT");return a;}
  static long Peak(IntPtr job){Extended e;Need(QueryInformationJobObject(job,9,out e,(uint)Marshal.SizeOf(typeof(Extended)),IntPtr.Zero),"JOB_PEAK");return checked((long)e.peakJob.ToUInt64());}
  static IntPtr EnvBlock(string dir){var e=new System.Collections.Generic.SortedDictionary<string,string>(StringComparer.OrdinalIgnoreCase);string win=Environment.GetFolderPath(Environment.SpecialFolder.Windows);e["SystemRoot"]=win;e["WINDIR"]=win;e["PATH"]=Path.Combine(win,"System32");e["TEMP"]=e["TMP"]=Path.Combine(dir,"tmp");e["USERPROFILE"]=Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);e["TZ"]="UTC";var b=new StringBuilder();foreach(var p in e)b.Append(p.Key+"="+p.Value+'\0');b.Append('\0');return Marshal.StringToHGlobalUni(b.ToString());}
- static long External(Process parent,Process self,long parentBorn){Need(!parent.HasExited&&parent.StartTime.ToUniversalTime().ToFileTimeUtc()==parentBorn,"PARENT_IDENTITY");parent.Refresh();self.Refresh();long p=parent.PrivateMemorySize64,s=self.PrivateMemorySize64;Need(p>0&&p<=150000000&&s>0&&s<=50000000,"EXTERNAL_BUDGET");return checked(p+s);}
+ // Never request the elevated parent's full query or VM rights. Keep a
+ // query/synchronize handle to the exact PID for its entire admitted lifetime.
+ [DllImport("kernel32.dll",SetLastError=true)] static extern IntPtr OpenProcess(uint access,bool inherit,uint pid);
+ [DllImport("kernel32.dll",SetLastError=true)] static extern uint GetProcessId(IntPtr h);
+ [DllImport("kernel32.dll",SetLastError=true)] static extern bool ProcessIdToSessionId(uint pid,out uint session);
+ [DllImport("kernel32.dll",SetLastError=true)] static extern bool GetProcessTimes(IntPtr h,out long born,out long exit,out long kernel,out long user);
+ [StructLayout(LayoutKind.Sequential)] struct Counters {public uint size,faults;public UIntPtr peakWorking,working,peakPaged,paged,peakNonPaged,nonPaged,pagefile,peakPagefile,privateBytes;}
+ [DllImport("kernel32.dll",SetLastError=true)] static extern bool K32GetProcessMemoryInfo(IntPtr h,ref Counters c,uint size);
+ sealed class NativeFailure:Exception {internal readonly int Code;internal NativeFailure(string reason,int code):base(reason){Code=code;}}
+ static void Native(bool ok,string code){if(!ok)throw new NativeFailure(code,Marshal.GetLastWin32Error());}
+ sealed class ExternalProcess:IDisposable {
+  readonly IntPtr handle; readonly uint pid,session; readonly long born;
+  internal IntPtr Handle {get{return handle;}}
+  internal ExternalProcess(uint p,uint s,long expectedBorn){
+   pid=p;session=s;handle=OpenProcess(0x00101000,false,pid);
+   Native(handle!=IntPtr.Zero,"EXTERNAL_OPEN");
+   try{long e,k,u,b;Native(GetProcessTimes(handle,out b,out e,out k,out u),"EXTERNAL_TIME");born=b;
+    Need(born>0&&(expectedBorn==0||born==expectedBorn),"EXTERNAL_BORN");
+    Live();
+   }catch{CloseHandle(handle);throw;}
+  }
+  void Live(){uint w=WaitForSingleObject(handle,0);if(w==0xffffffff)throw new NativeFailure("EXTERNAL_WAIT",Marshal.GetLastWin32Error());Need(w==258&&GetProcessId(handle)==pid,"EXTERNAL_IDENTITY");
+   uint s;Native(ProcessIdToSessionId(pid,out s),"EXTERNAL_SESSION");Need(s==session,"EXTERNAL_SESSION");
+   long b,e,k,u;Native(GetProcessTimes(handle,out b,out e,out k,out u),"EXTERNAL_TIME");Need(b==born,"EXTERNAL_BORN");
+  }
+  internal long Sample(){Live();var c=new Counters();c.size=(uint)Marshal.SizeOf(typeof(Counters));Native(K32GetProcessMemoryInfo(handle,ref c,c.size),"EXTERNAL_MEMORY");long bytes=checked((long)c.privateBytes.ToUInt64());Need(bytes>0,"EXTERNAL_MEMORY");Live();return bytes;}
+  public void Dispose(){CloseHandle(handle);}
+ }
+ static long External(ExternalProcess parent,ExternalProcess self){long p=parent.Sample(),s=self.Sample();Need(p<=150000000&&s<=50000000,"EXTERNAL_BUDGET");return checked(p+s);}
  internal static int Run(string[] a){
-  string dir=null,nonce=null,reason="PREFLIGHT";IntPtr job=IntPtr.Zero;Created child=new Created();bool claimed=false,assigned=false,resumed=false,limited=false,forced=false,hostExited=false;uint hostCode=999;long samples=0,jobPeak=0,externalPeak=0,min=long.MaxValue;Accounting count=new Accounting();
+  string dir=null,nonce=null,reason="PREFLIGHT",stage="ARGUMENTS",errorType="NONE";int nativeError=0,hresult=0;IntPtr job=IntPtr.Zero;Created child=new Created();bool claimed=false,assigned=false,resumed=false,limited=false,forced=false,hostExited=false;uint hostCode=999;long samples=0,jobPeak=0,externalPeak=0,min=long.MaxValue;Accounting count=new Accounting();
   try{
    Need(a.Length==6&&a[0]=="--outer"&&Regex.IsMatch(a[1],@"\A[0-9a-f]{32}\z"),"ARGUMENTS");nonce=a[1];int session=int.Parse(a[2]),parentPid=int.Parse(a[3]);long parentBorn=long.Parse(a[4]);string sid=a[5];Need(session>0&&parentPid>0&&parentBorn>0&&Regex.IsMatch(sid,@"\AS-1-5-21-(?:[0-9]+-){3}[0-9]+\z"),"CLAIM");
-   dir=AppDomain.CurrentDomain.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);Need(new DirectoryInfo(dir).Name=="windows-attempt"&&new DirectoryInfo(dir).Parent.Name=="p4-ane-0428"&&new DirectoryInfo(dir).Parent.Parent.Name==".academiq-local","WORKSPACE");
+   dir=AppDomain.CurrentDomain.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);Need(new DirectoryInfo(dir).Name=="windows-attempt"&&new DirectoryInfo(dir).Parent.Name=="p4-ane-0434"&&new DirectoryInfo(dir).Parent.Parent.Name==".academiq-local","WORKSPACE");
    Need(File.ReadAllText(Path.Combine(dir,"outer.claim"),Encoding.ASCII)==String.Join(" ",a,1,5),"CLAIM");
-   using(var self=Process.GetCurrentProcess())using(var parent=Process.GetProcessById(parentPid)){
-    Need(self.SessionId==session&&parent.SessionId==session&&Environment.UserInteractive&&ProcessObserver.EligibleSid(self.Handle)==sid,"LIMITED_TOKEN");limited=true;
+   using(var me=Process.GetCurrentProcess()){
+    stage="TOKEN";using(var self=new ExternalProcess((uint)me.Id,(uint)session,0)){
+    Need(me.SessionId==session&&Environment.UserInteractive&&ProcessObserver.EligibleSid(self.Handle)==sid,"LIMITED_TOKEN");limited=true;
+    stage="NODE_PIN";
     string node=Path.Combine(dir,"node.exe"),entry=Path.Combine(dir,"source","research","probes","p4_ane_full_platform","target_entry.cjs");Need(Hash(node)==NodeHash&&File.Exists(entry),"NODE_PIN");
-    Save(Path.Combine(dir,"outer.entry"),nonce+" "+self.Id);claimed=true; // exclusive attempt claim
-    var watch=Stopwatch.StartNew();while(!File.Exists(Path.Combine(dir,"parent.ready"))){Need(watch.ElapsedMilliseconds<5000,"PARENT_READY");External(parent,self,parentBorn);Thread.Sleep(50);}
-    Need(File.ReadAllText(Path.Combine(dir,"parent.ready"),Encoding.ASCII)==nonce+" "+self.Id,"PARENT_READY");
-    externalPeak=External(parent,self,parentBorn);Need(Available()>=Reserve,"RESERVE");job=CreateJobObject(IntPtr.Zero,null);Need(job!=IntPtr.Zero,"JOB_CREATE");Limit(job,AlignedCap(Ceiling-externalPeak));
-    var si=new Startup();si.size=(uint)Marshal.SizeOf(typeof(Startup));IntPtr env=EnvBlock(dir);
+    Save(Path.Combine(dir,"outer.entry"),nonce+" "+me.Id);claimed=true; // exclusive attempt claim
+    stage="PARENT_OPEN";using(var parent=new ExternalProcess((uint)parentPid,(uint)session,parentBorn)){
+    stage="PARENT_HANDSHAKE";
+    var watch=Stopwatch.StartNew();while(!File.Exists(Path.Combine(dir,"parent.ready"))){Need(watch.ElapsedMilliseconds<5000,"PARENT_READY");External(parent,self);Thread.Sleep(50);}
+    Need(File.ReadAllText(Path.Combine(dir,"parent.ready"),Encoding.ASCII)==nonce+" "+me.Id,"PARENT_READY");
+    stage="JOB_SETUP";externalPeak=External(parent,self);Need(Available()>=Reserve,"RESERVE");job=CreateJobObject(IntPtr.Zero,null);Need(job!=IntPtr.Zero,"JOB_CREATE");Limit(job,AlignedCap(Ceiling-externalPeak));
+    stage="HOST_CREATE";var si=new Startup();si.size=(uint)Marshal.SizeOf(typeof(Startup));IntPtr env=EnvBlock(dir);
     try{Need(CreateProcessW(node,new StringBuilder("\""+node+"\" \""+entry+"\" "+nonce),IntPtr.Zero,IntPtr.Zero,false,0x08000404,env,dir,ref si,out child),"HOST_CREATE");}finally{Marshal.FreeHGlobal(env);}
-    Need(AssignProcessToJobObject(job,child.process),"JOB_ASSIGN");bool inJob;Need(IsProcessInJob(child.process,job,out inJob)&&inJob,"JOB_MEMBERSHIP");assigned=true;
+    stage="HOST_ASSIGN";Need(AssignProcessToJobObject(job,child.process),"JOB_ASSIGN");bool inJob;Need(IsProcessInJob(child.process,job,out inJob)&&inJob,"JOB_MEMBERSHIP");assigned=true;
     long cap=AlignedCap(Ceiling-externalPeak);
-    while(true){
-     Need(watch.ElapsedMilliseconds<115000&&!File.Exists(Path.Combine(dir,"stop.request")),"OUTER_STOP");long outside=External(parent,self,parentBorn);externalPeak=Math.Max(externalPeak,outside);long available=Available();min=Math.Min(min,available);jobPeak=Math.Max(jobPeak,Peak(job));count=Account(job);samples++;
+    stage="HOST_OBSERVE";while(true){
+     Need(watch.ElapsedMilliseconds<115000&&!File.Exists(Path.Combine(dir,"stop.request")),"OUTER_STOP");long outside=External(parent,self);externalPeak=Math.Max(externalPeak,outside);long available=Available();min=Math.Min(min,available);jobPeak=Math.Max(jobPeak,Peak(job));count=Account(job);samples++;
      Need(jobPeak+externalPeak<=Ceiling&&available>=Reserve&&count.limitTerminations==0&&count.total<=9,"RESOURCE_OR_JOB");
      long nextCap=AlignedCap(Ceiling-externalPeak);if(nextCap<cap){cap=nextCap;Limit(job,cap);}
      uint status=WaitForSingleObject(child.process,0);Need(status==0||status==258,"HOST_WAIT");
@@ -74,14 +106,14 @@ internal static class OuterJob {
      Thread.Sleep(100);
     }
     Need(hostCode==0&&count.total==9&&count.active==0&&count.limitTerminations==0,"HOST_SETTLEMENT");reason="NONE";
-   }
-  }catch(Exception e){reason=Regex.IsMatch(e.Message,@"\A[A-Z_]{1,64}\z")?e.Message:"OUTER_EXCEPTION";}
+   }}}
+  }catch(Exception e){reason=Regex.IsMatch(e.Message,@"\A[A-Z_]{1,64}\z")?e.Message:"OUTER_EXCEPTION";errorType=e.GetType().Name;hresult=e.HResult;var n=e as NativeFailure;if(n!=null)nativeError=n.Code;}
   finally{
    if(reason!="NONE"&&child.process!=IntPtr.Zero){forced=true;try{if(assigned)TerminateJobObject(job,1);else TerminateProcess(child.process,1);hostExited=WaitForSingleObject(child.process,5000)==0;if(hostExited)GetExitCodeProcess(child.process,out hostCode);if(assigned){var stop=Stopwatch.StartNew();do{count=Account(job);if(count.active==0)break;Thread.Sleep(50);}while(stop.ElapsedMilliseconds<5000);}}catch{}}
    if(child.thread!=IntPtr.Zero)CloseHandle(child.thread);if(child.process!=IntPtr.Zero)CloseHandle(child.process);if(job!=IntPtr.Zero)CloseHandle(job);
   }
   bool pass=reason=="NONE"&&assigned&&resumed&&limited&&hostExited&&hostCode==0&&count.active==0&&count.total==9&&count.limitTerminations==0&&!forced;
-  if(claimed&&dir!=null&&nonce!=null)try{Save(Path.Combine(dir,"outer.receipt.json"),"{\"status\":\""+(pass?"OUTER_COMPLETE":"STOP")+"\",\"reason\":\""+reason+"\",\"nonce\":\""+nonce+"\",\"hostPid\":"+child.pid+",\"hostExitObserved\":"+B(hostExited)+",\"hostExitCode\":"+hostCode+",\"forced\":"+B(forced)+",\"assignedBeforeResume\":"+B(assigned&&resumed)+",\"limitedToken\":"+B(limited)+",\"totalProcesses\":"+count.total+",\"activeProcesses\":"+count.active+",\"limitTerminations\":"+count.limitTerminations+",\"samples\":"+samples+",\"jobPeakBytes\":"+jobPeak+",\"externalPeakBytes\":"+externalPeak+",\"minimumReserveBytes\":"+(samples>0?min:0)+"}");}catch{pass=false;}
+  if(claimed&&dir!=null&&nonce!=null)try{Save(Path.Combine(dir,"outer.receipt.json"),"{\"status\":\""+(pass?"OUTER_COMPLETE":"STOP")+"\",\"reason\":\""+reason+"\",\"nonce\":\""+nonce+"\",\"hostPid\":"+child.pid+",\"hostExitObserved\":"+B(hostExited)+",\"hostExitCode\":"+hostCode+",\"forced\":"+B(forced)+",\"assignedBeforeResume\":"+B(assigned&&resumed)+",\"limitedToken\":"+B(limited)+",\"totalProcesses\":"+count.total+",\"activeProcesses\":"+count.active+",\"limitTerminations\":"+count.limitTerminations+",\"samples\":"+samples+",\"jobPeakBytes\":"+jobPeak+",\"externalPeakBytes\":"+externalPeak+",\"minimumReserveBytes\":"+(samples>0?min:0)+(pass?"":",\"failureStage\":\""+stage+"\",\"errorType\":\""+errorType+"\",\"hresult\":"+hresult+",\"nativeError\":"+nativeError)+"}");}catch{pass=false;}
   return pass?0:1;
  }
 }
