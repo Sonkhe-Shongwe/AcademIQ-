@@ -1,0 +1,4 @@
+"use strict";
+const {verifyPe}=require("./presenter_image.cjs");
+function checks(pe){const b=new Uint8Array(512);b[0]=77;b[1]=90;b[60]=128;b[128]=80;b[129]=69;b[132]=100;b[133]=134;b[148]=240;b[152]=11;b[153]=2;b[220]=2;const h='a'.repeat(64),binding={bytes:512,sha256:h,subsystem:2};let n=0;const good=(x,y,d)=>{if(!pe(x,y,d))throw Error('expected pass');n++};const bad=(x,y,d)=>{let ok=false;try{pe(x,y,d)}catch(e){ok=e.message==='PRESENTER_IMAGE'}if(!ok)throw Error('expected rejection');n++};good(b,binding,()=>h);for(const [i,v] of [[0,0],[60,255],[128,0],[132,0],[148,1],[152,0],[220,3]]){const c=b.slice();c[i]=v;bad(c,binding,()=>h)}bad(b,{...binding,bytes:513},()=>h);bad(b,binding,()=> 'b'.repeat(64));bad(b,{...binding,subsystem:3},()=>h);return n;}
+require("node:test")("PE image identity and subsystem",()=>{if(checks(verifyPe)!==11)throw Error("count");});

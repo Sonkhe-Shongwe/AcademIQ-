@@ -30,13 +30,13 @@ function runGatedBootstrap({pin,args,cwd,env,admission,nonce,timeoutMs=5000,synt
   }catch{stop();}
  });
 }
-function openWindowsObserver({fixture,env,executables,outerAdmit,synthetic=false}){
- if(process.platform!=='win32'||synthetic!==true||typeof outerAdmit!=='function'||outerAdmit()!==true||typeof fixture!=='string'||path.resolve(fixture)!==fixture||path.basename(fixture)!=='v16-fixture'||!env||!executables)fail();
+function openWindowsObserver({fixture,env,executables,outerAdmit,outerNonce,synthetic=false}){
+ if(typeof outerNonce!=='string'||!/^[a-f0-9]{32}$/.test(outerNonce)||process.platform!=='win32'||synthetic!==true||typeof outerAdmit!=='function'||outerAdmit()!==true||typeof fixture!=='string'||path.resolve(fixture)!==fixture||path.basename(fixture)!=='v16-fixture'||!env||!executables)fail();
  const {openJournalProcess}=require('../../../src/portable/core/ane_journal_process.cjs');
  const {openWindowsAnePlatform}=require('../../../src/portable/core/ane_windows_platform.cjs');
  const p=Object.fromEntries(['host','observer','custody','journal','presenter'].map(k=>[k,verify(executables[k])]));if(p.host.file!==process.execPath)fail();
  const nonce=randomBytes(32).toString('hex');
- const proc=openJournalProcess({file:p.observer.file,args:['--observe',nonce,String(process.pid),...['host','observer','custody','journal','presenter'].flatMap(k=>[p[k].file,p[k].sha256]),'synthetic'],cwd:path.dirname(fixture),env,admit:outerAdmit,synthetic:true,timeoutMs:5000,role:'observer',consoleDetached:true});
+ const proc=openJournalProcess({file:p.observer.file,args:['--observe',nonce,String(process.pid),...['host','observer','custody','journal','presenter'].flatMap(k=>[p[k].file,p[k].sha256]),'synthetic',outerNonce],cwd:path.dirname(fixture),env,admit:outerAdmit,synthetic:true,timeoutMs:5000,role:'observer',consoleDetached:true});
  const a=createProcessAdmission({exchange:proc.exchange,nonce,pins:{custody:p.custody,journal:p.journal,supervisor:p.presenter,presenter:p.presenter}});
  const admit=()=>outerAdmit()===true&&a.admit()===true;
  const admitProcess=(role,pid,pin)=>outerAdmit()===true&&a.admitProcess(role,pid,pin)===true;

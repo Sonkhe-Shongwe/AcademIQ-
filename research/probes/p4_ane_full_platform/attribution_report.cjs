@@ -12,9 +12,9 @@ function projectAttribution(report,outer){
  const v=report.firstViolation;
  let first=null;
  if(v!==null){
-  if(!v||!int(v.mask,1,15)||!int(v.sample,1,outer.samples)||!int(v.jobPeakBytes)||!int(v.externalPeakBytes)||!int(v.reserveBytes)||!int(v.total,0,4294967295)||!int(v.active,0,v.total)||!int(v.limitTerminations,0,4294967295)||v.total>outer.totalProcesses)fail();
-  const mask=(v.jobPeakBytes+v.externalPeakBytes>350000000?1:0)|(v.reserveBytes<500000000?2:0)|(v.limitTerminations!==0?4:0)|(v.total>9?8:0);if(mask!==v.mask)fail();
-  first={sample:v.sample,failed:['AGGREGATE','RESERVE','LIMIT_TERMINATIONS','TOTAL_PROCESSES'].filter((_,i)=>mask&(1<<i)),jobPeakBytes:v.jobPeakBytes,externalPeakBytes:v.externalPeakBytes,reserveBytes:v.reserveBytes,total:v.total,active:v.active,limitTerminations:v.limitTerminations};
+  if(!v||!int(v.mask,1,31)||!int(v.sample,1,outer.samples)||!int(v.jobPeakBytes)||!int(v.externalPeakBytes)||!int(v.reserveBytes)||!int(v.total,0,4294967295)||!int(v.active,0,v.total)||!int(v.limitTerminations,0,4294967295)||v.total>outer.totalProcesses)fail();
+  const mask=(v.jobPeakBytes+v.externalPeakBytes>350000000?1:0)|(v.reserveBytes<500000000?2:0)|(v.limitTerminations!==0?4:0)|(v.total>9?8:0)|(v.active>8?16:0);if(mask!==v.mask)fail();
+  first={sample:v.sample,failed:['AGGREGATE','RESERVE','LIMIT_TERMINATIONS','TOTAL_PROCESSES','ACTIVE_PROCESSES'].filter((_,i)=>mask&(1<<i)),jobPeakBytes:v.jobPeakBytes,externalPeakBytes:v.externalPeakBytes,reserveBytes:v.reserveBytes,total:v.total,active:v.active,limitTerminations:v.limitTerminations};
  }
  if(outer.reason==='RESOURCE_OR_JOB'&&first===null)fail();
  return {scope:'DIAGNOSTIC_ONLY',observedIdentities:seen.size,finalTotal:outer.totalProcesses,unreconciled:Math.max(0,outer.totalProcesses-seen.size),countMismatch:outer.totalProcesses!==seen.size,classes:counts,verifiedOsHelpers:0,snapshots:report.snapshots,listErrors:report.listErrors,identityErrors:report.identityErrors,overflow:report.overflow,firstViolation:first};

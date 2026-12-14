@@ -18,6 +18,7 @@ function runTests(project){
  test('untrusted class and invalid sample rejected',()=>{const x=clone();x.members[1].image='VERIFIED_OS_HELPER';rejects(x);x.members[1].image='UNKNOWN_IMAGE';x.members[1].last=71;rejects(x);});
  test('bounded inventory and counter validation',()=>{const x=clone();x.members=Array.from({length:25},(_,i)=>({...r.members[0],pid:i+1}));rejects(x);const y=clone();y.snapshots=71;rejects(y);});
  test('no failure permitted for other terminal reason',()=>{const x=clone();x.firstViolation=null;assert(project(x,{...outer,reason:'HOST_SETTLEMENT'}).firstViolation===null,'null');});
+ test('active cap independently detected',()=>{const x=clone();Object.assign(x.firstViolation,{mask:24,active:9});assert(project(x,outer).firstViolation.failed.join(',')==='TOTAL_PROCESSES,ACTIVE_PROCESSES','active cap');});
  return n;
 }
 console.log("Attribution projection: "+runTests(projectAttribution)+" checks passed");

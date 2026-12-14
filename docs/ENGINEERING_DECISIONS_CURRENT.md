@@ -318,3 +318,5 @@ ADR-071 / EV-0464: one-use exact owner approval for EV-0463 candidate d19ed801bd
 ADR-071 disposition: consumed by issued count-only STOP, [EV-0465](evidence/2026-12-15-EV-0465-ane-console-host-attribution-stop.md). Four console-host path candidates, two identities unreconciled. No authority or acceptance change.
 
 EV-0466 source-only correction: [EV-0466](evidence/2026-12-15-EV-0466-ane-console-allocation-correction.md). Console detachment scoped to full target; GUI presenter candidate requires protected new build provenance, original acceptance unchanged. ADR-071 remains consumed.
+
+EV-0467 source-only integration: [EV-0467](evidence/2026-12-15-EV-0467-ane-console-free-verification-candidate.md). Two C# builds and three retained binaries, exact job identity and active-count gate; 14/14 synthetic staging tests. No native build/target authority. Original acceptance unchanged.

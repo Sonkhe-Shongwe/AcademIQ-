@@ -12,13 +12,14 @@ const {bindOwnedDriver}=require('../p4_ane_auto/driver.cjs');
 const {createHeartbeatReadiness}=require('../p4_ane_startup_recovery/readiness.cjs');
 const {createTrayAdmission}=require('../p4_ane_tray_recovery/admission.cjs');
 const {createDeliveryEnvironment}=require('../p4_ane_auto_recovery/environment.cjs');
-const PresenterHash='9178acd78ee8faff6044975fbcbc5791b07698a8d6a3acb6451321ddcc40b7e8';
+const {verifyPresenterImage}=require('./presenter_image.cjs');
 const fail=()=>{throw Error('ANE_OBSERVED_TARGET');};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const digest=s=>createHash('sha256').update(s).digest('hex');
 function read(dir,name){const p=path.join(dir,name),s=fs.lstatSync(p);if(!s.isFile()||s.isSymbolicLink()||s.nlink!==1||s.size>8192)fail();return JSON.parse(fs.readFileSync(p,'utf8'));}
-async function openPresenter({dir,pin,session,env,observer}){
- if(observer.admit()!==true||pin.sha256!==PresenterHash||pin.file!==path.join(dir,'AcademIQ.ANE.exe')||fs.realpathSync.native(pin.file)!==pin.file||fs.statSync(pin.file).size!==24576||digest(fs.readFileSync(pin.file))!==PresenterHash||['ready.json','ready.next','supervisor.receipt.json'].some(n=>fs.existsSync(path.join(dir,n))))fail();
+async function openPresenter({dir,pin,session,env,observer,presenterBinding}){
+ if(observer.admit()!==true||pin.file!==path.join(dir,'AcademIQ.ANE.exe')||fs.realpathSync.native(pin.file)!==pin.file||['ready.json','ready.next','supervisor.receipt.json'].some(n=>fs.existsSync(path.join(dir,n))))fail();
+ verifyPresenterImage(pin,presenterBinding);
  const nonce=randomBytes(16).toString('hex'),mail=path.join(dir,'tray-'+nonce);fs.mkdirSync(mail,{mode:0o700});
  const child=spawn(pin.file,['--tray-auto-supervise',pin.sha256,String(session),nonce],ownedSpawnOptions(dir,env,true));
  const wire=bindOwnedProcessWire({child,admit:observer.admit,lifetimeMs:115000,shutdownMs:5000});
@@ -44,16 +45,16 @@ async function openPresenter({dir,pin,session,env,observer}){
   return Object.freeze({adapter,surface,readEnvironment:environment.read,drive,settle,abort:()=>wire.shutdown()});
  }catch(e){await wire.shutdown();throw e;}
 }
-async function runObservedWindowsTarget({fixture,executables,session,env,outerAdmit,synthetic=false,progress=null}){
+async function runObservedWindowsTarget({fixture,executables,session,env,outerAdmit,outerNonce,presenterBinding,synthetic=false,progress=null}){
  if(process.platform!=='win32'||synthetic!==true||typeof outerAdmit!=='function'||outerAdmit()!==true||!Number.isSafeInteger(session)||session<1||typeof fixture!=='string'||path.resolve(fixture)!==fixture||path.basename(fixture)!=='v16-fixture'||!executables||!env)fail();
- const dir=path.dirname(fixture);if(fs.existsSync(fixture)||fs.realpathSync.native(dir)!==dir||executables.presenter?.file!==path.join(dir,'AcademIQ.ANE.exe')||executables.presenter?.sha256!==PresenterHash)fail();
+ const dir=path.dirname(fixture);if(fs.existsSync(fixture)||fs.realpathSync.native(dir)!==dir||executables.presenter?.file!==path.join(dir,'AcademIQ.ANE.exe'))fail();
  const {createBoundary}=require('../../../src/portable/core/command_boundary.cjs'),{p4ReminderOperations}=require('../../../src/portable/core/academic_records.cjs');
  const {prepareInitialWindowsFixture}=require('../../../src/portable/core/ane_windows_platform.cjs');
  const {openBoundedPlatformAneTrayWorkspace}=require('../../../src/portable/workspace/server.cjs');
  const {openPlatformSessionReminderController}=require('../../../src/portable/core/academic_activation.cjs'),{createTypedSession}=require('../../../src/portable/core/ane_typed_session.cjs');
  const config={root:path.join(fixture,'active'),generations:path.join(fixture,'fixture-data','generations'),workspaceId:'W',boundary:createBoundary(require('../../../docs/implementation/A5_REQUEST_SCHEMAS.json')),enabledOperations:p4ReminderOperations};
- progress?.enter('OBSERVER_OPEN');const observer=openWindowsObserver({fixture,executables,env,outerAdmit,synthetic:true});progress?.done('OBSERVER_OPEN');
- return runObservedJourney({observer,config,progress,trigger:Date.UTC(2099,0,1,9),prepareInitial:prepareInitialWindowsFixture,openPresenter:()=>openPresenter({dir,pin:executables.presenter,session,env,observer}),runScenario:runPlatformScenario,
+ progress?.enter('OBSERVER_OPEN');const observer=openWindowsObserver({fixture,executables,env,outerAdmit,outerNonce,synthetic:true});progress?.done('OBSERVER_OPEN');
+ return runObservedJourney({observer,config,progress,trigger:Date.UTC(2099,0,1,9),prepareInitial:prepareInitialWindowsFixture,openPresenter:()=>openPresenter({dir,pin:executables.presenter,session,env,observer,presenterBinding}),runScenario:runPlatformScenario,
   openApp:({platform,initial,presenter,now})=>openBoundedPlatformAneTrayWorkspace(config,{synthetic:true,initial,adapter:presenter.adapter,surface:presenter.surface,now,autoPoll:false,readEnvironment:presenter.readEnvironment},platform),
   restart(platform,now){let controller,journal;try{
    controller=openPlatformSessionReminderController({...config,syntheticCustomOnly:true},platform.custody);

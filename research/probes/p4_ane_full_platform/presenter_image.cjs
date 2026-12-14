@@ -1,0 +1,5 @@
+"use strict";
+const fs=require("node:fs"),{createHash}=require("node:crypto");
+function verifyPe(bytes,binding,digest){const fail=()=>{throw Error('PRESENTER_IMAGE');};if(!binding||Object.keys(binding).sort().join(',')!=='bytes,sha256,subsystem'||binding.subsystem!==2||!Number.isSafeInteger(binding.bytes)||binding.bytes<256||binding.bytes>1048576||bytes.length!==binding.bytes||!/^[a-f0-9]{64}$/.test(binding.sha256)||digest(bytes)!==binding.sha256)fail();const u16=i=>bytes[i]+256*bytes[i+1],u32=i=>u16(i)+65536*u16(i+2);if(u16(0)!==0x5a4d)fail();const p=u32(60);if(!Number.isSafeInteger(p)||p<64||p+94>bytes.length||u32(p)!==0x4550||u16(p+4)!==0x8664||u16(p+20)<70||u16(p+24)!==0x20b||u16(p+92)!==2)fail();return true;}
+function verifyPresenterImage(pin,binding){if(!pin||pin.sha256!==binding?.sha256)throw Error("PRESENTER_IMAGE");const s=fs.lstatSync(pin.file);if(!s.isFile()||s.isSymbolicLink()||s.nlink!==1||s.size>1048576||fs.realpathSync.native(pin.file)!==pin.file)throw Error("PRESENTER_IMAGE");return verifyPe(fs.readFileSync(pin.file),binding,b=>createHash("sha256").update(b).digest("hex"));}
+module.exports={verifyPe,verifyPresenterImage};

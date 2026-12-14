@@ -21,7 +21,7 @@ internal static class OuterJob {
  [StructLayout(LayoutKind.Sequential)] struct Memory {public uint size,load;public ulong total,available,pageTotal,pageAvailable,virtualTotal,virtualAvailable,extended;}
  [StructLayout(LayoutKind.Sequential,CharSet=CharSet.Unicode)] struct Startup {public uint size;public string reserved,desktop,title;public uint x,y,xSize,ySize,xChars,yChars,fill,flags;public ushort show,reserved2;public IntPtr reservedPtr,stdin,stdout,stderr;}
  [StructLayout(LayoutKind.Sequential)] struct Created {public IntPtr process,thread;public uint pid,tid;}
- [DllImport("kernel32.dll",SetLastError=true)] static extern IntPtr CreateJobObject(IntPtr attr,string name);
+ [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)] static extern IntPtr CreateJobObject(IntPtr attr,string name);
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool SetInformationJobObject(IntPtr job,int kind,ref Extended info,uint length);
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool QueryInformationJobObject(IntPtr job,int kind,out Extended info,uint length,IntPtr returned);
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool QueryInformationJobObject(IntPtr job,int kind,out Accounting info,uint length,IntPtr returned);
@@ -156,7 +156,7 @@ internal static class OuterJob {
   }
  }
  static int ViolationMask(long job,long external,long available,Accounting a){
-  return (job+external>Ceiling?1:0)|(available<Reserve?2:0)|(a.limitTerminations!=0?4:0)|(a.total>9?8:0);
+  return (job+external>Ceiling?1:0)|(available<Reserve?2:0)|(a.limitTerminations!=0?4:0)|(a.total>9?8:0)|(a.active>8?16:0);
  }
  static long External(ExternalProcess parent,ExternalProcess self){long p=parent.Sample(),s=self.Sample();Need(p<=150000000&&s<=50000000,"EXTERNAL_BUDGET");return checked(p+s);}
  internal static int Run(string[] a){
@@ -175,7 +175,7 @@ internal static class OuterJob {
     stage="PARENT_HANDSHAKE";
     var watch=Stopwatch.StartNew();while(!File.Exists(Path.Combine(dir,"parent.ready"))){Need(watch.ElapsedMilliseconds<5000,"PARENT_READY");External(parent,self);Thread.Sleep(50);}
     Need(File.ReadAllText(Path.Combine(dir,"parent.ready"),Encoding.ASCII)==nonce+" "+me.Id,"PARENT_READY");
-    stage="JOB_SETUP";attribution=new Attribution(dir);externalPeak=External(parent,self);Need(Available()>=Reserve,"RESERVE");job=CreateJobObject(IntPtr.Zero,null);Need(job!=IntPtr.Zero,"JOB_CREATE");Limit(job,AlignedCap(Ceiling-externalPeak));
+    stage="JOB_SETUP";attribution=new Attribution(dir);externalPeak=External(parent,self);Need(Available()>=Reserve,"RESERVE");job=CreateJobObject(IntPtr.Zero,ProcessObserver.JobName(nonce));int jobError=Marshal.GetLastWin32Error();Need(job!=IntPtr.Zero&&jobError!=183,"JOB_CREATE");Limit(job,AlignedCap(Ceiling-externalPeak));
     stage="HOST_CREATE";var si=new Startup();si.size=(uint)Marshal.SizeOf(typeof(Startup));IntPtr env=EnvBlock(dir);
     // CREATE_SUSPENDED | CREATE_UNICODE_ENVIRONMENT | DETACHED_PROCESS; never request job breakaway.
     try{Need(CreateProcessW(node,new StringBuilder("\""+node+"\" \""+entry+"\" "+nonce),IntPtr.Zero,IntPtr.Zero,false,0x0000040c,env,dir,ref si,out child),"HOST_CREATE");}finally{Marshal.FreeHGlobal(env);}
@@ -186,7 +186,7 @@ internal static class OuterJob {
      int violation=ViolationMask(jobPeak,externalPeak,available,count);
      if(violation!=0)attribution.Violation(violation,samples,jobPeak,externalPeak,available,count);
      // Do not delay termination to inspect members on a memory/reserve/limit fault.
-     if(violation==0||violation==8)attribution.Observe(job,samples);
+     if((violation&7)==0)attribution.Observe(job,samples);
      Need(violation==0,"RESOURCE_OR_JOB");
      long nextCap=AlignedCap(Ceiling-externalPeak);if(nextCap<cap){cap=nextCap;Limit(job,cap);}
      uint status=WaitForSingleObject(child.process,0);Need(status==0||status==258,"HOST_WAIT");
