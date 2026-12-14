@@ -294,3 +294,9 @@ ADR-069 disposition: consumed by EV-0455 issued STOP; [EV-0456](evidence/2026-12
 EV-0457 source engineering disposition: bounded fresh heartbeat acquisition and first typed gate rejection; no cached authorization, no relaxed freshness/resource/receipt predicates and no application replay. [Evidence](evidence/2026-12-14-EV-0457-ane-heartbeat-snapshot-correction.md). Prior ADR-069 consumed; no new authority.
 
 EV-0458 source-only disposition: [EV-0458](evidence/2026-12-15-EV-0458-ane-heartbeat-no-build-candidate.md) prepares a fresh no-build candidate with exact heartbeat pins and previous STOP preservation, no authority or acceptance change. ADR-069 remains consumed. Windows-specific behavior and target acceptance remain open.
+
+## ADR-070 | Exact EV-0458 no-build target admission (adopted 2026-12-15)
+
+ADR-070 / EV-0459: one-use exact owner approval for EV-0458 candidate 6a4858a03934b55b2eea9929fbbe5bbf499b41b9, runner 077a5586ac868fbeda35764e0712d154cbbd39b2. PREPARED, not ISSUED. Fresh protected .academiq-local/p4-ane-0458/.academiq-local/p4-ane-0434 only; reconcile both prior STOP pairs and preserve all prior workspaces. Reuse five verified binaries subject to local preflight. No recompilation, historical regression replay, automatic retry, settings changes, dependencies, installation, CI, private transfer, P5, A7 or release. R0. Existing 350000000 aggregate, 500000000 reserve, 150000000 parent, 50000000 helper, 95/115-second deadlines and all full nine-process ordinary-user acceptance predicates unchanged. STOP/UNKNOWN preserve and reconcile; no replay.
+
+[EV-0459](evidence/2026-12-15-EV-0459-ane-heartbeat-target-admitted.md). No new Windows acceptance.
