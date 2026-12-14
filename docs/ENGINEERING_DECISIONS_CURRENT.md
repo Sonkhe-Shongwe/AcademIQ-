@@ -290,3 +290,5 @@ ADR-069 / EV-0455: exact one-use owner authority for corrected candidate a58c96c
 [Exact approval](evidence/2026-12-14-EV-0455-ane-corrected-batch-admitted.md). [Current handoff](implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md).
 
 ADR-069 disposition: consumed by EV-0455 issued STOP; [EV-0456](evidence/2026-12-14-EV-0456-ane-fixture-observer-admission-stop.md) localizes the observer transport rejection to outer admission. All routes parked; no new authority.
+
+EV-0457 source engineering disposition: bounded fresh heartbeat acquisition and first typed gate rejection; no cached authorization, no relaxed freshness/resource/receipt predicates and no application replay. [Evidence](evidence/2026-12-14-EV-0457-ane-heartbeat-snapshot-correction.md). Prior ADR-069 consumed; no new authority.

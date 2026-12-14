@@ -89,6 +89,9 @@ try{
        $out.targetFailure.journeyFailure=[ordered]@{stage=$j.stage;completed=$j.completed}
       }
      }
+     if($null -ne $t.PSObject.Properties['outerFailure'] -and $t.outerFailure -is [string] -and $t.outerFailure -cin @('STOP_REQUEST','STOP_READ','HEARTBEAT_READ','HEARTBEAT_ROTATION','HEARTBEAT_FILE','HEARTBEAT_CHANGED','HEARTBEAT_JSON','HEARTBEAT_CLOCK','HEARTBEAT_IDENTITY','HEARTBEAT_SCHEMA','HEARTBEAT_AGE','HEARTBEAT_RESOURCE','HEARTBEAT_SEQUENCE')){
+      $out.targetFailure.outerFailure=$t.outerFailure
+     }
      if($null -ne $t.PSObject.Properties['channelFault'] -and $null -ne $t.channelFault){
       $f=$t.channelFault
       if($f.role -is [string] -and $f.stage -is [string] -and $f.reason -is [string] -and $f.role -cin @('generic','observer','custody','journal') -and $f.stage -cin @('ADMISSION','SPAWN','CHILD_ADMISSION','START','EXCHANGE','CLOSE') -and $f.reason -cin @('SPAWN','PIPE','STDERR','PID','CHILD_EXIT','UNEXPECTED_REPLY','FRAME_SIZE','FRAME_LENGTH','START_PROTOCOL','REQUEST_PROTOCOL','ABORTED','WORKER_EXCEPTION','FENCED','TIMEOUT','ADMISSION_EXCEPTION','STATE_CHANGED','SPAWN_STATE','ADMISSION_DENIED','START_STATE','CLOSED','REQUEST_INVALID','REPLY_STATE','REPLY_SIZE','REPLY_INVALID','EXIT_UNCLEAN')){
