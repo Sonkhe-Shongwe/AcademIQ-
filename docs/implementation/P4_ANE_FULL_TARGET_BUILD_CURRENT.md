@@ -1,8 +1,8 @@
 # P4 ANE full ordinary-user target | consolidated candidate
 
-EV-0428 corrected source candidate, **ADMITTED under ADR-062 / EV-0429, PREPARED, NOT ISSUED**. ADR-059/060/061 consumed; all old commands retired. EV-0425 initial preflight PASS and EV-0427 build STOP retained. EV-0428 actual empty-job diagnostic establishes page alignment; exact corrected full batch approval recorded.
+EV-0428 corrected source candidate, **ADR-062 CONSUMED at EV-0430 Rust BUILD_RESOURCE STOP; DO NOT REPLAY**. ADR-059/060/061 consumed; all old commands retired. EV-0425 initial preflight PASS and EV-0427 build STOP retained. EV-0428 actual empty-job diagnostic establishes page alignment; former exact corrected full batch approval consumed.
 
-## Single admitted corrected attempt
+## Historical admitted corrected attempt
 
 - Administrator PowerShell x64, existing Python 3.12.3 x64, Node v24.22.0 win32 x64 with EV-0266 SHA-256 ba93f9a70bd86fce3ebbb39ec758501458453467aa92a34a0a3602d1e3fc2b9c; exact prior EV-0395/0398 presenter 24576 bytes SHA-256 9178acd78ee8faff6044975fbcbc5791b07698a8d6a3acb6451321ddcc40b7e8. No installation or runtime acquisition.
 - Stage exact tracked scope at approved candidate in new protected ignored .academiq-local/p4-ane-0428; existing reviewed store lock 697ad05da12c7125a862e3839a858865cff412f520b8071df8e5a7992d154730, review ZIP 34309709eb118c9c9d7720af8cc2b144fd904ef39ba41d75c891642104f0b4d0, retained integrated package feature manifest, exact current reviewed cache/unpacked bytes and selected graph before/after build. Native store tree 1312345b2a767ec4216437e9f2244dd25d6e2e45; existing installed 1.99.1-x86_64-pc-windows-msvc, no lock regeneration or new dependencies. Verify signed inbox C# compiler, existing manifest, preserve originals and prior artifacts.
@@ -12,7 +12,7 @@ EV-0428 corrected source candidate, **ADMITTED under ADR-062 / EV-0429, PREPARED
 
 ## Execution boundary
 
-Current owner-local toolchain, rights/cache and actual Windows implementation have not been verified here. This is an executable source candidate, not an executed build or a guaranteed pass. No manually fabricated prepared.json or separate trial run. No old invocation replay; preserve the failed attempt. Fresh exact approval recorded in EV-0429. Read-only preflight passed (EV-0425); no further preflight-only rerun required. Return sanitized terminal result only; retain private logs locally. STOP/UNKNOWN requires reconciliation before any new attempt. No acquisition/install/settings/CI/production data/P5/A7/release; R0. ANE-09 closure only on qualifying evidence, original FX-14/15 and formal P4 obligations separate.
+Current owner-local toolchain, rights/cache and actual Windows implementation have not been verified here. This is an executable source candidate, not an executed build or a guaranteed pass. No manually fabricated prepared.json or separate trial run. No old invocation replay; preserve the failed attempt. Former exact approval recorded in EV-0429 is consumed. Read-only preflight passed (EV-0425); no further preflight-only rerun required. Return sanitized terminal result only; retain private logs locally. STOP/UNKNOWN requires reconciliation before any new attempt. No acquisition/install/settings/CI/production data/P5/A7/release; R0. ANE-09 closure only on qualifying evidence, original FX-14/15 and formal P4 obligations separate.
 
 
 ## Recovery boundary
@@ -32,21 +32,9 @@ From existing Administrator PowerShell primary clone, fetch origin/main, identif
 
 ## EV-0428 recovery and execution boundary
 
-[EV-0428](../evidence/2026-12-14-EV-0428-ane-job-page-alignment-recovery.md) confirms 4096-byte pages; requested 1000000000 bytes read back 999997440, aligned request exact. Both supervisors floor caps, keep exact readback, flags, process limits, reserve and deadlines. 350000000 aggregate target ceiling unchanged. New ignored .academiq-local/p4-ane-0428, private WSL qa/ane-0428; preserve .academiq-local/p4-ane-0419 unchanged. No additional preflight-only run required; full entrypoint repeats its checks. ADR-062 exact owner approval recorded for candidate `a6f3384bc0fdf83480a4068b3efd3537de94386a`; run pinned corrected full invocation below once. Native compile and corrected target unverified.
+[EV-0428](../evidence/2026-12-14-EV-0428-ane-job-page-alignment-recovery.md) confirms 4096-byte pages; requested 1000000000 bytes read back 999997440, aligned request exact. Both supervisors floor caps, keep exact readback, flags, process limits, reserve and deadlines. 350000000 aggregate target ceiling unchanged. New ignored .academiq-local/p4-ane-0428, private WSL qa/ane-0428; preserve .academiq-local/p4-ane-0419 unchanged. No additional preflight-only run required; full entrypoint repeats its checks. ADR-062 exact approval consumed; do not rerun. Native compile and corrected target unverified.
 
-## Owner command (one corrected full invocation only)
 
-```powershell
-$ErrorActionPreference = 'Stop'
-git -c http.version=HTTP/1.1 fetch origin main
-if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
-$rev = 'a6f3384bc0fdf83480a4068b3efd3537de94386a'
-$ref = "${rev}:research/probes/p4_ane_full_platform/build_and_launch.ps1"
-$pin = git rev-parse $ref
-if ($LASTEXITCODE -ne 0 -or $pin -cne '5043b795a5a2dff371c7c855d689f880101d90bd') { throw 'ENTRYPOINT_PIN' }
-$source = git show $ref
-if ($LASTEXITCODE -ne 0) { throw 'ENTRYPOINT_READ' }
-& ([scriptblock]::Create(($source -join "`n"))) -CandidateRevision $rev
-```
+## EV-0430 recovery
 
-Return sanitized terminal JSON (COMPLETE or STOP) or last stage if output absent. No rerun; preserve local evidence, including prior attempt.
+[EV-0430](../evidence/2026-12-14-EV-0430-ane-regression-pass-rust-resource-stop.md) records 68/68 affected WSL regression checks and successful C# observer compilation stage, then Rust BUILD_RESOURCE STOP. Preserve both Windows attempts and WSL evidence. Retrieve existing Rust log tail, observer receipt, regression receipt hash, prepared/Rust receipt presence and current available RAM, read-only. Exact failure field and complete process settlement unknown. Verify prior receipts and outputs and reuse qualifying stages, rather than repeating full batch. Fresh exact authority for remaining build/target after diagnosis. No resource waiver.

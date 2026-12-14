@@ -61,7 +61,8 @@
         "ADR-061 / EV-0426: Owner explicitly authorises one full EV-0424 offline build and ordinary-user Windows verification batch at exact candidate be59de854a1a77c6a8c163016a66ccf5448a9e29 (tree f13963bda70a0810cda458ced75f7b8738a6b387), following EV-0425 PREFLIGHT_PASS, under unchanged ADR-059 safeguards, resource limits and acceptance requirements. ADR-059/060 consumed by earlier preflight STOPs; no replay. Exact private custody, lock/review/cache/runtime checks, 68 affected WSL assertions, signed inbox C# and locked offline Rust two-worker build, build-only 1000000000-byte job cap, 500000000 reserve, 900-second Rust limit, all other stage limits retained. One ordinary-user synthetic Explorer target only after genuine PREPARED receipt, 350000000 combined cap, 500000000 reserve, 95/115-second bounds, two popups/four owned callbacks, consent/mutation/restart, exact process settlement and paired receipts. No acquisition/install/settings/global changes/CI/production/P5/A7/release, R0. PREPARED not ISSUED; STOP/UNKNOWN reconcile, no retry. Original FX-14/15 and formal obligations retained.",
         "ADR-061 consumed by owner-returned STOP at BUILD/runtime_and_presenter/BUILD_JOB_READBACK; targetBoundaryReached=false, noReplay=true. Source staging reached and build attempt now exists; preserve all ignored local files. Pinned build_job.py checks exact flags 0x2208, active limit 16 and cap 1000000000 before creating any owned subprocess. Exact mismatch unknown; no regression/compiler/target credit. Diagnose with ephemeral empty jobs at original and page-aligned-down cap, no process assignment, no persistent settings or attempt writes. No replay; any corrected build requires fresh exact approval.",
         "EV-0428: actual owner-returned empty-job diagnostic establishes page size 4096, successful Set and Query, flags 0x2208 and active cap 16 retained, requested 1000000000 rounded down to 999997440; aligned request 999997440 exact, both zero active processes. Python build and C# outer target floor requested job limits to system page size before exact readback; never round up. Build cap remains 1000000000 upper bound and target total remains 350000000. New attempt custody p4-ane-0428 and WSL qa/ane-0428, previous p4-ane-0419 preserved. ADR-061 consumed. Fresh exact approval for one corrected batch required.",
-        "ADR-062 / EV-0429: Owner explicitly authorises one corrected EV-0428 offline build and ordinary-user Windows verification batch at exact candidate a6f3384bc0fdf83480a4068b3efd3537de94386a (tree 4595cecef211d4c465b89905228ba4ce563414e5) under unchanged ADR-059 safeguards and acceptance requirements, including conservative page-aligned resource ceilings. ADR-059/060/061 consumed; preserve prior p4-ane-0419 attempt. New protected .academiq-local/p4-ane-0428 and private WSL qa/ane-0428. Exact source, custody, lock/review/cache/runtime checks, 68 affected WSL assertions, signed inbox C# and locked offline Rust two-worker build. Build-only job upper bound 1000000000 bytes, floor to system page (999997440 on observed 4096-byte pages), exact readback, active limit 16, reserve >=500000000, Rust <=900 seconds; remaining stage bounds retained. One ordinary-user synthetic Explorer target only after genuine PREPARED receipt, unchanged 350000000 combined upper bound, page-floor residual job cap, reserve >=500000000, 95/115-second bounds, two popups/four callbacks, consent/mutation/restart, exact process settlement and paired receipts. No acquisition/install/settings/global changes/CI/production/P5/A7/release, R0. PREPARED not ISSUED; STOP/UNKNOWN reconcile, no retry. Original FX-14/15 and formal obligations retained."
+        "ADR-062 / EV-0429: Owner explicitly authorises one corrected EV-0428 offline build and ordinary-user Windows verification batch at exact candidate a6f3384bc0fdf83480a4068b3efd3537de94386a (tree 4595cecef211d4c465b89905228ba4ce563414e5) under unchanged ADR-059 safeguards and acceptance requirements, including conservative page-aligned resource ceilings. ADR-059/060/061 consumed; preserve prior p4-ane-0419 attempt. New protected .academiq-local/p4-ane-0428 and private WSL qa/ane-0428. Exact source, custody, lock/review/cache/runtime checks, 68 affected WSL assertions, signed inbox C# and locked offline Rust two-worker build. Build-only job upper bound 1000000000 bytes, floor to system page (999997440 on observed 4096-byte pages), exact readback, active limit 16, reserve >=500000000, Rust <=900 seconds; remaining stage bounds retained. One ordinary-user synthetic Explorer target only after genuine PREPARED receipt, unchanged 350000000 combined upper bound, page-floor residual job cap, reserve >=500000000, 95/115-second bounds, two popups/four callbacks, consent/mutation/restart, exact process settlement and paired receipts. No acquisition/install/settings/global changes/CI/production/P5/A7/release, R0. PREPARED not ISSUED; STOP/UNKNOWN reconcile, no retry. Original FX-14/15 and formal obligations retained.",
+        "EV-0430: ADR-062 consumed by owner-returned STOP at compile_workers / BUILD_RESOURCE after staging, pinned Windows runtime and presenter, cache review, 68/68 affected WSL checks and successful C# observer build stage. Target boundary false. Rust failure predicate covers reserve, peak or reported termination count; exact values at failure not captured. Preserve .academiq-local/p4-ane-0428 and WSL qa/ane-0428, as well as prior p4-ane-0419. No replay, no resource waiver. Recover existing Rust log tail, observer receipt, regression receipt digest and terminal/claim state; current available RAM is not historical failure evidence. Failure cleanup attempted by source but actual complete process settlement not independently established. Reconcile and reuse verified evidence/output where admissible; fresh exact authority for remaining build/target effects."
       ],
       "authorizationRequired": false
     },
@@ -1161,7 +1162,7 @@
     },
     {
       "path": "docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md",
-      "purpose": "ADR-062 / EV-0429 exact corrected EV-0428 candidate admitted, one pinned full invocation, preserve old attempt.",
+      "purpose": "EV-0430 consumed batch, preserve completed checks and observer output, Rust resource diagnosis pending.",
       "status": "implemented"
     },
     {
@@ -1191,7 +1192,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0429 ADR-062 exact corrected batch admission, ten source pins matched. EV-0428 actual owner-returned empty-job alignment readback and 13 isolated arithmetic checks retained. No new execution, compilation or acceptance credit. ANE 8/9.",
+    "evidenceSummary": "EV-0430 owner-returned actual Windows runtime PASS (Node v24.22.0 x64, SQLite 3.53.4; aligned job cap 999997440, peak 20606976, min reserve 609587200, zero active, exit 0); cache review and 68/68 affected WSL checks completed, C# observer stage advanced to Rust. Rust BUILD_RESOURCE STOP; exact failed field, raw receipt hashes and cleanup settlement pending. Target not reached. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1330,7 +1331,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "ADR-062 fresh exact EV-0428 approval recorded after actual empty-job alignment diagnostic. Cleared only for one corrected batch. Current native corrected execution, dependency/cache, affected tests, compile and ordinary-user target pending. No replay.",
+      "summary": "ADR-062 consumed at compile_workers BUILD_RESOURCE after 68/68 affected checks and C# build stage. Exact failing resource field and cleanup settlement unknown. Recover prior receipts and logs, avoid replay of completed stages; fresh exact authority required for remaining native work.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1357,7 +1358,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "a6f3384bc0fdf83480a4068b3efd3537de94386a",
+      "remoteHeadSha": "a9a87a450c8bfb778df9182178ea293a3fd7d016",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1366,7 +1367,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "ADR-062 / EV-0429 admits exact EV-0428 candidate a6f3384bc0fdf83480a4068b3efd3537de94386a for one corrected full bounded owner invocation with conservative page-aligned job ceilings and unchanged ADR-059 safeguards. PREPARED not ISSUED. Run pinned Administrator PowerShell handoff in docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md once from existing primary clone. New attempt p4-ane-0428, preserve p4-ane-0419; no replay. Return sanitized terminal receipt; STOP/UNKNOWN preserve and reconcile. On qualifying COMPLETE reconcile actual build and ordinary-user custody/resources/paired receipts before ANE-09 credit. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11. Original FX-14/15 open; no acquisition/settings/CI/production/P5/A7/release; R0.",
+  "nextAuthorizedAction": "EV-0430 reconcile ADR-062 consumed STOP during Rust compilation, preserve .academiq-local/p4-ane-0428, WSL qa/ane-0428 and p4-ane-0419. Retrieve existing rust-build.log tail, observer-build.receipt.json, regression receipt digest, prepared/Rust receipt presence and current RAM without rerun. Determine which resource constraint failed if evidence permits; no inference from current RAM alone. Confirm process settlement, validate completed 68/68 and C# output receipts against exact candidate/source before reuse, then design earliest necessary remaining Rust-only recovery and target with fresh exact authority. No automatic replay or resource relaxation; no acquisition/install/settings/CI/production/P5/A7/release; R0. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1731,6 +1732,10 @@
     {
       "path": "docs/evidence/2026-12-14-EV-0429-ane-aligned-batch-admitted.md",
       "role": "ADR-062 exact renewed owner approval for EV-0428 page-aligned build and target, PREPARED not ISSUED."
+    },
+    {
+      "path": "docs/evidence/2026-12-14-EV-0430-ane-regression-pass-rust-resource-stop.md",
+      "role": "EV-0430 actual owner-returned 68/68 affected regression, native observer build stage completed, Rust resource STOP; preserve verified work and reconcile remaining stages."
     }
   ],
   "existingGovernance": {
@@ -1763,6 +1768,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "d33fa50c972f8e7bcdcf149210f2f683ec080be1ec29ae542c3a9f334924b706"
+    "canonicalSha256": "1a51972554187776a33017bbee77bb837d56412790977dd40cf127000b6d1f9a"
   }
 }
