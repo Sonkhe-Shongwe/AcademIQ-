@@ -1,18 +1,18 @@
 # P4 ANE full ordinary-user target | consolidated candidate
 
-EV-0428 corrected source candidate, **NOT ADMITTED, NOT ISSUED**. ADR-059/060/061 consumed; all old commands retired. EV-0425 initial preflight PASS and EV-0427 build STOP retained. EV-0428 actual empty-job diagnostic establishes page alignment; new exact full batch approval required.
+EV-0428 corrected source candidate, **ADMITTED under ADR-062 / EV-0429, PREPARED, NOT ISSUED**. ADR-059/060/061 consumed; all old commands retired. EV-0425 initial preflight PASS and EV-0427 build STOP retained. EV-0428 actual empty-job diagnostic establishes page alignment; exact corrected full batch approval recorded.
 
-## Single proposed corrected attempt
+## Single admitted corrected attempt
 
 - Administrator PowerShell x64, existing Python 3.12.3 x64, Node v24.22.0 win32 x64 with EV-0266 SHA-256 ba93f9a70bd86fce3ebbb39ec758501458453467aa92a34a0a3602d1e3fc2b9c; exact prior EV-0395/0398 presenter 24576 bytes SHA-256 9178acd78ee8faff6044975fbcbc5791b07698a8d6a3acb6451321ddcc40b7e8. No installation or runtime acquisition.
 - Stage exact tracked scope at approved candidate in new protected ignored .academiq-local/p4-ane-0428; existing reviewed store lock 697ad05da12c7125a862e3839a858865cff412f520b8071df8e5a7992d154730, review ZIP 34309709eb118c9c9d7720af8cc2b144fd904ef39ba41d75c891642104f0b4d0, retained integrated package feature manifest, exact current reviewed cache/unpacked bytes and selected graph before/after build. Native store tree 1312345b2a767ec4216437e9f2244dd25d6e2e45; existing installed 1.99.1-x86_64-pc-windows-msvc, no lock regeneration or new dependencies. Verify signed inbox C# compiler, existing manifest, preserve originals and prior artifacts.
 - One private existing Ubuntu-24.04 WSL no-effect regression batch, 68 expected assertions in ten affected suites, per-suite 45-second limit and separate Windows handoff cap 520 seconds. Retain exact suite and archive hashes, no broad replay. WSL verification is separate from Windows ordinary-user product runtime.
-- Build only two Rust binaries (ane_journal_worker, v16_custody_worker) with locked offline Cargo one job, plus C# observer/outer job with signed inbox compiler. Proposed build-only owned Windows Job Object committed-memory limit 1000000000 bytes, active process limit 16, reserve at least 500000000, Rust 900 seconds maximum, C# 60 seconds; runtime and graph query limits 15/20/60 seconds. Assignment before resume, zero active descendants at successful settlement, no limit termination. ADR-061 adopts unchanged ADR-059 build-only envelope, not a relaxation of the target ceiling. Compiler/runtime feasibility and native implementation are unverified. Preserve logs and exact evidence; any failure stops.
+- Build only two Rust binaries (ane_journal_worker, v16_custody_worker) with locked offline Cargo one job, plus C# observer/outer job with signed inbox compiler. Proposed build-only owned Windows Job Object committed-memory limit 1000000000 bytes, active process limit 16, reserve at least 500000000, Rust 900 seconds maximum, C# 60 seconds; runtime and graph query limits 15/20/60 seconds. Assignment before resume, zero active descendants at successful settlement, no limit termination. ADR-062 adopts unchanged ADR-059 build-only envelope with downward page alignment, not a relaxation of the target ceiling. Compiler/runtime feasibility and native implementation are unverified. Preserve logs and exact evidence; any failure stops.
 - After genuine PREPARED receipt and source/binary/receipt pin revalidation, exactly one ordinary-user launch through existing Explorer, no token changes. Existing target 350000000 total ceiling with 150000000 shell/50000000 helper sampled envelopes, 500000000 reserve, 95-second shared journey, 115-second outer supervision and bounded parent observer. Two synthetic popups, four owned callbacks, consent/mutation fence, native ACL/custody/journal and durable restart without replay. Nine total job process instances; zero active, no limit terminations, independent clean exit receipts. No human visibility inference or production claim. Outer build/target receipts must reconcile.
 
 ## Execution boundary
 
-Current owner-local toolchain, rights/cache and actual Windows implementation have not been verified here. This is an executable source candidate, not an executed build or a guaranteed pass. No manually fabricated prepared.json or separate trial run. No old invocation replay; preserve the failed attempt. Fresh exact approval required. Read-only preflight passed (EV-0425); no further preflight-only rerun required. Return sanitized terminal result only; retain private logs locally. STOP/UNKNOWN requires reconciliation before any new attempt. No acquisition/install/settings/CI/production data/P5/A7/release; R0. ANE-09 closure only on qualifying evidence, original FX-14/15 and formal P4 obligations separate.
+Current owner-local toolchain, rights/cache and actual Windows implementation have not been verified here. This is an executable source candidate, not an executed build or a guaranteed pass. No manually fabricated prepared.json or separate trial run. No old invocation replay; preserve the failed attempt. Fresh exact approval recorded in EV-0429. Read-only preflight passed (EV-0425); no further preflight-only rerun required. Return sanitized terminal result only; retain private logs locally. STOP/UNKNOWN requires reconciliation before any new attempt. No acquisition/install/settings/CI/production data/P5/A7/release; R0. ANE-09 closure only on qualifying evidence, original FX-14/15 and formal P4 obligations separate.
 
 
 ## Recovery boundary
@@ -32,4 +32,21 @@ From existing Administrator PowerShell primary clone, fetch origin/main, identif
 
 ## EV-0428 recovery and execution boundary
 
-[EV-0428](../evidence/2026-12-14-EV-0428-ane-job-page-alignment-recovery.md) confirms 4096-byte pages; requested 1000000000 bytes read back 999997440, aligned request exact. Both supervisors floor caps, keep exact readback, flags, process limits, reserve and deadlines. 350000000 aggregate target ceiling unchanged. New ignored .academiq-local/p4-ane-0428, private WSL qa/ane-0428; preserve .academiq-local/p4-ane-0419 unchanged. No additional preflight-only run required; full entrypoint repeats its checks. Fresh exact owner approval before pinned corrected full invocation. Native compile and corrected target unverified.
+[EV-0428](../evidence/2026-12-14-EV-0428-ane-job-page-alignment-recovery.md) confirms 4096-byte pages; requested 1000000000 bytes read back 999997440, aligned request exact. Both supervisors floor caps, keep exact readback, flags, process limits, reserve and deadlines. 350000000 aggregate target ceiling unchanged. New ignored .academiq-local/p4-ane-0428, private WSL qa/ane-0428; preserve .academiq-local/p4-ane-0419 unchanged. No additional preflight-only run required; full entrypoint repeats its checks. ADR-062 exact owner approval recorded for candidate `a6f3384bc0fdf83480a4068b3efd3537de94386a`; run pinned corrected full invocation below once. Native compile and corrected target unverified.
+
+## Owner command (one corrected full invocation only)
+
+```powershell
+$ErrorActionPreference = 'Stop'
+git -c http.version=HTTP/1.1 fetch origin main
+if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
+$rev = 'a6f3384bc0fdf83480a4068b3efd3537de94386a'
+$ref = "${rev}:research/probes/p4_ane_full_platform/build_and_launch.ps1"
+$pin = git rev-parse $ref
+if ($LASTEXITCODE -ne 0 -or $pin -cne '5043b795a5a2dff371c7c855d689f880101d90bd') { throw 'ENTRYPOINT_PIN' }
+$source = git show $ref
+if ($LASTEXITCODE -ne 0) { throw 'ENTRYPOINT_READ' }
+& ([scriptblock]::Create(($source -join "`n"))) -CandidateRevision $rev
+```
+
+Return sanitized terminal JSON (COMPLETE or STOP) or last stage if output absent. No rerun; preserve local evidence, including prior attempt.

@@ -60,7 +60,8 @@
         "EV-0424: ADR-060 consumed by owner-returned STOP/PREFLIGHT/PYTHON/PYTHON_IDENTITY, targetBoundaryReached=false, noReplay=true. Read-only owner diagnostic reports genuine per-user Python 3.12.3 plus WindowsApps application alias, attempt directory absent. Previous scalar path check passed to Python substep; build and target not reached. No replay or machine modifications. Corrected source uses profile-relative explicit Python installation, retained scalar and runtime checks and read-only preflight mode. Fresh exact approval required for any build/target invocation.",
         "ADR-061 / EV-0426: Owner explicitly authorises one full EV-0424 offline build and ordinary-user Windows verification batch at exact candidate be59de854a1a77c6a8c163016a66ccf5448a9e29 (tree f13963bda70a0810cda458ced75f7b8738a6b387), following EV-0425 PREFLIGHT_PASS, under unchanged ADR-059 safeguards, resource limits and acceptance requirements. ADR-059/060 consumed by earlier preflight STOPs; no replay. Exact private custody, lock/review/cache/runtime checks, 68 affected WSL assertions, signed inbox C# and locked offline Rust two-worker build, build-only 1000000000-byte job cap, 500000000 reserve, 900-second Rust limit, all other stage limits retained. One ordinary-user synthetic Explorer target only after genuine PREPARED receipt, 350000000 combined cap, 500000000 reserve, 95/115-second bounds, two popups/four owned callbacks, consent/mutation/restart, exact process settlement and paired receipts. No acquisition/install/settings/global changes/CI/production/P5/A7/release, R0. PREPARED not ISSUED; STOP/UNKNOWN reconcile, no retry. Original FX-14/15 and formal obligations retained.",
         "ADR-061 consumed by owner-returned STOP at BUILD/runtime_and_presenter/BUILD_JOB_READBACK; targetBoundaryReached=false, noReplay=true. Source staging reached and build attempt now exists; preserve all ignored local files. Pinned build_job.py checks exact flags 0x2208, active limit 16 and cap 1000000000 before creating any owned subprocess. Exact mismatch unknown; no regression/compiler/target credit. Diagnose with ephemeral empty jobs at original and page-aligned-down cap, no process assignment, no persistent settings or attempt writes. No replay; any corrected build requires fresh exact approval.",
-        "EV-0428: actual owner-returned empty-job diagnostic establishes page size 4096, successful Set and Query, flags 0x2208 and active cap 16 retained, requested 1000000000 rounded down to 999997440; aligned request 999997440 exact, both zero active processes. Python build and C# outer target floor requested job limits to system page size before exact readback; never round up. Build cap remains 1000000000 upper bound and target total remains 350000000. New attempt custody p4-ane-0428 and WSL qa/ane-0428, previous p4-ane-0419 preserved. ADR-061 consumed. Fresh exact approval for one corrected batch required."
+        "EV-0428: actual owner-returned empty-job diagnostic establishes page size 4096, successful Set and Query, flags 0x2208 and active cap 16 retained, requested 1000000000 rounded down to 999997440; aligned request 999997440 exact, both zero active processes. Python build and C# outer target floor requested job limits to system page size before exact readback; never round up. Build cap remains 1000000000 upper bound and target total remains 350000000. New attempt custody p4-ane-0428 and WSL qa/ane-0428, previous p4-ane-0419 preserved. ADR-061 consumed. Fresh exact approval for one corrected batch required.",
+        "ADR-062 / EV-0429: Owner explicitly authorises one corrected EV-0428 offline build and ordinary-user Windows verification batch at exact candidate a6f3384bc0fdf83480a4068b3efd3537de94386a (tree 4595cecef211d4c465b89905228ba4ce563414e5) under unchanged ADR-059 safeguards and acceptance requirements, including conservative page-aligned resource ceilings. ADR-059/060/061 consumed; preserve prior p4-ane-0419 attempt. New protected .academiq-local/p4-ane-0428 and private WSL qa/ane-0428. Exact source, custody, lock/review/cache/runtime checks, 68 affected WSL assertions, signed inbox C# and locked offline Rust two-worker build. Build-only job upper bound 1000000000 bytes, floor to system page (999997440 on observed 4096-byte pages), exact readback, active limit 16, reserve >=500000000, Rust <=900 seconds; remaining stage bounds retained. One ordinary-user synthetic Explorer target only after genuine PREPARED receipt, unchanged 350000000 combined upper bound, page-floor residual job cap, reserve >=500000000, 95/115-second bounds, two popups/four callbacks, consent/mutation/restart, exact process settlement and paired receipts. No acquisition/install/settings/global changes/CI/production/P5/A7/release, R0. PREPARED not ISSUED; STOP/UNKNOWN reconcile, no retry. Original FX-14/15 and formal obligations retained."
       ],
       "authorizationRequired": false
     },
@@ -1160,7 +1161,7 @@
     },
     {
       "path": "docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md",
-      "purpose": "EV-0428 actual root cause verified, corrected source candidate and new private attempt scope; full batch fresh exact approval pending.",
+      "purpose": "ADR-062 / EV-0429 exact corrected EV-0428 candidate admitted, one pinned full invocation, preserve old attempt.",
       "status": "implemented"
     },
     {
@@ -1190,7 +1191,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0428 owner-returned actual Windows empty-job Set/Query: page 4096, 1000000000 rounds to 999997440, aligned request matches, flags 0x2208, active limit 16, zero active both. 13/13 isolated Python arithmetic checks on copied exact helper body, not full source/runtime. Both supervisors corrected; native build/target pending. Prior EV-0427 STOP and EV-0425 preflight PASS retained. ANE 8/9.",
+    "evidenceSummary": "EV-0429 ADR-062 exact corrected batch admission, ten source pins matched. EV-0428 actual owner-returned empty-job alignment readback and 13 isolated arithmetic checks retained. No new execution, compilation or acceptance credit. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1329,7 +1330,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "ADR-061 consumed at BUILD_JOB_READBACK; EV-0428 actual empty-job diagnostic confirms Windows page flooring and all flags/active count. Corrected both supervisors, distinct attempt path; fresh exact full batch approval required. Native corrected run pending.",
+      "summary": "ADR-062 fresh exact EV-0428 approval recorded after actual empty-job alignment diagnostic. Cleared only for one corrected batch. Current native corrected execution, dependency/cache, affected tests, compile and ordinary-user target pending. No replay.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1356,7 +1357,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "a91c4cd93e9cb3c77b4299fd8611a6736b184162",
+      "remoteHeadSha": "a6f3384bc0fdf83480a4068b3efd3537de94386a",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1365,7 +1366,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0428 confirmed Windows job page rounding, corrected Python build and C# outer target to floor caps and preserve exact readback. Fresh exact owner approval for one full corrected EV-0428 candidate under unchanged ADR-059 safeguards (1 GB build upper bound, 500 MB reserve, 900-second Rust, 68 affected checks, 350 MB total target). New ignored .academiq-local/p4-ane-0428, WSL qa/ane-0428; preserve p4-ane-0419 and prior evidence. After approval provide exact pinned command; no separate repeated preflight, no replay. Corrected native execution unverified; STOP/UNKNOWN reconcile. No acquisition/install/settings/CI/production/P5/A7/release; R0. ANE 8/9, P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
+  "nextAuthorizedAction": "ADR-062 / EV-0429 admits exact EV-0428 candidate a6f3384bc0fdf83480a4068b3efd3537de94386a for one corrected full bounded owner invocation with conservative page-aligned job ceilings and unchanged ADR-059 safeguards. PREPARED not ISSUED. Run pinned Administrator PowerShell handoff in docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md once from existing primary clone. New attempt p4-ane-0428, preserve p4-ane-0419; no replay. Return sanitized terminal receipt; STOP/UNKNOWN preserve and reconcile. On qualifying COMPLETE reconcile actual build and ordinary-user custody/resources/paired receipts before ANE-09 credit. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11. Original FX-14/15 open; no acquisition/settings/CI/production/P5/A7/release; R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1726,6 +1727,10 @@
     {
       "path": "docs/evidence/2026-12-14-EV-0428-ane-job-page-alignment-recovery.md",
       "role": "EV-0428 actual empty-job readback, page alignment root cause, conservative build/target correction and distinct attempt custody; fresh approval pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-14-EV-0429-ane-aligned-batch-admitted.md",
+      "role": "ADR-062 exact renewed owner approval for EV-0428 page-aligned build and target, PREPARED not ISSUED."
     }
   ],
   "existingGovernance": {
@@ -1758,6 +1763,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "daac4acaed689dc0b1f560b4a2c0678537b94e164d6b11e4efce60c912203bce"
+    "canonicalSha256": "d33fa50c972f8e7bcdcf149210f2f683ec080be1ec29ae542c3a9f334924b706"
   }
 }
