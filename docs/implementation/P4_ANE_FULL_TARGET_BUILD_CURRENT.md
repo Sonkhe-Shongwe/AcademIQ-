@@ -1,6 +1,6 @@
 # P4 ANE full ordinary-user target | consolidated candidate
 
-EV-0434 corrected supervisor and target-only recovery, **EV-0440 NO-BUILD CONSOLIDATED CANDIDATE; FRESH APPROVAL REQUIRED**. ADR-064 consumed at EV-0436. ADR-063 consumed; EV-0433 prepared and target STOP, EV-0434 no host creation reported and current scoped census zero. Historical helper exit code unobserved. No old command replay.
+EV-0434 corrected supervisor and target-only recovery, **EV-0441 ADR-066 NO-BUILD CONSOLIDATED TARGET ADMITTED; PREPARED NOT ISSUED**. ADR-064 consumed at EV-0436. ADR-063 consumed; EV-0433 prepared and target STOP, EV-0434 no host creation reported and current scoped census zero. Historical helper exit code unobserved. No old command replay.
 
 ## Historical admitted corrected attempt
 
@@ -88,3 +88,22 @@ No executable handoff currently admitted. [Evidence](../evidence/2026-12-14-EV-0
 EV-0440: no-build consolidated ordinary-user candidate source implemented. Deterministic protected namespace .academiq-local/p4-ane-final/.academiq-local/p4-ane-0434 retains exact existing compiled supervisor/target entry name guards, without moving/deleting/rewriting old attempt or changing their checks. Launcher path only changed; all five binaries and six prior receipt pins verified before reuse; old resource STOP and nonce bound, original source inventory read-only verified, 110 original -> 112 candidate target source blobs (only launcher, target_entry changed; two bounded digest files added). One scoped staging transaction then original full target once, no compiler/Cargo/WSL regression replay, no new dependencies/settings or resource waiver. Original paired receipts, token, 350 MB aggregate/500 MB reserve/95/115-second bounds and all other safeguards unchanged. Local actual Node 22.16.0 exact digest helper/test 5/5, Python four isolated custody tests 4/4, source delta verified; PowerShell/Windows staging and target unexecuted, actual resource reduction not established. ADR-065 consumed; fresh exact owner admission required. If STOP/UNKNOWN, preserve and reconcile, park this route rather than authorize an automatic cycle; no replay. FX-14/15 and other original requirements remain. R0.
 
 Entrypoint `research/probes/p4_ane_final/run.ps1`, blob `6b3001c00b35be056880367c8c341d9a8f98edd2`, exact EV-0440 containing commit. After fresh approval only, use fresh Administrator Windows PowerShell at primary clone; fetch origin/main, pin entrypoint and invoke with CandidateRevision set to exact candidate. No old commands. Existing namespace must be absent, fresh ACLs, original attempt untouched, staged source and five binary pins checked, then existing launcher. Return sanitized terminal result only. No additional standalone diagnostic or separate build stage. [Evidence](../evidence/2026-12-14-EV-0440-ane-no-build-final-candidate.md).
+
+## EV-0441 admitted execution (one use only)
+
+ADR-066 / EV-0441: owner expressly authorises one EV-0440 consolidated ordinary-user Windows target verification at exact commit 0610619809a3ee02420e9d1d423bf2706789c8d2, tree 105f0a75b8518d38c139496fa2069f37bf2529e9, entry research/probes/p4_ane_final/run.ps1 blob 6b3001c00b35be056880367c8c341d9a8f98edd2. Reuse five verified binaries and 68 prior regression results after exact retained prepared, receipt, source and binary pin checks. Verify old resource STOP and scoped process absence, preserve original attempts, use only the new deterministic protected namespace .academiq-local/p4-ane-final/.academiq-local/p4-ane-0434. One staging transaction and one ordinary-user target; no recompilation, Cargo, WSL regression replay, acquisition, settings, installation, CI or other effects. Existing 350000000 aggregate ceiling, 500000000 reserve, 150000000 parent cap, 95/115-second target bounds and all token, delivery, consent, mutation, custody, restart and settlement requirements unchanged. R0; no P5/A7/release. PREPARED not ISSUED. STOP/UNKNOWN preserve and reconcile, park this route for architectural reassessment, no automatic retry. ADR-065 remains consumed. ANE-09 and original FX-14/15 remain unearned.
+
+In a fresh Administrator Windows PowerShell, at the existing primary clone, run once. If already invoked or uncertain, do not run again. Return only sanitized terminal result.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+git -c http.version=HTTP/1.1 fetch origin main
+if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
+$rev = '0610619809a3ee02420e9d1d423bf2706789c8d2'
+$ref = "${rev}:research/probes/p4_ane_final/run.ps1"
+$pin = git rev-parse $ref
+if ($LASTEXITCODE -ne 0 -or $pin -cne '6b3001c00b35be056880367c8c341d9a8f98edd2') { throw 'ENTRY_PIN' }
+$source = git show $ref
+if ($LASTEXITCODE -ne 0) { throw 'ENTRY_READ' }
+& ([scriptblock]::Create(($source -join "`n"))) -CandidateRevision $rev
+```
