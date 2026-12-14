@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-14: EV-0430 owner-returned 68/68 affected WSL checks and C# observer build stage complete; Rust BUILD_RESOURCE STOP, target not reached. ADR-062 consumed, exact resource failure and settlement pending. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
+Updated 2026-12-14: EV-0431 owner diagnostic Cargo finished marker, C# and regression receipt pins; old Rust resource/settlement UNKNOWN, prepared absent. Narrow cached recovery source prepared; fresh exact approval pending. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
 
 ## Product development dashboard (primary)
 
@@ -106,7 +106,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [EV-0430 Rust resource STOP](evidence/2026-12-14-EV-0430-ane-regression-pass-rust-resource-stop.md), recover existing receipts, diagnose remaining build and avoid repeating verified stages. Original FX-14/15 and M03-M05 remain open.
+Next: [EV-0431 narrow recovery](evidence/2026-12-14-EV-0431-ane-cargo-completion-recovery.md), fresh exact approval for cached Rust revalidation and original target; reuse verified checks, no full replay. Original FX-14/15 and M03-M05 remain open.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

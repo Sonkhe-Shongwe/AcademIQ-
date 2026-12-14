@@ -1,6 +1,6 @@
 # P4 ANE full ordinary-user target | consolidated candidate
 
-EV-0428 corrected source candidate, **ADR-062 CONSUMED at EV-0430 Rust BUILD_RESOURCE STOP; DO NOT REPLAY**. ADR-059/060/061 consumed; all old commands retired. EV-0425 initial preflight PASS and EV-0427 build STOP retained. EV-0428 actual empty-job diagnostic establishes page alignment; former exact corrected full batch approval consumed.
+EV-0431 narrow recovery candidate, **NOT ADMITTED, NOT ISSUED**. ADR-062 consumed by EV-0430; no old command replay. Original EV-0428 application snapshot remains unchanged. Cargo completion marker recovered; historical resource/settlement UNKNOWN.
 
 ## Historical admitted corrected attempt
 
@@ -35,6 +35,7 @@ From existing Administrator PowerShell primary clone, fetch origin/main, identif
 [EV-0428](../evidence/2026-12-14-EV-0428-ane-job-page-alignment-recovery.md) confirms 4096-byte pages; requested 1000000000 bytes read back 999997440, aligned request exact. Both supervisors floor caps, keep exact readback, flags, process limits, reserve and deadlines. 350000000 aggregate target ceiling unchanged. New ignored .academiq-local/p4-ane-0428, private WSL qa/ane-0428; preserve .academiq-local/p4-ane-0419 unchanged. No additional preflight-only run required; full entrypoint repeats its checks. ADR-062 exact approval consumed; do not rerun. Native compile and corrected target unverified.
 
 
-## EV-0430 recovery
 
-[EV-0430](../evidence/2026-12-14-EV-0430-ane-regression-pass-rust-resource-stop.md) records 68/68 affected WSL regression checks and successful C# observer compilation stage, then Rust BUILD_RESOURCE STOP. Preserve both Windows attempts and WSL evidence. Retrieve existing Rust log tail, observer receipt, regression receipt hash, prepared/Rust receipt presence and current available RAM, read-only. Exact failure field and complete process settlement unknown. Verify prior receipts and outputs and reuse qualifying stages, rather than repeating full batch. Fresh exact authority for remaining build/target after diagnosis. No resource waiver.
+## EV-0431 narrow recovery scope
+
+[Evidence](../evidence/2026-12-14-EV-0431-ane-cargo-completion-recovery.md) records owner diagnostic, exact regression and C# binary pins, Cargo finished marker and absent final receipts. Proposed one-time entrypoint `research/probes/p4_ane_recovery_0431/run.ps1` at exact containing recovery commit, with `-CandidateRevision` set to recovery revision. It will verify existing project-local attempt and no current relevant compiler/scoped process, preserve prior logs and copies of both existing Rust binaries, validate original source/receipt/archive/runtime/graph evidence, revalidate only the two Rust workers with the same locked offline Cargo cache (may rebuild if necessary) under unchanged limits and new resource/cleanup receipt, then recheck graph/source and write only previously absent prepared/build/target receipts. Original `a6f3384bc0fdf83480a4068b3efd3537de94386a` remains product revision; recovery revision binds the new handoff. No 68-test or C# replay; no historical settlement pass; no resource waiver. New recovery subdirectory under p4-ane-0428, existing compiler cache permitted to change only during new bounded Rust invocation. Prior p4-ane-0419 and WSL artifacts retained. Fresh explicit exact owner approval required for the historical UNKNOWN disposition, scoped cache writes and one remaining build/target invocation. No command issued yet.
