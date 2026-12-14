@@ -1,0 +1,50 @@
+# Source-only proposed handoff. Run only after fresh explicit target admission.
+param([Parameter(Mandatory=$true)][string]$CandidateRevision)
+$ErrorActionPreference='Stop'
+Set-StrictMode -Version Latest
+function Need($ok,[string]$code){if(-not $ok){throw $code}}
+function Hash($p){(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant()}
+function Plain($p){$i=Get-Item -LiteralPath $p -Force;while($null -ne $i){Need (-not ($i.Attributes -band [IO.FileAttributes]::ReparsePoint)) 'REPARSE_PATH';$i=if($i -is [IO.FileInfo]){$i.Directory}else{$i.Parent}}}
+function Save($p,[string]$v){$f=[IO.File]::Open($p,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None);try{$b=[Text.Encoding]::UTF8.GetBytes($v);$f.Write($b,0,$b.Length);$f.Flush($true)}finally{$f.Dispose()}}
+function Blob($p){$b=[IO.File]::ReadAllBytes($p);$prefix=[Text.Encoding]::ASCII.GetBytes("blob $($b.Length)"+[char]0);$sha=[Security.Cryptography.SHA1]::Create();try{[BitConverter]::ToString($sha.ComputeHash([byte[]]($prefix+$b))).Replace('-','').ToLowerInvariant()}finally{$sha.Dispose()}}
+function Reserve(){[long](Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory*1024}
+$stage='PREFLIGHT';$issued=$false;$helper=$null;$owned=$false;$dir=$null
+try{
+ $id=[Security.Principal.WindowsIdentity]::GetCurrent();Need ($PSVersionTable.PSEdition -eq 'Desktop' -and [Environment]::Is64BitProcess -and [Environment]::UserInteractive -and ([Security.Principal.WindowsPrincipal]::new($id)).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) 'ADMIN_REQUIRED'
+ Need ($CandidateRevision -cmatch '^[a-f0-9]{40}$') 'REVISION'
+ $root=git rev-parse --show-toplevel;Need ($LASTEXITCODE -eq 0 -and $root) 'PRIMARY_CLONE'
+ $origin=git -C $root remote get-url origin;Need ($LASTEXITCODE -eq 0 -and $origin -in @('https://github.com/Sonkhe-Shongwe/AcademIQ-.git','https://github.com/Sonkhe-Shongwe/AcademIQ-','git@github.com:Sonkhe-Shongwe/AcademIQ-.git')) 'REPOSITORY'
+ git -C $root merge-base --is-ancestor $CandidateRevision origin/main;Need ($LASTEXITCODE -eq 0) 'REVISION_NOT_PUBLISHED'
+ $work=Join-Path $root '.academiq-local\p4-ane-0419';$dir=Join-Path $work 'windows-attempt';$source=Join-Path $dir 'source';Plain $dir;Plain $source;Plain (Join-Path $dir 'tmp')
+ Need ((Get-Acl -LiteralPath $work).AreAccessRulesProtected) 'WORKSPACE_ACL'
+ $prepPath=Join-Path $work 'prepared.json';Plain $prepPath;$prep=Get-Content -LiteralPath $prepPath -Raw|ConvertFrom-Json
+ Need ($prep.status -ceq 'PREPARED' -and $prep.revision -ceq $CandidateRevision -and $prep.offlineBuildVerified -eq $true -and $prep.affectedRegressionPassed -eq $true -and $prep.rightsAndCacheVerified -eq $true) 'BUILD_RECEIPT'
+ $scope=@('src/portable/core','src/portable/workspace','docs/implementation/A5_REQUEST_SCHEMAS.json','research/probes/p4_ane_full_platform','research/probes/p4_ane_auto/driver.cjs','research/probes/p4_ane_startup_recovery/readiness.cjs','research/probes/p4_ane_tray_recovery/admission.cjs','research/probes/p4_ane_auto_recovery/environment.cjs')
+ $rows=@(git -C $root ls-tree -r $CandidateRevision -- @scope);Need ($LASTEXITCODE -eq 0 -and $rows.Count -gt 0) 'SOURCE_TREE'
+ $expected=@{};foreach($line in $rows){Need ($line -cmatch '^100644 blob ([a-f0-9]{40})\t([A-Za-z0-9_./-]+)$') 'SOURCE_ENTRY';$hash=$Matches[1];$rel=$Matches[2];Need (-not ($rel.Split('/') -contains '..') -and -not $expected.ContainsKey($rel)) 'SOURCE_SCOPE';$expected[$rel]=$hash;$p=Join-Path $source $rel;Plain $p;Need ((Blob $p) -ceq $hash) 'SOURCE_PIN'}
+ $actual=@(Get-ChildItem -LiteralPath $source -File -Recurse -Force);Need ($actual.Count -eq $expected.Count) 'SOURCE_INVENTORY';foreach($f in $actual){Plain $f.FullName;$rel=$f.FullName.Substring($source.Length+1).Replace('\','/');Need ($expected.ContainsKey($rel)) 'SOURCE_INVENTORY'}
+ $names=[ordered]@{host='node.exe';observer='AcademIQ.Observer.exe';custody='v16_custody_worker.exe';journal='ane_journal_worker.exe';presenter='AcademIQ.ANE.exe'}
+ $hashes=[ordered]@{};foreach($k in $names.Keys){$p=Join-Path $dir $names[$k];Plain $p;$h=Hash $p;Need ($h -ceq $prep.hashes.$k) 'BINARY_PIN';$hashes[$k]=$h}
+ Need ($hashes.host -ceq 'ba93f9a70bd86fce3ebbb39ec758501458453467aa92a34a0a3602d1e3fc2b9c' -and $hashes.presenter -ceq '9178acd78ee8faff6044975fbcbc5791b07698a8d6a3acb6451321ddcc40b7e8') 'RETAINED_BINARY_PIN'
+ foreach($n in @('outer.claim','outer.entry','parent.ready','outer.ready.json','outer.receipt.json','target.claim.json','target.entry.json','target.receipt.json','stop.request','v16-fixture')){Need (-not (Test-Path -LiteralPath (Join-Path $dir $n))) 'ATTEMPT_EXISTS_NO_REPLAY'}
+ $parent=[Diagnostics.Process]::GetCurrentProcess();$session=$parent.SessionId;$born=$parent.StartTime.ToUniversalTime().ToFileTimeUtc();Need ($session -gt 0 -and $parent.PrivateMemorySize64 -le 150000000 -and (Reserve) -ge 500000000) 'PARENT_RESOURCE'
+ $shell=New-Object -ComObject Shell.Application;$hwnd=0;$desktop=$shell.Windows().FindWindowSW(0,0,8,[ref]$hwnd,1);Need ($null -ne $desktop -and $hwnd -ne 0) 'DESKTOP_SHELL';$app=$desktop.Document.Application;Need ($null -ne $app) 'DESKTOP_APPLICATION'
+ $nonce=[Guid]::NewGuid().ToString('N');$arg="$nonce $session $PID $born "+$id.User.Value
+ Save (Join-Path $dir 'outer.claim') $arg
+ Save (Join-Path $dir 'target.claim.json') (([ordered]@{nonce=$nonce;session=$session;hashes=$hashes}|ConvertTo-Json -Depth 3 -Compress))
+ $stage='LAUNCH';$exe=Join-Path $dir $names.observer;$issuedAt=[DateTime]::UtcNow;$issued=$true;$watch=[Diagnostics.Stopwatch]::StartNew();$app.ShellExecute($exe,('--outer '+$arg),$dir,'open',1)
+ $stage='OBSERVE_ENTRY';$entry=Join-Path $dir 'outer.entry';$line=$null
+ while($watch.Elapsed.TotalSeconds -lt 5 -and $null -eq $line){if(Test-Path -LiteralPath $entry){try{$line=[IO.File]::ReadAllText($entry)}catch [IO.IOException]{}};if($null -eq $line){Start-Sleep -Milliseconds 50}}
+ Need ($null -ne $line -and $line -cmatch ('^'+$nonce+' ([0-9]+)$')) 'ENTRY_UNKNOWN';$helper=[Diagnostics.Process]::GetProcessById([int]$Matches[1]);$handle=$helper.Handle
+ Need ($helper.SessionId -eq $session -and $helper.StartTime.ToUniversalTime() -ge $issuedAt.AddSeconds(-1) -and $helper.MainModule.FileName -ieq $exe -and (Hash $exe) -ceq $hashes.observer) 'HELPER_IDENTITY';$owned=$true
+ Save (Join-Path $dir 'parent.ready') ($nonce+' '+$helper.Id)
+ $stage='OBSERVE_EXIT';while(-not $helper.WaitForExit(100)){if($watch.Elapsed.TotalSeconds -ge 130){throw 'OUTER_DEADLINE'};$parent.Refresh();if($parent.PrivateMemorySize64 -gt 150000000){throw 'PARENT_RESOURCE'}}
+ $exit=$helper.ExitCode;$stage='RECONCILE';Need ($exit -eq 0) 'OUTER_STOP'
+ $node=Join-Path $dir 'node.exe';$cli=Join-Path $source 'research/probes/p4_ane_full_platform/receipt_cli.cjs';$si=[Diagnostics.ProcessStartInfo]::new();$si.FileName=$node;$si.Arguments='"'+$cli+'" "'+$dir+'" '+$nonce+' '+$exit;$si.WorkingDirectory=$dir;$si.UseShellExecute=$false;$si.CreateNoWindow=$true;$si.RedirectStandardOutput=$true;$si.RedirectStandardError=$true;$si.EnvironmentVariables.Clear();$si.EnvironmentVariables['SystemRoot']=$env:SystemRoot
+ $check=[Diagnostics.Process]::Start($si);try{$stdout=$check.StandardOutput.ReadToEndAsync();$stderr=$check.StandardError.ReadToEndAsync();Need ($check.WaitForExit(10000) -and $stdout.Wait(1000) -and $stderr.Wait(1000) -and $check.ExitCode -eq 0 -and $stdout.Result.Length -le 8192 -and $stderr.Result.Length -eq 0) 'RECEIPT_UNVERIFIED';$result=$stdout.Result|ConvertFrom-Json;Need ($result.status -ceq 'COMPLETE') 'RECEIPT_UNVERIFIED'}finally{if(-not $check.HasExited){$check.Kill();[void]$check.WaitForExit(5000)};$check.Dispose()}
+ $out=[ordered]@{status='COMPLETE';revision=$CandidateRevision;issued=$true;launcherExit=$exit;target=$result;noReplay=$true};$json=$out|ConvertTo-Json -Depth 6 -Compress;Save (Join-Path $work 'public.receipt.json') $json;$json
+}catch{
+ if($issued -and $null -ne $dir){try{if(-not (Test-Path -LiteralPath (Join-Path $dir 'stop.request'))){Save (Join-Path $dir 'stop.request') 'STOP'}}catch{};if($owned -and $null -ne $helper){try{if(-not $helper.WaitForExit(6000)){$helper.Kill();[void]$helper.WaitForExit(5000)}}catch{}}}
+ $reason=$_.Exception.Message;if($reason -cnotmatch '^[A-Z_]{1,64}$'){$reason='WINDOWS_EXCEPTION'}
+ [ordered]@{status='STOP';stage=$stage;reason=$reason;issued=$issued;noReplay=$true}|ConvertTo-Json -Compress
+}finally{if($null -ne $helper){$helper.Dispose()}}

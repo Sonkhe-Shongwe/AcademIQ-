@@ -1,0 +1,86 @@
+// Isolated synthetic Windows target supervisor. No token manipulation or system settings.
+using System;
+using System.IO;
+using System.Text;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography;
+using System.Security.Principal;
+using System.Text.RegularExpressions;
+using System.Threading;
+internal static class OuterJob {
+ const long Ceiling=350000000, Reserve=500000000;
+ const uint Flags=0x2208; // KILL_ON_JOB_CLOSE | JOB_MEMORY | ACTIVE_PROCESS
+ const string NodeHash="ba93f9a70bd86fce3ebbb39ec758501458453467aa92a34a0a3602d1e3fc2b9c";
+ [StructLayout(LayoutKind.Sequential)] struct Basic {public long processTime,jobTime;public uint flags;public UIntPtr minWorking,maxWorking;public uint activeLimit;public UIntPtr affinity;public uint priority,scheduling;}
+ [StructLayout(LayoutKind.Sequential)] struct Io {public ulong read,write,other,readBytes,writeBytes,otherBytes;}
+ [StructLayout(LayoutKind.Sequential)] struct Extended {public Basic basic;public Io io;public UIntPtr processLimit,jobLimit,peakProcess,peakJob;}
+ [StructLayout(LayoutKind.Sequential)] struct Accounting {public long user,kernel,periodUser,periodKernel;public uint faults,total,active,limitTerminations;}
+ [StructLayout(LayoutKind.Sequential)] struct Memory {public uint size,load;public ulong total,available,pageTotal,pageAvailable,virtualTotal,virtualAvailable,extended;}
+ [StructLayout(LayoutKind.Sequential,CharSet=CharSet.Unicode)] struct Startup {public uint size;public string reserved,desktop,title;public uint x,y,xSize,ySize,xChars,yChars,fill,flags;public ushort show,reserved2;public IntPtr reservedPtr,stdin,stdout,stderr;}
+ [StructLayout(LayoutKind.Sequential)] struct Created {public IntPtr process,thread;public uint pid,tid;}
+ [DllImport("kernel32.dll",SetLastError=true)] static extern IntPtr CreateJobObject(IntPtr attr,string name);
+ [DllImport("kernel32.dll",SetLastError=true)] static extern bool SetInformationJobObject(IntPtr job,int kind,ref Extended info,uint length);
+ [DllImport("kernel32.dll",SetLastError=true)] static extern bool QueryInformationJobObject(IntPtr job,int kind,out Extended info,uint length,IntPtr returned);
+ [DllImport("kernel32.dll",SetLastError=true)] static extern bool QueryInformationJobObject(IntPtr job,int kind,out Accounting info,uint length,IntPtr returned);
+ [DllImport("kernel32.dll",SetLastError=true)] static extern bool AssignProcessToJobObject(IntPtr job,IntPtr p);
+ [DllImport("kernel32.dll",SetLastError=true)] static extern bool TerminateJobObject(IntPtr job,uint code);
+ [DllImport("kernel32.dll",SetLastError=true)] static extern bool TerminateProcess(IntPtr p,uint code);
+ [DllImport("kernel32.dll",SetLastError=true)] static extern bool IsProcessInJob(IntPtr p,IntPtr job,out bool result);
+ [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)] static extern bool CreateProcessW(string app,StringBuilder cmd,IntPtr pa,IntPtr ta,bool inherit,uint flags,IntPtr env,string cwd,ref Startup start,out Created result);
+ [DllImport("kernel32.dll",SetLastError=true)] static extern uint ResumeThread(IntPtr thread);
+ [DllImport("kernel32.dll",SetLastError=true)] static extern uint WaitForSingleObject(IntPtr h,uint ms);
+ [DllImport("kernel32.dll",SetLastError=true)] static extern bool GetExitCodeProcess(IntPtr h,out uint code);
+ [DllImport("kernel32.dll",SetLastError=true)] static extern bool CloseHandle(IntPtr h);
+ [DllImport("kernel32.dll",SetLastError=true)] static extern bool GlobalMemoryStatusEx(ref Memory m);
+ static void Need(bool ok,string code){if(!ok)throw new InvalidOperationException(code);}
+ static void Save(string p,string value){using(var f=new FileStream(p,FileMode.CreateNew,FileAccess.Write,FileShare.None)){var b=Encoding.ASCII.GetBytes(value);f.Write(b,0,b.Length);f.Flush(true);}}
+ static void Beat(string dir,string value){string p=Path.Combine(dir,"outer.ready.json"),n=p+".next";Save(n,value);if(File.Exists(p))File.Replace(n,p,null);else File.Move(n,p);}
+ static long Available(){var m=new Memory();m.size=(uint)Marshal.SizeOf(typeof(Memory));Need(GlobalMemoryStatusEx(ref m),"RESERVE_QUERY");return checked((long)m.available);}
+ static string B(bool v){return v?"true":"false";}
+ static long Now(){return (long)(DateTime.UtcNow-new DateTime(1970,1,1,0,0,0,DateTimeKind.Utc)).TotalMilliseconds;}
+ static string Hash(string p){var f=new FileInfo(p);Need(f.Exists&&f.Length>0&&f.Length<=128*1024*1024&&(f.Attributes&FileAttributes.ReparsePoint)==0,"BINARY_PATH");using(var h=SHA256.Create())using(var s=File.OpenRead(p))return BitConverter.ToString(h.ComputeHash(s)).Replace("-","").ToLowerInvariant();}
+ static void Limit(IntPtr job,long bytes){Need(bytes>0,"JOB_BUDGET");var e=new Extended();e.basic.flags=Flags;e.basic.activeLimit=8;e.jobLimit=(UIntPtr)(ulong)bytes;uint size=(uint)Marshal.SizeOf(typeof(Extended));Need(SetInformationJobObject(job,9,ref e,size),"JOB_LIMIT");Extended q;Need(QueryInformationJobObject(job,9,out q,size,IntPtr.Zero)&&q.basic.flags==Flags&&q.basic.activeLimit==8&&q.jobLimit.ToUInt64()==(ulong)bytes,"JOB_READBACK");}
+ static Accounting Account(IntPtr job){Accounting a;Need(QueryInformationJobObject(job,1,out a,(uint)Marshal.SizeOf(typeof(Accounting)),IntPtr.Zero),"JOB_ACCOUNT");return a;}
+ static long Peak(IntPtr job){Extended e;Need(QueryInformationJobObject(job,9,out e,(uint)Marshal.SizeOf(typeof(Extended)),IntPtr.Zero),"JOB_PEAK");return checked((long)e.peakJob.ToUInt64());}
+ static IntPtr EnvBlock(string dir){var e=new System.Collections.Generic.SortedDictionary<string,string>(StringComparer.OrdinalIgnoreCase);string win=Environment.GetFolderPath(Environment.SpecialFolder.Windows);e["SystemRoot"]=win;e["WINDIR"]=win;e["PATH"]=Path.Combine(win,"System32");e["TEMP"]=e["TMP"]=Path.Combine(dir,"tmp");e["USERPROFILE"]=Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);e["TZ"]="UTC";var b=new StringBuilder();foreach(var p in e)b.Append(p.Key+"="+p.Value+'\0');b.Append('\0');return Marshal.StringToHGlobalUni(b.ToString());}
+ static long External(Process parent,Process self,long parentBorn){Need(!parent.HasExited&&parent.StartTime.ToUniversalTime().ToFileTimeUtc()==parentBorn,"PARENT_IDENTITY");parent.Refresh();self.Refresh();long p=parent.PrivateMemorySize64,s=self.PrivateMemorySize64;Need(p>0&&p<=150000000&&s>0&&s<=50000000,"EXTERNAL_BUDGET");return checked(p+s);}
+ internal static int Run(string[] a){
+  string dir=null,nonce=null,reason="PREFLIGHT";IntPtr job=IntPtr.Zero;Created child=new Created();bool claimed=false,assigned=false,resumed=false,limited=false,forced=false,hostExited=false;uint hostCode=999;long samples=0,jobPeak=0,externalPeak=0,min=long.MaxValue;Accounting count=new Accounting();
+  try{
+   Need(a.Length==6&&a[0]=="--outer"&&Regex.IsMatch(a[1],@"\A[0-9a-f]{32}\z"),"ARGUMENTS");nonce=a[1];int session=int.Parse(a[2]),parentPid=int.Parse(a[3]);long parentBorn=long.Parse(a[4]);string sid=a[5];Need(session>0&&parentPid>0&&parentBorn>0&&Regex.IsMatch(sid,@"\AS-1-5-21-(?:[0-9]+-){3}[0-9]+\z"),"CLAIM");
+   dir=AppDomain.CurrentDomain.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);Need(new DirectoryInfo(dir).Name=="windows-attempt"&&new DirectoryInfo(dir).Parent.Name=="p4-ane-0419"&&new DirectoryInfo(dir).Parent.Parent.Name==".academiq-local","WORKSPACE");
+   Need(File.ReadAllText(Path.Combine(dir,"outer.claim"),Encoding.ASCII)==String.Join(" ",a,1,5),"CLAIM");
+   using(var self=Process.GetCurrentProcess())using(var parent=Process.GetProcessById(parentPid)){
+    Need(self.SessionId==session&&parent.SessionId==session&&Environment.UserInteractive&&ProcessObserver.EligibleSid(self.Handle)==sid,"LIMITED_TOKEN");limited=true;
+    string node=Path.Combine(dir,"node.exe"),entry=Path.Combine(dir,"source","research","probes","p4_ane_full_platform","target_entry.cjs");Need(Hash(node)==NodeHash&&File.Exists(entry),"NODE_PIN");
+    Save(Path.Combine(dir,"outer.entry"),nonce+" "+self.Id);claimed=true; // exclusive attempt claim
+    var watch=Stopwatch.StartNew();while(!File.Exists(Path.Combine(dir,"parent.ready"))){Need(watch.ElapsedMilliseconds<5000,"PARENT_READY");External(parent,self,parentBorn);Thread.Sleep(50);}
+    Need(File.ReadAllText(Path.Combine(dir,"parent.ready"),Encoding.ASCII)==nonce+" "+self.Id,"PARENT_READY");
+    externalPeak=External(parent,self,parentBorn);Need(Available()>=Reserve,"RESERVE");job=CreateJobObject(IntPtr.Zero,null);Need(job!=IntPtr.Zero,"JOB_CREATE");Limit(job,Ceiling-externalPeak);
+    var si=new Startup();si.size=(uint)Marshal.SizeOf(typeof(Startup));IntPtr env=EnvBlock(dir);
+    try{Need(CreateProcessW(node,new StringBuilder("\""+node+"\" \""+entry+"\" "+nonce),IntPtr.Zero,IntPtr.Zero,false,0x08000404,env,dir,ref si,out child),"HOST_CREATE");}finally{Marshal.FreeHGlobal(env);}
+    Need(AssignProcessToJobObject(job,child.process),"JOB_ASSIGN");bool inJob;Need(IsProcessInJob(child.process,job,out inJob)&&inJob,"JOB_MEMBERSHIP");assigned=true;
+    long cap=Ceiling-externalPeak;
+    while(true){
+     Need(watch.ElapsedMilliseconds<115000&&!File.Exists(Path.Combine(dir,"stop.request")),"OUTER_STOP");long outside=External(parent,self,parentBorn);externalPeak=Math.Max(externalPeak,outside);long available=Available();min=Math.Min(min,available);jobPeak=Math.Max(jobPeak,Peak(job));count=Account(job);samples++;
+     Need(jobPeak+externalPeak<=Ceiling&&available>=Reserve&&count.limitTerminations==0&&count.total<=9,"RESOURCE_OR_JOB");
+     if(Ceiling-externalPeak<cap){cap=Ceiling-externalPeak;Limit(job,cap);}
+     uint status=WaitForSingleObject(child.process,0);Need(status==0||status==258,"HOST_WAIT");
+     if(status==0){hostExited=true;Need(GetExitCodeProcess(child.process,out hostCode),"HOST_CODE");if(count.active==0)break;}
+     else if(!resumed){Beat(dir,"{\"nonce\":\""+nonce+"\",\"hostPid\":"+child.pid+",\"sequence\":"+samples+",\"at\":"+Now()+",\"jobPeakBytes\":"+jobPeak+",\"externalPeakBytes\":"+externalPeak+",\"reserveBytes\":"+available+"}");Need(ResumeThread(child.thread)==1,"HOST_RESUME");resumed=true;}
+     else Beat(dir,"{\"nonce\":\""+nonce+"\",\"hostPid\":"+child.pid+",\"sequence\":"+samples+",\"at\":"+Now()+",\"jobPeakBytes\":"+jobPeak+",\"externalPeakBytes\":"+externalPeak+",\"reserveBytes\":"+available+"}");
+     Thread.Sleep(100);
+    }
+    Need(hostCode==0&&count.total==9&&count.active==0&&count.limitTerminations==0,"HOST_SETTLEMENT");reason="NONE";
+   }
+  }catch(Exception e){reason=Regex.IsMatch(e.Message,@"\A[A-Z_]{1,64}\z")?e.Message:"OUTER_EXCEPTION";}
+  finally{
+   if(reason!="NONE"&&child.process!=IntPtr.Zero){forced=true;try{if(assigned)TerminateJobObject(job,1);else TerminateProcess(child.process,1);hostExited=WaitForSingleObject(child.process,5000)==0;if(hostExited)GetExitCodeProcess(child.process,out hostCode);if(assigned){var stop=Stopwatch.StartNew();do{count=Account(job);if(count.active==0)break;Thread.Sleep(50);}while(stop.ElapsedMilliseconds<5000);}}catch{}}
+   if(child.thread!=IntPtr.Zero)CloseHandle(child.thread);if(child.process!=IntPtr.Zero)CloseHandle(child.process);if(job!=IntPtr.Zero)CloseHandle(job);
+  }
+  bool pass=reason=="NONE"&&assigned&&resumed&&limited&&hostExited&&hostCode==0&&count.active==0&&count.total==9&&count.limitTerminations==0&&!forced;
+  if(claimed&&dir!=null&&nonce!=null)try{Save(Path.Combine(dir,"outer.receipt.json"),"{\"status\":\""+(pass?"OUTER_COMPLETE":"STOP")+"\",\"reason\":\""+reason+"\",\"nonce\":\""+nonce+"\",\"hostPid\":"+child.pid+",\"hostExitObserved\":"+B(hostExited)+",\"hostExitCode\":"+hostCode+",\"forced\":"+B(forced)+",\"assignedBeforeResume\":"+B(assigned&&resumed)+",\"limitedToken\":"+B(limited)+",\"totalProcesses\":"+count.total+",\"activeProcesses\":"+count.active+",\"limitTerminations\":"+count.limitTerminations+",\"samples\":"+samples+",\"jobPeakBytes\":"+jobPeak+",\"externalPeakBytes\":"+externalPeak+",\"minimumReserveBytes\":"+(samples>0?min:0)+"}");}catch{pass=false;}
+  return pass?0:1;
+ }
+}
