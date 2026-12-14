@@ -330,3 +330,9 @@ ADR-072 / EV-0468: exact one-use owner approval for EV-0467 candidate c0a858e783
 ADR-072 disposition: consumed by issued reserve STOP, [EV-0469](evidence/2026-12-15-EV-0469-ane-console-recovery-reserve-stop.md). Existing compiled artifacts to be preserved; no fresh authority, no lowered limits, no new acceptance.
 
 EV-0470 recovery disposition: [EV-0470](evidence/2026-12-15-EV-0470-ane-reserve-only-recovery.md) reserve-only failure confirmed; five binaries recovered. New no-build candidate source only, original acceptance unchanged, extra starting headroom proposed; no fresh authority.
+
+## ADR-073 | Exact EV-0470 no-build target admission (adopted 2026-12-15)
+
+ADR-073 / EV-0471: one-use exact owner approval for EV-0470 recovery revision d9160790f81aa52e924dc8b59436933ad4dcc39b, runner ce77366717c9408477962892a0d9fb66ff0de269, launcher 2f42600a71fce741459a1ab2b27542d9ecfa442f. PREPARED, not issued. Unchanged EV-0467 target c0a858e78390e21a9661e95404de30546ceb8d79 and prepared digest dae9512da83672102494a122d1d84dc63993c01f4ea493a0ca3b4976adfb5527. Fresh protected p4-ane-0470 namespace only, five retained binaries, original evidence preserved, starting headroom >=1500000000 bytes before staging and target, original reserve >=500000000 bytes, aggregate <=350000000, parent <=150000000, helper <=50000000, active <=8, total exactly 9 at clean settlement, original deadlines/identity/notification and restart gates. One full ordinary-user target only. No recompilation, historical regression replay, automatic retry, breakaway, settings changes, telemetry activation, release or P5/A7. R0. STOP/UNKNOWN preserve and reconcile, no replay.
+
+[EV-0471](evidence/2026-12-15-EV-0471-ane-no-build-target-admitted.md). No new native acceptance.

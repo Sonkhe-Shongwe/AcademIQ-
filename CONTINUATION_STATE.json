@@ -69,9 +69,10 @@
         "EV-0467 consolidated console-detachment candidate: sequential observer and GUI presenter-only C# builds, three retained host/Rust binaries; exact nonce-named job membership check at each independent role admission via short-lived query-only handle, explicit measured active<=8, exact total==9, original job/settlement and all resource gates; protected build-derived presenter digest/size/x64 GUI PE identity checked in staging, launcher, host and presenter preflight. Prior four issued attempts read-only reconciled. 14/14 actual Linux synthetic staging tests, 11/11 pure PE and 11/11 pure attribution assertions, 12 JS syntax and 14 static guard checks, 35/35 exact evidence pins, 112→125 scope (12 changed,13 added,zero removed), 75/75 native Rust source blobs unchanged. First synthetic run caught PE signature literal error, corrected and all 14 passed. No C# compilation, actual Windows target or new authority. docs/evidence/2026-12-15-EV-0467-ane-console-free-verification-candidate.md",
         "ADR-072 / EV-0468: exact one-use owner approval for EV-0467 candidate c0a858e78390e21a9661e95404de30546ceb8d79, runner 9ab11d301486792a014cddb37aa637357563d5cf. PREPARED, not ISSUED. Fresh protected .academiq-local/p4-ane-0467/.academiq-local/p4-ane-0434 only. Read-only reconciliation of previous attempts; sequential observer and GUI presenter-only C# builds, pinned compiler helper and asInvoker manifest, each 60 seconds with existing 1000000000-byte build cap and 500000000-byte reserve. Reuse host, custody and journal binaries subject to preflight. One ordinary-user full target, bounded attribution, exact job membership and existing 350000000 aggregate, 500000000 reserve, 150000000 parent, 50000000 helper, eight-active/nine-total, 95/115-second target bounds, all delivery and settlement predicates. No Rust rebuild, historical regression replay, automatic retry, breakaway, telemetry activation, settings, install, CI, private transfer, P5/A7/release or relaxed acceptance. R0. STOP/UNKNOWN preserve and reconcile, no replay. docs/evidence/2026-12-15-EV-0468-ane-console-free-target-admitted.md",
         "EV-0469 reconciles EV-0468/ADR-072 issued STOP, authority consumed. Outer RESOURCE_OR_JOB/HOST_OBSERVE, total 7, active 0, limitTerminations 0, samples 246, job peak 226455552, external peak 92864512, aggregate 319320064 <=350000000, minimum reserve 470339584 <500000000 (shortfall 29660416); host exit 1, forced cleanup, assignment before resume and limited token true. Parent session 2, private 67809280, available 1104605184. Both C# builds and protected staging passed issuance preflight by source routing, raw compiler receipts not independently accessed. User reports a window opened, interaction uncertain; no verified popup count, restart or clean acceptance. Terminal attribution DIAGNOSTIC_UNKNOWN, no first-mask or role trace projected. Reserve violation proven from minimum; possible simultaneous active-cap violation cannot be ruled out from terminal counters alone. Total did not exceed 9, but full nine-process lifecycle unverified. docs/evidence/2026-12-15-EV-0469-ane-console-recovery-reserve-stop.md",
-        "EV-0470 owner-returned read-only recovery: 5 binaries, 125 source pins, 10 prepared receipts, both C# build bindings verified locally, prepared SHA256 dae9512da83672102494a122d1d84dc63993c01f4ea493a0ca3b4976adfb5527. First violation mask 2 (reserve only), sample 246, total 7, active 3, reserve 470339584. Six observed image identities: host 1, observer 1, custody 1, presenter 2, journal 1; zero console-host candidates, one cumulative identity unreconciled. Presenter ready, target/presenter receipts absent; available memory at diagnostic 894 MB, no native execution. Source-only no-build recovery runner prepared, 17 static source checks, unchanged 125 target pins, 35 evidence pins and 75 native blobs. No fresh target credit. docs/evidence/2026-12-15-EV-0470-ane-reserve-only-recovery.md"
+        "EV-0470 owner-returned read-only recovery: 5 binaries, 125 source pins, 10 prepared receipts, both C# build bindings verified locally, prepared SHA256 dae9512da83672102494a122d1d84dc63993c01f4ea493a0ca3b4976adfb5527. First violation mask 2 (reserve only), sample 246, total 7, active 3, reserve 470339584. Six observed image identities: host 1, observer 1, custody 1, presenter 2, journal 1; zero console-host candidates, one cumulative identity unreconciled. Presenter ready, target/presenter receipts absent; available memory at diagnostic 894 MB, no native execution. Source-only no-build recovery runner prepared, 17 static source checks, unchanged 125 target pins, 35 evidence pins and 75 native blobs. No fresh target credit. docs/evidence/2026-12-15-EV-0470-ane-reserve-only-recovery.md",
+        "ADR-073 / EV-0471: one-use exact owner approval for EV-0470 recovery revision d9160790f81aa52e924dc8b59436933ad4dcc39b, runner ce77366717c9408477962892a0d9fb66ff0de269, launcher 2f42600a71fce741459a1ab2b27542d9ecfa442f. PREPARED, not issued. Unchanged EV-0467 target c0a858e78390e21a9661e95404de30546ceb8d79 and prepared digest dae9512da83672102494a122d1d84dc63993c01f4ea493a0ca3b4976adfb5527. Fresh protected p4-ane-0470 namespace only, five retained binaries, original evidence preserved, starting headroom >=1500000000 bytes before staging and target, original reserve >=500000000 bytes, aggregate <=350000000, parent <=150000000, helper <=50000000, active <=8, total exactly 9 at clean settlement, original deadlines/identity/notification and restart gates. One full ordinary-user target only. No recompilation, historical regression replay, automatic retry, breakaway, settings changes, telemetry activation, release or P5/A7. R0. STOP/UNKNOWN preserve and reconcile, no replay. docs/evidence/2026-12-15-EV-0471-ane-no-build-target-admitted.md"
       ],
-      "authorizationRequired": true
+      "authorizationRequired": false
     },
     "approvalRequiredFor": [
       "A7 or later phase",
@@ -111,7 +112,7 @@
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
     "decisionRegisterRef": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-    "latestAdr": "ADR-072"
+    "latestAdr": "ADR-073"
   },
   "phases": [
     {
@@ -1384,7 +1385,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0470 recovered owner-local five binaries, 125 sources, ten receipts; reserve-only mask 2, seven total, six observed identities, no conhost candidates. 17 static checks; no new acceptance.",
+    "evidenceSummary": "EV-0471: two runner pins, 125 target pins, 35 evidence pins, 75 unchanged native files independently verified. Prior owner-local recovery of five binaries and reserve-only failure retained; no new Windows run. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1523,11 +1524,22 @@
     {
       "id": "AQ-P4-PROCESS-CHANNEL",
       "severity": "high",
-      "summary": "EV-0470 reserve-only failure confirmed and five retained binaries locally recovered. One unobserved process identity, full lifecycle outstanding. No-build source candidate pending exact approval; starting headroom 1500 MB, observed diagnostic 894 MB.",
+      "summary": "EV-0471 exact no-build target approved PREPARED not issued. Starting memory headroom and actual full Windows acceptance pending; one historical process identity unresolved.",
       "blockingTarget": "ANE-09 and original P4 M03-M05/FX-14/15"
     }
   ],
-  "interruptedOperation": null,
+  "interruptedOperation": {
+    "operationId": "EV-0471",
+    "phase": "A6",
+    "package": "A6",
+    "startedAt": "2026-12-15",
+    "lastSafeStep": "PREPARED exact owner approval for EV-0470; both runner pins, 125 target sources, 35 evidence pins and 75 native files independently reverified. No local staging or target issuance observed.",
+    "pendingSteps": [
+      "One no-build protected staging and full ordinary-user target with starting headroom and unchanged acceptance gates",
+      "Reconcile terminal JSON and any bounded attribution; preserve STOP or unknown evidence"
+    ],
+    "resumeHint": "If invocation occurred or is uncertain inspect existing receipts only. Do not retry or replay. Prior grants consumed."
+  },
   "branchOwnership": {
     "activeBranch": "main",
     "ownerAgent": "unassigned",
@@ -1550,7 +1562,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "3867faa5285cf862647b7c6479331291f26ac59b",
+      "remoteHeadSha": "d9160790f81aa52e924dc8b59436933ad4dcc39b",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1559,7 +1571,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0470 recovered all five binaries and reserve-only failure; source-only no-build candidate prepared. Await exact owner approval for one fresh protected staging and full ordinary-user target, using unchanged EV-0467 source revision and pinned prepared digest, new p4-ane-0470 namespace, 1500000000-byte starting headroom before staging/target and original 500000000 reserve, all original resource/identity/acceptance predicates. User closes unnecessary apps manually, no automated window/tray interaction; terminal JSON displayed and copied. No recompilation, historical regression replay, retry, settings or relaxed limits. All prior grants consumed; ANE 8/9, P4 2/5,1/3, overall 13/33,4/11; FX-14/15 open.",
+  "nextAuthorizedAction": "EV-0471 ADR-073 PREPARED, not issued. Execute one exact EV-0470 no-build recovery at d9160790f81aa52e924dc8b59436933ad4dcc39b, runner ce77366717c9408477962892a0d9fb66ff0de269, per current target handoff. Five retained binaries; 1500 MB starting headroom and original 500 MB reserve. No UI interaction. Terminal JSON displayed and copied. STOP/UNKNOWN preserve and reconcile, no replay. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2092,6 +2104,10 @@
     {
       "path": "docs/evidence/2026-12-15-EV-0470-ane-reserve-only-recovery.md",
       "role": "EV-0470 owner read-only evidence, reserve-only confirmed and no-build source candidate; fresh approval pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-15-EV-0471-ane-no-build-target-admitted.md",
+      "role": "EV-0471 ADR-073 exact one-use no-build approval; PREPARED not issued."
     }
   ],
   "existingGovernance": {
@@ -2124,6 +2140,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "0d2cac0cbe0b24fde441d9f3d483ab3251e7daf01e08810cb53ed3e7a0769bfa"
+    "canonicalSha256": "90b5724bb41bf04f95058bc76f1e65b14ee0a45cd556457abf0334a8ef3ce7ff"
   }
 }
