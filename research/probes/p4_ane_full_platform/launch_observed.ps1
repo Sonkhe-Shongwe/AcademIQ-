@@ -19,6 +19,9 @@ try{
  Need ((Get-Acl -LiteralPath $work).AreAccessRulesProtected) 'WORKSPACE_ACL'
  $prepPath=Join-Path $work 'prepared.json';Plain $prepPath;$prep=Get-Content -LiteralPath $prepPath -Raw|ConvertFrom-Json
  Need ($prep.status -ceq 'PREPARED' -and $prep.revision -ceq $CandidateRevision -and $prep.offlineBuildVerified -eq $true -and $prep.affectedRegressionPassed -eq $true -and $prep.rightsAndCacheVerified -eq $true) 'BUILD_RECEIPT'
+ $receiptNames=@('source.pins.json','graph.receipt.json','regression.receipt.json','observer-build.receipt.json','rust-build.receipt.json','post-review/graph.receipt.json')
+ Need (@($prep.receiptHashes.PSObject.Properties).Count -eq $receiptNames.Count) 'BUILD_RECEIPT_INVENTORY'
+ foreach($n in $receiptNames){$p=Join-Path $work $n;Plain $p;Need ((Hash $p) -ceq $prep.receiptHashes.$n) 'BUILD_RECEIPT_PIN'}
  $scope=@('src/portable/core','src/portable/workspace','docs/implementation/A5_REQUEST_SCHEMAS.json','research/probes/p4_ane_full_platform','research/probes/p4_ane_auto/driver.cjs','research/probes/p4_ane_startup_recovery/readiness.cjs','research/probes/p4_ane_tray_recovery/admission.cjs','research/probes/p4_ane_auto_recovery/environment.cjs')
  $rows=@(git -C $root ls-tree -r $CandidateRevision -- @scope);Need ($LASTEXITCODE -eq 0 -and $rows.Count -gt 0) 'SOURCE_TREE'
  $expected=@{};foreach($line in $rows){Need ($line -cmatch '^100644 blob ([a-f0-9]{40})\t([A-Za-z0-9_./-]+)$') 'SOURCE_ENTRY';$hash=$Matches[1];$rel=$Matches[2];Need (-not ($rel.Split('/') -contains '..') -and -not $expected.ContainsKey($rel)) 'SOURCE_SCOPE';$expected[$rel]=$hash;$p=Join-Path $source $rel;Plain $p;Need ((Blob $p) -ceq $hash) 'SOURCE_PIN'}

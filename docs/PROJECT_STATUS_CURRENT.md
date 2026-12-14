@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-14: EV-0419 outer job, guarded entry and prepared-build launcher source; 9/9 new Node receipt tests, 10/10 unchanged EV-0418 journey tests rerun, 2/2 CLI synthetic file checks. C#/PowerShell native compile/parser/target unexecuted. Offline build/staging runner and target admission pending; prior EV-0417/0416/0415/0412 evidence retained. ANE 8/9 (88.9%), P4 2/5,1/3 unchanged.
+Updated 2026-12-14: EV-0420 consolidated one-use offline build and ordinary-user target source candidate; 33/33 retained Node checks rerun, 9/9 local regression helper checks before final cleanup edit, revised helper syntax verified. Fresh exact authority and actual owner-local 68-check regression/native build/Windows target pending. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
 
 ## Product development dashboard (primary)
 
@@ -106,7 +106,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [EV-0419 outer supervision](evidence/2026-12-14-EV-0419-ane-outer-job-and-launcher.md), [remaining build contract](implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md). Complete actual offline staging/build driver and current cache/rights/runtime checks, then fresh exact approval for a single target batch. Original FX-14/15 and M03-M05 remain open.
+Next: [EV-0420 consolidated candidate](evidence/2026-12-14-EV-0420-ane-consolidated-build-candidate.md), [single proposed batch](implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md). Obtain explicit fresh exact compile/target approval, issue one bounded owner batch, reconcile actual terminal evidence. Original FX-14/15 and M03-M05 remain open.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

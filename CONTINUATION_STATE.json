@@ -1148,12 +1148,32 @@
     },
     {
       "path": "research/probes/p4_ane_full_platform/launch_observed.ps1",
-      "purpose": "EV-0419 source-only prepared-build Administrator PowerShell handoff, same-session ordinary-user helper and held-handle exit; unparsed/unexecuted on Windows.",
+      "purpose": "EV-0420 prepared-build receipt digest verification added to existing held-helper ordinary-user launcher; native execution pending.",
       "status": "implemented"
     },
     {
       "path": "docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md",
-      "purpose": "EV-0419 remaining offline build/staging contract with prior lock/cache/toolchain pins and launch boundaries; not an executable grant.",
+      "purpose": "EV-0420 consolidated one-use build/target candidate and exact proposed approval scope, not admitted or issued.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_full_platform/build_job.py",
+      "purpose": "EV-0420 bounded suspended Windows build process job runner, cap/readback/deadline/settlement source; not executed on Windows.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_full_platform/regress_affected.py",
+      "purpose": "EV-0420 affected WSL regression driver, exact revised blob syntax checked; 9 local helper checks at earlier cleanup revision, 33 actual retained Node cases rerun; full owner batch pending.",
+      "status": "tested"
+    },
+    {
+      "path": "research/probes/p4_ane_full_platform/build_batch.py",
+      "purpose": "EV-0420 pinned source staging, reviewed cache/graph, scoped regression, signed C#/locked offline Rust build and prepared receipt driver source; Windows execution pending.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_full_platform/build_and_launch.ps1",
+      "purpose": "EV-0420 single candidate entrypoint with protected attempt and build/launch chaining; PowerShell parser and execution pending.",
       "status": "implemented"
     }
   ],
@@ -1163,7 +1183,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0419 9/9 new isolated Node receipt checks +10/10 unchanged EV-0418 journey cases rerun, 2/2 separate CLI synthetic file checks; target entry/CLI syntax passed. Exact source pins. Outer job, prepared-build PowerShell handoff and target entry source connected; native compile and PowerShell parser/runtime unexecuted. EV-0417 14/14, EV-0416 12/12, EV-0415 31/31 and EV-0412 152/152 retained at prior pins. ANE 8/9.",
+    "evidenceSummary": "EV-0420 consolidated offline build/staging/target source candidate; 33/33 retained Node checks rerun, 9/9 helper checks at pre-cleanup revision, exact revised WSL helper Python syntax verified. Full 68-check owner batch, new Windows build/job and PowerShell execution unverified. EV-0419 and earlier evidence retained. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1302,7 +1322,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0419 outer job and prepared-build launcher source connected; 9/9 new Node cases, 10/10 rerun unchanged journey, 2/2 CLI checks. Native and PowerShell source not compiled/parsed here. Remaining integrated offline build/staging runner, read-only owner-local toolchain/cache/rights/runtime checks and fresh explicit compile/target authority. No actual full ordinary-user host/custody evidence.",
+      "summary": "EV-0420 consolidated source candidate prepared, not issued. Fresh explicit approval required for one offline build and target batch, including proposed build-only 1 GB owned-job commit ceiling and 500 MB reserve, 900-second Rust build bound, 68 affected no-effect WSL assertions, one 350 MB combined ordinary-user target journey. Current local tools/cache and native compilation/PowerShell/runtime unverified. No automatic replay.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1329,7 +1349,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "438d877769f01da72a0be46b60083438e0565cbd",
+      "remoteHeadSha": "8b3ffe7de758e25e86c0a6e19854be534553800c",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1338,7 +1358,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0419 outer job, target entry, paired receipt and prepared-build PowerShell launcher source implemented; new 9/9 isolated Node and 2/2 CLI file checks, 10/10 prior journey rerun. Next deliver actual consolidated offline build/staging runner according to docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md: reuse EV-0060 store lock/review and EV-0266 Node/presenter pins, verify exact current cache/unpacked bytes and rights, stage only pinned tracked source into fresh protected ignored attempt, run targeted transport/ledger/host regression, bounded signed inbox C# and locked offline Rust build with owned process containment, then emit prepared.json and invoke existing launch_observed.ps1 only after fresh applicable approval. No false prepared receipt, no target compilation/launch in this turn. Owner-local inventory inaccessible here; current local state unknown. Native source and PowerShell unverified on target. Preserve original FX-14/15, ANE 8/9; P4 2/5,1/3; overall 13/33,4/11. No replay/acquisition/install/settings/CI/production/P5/A7/release; R0.",
+  "nextAuthorizedAction": "EV-0420 consolidated one-use source candidate delivered; no further speculative preparation. Obtain explicit fresh owner approval for exactly one bounded offline build plus ordinary-user synthetic target attempt per docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md (including build-only job ceiling 1000000000, 500000000 reserve, 900-second Rust cap; 68 scoped no-effect WSL tests; existing 350000000 target limit and 95/115-second bounds, two popups/four callbacks). Record exact candidate containing commit and authority before issuance; then provide one pinned Administrator PowerShell command to invoke build_and_launch.ps1. Current owner-local state/cache/toolchain and native source execution remain unknown; any STOP/UNKNOWN preserve and reconcile, no replay. ANE 8/9, P4 2/5 and 1/3, overall 13/33 and 4/11; FX-14/15 remain separate. No acquisition/install/settings/CI/production/P5/A7/release; R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1663,6 +1683,10 @@
     {
       "path": "docs/evidence/2026-12-14-EV-0419-ane-outer-job-and-launcher.md",
       "role": "EV-0419 9 new Node checks, 10 retained journey checks rerun, 2 CLI file checks; outer job and launch source; build/staging and target pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-14-EV-0420-ane-consolidated-build-candidate.md",
+      "role": "EV-0420 integrated build/target source candidate, 33 retained Node cases rerun, 9 helper checks, revised regression helper syntax; fresh exact approval and real Windows batch pending."
     }
   ],
   "existingGovernance": {
@@ -1695,6 +1719,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "643766182bdf3ee5bf2aec24bdc163238e3843471b2598999b65957c5927964f"
+    "canonicalSha256": "09e6d03a28e8dd522c93aa5ba7d0c67972681e10f376e6b518351e267c1137c5"
   }
 }
