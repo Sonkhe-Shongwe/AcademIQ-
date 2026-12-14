@@ -51,7 +51,8 @@
         "Source-only: choose smallest decisive native isolation/settlement contract; complete affected receipt and custody readiness. A shorter run needs separate explicit admission and cannot satisfy the existing exact nine-process full acceptance. No Windows effects, restaging, compilation, historical regression replay, resource/acceptance changes or automatic retries. Live state governs.",
         "Exact pre-maintenance state docs/evidence/history/2026-12-14-EV-0450-pre-maintenance-continuation.json, original blob 66e80e45d984fcd22d321d030397fb206dca03b6 and pinned parent 0537e286458f093d7de20e765217101e69fbc96f, retains all 46 prior prerequisite entries, approval wording, limits, source pins and artifact/reference inventories. Prior EV-0383 archive retained. Historical only, never executable authority. No governing scope, hold, acceptance or earned count change.",
         "EV-0451: four new actual Linux Node v22.16.0 child-pipe tests at exact current JS client pins (4/4, 812.023196 ms): custody READY and 65537-byte two-chunk write/read using Win32 path grammar, actual typed journal client CLAIM/PRESENTED/CLOSED and clean EOF settlement; separate synthetic reopen peer preseeded with CLOSED row and duplicate claim denial (not durable persistence); journal startup rejection identifies journal/EXCHANGE/CHILD_EXIT and fences custody; platform rejects close before journal settlement. Two Python pure contract tests pass (2/2): exact fresh source delta and prior paired STOP binding with negative cases. No Windows binaries executed. Comparison with EV-0440 candidate: 112 ->114 target source blobs, eight changed and two added, no removal; entire src/native blob inventory unchanged. Five retained binary pins can be reused subject to custody admission, not rebuilt. New contract helper is not a staging runner; actual prior receipt files not independently accessible. Choose one future full nine-process target, not a separate shortened native diagnostic. The full journey already opens, settles and reopens the same native workers and now has role/stage/first-failure reporting; shorter component sequence would not meet the original outer gate. Integrate the tested exact delta and previous paired STOP into a single fresh protected custody transaction, bind applicable changed-source verification without presenting historical 68 as current, verify PowerShell syntax, then seek one exact approval for that staging and direct fresh-shell full target. No new native compiler, no historical regression replay, no separate component target, no automatic retry. Source-only until exact approval; old issued workspaces immutable. Historical native cause unknown, actual target mandatory. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
-        "EV-0452 no-build candidate staged in source only; four synthetic staging tests, prior and affected receipt separation. Fresh protected workspace and native issuance not authorized. Explicit approval for one exact candidate batch required. docs/evidence/2026-12-14-EV-0452-ane-no-build-acceptance-candidate.md"
+        "EV-0452 no-build candidate staged in source only; four synthetic staging tests, prior and affected receipt separation. Fresh protected workspace and native issuance not authorized. Explicit approval for one exact candidate batch required. docs/evidence/2026-12-14-EV-0452-ane-no-build-acceptance-candidate.md",
+        "ADR-068 / EV-0453: explicit one-use owner authority for candidate 338da8f69e9f41331d4d542c288915a725dc2353, run.ps1 blob 7ca8506ce4e04de99ef933b3cac95df499c38383, stage e5381ea26b10b0e6ec061b440938d8d7d83118e0, contract f3b69f169f8ae7a9f7f802beb2396baaa65a2a7f, launcher 25cc6e0e4db83db52c53f64b39ba1a1261e32ebd. PREPARED authority only, not issued or locally staged. Existing Administrator x64 Windows PowerShell 5.1; pinned source parser and provenance preflight, fresh protected .academiq-local/p4-ane-end/.academiq-local/p4-ane-0434, copy five existing binary pins, then separate fresh NoProfile parent and ordinary-user Explorer issuance. Exact full nine-process acceptance, zero active, clean paired receipts, 350000000 aggregate, 500000000 reserve, 150000000 parent, 50000000 helper, original deadlines and all original acceptance predicates unchanged. 68 historical regression results remain historical; 23 synthetic tests and four staging tests only at recorded scope. No recompilation, historical regression replay, automatic retry, new dependencies, settings, installation, CI, private transfer, P5, A7 or release. R0. Preserve both previous issued workspaces. All ADR-051–067 consumed. Any STOP or unknown, preserve and reconcile; no replay, including after clipboard failure. No native evidence yet."
       ],
       "authorizationRequired": false
     },
@@ -93,7 +94,7 @@
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
     "decisionRegisterRef": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-    "latestAdr": "ADR-067"
+    "latestAdr": "ADR-068"
   },
   "phases": [
     {
@@ -1151,7 +1152,7 @@
     },
     {
       "path": "docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md",
-      "purpose": "EV-0452 no-build candidate and pending exact one-use approval; prior routes parked, no executable command admitted.",
+      "purpose": "EV-0453 ADR-068 exact one-use no-build batch admitted, terminal clipboard handoff; PREPARED authority, not issued.",
       "status": "implemented"
     },
     {
@@ -1291,7 +1292,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0452 4/4 actual Linux Python synthetic staging transaction tests at exact pins; 114 runtime blobs unchanged from EV-0451, original native code/binaries unchanged. PowerShell launch/parser and native acceptance unverified; 68 historical checks separate from 23 synthetic. Await exact authority, ANE 8/9.",
+    "evidenceSummary": "EV-0453 explicit exact ADR-068 authority recorded; EV-0452 tested synthetic staging evidence retained, exact pins verified. No actual owner-local staging or target yet; PowerShell parser/runtime and native acceptance unverified. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1430,11 +1431,22 @@
     {
       "id": "AQ-P4-PROCESS-CHANNEL",
       "severity": "high",
-      "summary": "EV-0452 no-build custody and full-run handoff implemented; 4/4 synthetic staging tests. PowerShell parser/runtime and actual Windows native acceptance unverified. Await explicit one-use candidate approval; all prior routes parked.",
+      "summary": "EV-0453 ADR-068 one no-build batch admitted; authority PREPARED, not issued. PowerShell parser, local provenance and actual Windows native acceptance pending; prior routes parked.",
       "blockingTarget": "ANE-09 and original P4 M03-M05/FX-14/15"
     }
   ],
-  "interruptedOperation": null,
+  "interruptedOperation": {
+    "operationId": "EV-0453",
+    "phase": "A6",
+    "package": "A6",
+    "startedAt": "2026-12-14",
+    "lastSafeStep": "PREPARED authority recorded; no owner-local staging or target issuance observed.",
+    "pendingSteps": [
+      "One exact protected staging and full ordinary-user target batch",
+      "Reconcile actual terminal receipt, preserve failures or unknown outcomes; no replay"
+    ],
+    "resumeHint": "If invocation has occurred or is uncertain, inspect existing evidence only; do not rerun. All prior routes consumed."
+  },
   "branchOwnership": {
     "activeBranch": "main",
     "ownerAgent": "unassigned",
@@ -1457,7 +1469,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "e1c387f2732153d36acb0bb952095b20b0acbacb",
+      "remoteHeadSha": "338da8f69e9f41331d4d542c288915a725dc2353",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1466,7 +1478,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0452 no-build candidate source complete, 4/4 synthetic staging tests; await explicit owner approval for one EV-0453 protected staging plus fresh-shell ordinary-user full nine-process acceptance at EV-0452 containing commit, run.ps1 blob 7ca8506ce4e04de99ef933b3cac95df499c38383. Target-local PowerShell parser and provenance gates before effects; no automatic retry or native recompilation. 68 historical regression checks remain historical, 23 synthetic checks exact-scope only, no acceptance claim. Preserve old workspaces, limits, original requirements and all holds. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
+  "nextAuthorizedAction": "EV-0453 ADR-068 PREPARED authority, not issued. Owner executes one exact no-build protected staging and full nine-process ordinary-user target at 338da8f69e9f41331d4d542c288915a725dc2353, runner 7ca8506ce4e04de99ef933b3cac95df499c38383, per docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md. Existing Administrator Windows PowerShell 5.1, pinned parser/preflight, fresh target shell, no replay. Return terminal JSON. STOP/UNKNOWN preserve and reconcile. No new compiler, historical regression replay, limit or acceptance changes. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1927,6 +1939,10 @@
     {
       "path": "docs/evidence/2026-12-14-EV-0452-ane-no-build-acceptance-candidate.md",
       "role": "EV-0452 candidate source and actual staging tests; exact one-use authority required."
+    },
+    {
+      "path": "docs/evidence/2026-12-14-EV-0453-ane-no-build-target-admitted.md",
+      "role": "EV-0453 ADR-068 exact owner one-use approval, authority PREPARED not issued."
     }
   ],
   "existingGovernance": {
@@ -1959,6 +1975,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "0cccdff28667efc319f01e59a9f5e0d57e248eef93ebefb981a837253fc2595d"
+    "canonicalSha256": "c1be227d354e5772f4e64b1b1036aa0349648cc2dea650a3838717fab0953516"
   }
 }

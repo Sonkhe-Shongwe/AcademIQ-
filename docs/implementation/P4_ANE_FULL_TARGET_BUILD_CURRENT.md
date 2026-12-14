@@ -1,6 +1,6 @@
 # P4 ANE | Current target handoff
 
-**PARKED. No executable command or target authority.** ANE 8/9 (88.9%); ANE-09 full ordinary-user application/custody acceptance remains open. P4 M03–M05 and FX-14/15 remain open; formal P4 2/5 milestones and 1/3 checks, overall 13/33 checks and 4/11 packages. All Windows execution routes parked, ADR-051–067 consumed; no executable handoff.
+**EV-0453 ADR-068 admitted once. PREPARED authority, not issued.** ANE 8/9 (88.9%); ANE-09 full ordinary-user application/custody acceptance remains open. P4 M03–M05 and FX-14/15 remain open; formal P4 2/5 milestones and 1/3 checks, overall 13/33 checks and 4/11 packages. Prior routes parked, ADR-051–067 consumed; only exact ADR-068 batch admitted.
 
 ## Current evidence and blocker
 
@@ -16,17 +16,43 @@ EV-0445 actual ordinary-user host resource compliance: conservative aggregate 30
 
 ## Reuse and acceptance boundaries
 
-- Preserve original .academiq-local/p4-ane-0434 and .academiq-local/p4-ane-final attempts, prepared pins, binary/receipt/source provenance, raw logs, lock/cache/rights and historical UNKNOWN. No deletion, new staging or local synchronization claim.
+- Preserve original .academiq-local/p4-ane-0434 and .academiq-local/p4-ane-final attempts, prepared pins, binary/receipt/source provenance, raw logs, lock/cache/rights and historical UNKNOWN. No deletion or local synchronization claim; only exact ADR-068 fresh protected staging admitted.
 - Existing 350000000-byte aggregate ceiling, 500000000-byte reserve, 150000000-byte parent and 50000000-byte helper envelopes, 95/115-second target bounds, ordinary-user token/session and exact admission remain. Two distinct notifications, four callbacks, consent/mutation fence, native custody/journal and durable restart without duplicate replay. Full outer acceptance requires nine total job process instances, zero active, zero limit terminations and clean paired settlement.
-- Shorter component evidence is diagnostic only, needs separate applicable approval and cannot satisfy full acceptance. No new effects, compile, regression replay, dependencies, settings, installation, CI, private transfer, P5, A7 or release. R0.
+- Shorter component evidence is diagnostic only, needs separate applicable approval and cannot satisfy full acceptance. No effects beyond exact ADR-068, compile, regression replay, dependencies, settings, installation, CI, private transfer, P5, A7 or release. R0.
 
-## Current candidate (not admitted)
+## Exact one-use execution handoff
 
-EV-0452: one no-build full acceptance candidate implemented outside the 114-file target runtime inventory. Fresh protected .academiq-local/p4-ane-end/.academiq-local/p4-ane-0434 only; original issued attempts remain read-only. Stage validates exact prior prepared SHA-256, paired EV-0445/0446 STOP/claim/entry, six retained receipts, five binary SHA-256 values, old 112 blobs and exact eight changed/two added delta, unchanged native tree and 18 current evidence/source pins; exclusive copy and rehash; separate historical 68 regression checks from 23 synthetic tests (not full affected-regression or Windows acceptance), eight new receipt hashes, no target or compilation. Four actual Linux Python staging tests pass at exact blobs (0.630 s) using temporary synthetic Git repositories, simulated retained receipts and small synthetic binaries; tests verify 112->114 transfer, old byte preservation, replay refusal and rejection before copy of changed native tree, tampered receipt, wrong binary. Windows ACL/real binary copy and actual native journey unverified.
+ADR-068 / EV-0453: explicit one-use owner authority for candidate 338da8f69e9f41331d4d542c288915a725dc2353, run.ps1 blob 7ca8506ce4e04de99ef933b3cac95df499c38383, stage e5381ea26b10b0e6ec061b440938d8d7d83118e0, contract f3b69f169f8ae7a9f7f802beb2396baaa65a2a7f, launcher 25cc6e0e4db83db52c53f64b39ba1a1261e32ebd. PREPARED authority only, not issued or locally staged. Existing Administrator x64 Windows PowerShell 5.1; pinned source parser and provenance preflight, fresh protected .academiq-local/p4-ane-end/.academiq-local/p4-ane-0434, copy five existing binary pins, then separate fresh NoProfile parent and ordinary-user Explorer issuance. Exact full nine-process acceptance, zero active, clean paired receipts, 350000000 aggregate, 500000000 reserve, 150000000 parent, 50000000 helper, original deadlines and all original acceptance predicates unchanged. 68 historical regression results remain historical; 23 synthetic tests and four staging tests only at recorded scope. No recompilation, historical regression replay, automatic retry, new dependencies, settings, installation, CI, private transfer, P5, A7 or release. R0. Preserve both previous issued workspaces. All ADR-051–067 consumed. Any STOP or unknown, preserve and reconcile; no replay, including after clipboard failure. No native evidence yet.
 
-Pending exact owner approval only: one EV-0453 batch using EV-0452 containing commit and exact run.ps1 blob 7ca8506ce4e04de99ef933b3cac95df499c38383. Existing Administrator Windows PowerShell 5.1, pinned launcher parser preflight before workspace creation, stage once then a distinct fresh x64 Administrator PowerShell -NoProfile parent invokes existing ordinary-user Explorer route. Preserve exact nine-process, 350000000/500000000, parent/helper, 95/115-second and all original acceptance requirements. Return sanitized terminal JSON, clipboard best-effort after output, no automatic retry. PowerShell not available agent-side; syntax and actual target-local provenance are fail-closed preflight gates. No historical regression replay, new compiler, separate native diagnostic, settings, dependencies, CI, P5/A7/release. If any STOP or unknown, reconcile and park. No authority implied until separately recorded. ANE remains 8/9, formal P4 2/5 and 1/3, overall 13/33 and 4/11, FX-14/15 open.
+From the primary clone in Administrator Windows PowerShell 5.1, run once:
 
-[EV-0452 evidence](../evidence/2026-12-14-EV-0452-ane-no-build-acceptance-candidate.md). [Run source](../../research/probes/p4_ane_end/run.ps1). [Live state](../../CONTINUATION_STATE.json) owns execution authority. No owner-local command admitted now.
+```powershell
+$ErrorActionPreference = 'Stop'
+try {
+    git -c http.version=HTTP/1.1 fetch origin main
+    if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
+
+    $rev = '338da8f69e9f41331d4d542c288915a725dc2353'
+    $ref = "${rev}:research/probes/p4_ane_end/run.ps1"
+    $pin = git rev-parse $ref
+    if ($LASTEXITCODE -ne 0 -or $pin -cne '7ca8506ce4e04de99ef933b3cac95df499c38383') {
+        throw 'RUNNER_PIN'
+    }
+
+    $source = git show $ref
+    if ($LASTEXITCODE -ne 0) { throw 'SOURCE_READ' }
+    $script = [scriptblock]::Create(($source -join [char]10))
+    & $script -CandidateRevision $rev
+} catch {
+    $reason = $_.Exception.Message
+    if ($reason -cnotmatch '^[A-Z_]{1,64}$') { $reason = 'HANDOFF_EXCEPTION' }
+    $json = [ordered]@{status='STOP_OR_UNKNOWN';reason=$reason;noReplay=$true} | ConvertTo-Json -Compress
+    $json
+    try { Set-Clipboard -Value $json -ErrorAction Stop } catch {}
+}
+```
+
+Paste the terminal JSON. Runner copies it after completion; do not rerun if clipboard fails. [Live state](../../CONTINUATION_STATE.json) owns authority. [EV-0453 evidence](../evidence/2026-12-14-EV-0453-ane-no-build-target-admitted.md).
 
 ## Historical commands and full evidence
 
