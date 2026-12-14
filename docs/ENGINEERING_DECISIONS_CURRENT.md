@@ -1,6 +1,6 @@
 # AcademIQ | Decision register
 
-**Current decision:** ADR-024 phased portable A6, ADR-046 original P4 closure before P5, ADR-050 ANE primary. ADR-051–059 consumed. ADR-059 STOP before build/target, EV-0422 corrected launcher source pending fresh exact approval. Original FX-14/15, TG/AC/F and production obligations retained. No acquisition, install, settings, CI, P5, A7 or release. [Live state](../CONTINUATION_STATE.json) controls action and [phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) controls holds.
+**Current decision:** ADR-024 phased portable A6, ADR-046 original P4 closure before P5, ADR-050 ANE primary. ADR-051–059 consumed. ADR-060 / EV-0423 admits one exact corrected EV-0422 candidate `afb1333ef0e6440cf4a0230f8990067a1dc5f4fe`, PREPARED not ISSUED. Original FX-14/15, TG/AC/F and production obligations retained. No acquisition, install, settings, CI, P5, A7 or release. [Live state](../CONTINUATION_STATE.json) controls action and [phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) controls holds.
 
 | ID | Decision | Status |
 | --- | --- | --- |
@@ -255,3 +255,8 @@ ADR-059 / EV-0421: Owner expressly authorises one bounded EV-0420 offline build 
 [Evidence](evidence/2026-12-14-EV-0421-ane-full-target-admitted.md); [handoff](implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md).
 
 ADR-059 disposition (EV-0422): consumed by preflight STOP/BATCH_EXCEPTION. Owner diagnostic identifies Object[] op_BitwiseAnd in Plain() line 6; five attempt/claim flags false. No compile or target reached. Corrected source-only candidate, fresh exact authority required; no replay. [Evidence](evidence/2026-12-14-EV-0422-ane-preflight-path-recovery.md).
+
+## ADR-060 | Corrected ANE preflight recovery (adopted 2026-12-14)
+
+ADR-060 / EV-0423: Owner explicitly authorises one corrected EV-0422 verification attempt at exact candidate afb1333ef0e6440cf4a0230f8990067a1dc5f4fe (tree 8c33ae315ce1b1f19f1976ba579ae05eb17badcb), under unchanged ADR-059 safeguards, resource limits and acceptance requirements. Prior ADR-059 consumed by preflight STOP, no replay; absent attempt/claim flags retained. Scalar path self-check before creation; exact private custody, lock/review/cache/runtime checks, 68 affected WSL assertions, signed inbox C# and locked offline Rust two-worker build, build-only 1000000000-byte job cap, 500000000 reserve, 900-second Rust limit, all other limits retained. One ordinary-user synthetic Explorer target only after genuine PREPARED receipt, 350000000 combined cap, 500000000 reserve, 95/115-second bounds, two popups/four owned callbacks, consent/mutation/restart, exact process settlement and paired receipts. No acquisition/install/settings/global changes/CI/production/P5/A7/release, R0. PREPARED not ISSUED; STOP/UNKNOWN reconcile, no retry. Original FX-14/15 and formal obligations retained.
+[Evidence](evidence/2026-12-14-EV-0423-ane-corrected-target-admitted.md); [handoff](implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md).

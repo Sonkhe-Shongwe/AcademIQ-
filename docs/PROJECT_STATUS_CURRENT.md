@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-14: EV-0422 ADR-059 consumed by owner-returned preflight STOP, no build or target reached. Root-cause scalar path correction, static source checks, fresh approval and Windows self-check/build/target pending. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
+Updated 2026-12-14: EV-0423 / ADR-060 one exact corrected EV-0422 candidate admitted under unchanged limits, PREPARED not ISSUED. EV-0422 preflight STOP retained; Windows self-check, 68 checks, native build and target pending. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
 
 ## Product development dashboard (primary)
 
@@ -106,7 +106,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [EV-0422 corrected preflight candidate](evidence/2026-12-14-EV-0422-ane-preflight-path-recovery.md), [proposed corrected batch](implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md). Fresh exact approval before one corrected owner invocation. Original FX-14/15 and M03-M05 remain open.
+Next: [ADR-060 / EV-0423](evidence/2026-12-14-EV-0423-ane-corrected-target-admitted.md), [admitted corrected batch](implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md). One exact pinned owner invocation, reconcile terminal evidence. Original FX-14/15 and M03-M05 remain open.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).
