@@ -1,0 +1,11 @@
+# EV-0468 | ADR-072 exact two-build target admission
+
+Owner wording:
+
+> I authorise one EV-0467 observer and GUI presenter-only compilation, protected staging and full ordinary-user Windows acceptance run at commit c0a858e78390e21a9661e95404de30546ceb8d79, reusing the three verified binaries, preserving all previous evidence, resource limits, process containment and acceptance requirements. No Rust recompilation, historical regression replay or automatic retry.
+
+ADR-072 / EV-0468: exact one-use owner approval for EV-0467 candidate c0a858e78390e21a9661e95404de30546ceb8d79, runner 9ab11d301486792a014cddb37aa637357563d5cf. PREPARED, not ISSUED. Fresh protected .academiq-local/p4-ane-0467/.academiq-local/p4-ane-0434 only. Read-only reconciliation of previous attempts; sequential observer and GUI presenter-only C# builds, pinned compiler helper and asInvoker manifest, each 60 seconds with existing 1000000000-byte build cap and 500000000-byte reserve. Reuse host, custody and journal binaries subject to preflight. One ordinary-user full target, bounded attribution, exact job membership and existing 350000000 aggregate, 500000000 reserve, 150000000 parent, 50000000 helper, eight-active/nine-total, 95/115-second target bounds, all delivery and settlement predicates. No Rust rebuild, historical regression replay, automatic retry, breakaway, telemetry activation, settings, install, CI, private transfer, P5/A7/release or relaxed acceptance. R0. STOP/UNKNOWN preserve and reconcile, no replay.
+
+Live main matched the approved source revision. Independently reverified five candidate runner/test pins, 35 evidence pins and two compiler-input pins (recovery job helper and asInvoker manifest). EV-0467 14/14 synthetic staging tests and 22/22 pure assertions retained at exact pins, not rerun. No candidate source modified. Owner-local raw receipts, local dirty state and unpublished work inaccessible; local preflight required. Actual C# compilation, PowerShell runtime, Windows detachment, named job access, GUI inherited pipe communication and full acceptance remain unverified. Two historical process identities remain unresolved. No additional earned credit.
+
+Only [current handoff](../implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md) is executable under this one-use approval. Expected parent c0a858e78390e21a9661e95404de30546ceb8d79.

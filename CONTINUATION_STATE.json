@@ -66,7 +66,8 @@
         "ADR-071 / EV-0464: one-use exact owner approval for EV-0463 candidate d19ed801bd613ec55c7253704a688ed659fe7e63, runner b41428c484b8718f3a31db60649601c8da275bd9. PREPARED, not ISSUED. Fresh protected .academiq-local/p4-ane-0463/.academiq-local/p4-ane-0434 only. Reconcile three prior issued STOPs and preserve prior workspaces. Compile observer only using pinned recovery job helper, 60-second compiler bound, historical build-only 1000000000-byte cap and 500000000-byte reserve. Reuse host, custody, journal and presenter subject to local preflight. One full ordinary-user target with bounded attribution; no historical regression replay, automatic retry, Rust build, settings, installs, CI, private transfer, P5, A7 or release. R0. Original target 350000000 aggregate, 500000000 reserve, 150000000 parent, 50000000 helper, eight-active/nine-total job limits, 95/115-second target bounds and all acceptance predicates unchanged. STOP/UNKNOWN preserve and reconcile, no replay. docs/evidence/2026-12-15-EV-0464-ane-attribution-target-admitted.md",
         "EV-0465 reconciles EV-0464/ADR-071 issued STOP, authority consumed. Corrected observer compiled/staged and target issued per owner-returned terminal projection; raw build provenance unavailable to connector. Outer RESOURCE_OR_JOB/HOST_OBSERVE; first violated predicate TOTAL_PROCESSES at sample 67, total 11, active 9 despite configured active cap 8, limitTerminations 0. Terminal total 11, active 0, host exit 1, forced cleanup, limited token and assignment before resume true. Aggregate peak 276017152 bytes (184320000 job + 91697152 external), minimum reserve 962191360, first-fault reserve 1097826304; memory/reserve pass. 67 snapshots; nine distinct observed identities: host 1, observer 1, custody 1, journal 0, presenter image 2, System32 conhost candidates 4, OpenConsole/unknown/unreadable images 0. Two cumulative instances unreconciled; verified OS helpers 0; list/identity/overflow counters 0. No targetFailure projected; no inference of delivery, restart or clean settlement. docs/evidence/2026-12-15-EV-0465-ane-console-host-attribution-stop.md",
         "EV-0466 source-only console allocation correction. Outer host uses DETACHED_PROCESS with suspended/unicode flags; Node observer/bootstrap/custody/journal/presenter supervisor launches use explicit Windows-only console detachment, retain three redirected pipes, references, admission, abort and settlement. Shared portable default unchanged. Separate presenter source candidate binds inherited pipe streams explicitly for a future GUI-subsystem build, original presenter source and evidence retained. 10/10 pure V8 option checks, 12/12 static original supervisor guard checks, 11/11 static route checks. No new executable, C# build or runtime verification. Exact Node bundled libuv source could not be obtained; upstream behavior corroborates only. Two historical identities remain unknown. docs/evidence/2026-12-15-EV-0466-ane-console-allocation-correction.md",
-        "EV-0467 consolidated console-detachment candidate: sequential observer and GUI presenter-only C# builds, three retained host/Rust binaries; exact nonce-named job membership check at each independent role admission via short-lived query-only handle, explicit measured active<=8, exact total==9, original job/settlement and all resource gates; protected build-derived presenter digest/size/x64 GUI PE identity checked in staging, launcher, host and presenter preflight. Prior four issued attempts read-only reconciled. 14/14 actual Linux synthetic staging tests, 11/11 pure PE and 11/11 pure attribution assertions, 12 JS syntax and 14 static guard checks, 35/35 exact evidence pins, 112→125 scope (12 changed,13 added,zero removed), 75/75 native Rust source blobs unchanged. First synthetic run caught PE signature literal error, corrected and all 14 passed. No C# compilation, actual Windows target or new authority. docs/evidence/2026-12-15-EV-0467-ane-console-free-verification-candidate.md"
+        "EV-0467 consolidated console-detachment candidate: sequential observer and GUI presenter-only C# builds, three retained host/Rust binaries; exact nonce-named job membership check at each independent role admission via short-lived query-only handle, explicit measured active<=8, exact total==9, original job/settlement and all resource gates; protected build-derived presenter digest/size/x64 GUI PE identity checked in staging, launcher, host and presenter preflight. Prior four issued attempts read-only reconciled. 14/14 actual Linux synthetic staging tests, 11/11 pure PE and 11/11 pure attribution assertions, 12 JS syntax and 14 static guard checks, 35/35 exact evidence pins, 112→125 scope (12 changed,13 added,zero removed), 75/75 native Rust source blobs unchanged. First synthetic run caught PE signature literal error, corrected and all 14 passed. No C# compilation, actual Windows target or new authority. docs/evidence/2026-12-15-EV-0467-ane-console-free-verification-candidate.md",
+        "ADR-072 / EV-0468: exact one-use owner approval for EV-0467 candidate c0a858e78390e21a9661e95404de30546ceb8d79, runner 9ab11d301486792a014cddb37aa637357563d5cf. PREPARED, not ISSUED. Fresh protected .academiq-local/p4-ane-0467/.academiq-local/p4-ane-0434 only. Read-only reconciliation of previous attempts; sequential observer and GUI presenter-only C# builds, pinned compiler helper and asInvoker manifest, each 60 seconds with existing 1000000000-byte build cap and 500000000-byte reserve. Reuse host, custody and journal binaries subject to preflight. One ordinary-user full target, bounded attribution, exact job membership and existing 350000000 aggregate, 500000000 reserve, 150000000 parent, 50000000 helper, eight-active/nine-total, 95/115-second target bounds, all delivery and settlement predicates. No Rust rebuild, historical regression replay, automatic retry, breakaway, telemetry activation, settings, install, CI, private transfer, P5/A7/release or relaxed acceptance. R0. STOP/UNKNOWN preserve and reconcile, no replay. docs/evidence/2026-12-15-EV-0468-ane-console-free-target-admitted.md"
       ],
       "authorizationRequired": false
     },
@@ -108,7 +109,7 @@
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
     "decisionRegisterRef": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-    "latestAdr": "ADR-071"
+    "latestAdr": "ADR-072"
   },
   "phases": [
     {
@@ -1371,7 +1372,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0467: corrected 14/14 actual Linux synthetic staging, 11/11 PE and 11/11 attribution pure checks, 35/35 pins, 125 target source pins; two C# builds/Windows acceptance pending. ANE 8/9.",
+    "evidenceSummary": "EV-0468: 42/42 source/compiler-input pins matched; EV-0467 14/14 synthetic staging and 22/22 pure checks retained, not rerun. Windows execution pending. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1510,11 +1511,22 @@
     {
       "id": "AQ-P4-PROCESS-CHANNEL",
       "severity": "high",
-      "summary": "EV-0467 console-free two-build candidate integrated, synthetic staging verified; actual named job, detachment, GUI pipes and Windows full acceptance pending exact owner approval. Two historical identities unresolved.",
+      "summary": "EV-0468 exact EV-0467 two-build candidate approved PREPARED, not issued. Actual Windows compilation, console suppression, GUI pipes, exact job membership and acceptance pending; two historical identities unresolved.",
       "blockingTarget": "ANE-09 and original P4 M03-M05/FX-14/15"
     }
   ],
-  "interruptedOperation": null,
+  "interruptedOperation": {
+    "operationId": "EV-0468",
+    "phase": "A6",
+    "package": "A6",
+    "startedAt": "2026-12-15",
+    "lastSafeStep": "PREPARED exact owner approval for EV-0467; five runner/test, 35 evidence and two compiler-input pins matched; no local staging, compilation or target issuance observed.",
+    "pendingSteps": [
+      "One sequential observer and GUI presenter-only C# build and protected staging, followed by one full ordinary-user Windows acceptance attempt",
+      "Reconcile terminal JSON and any bounded attribution; preserve STOP or unknown evidence"
+    ],
+    "resumeHint": "If invocation occurred or is uncertain, reconcile existing receipts only. No retry or replay. All earlier grants consumed."
+  },
   "branchOwnership": {
     "activeBranch": "main",
     "ownerAgent": "unassigned",
@@ -1537,7 +1549,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "8b21a3a2870fb8039b0152e6e7861f1817d4c178",
+      "remoteHeadSha": "c0a858e78390e21a9661e95404de30546ceb8d79",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1546,7 +1558,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0467 source-verified consolidated candidate, not issued. Await one exact explicit owner approval for sequential observer and GUI presenter-only compilation, fresh protected staging in .academiq-local/p4-ane-0467/.academiq-local/p4-ane-0434 and one full ordinary-user Windows acceptance attempt at the published candidate. Reuse three retained binaries, preserve all previous evidence, original nine-total/eight-active, memory/reserve/identity/settlement requirements and bounded attribution; no Rust rebuild, historical regression replay, automatic retry, settings, telemetry activation, breakaway, count relaxation, P5/A7/release. No native compilation/staging/target before approval. All prior grants consumed. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
+  "nextAuthorizedAction": "EV-0468 ADR-072 PREPARED, not issued. Execute one exact EV-0467 two-C# build, protected staging and full ordinary-user target at c0a858e78390e21a9661e95404de30546ceb8d79, runner 9ab11d301486792a014cddb37aa637357563d5cf, using docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md. Return terminal JSON including bounded attribution if available. STOP/UNKNOWN preserve and reconcile, no replay. Original resource and acceptance requirements unchanged. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2067,6 +2079,10 @@
     {
       "path": "docs/evidence/2026-12-15-EV-0467-ane-console-free-verification-candidate.md",
       "role": "EV-0467 integrated two-C# candidate, 14/14 actual Linux synthetic staging, 22 pure checks, 35 evidence pins; owner approval pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-15-EV-0468-ane-console-free-target-admitted.md",
+      "role": "EV-0468 ADR-072 exact one-use two-C# build and target approval, PREPARED not issued."
     }
   ],
   "existingGovernance": {
@@ -2099,6 +2115,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "a2216791e7320655d0f698b72af60cd82b2ded20a26ac1ff6e2f8f842e4b60f7"
+    "canonicalSha256": "e94f1dc2887b9993f5821ee712a3b988cb34ea41ecd4cad28386c1d745c9b777"
   }
 }

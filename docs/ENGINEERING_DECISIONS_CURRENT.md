@@ -320,3 +320,9 @@ ADR-071 disposition: consumed by issued count-only STOP, [EV-0465](evidence/2026
 EV-0466 source-only correction: [EV-0466](evidence/2026-12-15-EV-0466-ane-console-allocation-correction.md). Console detachment scoped to full target; GUI presenter candidate requires protected new build provenance, original acceptance unchanged. ADR-071 remains consumed.
 
 EV-0467 source-only integration: [EV-0467](evidence/2026-12-15-EV-0467-ane-console-free-verification-candidate.md). Two C# builds and three retained binaries, exact job identity and active-count gate; 14/14 synthetic staging tests. No native build/target authority. Original acceptance unchanged.
+
+## ADR-072 | Exact EV-0467 two-build target admission (adopted 2026-12-15)
+
+ADR-072 / EV-0468: exact one-use owner approval for EV-0467 candidate c0a858e78390e21a9661e95404de30546ceb8d79, runner 9ab11d301486792a014cddb37aa637357563d5cf. PREPARED, not ISSUED. Fresh protected .academiq-local/p4-ane-0467/.academiq-local/p4-ane-0434 only. Read-only reconciliation of previous attempts; sequential observer and GUI presenter-only C# builds, pinned compiler helper and asInvoker manifest, each 60 seconds with existing 1000000000-byte build cap and 500000000-byte reserve. Reuse host, custody and journal binaries subject to preflight. One ordinary-user full target, bounded attribution, exact job membership and existing 350000000 aggregate, 500000000 reserve, 150000000 parent, 50000000 helper, eight-active/nine-total, 95/115-second target bounds, all delivery and settlement predicates. No Rust rebuild, historical regression replay, automatic retry, breakaway, telemetry activation, settings, install, CI, private transfer, P5/A7/release or relaxed acceptance. R0. STOP/UNKNOWN preserve and reconcile, no replay.
+
+[EV-0468](evidence/2026-12-15-EV-0468-ane-console-free-target-admitted.md). No native acceptance yet.
