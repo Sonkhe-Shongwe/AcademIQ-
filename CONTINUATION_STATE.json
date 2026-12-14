@@ -59,7 +59,8 @@
         "EV-0457 new heartbeat snapshot acquisition and sticky typed fault verified in Linux synthetic scope (11/11); exact historical Windows denial unknown, existing stage manifests historical, all target routes parked. docs/evidence/2026-12-14-EV-0457-ane-heartbeat-snapshot-correction.md",
         "EV-0458 source-only no-build candidate: exact 112→114 target inventory (nine changed, two added, zero removed), 75/75 native blobs unchanged, 20/20 affected evidence pins matched, actual Linux Python 9/9 custody/contract tests (four exact tested blobs); 34 historical scoped synthetic JS checks remain at recorded pins, 68 historical regressions unchanged. Windows File.Replace/descriptor semantics and actual target not verified; exact previous cause unknown. Fresh protected namespace p4-ane-0458 proposed, all prior grants consumed. docs/evidence/2026-12-15-EV-0458-ane-heartbeat-no-build-candidate.md",
         "ADR-070 / EV-0459: one-use exact owner approval for EV-0458 candidate 6a4858a03934b55b2eea9929fbbe5bbf499b41b9, runner 077a5586ac868fbeda35764e0712d154cbbd39b2. PREPARED, not ISSUED. Fresh protected .academiq-local/p4-ane-0458/.academiq-local/p4-ane-0434 only; reconcile both prior STOP pairs and preserve all prior workspaces. Reuse five verified binaries subject to local preflight. No recompilation, historical regression replay, automatic retry, settings changes, dependencies, installation, CI, private transfer, P5, A7 or release. R0. Existing 350000000 aggregate, 500000000 reserve, 150000000 parent, 50000000 helper, 95/115-second deadlines and all full nine-process ordinary-user acceptance predicates unchanged. STOP/UNKNOWN preserve and reconcile; no replay. docs/evidence/2026-12-15-EV-0459-ane-heartbeat-target-admitted.md",
-        "EV-0460 reconciles EV-0459/ADR-070 issued STOP, authority consumed. Outer RESOURCE_OR_JOB/HOST_OBSERVE, final totalProcesses=12 (contract 9), activeProcesses=0, limitTerminations=0, samples=70, jobPeakBytes=198926336, externalPeakBytes=97017856, combined=295944192 <=350000000, minimumReserveBytes=683184128 >=500000000. Ordinary-user limited token and assignment before resume true, host exit 1, forced cleanup. Parent session 2, private 78643200, available 910028800. Source predicate in OuterJob.cs isolates total-process bound, not aggregate memory or reserve. Exact violating sample count and identities of additional instances unknown; post-cleanup total is 12. No targetFailure in projected screenshot; no inferred inner settlement or popup/restart credit. All workspaces preserved; no retry. docs/evidence/2026-12-15-EV-0460-ane-job-process-count-stop.md"
+        "EV-0460 reconciles EV-0459/ADR-070 issued STOP, authority consumed. Outer RESOURCE_OR_JOB/HOST_OBSERVE, final totalProcesses=12 (contract 9), activeProcesses=0, limitTerminations=0, samples=70, jobPeakBytes=198926336, externalPeakBytes=97017856, combined=295944192 <=350000000, minimumReserveBytes=683184128 >=500000000. Ordinary-user limited token and assignment before resume true, host exit 1, forced cleanup. Parent session 2, private 78643200, available 910028800. Source predicate in OuterJob.cs isolates total-process bound, not aggregate memory or reserve. Exact violating sample count and identities of additional instances unknown; post-cleanup total is 12. No targetFailure in projected screenshot; no inferred inner settlement or popup/restart credit. All workspaces preserved; no retry. docs/evidence/2026-12-15-EV-0460-ane-job-process-count-stop.md",
+        "EV-0461 owner-returned read-only PROCESS_TOPOLOGY diagnostic for EV-0458: totalProcesses=12, activeProcesses=0, targetReceiptPresent=false, presenterReceiptPresent=false, presenterReady=true, fixtureCreated=true, stopRequested=true. The marker is supervisor ready.json existence only; source shows the fixture-preparation function returned before presenter launch, but complete presenter admission, popup delivery, restart and clean exit are not established. No process identities recovered. ADR-070 consumed. No new runtime, compile, staging, telemetry, acceptance or authority. docs/evidence/2026-12-15-EV-0461-ane-presenter-marker-reconciled.md"
       ],
       "authorizationRequired": false
     },
@@ -1304,7 +1305,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0460: owner-returned actual issued ordinary-user STOP, job total 12 vs 9; measured aggregate 295944192 and reserve 683184128 pass, host exit 1 forced, active 0. No full acceptance. EV-0458 9/9 source tests retained.",
+    "evidenceSummary": "EV-0461: owner-returned existing-attempt diagnostic total 12, active 0, ready/fixture/stop markers present, target/presenter receipts absent. No new target execution or acceptance. EV-0460 resource pass and issued STOP retained.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1443,7 +1444,7 @@
     {
       "id": "AQ-P4-PROCESS-CHANNEL",
       "severity": "high",
-      "summary": "EV-0460 current outer job-process-count failure (final total 12 vs 9); resource figures pass. Actual additional process identities and inner progress/settlement unknown; read-only diagnosis, no new authority.",
+      "summary": "EV-0461 presenter startup marker present, both completion receipts absent, job count 12 vs 9 and active 0. Additional process identities unknown; source-only attribution design, no new native authority.",
       "blockingTarget": "ANE-09 and original P4 M03-M05/FX-14/15"
     }
   ],
@@ -1470,7 +1471,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "5ba47d0a48754be1e64ff2c620582b2573c28ab6",
+      "remoteHeadSha": "40191346477619f53b2bdfa003afcfcd79fcd321",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1479,7 +1480,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0460 issued STOP reconciled; ADR-070 consumed. Source-only process topology diagnosis and read-only inspection of existing EV-0458 attempt receipts/markers to establish last completed stage and presenter/target receipt availability. No new target, restaging, recompilation, regression replay, settings changes, new telemetry activation or acceptance/resource relaxation. All prior grants consumed; ANE 8/9, P4 2/5 and 1/3, overall 13/33 and 4/11; FX-14/15 open.",
+  "nextAuthorizedAction": "EV-0461 existing receipt/marker inspection reconciled. Source-only prepare a bounded process-attribution correction to the supervisor: capture first failing predicate and cumulative/live process membership, identify expected roles versus verified OS helpers, preserve unknowns and original nine-instance gate, memory/reserve/active limits and settlement. Evaluate reuse of existing audit evidence if already available; no activation. Before any native compilation or target execution, obtain separate exact approval. No replay, restaging, settings or acceptance changes. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1972,6 +1973,10 @@
     {
       "path": "docs/evidence/2026-12-15-EV-0460-ane-job-process-count-stop.md",
       "role": "EV-0460 ADR-070 consumed, owner-returned job-process count STOP; source predicate isolated, exact additional process identities unknown."
+    },
+    {
+      "path": "docs/evidence/2026-12-15-EV-0461-ane-presenter-marker-reconciled.md",
+      "role": "EV-0461 existing receipt and marker diagnostic; presenter startup reached, both completion receipts absent, process identities unknown."
     }
   ],
   "existingGovernance": {
@@ -2004,6 +2009,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "041b51ac71da567a89ed097e2776800a6b0e6aba5a31e7ca1e87e6d49969adf4"
+    "canonicalSha256": "3f9ed64808c58b3128d51b81e11599e462f781427ad7d3e5a8398e733f1306b9"
   }
 }
