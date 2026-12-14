@@ -300,3 +300,5 @@ EV-0458 source-only disposition: [EV-0458](evidence/2026-12-15-EV-0458-ane-heart
 ADR-070 / EV-0459: one-use exact owner approval for EV-0458 candidate 6a4858a03934b55b2eea9929fbbe5bbf499b41b9, runner 077a5586ac868fbeda35764e0712d154cbbd39b2. PREPARED, not ISSUED. Fresh protected .academiq-local/p4-ane-0458/.academiq-local/p4-ane-0434 only; reconcile both prior STOP pairs and preserve all prior workspaces. Reuse five verified binaries subject to local preflight. No recompilation, historical regression replay, automatic retry, settings changes, dependencies, installation, CI, private transfer, P5, A7 or release. R0. Existing 350000000 aggregate, 500000000 reserve, 150000000 parent, 50000000 helper, 95/115-second deadlines and all full nine-process ordinary-user acceptance predicates unchanged. STOP/UNKNOWN preserve and reconcile; no replay.
 
 [EV-0459](evidence/2026-12-15-EV-0459-ane-heartbeat-target-admitted.md). No new Windows acceptance.
+
+ADR-070 disposition: consumed by EV-0459 issued STOP, reconciled [EV-0460](evidence/2026-12-15-EV-0460-ane-job-process-count-stop.md). Job-process count exceeds exact contract; no new authority or acceptance change.
