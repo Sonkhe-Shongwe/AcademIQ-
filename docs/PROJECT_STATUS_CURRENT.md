@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-14: EV-0439 ADR-065 consumed; actual ordinary-user host launched, aggregate resource STOP; streaming hash source and 5/5 isolated checks, Windows target unverified. No build replay. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
+Updated 2026-12-14: EV-0440 no-build consolidated target source and 9 isolated tests, actual Windows target and exact approval pending; EV-0439 aggregate STOP retained. No build replay. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
 
 ## Product development dashboard (primary)
 
@@ -106,7 +106,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [EV-0439 resource STOP](evidence/2026-12-14-EV-0439-ane-aggregate-resource-stop.md), source-only recovery and affected checks; fresh exact authority before new target. Original FX-14/15 and M03-M05 remain open.
+Next: [EV-0440 no-build final candidate](evidence/2026-12-14-EV-0440-ane-no-build-final-candidate.md), fresh exact admission for one direct target; no recompilation or regression replay. Original FX-14/15 and M03-M05 remain open.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

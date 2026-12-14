@@ -25,7 +25,7 @@ try{
  $step='PRIMARY_CLONE';$roots=@(git rev-parse --show-toplevel);Need ($LASTEXITCODE -eq 0 -and $roots.Count -eq 1 -and $roots[0] -is [string]) 'PRIMARY_CLONE';$root=[IO.Path]::GetFullPath($roots[0])
  $step='REPOSITORY';$origins=@(git -C $root remote get-url origin);Need ($LASTEXITCODE -eq 0 -and $origins.Count -eq 1) 'REPOSITORY';$origin=$origins[0];Need ($origin -in @('https://github.com/Sonkhe-Shongwe/AcademIQ-.git','https://github.com/Sonkhe-Shongwe/AcademIQ-','git@github.com:Sonkhe-Shongwe/AcademIQ-.git')) 'REPOSITORY'
  git -C $root merge-base --is-ancestor $CandidateRevision origin/main;Need ($LASTEXITCODE -eq 0) 'REVISION_NOT_PUBLISHED'
- $step='ATTEMPT_CUSTODY';$work=Join-Path $root '.academiq-local\p4-ane-0434';$dir=Join-Path $work 'windows-attempt';$source=Join-Path $dir 'source';Plain $dir;Plain $source;Plain (Join-Path $dir 'tmp')
+ $step='ATTEMPT_CUSTODY';$work=Join-Path $root '.academiq-local\p4-ane-final\.academiq-local\p4-ane-0434';$dir=Join-Path $work 'windows-attempt';$source=Join-Path $dir 'source';Plain $dir;Plain $source;Plain (Join-Path $dir 'tmp')
  Need ((Get-Acl -LiteralPath $work).AreAccessRulesProtected) 'WORKSPACE_ACL'
  $step='PREPARED_RECEIPTS';$prepPath=Join-Path $work 'prepared.json';Plain $prepPath;$prep=Get-Content -LiteralPath $prepPath -Raw|ConvertFrom-Json
  Need ($prep.status -ceq 'PREPARED' -and $prep.revision -ceq $CandidateRevision -and $prep.offlineBuildVerified -eq $true -and $prep.affectedRegressionPassed -eq $true -and $prep.rightsAndCacheVerified -eq $true) 'BUILD_RECEIPT'
