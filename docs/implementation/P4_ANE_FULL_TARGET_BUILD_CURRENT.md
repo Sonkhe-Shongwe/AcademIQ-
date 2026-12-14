@@ -1,6 +1,6 @@
 # P4 ANE | Current target handoff
 
-**ADMITTED / PREPARED. EV-0464 ADR-071; one exact EV-0463 batch, not issued.** ANE 8/9 (88.9%); ANE-09 full ordinary-user application/custody acceptance remains open. P4 M03–M05 and FX-14/15 remain open; formal P4 2/5 milestones and 1/3 checks, overall 13/33 checks and 4/11 packages. ADR-051–070 consumed; ADR-071 admits only the pinned batch below.
+**PARKED. EV-0465 count-only STOP, console-host attribution; ADR-071 consumed.** ANE 8/9 (88.9%); ANE-09 full ordinary-user application/custody acceptance remains open. P4 M03–M05 and FX-14/15 remain open; formal P4 2/5 milestones and 1/3 checks, overall 13/33 checks and 4/11 packages. ADR-051–071 consumed; no executable target command.
 
 ## Current evidence and blocker
 
@@ -18,19 +18,19 @@ EV-0445 actual ordinary-user host resource compliance: conservative aggregate 30
 
 - Preserve original .academiq-local/p4-ane-0434 and .academiq-local/p4-ane-final attempts, prepared pins, binary/receipt/source provenance, raw logs, lock/cache/rights and historical UNKNOWN. Preserve failed p4-ane-end staging namespace too. Preserve issued p4-ane-0454 and p4-ane-0458 workspaces too. No deletion, staging or local synchronization claim.
 - Existing 350000000-byte aggregate ceiling, 500000000-byte reserve, 150000000-byte parent and 50000000-byte helper envelopes, 95/115-second target bounds, ordinary-user token/session and exact admission remain. Two distinct notifications, four callbacks, consent/mutation fence, native custody/journal and durable restart without duplicate replay. Full outer acceptance requires nine total job process instances, zero active, zero limit terminations and clean paired settlement.
-- Shorter component evidence is diagnostic only, needs separate applicable approval and cannot satisfy full acceptance. Except for ADR-071 exact batch, no new effects, compile, regression replay, dependencies, settings, installation, CI, private transfer, P5, A7 or release. R0.
+- Shorter component evidence is diagnostic only, needs separate applicable approval and cannot satisfy full acceptance. No new effects, compile, regression replay, dependencies, settings, installation, CI, private transfer, P5, A7 or release. R0.
 
 ## Current blocker and source correction
 
 [EV-0456](../evidence/2026-12-14-EV-0456-ane-fixture-observer-admission-stop.md) records issued fixture-preparation STOP at observer outer admission; measured resource requirements passed. EV-0457 source-only outer heartbeat correction. Exact old gate 0c4a8d86797a86edd471d8315ed73d35a5c6cab2 and target entry bc732d84457764f3d9575cb2b5577667e1cfcb0a reconstructed and verified. Old gate permanently fenced after one injected transient ENOENT and made only one read; corrected reader admitted a newly validated current sample and subsequent read. A deterministic real Linux hard-link substitution between pathname metadata check and read demonstrated the prior check/read separation; corrected reader rejects the invalid linked file. New reader binds opened descriptor identity and metadata to pathname, caps payload at 8192 bytes plus one overflow byte, detects mutation and namespace rotation, rechecks stop before and after acquisition, closes descriptors and preserves terminal failure reason. At most three read-only snapshot acquisitions on ENOENT/EBUSY or verified rotation, at most two deliberate 2 ms pauses, never cached admission or replay of target; no hard wall-clock filesystem bound claimed. Permission errors, invalid metadata/JSON, stop request, terminal read failures and final invalid heartbeat fence permanently. Existing exact identity, age -250..2000 ms, monotonic sequence/timestamp, resource limits, receipt and settlement predicates retained; verifyOuterReceipt function byte-identical. Gate now exposes first bounded reason. Target STOP binds outerFailure and both launcher sources project an allowlisted scalar only. No native rebuild, target run, staging or historical regression replay. Actual Node v22.16.0 Linux 11/11 new focused tests, 86.295794 ms, and JS syntax checks passed at exact pins. Windows file replacement behavior, PowerShell parser/runtime and actual historical denial cause remain unverified; no evidence of exact Windows ENOENT or EBUSY. All original holds and prior issued workspaces preserved.
 
-EV-0458 source readiness: 20/20 exact evidence pins, 112→114 target source scope (nine changed/two added), 75/75 native blobs unchanged, 9/9 actual Linux synthetic custody/contract tests. Unchanged native writer uses File.Replace after flush/close; Windows descriptor compatibility not executed. Fresh protected p4-ane-0458 namespace and five retained binaries, read-only exact latest paired STOP reconciliation before copy. One full target only, no separate diagnostic or replay. [EV-0458](../evidence/2026-12-15-EV-0458-ane-heartbeat-no-build-candidate.md). EV-0464 ADR-071 PREPARED authority, not issued. Execute one exact EV-0463 observer-only compilation, protected staging and full ordinary-user target at d19ed801bd613ec55c7253704a688ed659fe7e63, runner b41428c484b8718f3a31db60649601c8da275bd9, per docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md. Return terminal JSON including any bounded attribution. STOP/UNKNOWN preserve and reconcile, no replay. All original resource and acceptance requirements unchanged. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.
+EV-0458 source readiness: 20/20 exact evidence pins, 112→114 target source scope (nine changed/two added), 75/75 native blobs unchanged, 9/9 actual Linux synthetic custody/contract tests. Unchanged native writer uses File.Replace after flush/close; Windows descriptor compatibility not executed. Fresh protected p4-ane-0458 namespace and five retained binaries, read-only exact latest paired STOP reconciliation before copy. One full target only, no separate diagnostic or replay. [EV-0458](../evidence/2026-12-15-EV-0458-ane-heartbeat-no-build-candidate.md). EV-0465 issued STOP and attribution reconciled; ADR-071 consumed. Source-only assess console-allocation prevention at all intentional process launch sites, compare native detached creation and stdio preservation semantics, and design a bounded correction preserving exact nine-total/eight-active acceptance, all resource, identity and settlement gates. Distinguish observed path candidates from authenticated helpers; two identities remain unknown. Consider existing local evidence only if available, no new telemetry activation. No native compilation, staging, new target, automatic retry, historical regression replay, settings or acceptance changes without applicable separate authority. If exact process contract is infeasible, present evidence-based proposed disposition for explicit owner decision, not an automatic exemption. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.
 
 [EV-0457 exact evidence](../evidence/2026-12-14-EV-0457-ane-heartbeat-snapshot-correction.md). ADR-070 consumed by issued STOP; [EV-0460](../evidence/2026-12-15-EV-0460-ane-job-process-count-stop.md). [Live state](../../CONTINUATION_STATE.json) governs.
 
 ## Current disposition
 
-EV-0463 source candidate retained. [EV-0463](../evidence/2026-12-15-EV-0463-ane-attribution-verification-candidate.md). ADR-071 exact approval now recorded; no issuance observed.
+EV-0463 source candidate retained. [EV-0463](../evidence/2026-12-15-EV-0463-ane-attribution-verification-candidate.md). ADR-071 consumed by issued STOP.
 
 EV-0462 source-only attribution implementation in OuterJob.cs: bounded job PID snapshots, PID+creation identity and membership checks, exact-path image candidates, bounded history, first violating sample and predicate mask before cleanup, private sidecar with missing/unreadable/overflow counters. Original nine-instance, eight-active, memory/reserve, token, deadline and settlement predicates unchanged. Ten actual pure projection tests in V8 and ten source safeguard checks passed. C# compilation, Windows API semantics, timing and resource impact unverified; no OS helper verified. Historical target pins are superseded for new work, not replayable. [EV-0462](../evidence/2026-12-15-EV-0462-ane-process-attribution-source.md). No executable command.
 
@@ -38,45 +38,17 @@ EV-0461 owner-returned read-only PROCESS_TOPOLOGY diagnostic for EV-0458: totalP
 
 EV-0460 reconciles EV-0459/ADR-070 issued STOP, authority consumed. Outer RESOURCE_OR_JOB/HOST_OBSERVE, final totalProcesses=12 (contract 9), activeProcesses=0, limitTerminations=0, samples=70, jobPeakBytes=198926336, externalPeakBytes=97017856, combined=295944192 <=350000000, minimumReserveBytes=683184128 >=500000000. Ordinary-user limited token and assignment before resume true, host exit 1, forced cleanup. Parent session 2, private 78643200, available 910028800. Source predicate in OuterJob.cs isolates total-process bound, not aggregate memory or reserve. Exact violating sample count and identities of additional instances unknown; post-cleanup total is 12. No targetFailure in projected screenshot; no inferred inner settlement or popup/restart credit. All workspaces preserved; no retry.
 
-EV-0464 ADR-071 PREPARED authority, not issued. Execute one exact EV-0463 observer-only compilation, protected staging and full ordinary-user target at d19ed801bd613ec55c7253704a688ed659fe7e63, runner b41428c484b8718f3a31db60649601c8da275bd9, per docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md. Return terminal JSON including any bounded attribution. STOP/UNKNOWN preserve and reconcile, no replay. All original resource and acceptance requirements unchanged. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.
+EV-0465 issued STOP and attribution reconciled; ADR-071 consumed. Source-only assess console-allocation prevention at all intentional process launch sites, compare native detached creation and stdio preservation semantics, and design a bounded correction preserving exact nine-total/eight-active acceptance, all resource, identity and settlement gates. Distinguish observed path candidates from authenticated helpers; two identities remain unknown. Consider existing local evidence only if available, no new telemetry activation. No native compilation, staging, new target, automatic retry, historical regression replay, settings or acceptance changes without applicable separate authority. If exact process contract is infeasible, present evidence-based proposed disposition for explicit owner decision, not an automatic exemption. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.
 
 The exact consumed command is preserved at [EV-0459 admitted handoff](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/5ba47d0a48754be1e64ff2c620582b2573c28ab6/docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md). Historical only, never execute again.
 
-## Active command (one invocation only)
+## Latest disposition
 
-ADR-071 / EV-0464: one-use exact owner approval for EV-0463 candidate d19ed801bd613ec55c7253704a688ed659fe7e63, runner b41428c484b8718f3a31db60649601c8da275bd9. PREPARED, not ISSUED. Fresh protected .academiq-local/p4-ane-0463/.academiq-local/p4-ane-0434 only. Reconcile three prior issued STOPs and preserve prior workspaces. Compile observer only using pinned recovery job helper, 60-second compiler bound, historical build-only 1000000000-byte cap and 500000000-byte reserve. Reuse host, custody, journal and presenter subject to local preflight. One full ordinary-user target with bounded attribution; no historical regression replay, automatic retry, Rust build, settings, installs, CI, private transfer, P5, A7 or release. R0. Original target 350000000 aggregate, 500000000 reserve, 150000000 parent, 50000000 helper, eight-active/nine-total job limits, 95/115-second target bounds and all acceptance predicates unchanged. STOP/UNKNOWN preserve and reconcile, no replay.
+EV-0465 reconciles EV-0464/ADR-071 issued STOP, authority consumed. Corrected observer compiled/staged and target issued per owner-returned terminal projection; raw build provenance unavailable to connector. Outer RESOURCE_OR_JOB/HOST_OBSERVE; first violated predicate TOTAL_PROCESSES at sample 67, total 11, active 9 despite configured active cap 8, limitTerminations 0. Terminal total 11, active 0, host exit 1, forced cleanup, limited token and assignment before resume true. Aggregate peak 276017152 bytes (184320000 job + 91697152 external), minimum reserve 962191360, first-fault reserve 1097826304; memory/reserve pass. 67 snapshots; nine distinct observed identities: host 1, observer 1, custody 1, journal 0, presenter image 2, System32 conhost candidates 4, OpenConsole/unknown/unreadable images 0. Two cumulative instances unreconciled; verified OS helpers 0; list/identity/overflow counters 0. No targetFailure projected; no inference of delivery, restart or clean settlement.
 
-Open fresh Administrator Windows PowerShell 5.1 in the primary clone. Execute once. If invocation occurs or outcome is uncertain, do not rerun. Return the terminal JSON.
+EV-0465 issued STOP and attribution reconciled; ADR-071 consumed. Source-only assess console-allocation prevention at all intentional process launch sites, compare native detached creation and stdio preservation semantics, and design a bounded correction preserving exact nine-total/eight-active acceptance, all resource, identity and settlement gates. Distinguish observed path candidates from authenticated helpers; two identities remain unknown. Consider existing local evidence only if available, no new telemetry activation. No native compilation, staging, new target, automatic retry, historical regression replay, settings or acceptance changes without applicable separate authority. If exact process contract is infeasible, present evidence-based proposed disposition for explicit owner decision, not an automatic exemption. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.
 
-```powershell
-$ErrorActionPreference = 'Stop'
-
-git -c http.version=HTTP/1.1 fetch origin main
-if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
-
-$rev = 'd19ed801bd613ec55c7253704a688ed659fe7e63'
-$ref = "${rev}:research/probes/p4_ane_0463/run.ps1"
-
-$pin = git rev-parse $ref
-if ($LASTEXITCODE -ne 0 -or $pin -cne 'b41428c484b8718f3a31db60649601c8da275bd9') {
-    throw 'ENTRY_PIN'
-}
-
-$rows = @(git show $ref)
-if ($LASTEXITCODE -ne 0 -or $rows.Count -eq 0) {
-    throw 'ENTRY_READ'
-}
-
-$source = ($rows -join [char]10) + [char]10
-$tokens = $null
-$errors = $null
-[void][System.Management.Automation.Language.Parser]::ParseInput(
-    $source, [ref]$tokens, [ref]$errors
-)
-if (@($errors).Count -ne 0) { throw 'ENTRY_SYNTAX' }
-
-& ([scriptblock]::Create($source)) -CandidateRevision $rev
-```
+[EV-0465](../evidence/2026-12-15-EV-0465-ane-console-host-attribution-stop.md). The consumed command remains at [EV-0464 admitted handoff](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/055ae2f399ff32534626e17902bf67592ae5611e/docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md). Historical only, never execute again.
 
 ## Historical commands and full evidence
 
