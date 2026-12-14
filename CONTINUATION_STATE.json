@@ -993,7 +993,7 @@
     },
     {
       "path": "docs/implementation/P4_V16_PLATFORM_VERIFICATION_HANDOFF.md",
-      "purpose": "EV-0409 read-only receipt inspection only; EV-0408 execution held pending reconciliation.",
+      "purpose": "EV-0410 conditional fixture correction and remaining regression batch, prepared not issued.",
       "status": "implemented"
     },
     {
@@ -1013,12 +1013,27 @@
     },
     {
       "path": "research/probes/p4_v16_platform_recovery/resume.ps1",
-      "purpose": "EV-0408 start marker already exists, earlier invocation outcome UNKNOWN; no replay.",
+      "purpose": "EV-0410 prior EV-0408 recovery STOP reconciled, 45 retained, first suite exit 1; no replay.",
       "status": "implemented"
     },
     {
       "path": "research/probes/p4_v16_platform_recovery/inspect.ps1",
-      "purpose": "EV-0409 read-only inspection of fixed recovery receipts and observed process count; authored, target not executed.",
+      "purpose": "EV-0410 owner-returned inspection succeeded, Windows and Linux receipts agree; storage guards STOP, four suites not started, observed process count zero.",
+      "status": "tested"
+    },
+    {
+      "path": "research/probes/p4_v16_platform_recovery/finish.py",
+      "purpose": "EV-0410 verifies prior exact raw report, retains 45 checks and conditionally reruns corrected failed suite plus four untouched suites; authored not executed.",
+      "status": "implemented"
+    },
+    {
+      "path": "tests/portable/storage_guards.test.cjs",
+      "purpose": "EV-0410 explicit chmod and actual mode assertion in synthetic public directory fixture; syntax checked, suite execution pending.",
+      "status": "implemented"
+    },
+    {
+      "path": "tests/portable/file_custody.test.cjs",
+      "purpose": "EV-0410 explicit chmod and actual mode assertion in synthetic public directory fixture; syntax checked, suite execution pending.",
       "status": "implemented"
     }
   ],
@@ -1028,7 +1043,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0407 35 named checks and custody TAP file pass; EV-0408 start marker exists, earlier recovery outcome UNKNOWN, no new earned credit. EV-0409 read-only receipt inspection pending. Native compile/ACL/full target pending; ANE 8/9.",
+    "evidenceSummary": "EV-0410 owner-returned Windows/WSL receipts agree: 45 retained, 0 new, storage guards exit 1 with matching log hashes, four remaining suites not started; no observed runner processes. Actual failed assertion not yet read; umask fixture defect locally reproduced. Test-only fix and conditional recovery prepared, no native credit. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1167,22 +1182,11 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0409 earlier EV-0408 recovery outcome UNKNOWN, duplicate start refused; receipt inspection only, no replay. Existing EV-0407 passes preserved; native compile/ACL/full ordinary-user target pending.",
+      "summary": "EV-0410 EV-0408 recovery STOP reconciled, 45 retained and storage guards exit 1; likely umask fixture issue reproduced locally, raw assertion verification and corrected affected batch pending. Native compile/ACL/full ordinary-user target pending.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
-  "interruptedOperation": {
-    "operationId": "EV-0408",
-    "phase": "A6",
-    "package": "A6",
-    "startedAt": "unknown; existing start marker reported by owner 2026-12-14",
-    "lastSafeStep": "EV-0408 repeat invocation refused at CreateNew of existing resume-0408.start.json; earlier invocation outcome UNKNOWN.",
-    "pendingSteps": [
-      "Read existing Windows start/stdout/receipt and Linux ane-0407 binding/suite/result receipts; inspect observed runner processes.",
-      "Reconcile existing outcome and preserve all evidence before authorizing any further execution."
-    ],
-    "resumeHint": "Read-only EV-0409 inspection in current handoff; do not run original launcher, resume launcher or delete markers."
-  },
+  "interruptedOperation": null,
   "branchOwnership": {
     "activeBranch": "main",
     "ownerAgent": "unassigned",
@@ -1205,7 +1209,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "65559aa821adc7033e27910ce4d1dffa03abb8a0",
+      "remoteHeadSha": "357b098271dd4c431103b297de4cb8a709b25259",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1214,7 +1218,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0409 reconciles owner-returned duplicate start guard at EV-0408 resume-0408.start.json. Earlier recovery invocation outcome UNKNOWN; latest invocation refused before WSL. No replay, marker deletion, new attempt, or new test execution. Execute only the read-only fixed receipt inspection in docs/implementation/P4_V16_PLATFORM_VERIFICATION_HANDOFF.md; return Windows and Linux summary, suite receipts/log hash matches and observed process count. If missing or active, preserve and reconcile before any further execution; lack of observed runner alone does not prove settlement. No product source changes; native compile/ACL/full ordinary-user acceptance pending and fresh target authority required. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11. Original M03-M05/FX-14/15 open. R0.",
+  "nextAuthorizedAction": "EV-0410 reconciles prior EV-0408 recovery as returned STOP (45 retained, 0 new, storage guards exit 1, matching raw log hashes, four suites not started, no observed runner processes). Do not replay original launcher/resume or delete evidence. Sole new guarded no-effect finish.py handoff in docs/implementation/P4_V16_PLATFORM_VERIFICATION_HANDOFF.md: verify exact previous runtime/source/receipt/logs and 45 retained checks; only if raw report confirms 19/20 plus sole public-directory missing-expected-exception failure, apply exact two test-only fixture pins (explicit chmod under umask 077), rerun corrected storage guards and four previously unexecuted independent suites once, expected 107 checks. Otherwise return diagnostic STOP without executing tests. PREPARED not ISSUED; no WSL path conversion or source archive rebuild; existing ADR-024/050 no-effect scope, no native effects/acquisition/CI. Native compile/ACL/resource/full ordinary-user host pending under applicable fresh authority. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; M03-M05/FX-14/15 open. R0.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1499,6 +1503,10 @@
     {
       "path": "docs/evidence/2026-12-14-EV-0409-recovery-receipt-pending.md",
       "role": "EV-0409 duplicate start guard blocked latest invocation; earlier EV-0408 outcome unknown, read-only receipt inspection prepared."
+    },
+    {
+      "path": "docs/evidence/2026-12-14-EV-0410-storage-regression-fixture-recovery.md",
+      "role": "EV-0410 EV-0408 STOP reconciled from owner inspection, 45 retained; storage guards exit 1, likely umask fixture defect reproduced locally; guarded corrected batch prepared."
     }
   ],
   "existingGovernance": {
@@ -1531,6 +1539,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "b7c85dd98585103f672de13e2acb111986e542d249456ca58a2c1172fd26688c"
+    "canonicalSha256": "493d01aa3d35e11e33b96b7b35343aaa6b44ed4fa18cb1d01889ac5f54492b5b"
   }
 }

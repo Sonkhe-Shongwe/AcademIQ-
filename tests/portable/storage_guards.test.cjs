@@ -18,7 +18,7 @@ try{
  test('valid private directory opens and restarts',()=>{const f=fresh('valid');openStore(f).close();assert.equal(readVersion(f),2);assert.equal(fs.statSync(f).mode&0o777,0o600);});
  test('relative database path refused',()=>assert.throws(()=>openStore('relative.sqlite'),/TRUSTED_PATH_REQUIRED/));
  test('noncanonical path refused',()=>assert.throws(()=>openStore(dir+'/../'+path.basename(dir)+'/noncanonical.sqlite'),/TRUSTED_PATH_REQUIRED/));
- test('public directory rejected before file creation',()=>{const p=path.join(dir,'public');fs.mkdirSync(p,{mode:0o755});const f=path.join(p,'db.sqlite');assert.throws(()=>openStore(f),/PRIVATE_DIRECTORY_REQUIRED/);assert.equal(fs.existsSync(f),false);});
+ test('public directory rejected before file creation',()=>{const p=path.join(dir,'public');fs.mkdirSync(p,{mode:0o700});fs.chmodSync(p,0o755);assert.equal(fs.statSync(p).mode&0o777,0o755);const f=path.join(p,'db.sqlite');assert.throws(()=>openStore(f),/PRIVATE_DIRECTORY_REQUIRED/);assert.equal(fs.existsSync(f),false);});
  test('symlinked directory rejected',()=>{const p=path.join(dir,'alias');fs.symlinkSync(dir,p,'dir');assert.throws(()=>openStore(path.join(p,'db.sqlite')),/PRIVATE_DIRECTORY_REQUIRED/);});
  test('symlink ancestor rejected even when immediate directory private',()=>{const p=path.join(dir,'nested');fs.mkdirSync(p,{mode:0o700});const alias=path.join(dir,'alias');assert.throws(()=>openStore(path.join(alias,'nested','db.sqlite')),/PRIVATE_DIRECTORY_REQUIRED/);});
  test('database symlink refused without touching target',()=>{const f=fresh('target'),link=file('link');const before=fs.readFileSync(f);fs.symlinkSync(f,link);assert.throws(()=>openStore(link),/UNSAFE_DATABASE_FILE/);assert.deepEqual(fs.readFileSync(f),before);});
