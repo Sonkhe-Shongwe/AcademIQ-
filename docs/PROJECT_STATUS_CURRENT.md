@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-14: EV-0434 target helper exited before host per diagnostic, current scoped census zero, prepared pin recovered. Corrected supervisor/target-only source, 35 static checks and exact Node syntax PASS. Fresh exact C# helper build/target approval pending. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
+Updated 2026-12-14: EV-0435 / ADR-064 admits exact EV-0434 corrected C# supervisor-only compile and target, PREPARED not ISSUED. Retain verified Rust binaries and 68 regression results. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
 
 ## Product development dashboard (primary)
 
@@ -106,7 +106,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [EV-0434 supervisor recovery](evidence/2026-12-14-EV-0434-ane-supervisor-entry-recovery.md), fresh exact corrected helper-only build and target approval; no Rust/68-test replay. Original FX-14/15 and M03-M05 remain open.
+Next: [ADR-064 / EV-0435](evidence/2026-12-14-EV-0435-ane-supervisor-recovery-admitted.md), [one pinned supervisor-only build and target](implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md). No Rust/68-test replay; reconcile actual result. Original FX-14/15 and M03-M05 remain open.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

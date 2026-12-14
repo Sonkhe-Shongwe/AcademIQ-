@@ -1,6 +1,6 @@
 # P4 ANE full ordinary-user target | consolidated candidate
 
-EV-0434 corrected supervisor and target-only recovery, **NOT ADMITTED, NOT ISSUED**. ADR-063 consumed; EV-0433 prepared and target STOP, EV-0434 no host creation reported and current scoped census zero. Historical helper exit code unobserved. No old command replay.
+EV-0434 corrected supervisor and target-only recovery, **ADMITTED under ADR-064 / EV-0435, PREPARED, NOT ISSUED**. ADR-063 consumed; EV-0433 prepared and target STOP, EV-0434 no host creation reported and current scoped census zero. Historical helper exit code unobserved. No old command replay.
 
 ## Historical admitted corrected attempt
 
@@ -44,4 +44,21 @@ From existing Administrator PowerShell primary clone, fetch origin/main, identif
 
 ## EV-0434 target-only recovery
 
-[Evidence](../evidence/2026-12-14-EV-0434-ane-supervisor-entry-recovery.md) records the diagnostic and prepared SHA-256 `d6afe62427a90f8ef9fbbeaea2d7c8087b310d4fed93de9ee48a4a78fcbfe605`. Source correction uses held limited query/synchronize handles for the elevated parent, retains strict identity/resource gates, improves STOP diagnostics. Exact original exception remains unknown. Proposed one-time entrypoint `research/probes/p4_ane_recovery_0434/run.ps1` at the exact containing commit; validates original prepared/source/receipt and binary pins, confirms old no-host receipt and zero current scoped/compiler census, creates separate protected .academiq-local/p4-ane-0434, reuses Node/presenter/two Rust workers and previous 68 tests, validates target entry syntax and compiles corrected combined C# observer/outer helper once (signed inbox csc; 60s; 1 GB upper bound/500 MB reserve). No Cargo or WSL replay, no old attempt writes. Original target once only after valid fresh prepared receipt, unchanged 350 MB aggregate ceiling/500 MB reserve and all identity, settlement and acceptance requirements. No additional setup-only run required. Actual C#/Windows behavior pending. Fresh explicit exact approval required before invocation; STOP/UNKNOWN preserve, no automatic retry.
+[Evidence](../evidence/2026-12-14-EV-0434-ane-supervisor-entry-recovery.md) records the diagnostic and prepared SHA-256 `d6afe62427a90f8ef9fbbeaea2d7c8087b310d4fed93de9ee48a4a78fcbfe605`. Source correction uses held limited query/synchronize handles for the elevated parent, retains strict identity/resource gates, improves STOP diagnostics. Exact original exception remains unknown. Proposed one-time entrypoint `research/probes/p4_ane_recovery_0434/run.ps1` at the exact containing commit; validates original prepared/source/receipt and binary pins, confirms old no-host receipt and zero current scoped/compiler census, creates separate protected .academiq-local/p4-ane-0434, reuses Node/presenter/two Rust workers and previous 68 tests, validates target entry syntax and compiles corrected combined C# observer/outer helper once (signed inbox csc; 60s; 1 GB upper bound/500 MB reserve). No Cargo or WSL replay, no old attempt writes. Original target once only after valid fresh prepared receipt, unchanged 350 MB aggregate ceiling/500 MB reserve and all identity, settlement and acceptance requirements. No additional setup-only run required. Actual C#/Windows behavior pending. ADR-064 records fresh explicit exact approval. Run the command below once; STOP/UNKNOWN preserve, no automatic retry.
+
+## Owner command (one corrected supervisor and target invocation)
+
+```powershell
+$ErrorActionPreference = 'Stop'
+git -c http.version=HTTP/1.1 fetch origin main
+if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
+$rev = '80fed3c8d6a74786020bcde80b71eae8c9566f38'
+$ref = "${rev}:research/probes/p4_ane_recovery_0434/run.ps1"
+$pin = git rev-parse $ref
+if ($LASTEXITCODE -ne 0 -or $pin -cne '3b33258c3357fb960276ef073e4ce9f779a427d0') { throw 'ENTRYPOINT_PIN' }
+$source = git show $ref
+if ($LASTEXITCODE -ne 0) { throw 'ENTRYPOINT_READ' }
+& ([scriptblock]::Create(($source -join "`n"))) -CandidateRevision $rev
+```
+
+Return terminal COMPLETE or STOP, including any nested outer receipt, or last stage if absent. Preserve all evidence. No retry; no Cargo or regression replay.
