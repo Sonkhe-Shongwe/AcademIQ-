@@ -304,3 +304,5 @@ ADR-070 / EV-0459: one-use exact owner approval for EV-0458 candidate 6a4858a039
 ADR-070 disposition: consumed by EV-0459 issued STOP, reconciled [EV-0460](evidence/2026-12-15-EV-0460-ane-job-process-count-stop.md). Job-process count exceeds exact contract; no new authority or acceptance change.
 
 EV-0461 source/receipt disposition: [EV-0461](evidence/2026-12-15-EV-0461-ane-presenter-marker-reconciled.md) confirms presenter startup marker, both completion receipts absent. Exact job-member attribution remains open; no new authority or acceptance change. Source-only diagnostic design may proceed; no native execution or compilation.
+
+EV-0462 source-only disposition: [EV-0462](evidence/2026-12-15-EV-0462-ane-process-attribution-source.md) introduces bounded attribution and private sidecar without changing acceptance gates. No helper certified, no native build or target approval. ADR-070 remains consumed.

@@ -8,6 +8,8 @@ using System.Security.Cryptography;
 using System.Security.Principal;
 using System.Text.RegularExpressions;
 using System.Threading;
+using System.Collections.Generic;
+using System.Globalization;
 internal static class OuterJob {
  const long Ceiling=350000000, Reserve=500000000;
  const uint Flags=0x2208; // KILL_ON_JOB_CLOSE | JOB_MEMORY | ACTIVE_PROCESS
@@ -23,6 +25,8 @@ internal static class OuterJob {
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool SetInformationJobObject(IntPtr job,int kind,ref Extended info,uint length);
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool QueryInformationJobObject(IntPtr job,int kind,out Extended info,uint length,IntPtr returned);
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool QueryInformationJobObject(IntPtr job,int kind,out Accounting info,uint length,IntPtr returned);
+ [DllImport("kernel32.dll",EntryPoint="QueryInformationJobObject",SetLastError=true)] static extern bool QueryJobList(IntPtr job,int kind,IntPtr info,uint length,out uint returned);
+ [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)] static extern bool QueryFullProcessImageName(IntPtr h,uint flags,StringBuilder name,ref uint size);
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool AssignProcessToJobObject(IntPtr job,IntPtr p);
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool TerminateJobObject(IntPtr job,uint code);
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool TerminateProcess(IntPtr p,uint code);
@@ -73,9 +77,90 @@ internal static class OuterJob {
   internal long Sample(){Live();var c=new Counters();c.size=(uint)Marshal.SizeOf(typeof(Counters));Native(K32GetProcessMemoryInfo(handle,ref c,c.size),"EXTERNAL_MEMORY");long bytes=checked((long)c.privateBytes.ToUInt64());Need(bytes>0,"EXTERNAL_MEMORY");Live();return bytes;}
   public void Dispose(){CloseHandle(handle);}
  }
+ // Attribution is diagnostic only. No identity or helper classification admits work.
+ // A bounded snapshot can miss short-lived members. The cumulative job count remains authoritative.
+ sealed class Attribution {
+  const int ListCap=16, HistoryCap=24;
+  sealed class Member {internal uint Pid;internal long Born,First,Last;internal string Image;}
+  readonly List<Member> members=new List<Member>(HistoryCap);
+  readonly string dir,system32;
+  readonly StringBuilder image=new StringBuilder(32768);
+  int snapshots,listErrors,identityErrors,overflow;
+  long failedSample,failedJob,failedExternal,failedReserve;
+  uint failedTotal,failedActive,failedTerminations;
+  int failedMask;
+  internal Attribution(string root){dir=root;system32=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows),"System32");}
+  static bool Same(string a,string b){return String.Equals(a,b,StringComparison.OrdinalIgnoreCase);}
+  string Classify(string p){
+   if(Same(p,Path.Combine(dir,"node.exe")))return "HOST_IMAGE";
+   if(Same(p,Path.Combine(dir,"AcademIQ.Observer.exe")))return "OBSERVER_IMAGE";
+   if(Same(p,Path.Combine(dir,"v16_custody_worker.exe")))return "CUSTODY_IMAGE";
+   if(Same(p,Path.Combine(dir,"ane_journal_worker.exe")))return "JOURNAL_IMAGE";
+   if(Same(p,Path.Combine(dir,"AcademIQ.ANE.exe")))return "PRESENTER_IMAGE";
+   if(Same(p,Path.Combine(system32,"conhost.exe")))return "SYSTEM_CONHOST_CANDIDATE";
+   if(Same(p,Path.Combine(system32,"OpenConsole.exe")))return "SYSTEM_OPENCONSOLE_CANDIDATE";
+   return "UNKNOWN_IMAGE";
+  }
+  internal void Observe(IntPtr job,long sample){
+   IntPtr buffer=IntPtr.Zero;
+   try{
+    int size=8+ListCap*IntPtr.Size;buffer=Marshal.AllocHGlobal(size);uint returned;
+    if(!QueryJobList(job,3,buffer,(uint)size,out returned)){listErrors++;return;}
+    int assigned=Marshal.ReadInt32(buffer),listed=Marshal.ReadInt32(buffer,4);
+    if(assigned<0||listed<0||assigned!=listed||listed>ListCap||returned<(uint)(8+listed*IntPtr.Size)||returned>(uint)size){listErrors++;return;}
+    snapshots++;
+    for(int i=0;i<listed;i++){
+     long raw=Marshal.ReadIntPtr(buffer,8+i*IntPtr.Size).ToInt64();
+     if(raw<1||raw>UInt32.MaxValue){identityErrors++;continue;}
+     uint pid=(uint)raw;IntPtr ph=OpenProcess(0x00101000,false,pid);
+     if(ph==IntPtr.Zero){identityErrors++;continue;}
+     try{
+      long born,exit,k,u;bool inside;
+      if(GetProcessId(ph)!=pid||!GetProcessTimes(ph,out born,out exit,out k,out u)||born<=0||!IsProcessInJob(ph,job,out inside)||!inside){identityErrors++;continue;}
+      Member found=null;foreach(var m in members)if(m.Pid==pid&&m.Born==born){found=m;break;}
+      if(found!=null){found.Last=sample;continue;}
+      if(members.Count>=HistoryCap){overflow++;continue;}
+      image.Length=0;uint n=(uint)image.Capacity;
+      string kind=QueryFullProcessImageName(ph,0,image,ref n)?Classify(image.ToString()):"UNREADABLE_IMAGE";
+      if(kind=="UNREADABLE_IMAGE")identityErrors++;
+      members.Add(new Member{Pid=pid,Born=born,First=sample,Last=sample,Image=kind});
+     }finally{CloseHandle(ph);}
+    }
+   }catch{listErrors++;}
+   finally{if(buffer!=IntPtr.Zero)Marshal.FreeHGlobal(buffer);}
+  }
+  internal void Violation(int mask,long sample,long job,long external,long available,Accounting a){
+   if(failedMask!=0)return;
+   failedMask=mask;failedSample=sample;failedJob=job;failedExternal=external;failedReserve=available;
+   failedTotal=a.total;failedActive=a.active;failedTerminations=a.limitTerminations;
+  }
+  static string N(long v){return v.ToString(CultureInfo.InvariantCulture);}
+  internal string Report(string nonce,uint host,Accounting final){
+   var b=new StringBuilder(4096);
+   b.Append("{\"version\":1,\"nonce\":\"").Append(nonce).Append("\",\"hostPid\":").Append(N(host))
+    .Append(",\"finalTotal\":").Append(N(final.total)).Append(",\"finalActive\":").Append(N(final.active))
+    .Append(",\"snapshots\":").Append(N(snapshots)).Append(",\"listErrors\":").Append(N(listErrors))
+    .Append(",\"identityErrors\":").Append(N(identityErrors)).Append(",\"overflow\":").Append(N(overflow))
+    .Append(",\"firstViolation\":");
+   if(failedMask==0)b.Append("null");
+   else b.Append("{\"mask\":").Append(N(failedMask)).Append(",\"sample\":").Append(N(failedSample))
+    .Append(",\"jobPeakBytes\":").Append(N(failedJob)).Append(",\"externalPeakBytes\":").Append(N(failedExternal))
+    .Append(",\"reserveBytes\":").Append(N(failedReserve)).Append(",\"total\":").Append(N(failedTotal))
+    .Append(",\"active\":").Append(N(failedActive)).Append(",\"limitTerminations\":").Append(N(failedTerminations)).Append("}");
+   b.Append(",\"members\":[");
+   for(int i=0;i<members.Count;i++){var m=members[i];if(i>0)b.Append(",");
+    // Exact identity is retained locally; no raw image paths or tokens.
+    b.Append("{\"pid\":").Append(N(m.Pid)).Append(",\"born\":\"").Append(N(m.Born)).Append("\",\"first\":").Append(N(m.First))
+     .Append(",\"last\":").Append(N(m.Last)).Append(",\"image\":\"").Append(m.Image).Append("\"}");}
+   return b.Append("]}").ToString();
+  }
+ }
+ static int ViolationMask(long job,long external,long available,Accounting a){
+  return (job+external>Ceiling?1:0)|(available<Reserve?2:0)|(a.limitTerminations!=0?4:0)|(a.total>9?8:0);
+ }
  static long External(ExternalProcess parent,ExternalProcess self){long p=parent.Sample(),s=self.Sample();Need(p<=150000000&&s<=50000000,"EXTERNAL_BUDGET");return checked(p+s);}
  internal static int Run(string[] a){
-  string dir=null,nonce=null,reason="PREFLIGHT",stage="ARGUMENTS",errorType="NONE";int nativeError=0,hresult=0;IntPtr job=IntPtr.Zero;Created child=new Created();bool claimed=false,assigned=false,resumed=false,limited=false,forced=false,hostExited=false;uint hostCode=999;long samples=0,jobPeak=0,externalPeak=0,min=long.MaxValue;Accounting count=new Accounting();
+  string dir=null,nonce=null,reason="PREFLIGHT",stage="ARGUMENTS",errorType="NONE";int nativeError=0,hresult=0;IntPtr job=IntPtr.Zero;Created child=new Created();bool claimed=false,assigned=false,resumed=false,limited=false,forced=false,hostExited=false;uint hostCode=999;long samples=0,jobPeak=0,externalPeak=0,min=long.MaxValue;Accounting count=new Accounting();Attribution attribution=null;
   try{
    Need(a.Length==6&&a[0]=="--outer"&&Regex.IsMatch(a[1],@"\A[0-9a-f]{32}\z"),"ARGUMENTS");nonce=a[1];int session=int.Parse(a[2]),parentPid=int.Parse(a[3]);long parentBorn=long.Parse(a[4]);string sid=a[5];Need(session>0&&parentPid>0&&parentBorn>0&&Regex.IsMatch(sid,@"\AS-1-5-21-(?:[0-9]+-){3}[0-9]+\z"),"CLAIM");
    dir=AppDomain.CurrentDomain.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);Need(new DirectoryInfo(dir).Name=="windows-attempt"&&new DirectoryInfo(dir).Parent.Name=="p4-ane-0434"&&new DirectoryInfo(dir).Parent.Parent.Name==".academiq-local","WORKSPACE");
@@ -90,14 +175,18 @@ internal static class OuterJob {
     stage="PARENT_HANDSHAKE";
     var watch=Stopwatch.StartNew();while(!File.Exists(Path.Combine(dir,"parent.ready"))){Need(watch.ElapsedMilliseconds<5000,"PARENT_READY");External(parent,self);Thread.Sleep(50);}
     Need(File.ReadAllText(Path.Combine(dir,"parent.ready"),Encoding.ASCII)==nonce+" "+me.Id,"PARENT_READY");
-    stage="JOB_SETUP";externalPeak=External(parent,self);Need(Available()>=Reserve,"RESERVE");job=CreateJobObject(IntPtr.Zero,null);Need(job!=IntPtr.Zero,"JOB_CREATE");Limit(job,AlignedCap(Ceiling-externalPeak));
+    stage="JOB_SETUP";attribution=new Attribution(dir);externalPeak=External(parent,self);Need(Available()>=Reserve,"RESERVE");job=CreateJobObject(IntPtr.Zero,null);Need(job!=IntPtr.Zero,"JOB_CREATE");Limit(job,AlignedCap(Ceiling-externalPeak));
     stage="HOST_CREATE";var si=new Startup();si.size=(uint)Marshal.SizeOf(typeof(Startup));IntPtr env=EnvBlock(dir);
     try{Need(CreateProcessW(node,new StringBuilder("\""+node+"\" \""+entry+"\" "+nonce),IntPtr.Zero,IntPtr.Zero,false,0x08000404,env,dir,ref si,out child),"HOST_CREATE");}finally{Marshal.FreeHGlobal(env);}
     stage="HOST_ASSIGN";Need(AssignProcessToJobObject(job,child.process),"JOB_ASSIGN");bool inJob;Need(IsProcessInJob(child.process,job,out inJob)&&inJob,"JOB_MEMBERSHIP");assigned=true;
     long cap=AlignedCap(Ceiling-externalPeak);
     stage="HOST_OBSERVE";while(true){
      Need(watch.ElapsedMilliseconds<115000&&!File.Exists(Path.Combine(dir,"stop.request")),"OUTER_STOP");long outside=External(parent,self);externalPeak=Math.Max(externalPeak,outside);long available=Available();min=Math.Min(min,available);jobPeak=Math.Max(jobPeak,Peak(job));count=Account(job);samples++;
-     Need(jobPeak+externalPeak<=Ceiling&&available>=Reserve&&count.limitTerminations==0&&count.total<=9,"RESOURCE_OR_JOB");
+     int violation=ViolationMask(jobPeak,externalPeak,available,count);
+     if(violation!=0)attribution.Violation(violation,samples,jobPeak,externalPeak,available,count);
+     // Do not delay termination to inspect members on a memory/reserve/limit fault.
+     if(violation==0||violation==8)attribution.Observe(job,samples);
+     Need(violation==0,"RESOURCE_OR_JOB");
      long nextCap=AlignedCap(Ceiling-externalPeak);if(nextCap<cap){cap=nextCap;Limit(job,cap);}
      uint status=WaitForSingleObject(child.process,0);Need(status==0||status==258,"HOST_WAIT");
      if(status==0){hostExited=true;Need(GetExitCodeProcess(child.process,out hostCode),"HOST_CODE");if(count.active==0)break;}
@@ -114,6 +203,8 @@ internal static class OuterJob {
   }
   bool pass=reason=="NONE"&&assigned&&resumed&&limited&&hostExited&&hostCode==0&&count.active==0&&count.total==9&&count.limitTerminations==0&&!forced;
   if(claimed&&dir!=null&&nonce!=null)try{Save(Path.Combine(dir,"outer.receipt.json"),"{\"status\":\""+(pass?"OUTER_COMPLETE":"STOP")+"\",\"reason\":\""+reason+"\",\"nonce\":\""+nonce+"\",\"hostPid\":"+child.pid+",\"hostExitObserved\":"+B(hostExited)+",\"hostExitCode\":"+hostCode+",\"forced\":"+B(forced)+",\"assignedBeforeResume\":"+B(assigned&&resumed)+",\"limitedToken\":"+B(limited)+",\"totalProcesses\":"+count.total+",\"activeProcesses\":"+count.active+",\"limitTerminations\":"+count.limitTerminations+",\"samples\":"+samples+",\"jobPeakBytes\":"+jobPeak+",\"externalPeakBytes\":"+externalPeak+",\"minimumReserveBytes\":"+(samples>0?min:0)+(pass?"":",\"failureStage\":\""+stage+"\",\"errorType\":\""+errorType+"\",\"hresult\":"+hresult+",\"nativeError\":"+nativeError)+"}");}catch{pass=false;}
+  // Separate sidecar, no change to the existing receipt or acceptance contract.
+  if(claimed&&dir!=null&&nonce!=null&&attribution!=null)try{Save(Path.Combine(dir,"outer.attribution.json"),attribution.Report(nonce,child.pid,count));}catch{}
   return pass?0:1;
  }
 }
