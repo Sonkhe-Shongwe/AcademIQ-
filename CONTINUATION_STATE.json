@@ -50,7 +50,8 @@
         "EV-0445 actual ordinary-user host resource compliance: conservative aggregate 301129728 bytes (350000000 ceiling), reserve 1017262080 bytes (500000000 minimum), 15 samples, host exit 1, total 8/9, active 0, forced cleanup flag. EV-0446 target STOP ANE_PROCESS_CHANNEL, exact native role/first predicate unknown; presenter readiness/completion receipts absent. EV-0447 9/9 synthetic transport tests, EV-0448 4/4 synthetic caller tests, EV-0449 6/6 synthetic stage tests; not native acceptance. Existing five verified binaries and 68 original regression results retained at original pins; changed source/dependencies require applicable affected verification. Previous issued workspaces and evidence immutable.",
         "Source-only: choose smallest decisive native isolation/settlement contract; complete affected receipt and custody readiness. A shorter run needs separate explicit admission and cannot satisfy the existing exact nine-process full acceptance. No Windows effects, restaging, compilation, historical regression replay, resource/acceptance changes or automatic retries. Live state governs.",
         "Exact pre-maintenance state docs/evidence/history/2026-12-14-EV-0450-pre-maintenance-continuation.json, original blob 66e80e45d984fcd22d321d030397fb206dca03b6 and pinned parent 0537e286458f093d7de20e765217101e69fbc96f, retains all 46 prior prerequisite entries, approval wording, limits, source pins and artifact/reference inventories. Prior EV-0383 archive retained. Historical only, never executable authority. No governing scope, hold, acceptance or earned count change.",
-        "EV-0451: four new actual Linux Node v22.16.0 child-pipe tests at exact current JS client pins (4/4, 812.023196 ms): custody READY and 65537-byte two-chunk write/read using Win32 path grammar, actual typed journal client CLAIM/PRESENTED/CLOSED and clean EOF settlement; separate synthetic reopen peer preseeded with CLOSED row and duplicate claim denial (not durable persistence); journal startup rejection identifies journal/EXCHANGE/CHILD_EXIT and fences custody; platform rejects close before journal settlement. Two Python pure contract tests pass (2/2): exact fresh source delta and prior paired STOP binding with negative cases. No Windows binaries executed. Comparison with EV-0440 candidate: 112 ->114 target source blobs, eight changed and two added, no removal; entire src/native blob inventory unchanged. Five retained binary pins can be reused subject to custody admission, not rebuilt. New contract helper is not a staging runner; actual prior receipt files not independently accessible. Choose one future full nine-process target, not a separate shortened native diagnostic. The full journey already opens, settles and reopens the same native workers and now has role/stage/first-failure reporting; shorter component sequence would not meet the original outer gate. Integrate the tested exact delta and previous paired STOP into a single fresh protected custody transaction, bind applicable changed-source verification without presenting historical 68 as current, verify PowerShell syntax, then seek one exact approval for that staging and direct fresh-shell full target. No new native compiler, no historical regression replay, no separate component target, no automatic retry. Source-only until exact approval; old issued workspaces immutable. Historical native cause unknown, actual target mandatory. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open."
+        "EV-0451: four new actual Linux Node v22.16.0 child-pipe tests at exact current JS client pins (4/4, 812.023196 ms): custody READY and 65537-byte two-chunk write/read using Win32 path grammar, actual typed journal client CLAIM/PRESENTED/CLOSED and clean EOF settlement; separate synthetic reopen peer preseeded with CLOSED row and duplicate claim denial (not durable persistence); journal startup rejection identifies journal/EXCHANGE/CHILD_EXIT and fences custody; platform rejects close before journal settlement. Two Python pure contract tests pass (2/2): exact fresh source delta and prior paired STOP binding with negative cases. No Windows binaries executed. Comparison with EV-0440 candidate: 112 ->114 target source blobs, eight changed and two added, no removal; entire src/native blob inventory unchanged. Five retained binary pins can be reused subject to custody admission, not rebuilt. New contract helper is not a staging runner; actual prior receipt files not independently accessible. Choose one future full nine-process target, not a separate shortened native diagnostic. The full journey already opens, settles and reopens the same native workers and now has role/stage/first-failure reporting; shorter component sequence would not meet the original outer gate. Integrate the tested exact delta and previous paired STOP into a single fresh protected custody transaction, bind applicable changed-source verification without presenting historical 68 as current, verify PowerShell syntax, then seek one exact approval for that staging and direct fresh-shell full target. No new native compiler, no historical regression replay, no separate component target, no automatic retry. Source-only until exact approval; old issued workspaces immutable. Historical native cause unknown, actual target mandatory. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
+        "EV-0452 no-build candidate staged in source only; four synthetic staging tests, prior and affected receipt separation. Fresh protected workspace and native issuance not authorized. Explicit approval for one exact candidate batch required. docs/evidence/2026-12-14-EV-0452-ane-no-build-acceptance-candidate.md"
       ],
       "authorizationRequired": false
     },
@@ -1150,7 +1151,7 @@
     },
     {
       "path": "docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md",
-      "purpose": "EV-0451 single full target route selected; exact delta and paired STOP contract tested; fresh custody/affected evidence integration pending, prior routes parked.",
+      "purpose": "EV-0452 no-build candidate and pending exact one-use approval; prior routes parked, no executable command admitted.",
       "status": "implemented"
     },
     {
@@ -1262,6 +1263,26 @@
       "path": "research/probes/p4_ane_end/test_contract.py",
       "purpose": "EV-0451 two actual pure contract tests including rejection cases.",
       "status": "tested"
+    },
+    {
+      "path": "research/probes/p4_ane_end/stage.py",
+      "purpose": "EV-0452 exclusive fresh custody staging, exact historical/affected evidence separation; four synthetic tests.",
+      "status": "tested"
+    },
+    {
+      "path": "research/probes/p4_ane_end/test_stage.py",
+      "purpose": "EV-0452 four actual synthetic Git and file custody transaction tests at exact source pin.",
+      "status": "tested"
+    },
+    {
+      "path": "research/probes/p4_ane_end/launch.ps1",
+      "purpose": "EV-0452 distinct fresh shell full nine-process acceptance, unchanged native limits, target-local parser pending.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_end/run.ps1",
+      "purpose": "EV-0452 single no-build stage then fresh-shell target, clipboard best effort, source-only awaiting exact approval.",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1270,7 +1291,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0451 actual Linux Node v22.16.0 portable native-client contract 4/4; Python pure custody delta/paired STOP contract 2/2. Exact native source unchanged, 112->114 target blobs; 23 new synthetic JS tests cumulative EV-0447–0451, not native evidence. No Windows target, historical cause unknown. ANE 8/9.",
+    "evidenceSummary": "EV-0452 4/4 actual Linux Python synthetic staging transaction tests at exact pins; 114 runtime blobs unchanged from EV-0451, original native code/binaries unchanged. PowerShell launch/parser and native acceptance unverified; 68 historical checks separate from 23 synthetic. Await exact authority, ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1409,7 +1430,7 @@
     {
       "id": "AQ-P4-PROCESS-CHANNEL",
       "severity": "high",
-      "summary": "EV-0451 actual portable custody/journal clients 4/4 synthetic tests; fresh reuse contract 2/2. Native inventory unchanged; exact 112->114 target delta. Historical Windows native root cause unknown. Single full target route selected, fresh custody and affected evidence integration incomplete; prior routes parked.",
+      "summary": "EV-0452 no-build custody and full-run handoff implemented; 4/4 synthetic staging tests. PowerShell parser/runtime and actual Windows native acceptance unverified. Await explicit one-use candidate approval; all prior routes parked.",
       "blockingTarget": "ANE-09 and original P4 M03-M05/FX-14/15"
     }
   ],
@@ -1436,7 +1457,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "68cb3e48fef752d35383a60896e5e56ef83e470c",
+      "remoteHeadSha": "e1c387f2732153d36acb0bb952095b20b0acbacb",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1445,7 +1466,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0451 4/4 actual new portable native-contract client tests and 2/2 fresh reuse-contract tests complete; exact 112->114 source delta, native inventory unchanged. Select one full nine-process target with integrated role/stage reporting, no separate shortened diagnostic. Integrate fresh protected custody, affected-source evidence and PowerShell syntax readiness under source-only authority, then request one exact approval for stage and direct fresh-shell target. No Windows effects, compilation, historical regression replay, limits/acceptance changes or automatic retry. Prior issued workspaces immutable, historical root cause unknown. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
+  "nextAuthorizedAction": "EV-0452 no-build candidate source complete, 4/4 synthetic staging tests; await explicit owner approval for one EV-0453 protected staging plus fresh-shell ordinary-user full nine-process acceptance at EV-0452 containing commit, run.ps1 blob 7ca8506ce4e04de99ef933b3cac95df499c38383. Target-local PowerShell parser and provenance gates before effects; no automatic retry or native recompilation. 68 historical regression checks remain historical, 23 synthetic checks exact-scope only, no acceptance claim. Preserve old workspaces, limits, original requirements and all holds. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1902,6 +1923,10 @@
     {
       "path": "docs/evidence/2026-12-14-EV-0451-ane-native-client-contract.md",
       "role": "EV-0451 native-client synthetic integration and exact reuse contract, no new target authority."
+    },
+    {
+      "path": "docs/evidence/2026-12-14-EV-0452-ane-no-build-acceptance-candidate.md",
+      "role": "EV-0452 candidate source and actual staging tests; exact one-use authority required."
     }
   ],
   "existingGovernance": {
@@ -1934,6 +1959,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "20c7a6b5c90aa839b1fbff98d92ccecfe03117e6e5368fb2a32649c48d4fdbb5"
+    "canonicalSha256": "0cccdff28667efc319f01e59a9f5e0d57e248eef93ebefb981a837253fc2595d"
   }
 }

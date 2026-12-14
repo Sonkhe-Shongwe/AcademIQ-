@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-14: EV-0451 [native-client contract](evidence/2026-12-14-EV-0451-ane-native-client-contract.md), four new synthetic client tests and two pure reuse-contract tests; native execution still held. ANE 8/9 (88.9%); ANE-09 full ordinary-user application/custody acceptance remains open. P4 M03–M05 and FX-14/15 remain open; formal P4 2/5 milestones and 1/3 checks, overall 13/33 checks and 4/11 packages. All Windows execution routes parked, ADR-051–067 consumed; no executable handoff.
+Updated 2026-12-14: EV-0452 [no-build acceptance candidate](evidence/2026-12-14-EV-0452-ane-no-build-acceptance-candidate.md), 4/4 new synthetic staging tests; exact one-use native approval pending. ANE 8/9 (88.9%); ANE-09 full ordinary-user application/custody acceptance remains open. P4 M03–M05 and FX-14/15 remain open; formal P4 2/5 milestones and 1/3 checks, overall 13/33 checks and 4/11 packages. All Windows execution routes parked, ADR-051–067 consumed; no executable handoff.
 
 ## Product development dashboard (primary)
 
@@ -106,7 +106,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [EV-0451 native-client contract](evidence/2026-12-14-EV-0451-ane-native-client-contract.md), single full target custody/affected-evidence integration under source-only authority; no separate shortened diagnostic or replay. Original FX-14/15 and M03-M05 remain open.
+Next: [EV-0452 no-build candidate](evidence/2026-12-14-EV-0452-ane-no-build-acceptance-candidate.md), await explicit exact approval for one fresh protected staging plus full nine-process target; no replay. Original FX-14/15 and M03-M05 remain open.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).
