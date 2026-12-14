@@ -1,6 +1,6 @@
 # P4 ANE full ordinary-user target | consolidated candidate
 
-EV-0434 corrected supervisor and target-only recovery, **EV-0437 CURRENT RESOURCE CHECK PASS; DIRECT TARGET ONLY AWAITING AUTHORITY**. ADR-064 consumed at EV-0436. ADR-063 consumed; EV-0433 prepared and target STOP, EV-0434 no host creation reported and current scoped census zero. Historical helper exit code unobserved. No old command replay.
+EV-0434 corrected supervisor and target-only recovery, **EV-0438 ADR-065 DIRECT TARGET ONLY ADMITTED; PREPARED NOT ISSUED**. ADR-064 consumed at EV-0436. ADR-063 consumed; EV-0433 prepared and target STOP, EV-0434 no host creation reported and current scoped census zero. Historical helper exit code unobserved. No old command replay.
 
 ## Historical admitted corrected attempt
 
@@ -51,3 +51,26 @@ From existing Administrator PowerShell primary clone, fetch origin/main, identif
 ## EV-0437 current target-only handoff
 
 [EV-0437](../evidence/2026-12-14-EV-0437-ane-resource-reconciliation-target-only.md): current resource diagnostic passes, prepared SHA-256 `6989f65c1760e799d8f93099a7b8577db841cfbd3ee4fb5b80bb04ee7157645b`, outer.claim and target.entry absent. Exact historical resource failure unknown. Candidate `80fed3c8d6a74786020bcde80b71eae8c9566f38`, existing `research/probes/p4_ane_full_platform/launch_observed.ps1` blob `09abd0f2190231f13674e459b249830812d8597c`, all 110 target-scope blobs unchanged. After fresh exact owner approval, use a fresh Administrator PowerShell in primary clone, verify prepared digest and launcher blob, invoke the launcher directly with original candidate revision. Its existing complete receipt/binary/source/marker/resource gates remain mandatory; no additional build or standalone preflight. Target artifacts only in previously unissued p4-ane-0434. STOP/UNKNOWN preserve, no replay.
+
+## EV-0438 admitted direct target (one use only)
+
+ADR-065 / EV-0438: owner expressly authorises one EV-0437 direct ordinary-user Windows target verification at exact EV-0434 candidate 80fed3c8d6a74786020bcde80b71eae8c9566f38, unchanged launcher blob 09abd0f2190231f13674e459b249830812d8597c, prepared SHA-256 6989f65c1760e799d8f93099a7b8577db841cfbd3ee4fb5b80bb04ee7157645b. Reuse all verified binaries and 68 regression results; no compilation or regression replay. Fresh Administrator PowerShell in existing primary clone; pin prepared receipt and launcher, then invoke directly once, preserving six receipt/five binary/110 source blob/ten absent marker/current resource and identity checks before issuance. Existing 350000000 aggregate ceiling, 500000000 reserve, 150000000 parent private cap, 95/115-second target bounds, two popups/four callbacks, consent/mutation/custody/restart and paired process settlement unchanged. New target artifacts only in previously unissued p4-ane-0434; no historical attempt mutation or retrospective settlement. ADR-064 consumed. PREPARED not ISSUED; STOP/UNKNOWN reconcile, no retry. No compiler/Cargo/WSL regression, acquisition/install/settings/CI/production/P5/A7/release; R0.
+
+From a fresh x64 Windows PowerShell (Administrator), in the existing primary clone, run this command once. Do not run if an invocation already occurred. Return only the sanitized terminal result; preserve local raw evidence. If STOP or interrupted, do not retry.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+git -c http.version=HTTP/1.1 fetch origin main
+if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
+$rev = '80fed3c8d6a74786020bcde80b71eae8c9566f38'
+$ref = "${rev}:research/probes/p4_ane_full_platform/launch_observed.ps1"
+$pin = git rev-parse $ref
+if ($LASTEXITCODE -ne 0 -or $pin -cne '09abd0f2190231f13674e459b249830812d8597c') { throw 'LAUNCHER_PIN' }
+$root = git rev-parse --show-toplevel
+if ($LASTEXITCODE -ne 0) { throw 'PRIMARY_CLONE' }
+$prepared = Join-Path $root '.academiq-local\p4-ane-0434\prepared.json'
+if ((Get-FileHash -LiteralPath $prepared -Algorithm SHA256).Hash.ToLowerInvariant() -cne '6989f65c1760e799d8f93099a7b8577db841cfbd3ee4fb5b80bb04ee7157645b') { throw 'PREPARED_PIN' }
+$source = git show $ref
+if ($LASTEXITCODE -ne 0) { throw 'LAUNCHER_READ' }
+& ([scriptblock]::Create(($source -join "`n"))) -CandidateRevision $rev
+```
