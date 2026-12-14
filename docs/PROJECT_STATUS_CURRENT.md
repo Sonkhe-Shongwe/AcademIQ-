@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-14: EV-0420 consolidated one-use offline build and ordinary-user target source candidate; 33/33 retained Node checks rerun, 9/9 local regression helper checks before final cleanup edit, revised helper syntax verified. Fresh exact authority and actual owner-local 68-check regression/native build/Windows target pending. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
+Updated 2026-12-14: EV-0421 / ADR-059 exact EV-0420 single offline build and ordinary-user target admitted, PREPARED not ISSUED; no execution or new credit. 68 affected checks, native build and actual Windows acceptance pending. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
 
 ## Product development dashboard (primary)
 
@@ -106,7 +106,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [EV-0420 consolidated candidate](evidence/2026-12-14-EV-0420-ane-consolidated-build-candidate.md), [single proposed batch](implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md). Obtain explicit fresh exact compile/target approval, issue one bounded owner batch, reconcile actual terminal evidence. Original FX-14/15 and M03-M05 remain open.
+Next: [ADR-059 / EV-0421](evidence/2026-12-14-EV-0421-ane-full-target-admitted.md), [admitted owner batch](implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md). Run exact pinned candidate once and reconcile terminal evidence. Original FX-14/15 and M03-M05 remain open.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).
