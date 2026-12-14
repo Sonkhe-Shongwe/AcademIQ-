@@ -72,7 +72,8 @@
         "ADR-065 / EV-0438: owner expressly authorises one EV-0437 direct ordinary-user Windows target verification at exact EV-0434 candidate 80fed3c8d6a74786020bcde80b71eae8c9566f38, unchanged launcher blob 09abd0f2190231f13674e459b249830812d8597c, prepared SHA-256 6989f65c1760e799d8f93099a7b8577db841cfbd3ee4fb5b80bb04ee7157645b. Reuse all verified binaries and 68 regression results; no compilation or regression replay. Fresh Administrator PowerShell in existing primary clone; pin prepared receipt and launcher, then invoke directly once, preserving six receipt/five binary/110 source blob/ten absent marker/current resource and identity checks before issuance. Existing 350000000 aggregate ceiling, 500000000 reserve, 150000000 parent private cap, 95/115-second target bounds, two popups/four callbacks, consent/mutation/custody/restart and paired process settlement unchanged. New target artifacts only in previously unissued p4-ane-0434; no historical attempt mutation or retrospective settlement. ADR-064 consumed. PREPARED not ISSUED; STOP/UNKNOWN reconcile, no retry. No compiler/Cargo/WSL regression, acquisition/install/settings/CI/production/P5/A7/release; R0.",
         "EV-0439: ADR-065 issued and consumed; owner-returned STOP/RECONCILE/PAIRED_RECEIPTS/OUTER_STOP, outer STOP/RESOURCE_OR_JOB at HOST_OBSERVE, limitedToken=true, assignedBeforeResume=true, hostExitObserved=true, hostExitCode=1, forced=true, totalProcesses=2, activeProcesses=0, limitTerminations=0, samples=4, jobPeakBytes=212049920, externalPeakBytes=141574144, minimumReserveBytes=731291648. Conservative peak sum 353624064 exceeds 350000000 by 3624064; reserve passes. Source confirms aggregate predicate; separate peaks not simultaneous usage. Forced cleanup observed, not graceful settlement; paired target completion and raw receipts unavailable. Historical attempts retained, no replay. Source-only no-effect correction: target_entry now uses SHA-256 in fixed 65536-byte chunks instead of whole-file reads (including duplicate Node executable hashing); retains both pin checks, existing path/inventory checks and resource/acceptance limits. Agent-executed Node 22.16.0 five isolated helper tests passed, including 96 MiB synthetic binary with bounded reads, size checks, mutation and short-read rejection. Exact helper/test blob pins verified. This reduces startup allocation, but actual Windows savings and root allocation attribution not established. No target, compiler, regression replay or new acceptance. Next reconcile retained target receipt/markers read-only where necessary, prepare source-only fresh protected recovery path and affected verification using reusable binaries where possible; hardcoded attempt guards require explicit custody solution before any target. Fresh exact authority required for new effects; no changes to old p4-ane-0434, resource limits or holds.",
         "EV-0440: no-build consolidated ordinary-user candidate source implemented. Deterministic protected namespace .academiq-local/p4-ane-final/.academiq-local/p4-ane-0434 retains exact existing compiled supervisor/target entry name guards, without moving/deleting/rewriting old attempt or changing their checks. Launcher path only changed; all five binaries and six prior receipt pins verified before reuse; old resource STOP and nonce bound, original source inventory read-only verified, 110 original -> 112 candidate target source blobs (only launcher, target_entry changed; two bounded digest files added). One scoped staging transaction then original full target once, no compiler/Cargo/WSL regression replay, no new dependencies/settings or resource waiver. Original paired receipts, token, 350 MB aggregate/500 MB reserve/95/115-second bounds and all other safeguards unchanged. Local actual Node 22.16.0 exact digest helper/test 5/5, Python four isolated custody tests 4/4, source delta verified; PowerShell/Windows staging and target unexecuted, actual resource reduction not established. ADR-065 consumed; fresh exact owner admission required. If STOP/UNKNOWN, preserve and reconcile, park this route rather than authorize an automatic cycle; no replay. FX-14/15 and other original requirements remain. R0.",
-        "ADR-066 / EV-0441: owner expressly authorises one EV-0440 consolidated ordinary-user Windows target verification at exact commit 0610619809a3ee02420e9d1d423bf2706789c8d2, tree 105f0a75b8518d38c139496fa2069f37bf2529e9, entry research/probes/p4_ane_final/run.ps1 blob 6b3001c00b35be056880367c8c341d9a8f98edd2. Reuse five verified binaries and 68 prior regression results after exact retained prepared, receipt, source and binary pin checks. Verify old resource STOP and scoped process absence, preserve original attempts, use only the new deterministic protected namespace .academiq-local/p4-ane-final/.academiq-local/p4-ane-0434. One staging transaction and one ordinary-user target; no recompilation, Cargo, WSL regression replay, acquisition, settings, installation, CI or other effects. Existing 350000000 aggregate ceiling, 500000000 reserve, 150000000 parent cap, 95/115-second target bounds and all token, delivery, consent, mutation, custody, restart and settlement requirements unchanged. R0; no P5/A7/release. PREPARED not ISSUED. STOP/UNKNOWN preserve and reconcile, park this route for architectural reassessment, no automatic retry. ADR-065 remains consumed. ANE-09 and original FX-14/15 remain unearned."
+        "ADR-066 / EV-0441: owner expressly authorises one EV-0440 consolidated ordinary-user Windows target verification at exact commit 0610619809a3ee02420e9d1d423bf2706789c8d2, tree 105f0a75b8518d38c139496fa2069f37bf2529e9, entry research/probes/p4_ane_final/run.ps1 blob 6b3001c00b35be056880367c8c341d9a8f98edd2. Reuse five verified binaries and 68 prior regression results after exact retained prepared, receipt, source and binary pin checks. Verify old resource STOP and scoped process absence, preserve original attempts, use only the new deterministic protected namespace .academiq-local/p4-ane-final/.academiq-local/p4-ane-0434. One staging transaction and one ordinary-user target; no recompilation, Cargo, WSL regression replay, acquisition, settings, installation, CI or other effects. Existing 350000000 aggregate ceiling, 500000000 reserve, 150000000 parent cap, 95/115-second target bounds and all token, delivery, consent, mutation, custody, restart and settlement requirements unchanged. R0; no P5/A7/release. PREPARED not ISSUED. STOP/UNKNOWN preserve and reconcile, park this route for architectural reassessment, no automatic retry. ADR-065 remains consumed. ANE-09 and original FX-14/15 remain unearned.",
+        "EV-0442: owner-returned terminal screenshot for ADR-066 reports STOP/PREFLIGHT/PARENT_RESOURCE, RuntimeException, line 5, issued=false/noReplay=true. Source order shows staging, source/receipt/binary checks and absent marker gate passed before resource predicate; local actual receipts not independently inspected. No optimised host launched; historic exact failing values absent. ADR-066 consumed and route parked under adopted stopping rule. Preserve both attempts, no retries, compilation, regression replay, resource waiver or new target. Owner requests comprehensive read-only diagnostic for architectural reassessment: measure current shell before and after equivalent read-only receipt/source/binary checks, short idle samples, fresh no-profile shell baseline, current reserve/commit, retained receipts, staged pins, markers and scoped process census. No target launch, mutation, claims, settings, acquisition or private upload. Diagnostic source only, Windows syntax/runtime unexecuted here; current measurements cannot reconstruct historical predicate or prove full ordinary-user acceptance. ANE 8/9, P4 2/5 and 1/3; FX-14/15 open. R0."
       ],
       "authorizationRequired": false
     },
@@ -1172,7 +1173,7 @@
     },
     {
       "path": "docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md",
-      "purpose": "EV-0441 ADR-066 exact one-use consolidated target admitted; PREPARED not ISSUED.",
+      "purpose": "EV-0442 ADR-066 consumed; route parked, read-only diagnostic only.",
       "status": "implemented"
     },
     {
@@ -1242,7 +1243,12 @@
     },
     {
       "path": "research/probes/p4_ane_final/run.ps1",
-      "purpose": "EV-0441 admitted exact no-build target entry; Windows execution pending.",
+      "purpose": "EV-0442 ADR-066 consumed, historical no-build entry; do not execute.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_final/diagnose_readonly.ps1",
+      "purpose": "EV-0442 owner-requested read-only resource and retained custody diagnostic; no target effects; Windows unexecuted.",
       "status": "implemented"
     }
   ],
@@ -1252,7 +1258,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0441 exact approval recorded, candidate pins verified, PREPARED not ISSUED. EV-0440 5/5 digest and 4/4 custody checks retained; no new Windows evidence. ANE 8/9.",
+    "evidenceSummary": "EV-0442 owner screenshot STOP/PREFLIGHT/PARENT_RESOURCE issued=false; no optimized host execution. Route parked. Read-only diagnostic source prepared; actual measurements pending. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1391,22 +1397,11 @@
     {
       "id": "AQ-P4-AGGREGATE-RESOURCE",
       "severity": "high",
-      "summary": "EV-0441 ADR-066 one no-build consolidated target admitted, PREPARED not ISSUED. EV-0439 aggregate failure retained; actual ordinary-user full journey and Windows memory evidence pending. STOP/UNKNOWN reconcile and park.",
+      "summary": "EV-0442 repeated PARENT_RESOURCE preflight STOP, issued=false; ADR-066 consumed and route parked. Historical exact resource predicate unknown. Read-only diagnostic and architectural reassessment only.",
       "blockingTarget": "ANE-09 and original P4 M03-M05/FX-14/15"
     }
   ],
-  "interruptedOperation": {
-    "operationId": "EV-0441",
-    "phase": "A6",
-    "package": "A6",
-    "startedAt": "2026-12-14",
-    "lastSafeStep": "PREPARED: ADR-066 exact one-use target admission, source pins verified, not ISSUED",
-    "pendingSteps": [
-      "One consolidated no-build staging and ordinary-user target invocation",
-      "Reconcile terminal receipt; park route if STOP/UNKNOWN"
-    ],
-    "resumeHint": "If invocation status uncertain, inspect retained receipts read-only. Never replay or automatically retry."
-  },
+  "interruptedOperation": null,
   "branchOwnership": {
     "activeBranch": "main",
     "ownerAgent": "unassigned",
@@ -1429,7 +1424,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "0610619809a3ee02420e9d1d423bf2706789c8d2",
+      "remoteHeadSha": "49ca7f9e8cc95f8f1442ebce8465a2c8ae89b49d",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1438,7 +1433,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0441 ADR-066 PREPARED not ISSUED. Execute once from fresh Administrator Windows PowerShell in primary clone using docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md command, candidate 0610619809a3ee02420e9d1d423bf2706789c8d2, entry 6b3001c00b35be056880367c8c341d9a8f98edd2. Five verified binaries/68 regression results reused; unchanged limits and all acceptance gates. Return sanitized terminal COMPLETE/STOP. If already invoked or uncertain, reconcile read-only; STOP/UNKNOWN park route, no automatic retry. No compiler, Cargo, WSL regression, acquisition, installation, settings, CI, P5, A7 or release; R0. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
+  "nextAuthorizedAction": "EV-0442 route parked, ADR-066 consumed; no target replay. Owner-requested one read-only diagnostic research/probes/p4_ane_final/diagnose_readonly.ps1 at EV-0442 containing commit; capture current resource samples and retained custody, return sanitized output. Reassess verification architecture, no automatic recovery/target, no compiler, regression replay, scope or resource change without applicable authority. ANE 8/9, P4 2/5,1/3, overall 13/33,4/11, FX-14/15 open.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1851,6 +1846,10 @@
     {
       "path": "docs/evidence/2026-12-14-EV-0441-ane-no-build-target-admitted.md",
       "role": "EV-0441 ADR-066 one-use consolidated target admission; PREPARED not ISSUED."
+    },
+    {
+      "path": "docs/evidence/2026-12-14-EV-0442-ane-route-parked.md",
+      "role": "EV-0442 repeated preflight resource STOP, consumed authority, route parked; read-only diagnostic only."
     }
   ],
   "existingGovernance": {
@@ -1883,6 +1882,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "189723d27a7ccec56b74ad4c8ed15e675a42f04312a8abd2a0cc93a371992078"
+    "canonicalSha256": "42535d3e9bd36dda65b0bac833fc7743b2e03b121c66ae914e968e6d219d0938"
   }
 }

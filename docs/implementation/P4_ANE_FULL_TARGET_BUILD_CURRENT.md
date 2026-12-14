@@ -1,6 +1,6 @@
 # P4 ANE full ordinary-user target | consolidated candidate
 
-EV-0434 corrected supervisor and target-only recovery, **EV-0441 ADR-066 NO-BUILD CONSOLIDATED TARGET ADMITTED; PREPARED NOT ISSUED**. ADR-064 consumed at EV-0436. ADR-063 consumed; EV-0433 prepared and target STOP, EV-0434 no host creation reported and current scoped census zero. Historical helper exit code unobserved. No old command replay.
+EV-0434 corrected supervisor and target-only recovery, **EV-0442 ADR-066 CONSUMED; ROUTE PARKED; READ-ONLY DIAGNOSTIC ONLY**. ADR-064 consumed at EV-0436. ADR-063 consumed; EV-0433 prepared and target STOP, EV-0434 no host creation reported and current scoped census zero. Historical helper exit code unobserved. No old command replay.
 
 ## Historical admitted corrected attempt
 
@@ -89,11 +89,11 @@ EV-0440: no-build consolidated ordinary-user candidate source implemented. Deter
 
 Entrypoint `research/probes/p4_ane_final/run.ps1`, blob `6b3001c00b35be056880367c8c341d9a8f98edd2`, exact EV-0440 containing commit. After fresh approval only, use fresh Administrator Windows PowerShell at primary clone; fetch origin/main, pin entrypoint and invoke with CandidateRevision set to exact candidate. No old commands. Existing namespace must be absent, fresh ACLs, original attempt untouched, staged source and five binary pins checked, then existing launcher. Return sanitized terminal result only. No additional standalone diagnostic or separate build stage. [Evidence](../evidence/2026-12-14-EV-0440-ane-no-build-final-candidate.md).
 
-## EV-0441 admitted execution (one use only)
+## Historical EV-0441 admitted execution (consumed; DO NOT EXECUTE)
 
 ADR-066 / EV-0441: owner expressly authorises one EV-0440 consolidated ordinary-user Windows target verification at exact commit 0610619809a3ee02420e9d1d423bf2706789c8d2, tree 105f0a75b8518d38c139496fa2069f37bf2529e9, entry research/probes/p4_ane_final/run.ps1 blob 6b3001c00b35be056880367c8c341d9a8f98edd2. Reuse five verified binaries and 68 prior regression results after exact retained prepared, receipt, source and binary pin checks. Verify old resource STOP and scoped process absence, preserve original attempts, use only the new deterministic protected namespace .academiq-local/p4-ane-final/.academiq-local/p4-ane-0434. One staging transaction and one ordinary-user target; no recompilation, Cargo, WSL regression replay, acquisition, settings, installation, CI or other effects. Existing 350000000 aggregate ceiling, 500000000 reserve, 150000000 parent cap, 95/115-second target bounds and all token, delivery, consent, mutation, custody, restart and settlement requirements unchanged. R0; no P5/A7/release. PREPARED not ISSUED. STOP/UNKNOWN preserve and reconcile, park this route for architectural reassessment, no automatic retry. ADR-065 remains consumed. ANE-09 and original FX-14/15 remain unearned.
 
-In a fresh Administrator Windows PowerShell, at the existing primary clone, run once. If already invoked or uncertain, do not run again. Return only sanitized terminal result.
+Historical command only. ADR-066 consumed at EV-0442. Do not run again. Return only sanitized terminal result.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
@@ -107,3 +107,9 @@ $source = git show $ref
 if ($LASTEXITCODE -ne 0) { throw 'ENTRY_READ' }
 & ([scriptblock]::Create(($source -join "`n"))) -CandidateRevision $rev
 ```
+
+## EV-0442 route parked
+
+EV-0442: owner-returned terminal screenshot for ADR-066 reports STOP/PREFLIGHT/PARENT_RESOURCE, RuntimeException, line 5, issued=false/noReplay=true. Source order shows staging, source/receipt/binary checks and absent marker gate passed before resource predicate; local actual receipts not independently inspected. No optimised host launched; historic exact failing values absent. ADR-066 consumed and route parked under adopted stopping rule. Preserve both attempts, no retries, compilation, regression replay, resource waiver or new target. Owner requests comprehensive read-only diagnostic for architectural reassessment: measure current shell before and after equivalent read-only receipt/source/binary checks, short idle samples, fresh no-profile shell baseline, current reserve/commit, retained receipts, staged pins, markers and scoped process census. No target launch, mutation, claims, settings, acquisition or private upload. Diagnostic source only, Windows syntax/runtime unexecuted here; current measurements cannot reconstruct historical predicate or prove full ordinary-user acceptance. ANE 8/9, P4 2/5 and 1/3; FX-14/15 open. R0.
+
+Diagnostic source: [read-only diagnostic](../../research/probes/p4_ane_final/diagnose_readonly.ps1). Use pinned source from this checkpoint in the existing Administrator Windows PowerShell session if still available. It does not invoke a target or compile. Return only diagnostic JSON; no raw receipt contents or personal paths. No new effect authority.
