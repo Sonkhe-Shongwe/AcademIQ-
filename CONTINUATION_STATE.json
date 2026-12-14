@@ -56,7 +56,8 @@
         "EV-0454 reconciles owner-returned EV-0453 terminal STOP/STAGE/EVIDENCE_PIN, issued=false, noReplay=true. ADR-068 consumed; native target not issued. Preflight through exact previous prepared/receipt binding, prior STOP validation and 112->114 source delta passed in code order; binary and full old source inventory checks after evidence-pin check not reached. Fresh protected staging namespace p4-ane-end had already been created; no target file copy yet by stage source order; exact local content independently inaccessible. Preserve it and both older issued attempts. Exact published candidate stage manifest contains 38-character v16_driver.cjs pin 5371da407d88313cfcc05307bcfff4ad1a7ea9; actual Git tree 5371da407d88313cfcc05307bcfff4ad1a7e7ea9. Other 17 match. Previous agent check erroneously filtered to 40-character matches, silently skipping malformed entry; synthetic staging fixture substituted manifest. Correction changes only no-build stage/test/run/launcher outside unchanged 114 runtime source and native tree. All 18 entries parsed without length filtering, counted, individually validated against actual candidate tree; corrected 18/18. Runtime manifest explicitly requires 18 valid 40-character hashes and exact Git equality. New synthetic negative test rejects malformed, missing and mismatched entry before copying. Actual Linux Python tests 5/5 in 0.869 s at exact stage/test/contract blobs; no Windows parser/runtime or actual native evidence. Native binaries and historical evidence unchanged. Corrected candidate at EV-0454 containing commit, runner 2fa54aa331280c194f12add9e5e535be20dc63c8, proposed one fresh protected staging and full ordinary-user acceptance in .academiq-local/p4-ane-0454/.academiq-local/p4-ane-0434. Preserve failed p4-ane-end namespace and all prior attempts; no automatic retry or deletion. New explicit one-use owner authority required before any staging/target; prior grants consumed. Existing fresh shell, local parser, provenance, resource limits, 95/115-second deadlines, exact nine-process acceptance and original predicates unchanged. No compilation, historical regression replay, separate diagnostic, settings, dependencies, CI, P5/A7/release; R0. STOP/UNKNOWN preserve and reconcile. Historical native root cause unknown. ANE 8/9, formal P4 2/5 and 1/3, overall 13/33 and 4/11; FX-14/15 open.",
         "ADR-069 consumed by EV-0455 issued STOP; EV-0456 reconciles receipt. No replay.",
         "EV-0456 reconciles owner-returned EV-0455 issued STOP: RECONCILE/PAIRED_RECEIPTS/OUTER_STOP; outer HOST_SETTLEMENT/HOST_OBSERVE, hostExitObserved=true, hostExitCode=1, forced=true, assignedBeforeResume=true, limitedToken=true, totalProcesses=8, activeProcesses=0, limitTerminations=0, samples=15, jobPeakBytes=107831296, externalPeakBytes=94146560, conservative sum=201977856, minimumReserveBytes=757469184; parentGate session=2, privateBytes=75137024, availableBytes=937938944. Target STOP ANE_PROCESS_CHANNEL; journeyFailure FIXTURE_PREPARE completed=4; channelFault observer/EXCHANGE/ADMISSION_DENIED. Staging and issuance succeeded; observer opening, admission, native bootstrap and platform opening completed before fixture preparation failed. No full acceptance. ADR-069 consumed; preserve all prior and new issued workspaces. Source tracing at approved candidate: windows_observer.cjs opens observer transport with admit:outerAdmit and no admitChild. ane_journal_process.cjs returns ADMISSION_DENIED only if the admission predicate returns false before or after an exchange. Thus this recorded observer fault localizes to the JavaScript outer heartbeat admission gate (not a proven C# observer protocol rejection or native custody operation error). outer_receipt.cjs fences permanently on heartbeat read/parse exception, stop marker, identity mismatch, timestamp/sequence regression, age outside -250..2000 ms, or resource/schema violation. target_entry.cjs reads outer.ready.json using lstat and readFileSync; OuterJob.cs replaces it repeatedly. A transient heartbeat read/replace race is a hypothesis, not proven by the returned receipt. Actual observed aggregate and reserve passed, with 148022144 bytes headroom, so no measured resource-limit violation; exact admission predicate and whether before/after exchange remain unknown. Do not weaken fail-closed requirements. Next authorized work: source-only targeted diagnosis and isolated tests of outer admission and read/replace behavior, distinguish read faults from invalid heartbeat and preserve original rejection evidence. No new Windows target, staging, recompilation, historical regression replay, resource or acceptance changes without applicable exact authority.",
-        "EV-0457 new heartbeat snapshot acquisition and sticky typed fault verified in Linux synthetic scope (11/11); exact historical Windows denial unknown, existing stage manifests historical, all target routes parked. docs/evidence/2026-12-14-EV-0457-ane-heartbeat-snapshot-correction.md"
+        "EV-0457 new heartbeat snapshot acquisition and sticky typed fault verified in Linux synthetic scope (11/11); exact historical Windows denial unknown, existing stage manifests historical, all target routes parked. docs/evidence/2026-12-14-EV-0457-ane-heartbeat-snapshot-correction.md",
+        "EV-0458 source-only no-build candidate: exact 112→114 target inventory (nine changed, two added, zero removed), 75/75 native blobs unchanged, 20/20 affected evidence pins matched, actual Linux Python 9/9 custody/contract tests (four exact tested blobs); 34 historical scoped synthetic JS checks remain at recorded pins, 68 historical regressions unchanged. Windows File.Replace/descriptor semantics and actual target not verified; exact previous cause unknown. Fresh protected namespace p4-ane-0458 proposed, all prior grants consumed. docs/evidence/2026-12-15-EV-0458-ane-heartbeat-no-build-candidate.md"
       ],
       "authorizationRequired": false
     },
@@ -1301,7 +1302,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0457 exact old gate transient read false/false (one read); corrected true/true with fresh sample; Linux actual pathname replacement and hard-link substitution checks. 11/11 new focused Node tests, unchanged full receipt function; target source syntax pass, Windows runtime/PowerShell unverified. ANE 8/9.",
+    "evidenceSummary": "EV-0458: 9/9 actual Linux Python custody/contract tests, 20/20 exact affected evidence pins, 75/75 native blobs unchanged; 112→114 source inventory. Windows runtime/PowerShell parser and full target unverified. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1440,7 +1441,7 @@
     {
       "id": "AQ-P4-PROCESS-CHANNEL",
       "severity": "high",
-      "summary": "EV-0457 actual Linux reproduction of transient-read permanent fence and pathname identity race; corrected bounded fresh snapshot and 11/11 focused tests. Exact EV-0455 Windows predicate, Windows-specific behavior and full acceptance unverified.",
+      "summary": "EV-0457 heartbeat correction; EV-0458 exact no-build source/custody candidate prepared with 9/9 synthetic tests and 20/20 pins. Exact historical Windows predicate and actual File.Replace compatibility/full acceptance unverified; fresh one-use approval required.",
       "blockingTarget": "ANE-09 and original P4 M03-M05/FX-14/15"
     }
   ],
@@ -1467,7 +1468,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "dfb4ad9cb3fb6a1ab2ab28860843ec72835628c4",
+      "remoteHeadSha": "22d93fa38726dc8beae76ad60ed3cc445b85e320",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1476,7 +1477,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0457 heartbeat snapshot correction and 11/11 focused Linux tests complete. Source-only changed dependency/Windows heartbeat compatibility readiness review and decisive next verification disposition. Existing staging manifests historical, all prior target routes parked; no fresh target, staging, recompilation, historical regression replay, automatic application retry or resource/acceptance changes. Historical denial cause unproved. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
+  "nextAuthorizedAction": "EV-0458 no-build source candidate prepared, not admitted or locally staged. One exact owner approval required for fresh protected staging and full ordinary-user Windows target using five retained binaries, latest paired STOP read-only reconciliation and 20 evidence pins. No recompilation, historical regression replay, automatic retry, resource/acceptance changes or other OS effects. Windows parser/runtime and exact historical heartbeat predicate remain unverified. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1957,6 +1958,10 @@
     {
       "path": "docs/evidence/2026-12-14-EV-0457-ane-heartbeat-snapshot-correction.md",
       "role": "EV-0457 actual old-gate reproduction and bounded fresh heartbeat correction; native cause remains unproved."
+    },
+    {
+      "path": "docs/evidence/2026-12-15-EV-0458-ane-heartbeat-no-build-candidate.md",
+      "role": "EV-0458 exact no-build source candidate, 9/9 Linux custody/contract tests and 20/20 evidence pins; no new authority or actual Windows execution."
     }
   ],
   "existingGovernance": {
@@ -1989,6 +1994,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "aba1c3e4549319fac60b00a4aab6872b0a33e6ab34150c96f30bfb11c98409ad"
+    "canonicalSha256": "845f39a3d8c3075c537a4c5bac47cf099a3d843629e1f83f0c38c400329bca98"
   }
 }
