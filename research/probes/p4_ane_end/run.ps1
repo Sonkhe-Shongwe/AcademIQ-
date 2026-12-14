@@ -19,12 +19,14 @@ try{
  $old=Join-Path $local 'p4-ane-0434';Plain $old
  $prior=Join-Path $local 'p4-ane-final\.academiq-local\p4-ane-0434';Plain $prior
  Need ((Get-Acl -LiteralPath $old).AreAccessRulesProtected -and (Get-Acl -LiteralPath $prior).AreAccessRulesProtected) 'PRIOR_ACL'
- $ns=Join-Path $local 'p4-ane-end';$work=Join-Path $ns '.academiq-local\p4-ane-0434'
+ $failed=Join-Path $local 'p4-ane-end';Plain $failed
+ Need ((Get-Acl -LiteralPath $failed).AreAccessRulesProtected) 'FAILED_ATTEMPT_ACL'
+ $ns=Join-Path $local 'p4-ane-0454';$work=Join-Path $ns '.academiq-local\p4-ane-0434'
  $step='ATTEMPT_ABSENT';Need (-not (Test-Path -LiteralPath $ns)) 'ATTEMPT_EXISTS_NO_REPLAY'
- git -C $root check-ignore -q '.academiq-local/p4-ane-end/';Need ($LASTEXITCODE -eq 0) 'LOCAL_IGNORE'
+ git -C $root check-ignore -q '.academiq-local/p4-ane-0454/';Need ($LASTEXITCODE -eq 0) 'LOCAL_IGNORE'
  $step='PARSER';$launchText=GitText 'research/probes/p4_ane_end/launch.ps1';$tokens=$null;$errors=$null
  [void][System.Management.Automation.Language.Parser]::ParseInput($launchText,[ref]$tokens,[ref]$errors);Need (@($errors).Count -eq 0) 'LAUNCH_SYNTAX'
- $step='CENSUS';$live=@(Get-CimInstance Win32_Process | Where-Object {$_.ProcessId -ne $PID -and (($null -ne $_.ExecutablePath -and ($_.ExecutablePath.StartsWith($old+'\',[StringComparison]::OrdinalIgnoreCase) -or $_.ExecutablePath.StartsWith($prior+'\',[StringComparison]::OrdinalIgnoreCase))) -or ($null -ne $_.CommandLine -and ($_.CommandLine.IndexOf($old,[StringComparison]::OrdinalIgnoreCase) -ge 0 -or $_.CommandLine.IndexOf($prior,[StringComparison]::OrdinalIgnoreCase) -ge 0)))});Need ($live.Count -eq 0) 'SCOPED_PROCESS_PRESENT';$live=$null
+ $step='CENSUS';$live=@(Get-CimInstance Win32_Process | Where-Object {$_.ProcessId -ne $PID -and (($null -ne $_.ExecutablePath -and ($_.ExecutablePath.StartsWith($old+'\',[StringComparison]::OrdinalIgnoreCase) -or $_.ExecutablePath.StartsWith($prior+'\',[StringComparison]::OrdinalIgnoreCase) -or $_.ExecutablePath.StartsWith($failed+'\',[StringComparison]::OrdinalIgnoreCase))) -or ($null -ne $_.CommandLine -and ($_.CommandLine.IndexOf($old,[StringComparison]::OrdinalIgnoreCase) -ge 0 -or $_.CommandLine.IndexOf($prior,[StringComparison]::OrdinalIgnoreCase) -ge 0 -or $_.CommandLine.IndexOf($failed,[StringComparison]::OrdinalIgnoreCase) -ge 0)))});Need ($live.Count -eq 0) 'SCOPED_PROCESS_PRESENT';$live=$null
  Need (([long](Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory*1024) -ge 500000000) 'RESERVE'
  $step='PYTHON';$python=Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::LocalApplicationData)) 'Programs\Python\Python312\python.exe';Plain $python
  $py=@(& $python -E -s -B -c 'import sys;print(sys.version_info[:3],sys.maxsize>2**32)');Need ($LASTEXITCODE -eq 0 -and $py.Count -eq 1 -and $py[0] -ceq '(3, 12, 3) True') 'PYTHON_RUNTIME'
@@ -35,7 +37,7 @@ try{
  $step='STAGE_PIN';$stageFile=Join-Path $ns 'stage.py';$contractFile=Join-Path $ns 'contract.py'
  SaveText $stageFile (GitText 'research/probes/p4_ane_end/stage.py')
  SaveText $contractFile (GitText 'research/probes/p4_ane_end/contract.py')
- $pin=git -C $root hash-object --no-filters $stageFile;Need ($LASTEXITCODE -eq 0 -and $pin -ceq 'e5381ea26b10b0e6ec061b440938d8d7d83118e0') 'STAGE_PIN'
+ $pin=git -C $root hash-object --no-filters $stageFile;Need ($LASTEXITCODE -eq 0 -and $pin -ceq '39ac6202f320d071ac0db7487e256e5ba76a23bb') 'STAGE_PIN'
  $pin=git -C $root hash-object --no-filters $contractFile;Need ($LASTEXITCODE -eq 0 -and $pin -ceq 'f3b69f169f8ae7a9f7f802beb2396baaa65a2a7f') 'CONTRACT_PIN'
  $step='STAGE';$rows=@(& $python -E -s -B $stageFile $root $CandidateRevision $work);$stageExit=$LASTEXITCODE;Need ($rows.Count -eq 1) 'STAGE_RECEIPT';$st=$rows[0]|ConvertFrom-Json
  if($stageExit -ne 0 -or $st.status -cne 'PREPARED'){

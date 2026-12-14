@@ -12,7 +12,7 @@ EVIDENCE = {
  'src/portable/core/ane_journal_process.cjs':'27ad5f600ef21282375f74ecc935088b9fb609e2',
  'src/portable/core/ane_owned_journal_ledger.cjs':'e67aac77f9ac1e2ab8b5dba86262420f981b4c1a',
  'src/portable/core/ane_journal_channel.cjs':'f504c3314b8153205eae545b8120dcddae284058',
- 'src/portable/core/v16_driver.cjs':'5371da407d88313cfcc05307bcfff4ad1a7ea9',
+ 'src/portable/core/v16_driver.cjs':'5371da407d88313cfcc05307bcfff4ad1a7e7ea9',
  'src/portable/core/ane_platform_session.cjs':'5408cdd7f8c19c2e44fea489ae22d8bbc352e5b2',
  'src/portable/core/v16_custody_worker.cjs':'a30fd7f7942405b1ff3bfab04ac99273f634507a',
  DIR+'bounded_digest.cjs':'70193947f6dc75da860e8c528d31e6eb9c2bca74',
@@ -74,7 +74,8 @@ def prepare(root,rev,work,old):
     validate_prior(*(json.loads(prior[n]) for n in names),EXPECTED)
     need(not os.path.lexists(old/'public.receipt.json') and (ot/'stop.request').is_file(),'OLD_STOP_CUSTODY')
     oldpins=inventory(root,BASE);pins=inventory(root,rev);delta(oldpins,pins)
-    need(all(git_pin(root,rev,n)==h for n,h in EVIDENCE.items()),'EVIDENCE_PIN')
+    need(len(EVIDENCE)==18 and all(re.fullmatch('[a-f0-9]{40}',h) for h in EVIDENCE.values()),'EVIDENCE_MANIFEST')
+    for n,h in EVIDENCE.items():need(git_pin(root,rev,n)==h,'EVIDENCE_PIN')
     need(git(root,'ls-tree','-r','-z',BASE,'--','src/native')==git(root,'ls-tree','-r','-z',rev,'--','src/native'),'NATIVE_DELTA')
     previous=json.loads(retained['source.pins.json']);need(previous['target']==oldpins,'OLD_SOURCE_PINS')
     need({q.relative_to(ot/'source').as_posix() for q in (ot/'source').rglob('*') if q.is_file()}==set(oldpins),'OLD_SOURCE_INVENTORY')
@@ -104,7 +105,7 @@ def main(root,rev,work):
     need(re.fullmatch('[a-f0-9]{40}',rev) and Path(git(root,'rev-parse','--show-toplevel').decode().strip()).resolve()==root,'REVISION_ROOT')
     need(git(root,'remote','get-url','origin').decode().strip() in ('https://github.com/Sonkhe-Shongwe/AcademIQ-.git','https://github.com/Sonkhe-Shongwe/AcademIQ-','git@github.com:Sonkhe-Shongwe/AcademIQ-.git'),'REPOSITORY')
     git(root,'merge-base','--is-ancestor',rev,'origin/main')
-    need(work==root/'.academiq-local/p4-ane-end/.academiq-local/p4-ane-0434','RECOVERY_SCOPE')
+    need(work==root/'.academiq-local/p4-ane-0454/.academiq-local/p4-ane-0434','RECOVERY_SCOPE')
     return prepare(root,rev,work,root/'.academiq-local/p4-ane-final/.academiq-local/p4-ane-0434')
 
 if __name__=='__main__':

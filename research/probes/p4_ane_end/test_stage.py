@@ -24,7 +24,7 @@ class Stage(unittest.TestCase):
         s.save(self.target/'outer.receipt.json',outer);s.save(self.target/'target.entry.json',ident);s.save(self.target/'target.receipt.json',{**ident,'status':'STOP','reason':'ANE_PROCESS_CHANNEL'});s.save(self.target/'target.claim.json',{'nonce':nonce,'hashes':expected});self.write(self.target/'stop.request',b'STOP')
         s.save(self.old/'prepared.json',{'status':'PREPARED','revision':base,'hashes':expected,'offlineBuildVerified':True,'affectedRegressionPassed':True,'rightsAndCacheVerified':True,'receiptHashes':{n:s.hash_file(self.old/n) for n in s.RECEIPTS}})
         self.before=self.snapshot(self.old)
-        self.patch=patch.multiple(s,BASE=base,PREP=s.hash_file(self.old/'prepared.json'),EXPECTED=expected,EVIDENCE={n:s.git_pin(self.root,self.rev,n) for n in s.CHANGED|s.ADDED});self.patch.start();self.addCleanup(self.patch.stop)
+        self.patch=patch.multiple(s,BASE=base,PREP=s.hash_file(self.old/'prepared.json'),EXPECTED=expected,EVIDENCE={n:s.git_pin(self.root,self.rev,n) for n in s.CHANGED|s.ADDED|set(sorted(stable)[:8])});self.patch.start();self.addCleanup(self.patch.stop)
     def git(self,*args):return subprocess.check_output(['git','-C',str(self.root),*args],text=True)
     def write(self,p,b):p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
     def snapshot(self,p):return {x.relative_to(p).as_posix():s.hash_file(x) for x in p.rglob('*') if x.is_file()}
@@ -47,4 +47,13 @@ class Stage(unittest.TestCase):
         self.write(self.root/'src/native/stable.rs',b'changed');self.git('add','.');self.git('commit','-qm','native');self.rev=self.git('rev-parse','HEAD').strip()
         with self.assertRaisesRegex(RuntimeError,'NATIVE_DELTA'):self.prepare()
         self.assertEqual(list(self.work.iterdir()),[])
+    def test_rejects_malformed_or_wrong_evidence_manifest_before_copy(self):
+        key=next(iter(s.EVIDENCE));original=s.EVIDENCE[key]
+        for wrong,reason in ((original[:-2],'EVIDENCE_MANIFEST'),('0'*40,'EVIDENCE_PIN')):
+            with self.subTest(reason=reason),patch.dict(s.EVIDENCE,{key:wrong}):
+                with self.assertRaisesRegex(RuntimeError,reason):self.prepare()
+                self.assertEqual(list(self.work.iterdir()),[])
+        with patch.object(s,'EVIDENCE',{k:v for k,v in s.EVIDENCE.items() if k!=key}):
+            with self.assertRaisesRegex(RuntimeError,'EVIDENCE_MANIFEST'):self.prepare()
+            self.assertEqual(list(self.work.iterdir()),[])
 if __name__=='__main__':unittest.main()
