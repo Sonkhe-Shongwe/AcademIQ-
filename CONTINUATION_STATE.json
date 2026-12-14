@@ -54,7 +54,8 @@
         "EV-0452 no-build candidate staged in source only; four synthetic staging tests, prior and affected receipt separation. Fresh protected workspace and native issuance not authorized. Explicit approval for one exact candidate batch required. docs/evidence/2026-12-14-EV-0452-ane-no-build-acceptance-candidate.md",
         "ADR-068 consumed EV-0453 STAGE/EVIDENCE_PIN STOP, unissued. Exact historical authority retained at EV-0453 receipt; no replay.",
         "EV-0454 reconciles owner-returned EV-0453 terminal STOP/STAGE/EVIDENCE_PIN, issued=false, noReplay=true. ADR-068 consumed; native target not issued. Preflight through exact previous prepared/receipt binding, prior STOP validation and 112->114 source delta passed in code order; binary and full old source inventory checks after evidence-pin check not reached. Fresh protected staging namespace p4-ane-end had already been created; no target file copy yet by stage source order; exact local content independently inaccessible. Preserve it and both older issued attempts. Exact published candidate stage manifest contains 38-character v16_driver.cjs pin 5371da407d88313cfcc05307bcfff4ad1a7ea9; actual Git tree 5371da407d88313cfcc05307bcfff4ad1a7e7ea9. Other 17 match. Previous agent check erroneously filtered to 40-character matches, silently skipping malformed entry; synthetic staging fixture substituted manifest. Correction changes only no-build stage/test/run/launcher outside unchanged 114 runtime source and native tree. All 18 entries parsed without length filtering, counted, individually validated against actual candidate tree; corrected 18/18. Runtime manifest explicitly requires 18 valid 40-character hashes and exact Git equality. New synthetic negative test rejects malformed, missing and mismatched entry before copying. Actual Linux Python tests 5/5 in 0.869 s at exact stage/test/contract blobs; no Windows parser/runtime or actual native evidence. Native binaries and historical evidence unchanged. Corrected candidate at EV-0454 containing commit, runner 2fa54aa331280c194f12add9e5e535be20dc63c8, proposed one fresh protected staging and full ordinary-user acceptance in .academiq-local/p4-ane-0454/.academiq-local/p4-ane-0434. Preserve failed p4-ane-end namespace and all prior attempts; no automatic retry or deletion. New explicit one-use owner authority required before any staging/target; prior grants consumed. Existing fresh shell, local parser, provenance, resource limits, 95/115-second deadlines, exact nine-process acceptance and original predicates unchanged. No compilation, historical regression replay, separate diagnostic, settings, dependencies, CI, P5/A7/release; R0. STOP/UNKNOWN preserve and reconcile. Historical native root cause unknown. ANE 8/9, formal P4 2/5 and 1/3, overall 13/33 and 4/11; FX-14/15 open.",
-        "ADR-069 / EV-0455: exact one-use owner authority for corrected candidate a58c96c1483a86200536b1e230ad6d230815a5f0, runner 2fa54aa331280c194f12add9e5e535be20dc63c8, stage 39ac6202f320d071ac0db7487e256e5ba76a23bb, launcher 9511befc75b3d583d45c827eb1caa3180d45b4f0, contract f3b69f169f8ae7a9f7f802beb2396baaa65a2a7f. PREPARED authority only, not issued or locally staged. All 18 evidence pins individually reverified against exact Git tree. Preserve failed p4-ane-end and both prior issued attempts; fresh protected .academiq-local/p4-ane-0454/.academiq-local/p4-ane-0434 only. Existing Administrator x64 Windows PowerShell 5.1, pinned parser and local provenance preflight, five existing binary pins, distinct fresh NoProfile parent, ordinary-user target. Exact original nine-process, zero active, clean paired settlement, 350000000 aggregate, 500000000 reserve, 150000000 parent, 50000000 helper, original deadlines and all original acceptance predicates unchanged. 68 historical regressions remain historical; 23 synthetic and five staging tests only at recorded scopes. No recompilation, historical regression replay, automatic retry, settings, dependencies, installation, CI, private transfer, P5, A7 or release. R0. All ADR-051–068 consumed. STOP/UNKNOWN preserve and reconcile; no replay including after clipboard failure. No new Windows evidence."
+        "ADR-069 consumed by EV-0455 issued STOP; EV-0456 reconciles receipt. No replay.",
+        "EV-0456 reconciles owner-returned EV-0455 issued STOP: RECONCILE/PAIRED_RECEIPTS/OUTER_STOP; outer HOST_SETTLEMENT/HOST_OBSERVE, hostExitObserved=true, hostExitCode=1, forced=true, assignedBeforeResume=true, limitedToken=true, totalProcesses=8, activeProcesses=0, limitTerminations=0, samples=15, jobPeakBytes=107831296, externalPeakBytes=94146560, conservative sum=201977856, minimumReserveBytes=757469184; parentGate session=2, privateBytes=75137024, availableBytes=937938944. Target STOP ANE_PROCESS_CHANNEL; journeyFailure FIXTURE_PREPARE completed=4; channelFault observer/EXCHANGE/ADMISSION_DENIED. Staging and issuance succeeded; observer opening, admission, native bootstrap and platform opening completed before fixture preparation failed. No full acceptance. ADR-069 consumed; preserve all prior and new issued workspaces. Source tracing at approved candidate: windows_observer.cjs opens observer transport with admit:outerAdmit and no admitChild. ane_journal_process.cjs returns ADMISSION_DENIED only if the admission predicate returns false before or after an exchange. Thus this recorded observer fault localizes to the JavaScript outer heartbeat admission gate (not a proven C# observer protocol rejection or native custody operation error). outer_receipt.cjs fences permanently on heartbeat read/parse exception, stop marker, identity mismatch, timestamp/sequence regression, age outside -250..2000 ms, or resource/schema violation. target_entry.cjs reads outer.ready.json using lstat and readFileSync; OuterJob.cs replaces it repeatedly. A transient heartbeat read/replace race is a hypothesis, not proven by the returned receipt. Actual observed aggregate and reserve passed, with 148022144 bytes headroom, so no measured resource-limit violation; exact admission predicate and whether before/after exchange remain unknown. Do not weaken fail-closed requirements. Next authorized work: source-only targeted diagnosis and isolated tests of outer admission and read/replace behavior, distinguish read faults from invalid heartbeat and preserve original rejection evidence. No new Windows target, staging, recompilation, historical regression replay, resource or acceptance changes without applicable exact authority."
       ],
       "authorizationRequired": false
     },
@@ -1154,7 +1155,7 @@
     },
     {
       "path": "docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md",
-      "purpose": "EV-0455 ADR-069 one exact corrected no-build batch admitted, PREPARED authority not issued; clipboard handoff.",
+      "purpose": "EV-0456 issued STOP reconciled; all routes parked, source-only outer admission diagnosis.",
       "status": "implemented"
     },
     {
@@ -1294,7 +1295,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0455 explicit exact ADR-069 authority recorded; all 18 corrected evidence pins reverified against candidate Git tree. EV-0454 synthetic staging evidence retained. No actual Windows staging/target evidence; ANE 8/9.",
+    "evidenceSummary": "EV-0456 owner screenshot reconciled: actual ordinary-user launch, observer/bootstrap/platform opening, FIXTURE_PREPARE STOP observer EXCHANGE ADMISSION_DENIED; 201977856 aggregate and 757469184 reserve, zero active/limit terminations. Exact outer admission predicate unknown; no new credit. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1433,22 +1434,11 @@
     {
       "id": "AQ-P4-PROCESS-CHANNEL",
       "severity": "high",
-      "summary": "EV-0455 ADR-069 corrected one-use no-build batch admitted, not issued. 18/18 evidence pins reverified. Actual Windows preflight and native acceptance pending.",
+      "summary": "EV-0456 issued STOP localized to observer EXCHANGE outerAdmit denial during FIXTURE_PREPARE; observed resource limits passed, exact heartbeat predicate unknown. Source-only diagnosis; no replay.",
       "blockingTarget": "ANE-09 and original P4 M03-M05/FX-14/15"
     }
   ],
-  "interruptedOperation": {
-    "operationId": "EV-0455",
-    "phase": "A6",
-    "package": "A6",
-    "startedAt": "2026-12-14",
-    "lastSafeStep": "PREPARED authority recorded; no owner-local staging or target issuance observed.",
-    "pendingSteps": [
-      "One exact corrected protected staging and full ordinary-user target batch",
-      "Reconcile terminal receipt, preserve failures or unknown outcomes; no replay"
-    ],
-    "resumeHint": "If invocation has occurred or is uncertain, inspect existing evidence only; do not rerun. All prior routes consumed."
-  },
+  "interruptedOperation": null,
   "branchOwnership": {
     "activeBranch": "main",
     "ownerAgent": "unassigned",
@@ -1471,7 +1461,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "a58c96c1483a86200536b1e230ad6d230815a5f0",
+      "remoteHeadSha": "b5e68a53aba867cfeeab035b0835e546dab60b84",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1480,7 +1470,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0455 ADR-069 PREPARED authority, not issued. Execute one exact corrected protected staging and full nine-process ordinary-user target at a58c96c1483a86200536b1e230ad6d230815a5f0, runner 2fa54aa331280c194f12add9e5e535be20dc63c8, per docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md. Preserve failed and issued workspaces; fresh namespace only. Return terminal JSON; STOP/UNKNOWN preserve and reconcile. No automatic retry, recompilation, historical regression replay or resource/acceptance changes. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
+  "nextAuthorizedAction": "EV-0456 ADR-069 consumed by issued fixture-preparation STOP. Source-only targeted outer heartbeat admission diagnosis and isolated tests at exact source; preserve original fail-closed predicates and identify read/validation versus clock/sequence/resource denial. No target, staging, recompilation, historical regression replay, automatic retry or limit/acceptance changes. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1953,6 +1943,10 @@
     {
       "path": "docs/evidence/2026-12-14-EV-0455-ane-corrected-batch-admitted.md",
       "role": "EV-0455 ADR-069 exact one-use corrected candidate approval, not issued."
+    },
+    {
+      "path": "docs/evidence/2026-12-14-EV-0456-ane-fixture-observer-admission-stop.md",
+      "role": "EV-0456 actual issued fixture STOP and source-localized outer admission denial; exact predicate unknown."
     }
   ],
   "existingGovernance": {
@@ -1985,6 +1979,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "f2e8de2d4189e854bf7b71e97693ad5663e1796d2d1c768639873abdc70eea0c"
+    "canonicalSha256": "26a6fa190ded507b318ecf8adc7c1256687688a457609d67bf8815c61471801c"
   }
 }

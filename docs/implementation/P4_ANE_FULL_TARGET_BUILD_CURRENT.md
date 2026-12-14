@@ -1,6 +1,6 @@
 # P4 ANE | Current target handoff
 
-**EV-0455 ADR-069 admitted once. PREPARED authority, not issued.** ANE 8/9 (88.9%); ANE-09 full ordinary-user application/custody acceptance remains open. P4 M03–M05 and FX-14/15 remain open; formal P4 2/5 milestones and 1/3 checks, overall 13/33 checks and 4/11 packages. All prior routes parked, ADR-051–068 consumed; only exact ADR-069 batch admitted.
+**PARKED. EV-0455 issued STOP, reconciled EV-0456.** ANE 8/9 (88.9%); ANE-09 full ordinary-user application/custody acceptance remains open. P4 M03–M05 and FX-14/15 remain open; formal P4 2/5 milestones and 1/3 checks, overall 13/33 checks and 4/11 packages. All routes parked; ADR-051–069 consumed; no executable command.
 
 ## Current evidence and blocker
 
@@ -16,41 +16,17 @@ EV-0445 actual ordinary-user host resource compliance: conservative aggregate 30
 
 ## Reuse and acceptance boundaries
 
-- Preserve original .academiq-local/p4-ane-0434 and .academiq-local/p4-ane-final attempts, prepared pins, binary/receipt/source provenance, raw logs, lock/cache/rights and historical UNKNOWN. Preserve failed p4-ane-end staging namespace too. No deletion or local synchronization claim; only exact ADR-069 fresh staging admitted.
+- Preserve original .academiq-local/p4-ane-0434 and .academiq-local/p4-ane-final attempts, prepared pins, binary/receipt/source provenance, raw logs, lock/cache/rights and historical UNKNOWN. Preserve failed p4-ane-end staging namespace too. Preserve issued p4-ane-0454 workspace too. No deletion, staging or local synchronization claim.
 - Existing 350000000-byte aggregate ceiling, 500000000-byte reserve, 150000000-byte parent and 50000000-byte helper envelopes, 95/115-second target bounds, ordinary-user token/session and exact admission remain. Two distinct notifications, four callbacks, consent/mutation fence, native custody/journal and durable restart without duplicate replay. Full outer acceptance requires nine total job process instances, zero active, zero limit terminations and clean paired settlement.
-- Shorter component evidence is diagnostic only, needs separate applicable approval and cannot satisfy full acceptance. No effects beyond exact ADR-069; no compile, regression replay, dependencies, settings, installation, CI, private transfer, P5, A7 or release. R0.
+- Shorter component evidence is diagnostic only, needs separate applicable approval and cannot satisfy full acceptance. No new effects, compile, regression replay, dependencies, settings, installation, CI, private transfer, P5, A7 or release. R0.
 
-## Exact one-use execution handoff
+## Issued STOP and next source-only work
 
-ADR-069 / EV-0455: exact one-use owner authority for corrected candidate a58c96c1483a86200536b1e230ad6d230815a5f0, runner 2fa54aa331280c194f12add9e5e535be20dc63c8, stage 39ac6202f320d071ac0db7487e256e5ba76a23bb, launcher 9511befc75b3d583d45c827eb1caa3180d45b4f0, contract f3b69f169f8ae7a9f7f802beb2396baaa65a2a7f. PREPARED authority only, not issued or locally staged. All 18 evidence pins individually reverified against exact Git tree. Preserve failed p4-ane-end and both prior issued attempts; fresh protected .academiq-local/p4-ane-0454/.academiq-local/p4-ane-0434 only. Existing Administrator x64 Windows PowerShell 5.1, pinned parser and local provenance preflight, five existing binary pins, distinct fresh NoProfile parent, ordinary-user target. Exact original nine-process, zero active, clean paired settlement, 350000000 aggregate, 500000000 reserve, 150000000 parent, 50000000 helper, original deadlines and all original acceptance predicates unchanged. 68 historical regressions remain historical; 23 synthetic and five staging tests only at recorded scopes. No recompilation, historical regression replay, automatic retry, settings, dependencies, installation, CI, private transfer, P5, A7 or release. R0. All ADR-051–068 consumed. STOP/UNKNOWN preserve and reconcile; no replay including after clipboard failure. No new Windows evidence.
+EV-0456 reconciles owner-returned EV-0455 issued STOP: RECONCILE/PAIRED_RECEIPTS/OUTER_STOP; outer HOST_SETTLEMENT/HOST_OBSERVE, hostExitObserved=true, hostExitCode=1, forced=true, assignedBeforeResume=true, limitedToken=true, totalProcesses=8, activeProcesses=0, limitTerminations=0, samples=15, jobPeakBytes=107831296, externalPeakBytes=94146560, conservative sum=201977856, minimumReserveBytes=757469184; parentGate session=2, privateBytes=75137024, availableBytes=937938944. Target STOP ANE_PROCESS_CHANNEL; journeyFailure FIXTURE_PREPARE completed=4; channelFault observer/EXCHANGE/ADMISSION_DENIED. Staging and issuance succeeded; observer opening, admission, native bootstrap and platform opening completed before fixture preparation failed. No full acceptance. ADR-069 consumed; preserve all prior and new issued workspaces.
 
-Run once from primary clone in Administrator Windows PowerShell 5.1:
+Source tracing at approved candidate: windows_observer.cjs opens observer transport with admit:outerAdmit and no admitChild. ane_journal_process.cjs returns ADMISSION_DENIED only if the admission predicate returns false before or after an exchange. Thus this recorded observer fault localizes to the JavaScript outer heartbeat admission gate (not a proven C# observer protocol rejection or native custody operation error). outer_receipt.cjs fences permanently on heartbeat read/parse exception, stop marker, identity mismatch, timestamp/sequence regression, age outside -250..2000 ms, or resource/schema violation. target_entry.cjs reads outer.ready.json using lstat and readFileSync; OuterJob.cs replaces it repeatedly. A transient heartbeat read/replace race is a hypothesis, not proven by the returned receipt. Actual observed aggregate and reserve passed, with 148022144 bytes headroom, so no measured resource-limit violation; exact admission predicate and whether before/after exchange remain unknown. Do not weaken fail-closed requirements. Next authorized work: source-only targeted diagnosis and isolated tests of outer admission and read/replace behavior, distinguish read faults from invalid heartbeat and preserve original rejection evidence. No new Windows target, staging, recompilation, historical regression replay, resource or acceptance changes without applicable exact authority.
 
-```powershell
-$ErrorActionPreference = 'Stop'
-try {
-    git -c http.version=HTTP/1.1 fetch origin main
-    if ($LASTEXITCODE -ne 0) { throw 'FETCH_FAILED' }
-    $rev = 'a58c96c1483a86200536b1e230ad6d230815a5f0'
-    $ref = "${rev}:research/probes/p4_ane_end/run.ps1"
-    $pin = git rev-parse $ref
-    if ($LASTEXITCODE -ne 0 -or $pin -cne '2fa54aa331280c194f12add9e5e535be20dc63c8') {
-        throw 'RUNNER_PIN'
-    }
-    $source = git show $ref
-    if ($LASTEXITCODE -ne 0) { throw 'SOURCE_READ' }
-    $script = [scriptblock]::Create(($source -join [char]10))
-    & $script -CandidateRevision $rev
-} catch {
-    $reason = $_.Exception.Message
-    if ($reason -cnotmatch '^[A-Z_]{1,64}$') { $reason = 'HANDOFF_EXCEPTION' }
-    $json = [ordered]@{status='STOP_OR_UNKNOWN';reason=$reason;noReplay=$true} | ConvertTo-Json -Compress
-    $json
-    try { Set-Clipboard -Value $json -ErrorAction Stop } catch {}
-}
-```
-
-Paste the terminal JSON. Runner copies it after completion; do not rerun if clipboard fails. [Live state](../../CONTINUATION_STATE.json) governs. [EV-0455 evidence](../evidence/2026-12-14-EV-0455-ane-corrected-batch-admitted.md). [EV-0454 correction](../evidence/2026-12-14-EV-0454-ane-evidence-pin-corrected.md).
+[EV-0456 evidence](../evidence/2026-12-14-EV-0456-ane-fixture-observer-admission-stop.md). [Previous consumed command](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/b5e68a53aba867cfeeab035b0835e546dab60b84/docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md) is historical only. [Live state](../../CONTINUATION_STATE.json) governs.
 
 ## Historical commands and full evidence
 
