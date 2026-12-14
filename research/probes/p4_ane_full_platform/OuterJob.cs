@@ -40,7 +40,8 @@ internal static class OuterJob {
  static string B(bool v){return v?"true":"false";}
  static long Now(){return (long)(DateTime.UtcNow-new DateTime(1970,1,1,0,0,0,DateTimeKind.Utc)).TotalMilliseconds;}
  static string Hash(string p){var f=new FileInfo(p);Need(f.Exists&&f.Length>0&&f.Length<=128*1024*1024&&(f.Attributes&FileAttributes.ReparsePoint)==0,"BINARY_PATH");using(var h=SHA256.Create())using(var s=File.OpenRead(p))return BitConverter.ToString(h.ComputeHash(s)).Replace("-","").ToLowerInvariant();}
- static void Limit(IntPtr job,long bytes){Need(bytes>0,"JOB_BUDGET");var e=new Extended();e.basic.flags=Flags;e.basic.activeLimit=8;e.jobLimit=(UIntPtr)(ulong)bytes;uint size=(uint)Marshal.SizeOf(typeof(Extended));Need(SetInformationJobObject(job,9,ref e,size),"JOB_LIMIT");Extended q;Need(QueryInformationJobObject(job,9,out q,size,IntPtr.Zero)&&q.basic.flags==Flags&&q.basic.activeLimit==8&&q.jobLimit.ToUInt64()==(ulong)bytes,"JOB_READBACK");}
+ static long AlignedCap(long bytes){long page=Environment.SystemPageSize;Need(bytes>0&&page>0,"JOB_BUDGET");long cap=bytes/page*page;Need(cap>0&&cap<=bytes,"JOB_BUDGET");return cap;}
+ static void Limit(IntPtr job,long bytes){Need(bytes==AlignedCap(bytes),"JOB_BUDGET");var e=new Extended();e.basic.flags=Flags;e.basic.activeLimit=8;e.jobLimit=(UIntPtr)(ulong)bytes;uint size=(uint)Marshal.SizeOf(typeof(Extended));Need(SetInformationJobObject(job,9,ref e,size),"JOB_LIMIT");Extended q;Need(QueryInformationJobObject(job,9,out q,size,IntPtr.Zero)&&q.basic.flags==Flags&&q.basic.activeLimit==8&&q.jobLimit.ToUInt64()==(ulong)bytes,"JOB_READBACK");}
  static Accounting Account(IntPtr job){Accounting a;Need(QueryInformationJobObject(job,1,out a,(uint)Marshal.SizeOf(typeof(Accounting)),IntPtr.Zero),"JOB_ACCOUNT");return a;}
  static long Peak(IntPtr job){Extended e;Need(QueryInformationJobObject(job,9,out e,(uint)Marshal.SizeOf(typeof(Extended)),IntPtr.Zero),"JOB_PEAK");return checked((long)e.peakJob.ToUInt64());}
  static IntPtr EnvBlock(string dir){var e=new System.Collections.Generic.SortedDictionary<string,string>(StringComparer.OrdinalIgnoreCase);string win=Environment.GetFolderPath(Environment.SpecialFolder.Windows);e["SystemRoot"]=win;e["WINDIR"]=win;e["PATH"]=Path.Combine(win,"System32");e["TEMP"]=e["TMP"]=Path.Combine(dir,"tmp");e["USERPROFILE"]=Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);e["TZ"]="UTC";var b=new StringBuilder();foreach(var p in e)b.Append(p.Key+"="+p.Value+'\0');b.Append('\0');return Marshal.StringToHGlobalUni(b.ToString());}
@@ -49,7 +50,7 @@ internal static class OuterJob {
   string dir=null,nonce=null,reason="PREFLIGHT";IntPtr job=IntPtr.Zero;Created child=new Created();bool claimed=false,assigned=false,resumed=false,limited=false,forced=false,hostExited=false;uint hostCode=999;long samples=0,jobPeak=0,externalPeak=0,min=long.MaxValue;Accounting count=new Accounting();
   try{
    Need(a.Length==6&&a[0]=="--outer"&&Regex.IsMatch(a[1],@"\A[0-9a-f]{32}\z"),"ARGUMENTS");nonce=a[1];int session=int.Parse(a[2]),parentPid=int.Parse(a[3]);long parentBorn=long.Parse(a[4]);string sid=a[5];Need(session>0&&parentPid>0&&parentBorn>0&&Regex.IsMatch(sid,@"\AS-1-5-21-(?:[0-9]+-){3}[0-9]+\z"),"CLAIM");
-   dir=AppDomain.CurrentDomain.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);Need(new DirectoryInfo(dir).Name=="windows-attempt"&&new DirectoryInfo(dir).Parent.Name=="p4-ane-0419"&&new DirectoryInfo(dir).Parent.Parent.Name==".academiq-local","WORKSPACE");
+   dir=AppDomain.CurrentDomain.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);Need(new DirectoryInfo(dir).Name=="windows-attempt"&&new DirectoryInfo(dir).Parent.Name=="p4-ane-0428"&&new DirectoryInfo(dir).Parent.Parent.Name==".academiq-local","WORKSPACE");
    Need(File.ReadAllText(Path.Combine(dir,"outer.claim"),Encoding.ASCII)==String.Join(" ",a,1,5),"CLAIM");
    using(var self=Process.GetCurrentProcess())using(var parent=Process.GetProcessById(parentPid)){
     Need(self.SessionId==session&&parent.SessionId==session&&Environment.UserInteractive&&ProcessObserver.EligibleSid(self.Handle)==sid,"LIMITED_TOKEN");limited=true;
@@ -57,15 +58,15 @@ internal static class OuterJob {
     Save(Path.Combine(dir,"outer.entry"),nonce+" "+self.Id);claimed=true; // exclusive attempt claim
     var watch=Stopwatch.StartNew();while(!File.Exists(Path.Combine(dir,"parent.ready"))){Need(watch.ElapsedMilliseconds<5000,"PARENT_READY");External(parent,self,parentBorn);Thread.Sleep(50);}
     Need(File.ReadAllText(Path.Combine(dir,"parent.ready"),Encoding.ASCII)==nonce+" "+self.Id,"PARENT_READY");
-    externalPeak=External(parent,self,parentBorn);Need(Available()>=Reserve,"RESERVE");job=CreateJobObject(IntPtr.Zero,null);Need(job!=IntPtr.Zero,"JOB_CREATE");Limit(job,Ceiling-externalPeak);
+    externalPeak=External(parent,self,parentBorn);Need(Available()>=Reserve,"RESERVE");job=CreateJobObject(IntPtr.Zero,null);Need(job!=IntPtr.Zero,"JOB_CREATE");Limit(job,AlignedCap(Ceiling-externalPeak));
     var si=new Startup();si.size=(uint)Marshal.SizeOf(typeof(Startup));IntPtr env=EnvBlock(dir);
     try{Need(CreateProcessW(node,new StringBuilder("\""+node+"\" \""+entry+"\" "+nonce),IntPtr.Zero,IntPtr.Zero,false,0x08000404,env,dir,ref si,out child),"HOST_CREATE");}finally{Marshal.FreeHGlobal(env);}
     Need(AssignProcessToJobObject(job,child.process),"JOB_ASSIGN");bool inJob;Need(IsProcessInJob(child.process,job,out inJob)&&inJob,"JOB_MEMBERSHIP");assigned=true;
-    long cap=Ceiling-externalPeak;
+    long cap=AlignedCap(Ceiling-externalPeak);
     while(true){
      Need(watch.ElapsedMilliseconds<115000&&!File.Exists(Path.Combine(dir,"stop.request")),"OUTER_STOP");long outside=External(parent,self,parentBorn);externalPeak=Math.Max(externalPeak,outside);long available=Available();min=Math.Min(min,available);jobPeak=Math.Max(jobPeak,Peak(job));count=Account(job);samples++;
      Need(jobPeak+externalPeak<=Ceiling&&available>=Reserve&&count.limitTerminations==0&&count.total<=9,"RESOURCE_OR_JOB");
-     if(Ceiling-externalPeak<cap){cap=Ceiling-externalPeak;Limit(job,cap);}
+     long nextCap=AlignedCap(Ceiling-externalPeak);if(nextCap<cap){cap=nextCap;Limit(job,cap);}
      uint status=WaitForSingleObject(child.process,0);Need(status==0||status==258,"HOST_WAIT");
      if(status==0){hostExited=true;Need(GetExitCodeProcess(child.process,out hostCode),"HOST_CODE");if(count.active==0)break;}
      else if(!resumed){Beat(dir,"{\"nonce\":\""+nonce+"\",\"hostPid\":"+child.pid+",\"sequence\":"+samples+",\"at\":"+Now()+",\"jobPeakBytes\":"+jobPeak+",\"externalPeakBytes\":"+externalPeak+",\"reserveBytes\":"+available+"}");Need(ResumeThread(child.thread)==1,"HOST_RESUME");resumed=true;}

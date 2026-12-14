@@ -1,6 +1,6 @@
 # AcademIQ | Decision register
 
-**Current decision:** ADR-024 phased portable A6, ADR-046 original P4 closure before P5, ADR-050 ANE primary. ADR-051–061 consumed. EV-0427 actual BUILD_JOB_READBACK STOP; diagnose empty-job values, preserve attempt, no replay. Original FX-14/15, TG/AC/F and production obligations retained. No acquisition, install, settings, CI, P5, A7 or release. [Live state](../CONTINUATION_STATE.json) controls action and [phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) controls holds.
+**Current decision:** ADR-024 phased portable A6, ADR-046 original P4 closure before P5, ADR-050 ANE primary. ADR-051–061 consumed. EV-0428 actual empty-job page alignment confirmed; corrected build and target source, new protected attempt scope, fresh exact approval pending. Original FX-14/15, TG/AC/F and production obligations retained. No acquisition, install, settings, CI, P5, A7 or release. [Live state](../CONTINUATION_STATE.json) controls action and [phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) controls holds.
 
 | ID | Decision | Status |
 | --- | --- | --- |
@@ -269,3 +269,5 @@ ADR-061 / EV-0426: Owner explicitly authorises one full EV-0424 offline build an
 [Evidence](evidence/2026-12-14-EV-0426-ane-full-batch-admitted.md); [handoff](implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md).
 
 ADR-061 disposition: ADR-061 consumed by owner-returned STOP at BUILD/runtime_and_presenter/BUILD_JOB_READBACK; targetBoundaryReached=false, noReplay=true. Source staging reached and build attempt now exists; preserve all ignored local files. Pinned build_job.py checks exact flags 0x2208, active limit 16 and cap 1000000000 before creating any owned subprocess. Exact mismatch unknown; no regression/compiler/target credit. Diagnose with ephemeral empty jobs at original and page-aligned-down cap, no process assignment, no persistent settings or attempt writes. No replay; any corrected build requires fresh exact approval. [EV-0427 evidence](evidence/2026-12-14-EV-0427-ane-build-job-readback-stop.md).
+
+EV-0428: actual owner-returned empty-job diagnostic establishes page size 4096, successful Set and Query, flags 0x2208 and active cap 16 retained, requested 1000000000 rounded down to 999997440; aligned request 999997440 exact, both zero active processes. Python build and C# outer target floor requested job limits to system page size before exact readback; never round up. Build cap remains 1000000000 upper bound and target total remains 350000000. New attempt custody p4-ane-0428 and WSL qa/ane-0428, previous p4-ane-0419 preserved. ADR-061 consumed. Fresh exact approval for one corrected batch required. [Evidence](evidence/2026-12-14-EV-0428-ane-job-page-alignment-recovery.md).

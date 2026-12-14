@@ -5,7 +5,7 @@ from build_job import run_owned
 from regress_affected import SUITES
 
 DIR="research/probes/p4_ane_full_platform"
-PARENT="336df0fe1c6d3bafd78d17c394b67e097645e88b"
+PARENT="a91c4cd93e9cb3c77b4299fd8611a6736b184162"
 TARGET="x86_64-pc-windows-msvc"
 TOOLCHAIN="1.99.1-"+TARGET
 LOCK="697ad05da12c7125a862e3839a858865cff412f520b8071df8e5a7992d154730"
@@ -107,7 +107,7 @@ def build(root,rev,work,compiler):
     need(Path(git(root,"rev-parse","--show-toplevel").decode().strip()).resolve()==root,"PRIMARY_CLONE")
     need(git(root,"remote","get-url","origin").decode().strip() in ("https://github.com/Sonkhe-Shongwe/AcademIQ-.git","https://github.com/Sonkhe-Shongwe/AcademIQ-","git@github.com:Sonkhe-Shongwe/AcademIQ-.git"),"REPOSITORY")
     git(root,"merge-base","--is-ancestor",rev,"origin/main")
-    need(work==root/".academiq-local/p4-ane-0419" and not (work/"build.started.json").exists(),"ATTEMPT_EXISTS")
+    need(work==root/".academiq-local/p4-ane-0428" and not (work/"build.started.json").exists(),"ATTEMPT_EXISTS")
     plain(work);save(work/"build.started.json",{"revision":rev,"status":"BUILD_STARTED"})
     REPORT.update(revision=rev,localHead=git(root,"rev-parse","HEAD").decode().strip(),trackedDirty=bool(git(root,"--no-optional-locks","status","--porcelain","--untracked-files=no").strip()),untrackedPresent=bool(git(root,"ls-files","--others","--exclude-standard").strip()))
     phase("staging")

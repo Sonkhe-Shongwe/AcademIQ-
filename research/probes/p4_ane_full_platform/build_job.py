@@ -1,7 +1,7 @@
 """Windows-only bounded owned build subprocesses. No global configuration."""
 import ctypes as C
 from ctypes import wintypes as W
-import os, subprocess, time
+import mmap, os, subprocess, time
 from pathlib import Path
 
 class Basic(C.Structure):
@@ -41,10 +41,16 @@ def reserve(k):
 def query(k,job,kind,typ):
     x=typ();need(k.QueryInformationJobObject(job,kind,C.byref(x),C.sizeof(x),None),"BUILD_JOB_QUERY")
     return x
+def aligned_job_cap(cap,page_size):
+    need(type(cap) is int and type(page_size) is int and cap>0 and page_size>0,"BUILD_JOB_ALIGNMENT")
+    aligned=cap//page_size*page_size
+    need(0<aligned<=cap,"BUILD_JOB_ALIGNMENT")
+    return aligned
 def run_owned(args,cwd,env,log,seconds,cap=1000000000):
     # Proposed build-only ceiling. Target retains separate 350 MB total.
     import _winapi, msvcrt
     need(os.name=="nt" and 1<=seconds<=900 and 1<=cap<=1000000000,"BUILD_JOB_PROFILE")
+    requested=cap;page_size=mmap.PAGESIZE;cap=aligned_job_cap(requested,page_size)
     k=api();job=k.CreateJobObjectW(None,None);need(job,"BUILD_JOB_CREATE")
     hp=ht=None;assigned=False;settled=False
     try:
@@ -76,7 +82,7 @@ def run_owned(args,cwd,env,log,seconds,cap=1000000000):
             code=W.DWORD();need(k.GetExitCodeProcess(hp,C.byref(code)),"BUILD_EXIT_QUERY")
             settled=True
             need(code.value==0,"BUILD_CHILD_FAILED")
-            return {"exitCode":int(code.value),"assignedBeforeResume":True,"activeProcesses":int(ac.active),"totalProcesses":int(ac.total),"samples":samples,"peakJobBytes":int(peak),"minimumReserveBytes":int(minimum)}
+            return {"exitCode":int(code.value),"assignedBeforeResume":True,"activeProcesses":int(ac.active),"totalProcesses":int(ac.total),"samples":samples,"peakJobBytes":int(peak),"minimumReserveBytes":int(minimum),"requestedJobBytes":requested,"effectiveJobBytes":cap,"pageSize":page_size}
     finally:
         if hp is not None and not settled:
             if assigned: k.TerminateJobObject(job,1)

@@ -22,11 +22,11 @@ try{
  $step='PRIMARY_CLONE';$roots=@(git rev-parse --show-toplevel);Need ($LASTEXITCODE -eq 0 -and $roots.Count -eq 1 -and $roots[0] -is [string]) 'PRIMARY_CLONE';$root=[IO.Path]::GetFullPath($roots[0]);Plain $root
  $step='REPOSITORY';$origins=@(git -C $root remote get-url origin);Need ($LASTEXITCODE -eq 0 -and $origins.Count -eq 1) 'REPOSITORY';$origin=$origins[0];Need ($origin -in @('https://github.com/Sonkhe-Shongwe/AcademIQ-.git','https://github.com/Sonkhe-Shongwe/AcademIQ-','git@github.com:Sonkhe-Shongwe/AcademIQ-.git')) 'REPOSITORY'
  $step='REVISION';Need ($CandidateRevision -cmatch '^[a-f0-9]{40}$') 'REVISION'
- $parent=git -C $root rev-parse "$CandidateRevision^";Need ($LASTEXITCODE -eq 0 -and $parent -ceq '336df0fe1c6d3bafd78d17c394b67e097645e88b') 'CANDIDATE_PARENT'
+ $parent=git -C $root rev-parse "$CandidateRevision^";Need ($LASTEXITCODE -eq 0 -and $parent -ceq 'a91c4cd93e9cb3c77b4299fd8611a6736b184162') 'CANDIDATE_PARENT'
  git -C $root merge-base --is-ancestor $CandidateRevision origin/main;Need ($LASTEXITCODE -eq 0) 'REVISION_NOT_PUBLISHED'
  $step='LOCAL_CUSTODY';$local=Join-Path $root '.academiq-local';Plain $local
- $step='ATTEMPT_ABSENT';$work=Join-Path $local 'p4-ane-0419';Need (-not (Test-Path -LiteralPath $work)) 'ATTEMPT_EXISTS_NO_REPLAY'
- git -C $root check-ignore -q '.academiq-local/p4-ane-0419/';Need ($LASTEXITCODE -eq 0) 'LOCAL_IGNORE'
+ $step='ATTEMPT_ABSENT';$work=Join-Path $local 'p4-ane-0428';Need (-not (Test-Path -LiteralPath $work)) 'ATTEMPT_EXISTS_NO_REPLAY'
+ git -C $root check-ignore -q '.academiq-local/p4-ane-0428/';Need ($LASTEXITCODE -eq 0) 'LOCAL_IGNORE'
  $step='PYTHON';$localAppData=[Environment]::GetFolderPath([Environment+SpecialFolder]::LocalApplicationData)
  Need (-not [string]::IsNullOrWhiteSpace($localAppData)) 'PYTHON_PROFILE'
  $python=Join-Path $localAppData 'Programs\Python\Python312\python.exe'

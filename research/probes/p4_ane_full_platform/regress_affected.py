@@ -44,7 +44,7 @@ def run(archive,manifest_file,manifest_sha):
     need(sys.platform=="linux" and os.getuid()!=0,"PRIVATE_WSL")
     os.umask(0o077)
     root=Path.home()/".academiq-p1-verification";private(root);private(root/"qa")
-    work=root/"qa"/"ane-0420";need(not os.path.lexists(work),"ATTEMPT_EXISTS")
+    work=root/"qa"/"ane-0428";need(not os.path.lexists(work),"ATTEMPT_EXISTS")
     need(digest(manifest_file)==manifest_sha,"MANIFEST_PIN");m=json.loads(manifest_file.read_bytes())
     need(re.fullmatch("[a-f0-9]{40}",m["revision"]) and all(n in m["files"] for n in SUITES),"MANIFEST")
     node=root/"node-v22.16.0-linux-x64/bin/node"
@@ -84,7 +84,7 @@ if __name__=="__main__":
     try:
         need(len(sys.argv)==4 and re.fullmatch("[a-f0-9]{64}",sys.argv[3]),"ARGUMENTS")
         paths=[Path(subprocess.check_output(["wslpath","-a","-u",v],text=True,timeout=10).strip()) for v in sys.argv[1:3]]
-        need(paths[0].parent==paths[1].parent and paths[0].parent.name=="p4-ane-0419" and paths[0].name=="regression.zip" and paths[1].name=="regression.manifest.json","ARCHIVE_SCOPE")
+        need(paths[0].parent==paths[1].parent and paths[0].parent.name=="p4-ane-0428" and paths[0].name=="regression.zip" and paths[1].name=="regression.manifest.json","ARCHIVE_SCOPE")
         result=run(*paths,sys.argv[3])
     except Exception as e:
         result={"status":"STOP","reason":str(e) if isinstance(e,RuntimeError) and re.fullmatch("[A-Z_]{1,64}",str(e)) else "REGRESSION_EXCEPTION"}
