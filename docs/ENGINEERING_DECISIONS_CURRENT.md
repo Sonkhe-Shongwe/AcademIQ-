@@ -306,3 +306,5 @@ ADR-070 disposition: consumed by EV-0459 issued STOP, reconciled [EV-0460](evide
 EV-0461 source/receipt disposition: [EV-0461](evidence/2026-12-15-EV-0461-ane-presenter-marker-reconciled.md) confirms presenter startup marker, both completion receipts absent. Exact job-member attribution remains open; no new authority or acceptance change. Source-only diagnostic design may proceed; no native execution or compilation.
 
 EV-0462 source-only disposition: [EV-0462](evidence/2026-12-15-EV-0462-ane-process-attribution-source.md) introduces bounded attribution and private sidecar without changing acceptance gates. No helper certified, no native build or target approval. ADR-070 remains consumed.
+
+EV-0463 source-only disposition: [EV-0463](evidence/2026-12-15-EV-0463-ane-attribution-verification-candidate.md) prepares consolidated observer-only build/full attribution candidate with 12/12 synthetic staging checks and exact evidence pins. ADR-070 consumed. No new authority; exact owner approval required.
