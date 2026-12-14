@@ -1,0 +1,11 @@
+# EV-0464 | ADR-071 exact attribution target admitted
+
+Explicit owner wording:
+
+> I authorise one EV-0463 observer-only compilation, protected staging and full ordinary-user Windows acceptance run at commit d19ed801bd613ec55c7253704a688ed659fe7e63, with bounded process attribution, reusing the four verified binaries and preserving all previous evidence, resource limits and acceptance requirements. No historical regression replay or automatic retry.
+
+ADR-071 / EV-0464: one-use exact owner approval for EV-0463 candidate d19ed801bd613ec55c7253704a688ed659fe7e63, runner b41428c484b8718f3a31db60649601c8da275bd9. PREPARED, not ISSUED. Fresh protected .academiq-local/p4-ane-0463/.academiq-local/p4-ane-0434 only. Reconcile three prior issued STOPs and preserve prior workspaces. Compile observer only using pinned recovery job helper, 60-second compiler bound, historical build-only 1000000000-byte cap and 500000000-byte reserve. Reuse host, custody, journal and presenter subject to local preflight. One full ordinary-user target with bounded attribution; no historical regression replay, automatic retry, Rust build, settings, installs, CI, private transfer, P5, A7 or release. R0. Original target 350000000 aggregate, 500000000 reserve, 150000000 parent, 50000000 helper, eight-active/nine-total job limits, 95/115-second target bounds and all acceptance predicates unchanged. STOP/UNKNOWN preserve and reconcile, no replay.
+
+Live main matched the approved revision. Reverified five runner/test pins, 24 affected evidence pins, recovery compiler helper research/probes/p4_ane_recovery_0431/job.py b4bf41a19a671765604e1c95cb44cb62ee3d91cd and asInvoker manifest 30e4ae56f05ba5ef426396e39b9826ccddabec75. An initial lookup of the different full-platform build_job.py path was corrected; actual invoked helper matches. No candidate source changed. EV-0463 12/12 synthetic staging checks retained, not rerun. Actual local receipts, compilation, PowerShell runtime, Windows attribution coverage/overhead and full acceptance remain unverified; owner-local dirty state unknown. No earned credit.
+
+[Current handoff](../implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md) is the only active command. Expected parent d19ed801bd613ec55c7253704a688ed659fe7e63. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.

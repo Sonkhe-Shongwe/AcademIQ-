@@ -308,3 +308,9 @@ EV-0461 source/receipt disposition: [EV-0461](evidence/2026-12-15-EV-0461-ane-pr
 EV-0462 source-only disposition: [EV-0462](evidence/2026-12-15-EV-0462-ane-process-attribution-source.md) introduces bounded attribution and private sidecar without changing acceptance gates. No helper certified, no native build or target approval. ADR-070 remains consumed.
 
 EV-0463 source-only disposition: [EV-0463](evidence/2026-12-15-EV-0463-ane-attribution-verification-candidate.md) prepares consolidated observer-only build/full attribution candidate with 12/12 synthetic staging checks and exact evidence pins. ADR-070 consumed. No new authority; exact owner approval required.
+
+## ADR-071 | Exact EV-0463 attribution batch admission (adopted 2026-12-15)
+
+ADR-071 / EV-0464: one-use exact owner approval for EV-0463 candidate d19ed801bd613ec55c7253704a688ed659fe7e63, runner b41428c484b8718f3a31db60649601c8da275bd9. PREPARED, not ISSUED. Fresh protected .academiq-local/p4-ane-0463/.academiq-local/p4-ane-0434 only. Reconcile three prior issued STOPs and preserve prior workspaces. Compile observer only using pinned recovery job helper, 60-second compiler bound, historical build-only 1000000000-byte cap and 500000000-byte reserve. Reuse host, custody, journal and presenter subject to local preflight. One full ordinary-user target with bounded attribution; no historical regression replay, automatic retry, Rust build, settings, installs, CI, private transfer, P5, A7 or release. R0. Original target 350000000 aggregate, 500000000 reserve, 150000000 parent, 50000000 helper, eight-active/nine-total job limits, 95/115-second target bounds and all acceptance predicates unchanged. STOP/UNKNOWN preserve and reconcile, no replay.
+
+[EV-0464](evidence/2026-12-15-EV-0464-ane-attribution-target-admitted.md). No new native acceptance.

@@ -62,7 +62,8 @@
         "EV-0460 reconciles EV-0459/ADR-070 issued STOP, authority consumed. Outer RESOURCE_OR_JOB/HOST_OBSERVE, final totalProcesses=12 (contract 9), activeProcesses=0, limitTerminations=0, samples=70, jobPeakBytes=198926336, externalPeakBytes=97017856, combined=295944192 <=350000000, minimumReserveBytes=683184128 >=500000000. Ordinary-user limited token and assignment before resume true, host exit 1, forced cleanup. Parent session 2, private 78643200, available 910028800. Source predicate in OuterJob.cs isolates total-process bound, not aggregate memory or reserve. Exact violating sample count and identities of additional instances unknown; post-cleanup total is 12. No targetFailure in projected screenshot; no inferred inner settlement or popup/restart credit. All workspaces preserved; no retry. docs/evidence/2026-12-15-EV-0460-ane-job-process-count-stop.md",
         "EV-0461 owner-returned read-only PROCESS_TOPOLOGY diagnostic for EV-0458: totalProcesses=12, activeProcesses=0, targetReceiptPresent=false, presenterReceiptPresent=false, presenterReady=true, fixtureCreated=true, stopRequested=true. The marker is supervisor ready.json existence only; source shows the fixture-preparation function returned before presenter launch, but complete presenter admission, popup delivery, restart and clean exit are not established. No process identities recovered. ADR-070 consumed. No new runtime, compile, staging, telemetry, acceptance or authority. docs/evidence/2026-12-15-EV-0461-ane-presenter-marker-reconciled.md",
         "EV-0462 source-only attribution implementation in OuterJob.cs: bounded job PID snapshots, PID+creation identity and membership checks, exact-path image candidates, bounded history, first violating sample and predicate mask before cleanup, private sidecar with missing/unreadable/overflow counters. Original nine-instance, eight-active, memory/reserve, token, deadline and settlement predicates unchanged. Ten actual pure projection tests in V8 and ten source safeguard checks passed. C# compilation, Windows API semantics, timing and resource impact unverified; no OS helper verified. Historical target pins are superseded for new work, not replayable. docs/evidence/2026-12-15-EV-0462-ane-process-attribution-source.md",
-        "EV-0463 observer-only build/full ordinary-user attribution candidate prepared in source, not issued. Exact 112→117 source inventory (ten changed, five added, zero removed), 114→117 since EV-0458 (one changed, three added), 24/24 evidence pins, 75/75 src/native blobs unchanged. Actual Linux Python 12/12 synthetic staging tests at exact source/test blobs, compiler stub only; first test run had missing ProcessObserver.cs fixture, corrected without production source change. Reconcile all three prior issued STOPs before copying, preserve prior workspaces, retain host/custody/journal/presenter pins, compile observer alone with historical bounded compiler job, validate build provenance, fresh NoProfile full target, optional bounded attribution report after settlement. No acceptance gate change, no native compile/staging/target performed. PowerShell parser/runtime, Windows attribution coverage and overhead unverified. ADR-070 consumed. docs/evidence/2026-12-15-EV-0463-ane-attribution-verification-candidate.md"
+        "EV-0463 observer-only build/full ordinary-user attribution candidate prepared in source, not issued. Exact 112→117 source inventory (ten changed, five added, zero removed), 114→117 since EV-0458 (one changed, three added), 24/24 evidence pins, 75/75 src/native blobs unchanged. Actual Linux Python 12/12 synthetic staging tests at exact source/test blobs, compiler stub only; first test run had missing ProcessObserver.cs fixture, corrected without production source change. Reconcile all three prior issued STOPs before copying, preserve prior workspaces, retain host/custody/journal/presenter pins, compile observer alone with historical bounded compiler job, validate build provenance, fresh NoProfile full target, optional bounded attribution report after settlement. No acceptance gate change, no native compile/staging/target performed. PowerShell parser/runtime, Windows attribution coverage and overhead unverified. ADR-070 consumed. docs/evidence/2026-12-15-EV-0463-ane-attribution-verification-candidate.md",
+        "ADR-071 / EV-0464: one-use exact owner approval for EV-0463 candidate d19ed801bd613ec55c7253704a688ed659fe7e63, runner b41428c484b8718f3a31db60649601c8da275bd9. PREPARED, not ISSUED. Fresh protected .academiq-local/p4-ane-0463/.academiq-local/p4-ane-0434 only. Reconcile three prior issued STOPs and preserve prior workspaces. Compile observer only using pinned recovery job helper, 60-second compiler bound, historical build-only 1000000000-byte cap and 500000000-byte reserve. Reuse host, custody, journal and presenter subject to local preflight. One full ordinary-user target with bounded attribution; no historical regression replay, automatic retry, Rust build, settings, installs, CI, private transfer, P5, A7 or release. R0. Original target 350000000 aggregate, 500000000 reserve, 150000000 parent, 50000000 helper, eight-active/nine-total job limits, 95/115-second target bounds and all acceptance predicates unchanged. STOP/UNKNOWN preserve and reconcile, no replay. docs/evidence/2026-12-15-EV-0464-ane-attribution-target-admitted.md"
       ],
       "authorizationRequired": false
     },
@@ -104,7 +105,7 @@
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
     "decisionRegisterRef": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-    "latestAdr": "ADR-070"
+    "latestAdr": "ADR-071"
   },
   "phases": [
     {
@@ -1337,7 +1338,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0463: 12/12 actual Linux Python staging checks with compiler stub, 24/24 evidence pins, 75/75 native blobs unchanged. EV-0462 10 projection tests retained. No native compile, staging or target; original earned counts unchanged.",
+    "evidenceSummary": "EV-0464: 31 source/manifest pin checks matched (five runner/test, 24 affected evidence, recovery job helper and manifest). EV-0463 12/12 synthetic staging tests retained; no native compile or target observed. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1476,11 +1477,22 @@
     {
       "id": "AQ-P4-PROCESS-CHANNEL",
       "severity": "high",
-      "summary": "EV-0463 source candidate ready for separately authorised observer-only build and ordinary-user full attribution attempt. Exact previous extra process identities, Windows behavior and full settlement unverified.",
+      "summary": "EV-0464 exact attribution candidate approved PREPARED not issued. Native compiler, Windows attribution and full settlement pending; prior extra process identities unknown.",
       "blockingTarget": "ANE-09 and original P4 M03-M05/FX-14/15"
     }
   ],
-  "interruptedOperation": null,
+  "interruptedOperation": {
+    "operationId": "EV-0464",
+    "phase": "A6",
+    "package": "A6",
+    "startedAt": "2026-12-15",
+    "lastSafeStep": "PREPARED exact owner approval, candidate five runner/test pins, 24 evidence pins, recovery job helper and manifest reverified. No local compile, staging or issuance observed.",
+    "pendingSteps": [
+      "One EV-0463 observer-only compile and fresh protected staging followed by one full ordinary-user target",
+      "Reconcile terminal JSON and bounded attribution; preserve STOP or unknown evidence"
+    ],
+    "resumeHint": "If invocation occurred or is uncertain, inspect existing receipts only. No retry or replay. Prior grants consumed."
+  },
   "branchOwnership": {
     "activeBranch": "main",
     "ownerAgent": "unassigned",
@@ -1503,7 +1515,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "1d9275ff6267dceae4dceada9c26f36e1b63dd74",
+      "remoteHeadSha": "d19ed801bd613ec55c7253704a688ed659fe7e63",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1512,7 +1524,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0463 consolidated candidate source-verified, not issued. Await one exact explicit owner approval for observer-only compilation, fresh protected staging in .academiq-local/p4-ane-0463/.academiq-local/p4-ane-0434 and one full ordinary-user Windows acceptance attempt with bounded process attribution; reuse four retained binaries, no historical regression replay or automatic retry, preserve all previous evidence, original resource limits, exact nine-process contract and all acceptance predicates. No compilation, staging or target before approval. All prior grants consumed; ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
+  "nextAuthorizedAction": "EV-0464 ADR-071 PREPARED authority, not issued. Execute one exact EV-0463 observer-only compilation, protected staging and full ordinary-user target at d19ed801bd613ec55c7253704a688ed659fe7e63, runner b41428c484b8718f3a31db60649601c8da275bd9, per docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md. Return terminal JSON including any bounded attribution. STOP/UNKNOWN preserve and reconcile, no replay. All original resource and acceptance requirements unchanged. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2017,6 +2029,10 @@
     {
       "path": "docs/evidence/2026-12-15-EV-0463-ane-attribution-verification-candidate.md",
       "role": "EV-0463 source-verified observer-only build and full attribution candidate, 12 synthetic staging tests; exact approval pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-15-EV-0464-ane-attribution-target-admitted.md",
+      "role": "EV-0464 ADR-071 one-use admission for exact EV-0463 observer-only build and target; PREPARED not issued."
     }
   ],
   "existingGovernance": {
@@ -2049,6 +2065,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "580cfe149722e7bf030c2f4a8f532c8d5c01e88361b2cc4f12ca76e7b0c171e1"
+    "canonicalSha256": "3503a0762d1e67997506d185017e9077afec52f9e2c1072be47cf75550e6fdae"
   }
 }
