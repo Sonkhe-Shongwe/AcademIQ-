@@ -1,12 +1,13 @@
 "use strict";
 // Explicit synthetic fixture composition only; does not grant target execution.
-const fs=require('node:fs'),path=require('node:path'),{createHash,randomBytes,randomUUID}=require('node:crypto');
+const fs=require('node:fs'),path=require('node:path'),{randomBytes,randomUUID}=require('node:crypto');
+const {digest}=require('./bounded_digest.cjs');
 const {spawn}=require('node:child_process');
 const {createProcessAdmission}=require('./process_admission.cjs');
 const fail=()=>{throw Error('ANE_WINDOWS_OBSERVER');};
 function verify(pin){
  if(!pin||typeof pin.file!=='string'||!path.isAbsolute(pin.file)||path.resolve(pin.file)!==pin.file||typeof pin.sha256!=='string'||!/^[0-9a-f]{64}$/.test(pin.sha256))fail();
- const s=fs.lstatSync(pin.file);if(!s.isFile()||s.isSymbolicLink()||s.nlink!==1||s.size<1||s.size>128*1024*1024||fs.realpathSync.native(pin.file)!==pin.file||createHash('sha256').update(fs.readFileSync(pin.file)).digest('hex')!==pin.sha256)fail();
+ const s=fs.lstatSync(pin.file);if(!s.isFile()||s.isSymbolicLink()||s.nlink!==1||s.size<1||s.size>128*1024*1024||fs.realpathSync.native(pin.file)!==pin.file||digest(pin.file)!==pin.sha256)fail();
  return Object.freeze({file:pin.file,sha256:pin.sha256});
 }
 // A bounded one-shot process, unlike the persistent storage transport. The

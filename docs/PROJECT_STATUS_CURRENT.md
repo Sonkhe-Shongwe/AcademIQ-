@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-14: EV-0447 portable transport defect reproduced and corrected; 9/9 new isolated tests. Historical native cause unknown; resource pass retained, Windows routes parked. No build replay. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
+Updated 2026-12-14: EV-0448 bounded observer hashing, STOP-reporting source repair and 4/4 new caller integration tests; historical native cause unknown, Windows routes parked. No build replay. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
 
 ## Product development dashboard (primary)
 
@@ -106,7 +106,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [EV-0447 sticky channel fault](evidence/2026-12-14-EV-0447-ane-sticky-channel-fault.md), affected caller/receipt contract verification and minimal native isolation design; no replay. Original FX-14/15 and M03-M05 remain open.
+Next: [EV-0448 caller integration](evidence/2026-12-14-EV-0448-ane-channel-caller-integration.md), minimal native isolation design and remaining affected evidence; no replay. Original FX-14/15 and M03-M05 remain open.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

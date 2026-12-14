@@ -70,13 +70,11 @@ try{
    $tr=Join-Path $dir 'target.receipt.json'
    if((Test-Path -LiteralPath $tr -PathType Leaf) -and (Get-Item -LiteralPath $tr).Length -le 8192){
     Plain $tr;$t=Get-Content -LiteralPath $tr -Raw|ConvertFrom-Json
-    if($t.status -ceq 'STOP' -and $t.nonce -ceq $nonce -and $t.hostPid -eq $out.outer.hostPid -and $t.reason -cmatch '^[A-Z_]{1,64}
-}finally{if($null -ne $helper){$helper.Dispose()}}
-){
+    if($t.status -is [string] -and $t.status -ceq 'STOP' -and $t.nonce -is [string] -and $t.nonce -ceq $nonce -and ($t.hostPid -is [int] -or $t.hostPid -is [long]) -and $t.hostPid -gt 0 -and $t.hostPid -eq $out.outer.hostPid -and $t.reason -is [string] -and $t.reason -cmatch '^[A-Z_]{1,64}$'){
      $out.targetFailure=[ordered]@{status='STOP';reason=$t.reason}
      if($null -ne $t.PSObject.Properties['channelFault'] -and $null -ne $t.channelFault){
       $f=$t.channelFault
-      if($f.role -cin @('generic','observer','custody','journal') -and $f.stage -cin @('ADMISSION','SPAWN','CHILD_ADMISSION','START','EXCHANGE','CLOSE') -and $f.reason -cin @('SPAWN','PIPE','STDERR','PID','CHILD_EXIT','UNEXPECTED_REPLY','FRAME_SIZE','FRAME_LENGTH','START_PROTOCOL','REQUEST_PROTOCOL','ABORTED','WORKER_EXCEPTION','FENCED','TIMEOUT','ADMISSION_EXCEPTION','STATE_CHANGED','SPAWN_STATE','ADMISSION_DENIED','START_STATE','CLOSED','REQUEST_INVALID','REPLY_STATE','REPLY_SIZE','REPLY_INVALID','EXIT_UNCLEAN')){
+      if($f.role -is [string] -and $f.stage -is [string] -and $f.reason -is [string] -and $f.role -cin @('generic','observer','custody','journal') -and $f.stage -cin @('ADMISSION','SPAWN','CHILD_ADMISSION','START','EXCHANGE','CLOSE') -and $f.reason -cin @('SPAWN','PIPE','STDERR','PID','CHILD_EXIT','UNEXPECTED_REPLY','FRAME_SIZE','FRAME_LENGTH','START_PROTOCOL','REQUEST_PROTOCOL','ABORTED','WORKER_EXCEPTION','FENCED','TIMEOUT','ADMISSION_EXCEPTION','STATE_CHANGED','SPAWN_STATE','ADMISSION_DENIED','START_STATE','CLOSED','REQUEST_INVALID','REPLY_STATE','REPLY_SIZE','REPLY_INVALID','EXIT_UNCLEAN')){
        $out.targetFailure.channelFault=[ordered]@{role=$f.role;stage=$f.stage;reason=$f.reason}
       }
      }
