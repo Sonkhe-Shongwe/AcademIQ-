@@ -1168,7 +1168,7 @@
     },
     {
       "path": "docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md",
-      "purpose": "EV-0436 corrected supervisor compiled and prepared; parent resource preflight stopped before issue; read-only reconciliation.",
+      "purpose": "EV-0437 prepared and current resource diagnostic reconciled; direct target-only handoff pending fresh approval.",
       "status": "implemented"
     },
     {
@@ -1223,7 +1223,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0436 owner-returned PREPARED, retainedRegressionChecks=68, reusedRust=true, corrected supervisor job exit 0/active 0, observer SHA-256 1d3e30e1ff7de1a0af54debbb8765751861ac07999e29dc1e6955f46d08a840c. Target STOP/PREFLIGHT/PARENT_RESOURCE, issued=false. Actual target resource predicate unknown; corrected Windows supervisor runtime unverified. ANE 8/9.",
+    "evidenceSummary": "EV-0437 owner read-only diagnostic: session 2, parent private 81608704, RAM 1080930304, selected markers absent, prepared SHA-256 6989f65c1760e799d8f93099a7b8577db841cfbd3ee4fb5b80bb04ee7157645b. EV-0434 launcher and 110 scoped blobs unchanged; no new target execution. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1362,7 +1362,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "ADR-064 consumed at parent resource preflight; corrected C# helper compiled successfully, target not issued. Exact failing predicate unknown. Read-only reconcile parent resource numbers, prepared evidence and claim absence before fresh target-only authority.",
+      "summary": "EV-0437 current parent resource sample passes; prepared digest recovered and outer.claim/target.entry absent. Historical failure retained. Fresh exact target-only approval required; complete receipt, source, binary, marker and resource verification remains inside existing launcher.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1389,7 +1389,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "bbf44e0a68ce583ecc1c88941ad953f961580fed",
+      "remoteHeadSha": "ba1a591dd8aabd08404a40cf47db5cc6833359a8",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1398,7 +1398,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0436 preserve corrected prepared p4-ane-0434 and old attempts; ADR-064 consumed. Read-only measure current parent session/private bytes and available RAM, prepared SHA-256, corrected observer build receipt and target claim/entry/receipt absence. Exact historical failed resource predicate unknown; no inference from current sample. After reconciliation consider clean Administrator PowerShell and fresh exact target-only authority at unchanged EV-0434 prepared candidate; no compiler, Cargo, regression replay, limit change or old attempt mutation. STOP/UNKNOWN reconcile; no acquisition/install/settings/CI/production/P5/A7/release; R0. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
+  "nextAuthorizedAction": "EV-0437 request fresh explicit authority for one direct target-only invocation at unchanged EV-0434 80fed3c8d6a74786020bcde80b71eae8c9566f38 using existing launcher 09abd0f2190231f13674e459b249830812d8597c and prepared SHA-256 6989f65c1760e799d8f93099a7b8577db841cfbd3ee4fb5b80bb04ee7157645b. From fresh Administrator PowerShell in existing primary clone, pin launcher and prepared receipt, then invoke launch_observed.ps1 directly. Same six receipt/five binary/source/ten marker/current resource checks and ordinary-user acceptance, 350 MB aggregate/500 MB reserve/95/115-second bounds. No compiler, Cargo, WSL regression replay or limit change. ADR-064 consumed, prior failures preserved. STOP/UNKNOWN reconcile, no retry. No acquisition/install/settings/CI/production/P5/A7/release; R0. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1791,6 +1791,10 @@
     {
       "path": "docs/evidence/2026-12-14-EV-0436-ane-supervisor-build-pass-parent-resource-stop.md",
       "role": "EV-0436 actual corrected C# helper PREPARED, 68/Rust retained, target preflight resource STOP unissued; preserve build."
+    },
+    {
+      "path": "docs/evidence/2026-12-14-EV-0437-ane-resource-reconciliation-target-only.md",
+      "role": "EV-0437 current resource sample passes, prepared receipt pin and absent selected claims; direct target-only recovery pending approval."
     }
   ],
   "existingGovernance": {
@@ -1823,6 +1827,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "b7b76c04af0b47ab8867eecac935573bb99b3e42f2a2eb50a8284d8ecbb110ce"
+    "canonicalSha256": "c916bf3df424ea0242fb6499d059d5defbe3efd2881ea18bd12a9d83358f348f"
   }
 }

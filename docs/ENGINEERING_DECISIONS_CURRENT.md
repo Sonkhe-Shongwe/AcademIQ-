@@ -1,6 +1,6 @@
 # AcademIQ | Decision register
 
-**Current decision:** ADR-024 phased portable A6, ADR-046 original P4 closure before P5, ADR-050 ANE primary. ADR-051 through ADR-064 consumed. EV-0436 corrected supervisor build PREPARED, target preflight PARENT_RESOURCE STOP unissued; reconcile current resource predicate and prepared evidence, no build replay. Original FX-14/15, TG/AC/F and production obligations retained. No acquisition, install, settings, CI, P5, A7 or release. [Live state](../CONTINUATION_STATE.json) controls action and [phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) controls holds.
+**Current decision:** ADR-024 phased portable A6, ADR-046 original P4 closure before P5, ADR-050 ANE primary. ADR-051 through ADR-064 consumed. EV-0437 current resource diagnostic passes; unchanged prepared target-only invocation pending fresh exact authority. Historical failure retained. Original FX-14/15, TG/AC/F and production obligations retained. No acquisition, install, settings, CI, P5, A7 or release. [Live state](../CONTINUATION_STATE.json) controls action and [phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) controls holds.
 
 | ID | Decision | Status |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-14: EV-0436 corrected C# supervisor compiled and PREPARED, Rust and 68 checks reused; target STOP at PARENT_RESOURCE before issue. No build replay; current resource/claim reconciliation pending. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
+Updated 2026-12-14: EV-0437 current parent resource sample passes; prepared receipt digest and selected absent markers recovered. Direct unchanged target only pending fresh exact authority. No build replay. ANE 8/9 (88.9%), formal P4 2/5,1/3 unchanged.
 
 ## Product development dashboard (primary)
 
@@ -106,7 +106,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [EV-0436 corrected build PASS / unissued target STOP](evidence/2026-12-14-EV-0436-ane-supervisor-build-pass-parent-resource-stop.md), read-only resource/receipt reconciliation before target-only authority. Original FX-14/15 and M03-M05 remain open.
+Next: [EV-0437 resource reconciliation](evidence/2026-12-14-EV-0437-ane-resource-reconciliation-target-only.md), fresh exact direct target-only approval. Original FX-14/15 and M03-M05 remain open.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).
