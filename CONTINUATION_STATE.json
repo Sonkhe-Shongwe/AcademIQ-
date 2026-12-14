@@ -74,7 +74,8 @@
         "EV-0440: no-build consolidated ordinary-user candidate source implemented. Deterministic protected namespace .academiq-local/p4-ane-final/.academiq-local/p4-ane-0434 retains exact existing compiled supervisor/target entry name guards, without moving/deleting/rewriting old attempt or changing their checks. Launcher path only changed; all five binaries and six prior receipt pins verified before reuse; old resource STOP and nonce bound, original source inventory read-only verified, 110 original -> 112 candidate target source blobs (only launcher, target_entry changed; two bounded digest files added). One scoped staging transaction then original full target once, no compiler/Cargo/WSL regression replay, no new dependencies/settings or resource waiver. Original paired receipts, token, 350 MB aggregate/500 MB reserve/95/115-second bounds and all other safeguards unchanged. Local actual Node 22.16.0 exact digest helper/test 5/5, Python four isolated custody tests 4/4, source delta verified; PowerShell/Windows staging and target unexecuted, actual resource reduction not established. ADR-065 consumed; fresh exact owner admission required. If STOP/UNKNOWN, preserve and reconcile, park this route rather than authorize an automatic cycle; no replay. FX-14/15 and other original requirements remain. R0.",
         "ADR-066 / EV-0441: owner expressly authorises one EV-0440 consolidated ordinary-user Windows target verification at exact commit 0610619809a3ee02420e9d1d423bf2706789c8d2, tree 105f0a75b8518d38c139496fa2069f37bf2529e9, entry research/probes/p4_ane_final/run.ps1 blob 6b3001c00b35be056880367c8c341d9a8f98edd2. Reuse five verified binaries and 68 prior regression results after exact retained prepared, receipt, source and binary pin checks. Verify old resource STOP and scoped process absence, preserve original attempts, use only the new deterministic protected namespace .academiq-local/p4-ane-final/.academiq-local/p4-ane-0434. One staging transaction and one ordinary-user target; no recompilation, Cargo, WSL regression replay, acquisition, settings, installation, CI or other effects. Existing 350000000 aggregate ceiling, 500000000 reserve, 150000000 parent cap, 95/115-second target bounds and all token, delivery, consent, mutation, custody, restart and settlement requirements unchanged. R0; no P5/A7/release. PREPARED not ISSUED. STOP/UNKNOWN preserve and reconcile, park this route for architectural reassessment, no automatic retry. ADR-065 remains consumed. ANE-09 and original FX-14/15 remain unearned.",
         "EV-0442: owner-returned terminal screenshot for ADR-066 reports STOP/PREFLIGHT/PARENT_RESOURCE, RuntimeException, line 5, issued=false/noReplay=true. Source order shows staging, source/receipt/binary checks and absent marker gate passed before resource predicate; local actual receipts not independently inspected. No optimised host launched; historic exact failing values absent. ADR-066 consumed and route parked under adopted stopping rule. Preserve both attempts, no retries, compilation, regression replay, resource waiver or new target. Owner requests comprehensive read-only diagnostic for architectural reassessment: measure current shell before and after equivalent read-only receipt/source/binary checks, short idle samples, fresh no-profile shell baseline, current reserve/commit, retained receipts, staged pins, markers and scoped process census. No target launch, mutation, claims, settings, acquisition or private upload. Diagnostic source only, Windows syntax/runtime unexecuted here; current measurements cannot reconstruct historical predicate or prove full ordinary-user acceptance. ANE 8/9, P4 2/5 and 1/3; FX-14/15 open. R0.",
-        "EV-0443: owner-returned read-only DIAGNOSTIC, no errors, no target launch. EV-0441 staged candidate 0610619809a3ee02420e9d1d423bf2706789c8d2 remains PREPARED, SHA-256 63443e06964091981319ab705727c5be80b2f130313dde66b3b846cbd2164cea; protected ACL, 112/112 exact source blobs, zero unexpected, 6/6 receipt and 5/5 binary hashes match, all ten target markers absent, public receipt absent. EV-0439 original prepared pin matches, all six receipts and five binaries match, outer STOP and zero active confirmed, target entry/receipt absent, current scoped census zero. Current session 2 and all 13 sampled predicates pass; shell before/after equivalent source verification 98770944/117006336 bytes; fresh no-profile baseline before/after CIM 48369664/61300736 bytes; equivalent parent gate 117026816 and reserve 845438976; sampled reserve minimum 823758848. Old last heartbeat sequence 3 job peak 116596736 -> final 212049920 (+95453184); Node binary 93882184 bytes. This supports but does not prove whole-file hash allocation hypothesis; historical PARENT_RESOURCE failing values unknown. No Windows optimization runtime evidence or earned credit. Architectural disposition: keep combined staging-and-execution route parked; do not stage again or replay ADR-066. Preparation is complete; separate future effect execution into a fresh x64 Administrator Windows PowerShell -NoProfile process that directly invokes the already staged, exact published launcher blob a17ca887da193ad7e144c4cbe207e7700c3cc0c6, candidate 0610619809a3ee02420e9d1d423bf2706789c8d2, after checking staged prepared SHA-256 and launcher blob. All existing six receipt/five binary/112 source/ten marker/resource and settlement gates remain. No wrapper staging, compiler, new artifacts except original target receipts in previously unissued protected workspace, or regression replay; no limit/accounting change. This is a proposed distinct execution boundary, not live authority; explicit owner approval required before any target. Fresh shell baseline does not guarantee resource compliance throughout the journey. On STOP/UNKNOWN reconcile and remain parked; no automatic retry. R0, original holds, FX-14/15 retained."
+        "EV-0443: owner-returned read-only DIAGNOSTIC, no errors, no target launch. EV-0441 staged candidate 0610619809a3ee02420e9d1d423bf2706789c8d2 remains PREPARED, SHA-256 63443e06964091981319ab705727c5be80b2f130313dde66b3b846cbd2164cea; protected ACL, 112/112 exact source blobs, zero unexpected, 6/6 receipt and 5/5 binary hashes match, all ten target markers absent, public receipt absent. EV-0439 original prepared pin matches, all six receipts and five binaries match, outer STOP and zero active confirmed, target entry/receipt absent, current scoped census zero. Current session 2 and all 13 sampled predicates pass; shell before/after equivalent source verification 98770944/117006336 bytes; fresh no-profile baseline before/after CIM 48369664/61300736 bytes; equivalent parent gate 117026816 and reserve 845438976; sampled reserve minimum 823758848. Old last heartbeat sequence 3 job peak 116596736 -> final 212049920 (+95453184); Node binary 93882184 bytes. This supports but does not prove whole-file hash allocation hypothesis; historical PARENT_RESOURCE failing values unknown. No Windows optimization runtime evidence or earned credit. Architectural disposition: keep combined staging-and-execution route parked; do not stage again or replay ADR-066. Preparation is complete; separate future effect execution into a fresh x64 Administrator Windows PowerShell -NoProfile process that directly invokes the already staged, exact published launcher blob a17ca887da193ad7e144c4cbe207e7700c3cc0c6, candidate 0610619809a3ee02420e9d1d423bf2706789c8d2, after checking staged prepared SHA-256 and launcher blob. All existing six receipt/five binary/112 source/ten marker/resource and settlement gates remain. No wrapper staging, compiler, new artifacts except original target receipts in previously unissued protected workspace, or regression replay; no limit/accounting change. This is a proposed distinct execution boundary, not live authority; explicit owner approval required before any target. Fresh shell baseline does not guarantee resource compliance throughout the journey. On STOP/UNKNOWN reconcile and remain parked; no automatic retry. R0, original holds, FX-14/15 retained.",
+        "ADR-067 / EV-0444: owner expressly authorises one direct execution of the existing prepared optimised candidate 0610619809a3ee02420e9d1d423bf2706789c8d2, staged prepared SHA-256 63443e06964091981319ab705727c5be80b2f130313dde66b3b846cbd2164cea, unchanged staged launcher research/probes/p4_ane_full_platform/launch_observed.ps1 blob a17ca887da193ad7e144c4cbe207e7700c3cc0c6, from a fresh x64 Administrator Windows PowerShell -NoProfile. ADR-066 combined staging route remains parked and consumed. No staging, recompilation, Cargo, WSL regression replay, new build artifacts, resource accounting or limit changes; 350000000 aggregate, 500000000 reserve, 150000000 parent cap and existing deadlines and all integrity/token/delivery/consent/mutation/custody/restart/settlement gates retained. Existing six receipt/five binary/112 source/ten marker checks inside launcher mandatory. No replay; STOP/UNKNOWN preserve and reconcile, remain parked. R0; no acquisition, installation, settings, CI, P5, A7 or release. PREPARED not ISSUED. Fresh shell baseline is not actual target compliance."
       ],
       "authorizationRequired": false
     },
@@ -116,7 +117,7 @@
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
     "decisionRegisterRef": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-    "latestAdr": "ADR-066"
+    "latestAdr": "ADR-067"
   },
   "phases": [
     {
@@ -1174,7 +1175,7 @@
     },
     {
       "path": "docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md",
-      "purpose": "EV-0443 diagnostic reconciled, combined route parked; proposed separate direct target boundary awaiting exact approval.",
+      "purpose": "EV-0444 ADR-067 one direct already-prepared target admitted; clipboard handoff; no staging or replay.",
       "status": "implemented"
     },
     {
@@ -1259,7 +1260,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0443 actual read-only owner-returned diagnostic: staged 112/112 source, 6/6 receipts, 5/5 binaries, 10 absent markers, 0 scoped processes; 13 current resource samples pass. Fresh shell baseline 61.3 MB after CIM vs 117 MB after existing-shell checks. No target execution; ANE 8/9.",
+    "evidenceSummary": "EV-0444 exact direct approval and published source pin verified; owner EV-0443 diagnostic intact/unissued retained. PREPARED not ISSUED, no new Windows runtime evidence. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1398,11 +1399,22 @@
     {
       "id": "AQ-P4-AGGREGATE-RESOURCE",
       "severity": "high",
-      "summary": "EV-0443 read-only evidence confirms optimized staging intact and unissued, all current samples pass; historical failure unknown. Proposed separate clean-shell direct target boundary requires explicit approval; combined route parked.",
+      "summary": "EV-0444 ADR-067 direct prepared optimized target admitted once, PREPARED not ISSUED. Combined route parked. Actual ordinary-user full journey and resource evidence pending.",
       "blockingTarget": "ANE-09 and original P4 M03-M05/FX-14/15"
     }
   ],
-  "interruptedOperation": null,
+  "interruptedOperation": {
+    "operationId": "EV-0444",
+    "phase": "A6",
+    "package": "A6",
+    "startedAt": "2026-12-14",
+    "lastSafeStep": "PREPARED: exact ADR-067 direct already-staged target approved; not ISSUED",
+    "pendingSteps": [
+      "One direct target invocation in fresh Administrator PowerShell -NoProfile",
+      "Reconcile terminal result; preserve and remain parked if STOP/UNKNOWN"
+    ],
+    "resumeHint": "If already invoked or uncertain, inspect receipts read-only; no replay, staging or automatic retry."
+  },
   "branchOwnership": {
     "activeBranch": "main",
     "ownerAgent": "unassigned",
@@ -1425,7 +1437,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "c1be5cf7e6713eb6d02ba02d9c509c9eedce50d7",
+      "remoteHeadSha": "9b75f8402130fac91f19c0e360ef16e98f4b8d53",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1434,7 +1446,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0443 diagnostic fulfilled. Keep ADR-066 combined staging/target route parked. Request explicit decision on proposed direct already-prepared ordinary-user target from fresh x64 Administrator PowerShell -NoProfile, candidate 0610619809a3ee02420e9d1d423bf2706789c8d2, launcher a17ca887da193ad7e144c4cbe207e7700c3cc0c6, prepared SHA-256 63443e06964091981319ab705727c5be80b2f130313dde66b3b846cbd2164cea. No staging, compilation, regression replay, accounting/limit change or automatic retry. Existing complete gates remain; STOP/UNKNOWN preserve/reconcile and remain parked. No new target before exact owner approval. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
+  "nextAuthorizedAction": "EV-0444 ADR-067 PREPARED not ISSUED. Execute exactly once in fresh x64 Administrator Windows PowerShell -NoProfile using docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md command, candidate 0610619809a3ee02420e9d1d423bf2706789c8d2, launcher a17ca887da193ad7e144c4cbe207e7700c3cc0c6, prepared 63443e06964091981319ab705727c5be80b2f130313dde66b3b846cbd2164cea. No staging, compile, regression replay, accounting/limit change. Return terminal result (clipboard). STOP/UNKNOWN preserve and reconcile, no replay. ADR-066 combined route parked. No acquisition/install/settings/CI/P5/A7/release; R0. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11; FX-14/15 open.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1855,6 +1867,10 @@
     {
       "path": "docs/evidence/2026-12-14-EV-0443-ane-diagnostic-reconciled.md",
       "role": "EV-0443 actual diagnostic and architectural disposition; no new target authority."
+    },
+    {
+      "path": "docs/evidence/2026-12-14-EV-0444-ane-prepared-direct-target-admitted.md",
+      "role": "EV-0444 ADR-067 exact one-use direct prepared target admission; PREPARED not ISSUED."
     }
   ],
   "existingGovernance": {
@@ -1887,6 +1903,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "1611dc8ac369cd3b5ac6c07baea90012bcd3e2d51bd72aaa98d9c5ac3f68e9dd"
+    "canonicalSha256": "3793aa6f278b006818277188a7935ce7ac8c78d3edad971bd83c3a8b8ff38a7d"
   }
 }

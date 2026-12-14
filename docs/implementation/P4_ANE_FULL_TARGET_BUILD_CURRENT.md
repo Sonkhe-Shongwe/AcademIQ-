@@ -1,6 +1,6 @@
 # P4 ANE full ordinary-user target | consolidated candidate
 
-EV-0434 corrected supervisor and target-only recovery, **EV-0443 DIAGNOSTIC COMPLETE; COMBINED ROUTE PARKED; DIRECT BOUNDARY PROPOSED**. ADR-064 consumed at EV-0436. ADR-063 consumed; EV-0433 prepared and target STOP, EV-0434 no host creation reported and current scoped census zero. Historical helper exit code unobserved. No old command replay.
+EV-0434 corrected supervisor and target-only recovery, **EV-0444 ADR-067 DIRECT PREPARED TARGET ADMITTED; PREPARED NOT ISSUED**. ADR-064 consumed at EV-0436. ADR-063 consumed; EV-0433 prepared and target STOP, EV-0434 no host creation reported and current scoped census zero. Historical helper exit code unobserved. No old command replay.
 
 ## Historical admitted corrected attempt
 
@@ -121,3 +121,38 @@ EV-0443: owner-returned read-only DIAGNOSTIC, no errors, no target launch. EV-04
 Architectural disposition: keep combined staging-and-execution route parked; do not stage again or replay ADR-066. Preparation is complete; separate future effect execution into a fresh x64 Administrator Windows PowerShell -NoProfile process that directly invokes the already staged, exact published launcher blob a17ca887da193ad7e144c4cbe207e7700c3cc0c6, candidate 0610619809a3ee02420e9d1d423bf2706789c8d2, after checking staged prepared SHA-256 and launcher blob. All existing six receipt/five binary/112 source/ten marker/resource and settlement gates remain. No wrapper staging, compiler, new artifacts except original target receipts in previously unissued protected workspace, or regression replay; no limit/accounting change. This is a proposed distinct execution boundary, not live authority; explicit owner approval required before any target. Fresh shell baseline does not guarantee resource compliance throughout the journey. On STOP/UNKNOWN reconcile and remain parked; no automatic retry. R0, original holds, FX-14/15 retained.
 
 No executable target handoff currently admitted. Future approved commands must automatically copy only the sanitized terminal JSON to clipboard without replaying the target. [Evidence](../evidence/2026-12-14-EV-0443-ane-diagnostic-reconciled.md).
+
+## EV-0444 direct prepared target (one use only)
+
+ADR-067 / EV-0444: owner expressly authorises one direct execution of the existing prepared optimised candidate 0610619809a3ee02420e9d1d423bf2706789c8d2, staged prepared SHA-256 63443e06964091981319ab705727c5be80b2f130313dde66b3b846cbd2164cea, unchanged staged launcher research/probes/p4_ane_full_platform/launch_observed.ps1 blob a17ca887da193ad7e144c4cbe207e7700c3cc0c6, from a fresh x64 Administrator Windows PowerShell -NoProfile. ADR-066 combined staging route remains parked and consumed. No staging, recompilation, Cargo, WSL regression replay, new build artifacts, resource accounting or limit changes; 350000000 aggregate, 500000000 reserve, 150000000 parent cap and existing deadlines and all integrity/token/delivery/consent/mutation/custody/restart/settlement gates retained. Existing six receipt/five binary/112 source/ten marker checks inside launcher mandatory. No replay; STOP/UNKNOWN preserve and reconcile, remain parked. R0; no acquisition, installation, settings, CI, P5, A7 or release. PREPARED not ISSUED. Fresh shell baseline is not actual target compliance.
+
+From the existing Administrator PowerShell at the primary clone, open a fresh no-profile Administrator shell using:
+
+```powershell
+Start-Process -FilePath (Join-Path $PSHOME 'powershell.exe') -ArgumentList '-NoLogo','-NoProfile' -Verb RunAs -WorkingDirectory (Get-Location).Path
+```
+
+Close the previous shell after the new one opens. In the fresh shell only, run the following once. Candidate already exists in local Git and origin/main from previous execution/diagnostic; no fetch needed in the fresh process. Output automatically copied after execution. Clipboard error does not authorize retry. No raw logs or private files sent.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$rev = '0610619809a3ee02420e9d1d423bf2706789c8d2'
+$result = $null
+try {
+    $root = git rev-parse --show-toplevel
+    if ($LASTEXITCODE -ne 0) { throw 'PRIMARY_CLONE' }
+    $work = Join-Path $root '.academiq-local\p4-ane-final\.academiq-local\p4-ane-0434'
+    $prepared = Join-Path $work 'prepared.json'
+    if ((Get-FileHash -LiteralPath $prepared -Algorithm SHA256).Hash.ToLowerInvariant() -cne '63443e06964091981319ab705727c5be80b2f130313dde66b3b846cbd2164cea') { throw 'PREPARED_PIN' }
+    $launch = Join-Path $work 'windows-attempt\source\research\probes\p4_ane_full_platform\launch_observed.ps1'
+    $pin = git hash-object --no-filters -- $launch
+    if ($LASTEXITCODE -ne 0 -or $pin -cne 'a17ca887da193ad7e144c4cbe207e7700c3cc0c6') { throw 'LAUNCHER_PIN' }
+    $result = & ([scriptblock]::Create([IO.File]::ReadAllText($launch))) -CandidateRevision $rev
+} catch {
+    $reason = $_.Exception.Message
+    if ($reason -cnotmatch '^[A-Z_]{1,64}$') { $reason = 'HANDOFF_EXCEPTION' }
+    $result = [ordered]@{status='STOP_OR_UNKNOWN';reason=$reason;noReplay=$true} | ConvertTo-Json -Compress
+}
+$result
+try { Set-Clipboard -Value ($result -join [Environment]::NewLine) } catch { Write-Warning 'Clipboard unavailable. Copy the displayed result; do not rerun.' }
+```

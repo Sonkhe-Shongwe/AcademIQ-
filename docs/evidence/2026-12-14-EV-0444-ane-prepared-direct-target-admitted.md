@@ -1,0 +1,9 @@
+# EV-0444 | ADR-067 direct prepared optimised target admitted
+
+Explicit owner wording:
+
+> I authorise one EV-0443 direct execution of the existing prepared optimised candidate from a fresh Administrator PowerShell with NoProfile, preserving all resource limits and acceptance requirements. No restaging, recompilation, regression replay or automatic retry.
+
+ADR-067 / EV-0444: owner expressly authorises one direct execution of the existing prepared optimised candidate 0610619809a3ee02420e9d1d423bf2706789c8d2, staged prepared SHA-256 63443e06964091981319ab705727c5be80b2f130313dde66b3b846cbd2164cea, unchanged staged launcher research/probes/p4_ane_full_platform/launch_observed.ps1 blob a17ca887da193ad7e144c4cbe207e7700c3cc0c6, from a fresh x64 Administrator Windows PowerShell -NoProfile. ADR-066 combined staging route remains parked and consumed. No staging, recompilation, Cargo, WSL regression replay, new build artifacts, resource accounting or limit changes; 350000000 aggregate, 500000000 reserve, 150000000 parent cap and existing deadlines and all integrity/token/delivery/consent/mutation/custody/restart/settlement gates retained. Existing six receipt/five binary/112 source/ten marker checks inside launcher mandatory. No replay; STOP/UNKNOWN preserve and reconcile, remain parked. R0; no acquisition, installation, settings, CI, P5, A7 or release. PREPARED not ISSUED. Fresh shell baseline is not actual target compliance.
+
+Expected parent 9b75f8402130fac91f19c0e360ef16e98f4b8d53. No product source change or execution. Prior EV-0443 diagnostic is owner-returned, not direct raw Windows access. Existing launcher blob verified remotely. [Execution handoff](../implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md). ANE 8/9, P4 2/5 and 1/3, overall 13/33 and 4/11 unchanged. Clipboard output is copied only after target returns, not part of the target budget.
