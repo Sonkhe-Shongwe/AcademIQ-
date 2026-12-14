@@ -1,11 +1,11 @@
 "use strict";
 // One synthetic Windows target entry. Launch only inside the admitted outer job.
-const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto');
+const fs=require('node:fs'),path=require('node:path');
+const {digest}=require('./bounded_digest.cjs');
 const {createOuterAdmission,verifyOuterReceipt}=require('./outer_receipt.cjs');
 const fail=()=>{throw Error('ANE_TARGET_ENTRY');};
 const NodeHash='ba93f9a70bd86fce3ebbb39ec758501458453467aa92a34a0a3602d1e3fc2b9c';
 const PresenterHash='9178acd78ee8faff6044975fbcbc5791b07698a8d6a3acb6451321ddcc40b7e8';
-const digest=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 function read(dir,name){const p=path.join(dir,name),s=fs.lstatSync(p);if(!s.isFile()||s.isSymbolicLink()||s.nlink!==1||s.size>8192)fail();return JSON.parse(fs.readFileSync(p,'utf8'));}
 function save(dir,name,data){const p=path.join(dir,name);const fd=fs.openSync(p,'wx',0o600);try{fs.writeFileSync(fd,JSON.stringify(data),'utf8');fs.fsyncSync(fd);}finally{fs.closeSync(fd);}}
 function profile(dir,nonce){
