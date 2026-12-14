@@ -186,3 +186,8 @@ pub fn serve_ane_journal_worker(path:&std::path::Path,workspace:&str,nonce:&str,
 pub fn serve_v16_custody_worker(active:&std::path::Path,generations:&std::path::Path,nonce:&str)->StoreResult<()>{
     private_path::private_store::file_custody::v16_private_files::serve_v16_custody(active,generations,nonce)
 }
+
+#[cfg(windows)]
+pub fn prepare_v16_fixture(path:&std::path::Path)->StoreResult<()>{
+    private_path::private_store::file_custody::v16_private_files::prepare_v16_fixture(path)
+}

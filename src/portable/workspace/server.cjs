@@ -115,8 +115,13 @@ function openSyntheticPlatformAneWorkspace(config,options={},platformProfile){
  if(!platformProfile||!require('../core/v16_platform_custody.cjs').isV16Custody(platformProfile.custody)||!['openLedger','close','abort'].every(k=>typeof platformProfile[k]==='function'))throw Error('V16_PLATFORM_PROFILE');
  try{return openCustomWorkspaceInternal(config,options,false,false,true,true,false,false,true,platformProfile);}catch(e){platformProfile.abort();throw e;}
 }
+// Explicit bounded Windows target route; no CLI or renderer admission.
+function openBoundedPlatformAneTrayWorkspace(config,options={},platformProfile){
+ if(process.platform!=='win32'||!require('../core/ane_windows_platform.cjs').isWindowsAnePlatform(platformProfile,config))throw Error('V16_WINDOWS_PROFILE');
+ try{return openCustomWorkspaceInternal(config,options,false,false,true,true,true,true,true,platformProfile);}catch(e){platformProfile.abort();throw e;}
+}
 function openCustomWorkspaceInternal(config,{synthetic=false,initial=null,adapter,now=Date.now,autoPoll=true,readPolicy,surface,readEnvironment}={},windows,reusable=false,ane=false,presentation=false,target=false,background=false,typed=false,platformProfile=null){
- if(typed&&(target||!presentation||background))throw Error('ANE_TYPED_NO_EFFECT_ONLY');
+ if(typed&&(!presentation||(target||background)&&!platformProfile))throw Error('ANE_TYPED_NO_EFFECT_ONLY');
  if(background&&(surface?.kind!==(target?'ANE_WINDOWS_OWNED_TRAY':'ANE_SYNTHETIC_TRAY')||typeof surface.transition!=='function'||target&&typeof surface.intent!=='function'||typeof readEnvironment!=='function'))throw Error('ANE_BACKGROUND_PROFILE');
  if(ane&&!background&&typeof readPolicy!=='function')throw Error('ANE_SYNTHETIC_PROFILE');
  if(synthetic!==true||(!platformProfile&&process.platform!=='linux')||!config||typeof config.root!=='string'||typeof config.workspaceId!=='string'||typeof autoPoll!=='boolean'||typeof now!=='function'||!adapter||(presentation?typeof adapter.begin!=='function'||typeof adapter.observe!=='function':typeof adapter.present!=='function')||(presentation?adapter.kind!==(target?'ANE_WINDOWS_OWNED_PRESENTER':'ANE_SYNTHETIC_PRESENTER')||typeof adapter.stop!=='function'||typeof adapter.inspect!=='function':windows?!(reusable?adapter.kind==='SYNTHETIC_REUSABLE_NO_OS':['SYNTHETIC_WINDOWS_OWNED','SYNTHETIC_WINDOWS_TEST_DOUBLE'].includes(adapter.kind))||typeof adapter.readiness!=='function':adapter.kind!=='SYNTHETIC_NO_OS'||typeof adapter.stop!=='function'||typeof adapter.inspect!=='function'))throw Error('CUSTOM_SYNTHETIC_PROFILE');
@@ -153,7 +158,7 @@ function openCustomWorkspaceInternal(config,{synthetic=false,initial=null,adapte
   async function backgroundFinish(result){
    if(result!=='EXITED')return result;
    const wasRunning=phase==='RUNNING';phase='STOPPING';if(timer){clearInterval(timer);timer=null;}
-   try{if(wasRunning)await app.close();}finally{phase='CLOSED';}return result;
+   try{if(wasRunning)await app.close();if(platformProfile&&platformProfile.close()!==true)throw Error('V16_PLATFORM_EXIT');}finally{phase='CLOSED';if(platformProfile)platformProfile.abort();}return result;
   }
   async function shutdown(interrupt){
    if(!['NEW','RUNNING'].includes(phase))throw Error('CUSTOM_HOST_STATE');
@@ -180,4 +185,4 @@ function openCustomWorkspaceInternal(config,{synthetic=false,initial=null,adapte
  }catch(e){try{if(delivery){const result=delivery.interrupt();if(result&&typeof result.catch==='function')result.catch(()=>{});}else controller.close();}catch(ignored){}if(platformProfile){ownedLedger?.abort?.();platformProfile.abort();}throw e;}
 }
 if(require.main===module){const dir=process.argv[2];if(!dir||!fs.statSync(dir).isDirectory())throw Error('Explicit private synthetic workspace directory required');if(process.argv.length>4||process.argv[3]!==undefined&&!['--assessment','--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]))throw Error('INVALID_PROFILE');const app=openWorkspace(path.join(dir,'workspace.sqlite'),{assessment:['--assessment','--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]),personalTargets:['--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]),taskManagement:['--tasks','--dependencies','--calendar'].includes(process.argv[3]),taskDependencies:['--dependencies','--calendar'].includes(process.argv[3]),calendar:process.argv[3]==='--calendar'});app.listen().then(url=>console.log(url));process.on('SIGTERM',()=>app.close().then(()=>process.exit(0)));}
-module.exports={openWorkspace,openIntegratedWorkspace,openSyntheticCustomWorkspace,openSyntheticWindowsWorkspace,openSyntheticReusableWorkspace,openSyntheticAneWorkspace,openSyntheticAnePresentationWorkspace,openBoundedAneDesktopWorkspace,openSyntheticAneBackgroundWorkspace,openBoundedAneTrayWorkspace,openSyntheticAneTypedWorkspace,openSyntheticPlatformAneWorkspace};
+module.exports={openWorkspace,openIntegratedWorkspace,openSyntheticCustomWorkspace,openSyntheticWindowsWorkspace,openSyntheticReusableWorkspace,openSyntheticAneWorkspace,openSyntheticAnePresentationWorkspace,openBoundedAneDesktopWorkspace,openSyntheticAneBackgroundWorkspace,openBoundedAneTrayWorkspace,openSyntheticAneTypedWorkspace,openSyntheticPlatformAneWorkspace,openBoundedPlatformAneTrayWorkspace};

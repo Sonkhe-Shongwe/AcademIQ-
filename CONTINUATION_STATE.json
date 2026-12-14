@@ -433,8 +433,8 @@
     },
     {
       "path": "src/portable/workspace/server.cjs",
-      "purpose": "EV-0412 152/152 affected portable regression complete, including EV-0407 explicit platform HTTP/restore and existing affected routes; no native acceptance.",
-      "status": "tested"
+      "purpose": "EV-0412 152/152 at historical source pins. EV-0413 explicit bounded Windows platform tray route with owned storage settlement source-connected; syntax only, affected host regression pending.",
+      "status": "implemented"
     },
     {
       "path": "src/portable/workspace/assessment_ui.cjs",
@@ -943,7 +943,7 @@
     },
     {
       "path": "src/native/p0_store/src/v16_private_files.rs",
-      "purpose": "EV-0406 bounded native fixed-root custody worker and protected file primitives, source only, uncompiled.",
+      "purpose": "EV-0413 native protected v16 fixture root bootstrap added to existing fixed-root custody worker; source only, uncompiled.",
       "status": "implemented"
     },
     {
@@ -973,7 +973,7 @@
     },
     {
       "path": "src/native/p0_store/src/bin/v16_custody_worker.rs",
-      "purpose": "EV-0406 synthetic native custody worker entry point, uncompiled.",
+      "purpose": "EV-0413 explicit fresh fixture preparation and native worker binary candidate; uncompiled, not authorised for target execution.",
       "status": "implemented"
     },
     {
@@ -1035,6 +1035,21 @@
       "path": "tests/portable/file_custody.test.cjs",
       "purpose": "EV-0412 corrected public-directory fixture 22/22 passed at exact EV-0410 pin under restrictive umask.",
       "status": "tested"
+    },
+    {
+      "path": "src/portable/core/ane_platform_session.cjs",
+      "purpose": "EV-0413 worker composition 7/7 actual local isolated lifecycle tests; mock receipts, not native proof.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/ane_platform_session.test.cjs",
+      "purpose": "EV-0413 exact 7/7 executed lifecycle tests.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/ane_windows_platform.cjs",
+      "purpose": "EV-0413 Windows-only explicit fixed-root native worker factory, config binding, executable hash checks and scoped initial sealed generation; source only, independent target admission pending.",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1043,7 +1058,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0412 owner-returned read-only inspection recovered EV-0410 terminal COMPLETE: 152/152 affected portable checks (45 retained,107 new), all five new suites exit 0 and log hash matches, zero observed suite processes, exact core/workspace and corrected fixture pins. Prior umask fixture diagnosis confirmed (19 pass,1 missing expected exception). No native fixture pass. Native compile/ACL/resource/full ordinary-user application acceptance pending. ANE 8/9.",
+    "evidenceSummary": "EV-0412 portable regression COMPLETE 152/152 at exact earlier core/workspace pins, no replay of unchanged components. EV-0413 new lifecycle coordinator 7/7 actual local Node tests with mock worker receipts; Windows platform factory, native bootstrap and tray host source-connected, syntax-only JS, native uncompiled. Changed host regressions and independent Windows runtime/token/resource admission/full target remain pending. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1182,7 +1197,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0412 portable affected regression COMPLETE 152/152, interrupted operation reconciled. Native worker compilation, Windows custody/ACL/resource admission, actual integrated ordinary-user full host and restart proof pending; applicable fresh target authority required. Original M03-M05/FX-14/15 remain open.",
+      "summary": "EV-0412 portable regression 152/152 at prior pins. EV-0413 Windows platform host and native bootstrap source-connected, 7/7 isolated lifecycle tests. Native compilation, current Windows runtime/cache, independent executable/token/resource admission, affected host regression and actual ordinary-user acceptance remain pending; fresh applicable target authority required.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1209,7 +1224,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "ff0f3e177e844accd9d3d57227a1fd40108d722a",
+      "remoteHeadSha": "d9e7f352c692891326b0c547ee91b85cd104dc2f",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1218,7 +1233,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0412 portable v16 platform regression fulfilled and consumed, 152/152 (45 retained +107 new), exact EV-0406 core/workspace and EV-0410 fixture pins; interruption reconciled. No replay of completed tests at unchanged pins. Highest priority prepare coherent Windows-only ordinary-user full application acceptance candidate under ADR-024/035/050 source/no-effect authority: inspect existing Rust toolchain/cache/runtime and native worker build requirements without acquisition or execution beyond admitted scope, audit native source and executable/token/resource admission, integrate authoritative v16 host + native custody/journal + previously verified presenter, consolidate compilation and actual target proof into bounded candidate. Actual native target experiments, applicable compilation and effects require separate applicable fresh authority; do not replay ADR-058 or imply production binding. Reuse EV-0398 presenter and EV-0412 portable evidence where exact pins match. Original M03-M05/FX-14/15 fully terminated-process open; ANE 8/9, P4 2/5,1/3, overall 13/33,4/11. R0; no production, installs/acquisition, CI, P5, A7 or release.",
+  "nextAuthorizedAction": "EV-0413 native worker lifecycle and bounded Windows platform tray host source-connected, 7/7 isolated lifecycle tests. Complete the actual Windows-only synthetic acceptance harness under ADR-024/035/050 source/no-effect authority: reuse EV-0133 historical reviewed Rust 1.99.1 MSVC/lock/cache and EV-0398 presenter pins, verify current Windows Node/SQLite and existing toolchain/cache read-only; prepare locked offline compilation of both native worker binaries and exact admission for host, worker and presenter identities, medium non-elevated tokens, combined resource ceiling and reserve, owned-process settlement. Integrate fixed fixture bootstrap, sealed v16 initial generation, actual two-popup tray/consent/restart proof and affected host regressions into one bounded candidate. Actual build/target experiments require applicable fresh authority, no replay ADR-058, no new dependencies/installation/settings or production effects. Reuse EV-0412 at unchanged pins; changed server routes require affected verification, do not replay unaffected storage suites. Original M03-M05/FX-14/15 open. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11. R0; no CI, P5, A7 or release.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1515,6 +1530,10 @@
     {
       "path": "docs/evidence/2026-12-14-EV-0412-v16-regression-complete.md",
       "role": "EV-0412 owner-returned terminal COMPLETE, 45 retained +107 new, total 152; all five suite receipts and log hashes matched; original fixture diagnosis confirmed; portable regression stage closed."
+    },
+    {
+      "path": "docs/evidence/2026-12-14-EV-0413-windows-platform-host-composition.md",
+      "role": "EV-0413 actual isolated worker-lifecycle tests 7/7; Windows platform tray route, native bootstrap and factory source connected, target admission/build pending."
     }
   ],
   "existingGovernance": {
@@ -1547,6 +1566,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "9e579be3efc91243143dbb3e688b4d54745d68538dc0ef203599808da19d6cea"
+    "canonicalSha256": "69e9bdee06e999e8c0a48e8c013b9795ecc584c76b9638b1913697f6a00d3b67"
   }
 }

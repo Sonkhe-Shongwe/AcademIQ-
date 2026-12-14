@@ -289,3 +289,14 @@ pub(crate) fn serve_v16_custody(active:&Path,generations:&Path,nonce:&str)->Stor
     }
     guard("V16_WIRE_LIMIT")
 }
+
+// Fixed synthetic target bootstrap, only for a fresh separately admitted run.
+// Preserve partial creation on failure; never reopen, delete or change an ACL.
+pub(crate) fn prepare_v16_fixture(path:&Path)->StoreResult<()>{
+    ordinary_owner()?;
+    if path.file_name().and_then(|n|n.to_str())!=Some("v16-fixture"){return guard("V16_FIXTURE_NAME");}
+    let root=V16PrivateDirectory::create(path)?;
+    root.child("active",true)?;
+    root.child("fixture-data",true)?;
+    Ok(())
+}

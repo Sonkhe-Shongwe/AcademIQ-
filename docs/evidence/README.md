@@ -447,6 +447,8 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 
 | EV-0412 | [Affected v16 regression COMPLETE](2026-12-14-EV-0412-v16-regression-complete.md) | 152/152, 45 retained +107 new, all five receipt hashes match, no native proof; consumed |
 
+| EV-0413 | [Windows platform host composition](2026-12-14-EV-0413-windows-platform-host-composition.md) | 7/7 isolated lifecycle tests; Windows tray host/bootstrap source connected; native target pending |
+
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
 Previous scorecard and index snapshots remain reachable at [pre-audit revision](https://github.com/Sonkhe-Shongwe/AcademIQ-/tree/d58f0cae4d9cbe62360088577426def7a6b4aaf7).
