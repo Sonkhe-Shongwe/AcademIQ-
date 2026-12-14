@@ -5,7 +5,7 @@ from build_job import run_owned
 from regress_affected import SUITES
 
 DIR="research/probes/p4_ane_full_platform"
-PARENT="034a89f75ca91b393181a789bfc43a3107bf8b39"
+PARENT="336df0fe1c6d3bafd78d17c394b67e097645e88b"
 TARGET="x86_64-pc-windows-msvc"
 TOOLCHAIN="1.99.1-"+TARGET
 LOCK="697ad05da12c7125a862e3839a858865cff412f520b8071df8e5a7992d154730"

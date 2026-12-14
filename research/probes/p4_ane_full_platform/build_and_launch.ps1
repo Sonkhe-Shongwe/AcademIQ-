@@ -1,5 +1,5 @@
 # One-use proposed batch. Only execute after fresh exact compile/target approval.
-param([Parameter(Mandatory=$true)][string]$CandidateRevision)
+param([Parameter(Mandatory=$true)][string]$CandidateRevision,[switch]$PreflightOnly)
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 function Need($ok,[string]$code){if(-not $ok){throw $code}}
@@ -22,12 +22,16 @@ try{
  $step='PRIMARY_CLONE';$roots=@(git rev-parse --show-toplevel);Need ($LASTEXITCODE -eq 0 -and $roots.Count -eq 1 -and $roots[0] -is [string]) 'PRIMARY_CLONE';$root=[IO.Path]::GetFullPath($roots[0]);Plain $root
  $step='REPOSITORY';$origins=@(git -C $root remote get-url origin);Need ($LASTEXITCODE -eq 0 -and $origins.Count -eq 1) 'REPOSITORY';$origin=$origins[0];Need ($origin -in @('https://github.com/Sonkhe-Shongwe/AcademIQ-.git','https://github.com/Sonkhe-Shongwe/AcademIQ-','git@github.com:Sonkhe-Shongwe/AcademIQ-.git')) 'REPOSITORY'
  $step='REVISION';Need ($CandidateRevision -cmatch '^[a-f0-9]{40}$') 'REVISION'
- $parent=git -C $root rev-parse "$CandidateRevision^";Need ($LASTEXITCODE -eq 0 -and $parent -ceq '034a89f75ca91b393181a789bfc43a3107bf8b39') 'CANDIDATE_PARENT'
+ $parent=git -C $root rev-parse "$CandidateRevision^";Need ($LASTEXITCODE -eq 0 -and $parent -ceq '336df0fe1c6d3bafd78d17c394b67e097645e88b') 'CANDIDATE_PARENT'
  git -C $root merge-base --is-ancestor $CandidateRevision origin/main;Need ($LASTEXITCODE -eq 0) 'REVISION_NOT_PUBLISHED'
  $step='LOCAL_CUSTODY';$local=Join-Path $root '.academiq-local';Plain $local
  $step='ATTEMPT_ABSENT';$work=Join-Path $local 'p4-ane-0419';Need (-not (Test-Path -LiteralPath $work)) 'ATTEMPT_EXISTS_NO_REPLAY'
  git -C $root check-ignore -q '.academiq-local/p4-ane-0419/';Need ($LASTEXITCODE -eq 0) 'LOCAL_IGNORE'
- $step='PYTHON';$pythonCommands=@(Get-Command python.exe -CommandType Application -ErrorAction Stop);Need ($pythonCommands.Count -eq 1) 'PYTHON_IDENTITY';$python=[string]$pythonCommands[0].Source;Plain $python
+ $step='PYTHON';$localAppData=[Environment]::GetFolderPath([Environment+SpecialFolder]::LocalApplicationData)
+ Need (-not [string]::IsNullOrWhiteSpace($localAppData)) 'PYTHON_PROFILE'
+ $python=Join-Path $localAppData 'Programs\Python\Python312\python.exe'
+ Need ([IO.File]::Exists($python)) 'PYTHON_IDENTITY'
+ Plain $python
  $py=@(& $python -E -s -B -c 'import sys;print(sys.version_info[:3],sys.maxsize>2**32)')
  Need ($LASTEXITCODE -eq 0 -and $py.Count -eq 1 -and $py[0] -ceq '(3, 12, 3) True') 'PYTHON_RUNTIME'
  $step='COMPILER';$compiler=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe';Plain $compiler
@@ -36,6 +40,10 @@ try{
  $step='PATH_SELFTEST';Plain $root;Plain $local;Plain $python;Plain $compiler
  $rejected=$false;try{Plain @($root,$local)}catch{if($_.Exception.Message -ceq 'PATH_SCALAR'){$rejected=$true}else{throw}}
  Need $rejected 'PATH_SELFTEST'
+ if($PreflightOnly){
+     [ordered]@{status='PREFLIGHT_PASS';revision=$CandidateRevision;python='3.12.3 x64';attemptExists=$false;targetBoundaryReached=$false}|ConvertTo-Json -Compress
+     return
+ }
  $step='ATTEMPT_ACL';$acl=[Security.AccessControl.DirectorySecurity]::new();$acl.SetAccessRuleProtection($true,$false);$acl.SetOwner($id.User)
  foreach($sid in @($id.User.Value,'S-1-5-18','S-1-5-32-544')){$acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new([Security.Principal.SecurityIdentifier]::new($sid),'FullControl','ContainerInherit,ObjectInherit','None','Allow'))}
  [void][IO.Directory]::CreateDirectory($work,$acl);Need ((Get-Acl -LiteralPath $work).AreAccessRulesProtected) 'WORKSPACE_ACL'
