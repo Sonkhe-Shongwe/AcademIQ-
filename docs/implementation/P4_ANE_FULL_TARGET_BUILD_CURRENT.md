@@ -1,6 +1,6 @@
 # P4 ANE full ordinary-user target | consolidated candidate
 
-EV-0424 corrected source candidate, **NOT ADMITTED for build/target**. ADR-059 and ADR-060 consumed by preflight STOP; old commands retired. Entry point `research/probes/p4_ane_full_platform/build_and_launch.ps1` at exact containing commit. Read-only -PreflightOnly may run before renewed full batch approval.
+EV-0424 corrected source candidate, **NOT ADMITTED for build/target**. ADR-059 and ADR-060 consumed by preflight STOP; old commands retired. Entry point `research/probes/p4_ane_full_platform/build_and_launch.ps1` at exact containing commit. EV-0425 records owner-returned PREFLIGHT_PASS at exact EV-0424 candidate `be59de854a1a77c6a8c163016a66ccf5448a9e29`. Full build/target fresh approval pending.
 
 ## Single proposed corrected attempt
 
@@ -12,14 +12,18 @@ EV-0424 corrected source candidate, **NOT ADMITTED for build/target**. ADR-059 a
 
 ## Execution boundary
 
-Current owner-local toolchain, rights/cache and actual Windows implementation have not been verified here. This is an executable source candidate, not an executed build or a guaranteed pass. No manually fabricated prepared.json or separate trial run. Do not run full invocation without fresh exact approval. First run read-only preflight as specified below. Return sanitized terminal result only; retain private logs locally. STOP/UNKNOWN requires reconciliation before any new attempt. No acquisition/install/settings/CI/production data/P5/A7/release; R0. ANE-09 closure only on qualifying evidence, original FX-14/15 and formal P4 obligations separate.
+Current owner-local toolchain, rights/cache and actual Windows implementation have not been verified here. This is an executable source candidate, not an executed build or a guaranteed pass. No manually fabricated prepared.json or separate trial run. Do not run full invocation without fresh exact approval. Read-only preflight passed (EV-0425); no further preflight-only rerun required. Return sanitized terminal result only; retain private logs locally. STOP/UNKNOWN requires reconciliation before any new attempt. No acquisition/install/settings/CI/production data/P5/A7/release; R0. ANE-09 closure only on qualifying evidence, original FX-14/15 and formal P4 obligations separate.
 
 
 ## Recovery boundary
 
-[EV-0422](../evidence/2026-12-14-EV-0422-ane-preflight-path-recovery.md) establishes preflight failure and five absent attempt/claim flags. The two corrected launchers retain reparse rejection, use scalar .NET calls, and report exact substep/type/line. Read-only self-check precedes attempt creation. No old command replay; no local artifacts deleted. Windows self-check, build, and target remain unverified. All previously proposed scope, caps and deadlines unchanged.
+[EV-0422](../evidence/2026-12-14-EV-0422-ane-preflight-path-recovery.md) establishes preflight failure and five absent attempt/claim flags. The two corrected launchers retain reparse rejection, use scalar .NET calls, and report exact substep/type/line. Read-only self-check precedes attempt creation. No old command replay; no local artifacts deleted. Windows initial self-check passed in EV-0425; build and target remain unverified. All previously proposed scope, caps and deadlines unchanged.
 
 
 ## EV-0424 read-only preflight
 
 From existing Administrator PowerShell primary clone, fetch origin/main, identify the exact EV-0424 containing commit, verify entrypoint blob e5157d67634b9f9dfe99748d5ffbe341ad9c9978, load its source with git show, invoke the scriptblock with -CandidateRevision set to that exact commit and -PreflightOnly. This mode returns before attempt directory creation, compilation or target launch. Return sanitized PREFLIGHT_PASS or STOP. No PATH/global changes. Full build/target still requires fresh exact approval, and is not implied by preflight success. [Evidence](../evidence/2026-12-14-EV-0424-ane-python-alias-recovery.md).
+
+## EV-0425 actual preflight disposition
+
+[Owner-returned PREFLIGHT_PASS](../evidence/2026-12-14-EV-0425-ane-windows-preflight-pass.md) confirms initial Windows setup and Python 3.12.3 x64. Attempt absent, target not reached. Full build and target candidate unchanged, exact revision `be59de854a1a77c6a8c163016a66ccf5448a9e29`. Fresh exact approval required before full invocation; no build/cache or product acceptance inferred.

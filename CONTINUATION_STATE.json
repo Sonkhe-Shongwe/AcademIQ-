@@ -1157,7 +1157,7 @@
     },
     {
       "path": "docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md",
-      "purpose": "EV-0424 corrected candidate; read-only preflight authorized, build/target fresh exact approval required. Prior ADR-060 command retired.",
+      "purpose": "EV-0425 preflight passed on exact EV-0424 candidate; fresh exact full build/target approval pending.",
       "status": "implemented"
     },
     {
@@ -1177,7 +1177,7 @@
     },
     {
       "path": "research/probes/p4_ane_full_platform/build_and_launch.ps1",
-      "purpose": "EV-0424 explicit per-user Python 3.12 path, retained architecture and path checks, read-only preflight mode; Windows runtime unverified.",
+      "purpose": "EV-0424 explicit runtime selection and no-effect preflight, EV-0425 actual owner-returned Windows preflight passed; build/target not executed.",
       "status": "implemented"
     }
   ],
@@ -1187,7 +1187,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0424 owner-returned STOP/PREFLIGHT/PYTHON/PYTHON_IDENTITY and read-only Python discovery: genuine 3.12.3 plus WindowsApps alias, attempt absent. 11 static source consistency checks passed; no Windows execution or native tests here. Prior evidence retained; ANE 8/9.",
+    "evidenceSummary": "EV-0425 owner-returned actual Windows PowerShell 5.1 PREFLIGHT_PASS, Python 3.12.3 x64, attemptExists=false, targetBoundaryReached=false, exact EV-0424 candidate and entrypoint pin matched. No build, affected regression or ordinary-user target issued. Prior evidence retained. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1326,7 +1326,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "ADR-060 consumed at Python identity preflight STOP; genuine Python 3.12.3 and WindowsApps alias confirmed, attempt absent. EV-0424 explicit path and no-effect preflight mode source; validate on Windows before requesting fresh exact build/target approval.",
+      "summary": "EV-0425 owner-returned actual Windows PREFLIGHT_PASS at exact EV-0424 candidate; prior path and Python identity defects resolved at preflight scope. Fresh exact full build/target approval still required, current dependency/cache and native execution pending.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1353,7 +1353,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "336df0fe1c6d3bafd78d17c394b67e097645e88b",
+      "remoteHeadSha": "be59de854a1a77c6a8c163016a66ccf5448a9e29",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1362,7 +1362,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0424 reconciled ADR-060 as consumed before build or target. At exact containing commit, run corrected build_and_launch.ps1 with -PreflightOnly from existing Administrator PowerShell primary clone: no attempt creation, compilation or launch. Obtain PREFLIGHT_PASS or reconcile STOP; then fresh explicit approval for one exact corrected full batch under unchanged ADR-059 safeguards (1 GB build, 500 MB reserve, 900-second Rust, 68 checks, 350 MB target). No replay, acquisition, installation, settings, CI, production, P5, A7 or release. R0. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11. FX-14/15 open.",
+  "nextAuthorizedAction": "EV-0425 reconciled owner-returned Windows PREFLIGHT_PASS at exact EV-0424 candidate be59de854a1a77c6a8c163016a66ccf5448a9e29; no attempt created or target reached. Obtain fresh explicit approval for one full build and ordinary-user target at that unchanged candidate under ADR-059 safeguards (1 GB build job, 500 MB reserve, 900-second Rust cap, 68 affected tests, 350 MB target). Then record approval and issue exact pinned command without -PreflightOnly. No replay of ADR-059/060; no acquisition/install/settings/CI/production/P5/A7/release. R0. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11. Original FX-14/15 open.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1707,6 +1707,10 @@
     {
       "path": "docs/evidence/2026-12-14-EV-0424-ane-python-alias-recovery.md",
       "role": "EV-0424 owner-observed Python alias preflight STOP; explicit runtime path correction, no-effect preflight mode; ADR-060 consumed."
+    },
+    {
+      "path": "docs/evidence/2026-12-14-EV-0425-ane-windows-preflight-pass.md",
+      "role": "EV-0425 owner-returned actual Windows read-only PREFLIGHT_PASS at EV-0424 exact candidate; attempt absent, no target boundary; full approval pending."
     }
   ],
   "existingGovernance": {
@@ -1739,6 +1743,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "fe55d3ed3f5a6d02719fed8e608335e7cd8c2c4bdf8811ebe9a8ae6c6276b4cb"
+    "canonicalSha256": "42df612f1a9b01732b9fb63077837b0d795f5ba943cdf8df4d23b2f19b551658"
   }
 }
