@@ -1,0 +1,13 @@
+# EV-0446 | Inner process-channel STOP reconciled
+
+EV-0446: owner-returned read-only receipt inspection confirms target.entry.json, target.receipt.json, outer.receipt.json, stop.request and v16-fixture present; ready.json and supervisor.receipt.json absent. Target receipt status STOP, reason ANE_PROCESS_CHANNEL; selected presenter statistics null, no positive presenter or restart evidence. EV-0445 ordinary-user resource pass and failed settlement retained. Source audit at candidate confirms src/portable/core/ane_journal_process.cjs maps blocked/closed, spawn/admission, bounded wait, invalid frame/reply, pipe/stderr/child-exit and close failures to ANE_PROCESS_CHANNEL; same transport serves observer, custody and journal. Exact role, first operation, child exit and underlying predicate not encoded in receipt; cannot infer missing process from count 8 or absence of presenter receipts. No claim of notification delivery or full journey. Both execution routes remain parked, ADR-067 consumed. No new runtime, staging, compilation, regression replay or scope/limit changes. No owner action requested.
+
+## Source audit
+
+- [Transport](../../src/portable/core/ane_journal_process.cjs): generic fail/abort paths across startup, exchange and settlement; child role and first failing condition not exported.
+- [Windows observer](../../research/probes/p4_ane_full_platform/windows_observer.cjs), [custody worker](../../src/portable/core/v16_custody_worker.cjs), [journal ledger](../../src/portable/core/ane_owned_journal_ledger.cjs): shared transport clients.
+- [Target entry](../../research/probes/p4_ane_full_platform/target_entry.cjs): only sanitized error message persisted; no detailed stage or role.
+
+Next source-only architectural disposition: review process-channel protocol, native worker and admission lifecycles against retained source and available evidence; identify provable defects with bounded no-effect reproduction where authorized, otherwise propose role/stage/first-failure typed reporting without leaking payloads or weakening admission, settlement, deadlines or resource gates. Do not request another full target merely to discover an unspecified error. Prefer existing evidence, component-level isolation and smallest decisive acceptance path; no target authority, no automatic retries. Any new target or compilation requires applicable explicit approval; all original P4 and FX-14/15 requirements remain.
+
+Evidence is owner-returned screenshot, not independent local raw access. No runtime checks in this checkpoint. ANE 8/9; P4 2/5 and 1/3, overall 13/33 and 4/11 unchanged. Expected parent 2b8ea65aaabaa8d94b10336df144a6acf7783222. R0.

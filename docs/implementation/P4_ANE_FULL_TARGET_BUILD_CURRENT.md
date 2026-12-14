@@ -1,6 +1,6 @@
 # P4 ANE full ordinary-user target | consolidated candidate
 
-EV-0434 corrected supervisor and target-only recovery, **EV-0445 ADR-067 CONSUMED; RESOURCE PASS, HOST_SETTLEMENT STOP; NO REPLAY**. ADR-064 consumed at EV-0436. ADR-063 consumed; EV-0433 prepared and target STOP, EV-0434 no host creation reported and current scoped census zero. Historical helper exit code unobserved. No old command replay.
+EV-0434 corrected supervisor and target-only recovery, **EV-0446 INNER PROCESS-CHANNEL STOP RECONCILED; ROUTES PARKED**. ADR-064 consumed at EV-0436. ADR-063 consumed; EV-0433 prepared and target STOP, EV-0434 no host creation reported and current scoped census zero. Historical helper exit code unobserved. No old command replay.
 
 ## Historical admitted corrected attempt
 
@@ -185,3 +185,11 @@ $json = $report | ConvertTo-Json -Depth 6 -Compress
 $json
 try { Set-Clipboard -Value $json } catch { Write-Warning 'Copy the displayed JSON.' }
 ```
+
+## EV-0446 receipt reconciliation
+
+EV-0446: owner-returned read-only receipt inspection confirms target.entry.json, target.receipt.json, outer.receipt.json, stop.request and v16-fixture present; ready.json and supervisor.receipt.json absent. Target receipt status STOP, reason ANE_PROCESS_CHANNEL; selected presenter statistics null, no positive presenter or restart evidence. EV-0445 ordinary-user resource pass and failed settlement retained. Source audit at candidate confirms src/portable/core/ane_journal_process.cjs maps blocked/closed, spawn/admission, bounded wait, invalid frame/reply, pipe/stderr/child-exit and close failures to ANE_PROCESS_CHANNEL; same transport serves observer, custody and journal. Exact role, first operation, child exit and underlying predicate not encoded in receipt; cannot infer missing process from count 8 or absence of presenter receipts. No claim of notification delivery or full journey. Both execution routes remain parked, ADR-067 consumed. No new runtime, staging, compilation, regression replay or scope/limit changes. No owner action requested.
+
+Next source-only architectural disposition: review process-channel protocol, native worker and admission lifecycles against retained source and available evidence; identify provable defects with bounded no-effect reproduction where authorized, otherwise propose role/stage/first-failure typed reporting without leaking payloads or weakening admission, settlement, deadlines or resource gates. Do not request another full target merely to discover an unspecified error. Prefer existing evidence, component-level isolation and smallest decisive acceptance path; no target authority, no automatic retries. Any new target or compilation requires applicable explicit approval; all original P4 and FX-14/15 requirements remain.
+
+No owner-local execution command is currently admitted. [Evidence](../evidence/2026-12-14-EV-0446-ane-process-channel-stop-reconciled.md).
