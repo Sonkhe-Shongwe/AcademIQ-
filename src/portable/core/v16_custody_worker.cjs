@@ -8,7 +8,7 @@ const {makeV16Custody}=require('./v16_platform_custody.cjs');
 function openV16CustodyWorker({roots,executable,cwd,env,admit,admitChild,synthetic=false}){
  if(synthetic!==true||process.platform!=='win32'||!Array.isArray(roots)||roots.length!==2||typeof admit!=='function'||typeof admitChild!=='function'||admit()!==true)throw Error('V16_WORKER_PROFILE');
  const nonce=randomUUID().replaceAll('-','');
- const proc=openJournalProcess({file:executable,args:[...roots,nonce],cwd,env,admit,admitChild,startupFrame:'AQ-ADMIT\t'+nonce+'\n',synthetic:true,timeoutMs:5000});
+ const proc=openJournalProcess({file:executable,args:[...roots,nonce],cwd,env,admit,admitChild,startupFrame:'AQ-ADMIT\t'+nonce+'\n',synthetic:true,timeoutMs:5000,role:'custody'});
  try{
   const binding=bindV16Driver({roots,nonce,exchange:proc.exchange,admit,abort:proc.abort,close:proc.close,synthetic:true});
   const custody=makeV16Custody({driver:binding.driver,admit,roots,synthetic:true});

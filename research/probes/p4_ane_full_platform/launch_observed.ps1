@@ -64,5 +64,25 @@ try{
  $reason=$failure.Exception.Message;if($reason -cnotmatch '^[A-Z_]{1,64}$'){$reason='WINDOWS_EXCEPTION'}
  $out=[ordered]@{status='STOP';stage=$stage;step=$step;reason=$reason;errorType=$failure.Exception.GetType().Name;line=$failure.InvocationInfo.ScriptLineNumber;issued=$issued;noReplay=$true}
  if($issued -and $null -ne $dir){try{$r=Join-Path $dir 'outer.receipt.json';if((Test-Path -LiteralPath $r -PathType Leaf) -and (Get-Item -LiteralPath $r).Length -le 8192){$v=Get-Content -LiteralPath $r -Raw|ConvertFrom-Json;if($v.nonce -ceq $nonce -and $v.status -ceq 'STOP'){$out.outer=$v}}}catch{}}
+ # Report only bounded, nonce/host-bound inner failure fields; never raw payloads.
+ if($issued -and $null -ne $dir -and $out.Contains('outer')){
+  try{
+   $tr=Join-Path $dir 'target.receipt.json'
+   if((Test-Path -LiteralPath $tr -PathType Leaf) -and (Get-Item -LiteralPath $tr).Length -le 8192){
+    Plain $tr;$t=Get-Content -LiteralPath $tr -Raw|ConvertFrom-Json
+    if($t.status -ceq 'STOP' -and $t.nonce -ceq $nonce -and $t.hostPid -eq $out.outer.hostPid -and $t.reason -cmatch '^[A-Z_]{1,64}
+}finally{if($null -ne $helper){$helper.Dispose()}}
+){
+     $out.targetFailure=[ordered]@{status='STOP';reason=$t.reason}
+     if($null -ne $t.PSObject.Properties['channelFault'] -and $null -ne $t.channelFault){
+      $f=$t.channelFault
+      if($f.role -cin @('generic','observer','custody','journal') -and $f.stage -cin @('ADMISSION','SPAWN','CHILD_ADMISSION','START','EXCHANGE','CLOSE') -and $f.reason -cin @('SPAWN','PIPE','STDERR','PID','CHILD_EXIT','UNEXPECTED_REPLY','FRAME_SIZE','FRAME_LENGTH','START_PROTOCOL','REQUEST_PROTOCOL','ABORTED','WORKER_EXCEPTION','FENCED','TIMEOUT','ADMISSION_EXCEPTION','STATE_CHANGED','SPAWN_STATE','ADMISSION_DENIED','START_STATE','CLOSED','REQUEST_INVALID','REPLY_STATE','REPLY_SIZE','REPLY_INVALID','EXIT_UNCLEAN')){
+       $out.targetFailure.channelFault=[ordered]@{role=$f.role;stage=$f.stage;reason=$f.reason}
+      }
+     }
+    }
+   }
+  }catch{}
+ }
  $out|ConvertTo-Json -Depth 5 -Compress
 }finally{if($null -ne $helper){$helper.Dispose()}}

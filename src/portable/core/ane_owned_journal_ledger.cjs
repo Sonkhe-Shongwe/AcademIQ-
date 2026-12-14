@@ -4,7 +4,7 @@ const {openJournalProcess}=require('./ane_journal_process.cjs');
 const {bindJournalChannel}=require('./ane_journal_channel.cjs');
 function openOwnedJournalLedger({nonce,workspace,processOptions,admit,synthetic=false}){
  if(synthetic!==true||typeof nonce!=='string'||!/^[0-9a-f]{32}$/.test(nonce)||typeof workspace!=='string'||!/^[A-Za-z0-9_-]{1,96}$/.test(workspace)||typeof admit!=='function'||!processOptions||admit()!==true)throw Error('ANE_OWNED_LEDGER_PROFILE');
- const process=openJournalProcess({...processOptions,admit,synthetic:true});
+ const process=openJournalProcess({...processOptions,admit,synthetic:true,role:'journal'});
  let state='OPEN';
  const fail=()=>{throw Error('ANE_OWNED_LEDGER_UNAVAILABLE');};
  function fence(){if(state!=='CLOSED'){state='FENCED';process.abort();}}

@@ -33,7 +33,7 @@ function openWindowsObserver({fixture,env,executables,outerAdmit,synthetic=false
  const {openWindowsAnePlatform}=require('../../../src/portable/core/ane_windows_platform.cjs');
  const p=Object.fromEntries(['host','observer','custody','journal','presenter'].map(k=>[k,verify(executables[k])]));if(p.host.file!==process.execPath)fail();
  const nonce=randomBytes(32).toString('hex');
- const proc=openJournalProcess({file:p.observer.file,args:['--observe',nonce,String(process.pid),...['host','observer','custody','journal','presenter'].flatMap(k=>[p[k].file,p[k].sha256]),'synthetic'],cwd:path.dirname(fixture),env,admit:outerAdmit,synthetic:true,timeoutMs:5000});
+ const proc=openJournalProcess({file:p.observer.file,args:['--observe',nonce,String(process.pid),...['host','observer','custody','journal','presenter'].flatMap(k=>[p[k].file,p[k].sha256]),'synthetic'],cwd:path.dirname(fixture),env,admit:outerAdmit,synthetic:true,timeoutMs:5000,role:'observer'});
  const a=createProcessAdmission({exchange:proc.exchange,nonce,pins:{custody:p.custody,journal:p.journal,supervisor:p.presenter,presenter:p.presenter}});
  const admit=()=>outerAdmit()===true&&a.admit()===true;
  const admitProcess=(role,pid,pin)=>outerAdmit()===true&&a.admitProcess(role,pid,pin)===true;
