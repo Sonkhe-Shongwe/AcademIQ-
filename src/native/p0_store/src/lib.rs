@@ -191,3 +191,20 @@ pub fn serve_v16_custody_worker(active:&std::path::Path,generations:&std::path::
 pub fn prepare_v16_fixture(path:&std::path::Path)->StoreResult<()>{
     private_path::private_store::file_custody::v16_private_files::prepare_v16_fixture(path)
 }
+
+// Explicit synthetic binary startup barrier. The owned parent must independently
+// admit the exact child before sending this frame; the worker still checks its
+// own ordinary-user token and protected storage boundary. No effects before it.
+#[cfg(windows)]
+pub fn await_worker_admission(nonce:&str)->StoreResult<()>{
+    use std::io::Read;
+    if nonce.len()!=32||!nonce.bytes().all(|b|b.is_ascii_digit()||(b'a'..=b'f').contains(&b)){
+        return Err(StoreError::Guard("ANE_STARTUP_NONCE"));
+    }
+    let mut frame=[0u8;42];
+    std::io::stdin().lock().read_exact(&mut frame).map_err(|_|StoreError::Guard("ANE_STARTUP_READ"))?;
+    if frame.as_slice()!=format!("AQ-ADMIT\t{nonce}\n").as_bytes(){
+        return Err(StoreError::Guard("ANE_STARTUP_FRAME"));
+    }
+    Ok(())
+}
