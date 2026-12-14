@@ -1,6 +1,6 @@
 # P4 ANE full ordinary-user target | consolidated candidate
 
-EV-0434 corrected supervisor and target-only recovery, **EV-0444 ADR-067 DIRECT PREPARED TARGET ADMITTED; PREPARED NOT ISSUED**. ADR-064 consumed at EV-0436. ADR-063 consumed; EV-0433 prepared and target STOP, EV-0434 no host creation reported and current scoped census zero. Historical helper exit code unobserved. No old command replay.
+EV-0434 corrected supervisor and target-only recovery, **EV-0445 ADR-067 CONSUMED; RESOURCE PASS, HOST_SETTLEMENT STOP; NO REPLAY**. ADR-064 consumed at EV-0436. ADR-063 consumed; EV-0433 prepared and target STOP, EV-0434 no host creation reported and current scoped census zero. Historical helper exit code unobserved. No old command replay.
 
 ## Historical admitted corrected attempt
 
@@ -122,17 +122,17 @@ Architectural disposition: keep combined staging-and-execution route parked; do 
 
 No executable target handoff currently admitted. Future approved commands must automatically copy only the sanitized terminal JSON to clipboard without replaying the target. [Evidence](../evidence/2026-12-14-EV-0443-ane-diagnostic-reconciled.md).
 
-## EV-0444 direct prepared target (one use only)
+## Historical EV-0444 direct prepared target (consumed; DO NOT EXECUTE)
 
 ADR-067 / EV-0444: owner expressly authorises one direct execution of the existing prepared optimised candidate 0610619809a3ee02420e9d1d423bf2706789c8d2, staged prepared SHA-256 63443e06964091981319ab705727c5be80b2f130313dde66b3b846cbd2164cea, unchanged staged launcher research/probes/p4_ane_full_platform/launch_observed.ps1 blob a17ca887da193ad7e144c4cbe207e7700c3cc0c6, from a fresh x64 Administrator Windows PowerShell -NoProfile. ADR-066 combined staging route remains parked and consumed. No staging, recompilation, Cargo, WSL regression replay, new build artifacts, resource accounting or limit changes; 350000000 aggregate, 500000000 reserve, 150000000 parent cap and existing deadlines and all integrity/token/delivery/consent/mutation/custody/restart/settlement gates retained. Existing six receipt/five binary/112 source/ten marker checks inside launcher mandatory. No replay; STOP/UNKNOWN preserve and reconcile, remain parked. R0; no acquisition, installation, settings, CI, P5, A7 or release. PREPARED not ISSUED. Fresh shell baseline is not actual target compliance.
 
-From the existing Administrator PowerShell at the primary clone, open a fresh no-profile Administrator shell using:
+Historical shell command, do not repeat the target:
 
 ```powershell
 Start-Process -FilePath (Join-Path $PSHOME 'powershell.exe') -ArgumentList '-NoLogo','-NoProfile' -Verb RunAs -WorkingDirectory (Get-Location).Path
 ```
 
-Close the previous shell after the new one opens. In the fresh shell only, run the following once. Candidate already exists in local Git and origin/main from previous execution/diagnostic; no fetch needed in the fresh process. Output automatically copied after execution. Clipboard error does not authorize retry. No raw logs or private files sent.
+Historical execution command only. ADR-067 consumed; do not execute. Candidate already exists in local Git and origin/main from previous execution/diagnostic; no fetch needed in the fresh process. Output automatically copied after execution. Clipboard error does not authorize retry. No raw logs or private files sent.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
@@ -155,4 +155,33 @@ try {
 }
 $result
 try { Set-Clipboard -Value ($result -join [Environment]::NewLine) } catch { Write-Warning 'Clipboard unavailable. Copy the displayed result; do not rerun.' }
+```
+
+## EV-0445 disposition
+
+EV-0445: owner-returned terminal screenshot at ADR-067 reports STOP/RECONCILE/PAIRED_RECEIPTS/OUTER_STOP, issued=true, noReplay=true; outer STOP/HOST_SETTLEMENT, failureStage HOST_OBSERVE, limitedToken=true, assignedBeforeResume=true, hostExitObserved=true, hostExitCode=1, forced=true, totalProcesses=8, activeProcesses=0, limitTerminations=0, samples=15, jobPeakBytes=201576448, externalPeakBytes=99553280, minimumReserveBytes=1017262080. Conservative sum 301129728 <=350000000; headroom 48870272; 52494336 lower than EV-0439. Resource checks passed during observed run, no attribution of savings to one change. Exact OuterJob source requires host exit 0 and total 9 with active 0 and no limit terminations; observed 1 and 8 fail. Forced flag records failure cleanup path, not proof a live child was killed. No inference of popup/restart or missing process identity from counts alone. Target receipt not returned; specific application failure unknown. ADR-067 consumed, issued attempt preserved; combined and direct routes parked, no retry, build, restaging or regression replay. Read-only selective target/supervisor receipt and marker reconciliation only; no private data or new target. ANE 8/9, P4 2/5 and 1/3, FX-14/15 open.
+
+Read-only selective existing receipt inspection, from primary clone; no target execution. Copy output automatically:
+
+```powershell
+$root = git rev-parse --show-toplevel
+if ($LASTEXITCODE -ne 0) { throw 'PRIMARY_CLONE' }
+$dir = Join-Path $root '.academiq-local\p4-ane-final\.academiq-local\p4-ane-0434\windows-attempt'
+$report = [ordered]@{ markers = [ordered]@{}; receipts = [ordered]@{} }
+foreach ($name in @('target.entry.json','target.receipt.json','supervisor.receipt.json','ready.json','outer.receipt.json','stop.request','v16-fixture')) {
+    $report.markers[$name] = Test-Path -LiteralPath (Join-Path $dir $name)
+}
+foreach ($name in @('target.receipt.json','supervisor.receipt.json')) {
+    $p = Join-Path $dir $name
+    if (Test-Path -LiteralPath $p -PathType Leaf) {
+        try {
+            if ((Get-Item -LiteralPath $p).Length -gt 8192) { throw 'RECEIPT_SIZE' }
+            $j = Get-Content -LiteralPath $p -Raw | ConvertFrom-Json
+            $report.receipts[$name] = $j | Select-Object status,reason,childExitObserved,childExitCode,forced,shows,closed,samples,peakCombinedBytes,minimumReserveBytes
+        } catch { $report.receipts[$name] = @{ status = 'UNREADABLE' } }
+    }
+}
+$json = $report | ConvertTo-Json -Depth 6 -Compress
+$json
+try { Set-Clipboard -Value $json } catch { Write-Warning 'Copy the displayed JSON.' }
 ```
