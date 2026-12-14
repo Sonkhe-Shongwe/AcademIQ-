@@ -1,0 +1,14 @@
+# EV-0418 | Observed full-application Windows journey
+
+Verified parent 9c2e60cea75e7e6daef94bdd5207173bd81bee51; base tree b7376638e0d4e573f3f4f386bfcfdd6fe03693ee. ADR-024/035/050 source/no-effect scope only; ADR-058 consumed, no replay. No recorded interruption; owner-local state unknown. Retain EV-0412 152/152, EV-0415 31/31, EV-0416 12/12 and EV-0417 14/14 at exact prior pins.
+
+Source now connects the retained 24576-byte EV-0395/0398 presenter pin, owned supervisor and child PID admissions, automatic callback driver, existing tray transport, shared EV-0415 application HTTP scenario, gated native fixture bootstrap, native platform custody and typed journal. Independent clean settlement of initial storage workers and presenter/supervisor is required before restarting with a fresh platform; restart reads exactly two CLOSED occurrences, no due replay, no display-capable adapter and clean independently settled workers. A complete observer report is required. Wrong PID, missing callback, forced exit, incomplete restart or invalid aggregate sample fails closed. No actual Windows launch or compilation. The reused presenter may initialise its synthetic tray surface before first heartbeat/PID admission; outer startup/exit observation remains mandatory, not inferred from heartbeat. The observer only samples its bound host/self and registered children, not the complete engineering-shell/launch envelope. Need independent outer launcher, hard deadline and cleanup proof, current runtime/cache/rights inventory and fresh exact authorization. No manual global input or automatic retry.
+
+Actual Linux Node v22.16.0 isolated tests: 10/10 passed, 0 fail/cancelled/skipped/todo, 100.057557 ms. Tests use injected observer, presenter, app and restart doubles; do not establish actual Windows OS effects, ACLs or full runtime. New observed_target.cjs passed node --check. Local GitHub DNS unavailable; files verified by git hash-object against staged blob pins. Full repository dependent transport/ledger/host regression not executed in this run; unchanged prior evidence retained.
+
+Exact source blobs:
+- `research/probes/p4_ane_full_platform/observed_journey.cjs`: `c4ae97658d2ab036388937b85d1b7be8fc05510f`
+- `research/probes/p4_ane_full_platform/observed_journey.test.cjs`: `d4c8677a9a8eb5de02689743f7bf1d9d0f74d5a5`
+- `research/probes/p4_ane_full_platform/observed_target.cjs`: `e45d48f61aaaeee3e8e1557a451cda2e5bcaa48a`
+
+Next: one consolidated outer Windows launcher/build/target admission candidate, with targeted affected regression and no replay of consumed authority. No new dependencies, installs, settings, CI, production data, P5, A7 or release. ANE 8/9 (88.9%), P4 2/5 (40%), formal P4 1/3, overall 13/33 (39.4%), packages 4/11 unchanged; original FX-14/15 fully terminated-process obligations separate. R0.
