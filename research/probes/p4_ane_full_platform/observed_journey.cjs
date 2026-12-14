@@ -14,23 +14,27 @@ function createPresenterIdentity({observer,pin,session,supervisorPid}){
  }
  return Object.freeze({check,settle});
 }
-async function runObservedJourney({observer,config,openPresenter,prepareInitial,openApp,runScenario,restart,trigger}){
+async function runObservedJourney({observer,config,openPresenter,prepareInitial,openApp,runScenario,restart,trigger,progress=null}){
  if(!observer||!['prepare','openPlatform','settlePlatform','finish','abort','admit'].every(k=>typeof observer[k]==='function')||![openPresenter,prepareInitial,openApp,runScenario,restart].every(k=>typeof k==='function'))fail();
  let platform,presenter,app,restarted=false,complete=false,clock=trigger-1000;
+ const enter=s=>progress?.enter(s),done=s=>progress?.done(s);
  try{
-  if(observer.admit()!==true||await observer.prepare()!==true)fail();
-  platform=observer.openPlatform(config);const initial=prepareInitial(platform,config);
-  presenter=await openPresenter();
-  app=openApp({platform,initial,presenter,now:()=>clock});
-  const scenario=await runScenario({app,trigger,setClock:n=>{clock=n;},drive:(n,intent)=>presenter.drive(app,n,intent),admit:observer.admit,async verifyRestart(now){
-   if(restarted||observer.settlePlatform(platform)!==true)fail();platform=null;
-   if(await presenter.settle()!==true)fail();presenter=null;
-   platform=observer.openPlatform(config);const result=await restart(platform,now);
-   if(!result||result.clean!==true||result.noReplay!==true||observer.settlePlatform(platform)!==true)fail();platform=null;restarted=true;return result;
+  enter('ADMISSION');if(observer.admit()!==true)fail();done('ADMISSION');
+  enter('BOOTSTRAP');if(await observer.prepare()!==true)fail();done('BOOTSTRAP');
+  enter('PLATFORM_OPEN');platform=observer.openPlatform(config);done('PLATFORM_OPEN');
+  enter('FIXTURE_PREPARE');const initial=prepareInitial(platform,config);done('FIXTURE_PREPARE');
+  enter('PRESENTER_OPEN');presenter=await openPresenter();done('PRESENTER_OPEN');
+  enter('APP_OPEN');app=openApp({platform,initial,presenter,now:()=>clock});done('APP_OPEN');
+  enter('SCENARIO');const scenario=await runScenario({app,trigger,setClock:n=>{clock=n;},drive:(n,intent)=>presenter.drive(app,n,intent),admit:observer.admit,async verifyRestart(now){
+   if(restarted)fail();done('SCENARIO');enter('PLATFORM_SETTLE');if(observer.settlePlatform(platform)!==true)fail();platform=null;done('PLATFORM_SETTLE');
+   enter('PRESENTER_SETTLE');if(await presenter.settle()!==true)fail();presenter=null;done('PRESENTER_SETTLE');
+   enter('RESTART_OPEN');platform=observer.openPlatform(config);done('RESTART_OPEN');
+   enter('RESTART_CHECK');const result=await restart(platform,now);if(!result||result.clean!==true||result.noReplay!==true)fail();done('RESTART_CHECK');
+   enter('RESTART_SETTLE');if(observer.settlePlatform(platform)!==true)fail();platform=null;restarted=true;done('RESTART_SETTLE');enter('SCENARIO_VERIFY');return result;
   }});
-  if(!restarted||scenario?.actions!==4||scenario.popups!==2||scenario.restartNoReplay!==true||scenario.distinctOccurrences!==true||scenario.mutationFenced!==true||scenario.consentMuteVerified!==true||scenario.explicitTrayExit!==true)fail();
-  const report=observer.finish();if(!report||!Number.isSafeInteger(report.samples)||report.samples<1||!Number.isSafeInteger(report.peakCombinedBytes)||report.peakCombinedBytes<1||report.peakCombinedBytes>350000000||!Number.isSafeInteger(report.minimumReserveBytes)||report.minimumReserveBytes<500000000)fail();
+  if(!restarted||scenario?.actions!==4||scenario.popups!==2||scenario.restartNoReplay!==true||scenario.distinctOccurrences!==true||scenario.mutationFenced!==true||scenario.consentMuteVerified!==true||scenario.explicitTrayExit!==true)fail();done('SCENARIO_VERIFY');
+  enter('OBSERVER_FINISH');const report=observer.finish();if(!report||!Number.isSafeInteger(report.samples)||report.samples<1||!Number.isSafeInteger(report.peakCombinedBytes)||report.peakCombinedBytes<1||report.peakCombinedBytes>350000000||!Number.isSafeInteger(report.minimumReserveBytes)||report.minimumReserveBytes<500000000)fail();done('OBSERVER_FINISH');
   complete=true;return Object.freeze({...scenario,...report,independentProcessSettlement:true});
- }finally{if(!complete){if(app)try{await app.interrupt();}catch{}if(platform)try{platform.abort();}catch{}if(presenter)try{await presenter.abort();}catch{}observer.abort();}}
+ }catch(e){progress?.failure();throw e;}finally{if(!complete){if(app)try{await app.interrupt();}catch{}if(platform)try{platform.abort();}catch{}if(presenter)try{await presenter.abort();}catch{}observer.abort();}}
 }
 module.exports={createPresenterIdentity,runObservedJourney};

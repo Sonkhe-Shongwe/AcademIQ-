@@ -72,6 +72,13 @@ try{
     Plain $tr;$t=Get-Content -LiteralPath $tr -Raw|ConvertFrom-Json
     if($t.status -is [string] -and $t.status -ceq 'STOP' -and $t.nonce -is [string] -and $t.nonce -ceq $nonce -and ($t.hostPid -is [int] -or $t.hostPid -is [long]) -and $t.hostPid -gt 0 -and $t.hostPid -eq $out.outer.hostPid -and $t.reason -is [string] -and $t.reason -cmatch '^[A-Z_]{1,64}$'){
      $out.targetFailure=[ordered]@{status='STOP';reason=$t.reason}
+     if($null -ne $t.PSObject.Properties['journeyFailure'] -and $null -ne $t.journeyFailure){
+      $j=$t.journeyFailure
+      $steps=@('OBSERVER_OPEN','ADMISSION','BOOTSTRAP','PLATFORM_OPEN','FIXTURE_PREPARE','PRESENTER_OPEN','APP_OPEN','SCENARIO','PLATFORM_SETTLE','PRESENTER_SETTLE','RESTART_OPEN','RESTART_CHECK','RESTART_SETTLE','SCENARIO_VERIFY','OBSERVER_FINISH','COMPLETE')
+      if($j.stage -is [string] -and ($j.completed -is [int] -or $j.completed -is [long]) -and $j.completed -ge 0 -and $j.completed -lt $steps.Count -and $j.stage -ceq $steps[$j.completed]){
+       $out.targetFailure.journeyFailure=[ordered]@{stage=$j.stage;completed=$j.completed}
+      }
+     }
      if($null -ne $t.PSObject.Properties['channelFault'] -and $null -ne $t.channelFault){
       $f=$t.channelFault
       if($f.role -is [string] -and $f.stage -is [string] -and $f.reason -is [string] -and $f.role -cin @('generic','observer','custody','journal') -and $f.stage -cin @('ADMISSION','SPAWN','CHILD_ADMISSION','START','EXCHANGE','CLOSE') -and $f.reason -cin @('SPAWN','PIPE','STDERR','PID','CHILD_EXIT','UNEXPECTED_REPLY','FRAME_SIZE','FRAME_LENGTH','START_PROTOCOL','REQUEST_PROTOCOL','ABORTED','WORKER_EXCEPTION','FENCED','TIMEOUT','ADMISSION_EXCEPTION','STATE_CHANGED','SPAWN_STATE','ADMISSION_DENIED','START_STATE','CLOSED','REQUEST_INVALID','REPLY_STATE','REPLY_SIZE','REPLY_INVALID','EXIT_UNCLEAN')){

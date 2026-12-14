@@ -79,7 +79,8 @@
         "EV-0445: owner-returned terminal screenshot at ADR-067 reports STOP/RECONCILE/PAIRED_RECEIPTS/OUTER_STOP, issued=true, noReplay=true; outer STOP/HOST_SETTLEMENT, failureStage HOST_OBSERVE, limitedToken=true, assignedBeforeResume=true, hostExitObserved=true, hostExitCode=1, forced=true, totalProcesses=8, activeProcesses=0, limitTerminations=0, samples=15, jobPeakBytes=201576448, externalPeakBytes=99553280, minimumReserveBytes=1017262080. Conservative sum 301129728 <=350000000; headroom 48870272; 52494336 lower than EV-0439. Resource checks passed during observed run, no attribution of savings to one change. Exact OuterJob source requires host exit 0 and total 9 with active 0 and no limit terminations; observed 1 and 8 fail. Forced flag records failure cleanup path, not proof a live child was killed. No inference of popup/restart or missing process identity from counts alone. Target receipt not returned; specific application failure unknown. ADR-067 consumed, issued attempt preserved; combined and direct routes parked, no retry, build, restaging or regression replay. Read-only selective target/supervisor receipt and marker reconciliation only; no private data or new target. ANE 8/9, P4 2/5 and 1/3, FX-14/15 open.",
         "EV-0446: owner-returned read-only receipt inspection confirms target.entry.json, target.receipt.json, outer.receipt.json, stop.request and v16-fixture present; ready.json and supervisor.receipt.json absent. Target receipt status STOP, reason ANE_PROCESS_CHANNEL; selected presenter statistics null, no positive presenter or restart evidence. EV-0445 ordinary-user resource pass and failed settlement retained. Source audit at candidate confirms src/portable/core/ane_journal_process.cjs maps blocked/closed, spawn/admission, bounded wait, invalid frame/reply, pipe/stderr/child-exit and close failures to ANE_PROCESS_CHANNEL; same transport serves observer, custody and journal. Exact role, first operation, child exit and underlying predicate not encoded in receipt; cannot infer missing process from count 8 or absence of presenter receipts. No claim of notification delivery or full journey. Both execution routes remain parked, ADR-067 consumed. No new runtime, staging, compilation, regression replay or scope/limit changes. No owner action requested. Next source-only architectural disposition: review process-channel protocol, native worker and admission lifecycles against retained source and available evidence; identify provable defects with bounded no-effect reproduction where authorized, otherwise propose role/stage/first-failure typed reporting without leaking payloads or weakening admission, settlement, deadlines or resource gates. Do not request another full target merely to discover an unspecified error. Prefer existing evidence, component-level isolation and smallest decisive acceptance path; no target authority, no automatic retries. Any new target or compilation requires applicable explicit approval; all original P4 and FX-14/15 requirements remain.",
         "EV-0447: portable synthetic no-effect transport audit and causal correction under ADR-024/035. Exact prior transport blob 2c811f3e21cabdddb913118dc385e727354f8247 reproduced already-settled child with late stderr after a valid reply: subsequent exchange incorrectly re-enters admission once, overwrites negative signal and waits 501 ms against 500 ms bound. Corrected blob 27ad5f600ef21282375f74ecc935088b9fb609e2 rejects without additional admission (0 ms rounded in one comparison) and preserves STDERR. Dedicated shared first-fault slot, compare/exchange state reset, health checks, bounded wait, immutable role/stage/reason capture; generic ANE_PROCESS_CHANNEL compatibility and original timeout ceilings, admission, fail-closed and settlement constraints retained. Node v22.16.0 Linux actual child tests 9/9 passed in 1.668 s, test blob c4f2c203d15a5ede9c80ad3ad0ffa8c82f63b51e. Source-connected explicit observer/custody/journal roles, first captured host fault on STOP, bounded nonce/host-bound launcher output. Wrapper and launcher changes source-only, not Windows-executed or independently syntax-tested; historical root cause not proved. Native sources and all five binaries unchanged, previous 68 results preserved as historical evidence at original source pins, not automatically valid for modified transport and its dependents. No compilation, Windows target, staging, regression replay, settings, resource or acceptance changes. Prior issued workspace and all failed receipts remain parked. Next independently verify changed transport callers and first-failure receipt contract using new bounded no-effect component-level tests and identify a decisive role-specific native component isolation path before seeking any new actual target authority. Preserve the exact previous binary artifacts; no build or broad target replay. Determine affected verification requirements before any new target; no assumption that 68 historical checks apply unchanged. Historical ANE_PROCESS_CHANNEL exact native role/predicate remains unknown. Any actual target or native compilation requires applicable explicit approval. ANE 8/9, formal P4 2/5 and 1/3, overall 13/33 and 4/11, FX-14/15 open.",
-        "EV-0448: corrected inner observer executable verification to reuse bounded 64 KiB SHA-256 helper rather than fs.readFileSync of whole pinned executable. All existing pin/path/type/size/link checks retained. This eliminates a second whole-host read path (previous Windows Node 93882184 bytes), without claiming measured Windows savings. Four new actual Node v22.16.0 Linux child-process integration tests passed (4/4, 899.773943 ms): real transport plus actual process-admission caller, gated custody/journal role sequence and reopening using synthetic child endpoints, clean shutdown/finish, actual bootstrap with 121509208-byte local Node executable and whole-binary reads forbidden, wrong pin rejected before child admission, nested observer exit preserved as observer/EXCHANGE/CHILD_EXIT. Synthetic endpoints do not verify Windows-native worker/storage or process-handle identity. Exact published tested source pins verified. Also repaired EV-0447 launcher insertion defect: replacement-string dollar/apostrophe expansion had injected a duplicate finally block into a regex literal and malformed source. Reconstructed from exact EV-0440 launcher and inserted bounded STOP projection with literal replacement callback; original launcher outside diagnostic block unchanged, scalar nonce/host/role/stage/reason validation retained or tightened. Static comparison verified, PowerShell unavailable here; no parser/runtime pass claimed. Historical Windows cause still unknown. Native sources/binaries unchanged, previous 68 results historical at original pins. No Windows execution, compilation, staging, regression replay, resource/acceptance change or owner action. Next source-only component isolation: use existing pinned binaries and ordinary-user observation gates in a future separately admitted bounded sequence; first observer CHECK, bootstrap and settlement, custody READY and CLOSE, journal HISTORY and CLOSE with synthetic fixture, then native role reopening. Record first exact failing role/operation/exit before cleanup, and stop at first denial; do not include presenter popups or full journey merely to diagnose. No existing attempt mutation. Before any such Windows effects, verify relevant caller/receipt and fresh custody/authority boundaries, including affected dependency evidence. No automatic retry or new compiler. Existing full acceptance remains mandatory; ANE 8/9, P4 2/5 and 1/3, overall 13/33 and 4/11, FX-14/15 open."
+        "EV-0448: corrected inner observer executable verification to reuse bounded 64 KiB SHA-256 helper rather than fs.readFileSync of whole pinned executable. All existing pin/path/type/size/link checks retained. This eliminates a second whole-host read path (previous Windows Node 93882184 bytes), without claiming measured Windows savings. Four new actual Node v22.16.0 Linux child-process integration tests passed (4/4, 899.773943 ms): real transport plus actual process-admission caller, gated custody/journal role sequence and reopening using synthetic child endpoints, clean shutdown/finish, actual bootstrap with 121509208-byte local Node executable and whole-binary reads forbidden, wrong pin rejected before child admission, nested observer exit preserved as observer/EXCHANGE/CHILD_EXIT. Synthetic endpoints do not verify Windows-native worker/storage or process-handle identity. Exact published tested source pins verified. Also repaired EV-0447 launcher insertion defect: replacement-string dollar/apostrophe expansion had injected a duplicate finally block into a regex literal and malformed source. Reconstructed from exact EV-0440 launcher and inserted bounded STOP projection with literal replacement callback; original launcher outside diagnostic block unchanged, scalar nonce/host/role/stage/reason validation retained or tightened. Static comparison verified, PowerShell unavailable here; no parser/runtime pass claimed. Historical Windows cause still unknown. Native sources/binaries unchanged, previous 68 results historical at original pins. No Windows execution, compilation, staging, regression replay, resource/acceptance change or owner action. Next source-only component isolation: use existing pinned binaries and ordinary-user observation gates in a future separately admitted bounded sequence; first observer CHECK, bootstrap and settlement, custody READY and CLOSE, journal HISTORY and CLOSE with synthetic fixture, then native role reopening. Record first exact failing role/operation/exit before cleanup, and stop at first denial; do not include presenter popups or full journey merely to diagnose. No existing attempt mutation. Before any such Windows effects, verify relevant caller/receipt and fresh custody/authority boundaries, including affected dependency evidence. No automatic retry or new compiler. Existing full acceptance remains mandatory; ANE 8/9, P4 2/5 and 1/3, overall 13/33 and 4/11, FX-14/15 open.",
+        "EV-0449: source-only journey stage isolation. Native source contract review confirms custody and journal CLOSE replies require EOF before zero exit, observer requires admitted roles settled before FINISH, and compiled outer requires exact nine-process full journey. No native protocol mismatch proved for EV-0445; separate shorter component sequence cannot claim full outer acceptance. Added immutable monotonic 15-stage in-memory progress, first failure frozen before cleanup, source-connected to actual orchestration and bounded nonce/host-bound target STOP projection. No extra child process, new target effects, scope change, or altered original success/resource predicates. Six new agent-executed Node v22.16.0 Linux tests passed in 110.02627 ms, including 14 injected orchestration failure boundaries (observer-open tracked separately in wrapper, not executed), correct full synthetic completion and missing-restart denial. Exact three tested blobs verified; observed_target, target_entry and PowerShell reporting integration remain source-only, Windows parser/runtime not exercised. Native sources/binaries unchanged. Historical 68 regression results retain original scope; changed callers not automatically covered. No new Windows run, staging, compile, regression replay, settings, resource change or owner action. Historical root cause unknown. Next choose the smallest decisive native isolation route: use the staged sequence as diagnostic boundaries and distinguish component-only proof from full nine-process acceptance. A shortened native sequence requires a separately authorised observation/settlement contract; never interpret the existing outer HOST_SETTLEMENT as successful component acceptance or weaken nine-process full gates. Prefer resolving affected source/receipt and custody readiness autonomously, then seek explicit approval for only the necessary target effects; no speculative duplicate full runs or native rebuild. Previous routes parked; prior issued workspaces immutable. ANE 8/9, P4 2/5 and 1/3, overall 13/33 and 4/11, FX-14/15 open."
       ],
       "authorizationRequired": false
     },
@@ -1134,7 +1135,7 @@
     },
     {
       "path": "research/probes/p4_ane_full_platform/observed_journey.cjs",
-      "purpose": "EV-0418 presenter identity/settlement and full-journey lifecycle composition; 10/10 isolated Node tests using injected protocol/lifecycle doubles.",
+      "purpose": "EV-0449 actual orchestration stage isolation with synthetic dependencies; six new tests include fourteen failure boundaries.",
       "status": "tested"
     },
     {
@@ -1144,7 +1145,7 @@
     },
     {
       "path": "research/probes/p4_ane_full_platform/observed_target.cjs",
-      "purpose": "EV-0418 Windows-only source binds previously verified presenter, callback driver, typed journal, native custody and shared HTTP acceptance scenario; syntax verified, native runtime unexecuted.",
+      "purpose": "EV-0449 observer-open progress and journey tracker binding, source only.",
       "status": "implemented"
     },
     {
@@ -1164,7 +1165,7 @@
     },
     {
       "path": "research/probes/p4_ane_full_platform/target_entry.cjs",
-      "purpose": "EV-0447 first bounded channel fault included in STOP receipt; source only, Windows unexecuted.",
+      "purpose": "EV-0449 STOP receipt includes immutable stage and completed prefix, source only.",
       "status": "implemented"
     },
     {
@@ -1174,12 +1175,12 @@
     },
     {
       "path": "research/probes/p4_ane_full_platform/launch_observed.ps1",
-      "purpose": "EV-0448 repaired malformed STOP projection, static reconstruction verified; Windows parser/runtime unverified.",
+      "purpose": "EV-0449 bounded nonce/host-bound stage projection, Windows parser/runtime unverified.",
       "status": "implemented"
     },
     {
       "path": "docs/implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md",
-      "purpose": "EV-0448 caller integration and bounded hashing verified in synthetic Linux scope; Windows routes parked.",
+      "purpose": "EV-0449 stage isolation tested; native routes parked, shorter isolation contract distinguished from full acceptance.",
       "status": "implemented"
     },
     {
@@ -1266,6 +1267,16 @@
       "path": "tests/portable/ane_channel_callers.test.cjs",
       "purpose": "EV-0448 four new actual child-pipe caller integration checks; exact tested source.",
       "status": "tested"
+    },
+    {
+      "path": "research/probes/p4_ane_full_platform/journey_progress.cjs",
+      "purpose": "EV-0449 immutable stage tracker, actual synthetic tests.",
+      "status": "tested"
+    },
+    {
+      "path": "research/probes/p4_ane_full_platform/journey_progress.test.cjs",
+      "purpose": "EV-0449 six new tests, fourteen orchestration fault injections.",
+      "status": "tested"
     }
   ],
   "verification": {
@@ -1274,7 +1285,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0448 4/4 actual new Linux caller tests, exact pins; observer whole-binary reads removed and malformed STOP-reporting source repaired. EV-0447 9/9 retained at exact transport pin. Windows role/predicate and receipt execution unverified. ANE 8/9.",
+    "evidenceSummary": "EV-0449 6/6 new actual Linux Node tests of stage tracker and real orchestration with synthetic dependencies; 14 injected boundary failures, no later operations. Three tested source pins verified. Windows wrappers/receipt and historical native cause unverified. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1413,7 +1424,7 @@
     {
       "id": "AQ-P4-PROCESS-CHANNEL",
       "severity": "high",
-      "summary": "EV-0448 corrected second whole-binary hash and malformed STOP-reporting source, 4/4 new actual Linux caller tests; historical Windows role/predicate still unknown. All issued routes parked.",
+      "summary": "EV-0449 stage-level isolation tested with synthetic orchestration; historical native failure still unidentified. Native short-run settlement contract must remain distinct from full nine-process acceptance. Routes parked.",
       "blockingTarget": "ANE-09 and original P4 M03-M05/FX-14/15"
     }
   ],
@@ -1440,7 +1451,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "3debf3e1baf346facec3144fedde032ce49944a8",
+      "remoteHeadSha": "f6c33249a4932bf13f9eb3bd026b02f878598066",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1449,7 +1460,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0448 actual synthetic transport/admission caller tests 4/4 and bounded observer digest delivered; launcher STOP source repaired, Windows parser/runtime unverified. Next source-only role-specific native isolation design and remaining affected caller/receipt verification; no new target, staging, compilation, regression replay, resource change or automatic retry. Existing native binaries preserved, historical cause not proved. Any Windows effects require explicit approval. ANE 8/9, P4 2/5,1/3, overall 13/33,4/11, FX-14/15 open.",
+  "nextAuthorizedAction": "EV-0449 6/6 new synthetic journey-stage tests and source-connected STOP progress delivered. Choose smallest decisive native isolation/settlement contract; complete affected receipt and custody readiness under source-only authority. Existing outer exact nine-process acceptance retained; shorter component run needs separate admission and cannot earn full acceptance. No Windows effects, staging, compilation, historical regression replay, resource change or automatic retry. Historical cause unknown. ANE 8/9, P4 2/5,1/3, overall 13/33,4/11, FX-14/15 open.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1890,6 +1901,10 @@
     {
       "path": "docs/evidence/2026-12-14-EV-0448-ane-channel-caller-integration.md",
       "role": "EV-0448 bounded observer hashing and actual caller integration; malformed reporting source repaired, Windows unverified."
+    },
+    {
+      "path": "docs/evidence/2026-12-14-EV-0449-ane-journey-stage-isolation.md",
+      "role": "EV-0449 stage isolation, native contract audit, 6/6 synthetic tests; Windows unverified."
     }
   ],
   "existingGovernance": {
@@ -1922,6 +1937,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "feea7eda7f5ad9e8ecabf9f7ae0916f9011c296fc0014548d4b05556220043a5"
+    "canonicalSha256": "d72c52a0a8cd019f925caf41ece6c9082294091a4f179438062bf1453510f4d2"
   }
 }
