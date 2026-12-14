@@ -433,7 +433,7 @@
     },
     {
       "path": "src/portable/workspace/server.cjs",
-      "purpose": "EV-0412 152/152 at historical source pins. EV-0413 explicit bounded Windows platform tray route with owned storage settlement source-connected; syntax only, affected host regression pending.",
+      "purpose": "EV-0412 152/152 historical at original pins; EV-0413 bounded Windows tray route; EV-0414 explicit no-effect POSIX platform background route for the same composition, syntax checked, affected runtime regression prepared.",
       "status": "implemented"
     },
     {
@@ -978,8 +978,8 @@
     },
     {
       "path": "tests/portable/ane_platform_workspace_http.test.cjs",
-      "purpose": "EV-0407 owner-returned 4/4 actual scoped v16/HTTP/restore checks, unchanged source; POSIX reference driver, owned SQLite journal and synthetic presenter.",
-      "status": "tested"
+      "purpose": "EV-0412 four actual earlier platform checks retained at original pins. EV-0414 fifth actual v16/owned SQLite child/HTTP/background/restart case authored, syntax checked, unexecuted.",
+      "status": "implemented"
     },
     {
       "path": "research/probes/p4_v16_platform/run.py",
@@ -1050,6 +1050,31 @@
       "path": "src/portable/core/ane_windows_platform.cjs",
       "purpose": "EV-0413 Windows-only explicit fixed-root native worker factory, config binding, executable hash checks and scoped initial sealed generation; source only, independent target admission pending.",
       "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_full_platform/scenario.cjs",
+      "purpose": "EV-0414 shared bounded HTTP/tray/consent/restart acceptance journey; four local simulated-host tests, no native effects.",
+      "status": "tested"
+    },
+    {
+      "path": "research/probes/p4_ane_full_platform/scenario.test.cjs",
+      "purpose": "EV-0414 four actual local loopback HTTP scenario tests, simulated host and tray.",
+      "status": "tested"
+    },
+    {
+      "path": "research/probes/p4_ane_full_platform/run.py",
+      "purpose": "EV-0414 scoped 31-check/9-suite affected host regression runner, prepared not executed.",
+      "status": "implemented"
+    },
+    {
+      "path": "research/probes/p4_ane_full_platform/launch.ps1",
+      "purpose": "EV-0414 pinned private no-effect regression launcher, prepared not executed.",
+      "status": "implemented"
+    },
+    {
+      "path": "docs/implementation/P4_FULL_PLATFORM_REGRESSION_HANDOFF.md",
+      "purpose": "EV-0414 sole actionable no-effect host regression batch, prepared not issued.",
+      "status": "implemented"
     }
   ],
   "verification": {
@@ -1058,7 +1083,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0412 portable regression COMPLETE 152/152 at exact earlier core/workspace pins, no replay of unchanged components. EV-0413 new lifecycle coordinator 7/7 actual local Node tests with mock worker receipts; Windows platform factory, native bootstrap and tray host source-connected, syntax-only JS, native uncompiled. Changed host regressions and independent Windows runtime/token/resource admission/full target remain pending. ANE 8/9.",
+    "evidenceSummary": "EV-0412 152/152 portable checks at prior pins. EV-0413 worker lifecycle 7/7 isolated mock receipt tests. EV-0414 shared acceptance journey 4/4 local Node tests over actual loopback HTTP with simulated host/tray; actual v16/owned journal/background case authored, unexecuted; 31-check 9-suite affected host batch prepared. Native Rust build, actual Windows ACL/token/resource/process admission and full ordinary-user proof remain pending. ANE 8/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1197,7 +1222,7 @@
     {
       "id": "AQ-P4-TARGET-AUTHORITY",
       "severity": "high",
-      "summary": "EV-0412 portable regression 152/152 at prior pins. EV-0413 Windows platform host and native bootstrap source-connected, 7/7 isolated lifecycle tests. Native compilation, current Windows runtime/cache, independent executable/token/resource admission, affected host regression and actual ordinary-user acceptance remain pending; fresh applicable target authority required.",
+      "summary": "EV-0414 shared scenario 4/4 isolated tests, actual platform background integration case and 31 affected host checks prepared. Native build, current runtime/cache, independent target admission and ordinary-user full application acceptance pending, fresh target authority required.",
       "blockingTarget": "Actual P4-M03/M04/M05 target proof and FX-14/FX-15"
     }
   ],
@@ -1224,7 +1249,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "d9e7f352c692891326b0c547ee91b85cd104dc2f",
+      "remoteHeadSha": "f0b006a94dde039f029e658ad0009ac9bd9e4db5",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1233,7 +1258,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0413 native worker lifecycle and bounded Windows platform tray host source-connected, 7/7 isolated lifecycle tests. Complete the actual Windows-only synthetic acceptance harness under ADR-024/035/050 source/no-effect authority: reuse EV-0133 historical reviewed Rust 1.99.1 MSVC/lock/cache and EV-0398 presenter pins, verify current Windows Node/SQLite and existing toolchain/cache read-only; prepare locked offline compilation of both native worker binaries and exact admission for host, worker and presenter identities, medium non-elevated tokens, combined resource ceiling and reserve, owned-process settlement. Integrate fixed fixture bootstrap, sealed v16 initial generation, actual two-popup tray/consent/restart proof and affected host regressions into one bounded candidate. Actual build/target experiments require applicable fresh authority, no replay ADR-058, no new dependencies/installation/settings or production effects. Reuse EV-0412 at unchanged pins; changed server routes require affected verification, do not replay unaffected storage suites. Original M03-M05/FX-14/15 open. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11. R0; no CI, P5, A7 or release.",
+  "nextAuthorizedAction": "EV-0414 shared acceptance scenario 4/4 isolated actual loopback HTTP tests, v16 platform background route and fifth integration case source-connected. Execute once the pinned existing-private-WSL no-effect 31-check/9-suite affected host regression in docs/implementation/P4_FULL_PLATFORM_REGRESSION_HANDOFF.md (PREPARED not ISSUED, ADR-024/050). Preserve STOP or absent receipt; no replay; unaffected storage suites excluded. Then complete Windows-only acceptance harness around same scenario, verify current existing Windows runtime/SQLite and Rust/MSVC reviewed offline cache, independently admit host/workers/presenter identity/tokens/resources and owned settlement, and obtain applicable fresh native compilation/target authorization. Reuse EV-0398 presenter and EV-0412 unchanged components; no production, installs/acquisition, settings/CI, P5, A7 or release. R0. ANE 8/9, P4 2/5,1/3, overall 13/33,4/11; M03-M05/FX-14/15 open.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -1534,6 +1559,10 @@
     {
       "path": "docs/evidence/2026-12-14-EV-0413-windows-platform-host-composition.md",
       "role": "EV-0413 actual isolated worker-lifecycle tests 7/7; Windows platform tray route, native bootstrap and factory source connected, target admission/build pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-14-EV-0414-platform-background-acceptance-scenario.md",
+      "role": "EV-0414 shared application acceptance scenario 4/4 actual loopback HTTP tests with simulated host, platform background regression route and case source-connected; 31-check affected batch prepared."
     }
   ],
   "existingGovernance": {
@@ -1566,6 +1595,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "69e9bdee06e999e8c0a48e8c013b9795ecc584c76b9638b1913697f6a00d3b67"
+    "canonicalSha256": "61b371a70d456f80e0d67c759ebf8492454fb83537f33b9e69b852ff122f6dfd"
   }
 }

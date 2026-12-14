@@ -115,6 +115,11 @@ function openSyntheticPlatformAneWorkspace(config,options={},platformProfile){
  if(!platformProfile||!require('../core/v16_platform_custody.cjs').isV16Custody(platformProfile.custody)||!['openLedger','close','abort'].every(k=>typeof platformProfile[k]==='function'))throw Error('V16_PLATFORM_PROFILE');
  try{return openCustomWorkspaceInternal(config,options,false,false,true,true,false,false,true,platformProfile);}catch(e){platformProfile.abort();throw e;}
 }
+// Same platform/background composition in a no-effect POSIX fixture.
+function openSyntheticPlatformAneBackgroundWorkspace(config,options={},platformProfile){
+ if(process.platform!=='linux'||!platformProfile||!require('../core/v16_platform_custody.cjs').isV16Custody(platformProfile.custody)||!['openLedger','close','abort'].every(k=>typeof platformProfile[k]==='function'))throw Error('V16_PLATFORM_PROFILE');
+ try{return openCustomWorkspaceInternal(config,options,false,false,true,true,false,true,true,platformProfile);}catch(e){platformProfile.abort();throw e;}
+}
 // Explicit bounded Windows target route; no CLI or renderer admission.
 function openBoundedPlatformAneTrayWorkspace(config,options={},platformProfile){
  if(process.platform!=='win32'||!require('../core/ane_windows_platform.cjs').isWindowsAnePlatform(platformProfile,config))throw Error('V16_WINDOWS_PROFILE');
@@ -185,4 +190,4 @@ function openCustomWorkspaceInternal(config,{synthetic=false,initial=null,adapte
  }catch(e){try{if(delivery){const result=delivery.interrupt();if(result&&typeof result.catch==='function')result.catch(()=>{});}else controller.close();}catch(ignored){}if(platformProfile){ownedLedger?.abort?.();platformProfile.abort();}throw e;}
 }
 if(require.main===module){const dir=process.argv[2];if(!dir||!fs.statSync(dir).isDirectory())throw Error('Explicit private synthetic workspace directory required');if(process.argv.length>4||process.argv[3]!==undefined&&!['--assessment','--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]))throw Error('INVALID_PROFILE');const app=openWorkspace(path.join(dir,'workspace.sqlite'),{assessment:['--assessment','--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]),personalTargets:['--personal-targets','--tasks','--dependencies','--calendar'].includes(process.argv[3]),taskManagement:['--tasks','--dependencies','--calendar'].includes(process.argv[3]),taskDependencies:['--dependencies','--calendar'].includes(process.argv[3]),calendar:process.argv[3]==='--calendar'});app.listen().then(url=>console.log(url));process.on('SIGTERM',()=>app.close().then(()=>process.exit(0)));}
-module.exports={openWorkspace,openIntegratedWorkspace,openSyntheticCustomWorkspace,openSyntheticWindowsWorkspace,openSyntheticReusableWorkspace,openSyntheticAneWorkspace,openSyntheticAnePresentationWorkspace,openBoundedAneDesktopWorkspace,openSyntheticAneBackgroundWorkspace,openBoundedAneTrayWorkspace,openSyntheticAneTypedWorkspace,openSyntheticPlatformAneWorkspace,openBoundedPlatformAneTrayWorkspace};
+module.exports={openWorkspace,openIntegratedWorkspace,openSyntheticCustomWorkspace,openSyntheticWindowsWorkspace,openSyntheticReusableWorkspace,openSyntheticAneWorkspace,openSyntheticAnePresentationWorkspace,openBoundedAneDesktopWorkspace,openSyntheticAneBackgroundWorkspace,openBoundedAneTrayWorkspace,openSyntheticAneTypedWorkspace,openSyntheticPlatformAneWorkspace,openBoundedPlatformAneTrayWorkspace,openSyntheticPlatformAneBackgroundWorkspace};

@@ -1,0 +1,14 @@
+"use strict";
+const {test}=require('node:test'),a=require('node:assert/strict'),http=require('node:http');
+const {runPlatformScenario}=require('./scenario.cjs');
+function fixture(fault=''){
+ const trigger=Date.UTC(2099,0,1,9),rows=[],due=[];let clock=0,popups=false,background=false,window='VISIBLE',interrupted=false,server;
+ const html='<form method="post" action="/command"><input name="ticket" value="create"><button type="submit">Create reminder</button></form><form method="post" action="/command"><input name="ticket" value="cancel"><button type="submit">Cancel reminder</button></form>';
+ const app={async listen(){server=http.createServer((req,res)=>{if(req.method==='GET'){res.end(html);return;}let raw='';req.on('data',b=>raw+=b);req.on('end',()=>{const v=new URLSearchParams(raw);if(v.get('ticket')==='create'){due.push(Date.parse(v.get('trigger')));res.end(html);}else{res.statusCode=fault==='mutation'?200:400;res.end(html);}});});await new Promise(r=>server.listen(0,'127.0.0.1',r));return 'http://127.0.0.1:'+server.address().port;},poll(){if(!popups)return 'POPUPS_DISABLED';if(rows.at(-1)?.state==='PRESENTED'){rows.at(-1).state='CLOSED';return 'SIMULATED_CLOSED';}if(due[rows.length]<=clock){rows.push({state:'PRESENTED',occurrenceId:'occ-'+(fault==='duplicate'?'a':rows.length?'b':'a').repeat(64)});return 'PRESENTED';}return 'IDLE';},status(){return {window,delivery:{rows,halted:false}};},setPopupConsent(v){popups=v;},setBackgroundConsent(v){background=v;},async interrupt(){interrupted=true;if(server?.listening)await new Promise(r=>server.close(r));}};
+ const options={app,trigger,setClock:n=>clock=n,admit:()=>true,async drive(n,intent){if(intent==='EXIT'){await new Promise(r=>server.close(r));return 'EXITED';}if(!background)throw Error('BACKGROUND');window=intent==='REOPEN'?'VISIBLE':'HIDDEN';return window;},async verifyRestart(){return {noReplay:fault!=='restart',clean:true,closedOccurrences:rows.map(x=>x.occurrenceId)};}};
+ return {options,interrupted:()=>interrupted};
+}
+test('complete journey over loopback HTTP with simulated host and tray',async()=>{const f=fixture();const r=await runPlatformScenario(f.options);a.equal(r.popups,2);a.equal(r.actions,4);a.equal(r.restartNoReplay,true);a.equal(f.interrupted(),false);});
+test('mutation accepted while presented fails and interrupts',async()=>{const f=fixture('mutation');await a.rejects(runPlatformScenario(f.options),/MUTATION_FENCE/);a.equal(f.interrupted(),true);});
+test('duplicate occurrence fails and interrupts',async()=>{const f=fixture('duplicate');await a.rejects(runPlatformScenario(f.options),/OCCURRENCE_IDENTITY/);a.equal(f.interrupted(),true);});
+test('missing restart proof fails even after clean exit',async()=>{const f=fixture('restart');await a.rejects(runPlatformScenario(f.options),/RESTART_RECEIPT/);});

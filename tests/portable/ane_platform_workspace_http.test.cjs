@@ -101,3 +101,30 @@ test('explicit v16 controller activates second generation and retains validated 
  const reopened=require('../../src/portable/core/academic_activation.cjs').openPlatformSessionReminderController({...config,syntheticCustomOnly:true},platform(config).custody);
  try{a.deepEqual(reopened.current(),next);}finally{reopened.close();}
 });
+
+// Exercise the exact v16 background composition used by the Windows candidate,
+// with a real POSIX custody driver, journal child and HTTP app; no Windows effects.
+test('actual v16 platform background: consent, two due popups, mutation fence, tray exit and durable restart',async()=>{
+ const {config,initial}=setup();let clock=trigger-1000;const sent=[],queue=[];
+ const wire={ready:()=>true,send:line=>{sent.push(line);if(line.startsWith('SHOW ')){const k=line.slice(5);queue.push('PRESENTED '+k,'CLOSED '+k);}return true;},receive:()=>queue.shift()??null};
+ const adapter=createWirePresenter({wire,digest:s=>createHash('sha256').update(s).digest('hex'),workspace:'W',synthetic:true});
+ const {openSyntheticPlatformAneBackgroundWorkspace}=require('../../src/portable/workspace/server.cjs');
+ const {runPlatformScenario}=require('../../research/probes/p4_ane_full_platform/scenario.cjs');
+ const {createTypedSession}=require('../../src/portable/core/ane_typed_session.cjs');
+ const {openPlatformSessionReminderController}=require('../../src/portable/core/academic_activation.cjs');
+ const {composePlatformSession}=require('../../src/portable/core/ane_platform_session.cjs');
+ const transitions=[];let closeCount=0;
+ function composed(){
+  const p=platform(config);let settled=false;
+  return composePlatformSession({custodyWorker:{custody:p.custody,close(){settled=true;closeCount++;return true;},abort(){},settlement(){return {exitObserved:settled,clean:settled,fenced:false};}},openJournal:q=>p.openLedger(q),workspace:'W',admit:()=>true});
+ }
+ const profile=composed(),surface={kind:'ANE_SYNTHETIC_TRAY',transition:(from,to)=>{transitions.push([from,to]);return to;}};
+ const app=openSyntheticPlatformAneBackgroundWorkspace(config,{synthetic:true,initial,adapter,surface,now:()=>clock,autoPoll:false,readEnvironment:()=>({quiet:false,presentationAvailable:true,resourcesReady:true})},profile);
+ const result=await runPlatformScenario({app,trigger,setClock:n=>{clock=n;},admit:()=>true,drive:(_n,intent)=>intent==='REOPEN'?app.reopen():intent==='EXIT'?app.close().then(()=> 'EXITED'):app.closeMain(),async verifyRestart(now){
+  a.equal(profile.settlement().state,'CLOSED');const p=composed();
+  const controller=openPlatformSessionReminderController({...config,syntheticCustomOnly:true},p.custody);
+  const journal=createTypedSession({controller,ledger:p.openLedger({workspace:'W',create:false}),workspace:'W',adapter,synthetic:true});
+  try{const rows=journal.history();a(rows.every(x=>x.state==='CLOSED'));const result={closedOccurrences:rows.map(x=>x.occurrence),noReplay:journal.peekNext(now)===null,clean:false};journal.close();result.clean=p.close()===true;return result;}catch(e){try{journal.interrupt();}catch{}p.abort();throw e;}
+ }});
+ a.equal(result.popups,2);a.equal(result.actions,4);a.equal(sent.filter(x=>x.startsWith('SHOW ')).length,2);a.deepEqual(transitions,[['VISIBLE','HIDDEN'],['HIDDEN','VISIBLE'],['VISIBLE','HIDDEN'],['HIDDEN','EXITED']]);a.equal(closeCount,2);
+});
