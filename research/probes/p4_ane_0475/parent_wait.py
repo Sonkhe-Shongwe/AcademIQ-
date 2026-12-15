@@ -327,6 +327,18 @@ def validate_target_failure(raw_obj: Any, nonce: str, host_pid: int) -> dict[str
     return out
 
 
+class WrapperHandle(Protocol):
+    """Opened Stage-1 wrapper process abstraction for verified absence."""
+
+    def born_filetime(self) -> int: ...
+
+    def wait(self, timeout_ms: int) -> bool: ...
+
+    def exit_code(self) -> int: ...
+
+    def close(self) -> None: ...
+
+
 class HelperHandle(Protocol):
     """Opened helper process abstraction for testability."""
 
@@ -382,6 +394,8 @@ class RuntimeBackend(Protocol):
     def run_git(self, repo_root: str | None, args: list[str]) -> tuple[int, str]: ...
 
     def shell_execute_observer(self, exe: str, arg: str, work_dir: str) -> None: ...
+
+    def open_wrapper(self, pid: int) -> WrapperHandle: ...
 
     def open_helper(self, pid: int) -> HelperHandle: ...
 
@@ -462,6 +476,14 @@ if sys.platform == "win32":
     _k32.CloseHandle.restype = wintypes.BOOL
     _k32.LocalFree.argtypes = [ctypes.c_void_p]
     _k32.LocalFree.restype = ctypes.c_void_p
+    _k32.GlobalAlloc.argtypes = [wintypes.UINT, ctypes.c_size_t]
+    _k32.GlobalAlloc.restype = ctypes.c_void_p
+    _k32.GlobalFree.argtypes = [ctypes.c_void_p]
+    _k32.GlobalFree.restype = ctypes.c_void_p
+    _k32.GlobalLock.argtypes = [ctypes.c_void_p]
+    _k32.GlobalLock.restype = ctypes.c_void_p
+    _k32.GlobalUnlock.argtypes = [ctypes.c_void_p]
+    _k32.GlobalUnlock.restype = wintypes.BOOL
     _k32.GetFileAttributesW.argtypes = [wintypes.LPCWSTR]
     _k32.GetFileAttributesW.restype = wintypes.DWORD
     _k32.ProcessIdToSessionId.argtypes = [wintypes.DWORD, ctypes.POINTER(wintypes.DWORD)]
@@ -538,6 +560,14 @@ if sys.platform == "win32":
         ctypes.POINTER(wintypes.DWORD),
     ]
     _u32.GetUserObjectInformationW.restype = wintypes.BOOL
+    _u32.OpenClipboard.argtypes = [wintypes.HWND]
+    _u32.OpenClipboard.restype = wintypes.BOOL
+    _u32.EmptyClipboard.argtypes = []
+    _u32.EmptyClipboard.restype = wintypes.BOOL
+    _u32.SetClipboardData.argtypes = [wintypes.UINT, ctypes.c_void_p]
+    _u32.SetClipboardData.restype = ctypes.c_void_p
+    _u32.CloseClipboard.argtypes = []
+    _u32.CloseClipboard.restype = wintypes.BOOL
 
     _sh32.IsUserAnAdmin.argtypes = []
     _sh32.IsUserAnAdmin.restype = wintypes.BOOL
@@ -545,6 +575,69 @@ if sys.platform == "win32":
 
 def _ft_to_int(ft: wintypes.FILETIME) -> int:
     return (int(ft.dwHighDateTime) << 32) | int(ft.dwLowDateTime)
+
+
+def copy_to_clipboard_best_effort(text: str) -> None:
+    """Best-effort UTF-16LE clipboard copy using Win32 APIs without spawning PowerShell."""
+    if sys.platform != "win32":
+        return
+    try:
+        data = text.encode("utf-16-le") + b"\x00\x00"
+        hmem = _k32.GlobalAlloc(0x0002, len(data))
+        if not hmem:
+            return
+        ptr = _k32.GlobalLock(hmem)
+        if not ptr:
+            _k32.GlobalFree(hmem)
+            return
+        try:
+            ctypes.memmove(ptr, data, len(data))
+        finally:
+            _k32.GlobalUnlock(hmem)
+        if not _u32.OpenClipboard(None):
+            _k32.GlobalFree(hmem)
+            return
+        try:
+            _u32.EmptyClipboard()
+            if not _u32.SetClipboardData(13, hmem):
+                _k32.GlobalFree(hmem)
+        finally:
+            _u32.CloseClipboard()
+    except Exception:
+        pass
+
+
+class Win32WrapperHandle:
+    """Query/synchronize handle for verifying Stage-1 wrapper exit."""
+
+    def __init__(self, pid: int) -> None:
+        self._pid = pid
+        # SYNCHRONIZE (0x00100000) | PROCESS_QUERY_LIMITED_INFORMATION (0x1000)
+        self._handle = _k32.OpenProcess(0x00101000, False, pid)
+        need(bool(self._handle), "WRAPPER_IDENTITY")
+
+    def born_filetime(self) -> int:
+        c, e, k, u = (wintypes.FILETIME(), wintypes.FILETIME(), wintypes.FILETIME(), wintypes.FILETIME())
+        need(bool(_k32.GetProcessTimes(self._handle, ctypes.byref(c), ctypes.byref(e), ctypes.byref(k), ctypes.byref(u))), "WRAPPER_IDENTITY")
+        return _ft_to_int(c)
+
+    def wait(self, timeout_ms: int) -> bool:
+        res = _k32.WaitForSingleObject(self._handle, timeout_ms)
+        if res == 0:
+            return True
+        if res == 258:
+            return False
+        raise GateError("WRAPPER_WAIT")
+
+    def exit_code(self) -> int:
+        code = wintypes.DWORD(0)
+        need(bool(_k32.GetExitCodeProcess(self._handle, ctypes.byref(code))), "WRAPPER_EXIT_NONZERO")
+        return int(code.value)
+
+    def close(self) -> None:
+        if self._handle:
+            _k32.CloseHandle(self._handle)
+            self._handle = None
 
 
 class Win32HelperHandle:
@@ -719,6 +812,9 @@ class Win32Runtime:
         )
         need(proc.returncode == 0, "EXPLORER_OPEN")
 
+    def open_wrapper(self, pid: int) -> WrapperHandle:
+        return Win32WrapperHandle(pid)
+
     def open_helper(self, pid: int) -> HelperHandle:
         return Win32HelperHandle(pid)
 
@@ -771,22 +867,52 @@ def _verify_job_receipt(job: Any) -> bool:
     )
 
 
+def verify_wrapper_absence(
+    rt: RuntimeBackend,
+    work_dir: str,
+    wrapper_pid: int,
+    wrapper_born: int,
+    timeout_ms: int = 15000,
+) -> dict[str, Any]:
+    """Bind to Stage-1 wrapper PID/start-time, signal attachment, and wait for exit."""
+    need(
+        type(wrapper_pid) is int and wrapper_pid > 0 and type(wrapper_born) is int and wrapper_born > 0,
+        "WRAPPER_ARGS",
+    )
+    attached_path = os.path.join(work_dir, "parent.attached")
+    need(not os.path.exists(attached_path), "ATTEMPT_EXISTS_NO_REPLAY")
+    wrapper = rt.open_wrapper(wrapper_pid)
+    try:
+        need(wrapper.born_filetime() == wrapper_born, "WRAPPER_IDENTITY")
+        save_exclusive(attached_path, f"{wrapper_pid} {wrapper_born}")
+        need(wrapper.wait(timeout_ms), "WRAPPER_STILL_ALIVE")
+        need(wrapper.exit_code() == 0, "WRAPPER_EXIT_NONZERO")
+        return {"verified": True, "exitCode": 0, "handleSignaled": True}
+    finally:
+        wrapper.close()
+
+
 def run_parent(
     candidate_revision: str,
     prepared_sha256: str,
     work_dir: str,
     repo_root: str,
+    wrapper_pid: int,
+    wrapper_born: int,
     rt: RuntimeBackend | None = None,
+    wrapper_timeout_ms: int = 15000,
 ) -> dict[str, Any]:
-    """Execute preflight, Explorer-launched outer supervisor wait, and bounded reconciliation."""
+    """Execute wrapper-absence handshake, preflight, Explorer-launched wait, and reconciliation."""
     rt = rt or Win32Runtime()
     stage = "PREFLIGHT"
     step = "ADMIN"
     issued = False
     owned = False
     helper: HelperHandle | None = None
+    work: str | None = None
     attempt_dir: str | None = None
     nonce: str | None = None
+    wrapper_absence: dict[str, Any] | None = None
     parent_gate: dict[str, Any] | None = None
     hashes: dict[str, str] = {}
     source_dir: str | None = None
@@ -817,6 +943,9 @@ def run_parent(
         _check_plain(rt, source_dir)
         _check_plain(rt, os.path.join(attempt_dir, "tmp"))
         need(rt.is_acl_protected(work), "WORKSPACE_ACL")
+
+        step = "WRAPPER_ABSENCE"
+        wrapper_absence = verify_wrapper_absence(rt, work, wrapper_pid, wrapper_born, wrapper_timeout_ms)
 
         step = "PREPARED_RECEIPTS"
         prep_path = os.path.join(work, "prepared.json")
@@ -982,6 +1111,7 @@ def run_parent(
         issued = True
         start_mono = rt.monotonic()
         rt.shell_execute_observer(exe, f"--outer {arg}", attempt_dir)
+        parent_gate["shellExecuteExitedBeforeReady"] = True
 
         stage = "OBSERVE_ENTRY"
         step = "HELPER_IDENTITY"
@@ -1040,11 +1170,16 @@ def run_parent(
             "issued": True,
             "launcherExit": exit_code,
             "target": result,
+            "wrapperAbsence": wrapper_absence,
             "parentGate": parent_gate,
             "noReplay": True,
         }
         payload = json.dumps(out, separators=(",", ":"))
         save_exclusive(os.path.join(work, "public.receipt.json"), payload)
+        try:
+            save_exclusive(os.path.join(work, "terminal.receipt.json"), payload)
+        except OSError:
+            pass
         return out
     except Exception as exc:
         if issued and attempt_dir is not None:
@@ -1130,11 +1265,18 @@ def run_parent(
                 out_stop["attribution"] = projected
             except Exception:
                 pass
+        if wrapper_absence is not None:
+            out_stop["wrapperAbsence"] = wrapper_absence
         if parent_gate is not None:
             out_stop["parentGate"] = parent_gate
         if "outer" in out_stop:
             outer_raw = out_stop["outer"]
             out_stop["outer"] = {k: outer_raw[k] for k in OUTER_KEEP_KEYS if k in outer_raw}
+        if work is not None:
+            try:
+                save_exclusive(os.path.join(work, "terminal.receipt.json"), json.dumps(out_stop, separators=(",", ":")))
+            except OSError:
+                pass
         return out_stop
     finally:
         if helper is not None:
@@ -1150,9 +1292,30 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--prepared-sha256", required=True)
     parser.add_argument("--work-dir", required=True)
     parser.add_argument("--repo-root", required=True)
+    parser.add_argument("--wrapper-pid", required=True, type=int)
+    parser.add_argument("--wrapper-born", required=True, type=int)
+    parser.add_argument("--copy-clipboard", action="store_true")
+    parser.add_argument("--pause-after-result", action="store_true")
     args = parser.parse_args(argv)
-    result = run_parent(args.candidate_revision, args.prepared_sha256, args.work_dir, args.repo_root)
-    print(json.dumps(result, separators=(",", ":")))
+    result = run_parent(
+        args.candidate_revision,
+        args.prepared_sha256,
+        args.work_dir,
+        args.repo_root,
+        args.wrapper_pid,
+        args.wrapper_born,
+    )
+    payload = json.dumps(result, separators=(",", ":"))
+    if args.copy_clipboard:
+        copy_to_clipboard_best_effort(payload)
+    print(payload, flush=True)
+    if args.pause_after_result:
+        try:
+            sys.stderr.write("Press Enter to close...")
+            sys.stderr.flush()
+            sys.stdin.readline()
+        except Exception:
+            pass
     return 0
 
 

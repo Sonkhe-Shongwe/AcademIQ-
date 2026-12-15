@@ -1386,17 +1386,17 @@
     },
     {
       "path": "research/probes/p4_ane_0475/parent_wait.py",
-      "purpose": "EV-0475/0476 unchanged thin Python 3.12.3 x64 elevated parent supervisor (blob 3ad5c6670d1938979d2d6be11b71dff441d688d5, 12.86 MB real preflight PrivateUsage); 13/13 Windows/unit tests; exact owner target approval required.",
+      "purpose": "EV-0477 thin Python 3.12.3 x64 elevated parent supervisor (blob dfde05eed05e71e23595d0971b228b0aa5a092ab): verifies Stage-1 wrapper exit via Win32 OpenProcess/GetProcessTimes/WaitForSingleObject before preflight/launch, persists terminal.receipt.json, and copies allowlisted JSON via Win32 clipboard; exact owner target approval required.",
       "status": "tested"
     },
     {
       "path": "research/probes/p4_ane_0475/run.ps1",
-      "purpose": "EV-0476 fixed no-build protected staging and EV-0472 PRIOR_STOP check (blob 31bbe559ede9990f0a7fe347e4e2ba0cbe3c1bc4): streamed stdin TestPythonSyntax, streaming SHA-256/SHA-1, WRAPPER_RESOURCE <=150 MB and wrapperGate; exact owner approval required.",
+      "purpose": "EV-0477 no-build protected staging and EV-0472 PRIOR_STOP check (blob 33d0dab0e7f83611ef9d05f9c417c75e6d6f8666): streamed stdin TestPythonSyntax, streaming SHA-256/SHA-1, QuoteArg detached parent_wait.py launch, parent.attached handshake and immediate [Environment]::Exit(0); exact owner approval required.",
       "status": "implemented"
     },
     {
       "path": "research/probes/p4_ane_0475/test_parent_wait.py",
-      "purpose": "EV-0476 13/13 Python/Windows tests (blob 9fc50d61b7faee7c76956ad6a517cc85ce53624e) including actual PS5.1 streamed syntax check, streaming digest parity, non-admin fail-closed run.ps1, ShellExecute bound, Win32 self-inspection and mocked lifecycle gates.",
+      "purpose": "EV-0477 15/15 Python/Windows tests (blob 130a424ec2661c1b7359ff879d16575590877ea2) including real Win32 wrapper-absence exit handshake, fail-closed WRAPPER_STILL_ALIVE/IDENTITY/EXIT_NONZERO gates, actual PS5.1 streamed syntax/digest checks and non-admin fail-closed run.ps1.",
       "status": "tested"
     },
     {
@@ -1408,6 +1408,11 @@
       "path": "docs/evidence/2026-12-15-EV-0476-ane-launcher-streamed-syntax-and-accounting.md",
       "purpose": "EV-0476 CreateProcessW >32767-char fix in run.ps1, actual Windows invocation checks (13/13, 10/10 Node, zero target issued) and resource-accounting equivalence.",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-15-EV-0477-ane-wrapper-verified-absence.md",
+      "purpose": "EV-0477 kernel-verified Stage-1 PowerShell wrapper absence during target execution (15/15 Python/Windows tests, 10/10 Node, zero target issued); indispensable execution approval requested.",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1416,7 +1421,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0476 fixed >32767-char CreateProcessW Base64 defect in research/probes/p4_ane_0475/run.ps1 (blob 31bbe559ede9990f0a7fe347e4e2ba0cbe3c1bc4) via streamed stdin TestPythonSyntax, streaming SHA-256/SHA-1, and WRAPPER_RESOURCE/wrapperGate accounting. Verified under Windows PowerShell 5.1 without issuing target: 13/13 Python/Windows tests (9fc50d61b7faee7c76956ad6a517cc85ce53624e), 10/10 Node checks, parent_wait.py unchanged (3ad5c6670d1938979d2d6be11b71dff441d688d5, 12.86 MB real preflight), streaming PS wrapper 74.78 MB after GC, 125 target sources and 75 src/native entries unchanged at c0a858e. ANE 8/9, P4 2/5 and 1/3, overall 13/33 and 4/11 unchanged.",
+    "evidenceSummary": "EV-0477 eliminated the waiting Stage-1 PowerShell wrapper during target execution via a Win32 kernel handle/exit handshake (run.ps1 blob 33d0dab0e7f83611ef9d05f9c417c75e6d6f8666 exits 0 on parent.attached; parent_wait.py blob dfde05eed05e71e23595d0971b228b0aa5a092ab verifies OpenProcess/GetProcessTimes/WaitForSingleObject/exitCode==0 before preflight/launch). Verified under Windows without issuing target: 15/15 Python/Windows tests (130a424ec2661c1b7359ff879d16575590877ea2), 10/10 Node checks, 5 binaries and 125 target sources / 75 src/native entries unchanged at c0a858e. ANE 8/9, P4 2/5 and 1/3, overall 13/33 and 4/11 unchanged.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1555,18 +1560,18 @@
     {
       "id": "AQ-P4-PROCESS-CHANNEL",
       "severity": "high",
-      "summary": "EV-0476 fixed EV-0475 launcher CreateProcessW command-line overflow via streamed stdin syntax check and verified Windows invocation (13/13 Python/Windows, 10/10 Node, zero target issued) and accounting equivalence on top of EV-0472 mask=1 AGGREGATE reconciliation; awaiting exact owner admission for one p4-ane-0475 run.",
+      "summary": "EV-0477 resolved the waiting PowerShell wrapper accounting concern via kernel-verified wrapper absence (15/15 Python/Windows tests, 10/10 Node checks, zero target issued) on top of EV-0472 mask=1 AGGREGATE reconciliation and EV-0476 streamed syntax check; awaiting indispensable owner execution admission for one p4-ane-0475 run.",
       "blockingTarget": "ANE-09 and original P4 M03-M05/FX-14/15"
     }
   ],
   "interruptedOperation": {
-    "operationId": "EV-0476",
+    "operationId": "EV-0477",
     "phase": "A6",
     "package": "A6",
     "startedAt": "2026-12-15",
-    "lastSafeStep": "EV-0476 fixed run.ps1 CreateProcessW overflow via streamed stdin TestPythonSyntax, added WRAPPER_RESOURCE/wrapperGate, verified actual Windows PowerShell 5.1 invocation (13/13 tests, 10/10 Node, zero target issued) and accounting equivalence with parent_wait.py (3ad5c667) and 125 target sources unchanged. Target routes remain parked.",
+    "lastSafeStep": "EV-0477 enforced kernel-verified Stage-1 PowerShell wrapper absence before target preflight/execution and verified actual Windows handshake and fail-closed gates (15/15 Python/Windows tests, 10/10 Node checks, zero target issued) with 5 binaries and 125 EV-0467 sources unchanged. Target routes remain parked.",
     "pendingSteps": [
-      "Owner decision on exact one-use admission for EV-0476 no-build thin-parent run in fresh protected .academiq-local/p4-ane-0475/ via run.ps1 (31bbe559) and parent_wait.py (3ad5c667) reusing 5 binaries and 125 unchanged EV-0467 sources",
+      "Indispensable owner execution approval for one EV-0477 no-build thin-parent run in fresh protected .academiq-local/p4-ane-0475/ via run.ps1 (33d0dab0) and parent_wait.py (dfde05ee) reusing 5 binaries and 125 unchanged EV-0467 sources",
       "After authorized execution, verify 9-process settlement, 2 popups, restart no-replay and clean receipts for ANE-09 and formal P4 closure"
     ],
     "resumeHint": "Preserve p4-ane-0470 and all prior attempts; do not replay ADR-073 or execute research/probes/p4_ane_0475/run.ps1 with elevation without explicit exact owner admission."
@@ -1586,7 +1591,7 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "8577519aed8c86d589504b84515bbb9d749397f3",
+      "headSha": "82e897cc8f1ca53c6139c5135f3ac27f998061a9",
       "treeHash": null,
       "dirty": false,
       "unpushedCommits": 0,
@@ -1597,7 +1602,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "8577519aed8c86d589504b84515bbb9d749397f3",
+      "remoteHeadSha": "82e897cc8f1ca53c6139c5135f3ac27f998061a9",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1606,7 +1611,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0476 fixed run.ps1 >32767-char CreateProcessW defect via streamed stdin syntax validation, added WRAPPER_RESOURCE/wrapperGate, and verified Windows invocation (13/13 Python/Windows, 10/10 Node, zero target issued) and resource-accounting equivalence (12.86 MB Python parent, 74.78 MB streaming PS wrapper; parent_wait.py 3ad5c667, run.ps1 31bbe559, 125 target sources and 5 binaries unchanged). Await exact owner admission for one fresh protected .academiq-local/p4-ane-0475/ full ordinary-user Windows target run with >=1500000000 starting headroom and all original resource/identity/deadline/acceptance gates preserved. No rebuild, replay, or P5 before P4 closure. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11.",
+  "nextAuthorizedAction": "EV-0477 enforced kernel-verified Stage-1 PowerShell wrapper absence before target preflight/execution and verified Windows handshake and fail-closed gates (15/15 Python/Windows, 10/10 Node, zero target issued; run.ps1 33d0dab0, parent_wait.py dfde05ee, 125 target sources and 5 binaries unchanged). Request indispensable owner admission for one fresh protected .academiq-local/p4-ane-0475/ full ordinary-user Windows target run with >=1500000000 starting headroom and all original resource/identity/deadline/acceptance gates preserved. No rebuild, replay, or P5 before P4 closure. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2155,6 +2160,10 @@
     {
       "path": "docs/evidence/2026-12-15-EV-0476-ane-launcher-streamed-syntax-and-accounting.md",
       "role": "EV-0476 launcher command-line overflow fix, Windows invocation verification (13/13) and accounting equivalence; execution approval pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-15-EV-0477-ane-wrapper-verified-absence.md",
+      "role": "EV-0477 kernel-verified wrapper absence during target execution (15/15 Python/Windows tests, 10/10 Node); execution approval pending."
     }
   ],
   "existingGovernance": {
@@ -2187,6 +2196,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "ae65ba903685be48702d89a2206f09ed1a6233152217b73e3400ed663f2fa6a0"
+    "canonicalSha256": "9abe51d0f7f78823e2e59383d7da0eb794c716664acaa7193426e83b644f4492"
   }
 }

@@ -42,6 +42,26 @@ def _blob_bytes(data: bytes) -> str:
     return hashlib.sha1(f"blob {len(data)}\0".encode("ascii") + data).hexdigest()
 
 
+class FakeWrapper:
+    def __init__(self, born: int = 134400000000000000, wait_ok: bool = True, exit_code: int = 0) -> None:
+        self._born = born
+        self._wait_ok = wait_ok
+        self._exit_code = exit_code
+        self.closed = False
+
+    def born_filetime(self) -> int:
+        return self._born
+
+    def wait(self, timeout_ms: int) -> bool:
+        return self._wait_ok
+
+    def exit_code(self) -> int:
+        return self._exit_code
+
+    def close(self) -> None:
+        self.closed = True
+
+
 class FakeHelper:
     def __init__(self, pid: int, session: int, born: int, image: str, exit_code: int = 0, wait_polls: int = 1, on_exit=None) -> None:
         self._pid = pid
@@ -112,6 +132,7 @@ class FakeRuntime:
         self.priv_bytes = priv_bytes
         self.priv_seq: list[int] = []
         self.clock = 0.0
+        self.wrapper = FakeWrapper()
         self.helper: FakeHelper | None = None
         self.shell_called = False
         self.node_calls: list[list[str]] = []
@@ -188,6 +209,9 @@ class FakeRuntime:
             self.on_shell_execute(nonce, exe, work_dir)
         else:
             (self.attempt_dir / "outer.entry").write_text(f"{nonce} 9001", encoding="utf-8")
+
+    def open_wrapper(self, pid: int) -> FakeWrapper:
+        return self.wrapper
 
     def open_helper(self, pid: int) -> FakeHelper:
         assert self.helper is not None and self.helper.pid == pid
@@ -461,12 +485,16 @@ class ParentWaitTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             repo, work, rt = _stage_synthetic_workspace(Path(td))
             with _patched_pins(work) as prep_sha:
-                res = pw.run_parent(pw.EXPECTED_CANDIDATE_REVISION, prep_sha, str(work), str(repo), rt=rt)
+                res = pw.run_parent(pw.EXPECTED_CANDIDATE_REVISION, prep_sha, str(work), str(repo), 1111, 134400000000000000, rt=rt)
             self.assertEqual(res["status"], "COMPLETE")
             self.assertTrue(res["issued"])
             self.assertTrue(res["noReplay"])
+            self.assertEqual(res["wrapperAbsence"], {"verified": True, "exitCode": 0, "handleSignaled": True})
             self.assertEqual(res["parentGate"]["privateBytes"], 9_000_000)
+            self.assertTrue(res["parentGate"]["shellExecuteExitedBeforeReady"])
             self.assertTrue((work / "public.receipt.json").is_file())
+            self.assertTrue((work / "terminal.receipt.json").is_file())
+            self.assertTrue(rt.wrapper.closed)
             self.assertTrue(rt.helper.closed)
 
     def test_mocked_replay_guard_and_headroom_stop_before_launch(self) -> None:
@@ -474,15 +502,17 @@ class ParentWaitTests(unittest.TestCase):
             repo, work, rt = _stage_synthetic_workspace(Path(td))
             with _patched_pins(work) as prep_sha:
                 (work / "windows-attempt" / "outer.receipt.json").write_text("{}", encoding="utf-8")
-                res1 = pw.run_parent(pw.EXPECTED_CANDIDATE_REVISION, prep_sha, str(work), str(repo), rt=rt)
+                res1 = pw.run_parent(pw.EXPECTED_CANDIDATE_REVISION, prep_sha, str(work), str(repo), 1111, 134400000000000000, rt=rt)
                 self.assertEqual(res1["status"], "STOP")
                 self.assertEqual(res1["reason"], "ATTEMPT_EXISTS_NO_REPLAY")
                 self.assertFalse(res1["issued"])
                 self.assertFalse(rt.shell_called)
 
                 (work / "windows-attempt" / "outer.receipt.json").unlink()
+                (work / "parent.attached").unlink()
+                (work / "terminal.receipt.json").unlink()
                 rt.avail_bytes = 1_499_999_999
-                res2 = pw.run_parent(pw.EXPECTED_CANDIDATE_REVISION, prep_sha, str(work), str(repo), rt=rt)
+                res2 = pw.run_parent(pw.EXPECTED_CANDIDATE_REVISION, prep_sha, str(work), str(repo), 1111, 134400000000000000, rt=rt)
                 self.assertEqual(res2["status"], "STOP")
                 self.assertEqual(res2["reason"], "START_HEADROOM")
                 self.assertFalse(res2["issued"])
@@ -552,11 +582,13 @@ class ParentWaitTests(unittest.TestCase):
                 "firstViolation": {"sample": 81, "failed": ["AGGREGATE"]},
             }
             with _patched_pins(work) as prep_sha:
-                res = pw.run_parent(pw.EXPECTED_CANDIDATE_REVISION, prep_sha, str(work), str(repo), rt=rt)
+                res = pw.run_parent(pw.EXPECTED_CANDIDATE_REVISION, prep_sha, str(work), str(repo), 1111, 134400000000000000, rt=rt)
 
             self.assertEqual(res["status"], "STOP")
             self.assertEqual(res["reason"], "OUTER_STOP")
+            self.assertEqual(res["wrapperAbsence"], {"verified": True, "exitCode": 0, "handleSignaled": True})
             self.assertTrue((att / "stop.request").is_file())
+            self.assertTrue((work / "terminal.receipt.json").is_file())
             self.assertNotIn("nonce", res["outer"])
             self.assertNotIn("hostPid", res["outer"])
             self.assertEqual(res["attribution"]["scope"], "DIAGNOSTIC_ONLY")
@@ -569,7 +601,7 @@ class ParentWaitTests(unittest.TestCase):
             with _patched_pins(work) as prep_sha:
                 # Exceed 150 MB during wait loop
                 rt.priv_seq = [9_000_000, 150_000_001]
-                res1 = pw.run_parent(pw.EXPECTED_CANDIDATE_REVISION, prep_sha, str(work), str(repo), rt=rt)
+                res1 = pw.run_parent(pw.EXPECTED_CANDIDATE_REVISION, prep_sha, str(work), str(repo), 1111, 134400000000000000, rt=rt)
                 self.assertEqual(res1["status"], "STOP")
                 self.assertEqual(res1["reason"], "PARENT_RESOURCE")
                 self.assertTrue(rt.helper.killed)
@@ -579,9 +611,13 @@ class ParentWaitTests(unittest.TestCase):
                     p = work / "windows-attempt" / m
                     if p.exists():
                         p.unlink()
+                for wm in ("parent.attached", "terminal.receipt.json"):
+                    p = work / wm
+                    if p.exists():
+                        p.unlink()
                 rt.priv_seq = []
                 rt.helper = FakeHelper(9001, 99, 134400000100000000, str(work / "windows-attempt" / "AcademIQ.Observer.exe"))
-                res2 = pw.run_parent(pw.EXPECTED_CANDIDATE_REVISION, prep_sha, str(work), str(repo), rt=rt)
+                res2 = pw.run_parent(pw.EXPECTED_CANDIDATE_REVISION, prep_sha, str(work), str(repo), 1111, 134400000000000000, rt=rt)
                 self.assertEqual(res2["status"], "STOP")
                 self.assertEqual(res2["reason"], "HELPER_IDENTITY")
 
@@ -606,10 +642,95 @@ class ParentWaitTests(unittest.TestCase):
         proc = subprocess.run(["powershell.exe", "-NoLogo", "-NoProfile", "-Command", ps_cmd], capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stderr)
 
-        # 3. Disclosure hygiene: no leaked SIDs or user paths
+        # 3. Detached wrapper-absence handoff tokens and disclosure hygiene
+        for token in ("[Environment]::Exit(0)", "parent.attached", "--wrapper-pid", "--wrapper-born", "QuoteArg"):
+            self.assertIn(token, ps_text)
         combined = ps_text + "\n" + py_text
         self.assertIsNone(re.search(r"S-1-5-21-[0-9]+-[0-9]+-[0-9]+-[0-9]+", combined))
         self.assertIsNone(re.search(r"C:\\Users\\", combined, re.IGNORECASE))
+
+    def test_real_win32_wrapper_absence_handshake(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            attached = Path(td) / "parent.attached"
+            ps_script = "\n".join(
+                [
+                    "$p=[Diagnostics.Process]::GetCurrentProcess()",
+                    "$born=$p.StartTime.ToUniversalTime().ToFileTimeUtc()",
+                    "[Console]::Out.WriteLine(\"$PID $born\")",
+                    "[Console]::Out.Flush()",
+                    f"$ap='{str(attached).replace(chr(39), chr(39)*2)}'",
+                    "$expect=\"$PID $born\"",
+                    "$w=[Diagnostics.Stopwatch]::StartNew()",
+                    "while($w.ElapsedMilliseconds -lt 10000){",
+                    " if(Test-Path -LiteralPath $ap){try{if([IO.File]::ReadAllText($ap,[Text.Encoding]::UTF8) -ceq $expect){[Environment]::Exit(0)}}catch{}}",
+                    " Start-Sleep -Milliseconds 25",
+                    "}",
+                    "[Environment]::Exit(9)",
+                ]
+            )
+            encoded = base64.b64encode(ps_script.encode("utf-16-le")).decode("ascii")
+            proc = subprocess.Popen(
+                ["powershell.exe", "-NoLogo", "-NoProfile", "-EncodedCommand", encoded],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                creationflags=pw.CREATE_NO_WINDOW,
+            )
+            try:
+                line = proc.stdout.readline().strip()
+                ps_pid_s, ps_born_s = line.split(" ")
+                ps_pid, ps_born = int(ps_pid_s), int(ps_born_s)
+                res = pw.verify_wrapper_absence(pw.Win32Runtime(), td, ps_pid, ps_born, timeout_ms=10000)
+                self.assertEqual(res, {"verified": True, "exitCode": 0, "handleSignaled": True})
+                self.assertEqual(attached.read_text(encoding="utf-8"), f"{ps_pid} {ps_born}")
+                self.assertEqual(proc.wait(timeout=5), 0)
+            finally:
+                if proc.poll() is None:
+                    proc.kill()
+                    proc.wait(timeout=5)
+                proc.stdout.close()
+                proc.stderr.close()
+
+    def test_wrapper_absence_fails_closed_on_alive_or_mismatched_wrapper(self) -> None:
+        # 1. Real sleeping Windows process triggers WRAPPER_STILL_ALIVE fail-closed
+        with tempfile.TemporaryDirectory() as td:
+            proc = subprocess.Popen(
+                ["powershell.exe", "-NoLogo", "-NoProfile", "-Command", "Start-Sleep -Seconds 5"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                creationflags=pw.CREATE_NO_WINDOW,
+            )
+            try:
+                rt = pw.Win32Runtime()
+                wh = rt.open_wrapper(proc.pid)
+                try:
+                    born = wh.born_filetime()
+                finally:
+                    wh.close()
+                with self.assertRaises(pw.GateError) as ctx:
+                    pw.verify_wrapper_absence(rt, td, proc.pid, born, timeout_ms=150)
+                self.assertEqual(ctx.exception.code, "WRAPPER_STILL_ALIVE")
+            finally:
+                proc.kill()
+                proc.wait(timeout=5)
+
+        # 2. Mocked run_parent verifies WRAPPER_IDENTITY, WRAPPER_STILL_ALIVE, and WRAPPER_EXIT_NONZERO block launch
+        for case_name, wrapper, expected_reason in (
+            ("identity", FakeWrapper(born=999), "WRAPPER_IDENTITY"),
+            ("alive", FakeWrapper(wait_ok=False), "WRAPPER_STILL_ALIVE"),
+            ("nonzero", FakeWrapper(exit_code=7), "WRAPPER_EXIT_NONZERO"),
+        ):
+            with self.subTest(case=case_name), tempfile.TemporaryDirectory() as td:
+                repo, work, rt = _stage_synthetic_workspace(Path(td))
+                rt.wrapper = wrapper
+                with _patched_pins(work) as prep_sha:
+                    res = pw.run_parent(pw.EXPECTED_CANDIDATE_REVISION, prep_sha, str(work), str(repo), 1111, 134400000000000000, rt=rt)
+                self.assertEqual(res["status"], "STOP")
+                self.assertEqual(res["reason"], expected_reason)
+                self.assertFalse(res["issued"])
+                self.assertFalse(rt.shell_called)
+                self.assertFalse((work / "windows-attempt" / "outer.claim").exists())
+                self.assertTrue(wrapper.closed)
 
     def test_run_ps1_streamed_syntax_check_under_windows(self) -> None:
         run_ps1 = Path(__file__).resolve().with_name("run.ps1")

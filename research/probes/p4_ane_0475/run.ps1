@@ -3,7 +3,7 @@
 param([Parameter(Mandatory=$true)][string]$RecoveryRevision)
 $CandidateRevision='c0a858e78390e21a9661e95404de30546ceb8d79'
 $PreparedSha256='dae9512da83672102494a122d1d84dc63993c01f4ea493a0ca3b4976adfb5527'
-$ParentWaitBlob='3ad5c6670d1938979d2d6be11b71dff441d688d5'
+$ParentWaitBlob='dfde05eed05e71e23595d0971b228b0aa5a092ab'
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 function Need($ok,[string]$code){if(-not $ok){throw $code}}
@@ -166,20 +166,30 @@ try{
  $prep=$null;$expected=$null;$actual=$null;$a=$null;$o=$null;$e=$null;$c=$null;$parentWaitText=$null;$build=$null;$pb=$null;$rows=$null
  [GC]::Collect();[GC]::WaitForPendingFinalizers();[GC]::Collect()
  $wp=[Diagnostics.Process]::GetCurrentProcess();$wp.Refresh();$wrapperBefore=$wp.PrivateMemorySize64
+ $wrapperBorn=$wp.StartTime.ToUniversalTime().ToFileTimeUtc()
  Need ($wrapperBefore -le 150000000) 'WRAPPER_RESOURCE'
- $receipt=[ordered]@{revision=$RecoveryRevision;sourceRevision=$CandidateRevision;preparedSha256=$PreparedSha256;parentWaitBlob=$ParentWaitBlob;parentRuntime='python312';wrapperPrivateBytesBeforeTarget=$wrapperBefore;reusedBinaries=5;sourcePins=125;preparedReceipts=10;previousEvidenceHashes=$priorPins;recompiled=$false}
+ $receipt=[ordered]@{revision=$RecoveryRevision;sourceRevision=$CandidateRevision;preparedSha256=$PreparedSha256;parentWaitBlob=$ParentWaitBlob;parentRuntime='python312';wrapperAbsenceHandoff=$true;wrapperPrivateBytesBeforeTarget=$wrapperBefore;reusedBinaries=5;sourcePins=125;preparedReceipts=10;previousEvidenceHashes=$priorPins;recompiled=$false}
  Save (Join-Path $fresh 'recovery.receipt.json') ($receipt|ConvertTo-Json -Depth 4 -Compress)
  $receipt=$null;$priorPins=$null
  [GC]::Collect();[GC]::WaitForPendingFinalizers();[GC]::Collect()
  $step='PRE_TARGET_HEADROOM';$available=Reserve;Need ($available -ge 1500000000) 'START_HEADROOM'
  Need ((Blob $freshParentWait) -ceq $ParentWaitBlob) 'RECOVERY_PARENT_PIN'
- $step='TARGET';$boundaryReached=$true
- $rows=@(& $python -E -s -B $freshParentWait --candidate-revision $CandidateRevision --prepared-sha256 $PreparedSha256 --work-dir $fresh --repo-root $root);$exit=$LASTEXITCODE
- Need ($exit -eq 0 -and $rows.Count -eq 1 -and $rows[0].Length -le 8192) 'TARGET_RESULT_UNKNOWN'
- $result=$rows[0]|ConvertFrom-Json;Need ($result.status -cin @('COMPLETE','STOP') -and $result.noReplay -is [bool] -and $result.noReplay -and $result.issued -is [bool]) 'TARGET_RESULT_UNKNOWN'
- $wp.Refresh();$wrapperAfter=$wp.PrivateMemorySize64
- $result|Add-Member -NotePropertyName wrapperGate -NotePropertyValue ([ordered]@{beforeBytes=$wrapperBefore;afterBytes=$wrapperAfter})
- Emit ($result|ConvertTo-Json -Depth 6 -Compress)
+ $step='HANDOFF'
+ function QuoteArg([string]$v){Need ($v.IndexOf('"') -lt 0 -and -not $v.EndsWith('\')) 'ARG_QUOTE';'"'+$v+'"'}
+ $argLine=(@('-E','-s','-B',$freshParentWait,'--candidate-revision',$CandidateRevision,'--prepared-sha256',$PreparedSha256,'--work-dir',$fresh,'--repo-root',$root,'--wrapper-pid',"$PID",'--wrapper-born',"$wrapperBorn",'--copy-clipboard','--pause-after-result')|ForEach-Object{QuoteArg $_}) -join ' '
+ $child=Start-Process -FilePath $python -ArgumentList $argLine -WorkingDirectory $root -PassThru
+ $attachedPath=Join-Path $fresh 'parent.attached';$expectedAttached="$PID $wrapperBorn";$handoffWatch=[Diagnostics.Stopwatch]::StartNew();$attached=$false
+ try{
+  while($handoffWatch.ElapsedMilliseconds -lt 10000){
+   if(Test-Path -LiteralPath $attachedPath){
+    try{if([IO.File]::ReadAllText($attachedPath,[Text.Encoding]::UTF8) -ceq $expectedAttached){$attached=$true;break}}catch [IO.IOException]{}
+   }
+   Need (-not $child.HasExited) 'PARENT_HANDOFF_FAILED'
+   Start-Sleep -Milliseconds 50
+  }
+  Need $attached 'PARENT_HANDOFF_FAILED'
+ }finally{$child.Dispose()}
+ [Environment]::Exit(0)
 }catch{
  $reason=$_.Exception.Message;if($reason -cnotmatch '^[A-Z_]{1,64}$'){$reason='RECOVERY_EXCEPTION'}
  Emit ([ordered]@{status='STOP';stage='NO_BUILD_RECOVERY';step=$step;reason=$reason;targetBoundaryReached=$boundaryReached;recompiled=$false;noReplay=$true}|ConvertTo-Json -Compress)
