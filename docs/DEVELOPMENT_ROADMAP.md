@@ -29,7 +29,7 @@ The A-series governs lifecycle authority; P-series is the adopted 33-check deliv
 | P9 | Integration, performance, security and recovery | Applicable AC-01 through AC-12 |
 | P10 | Packaging, installation and release readiness | AC-06/07/08/10; TG08 |
 
-P0 bounded delivery accepted EV-0110 (9/9, 3/3); P1 EV-0150 (5/5, 3/3); P2 EV-0223 (5/5 portable, 3/3 formal); P3 EV-0266 (5/5, 3/3); **P4 bounded accepted under ADR-050 + ADR-076 (`EV-0479` ANE 9/9, `EV-0480` FX-15; 5/5 bounded milestones, 2/3 formal checks, with installed/terminated-process `FX-14/P4-C02` and `TG02` explicitly deferred as mandatory `P9`/`P10` release obligations)**. Portable P5 active under ADR-024 + ADR-076. The EV-0156 diagnostic hold was fulfilled EV-0167. P5–P10 remain subject to the fixed sequence. Current status and next action belong to the scorecard and live state; the fixed milestone catalogue is not a second task queue. Owner adopted A5 [blueprint](implementation/A5_IMPLEMENTATION_BLUEPRINT.md) and [delivery matrix](implementation/A5_DELIVERY_MATRIX.json) with 33 check identities under ADR-024 phased portable A6 grant. Exact empirical thresholds, conditional check disposition and applicable gate prerequisites remain outstanding. ADR-025/026 authorized bounded native P0 feasibility/implementation and synthetic integration; their P0 purposes are completed. ADR-031/032/034 later bounded target purposes are fulfilled. No replay, new native scope or A7 authority. P10 may span A7; release is separate. Map shared checks without double counting product credit. Optional AI and Explorer do not enlarge the 12-family denominator without explicit owner decision.
+P0 bounded delivery accepted EV-0110 (9/9, 3/3); P1 EV-0150 (5/5, 3/3); P2 EV-0223 (5/5 portable, 3/3 formal); P3 EV-0266 (5/5, 3/3); **P4 bounded accepted under ADR-050 + ADR-076 (`EV-0479` ANE 9/9, `EV-0480` FX-15; 5/5 bounded milestones, 2/3 formal checks, with installed/terminated-process `FX-14/P4-C02` and `TG02` explicitly deferred as mandatory `P9`/`P10` release obligations)**; **P5 bounded accepted under ADR-077 (`EV-0481..0483`, 5/5 portable milestones, 3/3 portable checks `FX-16..18`, with target-specific worker packaging, `TG03-E05` resource measurements, and production corpus accuracy certification explicitly deferred to `P9`/`P10` as mandatory `TG03` release obligations)**. Portable P6 active under ADR-024 + ADR-077 (`P6-M01..M03` / `FX-19..20` verified `EV-0484`). The EV-0156 diagnostic hold was fulfilled EV-0167. P5–P10 remain subject to the fixed sequence. Current status and next action belong to the scorecard and live state; the fixed milestone catalogue is not a second task queue. Owner adopted A5 [blueprint](implementation/A5_IMPLEMENTATION_BLUEPRINT.md) and [delivery matrix](implementation/A5_DELIVERY_MATRIX.json) with 33 check identities under ADR-024 phased portable A6 grant. Exact empirical thresholds, conditional check disposition and applicable gate prerequisites remain outstanding. ADR-025/026 authorized bounded native P0 feasibility/implementation and synthetic integration; their P0 purposes are completed. ADR-031/032/034 later bounded target purposes are fulfilled. No replay, new native scope or A7 authority. P10 may span A7; release is separate. Map shared checks without double counting product credit. Optional AI and Explorer do not enlarge the 12-family denominator without explicit owner decision.
 
 ## Reporting discipline
 
@@ -103,9 +103,9 @@ Dependencies: P3. Applicable gates: TG02 (deferred to P9/P10 under ADR-076), TG0
 | P4-M04 | In-app fallback and obsolete-alert prevention | P4-C03 / FX-15 | Changed dates, completion and withdrawal reconcile obsolete intents; no duplicate alerts; upcoming/overdue correct, denied/unsupported honest, and external IDs enumerated (`EV-0480`). |
 | P4-M05 | Integrated reminder journey | P4-C01 / FX-13; P4-C03 / FX-15; ANE 9/9 | Actual reminder management, fallback, restart, browser/keyboard walkthrough (`EV-0300`), and reconciled ANE/outbox checks (`EV-0479`/`EV-0480`); installed native journey deferred to `P9`/`P10` (`ADR-076`). |
 
-### P5: Documents and evidence review (5 milestones)
+### P5: Documents and evidence review (5 milestones; bounded portable closure EV-0484 under ADR-077)
 
-Dependencies: P1, P2. Applicable gates: TG03, TG05, TG08. AC: AC-02, AC-06, AC-08. Formal closure: P5-C01, P5-C02, P5-C03; see original fixture specifications. Status: not started in current scorecard; this is a fixed reporting baseline, not new execution authority.
+Dependencies: P1, P2. Applicable gates: TG03 (target packaging/resource `TG03-E05` & production corpus certification deferred to P9/P10 under ADR-077), TG05, TG08. Formal closure: P5-C01 (`EV-0481`), P5-C02 (`EV-0482` bounded portable), P5-C03 (`EV-0483` bounded portable). Current milestone and earned counts: see [scorecard](PROJECT_STATUS_CURRENT.md).
 
 | Milestone | Deliverable | Existing check / fixture trace | Completion evidence required |
 | --- | --- | --- | --- |
@@ -115,9 +115,9 @@ Dependencies: P1, P2. Applicable gates: TG03, TG05, TG08. AC: AC-02, AC-06, AC-0
 | P5-M04 | Bounded document worker and manual fallback | P5-C03 / FX-18 | Cancel, terminate and reap; reject malformed/forged/cross-scope output and path attacks; manual fallback; no private path leakage. |
 | P5-M05 | Integrated source review journey | P5-C01 / FX-16; P5-C02 / FX-17; P5-C03 / FX-18 | Demonstrate import, review, reject/correct and recover in actual interface; verified custody and approved corpus evidence. |
 
-### P6: Academic updates and revisions (5 milestones)
+### P6: Academic updates and revisions (5 milestones; active under ADR-024 + ADR-077)
 
-Dependencies: P3, P4, P5. Applicable gates: TG04, TG05, TG02. AC: AC-04, AC-05, AC-11. Formal closure: P6-C01, P6-C02, P6-C03; see original fixture specifications. Status: not started in current scorecard; this is a fixed reporting baseline, not new execution authority.
+Dependencies: P3, P4, P5. Applicable gates: TG04, TG05, TG02. AC: AC-04, AC-05, AC-11. Formal checks: P6-C01 (`passed` EV-0484), P6-C02 (`passed` EV-0484), P6-C03 (`FX-21` next); current milestone counts in [scorecard](PROJECT_STATUS_CURRENT.md).
 
 | Milestone | Deliverable | Existing check / fixture trace | Completion evidence required |
 | --- | --- | --- | --- |

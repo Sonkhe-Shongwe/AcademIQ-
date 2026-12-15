@@ -371,7 +371,12 @@
           "evidence": "docs/evidence/2026-12-15-EV-0483-p5-m04-m05-worker-fx18-and-integrated-review.md"
         }
       ],
-      "status": "in_progress"
+      "status": "accepted",
+      "boundedClosureAdr": "ADR-077",
+      "deferredTargetObligations": [
+        "TG03-E05 target worker packaging and resource measurements",
+        "TG03 owner-reviewed production corpus accuracy certification"
+      ]
     },
     {
       "id": "P6",
@@ -395,14 +400,14 @@
         {
           "id": "P6-C01",
           "description": "Typed diff and provenance; conflict/unknown/rejection leave authoritative facts unchanged",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-15-EV-0484-adr077-p5-bounded-closure-and-p6-m01-m03.md"
         },
         {
           "id": "P6-C02",
           "description": "Versioned atomic apply and corrections; protect locked/completed work and personal targets",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-15-EV-0484-adr077-p5-bounded-closure-and-p6-m01-m03.md"
         },
         {
           "id": "P6-C03",
@@ -411,7 +416,7 @@
           "evidence": null
         }
       ],
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "P7",

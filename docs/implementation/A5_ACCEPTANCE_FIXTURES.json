@@ -389,8 +389,8 @@
       "route": "portable",
       "input": "A1 official 2027-02-01, candidate 2027-02-03; conflicting candidate 2027-02-04; reject or keep manual.",
       "expected": "Diff old/proposed plus actual source evidence; generic accept blocked for conflict; rejected/unknown leaves original unchanged.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-15-EV-0484-adr077-p5-bounded-closure-and-p6-m01-m03.md"
     },
     {
       "id": "FX-20",
@@ -410,8 +410,8 @@
       "route": "portable",
       "input": "Accept reviewed A1 change to 2027-02-03 and O2 addition; personal target 2027-01-30; locked/completed blocks; replay and stale update.",
       "expected": "One atomic revision/addition and event; target and protected work unchanged; stale/replay safe; correction new revision.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-15-EV-0484-adr077-p5-bounded-closure-and-p6-m01-m03.md"
     },
     {
       "id": "FX-21",
