@@ -30,7 +30,61 @@ function revisionPort({db,w,guard,record,sources,modules,dates}){
   extractionTarget(moduleId,sourceRevisionId){guard();if(!id(moduleId)||!id(sourceRevisionId))fail('INVALID_INPUT');const rev=db.prepare('SELECT r.id,r.source_id,r.module_id,r.blob_id,r.previous_id,b.sha256,b.byte_length,b.media_type,b.storage_key,b.state AS blob_state FROM source_revision r JOIN document_blob b ON b.id=r.blob_id AND b.workspace_id=r.workspace_id WHERE r.workspace_id=? AND r.id=? AND r.module_id=?').get(w,sourceRevisionId,moduleId);if(!rev)fail('PERMISSION_DENIED');const {s,m}=context(rev.source_id,moduleId);if(rev.blob_state!=='AVAILABLE')fail('CONFLICT');return {rev,affected:[w,s.id,m.module.id,m.programmeId,...m.memberships.map(x=>x.period_id)]};},
   priorRevisionValidCandidates(sourceId,moduleId,previousRevisionId){context(sourceId,moduleId);if(!id(previousRevisionId))return [];return db.prepare("SELECT c.id,c.field,c.value_json,c.evidence_id,j.revision_id FROM fact_candidate c JOIN extraction_job j ON j.id=c.job_id AND j.module_id=c.module_id AND j.workspace_id=c.workspace_id WHERE c.workspace_id=? AND c.module_id=? AND j.source_id=? AND j.revision_id=? AND c.evidence_state IN ('VALID','CONFLICTING') ORDER BY c.id LIMIT 500").all(w,moduleId,sourceId,previousRevisionId);},
   listExtractionJobs(moduleId,after='',limit=50){sources.overview(moduleId);page(after,limit);return db.prepare('SELECT id,workspace_id,module_id,source_id,revision_id,input_digest,state,limits_json,adapter_version,attempt FROM extraction_job WHERE workspace_id=? AND module_id=? AND id>? ORDER BY id LIMIT ?').all(w,moduleId,after,limit);},
+  jobById(jobId){guard();if(!id(jobId))fail('INVALID_INPUT');const row=db.prepare('SELECT id,workspace_id,module_id,source_id,revision_id,input_digest,state,limits_json,adapter_version,attempt FROM extraction_job WHERE workspace_id=? AND id=?').get(w,jobId);if(!row)return null;sources.overview(row.module_id);return row;},
   candidatesWithAnchors(moduleId,after='',limit=50){sources.overview(moduleId);page(after,limit);return db.prepare('SELECT c.id,c.module_id,c.job_id,c.evidence_id,c.field,c.value_json,c.origin,c.evidence_state,c.review_state,c.version,j.source_id,j.revision_id,a.id AS anchor_id,a.page_index,a.printed_label,a.section,a.locator_json FROM fact_candidate c JOIN extraction_job j ON j.id=c.job_id AND j.module_id=c.module_id AND j.workspace_id=c.workspace_id LEFT JOIN evidence_link e ON e.id=c.evidence_id AND e.module_id=c.module_id AND e.workspace_id=c.workspace_id LEFT JOIN source_anchor a ON a.id=e.anchor_id AND a.revision_id=e.revision_id AND a.source_id=e.source_id AND a.workspace_id=e.workspace_id WHERE c.workspace_id=? AND c.module_id=? AND c.id>? ORDER BY c.id LIMIT ?').all(w,moduleId,after,limit);},
+  beginExtractionJob(cmd,jobInfo){const p=cmd.payload,{rev}=this.extractionTarget(p.moduleId,p.sourceRevisionId);if(!jobInfo||!digest(jobInfo.inputDigest)||typeof jobInfo.adapterVersion!=='string'||!jobInfo.adapterVersion.trim()||!Number.isInteger(jobInfo.attempt)||jobInfo.attempt<1)fail('INVALID_INPUT');
+   const jobId='job-'+randomUUID();const limitsJson=JSON.stringify(jobInfo.limits??{});
+   db.prepare("INSERT INTO extraction_job VALUES(?,?,?,?,?,?,'RUNNING',?,?,?)").run(jobId,w,p.moduleId,rev.source_id,rev.id,jobInfo.inputDigest,limitsJson,jobInfo.adapterVersion,jobInfo.attempt);
+   record(cmd,jobId,1,{moduleId:p.moduleId,sourceId:rev.source_id,revisionId:rev.id,jobId,state:'RUNNING'});
+   return Object.freeze({jobId,state:'RUNNING',revisionId:rev.id,sourceId:rev.source_id,moduleId:p.moduleId,attempt:jobInfo.attempt});
+  },
+  finalizeExtractionJob(cmd,jobId,finalInfo,items=[]){if(!id(jobId)||!finalInfo||!['SUCCEEDED','PARTIAL','FAILED','CANCELLED','TIMED_OUT'].includes(finalInfo.state)||!Array.isArray(items)||items.length>500)fail('INVALID_INPUT');
+   const row=db.prepare('SELECT * FROM extraction_job WHERE workspace_id=? AND id=?').get(w,jobId);
+   if(!row)fail('PERMISSION_DENIED');
+   if(row.state!=='RUNNING')fail('CONFLICT');
+   const isSuccess=finalInfo.state==='SUCCEEDED'||finalInfo.state==='PARTIAL';
+   if(!isSuccess&&items.length>0)fail('INVALID_INPUT');
+   let priorLimits={};try{priorLimits=JSON.parse(row.limits_json);}catch{priorLimits={};}
+   const mergedLimits={...priorLimits,...(finalInfo.limits&&typeof finalInfo.limits==='object'&&!Array.isArray(finalInfo.limits)?finalInfo.limits:{}),manualFallbackRequired:!isSuccess,failureCode:finalInfo.failureCode??null,reaped:!!finalInfo.reaped};
+   const limitsJson=JSON.stringify(mergedLimits);
+   if(Buffer.byteLength(limitsJson)>8192)fail('INVALID_INPUT');
+   if(db.prepare("UPDATE extraction_job SET state=?,limits_json=? WHERE workspace_id=? AND id=? AND state='RUNNING'").run(finalInfo.state,limitsJson,w,jobId).changes!==1)fail('CONFLICT');
+   const created=[];
+   for(const item of items){
+    if(!item||typeof item.field!=='string'||!item.field.trim()||item.field.length>128||!['VALID','MISSING','AMBIGUOUS','CONFLICTING','UNSUPPORTED'].includes(item.evidenceState)||(item.pageIndex!==null&&(!Number.isSafeInteger(item.pageIndex)||item.pageIndex<0||item.pageIndex>2147483647))||(item.printedLabel!==null&&(typeof item.printedLabel!=='string'||!item.printedLabel.trim()||item.printedLabel.length>64))||(item.section!==null&&(typeof item.section!=='string'||!item.section.trim()||item.section.length>160))||!item.locator||typeof item.locator!=='object'||Array.isArray(item.locator))fail('INVALID_INPUT');
+    const locJson=JSON.stringify(item.locator),valJson=JSON.stringify(item.value);
+    if(Buffer.byteLength(locJson)>4096||Buffer.byteLength(valJson)>16384)fail('INVALID_INPUT');
+    const anchorId='anc-'+randomUUID(),evidenceId='evd-'+randomUUID(),candidateId='cand-'+randomUUID();
+    db.prepare('INSERT INTO source_anchor VALUES(?,?,?,?,?,?,?,?)').run(anchorId,row.revision_id,row.source_id,w,item.pageIndex,item.printedLabel,item.section,locJson);
+    db.prepare('INSERT INTO evidence_link VALUES(?,?,?,?,?,?)').run(evidenceId,w,row.module_id,row.source_id,row.revision_id,anchorId);
+    db.prepare("INSERT INTO fact_candidate VALUES(?,?,?,?,?,?,?,'SOURCE',?,'PENDING',1)").run(candidateId,w,row.module_id,jobId,evidenceId,item.field,valJson,item.evidenceState);
+    created.push(Object.freeze({candidateId,evidenceId,anchorId,field:item.field,evidenceState:item.evidenceState,reviewState:'PENDING',pageIndex:item.pageIndex,printedLabel:item.printedLabel}));
+   }
+   record(cmd,jobId,1,{moduleId:row.module_id,sourceId:row.source_id,revisionId:row.revision_id,jobId,state:finalInfo.state,manualFallbackRequired:!isSuccess,failureCode:finalInfo.failureCode??null,reaped:!!finalInfo.reaped,candidateCount:created.length});
+   return Object.freeze({jobId,state:finalInfo.state,revisionId:row.revision_id,sourceId:row.source_id,moduleId:row.module_id,manualFallbackRequired:!isSuccess,failureCode:finalInfo.failureCode??null,reaped:!!finalInfo.reaped,candidateIds:Object.freeze(created.map(c=>c.candidateId)),candidates:Object.freeze(created)});
+  },
+  cancelExtractionJob(cmd,jobId,meta={}){if(!id(jobId))fail('INVALID_INPUT');
+   const row=db.prepare('SELECT * FROM extraction_job WHERE workspace_id=? AND id=?').get(w,jobId);
+   if(!row)fail('PERMISSION_DENIED');sources.overview(row.module_id);
+   if(row.state==='CANCELLED'){return Object.freeze({jobId:row.id,state:'CANCELLED',revisionId:row.revision_id,sourceId:row.source_id,moduleId:row.module_id,manualFallbackRequired:true,failureCode:'CANCELLED_BY_USER',reaped:!!meta.reaped});}
+   if(row.state!=='RUNNING')fail('CONFLICT');
+   let priorLimits={};try{priorLimits=JSON.parse(row.limits_json);}catch{priorLimits={};}
+   const limitsJson=JSON.stringify({...priorLimits,manualFallbackRequired:true,failureCode:'CANCELLED_BY_USER',reaped:!!meta.reaped});
+   if(db.prepare("UPDATE extraction_job SET state='CANCELLED',limits_json=? WHERE workspace_id=? AND id=? AND state='RUNNING'").run(limitsJson,w,row.id).changes!==1)fail('CONFLICT');
+   record(cmd,row.id,1,{moduleId:row.module_id,sourceId:row.source_id,revisionId:row.revision_id,jobId:row.id,state:'CANCELLED',manualFallbackRequired:true,reaped:!!meta.reaped});
+   return Object.freeze({jobId:row.id,state:'CANCELLED',revisionId:row.revision_id,sourceId:row.source_id,moduleId:row.module_id,manualFallbackRequired:true,failureCode:'CANCELLED_BY_USER',reaped:!!meta.reaped});
+  },
+  reconcileInterruptedJobs(cmd){guard();const running=db.prepare("SELECT id,module_id,source_id,revision_id,limits_json FROM extraction_job WHERE workspace_id=? AND state='RUNNING' ORDER BY id LIMIT 100").all(w);
+   if(!running.length)return Object.freeze({count:0,jobIds:Object.freeze([])});
+   const recovered=[];
+   for(const row of running){
+    let priorLimits={};try{priorLimits=JSON.parse(row.limits_json);}catch{priorLimits={};}
+    const limitsJson=JSON.stringify({...priorLimits,recoveredAfterRestart:true,manualFallbackRequired:true,failureCode:'INTERRUPTED_RESTART'});
+    if(db.prepare("UPDATE extraction_job SET state='FAILED',limits_json=? WHERE workspace_id=? AND id=? AND state='RUNNING'").run(limitsJson,w,row.id).changes===1)recovered.push(row.id);
+   }
+   if(cmd&&recovered.length)record(cmd,recovered[0],1,{recoveredJobIds:recovered,state:'FAILED',failureCode:'INTERRUPTED_RESTART',manualFallbackRequired:true});
+   return Object.freeze({count:recovered.length,jobIds:Object.freeze(recovered)});
+  },
   recordExtraction(cmd,jobInfo,items){const p=cmd.payload,{rev}=this.extractionTarget(p.moduleId,p.sourceRevisionId);if(!jobInfo||!['SUCCEEDED','PARTIAL','FAILED'].includes(jobInfo.state)||!digest(jobInfo.inputDigest)||typeof jobInfo.adapterVersion!=='string'||!jobInfo.adapterVersion.trim()||!Number.isInteger(jobInfo.attempt)||jobInfo.attempt<1||!Array.isArray(items)||items.length>500)fail('INVALID_INPUT');
    const jobId='job-'+randomUUID();const limitsJson=JSON.stringify(jobInfo.limits??{});
    db.prepare('INSERT INTO extraction_job VALUES(?,?,?,?,?,?,?,?,?,?)').run(jobId,w,p.moduleId,rev.source_id,rev.id,jobInfo.inputDigest,jobInfo.state,limitsJson,jobInfo.adapterVersion,jobInfo.attempt);

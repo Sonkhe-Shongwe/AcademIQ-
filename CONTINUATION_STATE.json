@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P5 Documents and evidence review: P5-M04 Bounded Worker & Manual Fallback / FX-18 next)",
+      "title": "Working vertical slices (P5 Documents and evidence review: P5-M01..M05 bounded portable verified; formal bounded P5 closure adjudication / TG03-E05 next before P6)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
@@ -111,7 +111,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12; foundation 0/4; original delivery checks 16/33 (48.5%), packages 5/11 closed (45.5%), P0-P4 bounded accepted (P4 under ADR-050 + ADR-076 with ANE 9/9 and FX-13/15; installed/terminated-process P4-C02/FX-14 & TG02 explicitly unexecuted and deferred to P9/P10). P5 active (3/5 milestones verified [P5-M01..M03], 2/3 checks [P5-C01/FX-16, P5-C02/FX-17 bounded portable]; next P5-M04/FX-18). All 8 TG and 37 full groups open. Optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+    "summary": "AC 0/12; foundation 0/4; original delivery checks 17/33 (51.5%), packages 5/11 closed (45.5%), P0-P4 bounded accepted (P4 under ADR-050 + ADR-076 with ANE 9/9 and FX-13/15; installed/terminated-process P4-C02/FX-14 & TG02 explicitly unexecuted and deferred to P9/P10). P5 bounded portable verified (5/5 milestones [P5-M01..M05], 3/3 bounded portable checks [P5-C01/FX-16, P5-C02/FX-17, P5-C03/FX-18]; TG03-E05 target packaging/resource benchmarks & formal bounded P5 closure adjudication open before P6). All 8 TG and 37 full groups open. Optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -1476,6 +1476,41 @@
       "path": "docs/evidence/2026-12-15-EV-0482-p5-m02-m03-extraction-and-fx17-corpus.md",
       "purpose": "EV-0482 P5-M02 extraction/anchors and P5-M03 FX-17/P5-C02 bounded portable verification record (65/65 WSL checks, 15 TP / 0 FP / 0 FN, 15/15 anchors; P5 3/5 milestones, 2/3 formal checks; overall 16/33).",
       "status": "verified"
+    },
+    {
+      "path": "src/portable/core/document_extraction_worker.cjs",
+      "purpose": "EV-0483 P5-M04 isolated child document extraction worker operating strictly on in-memory stdin bytes (16 MiB cap, sha256 check, zero DB/custodyRoot/fs path access).",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/document_worker_coordinator.cjs",
+      "purpose": "EV-0483 P5-M04 bounded worker coordinator: configurable timeout/SIGKILL reap (ESRCH), CancelJob abort, prototype/scope/anchor/stdout-limit/path-leak rejection, stderr discard, and startup RUNNING->FAILED recovery.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/workspace/document_review_ui.cjs",
+      "purpose": "EV-0483 P5-M05 integrated portable source review UI rendering opaque handle import, bounded extraction jobs, anchor badges, evidence-gated candidate decisions, and manual assessment fallback guidance.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/p5_bounded_worker_fx18.test.cjs",
+      "purpose": "EV-0483 FX-18 / P5-C03 suite (6/6 pass in WSL Node v22.16.0): happy path + ESRCH reap, timeout + manual fallback, live CancelJob, forged/cross-scope/flood/path attacks, oversized/executable/xmod rejections, and crash-restart recovery.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/p5_document_review_browser_host.cjs",
+      "purpose": "EV-0483 P5-M05 synthetic loopback workspace + document review host supporting private cold-restart control.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/p5_document_review_browser.py",
+      "purpose": "EV-0483 P5-M05 Chromium 143.0.7499.4 Playwright keyboard/responsive source review journey (18/18 pass, zero page errors, zero leaked paths).",
+      "status": "tested"
+    },
+    {
+      "path": "docs/evidence/2026-12-15-EV-0483-p5-m04-m05-worker-fx18-and-integrated-review.md",
+      "purpose": "EV-0483 P5-M04 / FX-18 bounded worker and P5-M05 integrated Chromium source review verification record (90/90 WSL checks across 7 suites; P5 5/5 milestones, 3/3 bounded portable checks; overall 17/33).",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1484,10 +1519,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0482 implements and verifies P5-M02 (Extraction and source anchors) and P5-M03 (FX-17 / P5-C02 bounded portable held-out corpus evaluation) in isolated WSL Ubuntu-24.04 companion (~/.academiq-p1-verification/ev0482-p5m02, Node v22.16.0, SQLite 3.49.1, POSIX 0700/0600 custody): 65/65 checks passed (0 failed, 0 skipped) across p5_extraction_fx17.test.cjs + p5_document_import_fx16.test.cjs + fx15_reminder_reconciliation.test.cjs (7/7, 3,770.78 ms), revision_records.test.cjs (19/19), file_custody.test.cjs (22/22), and source_records.test.cjs (17/17). FX17_EVALUATION_REPORT (manifestSha256 2ffa1eccc906c2f2b7498dc0b03db2077505c87bd2d79156d775677916af5336, 7 documents): 15 TP / 0 FP / 0 FN (precision 1.0, recall 1.0), 15/15 anchor exact matches (100%), 9 pending valid confirmable candidates, 6 flagged for manual resolution, zeroFabricatedConfirmedFacts=true, 362.036 ms. P5 3/5 milestones & 2/3 checks (FX-16/P5-C01, FX-17/P5-C02 bounded portable); overall 16/33 checks (48.5%), 5/11 packages closed.",
+    "evidenceSummary": "EV-0483 implements and verifies P5-M04 (FX-18 / P5-C03 bounded child extraction worker, cancellation/timeout/reap, adversarial output/path rejection, crash-restart recovery, manual fallback) and P5-M05 (Integrated HTTP + Chromium 143.0.7499.4 source review browser journey) in isolated WSL Ubuntu-24.04 companion (~/.academiq-p1-verification/ev0483-p5m04-m05, Node v22.16.0, SQLite 3.49.1, POSIX 0700/0600 custody): 90/90 checks passed (0 failed, 0 skipped) across p5_bounded_worker_fx18.test.cjs + p5_extraction_fx17.test.cjs + p5_document_import_fx16.test.cjs + fx15_reminder_reconciliation.test.cjs (13/13, 4,728.07 ms; FX-17 15 TP / 0 FP / 0 FN, 15/15 anchors), revision_records.test.cjs (19/19), file_custody.test.cjs (22/22), source_records.test.cjs (17/17), integrated_workspace_http.test.cjs (1/1, 3,004.50 ms), and p5_document_review_browser.py (18/18 Chromium). P5 5/5 milestones & 3/3 bounded portable checks; overall 17/33 checks (51.5%), 5/11 packages formally closed pending TG03-E05 / P5 closure adjudication.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
-      "Remaining 17 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076) plus P5-C03 and P6-P10 checks (16 checks).",
+      "Remaining 16 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076) plus P6-P10 checks (15 checks).",
       "TG01-TG08 (37 full experiment groups incomplete; TG02 deferred to P9/P10 under ADR-076)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
       "Broader accessibility, supported-target runtime and rights verification"
@@ -1527,7 +1562,8 @@
       "P4-C01",
       "P4-C03",
       "P5-C01",
-      "P5-C02"
+      "P5-C02",
+      "P5-C03"
     ],
     "sourceRevision": {
       "headSha": null,
@@ -1649,7 +1685,7 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "55ef925f04f12edace11970efa1471297f41e7d5",
+      "headSha": "10b92e98c588c6a9d1e1ecd4ad85d51dc050afea",
       "treeHash": null,
       "dirty": false,
       "unpushedCommits": 0,
@@ -1660,7 +1696,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "55ef925f04f12edace11970efa1471297f41e7d5",
+      "remoteHeadSha": "10b92e98c588c6a9d1e1ecd4ad85d51dc050afea",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1669,7 +1705,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0482 complete: P5-M02 extraction/anchors and P5-M03 FX-17/P5-C02 bounded portable verified (65/65 WSL tests, 15 TP / 0 FP / 0 FN, 15/15 anchors; P5 3/5, 2/3; overall 16/33 checks, 5/11 packages closed). Next: P5-M04 (Bounded Document Worker & Manual Fallback / FX-18) with child-worker cancel/timeout/reap, forged/cross-scope/path-attack rejection, manual fallback, and zero raw path leakage, followed by P5-M05 integrated P5 closure.",
+  "nextAuthorizedAction": "EV-0483 complete: P5-M04 (FX-18 / P5-C03 bounded worker) and P5-M05 (Integrated Chromium 143.0.7499.4 source review journey) verified (90/90 WSL checks across 7 suites; P5 5/5 milestones, 3/3 bounded portable checks; overall 17/33 checks, 5/11 packages formally closed). Next: Formal bounded P5 closure adjudication & TG03-E05 target packaging/resource disposition under ADR-024 + ADR-076 before advancing into P6 (Academic updates and revisions).",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2242,6 +2278,10 @@
     {
       "path": "docs/evidence/2026-12-15-EV-0482-p5-m02-m03-extraction-and-fx17-corpus.md",
       "role": "EV-0482 P5-M02 extraction/anchors and P5-M03 FX-17 held-out corpus evaluation (15 TP / 0 FP / 0 FN, 65/65 WSL tests)."
+    },
+    {
+      "path": "docs/evidence/2026-12-15-EV-0483-p5-m04-m05-worker-fx18-and-integrated-review.md",
+      "role": "EV-0483 P5-M04 bounded worker (FX-18) and P5-M05 integrated Chromium source review journey (90/90 WSL tests, 18/18 Chromium)."
     }
   ],
   "existingGovernance": {
@@ -2274,6 +2314,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "bea717cff25d85001014a93c0898829fe35cbd12f9281ee4f322d151b4a0a4ab"
+    "canonicalSha256": "9efc32a8c1b60746ebadf0153c294f9d0618f35cd4665991793c26c0cb4f8bd0"
   }
 }

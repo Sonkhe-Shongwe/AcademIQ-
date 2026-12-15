@@ -4,6 +4,7 @@ const {renderAssessments}=require('./assessment_ui.cjs');
 const {renderTasks}=require('./task_ui.cjs');
 const {renderOverview}=require('./overview_ui.cjs');
 const {renderCalendar}=require('./calendar_ui.cjs');
+const {renderDocumentReview}=require('./document_review_ui.cjs');
 function render(a,q,ui){
  const {esc,link,input,options,form}=ui, size=20;
  const lookup=(kind,id)=>{const r=a[kind](id);if(!r)throw Error('NOT_FOUND');return r;};
@@ -37,11 +38,14 @@ function render(a,q,ui){
  const memberships=a.memberships(m.id),active=a.moduleActivity(m.id).active;
  body+='<h1>'+info(m)+'</h1><p>Module identity: '+esc(m.id)+'</p>'+section('Academic periods',ul(memberships.map(x=>'<a href="'+link('period',x.period_id)+'">'+info(lookup('period',x.period_id))+'</a> '+(x.is_home?'(Home)':'(Additional)'))));
  if(active){const pp=periodChoices();body+=section('Edit module',form('EditModule',{moduleId:m.id},details(m),'Save module'))+section('Edit memberships',pp===null?boundedChoices:form('SetModulePeriods',{moduleId:m.id},choices(pp,memberships),'Save memberships'));}
- if(ui.assessment)body+=renderAssessments(a,q,ui,m,active);
- const sourceView=page('sources',(c,n)=>a.workspaceRead('sources',m.id,c,n),rr=>ul(rr.map(s=>esc(s.title)+' ('+esc(s.kind)+')'+(active&&s.kind==='DOCUMENT'&&!s.archived?' <a href="'+esc(url('source',s.id))+'">View revisions</a>':''))));
- body+=section('Academic sources',sourceView+(active?form('RegisterSource',{moduleId:m.id},input('title','Source title','','text',true),'Register logical source')+page('available',(c,n)=>a.list('academic_source',c,n),rr=>rr.length?form('AssociateSource',{moduleId:m.id},'<label for="source-association">Source to associate</label><select id="source-association" name="sourceId">'+options(rr.map(s=>({id:s.id,label:s.title})))+'</select>','Associate source'):''):'')+'<small>Logical references only; file import is not available here.</small>');
- if(active&&q.has('source')){const sid=q.get('source');body+=section('Source revisions',page('revisions',(c,n)=>a.revisionsForSource(sid,m.id,c,n),rr=>ul(rr.map(r=>esc(r.id)+' · Effective: '+esc(r.effective_date??'Unknown')+' · Previous: '+esc(r.previous_id??'None'))),'id',false,url('source',sid)));}
- if(active)body+=section('Candidate information (not confirmed)',page('candidates',(c,n)=>a.candidatesForModule(m.id,c,n),rr=>ul(rr.map(r=>esc(r.field)+': '+esc(r.value_json)+' · '+esc(r.review_state)))));
+ if(ui.assessment)body+=ui.documents?'<div id="manual-assessment-fallback">'+renderAssessments(a,q,ui,m,active)+'</div>':renderAssessments(a,q,ui,m,active);
+ if(ui.documents)body+=renderDocumentReview(a,q,ui,m,active);
+ else{
+  const sourceView=page('sources',(c,n)=>a.workspaceRead('sources',m.id,c,n),rr=>ul(rr.map(s=>esc(s.title)+' ('+esc(s.kind)+')'+(active&&s.kind==='DOCUMENT'&&!s.archived?' <a href="'+esc(url('source',s.id))+'">View revisions</a>':''))));
+  body+=section('Academic sources',sourceView+(active?form('RegisterSource',{moduleId:m.id},input('title','Source title','','text',true),'Register logical source')+page('available',(c,n)=>a.list('academic_source',c,n),rr=>rr.length?form('AssociateSource',{moduleId:m.id},'<label for="source-association">Source to associate</label><select id="source-association" name="sourceId">'+options(rr.map(s=>({id:s.id,label:s.title})))+'</select>','Associate source'):''):'')+'<small>Logical references only; file import is not available here.</small>');
+  if(active&&q.has('source')){const sid=q.get('source');body+=section('Source revisions',page('revisions',(c,n)=>a.revisionsForSource(sid,m.id,c,n),rr=>ul(rr.map(r=>esc(r.id)+' · Effective: '+esc(r.effective_date??'Unknown')+' · Previous: '+esc(r.previous_id??'None'))),'id',false,url('source',sid)));}
+  if(active)body+=section('Candidate information (not confirmed)',page('candidates',(c,n)=>a.candidatesForModule(m.id,c,n),rr=>ul(rr.map(r=>esc(r.field)+': '+esc(r.value_json)+' · '+esc(r.review_state)))));
+ }
  if(ui.taskManagement)body+=renderTasks(a,q,ui,m,active);
  else {
  body+=section('Active work',active?page('open',(c,n)=>a.activeTasks(m.id,c,n),rr=>ul(rr.map(t=>esc(t.title))))+page('pending',(c,n)=>a.pendingReminders(m.id,c,n),rr=>ul(rr.map(r=>'Desired reminder · '+esc(new Date(r.trigger_utc_ms).toISOString()))),'occurrence_id')+'<small>No native delivery.</small>'+form('CreateTask',{moduleId:m.id},input('title','Task title','','text',true)+input('minutes','Remaining minutes','30','number',true)+input('date','Target date (optional)','','date'),'Create task'):'<p>Active work and reminders suppressed.</p>');

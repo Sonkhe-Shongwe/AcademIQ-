@@ -367,8 +367,9 @@
       "route": "portable+target",
       "input": "Synthetic oversized/malformed file, cancellation and worker timeout, forged anchor, unauthorized module path, restart.",
       "expected": "Bounded termination/reap; reject forged and cross-scope output; prior facts unchanged; manual fallback; no raw private paths.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "note": "Bounded portable child extraction worker and Chromium integrated review verified (EV-0483); full TG03-E05 target worker packaging/resource measurements remain open.",
+      "evidence": "docs/evidence/2026-12-15-EV-0483-p5-m04-m05-worker-fx18-and-integrated-review.md"
     },
     {
       "id": "FX-19",
