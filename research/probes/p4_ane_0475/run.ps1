@@ -7,7 +7,7 @@ $ParentWaitBlob='3ad5c6670d1938979d2d6be11b71dff441d688d5'
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 function Need($ok,[string]$code){if(-not $ok){throw $code}}
-function Hash($p){(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant()}
+function Hash([string]$p){$sha=[Security.Cryptography.SHA256]::Create();$fs=[IO.File]::OpenRead($p);try{[BitConverter]::ToString($sha.ComputeHash($fs)).Replace('-','').ToLowerInvariant()}finally{$fs.Dispose();$sha.Dispose()}}
 function Plain($p){
     Need ($p -is [string] -and -not [string]::IsNullOrWhiteSpace($p) -and [IO.Path]::IsPathRooted($p)) 'PATH_SCALAR'
     [string]$current=[IO.Path]::GetFullPath($p)
@@ -20,7 +20,18 @@ function Plain($p){
     }
 }
 function Save($p,[string]$v){$f=[IO.File]::Open($p,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None);try{$b=[Text.Encoding]::UTF8.GetBytes($v);$f.Write($b,0,$b.Length);$f.Flush($true)}finally{$f.Dispose()}}
-function Blob($p){$b=[IO.File]::ReadAllBytes($p);$prefix=[Text.Encoding]::ASCII.GetBytes("blob $($b.Length)"+[char]0);$sha=[Security.Cryptography.SHA1]::Create();try{[BitConverter]::ToString($sha.ComputeHash([byte[]]($prefix+$b))).Replace('-','').ToLowerInvariant()}finally{$sha.Dispose()}}
+function Blob([string]$p){$len=[IO.FileInfo]::new($p).Length;$sha=[Security.Cryptography.SHA1]::Create();$fs=[IO.File]::OpenRead($p);try{$hdr=[Text.Encoding]::ASCII.GetBytes("blob $len"+[char]0);[void]$sha.TransformBlock($hdr,0,$hdr.Length,$null,0);$buf=New-Object byte[] 65536;while(($n=$fs.Read($buf,0,$buf.Length)) -gt 0){[void]$sha.TransformBlock($buf,0,$n,$null,0)};[void]$sha.TransformFinalBlock($buf,0,0);[BitConverter]::ToString($sha.Hash).Replace('-','').ToLowerInvariant()}finally{$fs.Dispose();$sha.Dispose()}}
+function TestPythonSyntax([string]$pyExe,[string]$srcText){
+    $si=[Diagnostics.ProcessStartInfo]::new();$si.FileName=$pyExe
+    $si.Arguments='-E -s -B -c "import ast,sys;ast.parse(sys.stdin.buffer.read().decode(''utf-8''))"'
+    $si.UseShellExecute=$false;$si.CreateNoWindow=$true;$si.RedirectStandardInput=$true;$si.RedirectStandardOutput=$true;$si.RedirectStandardError=$true
+    $proc=[Diagnostics.Process]::Start($si);try{
+        $bytes=[Text.Encoding]::UTF8.GetBytes($srcText)
+        $proc.StandardInput.BaseStream.Write($bytes,0,$bytes.Length);$proc.StandardInput.BaseStream.Flush();$proc.StandardInput.Close()
+        $stdout=$proc.StandardOutput.ReadToEndAsync();$stderr=$proc.StandardError.ReadToEndAsync()
+        Need ($proc.WaitForExit(10000) -and $stdout.Wait(1000) -and $stderr.Wait(1000) -and $proc.ExitCode -eq 0 -and $stdout.Result.Length -eq 0 -and $stderr.Result.Length -eq 0) 'RECOVERY_PARENT_SYNTAX'
+    }finally{if(-not $proc.HasExited){$proc.Kill();[void]$proc.WaitForExit(5000)};$proc.Dispose()}
+}
 function Reserve(){[long](Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory*1024}
 function Emit([string]$json){try{Set-Clipboard -Value $json -ErrorAction Stop}catch{};Write-Output $json}
 $step='ADMIN';$boundaryReached=$false
@@ -107,9 +118,7 @@ try{
  $p=git -C $root rev-parse $recoveryRef;Need ($LASTEXITCODE -eq 0 -and $p -ceq $ParentWaitBlob) 'RECOVERY_PARENT_PIN'
  $rr=@(git -C $root show $recoveryRef);Need ($LASTEXITCODE -eq 0 -and $rr.Count -gt 0) 'RECOVERY_PARENT_READ'
  $parentWaitText=($rr -join [char]10)+[char]10;$rr=$null
- $b64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($parentWaitText))
- & $python -E -s -B -c "import ast,base64;ast.parse(base64.b64decode('$b64').decode('utf-8'))"
- Need ($LASTEXITCODE -eq 0) 'RECOVERY_PARENT_SYNTAX'
+ TestPythonSyntax $python $parentWaitText
 
  $local=Join-Path $root '.academiq-local';Plain $local
  foreach($priorName in @('p4-ane-0467','p4-ane-0470')){
@@ -153,10 +162,14 @@ try{
  $freshParentWait=Join-Path $fresh 'parent_wait.py'
  Save $freshParentWait $parentWaitText
  Need ((Blob $freshParentWait) -ceq $ParentWaitBlob) 'RECOVERY_PARENT_COPY'
- $receipt=[ordered]@{revision=$RecoveryRevision;sourceRevision=$CandidateRevision;preparedSha256=$PreparedSha256;parentWaitBlob=$ParentWaitBlob;parentRuntime='python312';reusedBinaries=5;sourcePins=125;preparedReceipts=10;previousEvidenceHashes=$priorPins;recompiled=$false}
- Save (Join-Path $fresh 'recovery.receipt.json') ($receipt|ConvertTo-Json -Depth 4 -Compress)
 
- $receipt=$null;$prep=$null;$expected=$null;$actual=$null;$a=$null;$o=$null;$e=$null;$c=$null;$priorPins=$null;$parentWaitText=$null;$b64=$null;$build=$null;$pb=$null;$rows=$null
+ $prep=$null;$expected=$null;$actual=$null;$a=$null;$o=$null;$e=$null;$c=$null;$parentWaitText=$null;$build=$null;$pb=$null;$rows=$null
+ [GC]::Collect();[GC]::WaitForPendingFinalizers();[GC]::Collect()
+ $wp=[Diagnostics.Process]::GetCurrentProcess();$wp.Refresh();$wrapperBefore=$wp.PrivateMemorySize64
+ Need ($wrapperBefore -le 150000000) 'WRAPPER_RESOURCE'
+ $receipt=[ordered]@{revision=$RecoveryRevision;sourceRevision=$CandidateRevision;preparedSha256=$PreparedSha256;parentWaitBlob=$ParentWaitBlob;parentRuntime='python312';wrapperPrivateBytesBeforeTarget=$wrapperBefore;reusedBinaries=5;sourcePins=125;preparedReceipts=10;previousEvidenceHashes=$priorPins;recompiled=$false}
+ Save (Join-Path $fresh 'recovery.receipt.json') ($receipt|ConvertTo-Json -Depth 4 -Compress)
+ $receipt=$null;$priorPins=$null
  [GC]::Collect();[GC]::WaitForPendingFinalizers();[GC]::Collect()
  $step='PRE_TARGET_HEADROOM';$available=Reserve;Need ($available -ge 1500000000) 'START_HEADROOM'
  Need ((Blob $freshParentWait) -ceq $ParentWaitBlob) 'RECOVERY_PARENT_PIN'
@@ -164,7 +177,9 @@ try{
  $rows=@(& $python -E -s -B $freshParentWait --candidate-revision $CandidateRevision --prepared-sha256 $PreparedSha256 --work-dir $fresh --repo-root $root);$exit=$LASTEXITCODE
  Need ($exit -eq 0 -and $rows.Count -eq 1 -and $rows[0].Length -le 8192) 'TARGET_RESULT_UNKNOWN'
  $result=$rows[0]|ConvertFrom-Json;Need ($result.status -cin @('COMPLETE','STOP') -and $result.noReplay -is [bool] -and $result.noReplay -and $result.issued -is [bool]) 'TARGET_RESULT_UNKNOWN'
- Emit $rows[0]
+ $wp.Refresh();$wrapperAfter=$wp.PrivateMemorySize64
+ $result|Add-Member -NotePropertyName wrapperGate -NotePropertyValue ([ordered]@{beforeBytes=$wrapperBefore;afterBytes=$wrapperAfter})
+ Emit ($result|ConvertTo-Json -Depth 6 -Compress)
 }catch{
  $reason=$_.Exception.Message;if($reason -cnotmatch '^[A-Z_]{1,64}$'){$reason='RECOVERY_EXCEPTION'}
  Emit ([ordered]@{status='STOP';stage='NO_BUILD_RECOVERY';step=$step;reason=$reason;targetBoundaryReached=$boundaryReached;recompiled=$false;noReplay=$true}|ConvertTo-Json -Compress)

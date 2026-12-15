@@ -1386,22 +1386,27 @@
     },
     {
       "path": "research/probes/p4_ane_0475/parent_wait.py",
-      "purpose": "EV-0475 thin Python 3.12.3 x64 elevated parent supervisor (~8.8 MB PrivateUsage) decoupling staging from wait loop; 9/9 unit/AST/self-inspection tests; exact owner target approval required.",
+      "purpose": "EV-0475/0476 unchanged thin Python 3.12.3 x64 elevated parent supervisor (blob 3ad5c6670d1938979d2d6be11b71dff441d688d5, 12.86 MB real preflight PrivateUsage); 13/13 Windows/unit tests; exact owner target approval required.",
       "status": "tested"
     },
     {
       "path": "research/probes/p4_ane_0475/run.ps1",
-      "purpose": "EV-0475 no-build protected staging and EV-0472 PRIOR_STOP check invoking thin Python parent; PS5.1 AST and blob pin verified; exact owner approval required.",
+      "purpose": "EV-0476 fixed no-build protected staging and EV-0472 PRIOR_STOP check (blob 31bbe559ede9990f0a7fe347e4e2ba0cbe3c1bc4): streamed stdin TestPythonSyntax, streaming SHA-256/SHA-1, WRAPPER_RESOURCE <=150 MB and wrapperGate; exact owner approval required.",
       "status": "implemented"
     },
     {
       "path": "research/probes/p4_ane_0475/test_parent_wait.py",
-      "purpose": "EV-0475 9/9 synthetic and read-only Win32 self-inspection tests plus static PS5.1 AST/pin/disclosure checks.",
+      "purpose": "EV-0476 13/13 Python/Windows tests (blob 9fc50d61b7faee7c76956ad6a517cc85ce53624e) including actual PS5.1 streamed syntax check, streaming digest parity, non-admin fail-closed run.ps1, ShellExecute bound, Win32 self-inspection and mocked lifecycle gates.",
       "status": "tested"
     },
     {
       "path": "docs/evidence/2026-12-15-EV-0475-ane-aggregate-reconciliation-and-thin-parent.md",
       "purpose": "EV-0475 local clone reconciliation, EV-0472 mask=1 aggregate STOP verification, thin-parent candidate and unaffected source invariance.",
+      "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-15-EV-0476-ane-launcher-streamed-syntax-and-accounting.md",
+      "purpose": "EV-0476 CreateProcessW >32767-char fix in run.ps1, actual Windows invocation checks (13/13, 10/10 Node, zero target issued) and resource-accounting equivalence.",
       "status": "verified"
     }
   ],
@@ -1411,7 +1416,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0475 reconciled local clone (babf773) and verified EV-0472 p4-ane-0470 receipts read-only: firstViolation.mask=1 (AGGREGATE only) at sample 81, jobPeakBytes 190074880 + externalPeakBytes 159961088 = 350035968 > 350000000; reserve 2143752192/2044538880, total 7, active 6, 0 conhost candidates. Thin Python parent candidate research/probes/p4_ane_0475/ verified: 9/9 unit/AST/self-inspection tests, 10/10 Node attribution/outer-receipt checks, 125 target sources and 75 src/native entries unchanged at c0a858e. No Windows target run; ANE 8/9, P4 2/5 and 1/3, overall 13/33 and 4/11 unchanged.",
+    "evidenceSummary": "EV-0476 fixed >32767-char CreateProcessW Base64 defect in research/probes/p4_ane_0475/run.ps1 (blob 31bbe559ede9990f0a7fe347e4e2ba0cbe3c1bc4) via streamed stdin TestPythonSyntax, streaming SHA-256/SHA-1, and WRAPPER_RESOURCE/wrapperGate accounting. Verified under Windows PowerShell 5.1 without issuing target: 13/13 Python/Windows tests (9fc50d61b7faee7c76956ad6a517cc85ce53624e), 10/10 Node checks, parent_wait.py unchanged (3ad5c6670d1938979d2d6be11b71dff441d688d5, 12.86 MB real preflight), streaming PS wrapper 74.78 MB after GC, 125 target sources and 75 src/native entries unchanged at c0a858e. ANE 8/9, P4 2/5 and 1/3, overall 13/33 and 4/11 unchanged.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1550,21 +1555,21 @@
     {
       "id": "AQ-P4-PROCESS-CHANNEL",
       "severity": "high",
-      "summary": "EV-0475 verified EV-0472 first violated predicate is AGGREGATE only (mask=1, 190074880 + 159961088 = 350035968 > 350000000) from PowerShell parent memory retention; thin Python parent no-build candidate prepared (9/9 unit, 10/10 Node) awaiting exact owner admission for one p4-ane-0475 target run.",
+      "summary": "EV-0476 fixed EV-0475 launcher CreateProcessW command-line overflow via streamed stdin syntax check and verified Windows invocation (13/13 Python/Windows, 10/10 Node, zero target issued) and accounting equivalence on top of EV-0472 mask=1 AGGREGATE reconciliation; awaiting exact owner admission for one p4-ane-0475 run.",
       "blockingTarget": "ANE-09 and original P4 M03-M05/FX-14/15"
     }
   ],
   "interruptedOperation": {
-    "operationId": "EV-0475",
+    "operationId": "EV-0476",
     "phase": "A6",
     "package": "A6",
     "startedAt": "2026-12-15",
-    "lastSafeStep": "EV-0475 reconciled local clone (babf773), verified EV-0472 p4-ane-0470 receipts read-only (mask=1 AGGREGATE only), and verified thin Python parent no-build candidate research/probes/p4_ane_0475/ (9/9 unit, 10/10 Node, 125 target pins unchanged). Target routes parked.",
+    "lastSafeStep": "EV-0476 fixed run.ps1 CreateProcessW overflow via streamed stdin TestPythonSyntax, added WRAPPER_RESOURCE/wrapperGate, verified actual Windows PowerShell 5.1 invocation (13/13 tests, 10/10 Node, zero target issued) and accounting equivalence with parent_wait.py (3ad5c667) and 125 target sources unchanged. Target routes remain parked.",
     "pendingSteps": [
-      "Owner decision on exact one-use admission for EV-0475 no-build thin-parent run in fresh protected .academiq-local/p4-ane-0475/ reusing 5 binaries and 125 unchanged EV-0467 sources",
+      "Owner decision on exact one-use admission for EV-0476 no-build thin-parent run in fresh protected .academiq-local/p4-ane-0475/ via run.ps1 (31bbe559) and parent_wait.py (3ad5c667) reusing 5 binaries and 125 unchanged EV-0467 sources",
       "After authorized execution, verify 9-process settlement, 2 popups, restart no-replay and clean receipts for ANE-09 and formal P4 closure"
     ],
-    "resumeHint": "Preserve p4-ane-0470 and all prior attempts; do not replay ADR-073 or execute research/probes/p4_ane_0475/run.ps1 without explicit exact owner admission."
+    "resumeHint": "Preserve p4-ane-0470 and all prior attempts; do not replay ADR-073 or execute research/probes/p4_ane_0475/run.ps1 with elevation without explicit exact owner admission."
   },
   "branchOwnership": {
     "activeBranch": "main",
@@ -1581,7 +1586,7 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "babf7734362f1d68f27a52793bedebe16de3717b",
+      "headSha": "8577519aed8c86d589504b84515bbb9d749397f3",
       "treeHash": null,
       "dirty": false,
       "unpushedCommits": 0,
@@ -1592,7 +1597,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "babf7734362f1d68f27a52793bedebe16de3717b",
+      "remoteHeadSha": "8577519aed8c86d589504b84515bbb9d749397f3",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1601,7 +1606,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0475 reconciled EV-0472 AGGREGATE STOP (mask=1, 190074880 + 159961088 = 350035968 > 350000000) and prepared thin Python 3.12.3 x64 parent no-build recovery candidate under research/probes/p4_ane_0475/ (9/9 unit, 10/10 Node, 125/125 target pins and 5/5 binaries unchanged). Await exact owner admission for one fresh protected .academiq-local/p4-ane-0475/ full ordinary-user Windows target run with >=1500000000 starting headroom and all original resource/identity/deadline/acceptance gates preserved. No rebuild, replay, or P5 before P4 closure. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11.",
+  "nextAuthorizedAction": "EV-0476 fixed run.ps1 >32767-char CreateProcessW defect via streamed stdin syntax validation, added WRAPPER_RESOURCE/wrapperGate, and verified Windows invocation (13/13 Python/Windows, 10/10 Node, zero target issued) and resource-accounting equivalence (12.86 MB Python parent, 74.78 MB streaming PS wrapper; parent_wait.py 3ad5c667, run.ps1 31bbe559, 125 target sources and 5 binaries unchanged). Await exact owner admission for one fresh protected .academiq-local/p4-ane-0475/ full ordinary-user Windows target run with >=1500000000 starting headroom and all original resource/identity/deadline/acceptance gates preserved. No rebuild, replay, or P5 before P4 closure. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2146,6 +2151,10 @@
     {
       "path": "docs/evidence/2026-12-15-EV-0475-ane-aggregate-reconciliation-and-thin-parent.md",
       "role": "EV-0475 primary clone reconciliation, EV-0472 mask=1 aggregate STOP verification, and thin-parent no-build candidate; target admission pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-15-EV-0476-ane-launcher-streamed-syntax-and-accounting.md",
+      "role": "EV-0476 launcher command-line overflow fix, Windows invocation verification (13/13) and accounting equivalence; execution approval pending."
     }
   ],
   "existingGovernance": {
@@ -2178,6 +2187,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "a59b69a9806b986052d6126dfb3d10a3fd457aecd1d7ebac0eaa58e3f068ac13"
+    "canonicalSha256": "ae65ba903685be48702d89a2206f09ed1a6233152217b73e3400ed663f2fa6a0"
   }
 }

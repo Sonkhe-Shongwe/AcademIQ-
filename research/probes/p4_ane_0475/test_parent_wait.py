@@ -1,6 +1,7 @@
 """Zero-OS-effect unit and static verification tests for EV-0475 thin parent recovery."""
 from __future__ import annotations
 
+import base64
 from contextlib import contextmanager
 import hashlib
 import json
@@ -434,7 +435,7 @@ class ParentWaitTests(unittest.TestCase):
         )
         ps_check = (
             "$s=[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('"
-            + __import__("base64").b64encode(script.encode("utf-8")).decode("ascii")
+            + base64.b64encode(script.encode("utf-8")).decode("ascii")
             + "'));$t=$null;$e=$null;[void][System.Management.Automation.Language.Parser]::ParseInput($s,[ref]$t,[ref]$e);if(@($e).Count -ne 0){exit 1}"
         )
         proc = subprocess.run(["powershell.exe", "-NoLogo", "-NoProfile", "-Command", ps_check], capture_output=True, text=True)
@@ -609,6 +610,111 @@ class ParentWaitTests(unittest.TestCase):
         combined = ps_text + "\n" + py_text
         self.assertIsNone(re.search(r"S-1-5-21-[0-9]+-[0-9]+-[0-9]+-[0-9]+", combined))
         self.assertIsNone(re.search(r"C:\\Users\\", combined, re.IGNORECASE))
+
+    def test_run_ps1_streamed_syntax_check_under_windows(self) -> None:
+        run_ps1 = Path(__file__).resolve().with_name("run.ps1")
+        parent_py = Path(__file__).resolve().with_name("parent_wait.py")
+        ps_text = run_ps1.read_text(encoding="utf-8")
+        py_text = parent_py.read_text(encoding="utf-8")
+
+        self.assertGreater(len(base64.b64encode(py_text.encode("utf-8"))), 32767)
+        self.assertNotIn("FromBase64String", ps_text)
+        m_arg = re.search(r"\$si\.Arguments='([^']+)'", ps_text.replace("''", ""))
+        self.assertIsNotNone(m_arg)
+        self.assertLess(len(m_arg.group(1)), 256)
+
+        m_need = re.search(r"^function Need\([^\n]+\r?$", ps_text, re.MULTILINE)
+        m_fn = re.search(r"^function TestPythonSyntax[\s\S]*?^\}", ps_text, re.MULTILINE)
+        self.assertIsNotNone(m_need)
+        self.assertIsNotNone(m_fn)
+
+        ps_body = "\n".join(
+            [
+                "$ErrorActionPreference='Stop'",
+                "Set-StrictMode -Version Latest",
+                m_need.group(0),
+                m_fn.group(0),
+                f"$py='{sys.executable.replace(chr(39), chr(39)*2)}'",
+                f"$good=[IO.File]::ReadAllText('{str(parent_py).replace(chr(39), chr(39)*2)}')",
+                "TestPythonSyntax $py $good",
+                "$bad=(('x = 1' + [char]10) * 6000) + 'def broken(:'",
+                "$failed=$false; try { TestPythonSyntax $py $bad } catch { if ($_.Exception.Message -ceq 'RECOVERY_PARENT_SYNTAX') { $failed=$true } else { throw } }",
+                "if (-not $failed) { throw 'EXPECTED_SYNTAX_FAIL' }",
+                "Write-Output 'STREAM_SYNTAX_OK'",
+            ]
+        )
+        encoded = base64.b64encode(ps_body.encode("utf-16-le")).decode("ascii")
+        proc = subprocess.run(["powershell.exe", "-NoLogo", "-NoProfile", "-EncodedCommand", encoded], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(proc.stdout.strip(), "STREAM_SYNTAX_OK")
+
+    def test_run_ps1_streaming_hash_and_blob_under_windows(self) -> None:
+        run_ps1 = Path(__file__).resolve().with_name("run.ps1")
+        parent_py = Path(__file__).resolve().with_name("parent_wait.py")
+        ps_text = run_ps1.read_text(encoding="utf-8")
+
+        m_hash = re.search(r"^function Hash\([^\n]+\r?$", ps_text, re.MULTILINE)
+        m_blob = re.search(r"^function Blob\([^\n]+\r?$", ps_text, re.MULTILINE)
+        self.assertIsNotNone(m_hash)
+        self.assertIsNotNone(m_blob)
+
+        ps_body = "\n".join(
+            [
+                "$ErrorActionPreference='Stop'",
+                "Set-StrictMode -Version Latest",
+                m_hash.group(0),
+                m_blob.group(0),
+                f"$p='{str(parent_py).replace(chr(39), chr(39)*2)}'",
+                "Write-Output ((Hash $p) + ' ' + (Blob $p))",
+            ]
+        )
+        encoded = base64.b64encode(ps_body.encode("utf-16-le")).decode("ascii")
+        proc = subprocess.run(["powershell.exe", "-NoLogo", "-NoProfile", "-EncodedCommand", encoded], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        got_hash, got_blob = proc.stdout.strip().split(" ")
+        self.assertEqual(got_hash, pw.sha256_file(parent_py))
+        self.assertEqual(got_blob, pw.git_blob_sha1(parent_py))
+
+    def test_actual_run_ps1_fails_closed_without_issuing_target(self) -> None:
+        if pw.Win32Runtime().is_admin():
+            self.skipTest("non-admin shell required for ADMIN_REQUIRED fail-closed check")
+        run_ps1 = Path(__file__).resolve().with_name("run.ps1")
+        rev = subprocess.check_output(["git", "-C", str(REPO_ROOT), "rev-parse", "HEAD"], text=True).strip()
+        proc = subprocess.run(
+            ["powershell.exe", "-NoLogo", "-NoProfile", "-File", str(run_ps1), "-RecoveryRevision", rev],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        lines = [line for line in proc.stdout.splitlines() if line.strip()]
+        self.assertEqual(len(lines), 1, proc.stdout)
+        payload = json.loads(lines[0])
+        self.assertEqual(payload["status"], "STOP")
+        self.assertEqual(payload["reason"], "ADMIN_REQUIRED")
+        self.assertFalse(payload["targetBoundaryReached"])
+        self.assertFalse(payload["recompiled"])
+        self.assertTrue(payload["noReplay"])
+        self.assertFalse((REPO_ROOT / ".academiq-local" / "p4-ane-0475").exists())
+
+    def test_shellexecute_cmdline_bound_and_readonly_accounting(self) -> None:
+        script = pw.build_shellexecute_script(
+            r"C:\AcademIQ\windows-attempt\AcademIQ.Observer.exe",
+            "--outer " + ("0" * 32) + " 2 12345 134400000000000000 S-1-5-21-1-2-3-1001",
+            r"C:\AcademIQ\windows-attempt",
+        )
+        encoded = base64.b64encode(script.encode("utf-16-le")).decode("ascii")
+        self.assertLess(len(encoded), 4096)
+
+        work = REPO_ROOT / ".academiq-local" / "p4-ane-0470" / ".academiq-local" / "p4-ane-0434"
+        if work.is_dir():
+            rt = pw.Win32Runtime()
+            self.assertTrue(rt.is_acl_protected(str(work)))
+            att = work / "windows-attempt"
+            self.assertEqual(pw.sha256_file(work / "prepared.json"), pw.EXPECTED_PREPARED_SHA256)
+            binding = pw.read_json_bounded(att / "presenter.binding.json")
+            pw.verify_presenter_pe(att / "AcademIQ.ANE.exe", binding["bytes"])
+            self.assertLess(rt.current_private_bytes(), 30_000_000)
 
 
 if __name__ == "__main__":
