@@ -353,8 +353,8 @@
         {
           "id": "P5-C01",
           "description": "Private staged import, dedup and revision/anchor association; unsupported inputs safely rejected",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-15-EV-0481-p5-m01-document-import-and-fx16-closure.md"
         },
         {
           "id": "P5-C02",

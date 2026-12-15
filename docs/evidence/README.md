@@ -583,6 +583,8 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 
 | EV-0480 | [FX-15 verification, ADR-076 bounded P4 closure, and P5 progression](2026-12-15-EV-0480-p4-fx15-and-bounded-closure.md) | `60/60` WSL tests across 9 P4 suites (`fx15_reminder_reconciliation.test.cjs` + 8 P4 suites); `FX-15/P4-C03` passed; **ADR-076 bounded P4 closed** (`5/5` bounded milestones, `2/3` formal checks, overall `14/33`, `5/11` closed); installed/terminated-process `FX-14/P4-C02` & `TG02` explicitly deferred to `P9`/`P10`; **P5 unlocked** |
 
+| EV-0481 | [P5-M01 private staged document import, quarantine, and anchor custody (`FX-16`)](2026-12-15-EV-0481-p5-m01-document-import-and-fx16-closure.md) | Implemented [document_import.cjs](../../src/portable/core/document_import.cjs) & additive [revision_records.cjs](../../src/portable/core/revision_records.cjs) / [academic_records.cjs](../../src/portable/core/academic_records.cjs) ports; `63/63` WSL POSIX custody tests passed across 5 suites; **`P5-M01` & `FX-16/P5-C01` passed** (P5 `1/5`, `1/3`; overall `15/33`, `5/11` closed) |
+
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
 Previous scorecard and index snapshots remain reachable at [pre-audit revision](https://github.com/Sonkhe-Shongwe/AcademIQ-/tree/d58f0cae4d9cbe62360088577426def7a6b4aaf7).

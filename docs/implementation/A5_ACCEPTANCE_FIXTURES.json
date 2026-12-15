@@ -324,8 +324,8 @@
       "route": "portable",
       "input": "Two permitted synthetic revisions, same bytes repeat, distinct module source contexts, malformed file/path; zero-based page 0, printed label 5.",
       "expected": "Blob dedup only; distinct scoped revision/anchor; bad input rejected/quarantined; no available source references missing blob.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-15-EV-0481-p5-m01-document-import-and-fx16-closure.md"
     },
     {
       "id": "FX-17",

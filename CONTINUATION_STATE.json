@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P5 Documents and evidence review: P5-M01 / FX-16 next)",
+      "title": "Working vertical slices (P5 Documents and evidence review: P5-M02 Extraction & Source Anchors / FX-17 next)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
@@ -111,7 +111,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12; foundation 0/4; original delivery checks 14/33 (42.4%), packages 5/11 closed (45.5%), P0-P3 bounded accepted, P4 bounded accepted under ADR-050 + ADR-076 (5/5 bounded milestones, 2/3 checks [P4-C01/FX-13, P4-C03/FX-15], ANE 9/9 = 100.0%; installed/terminated-process P4-C02/FX-14 & TG02 explicitly unexecuted and deferred to P9/P10). P5 active (0/5 milestones, 0/3 checks). All 8 TG and 37 full groups open. Optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+    "summary": "AC 0/12; foundation 0/4; original delivery checks 15/33 (45.5%), packages 5/11 closed (45.5%), P0-P4 bounded accepted (P4 under ADR-050 + ADR-076 with ANE 9/9 and FX-13/15; installed/terminated-process P4-C02/FX-14 & TG02 explicitly unexecuted and deferred to P9/P10). P5 active (1/5 milestones verified [P5-M01], 1/3 checks [P5-C01/FX-16]; next P5-M02/FX-17). All 8 TG and 37 full groups open. Optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -1436,6 +1436,21 @@
       "path": "docs/evidence/2026-12-15-EV-0480-p4-fx15-and-bounded-closure.md",
       "purpose": "EV-0480 FX-15 verification (60/60 WSL tests across 9 P4 suites), ADR-076 bounded P4 closure adjudication (5/11 packages, 14/33 checks), explicit P9/P10 deferral of FX-14/TG02, and direct progression to P5.",
       "status": "verified"
+    },
+    {
+      "path": "src/portable/core/document_import.cjs",
+      "purpose": "EV-0481 P5-M01 trusted portable private staged document import, PDF/plain/markdown validation & quarantine, blob dedup, scoped anchor/evidence registration, and verifyNoDanglingReferences().",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/p5_document_import_fx16.test.cjs",
+      "purpose": "EV-0481 FX-16 / P5-C01 verification suite covering two synthetic revisions, shared-source dedup across modules, pageIndex=0/printedLabel=5 anchors, quarantine without revisions, path/boundary attacks, missing-blob detection, and restart persistence (3/3 pass in WSL Node v22.16.0).",
+      "status": "tested"
+    },
+    {
+      "path": "docs/evidence/2026-12-15-EV-0481-p5-m01-document-import-and-fx16-closure.md",
+      "purpose": "EV-0481 P5-M01 / FX-16 verification record (63/63 WSL checks across 5 suites; P5 1/5 milestones, 1/3 formal checks; overall 15/33).",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1444,10 +1459,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0480 verifies FX-15 (P4-C03) end-to-end in isolated WSL Ubuntu-24.04 companion (~/.academiq-p1-verification/ev0480-fx15, Node v22.16.0, SQLite 3.49.1): 60/60 tests passed (49/49 across 8 suites in 29,154.5 ms + 11/11 task_reminder_integration in 209.5 ms) across fx15_reminder_reconciliation.test.cjs (2/2) and 8 affected P4 suites, preserving EV-0300 (20/20 browser) and EV-0479 (ANE 9/9). Records ADR-076 bounded P4 closure (P4 5/5 bounded milestones, 2/3 formal checks [P4-C01, P4-C03]; P4-C02/FX-14 explicitly unexecuted & deferred_to_p9_p10_under_ADR-076 alongside TG02; overall 14/33 checks, 5/11 packages closed) and unlocks P5 (P5-M01 / FX-16 next).",
+    "evidenceSummary": "EV-0481 implements and verifies P5-M01 (FX-16 / P5-C01) in isolated WSL Ubuntu-24.04 companion (~/.academiq-p1-verification/ev0481-p5m01, Node v22.16.0, SQLite 3.49.1, POSIX 0700/0600 custody): 63/63 checks passed (0 failed, 0 skipped) across p5_document_import_fx16.test.cjs + fx15_reminder_reconciliation.test.cjs (5/5, 3,301.4 ms), revision_records.test.cjs (19/19), file_custody.test.cjs (22/22), and source_records.test.cjs (17/17). P5 1/5 milestones & 1/3 checks (FX-16/P5-C01); overall 15/33 checks (45.5%), 5/11 packages closed (P4 closed under ADR-076 with FX-14/TG02 deferred to P9/P10).",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
-      "Remaining 19 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076) plus P5-P10 checks (18 checks).",
+      "Remaining 18 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076) plus P5-C02/C03 and P6-P10 checks (17 checks).",
       "TG01-TG08 (37 full experiment groups incomplete; TG02 deferred to P9/P10 under ADR-076)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
       "Broader accessibility, supported-target runtime and rights verification"
@@ -1485,7 +1500,8 @@
       "P3-C02",
       "P3-C03",
       "P4-C01",
-      "P4-C03"
+      "P4-C03",
+      "P5-C01"
     ],
     "sourceRevision": {
       "headSha": null,
@@ -1607,7 +1623,7 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "a956af21f0adf9c89ebdac6051d8f8e4cfa4aad0",
+      "headSha": "b35c0d85ce1644ecf4fad8319acae9753c71b5f3",
       "treeHash": null,
       "dirty": false,
       "unpushedCommits": 0,
@@ -1618,7 +1634,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "a956af21f0adf9c89ebdac6051d8f8e4cfa4aad0",
+      "remoteHeadSha": "b35c0d85ce1644ecf4fad8319acae9753c71b5f3",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1627,7 +1643,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0480 complete: FX-15/P4-C03 passed (60/60 WSL tests) and bounded P4 closed under ADR-050 + ADR-076 (5/11 packages closed, 14/33 checks; P4-C02/FX-14 & TG02 explicitly deferred to P9/P10). Proceed directly to P5 (Documents and evidence review): implement and verify P5-M01 (FX-16 / P5-C01) private staged document import, quarantine, blob dedup, and scoped revision/anchor custody.",
+  "nextAuthorizedAction": "EV-0481 complete: P5-M01 (FX-16 / P5-C01) verified (63/63 WSL tests; P5 1/5 milestones, 1/3 checks; overall 15/33 checks, 5/11 packages closed). Next: P5-M02 (Extraction & Source Anchors / FX-17) implementing extraction_job + deterministic extractor + reviewable fact_candidate items with source_anchor traceability and explicit missing/ambiguous flags.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2192,6 +2208,10 @@
     {
       "path": "docs/evidence/2026-12-15-EV-0480-p4-fx15-and-bounded-closure.md",
       "role": "EV-0480 FX-15 verification (60/60 WSL tests), ADR-076 bounded P4 closure, P9/P10 deferral of FX-14/TG02, and P5 activation."
+    },
+    {
+      "path": "docs/evidence/2026-12-15-EV-0481-p5-m01-document-import-and-fx16-closure.md",
+      "role": "EV-0481 P5-M01 / FX-16 private document import, quarantine, blob dedup, and anchor custody verified (63/63 WSL checks)."
     }
   ],
   "existingGovernance": {
@@ -2224,6 +2244,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "432f5c2f8d0a72bfbcd706d6c272faccfd4fc78e6b6e9632a2fedf2acad12d19"
+    "canonicalSha256": "33c6dc009bf3640656c3d760bdc46fe8e6c837d1d8b74656d426ee8cbf282ffb"
   }
 }
