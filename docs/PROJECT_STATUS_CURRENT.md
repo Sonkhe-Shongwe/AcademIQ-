@@ -1,10 +1,10 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-15: [EV-0479](evidence/2026-12-15-EV-0479-ane-ev0477-complete-and-ane09-awarded.md) independently verifies all raw local receipts from the owner-executed **ADR-075** (`EV-0478`) batch (`COMPLETE`, `actions=4`, `popups=2`, `total=9`, `active=0`, `combined=265,564,160 <= 350,000,000`, `reserve=1,523,089,408 >= 500,000,000`, `wrapperAbsence.verified=true`, `firstViolation=null`), reconciles ADR-075 as **fulfilled and consumed** (`noReplay=true`; Windows target routes parked), and awards **ANE-09** (`8/9 = 88.9% -> 9/9 = 100.0%, +11.1 pp`). Formal P4 stays `2/5` (`40%`), `1/3` checks (`FX-13`), overall `13/33` (`39.4%`), `4/11` packages closed pending formal `P4-M03..M05`, `FX-14/15`, and TG02 closure. [Exact preceding scorecard chronology](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/948a43bbbf87cc9b0275d9e7d676beefe40e265a/docs/PROJECT_STATUS_CURRENT.md) is historical; [evidence register](evidence/README.md) owns chronology.
+Updated 2026-12-15: [EV-0480](evidence/2026-12-15-EV-0480-p4-fx15-and-bounded-closure.md) completes **FX-15 (`P4-C03`)** end-to-end (`60/60` tests across 9 suites in isolated WSL companion `~/.academiq-p1-verification`), records **ADR-076** approving bounded P4 closure under ADR-050 + ANE `9/9` ([EV-0479](evidence/2026-12-15-EV-0479-ane-ev0477-complete-and-ane09-awarded.md)), formally defers installed/terminated-process `FX-14/P4-C02` and `TG02` to `P9`/`P10` as mandatory release obligations (`unexecuted`, zero unearned credit), closes bounded P4 (`5/5` bounded milestones, `2/3` formal checks, overall `14/33`, `5/11` packages closed), and unlocks **P5 (`Documents and evidence review`)** under ADR-024 + ADR-076. [Exact preceding scorecard chronology](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/948a43bbbf87cc9b0275d9e7d676beefe40e265a/docs/PROJECT_STATUS_CURRENT.md) is historical; [evidence register](evidence/README.md) owns chronology.
 
 ## Product development dashboard (primary)
 
-P0–P3 bounded accepted. P4-M01/M02 verified bounded portable; M03–M05 partial. ANE-01 through ANE-09 complete (`9/9 = 100.0%` supplemental ANE via [EV-0479](evidence/2026-12-15-EV-0479-ane-ev0477-complete-and-ane09-awarded.md)). Original FX-14/15, TG02, and formal P4 closure remain open. [Fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
+P0–P4 bounded accepted (P4 closed under ADR-050 + ADR-076 with `ANE 9/9` and `FX-13/15`; installed/terminated-process `FX-14/P4-C02` and `TG02` explicitly deferred as mandatory `P9`/`P10` obligations). **P5 active (`Documents and evidence review`, `0/5` milestones, `0/3` checks).** [Fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
 
 | Package | Deliverable | Implemented milestones | Verified milestones | Formal checks | Closure |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -12,27 +12,33 @@ P0–P3 bounded accepted. P4-M01/M02 verified bounded portable; M03–M05 partia
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P2 | Tasks, assessments and overview | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P3 | Calendar and replanning | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic benchmark EV-0266 |
-| P4 | Reminder intent and native delivery | 2/5 (40%) | 2/5 (40%) | 1/3 | FX-13 passed EV-0298; ANE 9/9 (100.0%) supplemental complete via EV-0479. Original M03–M05 and FX-14/15 open; ADR-075 fulfilled/consumed, Windows routes parked. |
-| P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
+| P4 | Reminder intent and native delivery | 5/5 (100%) | 5/5 (100%) | 2/3 | Bounded accepted ADR-050/ADR-076 (`FX-13` EV-0298, `FX-15` EV-0480, `ANE 9/9` EV-0479); `FX-14/P4-C02` & `TG02` explicitly `unexecuted` and deferred to `P9`/`P10`. |
+| P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Active portable (`ADR-024` + `ADR-076`); next: `P5-M01` (`FX-16/P5-C01`) |
 | P6 | Academic updates and revisions | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P7 | Curriculum coverage | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 | P8 | Optional AI organization | 0/3 (0%) | 0/3 (0%) | 0/3 | Not started; conditional scoring unresolved |
 | P9 | Integrated quality and recovery | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 | P10 | Packaging and release readiness | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 
-Packages formally closed: 4/11 (36.4%). Original delivery checks earned: 13/33 (39.4%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
+Packages formally closed: 5/11 (45.5%). Original delivery checks earned: 14/33 (42.4%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. Deferred installed/terminated-process `P4-C02/FX-14` and `TG02` remain mandatory `P9`/`P10` release obligations (no unearned credit). P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
 
 Supplemental notification engine: [ANE scorecard](implementation/P4_ANE_ACCOUNTABILITY_CURRENT.md) 9/9 (100.0%) verified at bounded synthetic ordinary-user scope via [EV-0479](evidence/2026-12-15-EV-0479-ane-ev0477-complete-and-ane09-awarded.md); this is not formal P4 acceptance.
 
-## Active P4 milestone evidence
+## Active P5 milestone evidence
 
 | Milestone | Status | Decisive evidence / remaining work |
 | --- | --- | --- |
-| P4-M01 | Verified, bounded portable; FX-13/P4-C01 passed | [EV-0298](evidence/2026-12-12-EV-0298-p4-planning-reconciliation-and-fx13-closure.md): actual persisted intent/outbox, command revision and receipt replay across restart; [EV-0288](evidence/2026-12-12-EV-0288-p4-v16-session-admission.md), [EV-0289](evidence/2026-12-12-EV-0289-p4-sealed-v16-custody.md) and [EV-0291](evidence/2026-12-12-EV-0291-p4-older-snapshot-epoch-fence.md) retained. No native credit. |
-| P4-M02 | Verified, bounded portable; same FX-13 shared check counted once | EV-0298 current actual controller rerun: unknown cancellation fences replacement across restart, final trusted synthetic receipt reconciled once, duplicate ignored, replacement issued once. EV-0282/0290/0291 evidence retained; actual OS adapter finality still open. |
-| P4-M03 | Partial feasibility; ANE 9/9 supplemental verified, original FX-14/TG02 open | [EV-0382](evidence/2026-12-13-EV-0382-ane-reusable-desktop-verified.md) desktop two-popup, [EV-0395](evidence/2026-12-13-EV-0395-ane-automatic-tray-verified.md) consenting tray, [EV-0479](evidence/2026-12-15-EV-0479-ane-ev0477-complete-and-ane09-awarded.md) ADR-075 COMPLETE full ordinary-user ANE lifecycle (ANE-09 earned, `9/9 = 100.0%` supplemental). Original FX-14/P4-C02 (installed closed-app/offline/denied/sleep/resume/retry), TG02 six groups, and fully terminated-process obligations remain open pending ADR-050 closure disposition or separate target admission. |
-| P4-M04 | Partial; actual fallback and integrated management verified at bounded HTTP/browser scope | [EV-0294](evidence/2026-12-12-EV-0294-p4-actual-fallback-and-http.md): 443/443 affected and 1/1 HTTP; [EV-0296](evidence/2026-12-12-EV-0296-integrated-v16-reminder-workspace.md): 90/90 targeted. [EV-0300](evidence/2026-12-12-EV-0300-p4-integrated-browser-pass.md): 20/20 owner-observed browser pass at exact EV-0299 revision; actual target denial/reconciliation and external finality remain. |
-| P4-M05 | Partial; integrated portable journey | EV-0296: one active DB, common navigation, all four forms, revise/complete/withdraw/cancel/acknowledge and stale epoch rejection. EV-0298 actual plan preview/accept/reject, retained versus retired reminder, missed replan and host/controller restart; 99/99 targeted. EV-0300 bounded keyboard/browser journey passed, including review/restart/narrow viewport; native observations and remaining applicable checks outstanding; no M05 credit. |
+| P5-M01 | In progress; portable authorized (`ADR-024` + `ADR-076`) | [A5 blueprint](implementation/A5_IMPLEMENTATION_BLUEPRINT.md) / `FX-16`: private staged import, blob dedup, scoped revision/anchor custody, quarantine and no dangling references next. |
+
+## Completed P4 milestone evidence (bounded ADR-050 / ADR-076 scope)
+
+| Milestone | Status | Decisive evidence / remaining work |
+| --- | --- | --- |
+| P4-M01 | Verified, bounded portable; FX-13/P4-C01 passed | [EV-0298](evidence/2026-12-12-EV-0298-p4-planning-reconciliation-and-fx13-closure.md): actual persisted intent/outbox, command revision and receipt replay across restart; [EV-0288](evidence/2026-12-12-EV-0288-p4-v16-session-admission.md), [EV-0289](evidence/2026-12-12-EV-0289-p4-sealed-v16-custody.md) and [EV-0291](evidence/2026-12-12-EV-0291-p4-older-snapshot-epoch-fence.md) retained. |
+| P4-M02 | Verified, bounded portable; same FX-13 shared check counted once | EV-0298 current actual controller rerun and [EV-0480](evidence/2026-12-15-EV-0480-p4-fx15-and-bounded-closure.md): unknown cancellation fences replacement across restart, final trusted synthetic receipt reconciled once, duplicate ignored, replacement issued once. |
+| P4-M03 | Verified at bounded ADR-050 ANE scope (`ANE 9/9`); installed/terminated-process `FX-14` & `TG02` deferred to `P9`/`P10` (`ADR-076`) | [EV-0382](evidence/2026-12-13-EV-0382-ane-reusable-desktop-verified.md) desktop two-popup, [EV-0395](evidence/2026-12-13-EV-0395-ane-automatic-tray-verified.md) consenting tray, [EV-0479](evidence/2026-12-15-EV-0479-ane-ev0477-complete-and-ane09-awarded.md) ADR-075 `COMPLETE` full ordinary-user ANE lifecycle (`9/9 = 100.0%`). Original `FX-14/P4-C02` and `TG02` remain `unexecuted` and formally deferred to `P9`/`P10` release milestones (`ADR-076`). |
+| P4-M04 | Verified, bounded portable + ANE; `FX-15 / P4-C03` passed | [EV-0294](evidence/2026-12-12-EV-0294-p4-actual-fallback-and-http.md), [EV-0296](evidence/2026-12-12-EV-0296-integrated-v16-reminder-workspace.md), [EV-0300](evidence/2026-12-12-EV-0300-p4-integrated-browser-pass.md), and [EV-0480](evidence/2026-12-15-EV-0480-p4-fx15-and-bounded-closure.md) (`60/60` WSL tests across 9 suites: official due correction, completion/withdrawal reconciliation, denied permission/unavailable adapter fallback, and external/ANE ID enumeration). |
+| P4-M05 | Verified, bounded portable + ANE (`20/20` browser + restart + `FX-15`) | [EV-0296](evidence/2026-12-12-EV-0296-integrated-v16-reminder-workspace.md), [EV-0298](evidence/2026-12-12-EV-0298-p4-planning-reconciliation-and-fx13-closure.md), [EV-0300](evidence/2026-12-12-EV-0300-p4-integrated-browser-pass.md), [EV-0479](evidence/2026-12-15-EV-0479-ane-ev0477-complete-and-ane09-awarded.md), and [EV-0480](evidence/2026-12-15-EV-0480-p4-fx15-and-bounded-closure.md). |
 
 ## Completed P3 milestone evidence
 
@@ -76,14 +82,14 @@ Counts apply at their exact pins; never sum overlapping suites. P2-C01/FX-07 EV-
 | A3 | Provisionally accepted logical architecture for design |
 | A4 | Accepted current design; A4.1 historical comparison verified; A4.2 accepted |
 | A5 | Owner-adopted blueprint, accepted 1/1; runtime debt retained |
-| A6 | In progress; bounded P0/P1/P2/P3 accepted; P4 active (portable and bounded SDK feasibility) |
+| A6 | In progress; bounded P0/P1/P2/P3/P4 accepted; P5 active (`Documents and evidence review`, ADR-024 + ADR-076) |
 | A7 | Not started; separate authorization |
 
 | Metric | Current |
 | --- | ---: |
 | Accepted planning milestones | 5/8 (62.5%) |
-| P-series packages started (including active P4) | 5/11 (45.5%) |
-| Full delivery checks | 13/33 (39.4%) |
+| P-series packages started (including active P5) | 6/11 (54.5%) |
+| Full delivery checks | 14/33 (42.4%) |
 | Product AC-01–AC-12 | 0/12 |
 | Foundation F-01–F-04 | 0/4 |
 | Technical gates TG01–TG08 | 0/8 |
@@ -106,7 +112,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [EV-0479](evidence/2026-12-15-EV-0479-ane-ev0477-complete-and-ane09-awarded.md) closes supplemental ANE at `9/9 (100.0%)` and fulfills ADR-075 (`noReplay=true`, all Windows target routes parked). Next authorized work toward formal P4 closure (`P4-M03..M05`, `FX-14/15`): autonomous consolidated FX-15 verification plus explicit owner ADR-050 scope disposition for installed/terminated-process FX-14 and TG02 prior to any P5 progression.
+Next: [EV-0480](evidence/2026-12-15-EV-0480-p4-fx15-and-bounded-closure.md) completes `FX-15/P4-C03` and closes bounded P4 under ADR-050 + ADR-076 (`5/5` bounded milestones, `2/3` checks, overall `14/33`, `5/11` closed; `FX-14/P4-C02` & `TG02` explicitly deferred as mandatory `P9`/`P10` obligations). Active work proceeds directly to **`P5-M01` (`FX-16 / P5-C01`)** private document import, validation/quarantine, blob dedup, and scoped revision/anchor custody.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).
@@ -115,4 +121,4 @@ Full prior P4 chronology and detailed evidence pointers preserved in the [exact 
 
 [Exact pre-maintenance version](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/0537e286458f093d7de20e765217101e69fbc96f/docs/PROJECT_STATUS_CURRENT.md) preserves the complete milestone evidence chronology removed from this current snapshot. Counts and acceptance unchanged.
 
-EV-0479 current disposition: ADR-075 fulfilled and consumed by EV-0477 ordinary-user `COMPLETE`; **ANE-09 earned** -> supplemental ANE `9/9 (100.0%)`. Formal P4 `2/5` and `1/3`, overall `13/33` and `4/11` unchanged pending formal P4 `M03–M05` / `FX-14/15` / TG02 closure. [Current takeover](continuation/ANTIGRAVITY_HANDOVER_CURRENT.md).
+EV-0480 current disposition: ADR-076 bounded P4 closed (`5/5` bounded milestones, `2/3` checks, ANE `9/9 = 100.0%`, overall `14/33`, `5/11` closed; `FX-14/P4-C02` & `TG02` deferred to `P9`/`P10`); **P5 active (`P5-M01` / `FX-16` next)**. [Current takeover](continuation/ANTIGRAVITY_HANDOVER_CURRENT.md).

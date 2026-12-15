@@ -279,6 +279,11 @@
       "input": "Authorized harmless scheduled Windows notification cases: closed-app, offline, denied, sleep/resume, retry; reboot only if separately approved.",
       "expected": "Capture actual observed results by case; registered != delivered; denial/unknown honest; no assumed delivery; reviewed targets required.",
       "status": "unexecuted",
+      "disposition": "deferred_to_p9_p10_under_ADR-076",
+      "deferredTo": [
+        "P9",
+        "P10"
+      ],
       "evidence": null
     },
     {
@@ -298,8 +303,8 @@
       "route": "portable+target",
       "input": "Revise due, complete/withdraw linked target, deny native permission, in-app fallback; enumerate observed native IDs if supported.",
       "expected": "Obsolete intents canceled/reconciled, no new duplicate; in-app upcoming/overdue correct; unsupported native path not labeled delivered.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-15-EV-0480-p4-fx15-and-bounded-closure.md"
     },
     {
       "id": "FX-16",

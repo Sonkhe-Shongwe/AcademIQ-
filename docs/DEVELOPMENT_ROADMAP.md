@@ -29,7 +29,7 @@ The A-series governs lifecycle authority; P-series is the adopted 33-check deliv
 | P9 | Integration, performance, security and recovery | Applicable AC-01 through AC-12 |
 | P10 | Packaging, installation and release readiness | AC-06/07/08/10; TG08 |
 
-P0 bounded delivery accepted EV-0110 (9/9, 3/3); P1 EV-0150 (5/5, 3/3); P2 EV-0223 (5/5 portable, 3/3 formal). P3 bounded accepted EV-0266 (5/5, 3/3); P4 portable active under ADR-024 with applicable TG02/TG05 prerequisites; native held. The EV-0156 diagnostic hold was fulfilled EV-0167. P4-P10 remain subject to the fixed sequence. Current status and next action belong to the scorecard and live state; the fixed milestone catalogue is not a second task queue. Owner adopted A5 [blueprint](implementation/A5_IMPLEMENTATION_BLUEPRINT.md) and [delivery matrix](implementation/A5_DELIVERY_MATRIX.json) with 33 check identities under ADR-024 phased portable A6 grant. Exact empirical thresholds, conditional check disposition and applicable gate prerequisites remain outstanding. ADR-025/026 authorized bounded native P0 feasibility/implementation and synthetic integration; their P0 purposes are completed. ADR-031/032/034 later bounded target purposes are fulfilled. No replay, new native scope or A7 authority. P10 may span A7; release is separate. Map shared checks without double counting product credit. Optional AI and Explorer do not enlarge the 12-family denominator without explicit owner decision.
+P0 bounded delivery accepted EV-0110 (9/9, 3/3); P1 EV-0150 (5/5, 3/3); P2 EV-0223 (5/5 portable, 3/3 formal); P3 EV-0266 (5/5, 3/3); **P4 bounded accepted under ADR-050 + ADR-076 (`EV-0479` ANE 9/9, `EV-0480` FX-15; 5/5 bounded milestones, 2/3 formal checks, with installed/terminated-process `FX-14/P4-C02` and `TG02` explicitly deferred as mandatory `P9`/`P10` release obligations)**. Portable P5 active under ADR-024 + ADR-076. The EV-0156 diagnostic hold was fulfilled EV-0167. P5–P10 remain subject to the fixed sequence. Current status and next action belong to the scorecard and live state; the fixed milestone catalogue is not a second task queue. Owner adopted A5 [blueprint](implementation/A5_IMPLEMENTATION_BLUEPRINT.md) and [delivery matrix](implementation/A5_DELIVERY_MATRIX.json) with 33 check identities under ADR-024 phased portable A6 grant. Exact empirical thresholds, conditional check disposition and applicable gate prerequisites remain outstanding. ADR-025/026 authorized bounded native P0 feasibility/implementation and synthetic integration; their P0 purposes are completed. ADR-031/032/034 later bounded target purposes are fulfilled. No replay, new native scope or A7 authority. P10 may span A7; release is separate. Map shared checks without double counting product credit. Optional AI and Explorer do not enlarge the 12-family denominator without explicit owner decision.
 
 ## Reporting discipline
 
@@ -91,17 +91,17 @@ Dependencies: P2. Applicable gates: TG04. AC: AC-03, AC-04, AC-09. Formal closur
 | P3-M04 | Preview, apply and replan | P3-C03 / FX-12 | Preview/cancel leaves confirmed state unchanged; protect completed/locked work and official dates; reject stale apply and preserve repeat safety. |
 | P3-M05 | Integrated calendar journey | P3-C01 / FX-10; P3-C02 / FX-11; P3-C03 / FX-12 | Demonstrate schedule creation, impossible capacity and replanning in actual interface; preserve persistence and applicable TG04 evidence. |
 
-### P4: Reminder intent and native delivery (5 milestones)
+### P4: Reminder intent and native delivery (5 milestones; bounded closure EV-0480 under ADR-050/ADR-076)
 
-Dependencies: P3. Applicable gates: TG02, TG05. AC: AC-09, AC-10, AC-11. Formal closure: P4-C01, P4-C02, P4-C03; see original fixture specifications. Current status: see scorecard and live state; this is a fixed reporting baseline, not new execution authority.
+Dependencies: P3. Applicable gates: TG02 (deferred to P9/P10 under ADR-076), TG05. AC: AC-09, AC-10, AC-11. Formal closure: P4-C01 (`passed` EV-0298), P4-C03 (`passed` EV-0480); **P4-C02 / FX-14 (`unexecuted`, formally deferred to P9/P10 under ADR-076 as mandatory release obligations — no unearned credit)**.
 
 | Milestone | Deliverable | Existing check / fixture trace | Completion evidence required |
 | --- | --- | --- | --- |
 | P4-M01 | Durable reminder intents and revisions | P4-C01 / FX-13 | Persistent intent/outbox, schedule/cancel receipts survive restart, generation identity and no double apply. |
 | P4-M02 | Reconciliation and uncertain outcomes | P4-C01 / FX-13 | Unknown cancel prevents blind new-generation registration; durable retry and actual observations distinguished. |
-| P4-M03 | Native reminder delivery | P4-C02 / FX-14 | When authorized, installed target closed-app/offline/denied/sleep/resume/retry evidence, actual delivery measured separately from registration; reviewed targets required. |
-| P4-M04 | In-app fallback and obsolete-alert prevention | P4-C03 / FX-15 | Changed dates, completion and withdrawal reconcile obsolete intents; no duplicate alerts; upcoming/overdue correct and unsupported delivery not claimed. |
-| P4-M05 | Integrated reminder journey | P4-C01 / FX-13; P4-C02 / FX-14; P4-C03 / FX-15 | Actual reminder management and fallback demo with restart, native observations, keyboard-operable controls and all applicable checks. |
+| P4-M03 | App-owned desktop/tray ANE delivery (bounded); installed native deferred | ANE-07/08/09; original P4-C02 / FX-14 (deferred P9/P10) | Bounded ADR-050 ANE ordinary-user desktop/tray/restart/resource acceptance verified (`EV-0479`); installed closed-app/offline/denied/sleep/resume/retry and `TG02` six groups formally deferred to `P9`/`P10` (`ADR-076`). |
+| P4-M04 | In-app fallback and obsolete-alert prevention | P4-C03 / FX-15 | Changed dates, completion and withdrawal reconcile obsolete intents; no duplicate alerts; upcoming/overdue correct, denied/unsupported honest, and external IDs enumerated (`EV-0480`). |
+| P4-M05 | Integrated reminder journey | P4-C01 / FX-13; P4-C03 / FX-15; ANE 9/9 | Actual reminder management, fallback, restart, browser/keyboard walkthrough (`EV-0300`), and reconciled ANE/outbox checks (`EV-0479`/`EV-0480`); installed native journey deferred to `P9`/`P10` (`ADR-076`). |
 
 ### P5: Documents and evidence review (5 milestones)
 
@@ -154,7 +154,7 @@ Dependencies: P0, P1, P2, P3, P4, P5, P6, P7, P8. Applicable gates: TG01, TG02, 
 
 | Milestone | Deliverable | Existing check / fixture trace | Completion evidence required |
 | --- | --- | --- | --- |
-| P9-M01 | Independent integrated product journeys | P9-C01 / FX-28 | End-to-end fixtures independently adjudicate all 12 mandatory AC families, no inherited preview credit or double counting. |
+| P9-M01 | Independent integrated product journeys | P9-C01 / FX-28 | End-to-end fixtures independently adjudicate all 12 mandatory AC families (including deferred installed/terminated-process `FX-14` closed-app/offline/denied/sleep/resume/retry and `TG02` six-group notification verification per `ADR-076`), no inherited preview credit or double counting. |
 | P9-M02 | Integrated recovery and migration | P9-C02 / FX-29 | Actual backup/restore, migration and interruption cases; old/new complete store only; correct IDs/hashes and corrupt/unknown schema refused. |
 | P9-M03 | Integrated privacy, accessibility and failure handling | P9-C02 / FX-29 | Actual security/privacy, keyboard/accessibility and fallback evidence; residuals explicit; preserve records on failure. |
 | P9-M04 | Target performance and R0 verification | P9-C03 / FX-30 | Cold/warm/idle and relevant worker-overlap measurements, process scope/raw units/samples/failures and R0 audit; compare owner-reviewed targets, no unmeasured pass. |
@@ -167,5 +167,5 @@ Dependencies: P9. Applicable gates: TG01, TG02, TG08. AC: AC-06, AC-07, AC-08, A
 | --- | --- | --- | --- |
 | P10-M01 | Dependency, rights and reproducible packaging | P10-C01 / FX-31 | Exact pinned locks, rights/notices/branding, reproducible authorized installer and integrity evidence; no unresolved applicable rights issue. |
 | P10-M02 | Install, upgrade, remove and preserve user data | P10-C02 / FX-32 | Only under explicit applicable authorization: clean install/uninstall/upgrade, migration, rollback and data retention according to policy. |
-| P10-M03 | Installed reminder identity and recovery | P10-C02 / FX-32 | Actual native registration/identity observations across supported lifecycle, no stale duplicate or false delivery. |
+| P10-M03 | Installed reminder identity, closed-app delivery and recovery | P10-C02 / FX-32; deferred FX-14 / TG02 (`ADR-076`) | Actual installed native closed-app (terminated-process)/offline/denied/sleep/resume/retry registration, delivery, identity and `TG02` observations across supported lifecycle, no stale duplicate or false delivery. |
 | P10-M04 | Release-readiness review and handoff | P10-C03 / FX-33 | Document checklist, rollback, support and independent readiness decision; unresolved obligations block readiness; no actual distribution without grant. |

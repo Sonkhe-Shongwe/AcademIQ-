@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P4 formal closure: FX-15 verification and ADR-050 FX-14/TG02 closure disposition)",
+      "title": "Working vertical slices (P5 Documents and evidence review: P5-M01 / FX-16 next)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
@@ -73,7 +73,8 @@
         "ADR-073 / EV-0471: one-use exact owner approval for EV-0470 recovery revision d9160790f81aa52e924dc8b59436933ad4dcc39b, runner ce77366717c9408477962892a0d9fb66ff0de269, launcher 2f42600a71fce741459a1ab2b27542d9ecfa442f. PREPARED, not issued. Unchanged EV-0467 target c0a858e78390e21a9661e95404de30546ceb8d79 and prepared digest dae9512da83672102494a122d1d84dc63993c01f4ea493a0ca3b4976adfb5527. Fresh protected p4-ane-0470 namespace only, five retained binaries, original evidence preserved, starting headroom >=1500000000 bytes before staging and target, original reserve >=500000000 bytes, aggregate <=350000000, parent <=150000000, helper <=50000000, active <=8, total exactly 9 at clean settlement, original deadlines/identity/notification and restart gates. One full ordinary-user target only. No recompilation, historical regression replay, automatic retry, breakaway, settings changes, telemetry activation, release or P5/A7. R0. STOP/UNKNOWN preserve and reconcile, no replay. docs/evidence/2026-12-15-EV-0471-ane-no-build-target-admitted.md Historical admission superseded: consumed by issued STOP EV-0472; never replay.",
         "EV-0472: owner-returned read-only receipt projection confirms EV-0471/ADR-073 issued STOP at RESOURCE_OR_JOB/HOST_OBSERVE; recoveryReceipt, outerClaim, targetClaim, outerReceipt and stopRequested true, targetReceipt false; public COMPLETE receipt absent by inspection branch. Total 7, active 0, minimum reserve 2044538880 bytes (>=500000000). Exact first-fault mask, aggregate memory, identity/settlement, popup/callback/restart and raw custody unverified. Subsequent invocation stopped unissued at RECOVERY_SOURCE/ATTEMPT_EXISTS_NO_REPLAY. ADR-073 consumed; preserve both observations and existing namespace; no replay. Owner agreed migration stopping rule triggered; Antigravity lead implementation/local verification, ChatGPT independent reviewer; source-only and read-only reconciliation first. No new OS effects or scope extension. docs/evidence/2026-12-15-EV-0472-ane-issued-stop-and-antigravity-handover.md",
         "ADR-075 / EV-0478: one-use exact owner approval for EV-0477 commit 8b081dbb1a154e0b4e693a9f101ba6f178b7321a, run.ps1 blob 33d0dab0e7f83611ef9d05f9c417c75e6d6f8666, parent_wait.py blob dfde05eed05e71e23595d0971b228b0aa5a092ab, unchanged EV-0467 target c0a858e78390e21a9661e95404de30546ceb8d79 and prepared SHA-256 dae9512da83672102494a122d1d84dc63993c01f4ea493a0ca3b4976adfb5527. PREPARED, not ISSUED (non-admin agent shell and 921.3 MiB free RAM < 1,500 MB headroom). Dedicated Administrator PowerShell staging with kernel-verified termination before ordinary-user target execution; five retained binaries, 125 unchanged sources, >=1500000000 start headroom, all original resource/identity/deadline/acceptance gates preserved; no recompilation, regression replay, automatic retry, or settings changes. docs/evidence/2026-12-15-EV-0478-ane-ev0477-target-admitted.md",
-        "ADR-075 fulfilled and consumed by EV-0479 COMPLETE (commit 8b081dbb1a154e0b4e693a9f101ba6f178b7321a, run.ps1 33d0dab0, parent_wait.py dfde05ee, unchanged EV-0467 target c0a858e7, prepared dae9512d): independent read-only receipt inspection of .academiq-local/p4-ane-0475/.academiq-local/p4-ane-0434/ confirmed public.receipt.json == terminal.receipt.json (d2c347edee70f88fca76b352c0e3fb0fe77e00cb64e9d320d5566faee3d997d2), actions=4, popups=2, distinctOccurrences=true, mutationFenced=true, consentMuteVerified=true, explicitTrayExit=true, restartNoReplay=true, independentProcessSettlement=true, OUTER_COMPLETE, hostExitCode=0, forced=false, assignedBeforeResume=true, limitedToken=true, totalProcesses=9, activeProcesses=0, limitTerminations=0, samples=674, jobPeakBytes=228843520, externalPeakBytes=36720640, conservativeCombinedBytes=265564160 <= 350000000, minimumReserveBytes=1523089408 >= 500000000, wrapperAbsence={verified:true,exitCode:0,handleSignaled:true}, parentGate.privateBytes=15118336, projectAttribution firstViolation=null (8 observed identities + 1 short-lived bootstrap = 9, 0 conhost/unknown), 5/5 binaries, 125/125 target sources, 10/10 prepared receipts, protected ACLs, and stop.request absent. ANE-09 awarded: supplemental ANE 9/9 (100.0%). No replay; all Windows target routes parked. Formal P4 remains 2/5 milestones (M01/M02), 1/3 checks (FX-13/P4-C01), overall 13/33 checks and 4/11 packages closed pending FX-15/P4-M04 verification and explicit ADR-050 disposition for FX-14/TG02/P4-M03..M05 before P5 (ADR-046). docs/evidence/2026-12-15-EV-0479-ane-ev0477-complete-and-ane09-awarded.md"
+        "ADR-075 fulfilled and consumed by EV-0479 COMPLETE (commit 8b081dbb1a154e0b4e693a9f101ba6f178b7321a, run.ps1 33d0dab0, parent_wait.py dfde05ee, unchanged EV-0467 target c0a858e7, prepared dae9512d): independent read-only receipt inspection of .academiq-local/p4-ane-0475/.academiq-local/p4-ane-0434/ confirmed public.receipt.json == terminal.receipt.json (d2c347edee70f88fca76b352c0e3fb0fe77e00cb64e9d320d5566faee3d997d2), actions=4, popups=2, distinctOccurrences=true, mutationFenced=true, consentMuteVerified=true, explicitTrayExit=true, restartNoReplay=true, independentProcessSettlement=true, OUTER_COMPLETE, hostExitCode=0, forced=false, assignedBeforeResume=true, limitedToken=true, totalProcesses=9, activeProcesses=0, limitTerminations=0, samples=674, jobPeakBytes=228843520, externalPeakBytes=36720640, conservativeCombinedBytes=265564160 <= 350000000, minimumReserveBytes=1523089408 >= 500000000, wrapperAbsence={verified:true,exitCode:0,handleSignaled:true}, parentGate.privateBytes=15118336, projectAttribution firstViolation=null (8 observed identities + 1 short-lived bootstrap = 9, 0 conhost/unknown), 5/5 binaries, 125/125 target sources, 10/10 prepared receipts, protected ACLs, and stop.request absent. ANE-09 awarded: supplemental ANE 9/9 (100.0%). No replay; all Windows target routes parked. Formal P4 remains 2/5 milestones (M01/M02), 1/3 checks (FX-13/P4-C01), overall 13/33 checks and 4/11 packages closed pending FX-15/P4-M04 verification and explicit ADR-050 disposition for FX-14/TG02/P4-M03..M05 before P5 (ADR-046). docs/evidence/2026-12-15-EV-0479-ane-ev0477-complete-and-ane09-awarded.md",
+        "ADR-076 / EV-0480 (2026-12-15): owner approves bounded P4 closure under ADR-050 and verified ANE 9/9 (EV-0479), directs FX-15 completion and formal deferral of installed/terminated-process FX-14/P4-C02 and applicable TG02 requirements to P9/P10 as mandatory outstanding release obligations (no unearned credit or silent removal), and authorizes direct progression into P5 (Documents and evidence review) under ADR-024 + ADR-076 once bounded P4 closure conditions are satisfied. FX-15/P4-C03 verified (60/60 WSL tests in ~/.academiq-p1-verification/ev0480-fx15 across 9 suites; P4-M01..M05 bounded verified; P4-C01/FX-13 and P4-C03/FX-15 passed; P4-C02/FX-14 explicitly unexecuted & deferred_to_p9_p10_under_ADR-076). Earned counts: 5/11 packages closed (45.5%), 14/33 delivery checks (42.4%). docs/evidence/2026-12-15-EV-0480-p4-fx15-and-bounded-closure.md"
       ],
       "authorizationRequired": false
     },
@@ -110,12 +111,12 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12; foundation 0/4; original delivery checks 13/33, packages 4/11, P0-P3 bounded accepted. P4 2/5 implemented and verified, 1/3 checks (FX-13/P4-C01 bounded portable). All 8 TG and 37 full groups open. Optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+    "summary": "AC 0/12; foundation 0/4; original delivery checks 14/33 (42.4%), packages 5/11 closed (45.5%), P0-P3 bounded accepted, P4 bounded accepted under ADR-050 + ADR-076 (5/5 bounded milestones, 2/3 checks [P4-C01/FX-13, P4-C03/FX-15], ANE 9/9 = 100.0%; installed/terminated-process P4-C02/FX-14 & TG02 explicitly unexecuted and deferred to P9/P10). P5 active (0/5 milestones, 0/3 checks). All 8 TG and 37 full groups open. Optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
     "decisionRegisterRef": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-    "latestAdr": "ADR-075"
+    "latestAdr": "ADR-076"
   },
   "phases": [
     {
@@ -1425,6 +1426,16 @@
       "path": "docs/evidence/2026-12-15-EV-0479-ane-ev0477-complete-and-ane09-awarded.md",
       "purpose": "EV-0479 independent receipt reconciliation of ADR-075 COMPLETE (.academiq-local/p4-ane-0475/), ADR-075 fulfilled/consumed (noReplay), and ANE-09 awarded (supplemental ANE 9/9 = 100.0%); formal P4 2/5 and 1/3 unchanged.",
       "status": "verified"
+    },
+    {
+      "path": "tests/portable/fx15_reminder_reconciliation.test.cjs",
+      "purpose": "EV-0480 end-to-end FX-15 (P4-C03) test suite covering official due revision, completion, withdrawal, reopen non-reactivation, denied/unsupported native permission honest fallback, and ANE/outbox ID enumeration (2/2 pass in WSL Node v22.16.0).",
+      "status": "tested"
+    },
+    {
+      "path": "docs/evidence/2026-12-15-EV-0480-p4-fx15-and-bounded-closure.md",
+      "purpose": "EV-0480 FX-15 verification (60/60 WSL tests across 9 P4 suites), ADR-076 bounded P4 closure adjudication (5/11 packages, 14/33 checks), explicit P9/P10 deferral of FX-14/TG02, and direct progression to P5.",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1433,11 +1444,11 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0479 independently verifies all raw local receipts in .academiq-local/p4-ane-0475/.academiq-local/p4-ane-0434/ from owner-executed ADR-075 (8b081dbb1a154e0b4e693a9f101ba6f178b7321a): public.receipt.json == terminal.receipt.json (d2c347edee70f88fca76b352c0e3fb0fe77e00cb64e9d320d5566faee3d997d2), COMPLETE, launcherExit=0, noReplay=true, actions=4, popups=2, jobProcesses=9, activeProcesses=0, limitTerminations=0, limitedToken=true, assignedBeforeResume=true, forced=false, jobPeakBytes=228843520, externalPeakBytes=36720640, conservativeCombinedBytes=265564160 <= 350000000, minimumReserveBytes=1523089408 >= 500000000, wrapperAbsence={verified:true,exitCode:0,handleSignaled:true}, parentGate.privateBytes=15118336, projectAttribution firstViolation=null (8 observed identities + 1 short-lived bootstrap = 9, 0 console-host candidates), 5/5 binaries, 125/125 target sources, 10/10 prepared receipts, protected ACLs, and stop.request absent. ADR-075 fulfilled and consumed (routes parked). ANE-09 earned: supplemental ANE 8/9 -> 9/9 (100.0%, +11.1 pp). Formal P4 remains 2/5 milestones (M01/M02), 1/3 checks (FX-13/P4-C01), overall 13/33 checks, 4/11 packages closed.",
+    "evidenceSummary": "EV-0480 verifies FX-15 (P4-C03) end-to-end in isolated WSL Ubuntu-24.04 companion (~/.academiq-p1-verification/ev0480-fx15, Node v22.16.0, SQLite 3.49.1): 60/60 tests passed (49/49 across 8 suites in 29,154.5 ms + 11/11 task_reminder_integration in 209.5 ms) across fx15_reminder_reconciliation.test.cjs (2/2) and 8 affected P4 suites, preserving EV-0300 (20/20 browser) and EV-0479 (ANE 9/9). Records ADR-076 bounded P4 closure (P4 5/5 bounded milestones, 2/3 formal checks [P4-C01, P4-C03]; P4-C02/FX-14 explicitly unexecuted & deferred_to_p9_p10_under_ADR-076 alongside TG02; overall 14/33 checks, 5/11 packages closed) and unlocks P5 (P5-M01 / FX-16 next).",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
-      "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
-      "TG01-TG08 (37 full experiment groups incomplete)",
+      "Remaining 19 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076) plus P5-P10 checks (18 checks).",
+      "TG01-TG08 (37 full experiment groups incomplete; TG02 deferred to P9/P10 under ADR-076)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
       "Broader accessibility, supported-target runtime and rights verification"
     ],
@@ -1473,7 +1484,8 @@
       "P3-C01",
       "P3-C02",
       "P3-C03",
-      "P4-C01"
+      "P4-C01",
+      "P4-C03"
     ],
     "sourceRevision": {
       "headSha": null,
@@ -1571,9 +1583,9 @@
     },
     {
       "id": "AQ-P4-PROCESS-CHANNEL",
-      "severity": "medium",
-      "summary": "Supplemental ANE 9/9 (100.0%) is resolved via EV-0479 (ADR-075 COMPLETE, fulfilled and consumed; Windows target routes parked). Formal P4 closure (P4-M03..M05, FX-14/P4-C02, FX-15/P4-C03, TG02 six groups, and original installed/terminated-process obligations) remains open pending integrated FX-15 verification and explicit owner ADR-050 closure disposition before P5 (ADR-046).",
-      "blockingTarget": "Formal P4 closure (P4-M03..M05, FX-14/P4-C02, FX-15/P4-C03, TG02) and P5 entry"
+      "severity": "low",
+      "summary": "Bounded P4 closed under ADR-050 + ADR-076 (EV-0479 ANE 9/9, EV-0480 FX-15/P4-C03, EV-0298 FX-13/P4-C01). Original installed and fully terminated-process notification obligations (P4-C02/FX-14 and TG02) remain explicitly unexecuted (zero unearned credit) and formally deferred to P9/P10 integration/packaging release gates.",
+      "blockingTarget": "P9/P10 release gates (deferred P4-C02/FX-14 and TG02 obligations)"
     }
   ],
   "interruptedOperation": null,
@@ -1585,7 +1597,9 @@
       "research/probes/p4_ane_0475/",
       "docs/",
       "CONTINUATION_STATE.json",
-      "START_HERE.md"
+      "START_HERE.md",
+      "tests/portable/",
+      "src/portable/"
     ],
     "concurrentModificationGuard": true
   },
@@ -1593,7 +1607,7 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "ef72d2a8cd20bfbd8413cf94bf10179a72d25fec",
+      "headSha": "a956af21f0adf9c89ebdac6051d8f8e4cfa4aad0",
       "treeHash": null,
       "dirty": false,
       "unpushedCommits": 0,
@@ -1604,7 +1618,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "ef72d2a8cd20bfbd8413cf94bf10179a72d25fec",
+      "remoteHeadSha": "a956af21f0adf9c89ebdac6051d8f8e4cfa4aad0",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1613,7 +1627,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0479 COMPLETE: ADR-075 fulfilled and consumed (noReplay=true, Windows target routes parked); ANE-09 awarded -> supplemental ANE 9/9 (100.0%). Formal P4 remains 2/5 (M01/M02), 1/3 (FX-13/P4-C01), overall 13/33, 4/11 closed (P5 held per ADR-046). Next toward formal P4 closure: execute bounded source/test FX-15 integrated verification (changed/completed/withdrawn reconciliation, denied permission/in-app fallback, native ID enumeration) and obtain explicit owner ADR-050 scope disposition for installed/terminated-process FX-14 and TG02 obligations.",
+  "nextAuthorizedAction": "EV-0480 complete: FX-15/P4-C03 passed (60/60 WSL tests) and bounded P4 closed under ADR-050 + ADR-076 (5/11 packages closed, 14/33 checks; P4-C02/FX-14 & TG02 explicitly deferred to P9/P10). Proceed directly to P5 (Documents and evidence review): implement and verify P5-M01 (FX-16 / P5-C01) private staged document import, quarantine, blob dedup, and scoped revision/anchor custody.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2174,6 +2188,10 @@
     {
       "path": "docs/evidence/2026-12-15-EV-0479-ane-ev0477-complete-and-ane09-awarded.md",
       "role": "EV-0479 independent ADR-075 COMPLETE receipt verification, ADR-075 fulfilled/consumed, ANE-09 awarded (9/9 = 100.0%); formal P4 closure next."
+    },
+    {
+      "path": "docs/evidence/2026-12-15-EV-0480-p4-fx15-and-bounded-closure.md",
+      "role": "EV-0480 FX-15 verification (60/60 WSL tests), ADR-076 bounded P4 closure, P9/P10 deferral of FX-14/TG02, and P5 activation."
     }
   ],
   "existingGovernance": {
@@ -2206,6 +2224,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "182bff208c6e33f13bcce4dd6be9d4b5745a1a30b13f89f0a2023cefe2748158"
+    "canonicalSha256": "432f5c2f8d0a72bfbcd706d6c272faccfd4fc78e6b6e9632a2fedf2acad12d19"
   }
 }

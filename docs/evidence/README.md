@@ -581,6 +581,8 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 
 | EV-0479 | [ADR-075 / EV-0477 COMPLETE and ANE-09 awarded](2026-12-15-EV-0479-ane-ev0477-complete-and-ane09-awarded.md) | Independent receipt verification of `.academiq-local/p4-ane-0475/` (`COMPLETE`, `actions=4`, `popups=2`, `total=9`, `active=0`, `combined=265,564,160`, `reserve=1,523,089,408`, `wrapperAbsence.verified=true`, `firstViolation=null`); ADR-075 fulfilled/consumed (`noReplay=true`, routes parked); **ANE-09 earned** (ANE `9/9 = 100.0%`); formal P4 `2/5`, `1/3` unchanged |
 
+| EV-0480 | [FX-15 verification, ADR-076 bounded P4 closure, and P5 progression](2026-12-15-EV-0480-p4-fx15-and-bounded-closure.md) | `60/60` WSL tests across 9 P4 suites (`fx15_reminder_reconciliation.test.cjs` + 8 P4 suites); `FX-15/P4-C03` passed; **ADR-076 bounded P4 closed** (`5/5` bounded milestones, `2/3` formal checks, overall `14/33`, `5/11` closed); installed/terminated-process `FX-14/P4-C02` & `TG02` explicitly deferred to `P9`/`P10`; **P5 unlocked** |
+
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 
 Previous scorecard and index snapshots remain reachable at [pre-audit revision](https://github.com/Sonkhe-Shongwe/AcademIQ-/tree/d58f0cae4d9cbe62360088577426def7a6b4aaf7).

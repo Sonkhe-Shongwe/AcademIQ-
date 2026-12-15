@@ -2,7 +2,7 @@
   "version": "0.1",
   "status": "adopted_phased_A6",
   "basis": "f6cf4550e0b30e145c3cf799b0588e00017de245",
-  "scope": "Adopted P-series delivery check baseline within phased A6/A7; no change to AC/F/TG denominators, gate prerequisites, restricted platform or release authority. Conditional P8 disposition pending.",
+  "scope": "Adopted P-series delivery check baseline within phased A6/A7; no change to AC/F/TG denominators, gate prerequisites, restricted platform or release authority. ADR-076 approves bounded P4 closure under ADR-050 and formally defers installed/terminated-process FX-14/P4-C02 and TG02 to P9/P10 as mandatory outstanding release obligations (no unearned credit). Conditional P8 disposition pending.",
   "packages": [
     {
       "id": "P0",
@@ -312,16 +312,25 @@
           "id": "P4-C02",
           "description": "Installed native closed-app/offline/denied/sleep/resume/retry observations and truthful delivery state",
           "status": "unexecuted",
+          "disposition": "deferred_to_p9_p10_under_ADR-076",
+          "deferredTo": [
+            "P9",
+            "P10"
+          ],
           "evidence": null
         },
         {
           "id": "P4-C03",
           "description": "In-app fallback, changed dates/completion/withdrawal without obsolete duplicate alerts",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-15-EV-0480-p4-fx15-and-bounded-closure.md"
         }
       ],
-      "status": "in_progress"
+      "status": "accepted",
+      "boundedClosureAdr": "ADR-076",
+      "deferredChecks": [
+        "P4-C02"
+      ]
     },
     {
       "id": "P5",
@@ -360,7 +369,7 @@
           "evidence": null
         }
       ],
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "P6",
@@ -517,7 +526,7 @@
       "checks": [
         {
           "id": "P9-C01",
-          "description": "Independent end-to-end fixtures and mandatory acceptance families, distinct from package tests",
+          "description": "Independent end-to-end fixtures and mandatory acceptance families, distinct from package tests (including deferred FX-14 closed-app/terminated-process and TG02 obligations per ADR-076)",
           "status": "unexecuted",
           "evidence": null
         },
@@ -562,7 +571,7 @@
         },
         {
           "id": "P10-C02",
-          "description": "Clean install/uninstall/upgrade and user-data preservation; native reminder identity tested",
+          "description": "Clean install/uninstall/upgrade and user-data preservation; native reminder identity and deferred FX-14/TG02 closed-app delivery tested per ADR-076",
           "status": "unexecuted",
           "evidence": null
         },
