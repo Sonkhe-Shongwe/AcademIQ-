@@ -65,9 +65,31 @@ def validate(s, root=ROOT):
         errors.append("Pending digest cannot be passing evidence")
     return errors
 
+def startup_summary(s):
+    """Navigation only: never a substitute for reading applicable authority."""
+    authorization = s["authorization"]
+    package = authorization["nextAuthorizedPackage"]
+    verification = s["verification"]
+    return {
+        "summaryOnly": True,
+        "authorityNotice": "Read AGENTS.md and the pinned CONTINUATION_STATE.json, including all applicable prerequisites, before acting. This projection is not an execution grant or a live remote check.",
+        **{k: s[k] for k in ("repositoryIdentity", "currentPhase", "activePackage", "branchOwnership", "blockers", "interruptedOperation", "nextAuthorizedAction")},
+        "authorization": {
+            "authorizedPhases": authorization["authorizedPhases"],
+            "nextAuthorizedPackage": {k: v for k, v in package.items() if k != "prerequisites"},
+            "approvalRequiredFor": authorization["approvalRequiredFor"],
+            "prerequisiteCount": len(package["prerequisites"]),
+            "prerequisitesRef": "CONTINUATION_STATE.json#/authorization/nextAuthorizedPackage/prerequisites",
+        },
+        "verification": {k: verification[k] for k in ("status", "evidenceSummary", "unexecutedChecks", "checkedCriteria") if k in verification},
+        "stateDigest": s["integrity"]["canonicalSha256"],
+    }
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--startup", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--startup", action="store_true")
+    modes.add_argument("--startup-summary", action="store_true", help="Compact navigation after full structural validation; read applicable authority separately")
     args = parser.parse_args()
     try:
         s = json.loads((ROOT / "CONTINUATION_STATE.json").read_text(encoding="utf-8"))
@@ -80,6 +102,8 @@ def main():
     result = {"valid": True, "scope": "Structural, digest, identity and local reference checks only; no product credit"}
     if args.startup:
         result.update({k:s[k] for k in ("repositoryIdentity","currentPhase","activePackage","authorization","verification","blockers","interruptedOperation","nextAuthorizedAction")})
+    elif args.startup_summary:
+        result.update(startup_summary(s))
     print(json.dumps(result, indent=2))
     return 0
 if __name__ == "__main__":
