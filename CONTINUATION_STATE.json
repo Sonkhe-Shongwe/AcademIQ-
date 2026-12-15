@@ -71,7 +71,8 @@
         "EV-0469 reconciles EV-0468/ADR-072 issued STOP, authority consumed. Outer RESOURCE_OR_JOB/HOST_OBSERVE, total 7, active 0, limitTerminations 0, samples 246, job peak 226455552, external peak 92864512, aggregate 319320064 <=350000000, minimum reserve 470339584 <500000000 (shortfall 29660416); host exit 1, forced cleanup, assignment before resume and limited token true. Parent session 2, private 67809280, available 1104605184. Both C# builds and protected staging passed issuance preflight by source routing, raw compiler receipts not independently accessed. User reports a window opened, interaction uncertain; no verified popup count, restart or clean acceptance. Terminal attribution DIAGNOSTIC_UNKNOWN, no first-mask or role trace projected. Reserve violation proven from minimum; possible simultaneous active-cap violation cannot be ruled out from terminal counters alone. Total did not exceed 9, but full nine-process lifecycle unverified. docs/evidence/2026-12-15-EV-0469-ane-console-recovery-reserve-stop.md",
         "EV-0470 owner-returned read-only recovery: 5 binaries, 125 source pins, 10 prepared receipts, both C# build bindings verified locally, prepared SHA256 dae9512da83672102494a122d1d84dc63993c01f4ea493a0ca3b4976adfb5527. First violation mask 2 (reserve only), sample 246, total 7, active 3, reserve 470339584. Six observed image identities: host 1, observer 1, custody 1, presenter 2, journal 1; zero console-host candidates, one cumulative identity unreconciled. Presenter ready, target/presenter receipts absent; available memory at diagnostic 894 MB, no native execution. Source-only no-build recovery runner prepared, 17 static source checks, unchanged 125 target pins, 35 evidence pins and 75 native blobs. No fresh target credit. docs/evidence/2026-12-15-EV-0470-ane-reserve-only-recovery.md",
         "ADR-073 / EV-0471: one-use exact owner approval for EV-0470 recovery revision d9160790f81aa52e924dc8b59436933ad4dcc39b, runner ce77366717c9408477962892a0d9fb66ff0de269, launcher 2f42600a71fce741459a1ab2b27542d9ecfa442f. PREPARED, not issued. Unchanged EV-0467 target c0a858e78390e21a9661e95404de30546ceb8d79 and prepared digest dae9512da83672102494a122d1d84dc63993c01f4ea493a0ca3b4976adfb5527. Fresh protected p4-ane-0470 namespace only, five retained binaries, original evidence preserved, starting headroom >=1500000000 bytes before staging and target, original reserve >=500000000 bytes, aggregate <=350000000, parent <=150000000, helper <=50000000, active <=8, total exactly 9 at clean settlement, original deadlines/identity/notification and restart gates. One full ordinary-user target only. No recompilation, historical regression replay, automatic retry, breakaway, settings changes, telemetry activation, release or P5/A7. R0. STOP/UNKNOWN preserve and reconcile, no replay. docs/evidence/2026-12-15-EV-0471-ane-no-build-target-admitted.md Historical admission superseded: consumed by issued STOP EV-0472; never replay.",
-        "EV-0472: owner-returned read-only receipt projection confirms EV-0471/ADR-073 issued STOP at RESOURCE_OR_JOB/HOST_OBSERVE; recoveryReceipt, outerClaim, targetClaim, outerReceipt and stopRequested true, targetReceipt false; public COMPLETE receipt absent by inspection branch. Total 7, active 0, minimum reserve 2044538880 bytes (>=500000000). Exact first-fault mask, aggregate memory, identity/settlement, popup/callback/restart and raw custody unverified. Subsequent invocation stopped unissued at RECOVERY_SOURCE/ATTEMPT_EXISTS_NO_REPLAY. ADR-073 consumed; preserve both observations and existing namespace; no replay. Owner agreed migration stopping rule triggered; Antigravity lead implementation/local verification, ChatGPT independent reviewer; source-only and read-only reconciliation first. No new OS effects or scope extension. docs/evidence/2026-12-15-EV-0472-ane-issued-stop-and-antigravity-handover.md"
+        "EV-0472: owner-returned read-only receipt projection confirms EV-0471/ADR-073 issued STOP at RESOURCE_OR_JOB/HOST_OBSERVE; recoveryReceipt, outerClaim, targetClaim, outerReceipt and stopRequested true, targetReceipt false; public COMPLETE receipt absent by inspection branch. Total 7, active 0, minimum reserve 2044538880 bytes (>=500000000). Exact first-fault mask, aggregate memory, identity/settlement, popup/callback/restart and raw custody unverified. Subsequent invocation stopped unissued at RECOVERY_SOURCE/ATTEMPT_EXISTS_NO_REPLAY. ADR-073 consumed; preserve both observations and existing namespace; no replay. Owner agreed migration stopping rule triggered; Antigravity lead implementation/local verification, ChatGPT independent reviewer; source-only and read-only reconciliation first. No new OS effects or scope extension. docs/evidence/2026-12-15-EV-0472-ane-issued-stop-and-antigravity-handover.md",
+        "ADR-075 / EV-0478: one-use exact owner approval for EV-0477 commit 8b081dbb1a154e0b4e693a9f101ba6f178b7321a, run.ps1 blob 33d0dab0e7f83611ef9d05f9c417c75e6d6f8666, parent_wait.py blob dfde05eed05e71e23595d0971b228b0aa5a092ab, unchanged EV-0467 target c0a858e78390e21a9661e95404de30546ceb8d79 and prepared SHA-256 dae9512da83672102494a122d1d84dc63993c01f4ea493a0ca3b4976adfb5527. PREPARED, not ISSUED (non-admin agent shell and 921.3 MiB free RAM < 1,500 MB headroom). Dedicated Administrator PowerShell staging with kernel-verified termination before ordinary-user target execution; five retained binaries, 125 unchanged sources, >=1500000000 start headroom, all original resource/identity/deadline/acceptance gates preserved; no recompilation, regression replay, automatic retry, or settings changes. docs/evidence/2026-12-15-EV-0478-ane-ev0477-target-admitted.md"
       ],
       "authorizationRequired": false
     },
@@ -113,7 +114,7 @@
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
     "decisionRegisterRef": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-    "latestAdr": "ADR-074"
+    "latestAdr": "ADR-075"
   },
   "phases": [
     {
@@ -1413,6 +1414,11 @@
       "path": "docs/evidence/2026-12-15-EV-0477-ane-wrapper-verified-absence.md",
       "purpose": "EV-0477 kernel-verified Stage-1 PowerShell wrapper absence during target execution (15/15 Python/Windows tests, 10/10 Node, zero target issued); indispensable execution approval requested.",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-15-EV-0478-ane-ev0477-target-admitted.md",
+      "purpose": "EV-0478 ADR-075 exact one-use EV-0477 admission PREPARED, not ISSUED; dedicated Admin PS handoff.",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1421,7 +1427,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0477 eliminated the waiting Stage-1 PowerShell wrapper during target execution via a Win32 kernel handle/exit handshake (run.ps1 blob 33d0dab0e7f83611ef9d05f9c417c75e6d6f8666 exits 0 on parent.attached; parent_wait.py blob dfde05eed05e71e23595d0971b228b0aa5a092ab verifies OpenProcess/GetProcessTimes/WaitForSingleObject/exitCode==0 before preflight/launch). Verified under Windows without issuing target: 15/15 Python/Windows tests (130a424ec2661c1b7359ff879d16575590877ea2), 10/10 Node checks, 5 binaries and 125 target sources / 75 src/native entries unchanged at c0a858e. ANE 8/9, P4 2/5 and 1/3, overall 13/33 and 4/11 unchanged.",
+    "evidenceSummary": "EV-0478 / ADR-075 records one-use exact owner admission for EV-0477 (8b081dbb1a154e0b4e693a9f101ba6f178b7321a, run.ps1 33d0dab0e7f83611ef9d05f9c417c75e6d6f8666, parent_wait.py dfde05eed05e71e23595d0971b228b0aa5a092ab), PREPARED not ISSUED: read-only preflight confirmed clean working tree, .academiq-local/p4-ane-0475 absent, ScopedLive=0, and QuoteArg space-path parsing ExitCode=0, while IsAdmin=False and AvailableBytes=966049792 (921.3 MiB < 1500000000) block issuance from agent shell. Dedicated Administrator PowerShell handoff published. ANE 8/9, P4 2/5 and 1/3, overall 13/33 and 4/11 unchanged.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 20 original delivery checks; P0-P3 3/3 each and P4-C01/FX-13 accepted at bounded scope. P4-C02/FX-14 and P4-C03/FX-15 outstanding.",
@@ -1560,21 +1566,21 @@
     {
       "id": "AQ-P4-PROCESS-CHANNEL",
       "severity": "high",
-      "summary": "EV-0477 resolved the waiting PowerShell wrapper accounting concern via kernel-verified wrapper absence (15/15 Python/Windows tests, 10/10 Node checks, zero target issued) on top of EV-0472 mask=1 AGGREGATE reconciliation and EV-0476 streamed syntax check; awaiting indispensable owner execution admission for one p4-ane-0475 run.",
+      "summary": "EV-0478 / ADR-075 one-use EV-0477 execution admission is PREPARED, not ISSUED: Antigravity shell is non-admin (IsAdmin=False) and live host free RAM is 921.3 MiB (< 1,500 MB START_HEADROOM). Owner frees RAM >= 1,500 MB and runs the dedicated Administrator PowerShell handoff once; Antigravity then independently inspects .academiq-local/p4-ane-0475/.",
       "blockingTarget": "ANE-09 and original P4 M03-M05/FX-14/15"
     }
   ],
   "interruptedOperation": {
-    "operationId": "EV-0477",
+    "operationId": "EV-0478",
     "phase": "A6",
     "package": "A6",
     "startedAt": "2026-12-15",
-    "lastSafeStep": "EV-0477 enforced kernel-verified Stage-1 PowerShell wrapper absence before target preflight/execution and verified actual Windows handshake and fail-closed gates (15/15 Python/Windows tests, 10/10 Node checks, zero target issued) with 5 binaries and 125 EV-0467 sources unchanged. Target routes remain parked.",
+    "lastSafeStep": "EV-0478 / ADR-075 recorded exact one-use EV-0477 admission as PREPARED, not ISSUED after read-only preflight confirmed IsAdmin=False and AvailableBytes=966049792 (921.3 MiB < 1500000000), with .academiq-local/p4-ane-0475 untouched.",
     "pendingSteps": [
-      "Indispensable owner execution approval for one EV-0477 no-build thin-parent run in fresh protected .academiq-local/p4-ane-0475/ via run.ps1 (33d0dab0) and parent_wait.py (dfde05ee) reusing 5 binaries and 125 unchanged EV-0467 sources",
-      "After authorized execution, verify 9-process settlement, 2 popups, restart no-replay and clean receipts for ANE-09 and formal P4 closure"
+      "Owner closes unused apps until >= 1,500 MB RAM is free and runs the single ADR-075 command in a dedicated Administrator Windows PowerShell 5.1 window",
+      "Antigravity independently inspects .academiq-local/p4-ane-0475/ receipts and reconciles outcome (awarding ANE-09 if all predicates pass)"
     ],
-    "resumeHint": "Preserve p4-ane-0470 and all prior attempts; do not replay ADR-073 or execute research/probes/p4_ane_0475/run.ps1 with elevation without explicit exact owner admission."
+    "resumeHint": "ADR-075 is PREPARED, not ISSUED. Run once in a dedicated Administrator PowerShell with >= 1,500 MB free RAM; no automatic retry."
   },
   "branchOwnership": {
     "activeBranch": "main",
@@ -1591,7 +1597,7 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "82e897cc8f1ca53c6139c5135f3ac27f998061a9",
+      "headSha": "8b081dbb1a154e0b4e693a9f101ba6f178b7321a",
       "treeHash": null,
       "dirty": false,
       "unpushedCommits": 0,
@@ -1602,7 +1608,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "82e897cc8f1ca53c6139c5135f3ac27f998061a9",
+      "remoteHeadSha": "8b081dbb1a154e0b4e693a9f101ba6f178b7321a",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1611,7 +1617,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0477 enforced kernel-verified Stage-1 PowerShell wrapper absence before target preflight/execution and verified Windows handshake and fail-closed gates (15/15 Python/Windows, 10/10 Node, zero target issued; run.ps1 33d0dab0, parent_wait.py dfde05ee, 125 target sources and 5 binaries unchanged). Request indispensable owner admission for one fresh protected .academiq-local/p4-ane-0475/ full ordinary-user Windows target run with >=1500000000 starting headroom and all original resource/identity/deadline/acceptance gates preserved. No rebuild, replay, or P5 before P4 closure. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11.",
+  "nextAuthorizedAction": "EV-0478 / ADR-075 PREPARED, not ISSUED for EV-0477 (8b081dbb1a154e0b4e693a9f101ba6f178b7321a, run.ps1 33d0dab0, parent_wait.py dfde05ee). Agent shell is non-admin (IsAdmin=False) and live host free RAM is 921.3 MiB (< 1,500 MB START_HEADROOM). Owner frees RAM >= 1,500 MB, executes the single ADR-075 handoff in a dedicated Administrator Windows PowerShell 5.1 window, and returns the terminal JSON (or notifies Antigravity) for independent receipt verification and ANE-09 reconciliation. ANE 8/9; P4 2/5,1/3; overall 13/33,4/11.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2164,6 +2170,10 @@
     {
       "path": "docs/evidence/2026-12-15-EV-0477-ane-wrapper-verified-absence.md",
       "role": "EV-0477 kernel-verified wrapper absence during target execution (15/15 Python/Windows tests, 10/10 Node); execution approval pending."
+    },
+    {
+      "path": "docs/evidence/2026-12-15-EV-0478-ane-ev0477-target-admitted.md",
+      "role": "EV-0478 ADR-075 exact one-use EV-0477 admission, PREPARED not ISSUED; dedicated Admin PS handoff."
     }
   ],
   "existingGovernance": {
@@ -2196,6 +2206,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "9abe51d0f7f78823e2e59383d7da0eb794c716664acaa7193426e83b644f4492"
+    "canonicalSha256": "73628e5eecff416764ed5148cb67f50d9784d196bf585608f8bff4cad4a2ad1f"
   }
 }
