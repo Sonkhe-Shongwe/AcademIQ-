@@ -911,3 +911,8 @@ Restore exit 0, 16 packages, audit STOP before signatures. Existing cache preser
 ## 2026-12-13 | EV-0338 SDK audit correction
 
 Hash type mismatch diagnosed from all 16 packages; original STOP retained. Existing archives pinned; independent signature/content verification gate prepared. No restore replay or acceptance change.
+
+
+## 2026-12-15 | EV-0473 Antigravity readiness
+
+EV-0472/ADR-074 leadership transfer retained. Corrected current navigation and added cross-layer engineering entry map; source, tests, scope, acceptance and live operational objective unchanged. Static audit only; local takeover outstanding. See [EV-0473](docs/evidence/2026-12-15-EV-0473-antigravity-readiness-audit.md).

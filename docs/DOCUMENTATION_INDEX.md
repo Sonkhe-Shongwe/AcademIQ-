@@ -1,8 +1,10 @@
 # AcademIQ | Documentation index
 
-Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live state](../CONTINUATION_STATE.json) at verified HEAD. This index is navigation, not independent authority. Current scope and next action: consult live state and scorecard; P0–P3 bounded closure retained; P4 active; ADR-050 ANE primary, native route parked; ANE 8/9 (88.9%); ANE-09 full ordinary-user application/custody acceptance remains open. P4 M03–M05 and FX-14/15 remain open; formal P4 2/5 milestones and 1/3 checks, overall 13/33 checks and 4/11 packages. All Windows execution routes parked, ADR-051–067 consumed; no executable handoff. Dated research and evidence are historical.
+Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live state](../CONTINUATION_STATE.json) at verified HEAD. This index is navigation, not independent authority. Current scope and next action: consult live state and scorecard; P0–P3 bounded closure retained; P4 active; ADR-050 ANE primary, native route parked; ANE 8/9 (88.9%); ANE-09 full ordinary-user application/custody acceptance remains open. P4 M03–M05 and FX-14/15 remain open; formal P4 2/5 milestones and 1/3 checks, overall 13/33 checks and 4/11 packages. Windows target routes parked; ADR-073 consumed by EV-0472, no executable handoff. Live state governs; Antigravity leads local reconciliation under ADR-074. Dated research and evidence are historical.
 
 ## Current authority, product and delivery
+
+- [Engineering entry map](continuation/ENGINEERING_ENTRY_MAP.md) — current code, fixtures, tools, test entry points and takeover boundary.
 
 - [Master specification](MASTER_SPECIFICATION.md) — product scope and direction
 - [Requirements baseline](requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md) — A1 contracts

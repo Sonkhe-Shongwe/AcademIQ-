@@ -2,6 +2,8 @@
 
 ADR-074: Antigravity leads engineering and local verification; ChatGPT independent reviewer. The owner remains decision authority. Keep native Engineering-OS state, primary clone, existing source/binaries/cache, acceptance and historical evidence. This transfer does not grant new native effects, installations, CI, paid services, settings changes, private data transfer, release or P5/A7. Claude alternative remains excluded.
 
+Use the [engineering entry map](ENGINEERING_ENTRY_MAP.md) to distinguish product code, active synthetic harness and historical probes before editing.
+
 ## First objective
 
 1. Open existing primary clone; inspect status, branch/HEAD, tracking state, dirty/untracked/unpublished work and scoped live processes read-only. Fetch and reconcile safely; no reset, clean, force push, deletion, second clone or automatic stash. Verify native state with `python docs/continuation/validate_state.py --startup`; record local limitations, acquire single-writer lease only after reconciliation. Owner-local Windows engineering commands use Administrator Windows PowerShell; ordinary-user product acceptance separate.

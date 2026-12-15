@@ -59,4 +59,4 @@ AcademIQ uses native Engineering-OS v2.0.0 as its sole live state. [Migration ma
 
 ## Agent transfer (ADR-074)
 
-Antigravity is the lead implementer and local verifier; ChatGPT is independent reviewer. Use [current handover](ANTIGRAVITY_HANDOVER_CURRENT.md), reconcile unpublished work, and acquire a single-writer lease before edits. Transfer changes operational ownership only, never the execution authority or acceptance denominator. Local evidence remains in private custody; disclose only permitted synthetic/public-safe projections. Do not replay consumed grants.
+Antigravity is the lead implementer and local verifier; ChatGPT is independent reviewer. Use [current handover](ANTIGRAVITY_HANDOVER_CURRENT.md) and [engineering entry map](ENGINEERING_ENTRY_MAP.md), reconcile unpublished work, and acquire a single-writer lease before edits. Transfer changes operational ownership only, never the execution authority or acceptance denominator. Local evidence remains in private custody; disclose only permitted synthetic/public-safe projections. Do not replay consumed grants.
