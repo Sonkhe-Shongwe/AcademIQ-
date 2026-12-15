@@ -1,0 +1,198 @@
+{
+  "version": "0.1",
+  "status": "frozen_heldout_synthetic",
+  "fixtureRights": "Permitted synthetic academic fixtures created solely for FX-17 / TG03 portable evaluation; zero copyrighted or private records.",
+  "documents": [
+    {
+      "id": "doc-table-2500bp",
+      "sourceKey": "S_TABLE",
+      "mediaType": "text/markdown",
+      "effectiveDate": "2099-01-10",
+      "contentUtf8": "--- PAGE 0 (Printed: 5) ---\n# Assessments\n| Assessment | Weight | Due |\n| --- | --- | --- |\n| Assignment 1 | 25% | 2099-04-10 |\n",
+      "gold": [
+        {
+          "entityKey": "Assignment 1",
+          "field": "assessment.weight_bp",
+          "evidenceState": "VALID",
+          "comparable": "2500",
+          "pageIndex": 0,
+          "printedLabel": "5"
+        },
+        {
+          "entityKey": "Assignment 1",
+          "field": "assessment.due_date",
+          "evidenceState": "VALID",
+          "comparable": "DATE_ONLY:2099-04-10",
+          "pageIndex": 0,
+          "printedLabel": "5"
+        }
+      ],
+      "sha256": "cf3e88c33b4565c1ffaa3518f92ba312fbbb9dbcb1c40079c453c5d4d871a290"
+    },
+    {
+      "id": "doc-narrative-zoned",
+      "sourceKey": "S_NARR",
+      "mediaType": "text/markdown",
+      "effectiveDate": "2099-01-11",
+      "contentUtf8": "--- PAGE 1 (Printed: ii) ---\n# Schedule Overview\nAssignment 2 is due on 18 May 2099.\nExam 1 | Weight: 50% | Due: 2099-06-02 14:00 Africa/Johannesburg\n",
+      "gold": [
+        {
+          "entityKey": "Assignment 2",
+          "field": "assessment.due_date",
+          "evidenceState": "VALID",
+          "comparable": "DATE_ONLY:2099-05-18",
+          "pageIndex": 1,
+          "printedLabel": "ii"
+        },
+        {
+          "entityKey": "Exam 1",
+          "field": "assessment.weight_bp",
+          "evidenceState": "VALID",
+          "comparable": "5000",
+          "pageIndex": 1,
+          "printedLabel": "ii"
+        },
+        {
+          "entityKey": "Exam 1",
+          "field": "assessment.due_date",
+          "evidenceState": "VALID",
+          "comparable": "INSTANT:4084084800000",
+          "pageIndex": 1,
+          "printedLabel": "ii"
+        }
+      ],
+      "sha256": "c9e345de149fe6519d32cd318439db34bb2e45d889de990e7ed731566108aa0e"
+    },
+    {
+      "id": "doc-missing-ambiguous",
+      "sourceKey": "S_MISS",
+      "mediaType": "text/plain",
+      "effectiveDate": "2099-01-12",
+      "contentUtf8": "--- PAGE 0 (Printed: 7) ---\nPractical 1 | Weight: TBA | Due: 2099-07-01 16:00\n",
+      "gold": [
+        {
+          "entityKey": "Practical 1",
+          "field": "assessment.weight_bp",
+          "evidenceState": "MISSING",
+          "comparable": "",
+          "pageIndex": 0,
+          "printedLabel": "7"
+        },
+        {
+          "entityKey": "Practical 1",
+          "field": "assessment.due_date",
+          "evidenceState": "AMBIGUOUS",
+          "comparable": "",
+          "pageIndex": 0,
+          "printedLabel": "7"
+        }
+      ],
+      "sha256": "de102f80fae54439dbebc74062cc047ff8aedcf8f5137700a8c555d0996134c8"
+    },
+    {
+      "id": "doc-conflict-rev1",
+      "sourceKey": "S_CONF",
+      "mediaType": "text/markdown",
+      "effectiveDate": "2099-01-15",
+      "contentUtf8": "--- PAGE 0 (Printed: 3) ---\nProject 1 | Weight: 20% | Due: 2099-08-01\n",
+      "gold": [
+        {
+          "entityKey": "Project 1",
+          "field": "assessment.weight_bp",
+          "evidenceState": "VALID",
+          "comparable": "2000",
+          "pageIndex": 0,
+          "printedLabel": "3"
+        },
+        {
+          "entityKey": "Project 1",
+          "field": "assessment.due_date",
+          "evidenceState": "VALID",
+          "comparable": "DATE_ONLY:2099-08-01",
+          "pageIndex": 0,
+          "printedLabel": "3"
+        }
+      ],
+      "sha256": "f2a84e3ec6fd765184d8a7907e678673ffb48cdadbf6ed640e9b0f13eb61550d"
+    },
+    {
+      "id": "doc-conflict-rev2",
+      "sourceKey": "S_CONF",
+      "mediaType": "text/markdown",
+      "effectiveDate": "2099-02-01",
+      "contentUtf8": "--- PAGE 0 (Printed: 4) ---\nProject 1 | Weight: 20% | Due: 2099-08-08\nProject 1 | Weight: 30%\n",
+      "gold": [
+        {
+          "entityKey": "Project 1",
+          "field": "assessment.weight_bp",
+          "evidenceState": "CONFLICTING",
+          "comparable": "INTRA_DOCUMENT",
+          "pageIndex": 0,
+          "printedLabel": "4"
+        },
+        {
+          "entityKey": "Project 1",
+          "field": "assessment.due_date",
+          "evidenceState": "CONFLICTING",
+          "comparable": "PRIOR_REVISION",
+          "pageIndex": 0,
+          "printedLabel": "4"
+        },
+        {
+          "entityKey": "Project 1",
+          "field": "assessment.weight_bp",
+          "evidenceState": "CONFLICTING",
+          "comparable": "INTRA_DOCUMENT",
+          "pageIndex": 0,
+          "printedLabel": "4"
+        }
+      ],
+      "sha256": "eefa52a6f42346e4d8af2a90393715bdc58fcaccf2540190d7afcab1d754f599"
+    },
+    {
+      "id": "doc-pdf-text",
+      "sourceKey": "S_PDF_TXT",
+      "mediaType": "application/pdf",
+      "effectiveDate": "2099-01-20",
+      "contentUtf8": "%PDF-1.7\n1 0 obj\n<< /Type /Catalog >>\nendobj\nBT\n(PAGE 0 (Printed: 12)) Tj\n(Assignment 3 | Weight: 25% | Due: 2099-09-12) Tj\nET\n%%EOF\n",
+      "gold": [
+        {
+          "entityKey": "Assignment 3",
+          "field": "assessment.weight_bp",
+          "evidenceState": "VALID",
+          "comparable": "2500",
+          "pageIndex": 0,
+          "printedLabel": "12"
+        },
+        {
+          "entityKey": "Assignment 3",
+          "field": "assessment.due_date",
+          "evidenceState": "VALID",
+          "comparable": "DATE_ONLY:2099-09-12",
+          "pageIndex": 0,
+          "printedLabel": "12"
+        }
+      ],
+      "sha256": "b57def8898778c8493982ddc306eab4de46756973578c97e6a8f2ee905f2fcc1"
+    },
+    {
+      "id": "doc-pdf-image-only",
+      "sourceKey": "S_PDF_IMG",
+      "mediaType": "application/pdf",
+      "effectiveDate": "2099-01-21",
+      "contentUtf8": "%PDF-1.7\n1 0 obj\n<< /Subtype /Image /Width 800 /Height 600 >>\nendobj\n%%EOF\n",
+      "gold": [
+        {
+          "entityKey": "document",
+          "field": "document.text_layer",
+          "evidenceState": "UNSUPPORTED",
+          "comparable": "IMAGE_ONLY_PDF",
+          "pageIndex": 0,
+          "printedLabel": null
+        }
+      ],
+      "sha256": "ce25664fcb1a898fd33d9f596dfe419b92237a8d9d918795349191f6df470f4f"
+    }
+  ],
+  "manifestSha256": "2ffa1eccc906c2f2b7498dc0b03db2077505c87bd2d79156d775677916af5336"
+}

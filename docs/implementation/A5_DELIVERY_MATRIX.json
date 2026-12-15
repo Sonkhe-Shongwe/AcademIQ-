@@ -359,8 +359,9 @@
         {
           "id": "P5-C02",
           "description": "Held-out permitted synthetic corpus: accuracy, ambiguity/missing flags and reviewer effort measured",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "note": "Bounded portable synthetic held-out corpus verified (15 TP, 0 FP, 0 FN, 15/15 anchors, 362.036 ms); full TG03 target packaging/resource benchmarks and owner-reviewed production thresholds remain open.",
+          "evidence": "docs/evidence/2026-12-15-EV-0482-p5-m02-m03-extraction-and-fx17-corpus.md"
         },
         {
           "id": "P5-C03",

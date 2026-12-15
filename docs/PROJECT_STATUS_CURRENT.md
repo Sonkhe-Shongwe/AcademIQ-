@@ -1,10 +1,10 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-15: [EV-0481](evidence/2026-12-15-EV-0481-p5-m01-document-import-and-fx16-closure.md) implements and verifies **`P5-M01` (`FX-16 / P5-C01`)** private staged document import, validation/quarantine, blob deduplication, and scoped revision/anchor custody (`63/63` WSL tests across 5 suites in `~/.academiq-p1-verification`), advancing **P5 to `1/5 (20.0%)` milestones & `1/3 (33.3%)` checks** and **overall checks `14/33 -> 15/33 (45.5%, +3.0 pp)`**. Follows bounded P4 closure under **ADR-076** ([EV-0480](evidence/2026-12-15-EV-0480-p4-fx15-and-bounded-closure.md), `5/11` packages closed). [Exact preceding scorecard chronology](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/948a43bbbf87cc9b0275d9e7d676beefe40e265a/docs/PROJECT_STATUS_CURRENT.md) is historical; [evidence register](evidence/README.md) owns chronology.
+Updated 2026-12-15: [EV-0482](evidence/2026-12-15-EV-0482-p5-m02-m03-extraction-and-fx17-corpus.md) implements and verifies **`P5-M02` (Extraction & source anchors)** and **`P5-M03` (`FX-17 / P5-C02` held-out corpus evaluation at bounded portable scope)**: deterministic extractor, contradiction/ambiguity/missing flagging, CAS candidate review gate, and frozen 7-document corpus achieving `15 TP / 0 FP / 0 FN`, `15/15` exact anchors, and `zeroFabricatedConfirmedFacts = true` in `362.036 ms` (`65/65` WSL checks across 6 suites). Advances **P5 to `3/5 (60.0%)` milestones & `2/3 (66.7%)` formal checks** and **overall checks `15/33 -> 16/33 (48.5%, +3.0 pp)`** (`5/11` packages closed). [Exact preceding scorecard chronology](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/948a43bbbf87cc9b0275d9e7d676beefe40e265a/docs/PROJECT_STATUS_CURRENT.md) is historical; [evidence register](evidence/README.md) owns chronology.
 
 ## Product development dashboard (primary)
 
-P0–P4 bounded accepted (P4 closed under ADR-050 + ADR-076 with `ANE 9/9` and `FX-13/15`; installed/terminated-process `FX-14/P4-C02` and `TG02` explicitly deferred as mandatory `P9`/`P10` obligations). **P5 active (`Documents and evidence review`, `1/5` milestones, `1/3` formal checks: `P5-M01 / FX-16` verified).** [Fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
+P0–P4 bounded accepted (P4 closed under ADR-050 + ADR-076 with `ANE 9/9` and `FX-13/15`; installed/terminated-process `FX-14/P4-C02` and `TG02` explicitly deferred as mandatory `P9`/`P10` obligations). **P5 active (`Documents and evidence review`, `3/5` milestones, `2/3` formal checks: `P5-M01..M03` / `FX-16`, `FX-17` bounded portable verified; `P5-M04` / `FX-18` next).** [Fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
 
 | Package | Deliverable | Implemented milestones | Verified milestones | Formal checks | Closure |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -13,14 +13,14 @@ P0–P4 bounded accepted (P4 closed under ADR-050 + ADR-076 with `ANE 9/9` and `
 | P2 | Tasks, assessments and overview | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P3 | Calendar and replanning | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic benchmark EV-0266 |
 | P4 | Reminder intent and native delivery | 5/5 (100%) | 5/5 (100%) | 2/3 | Bounded accepted ADR-050/ADR-076 (`FX-13` EV-0298, `FX-15` EV-0480, `ANE 9/9` EV-0479); `FX-14/P4-C02` & `TG02` explicitly `unexecuted` and deferred to `P9`/`P10`. |
-| P5 | Documents and evidence review | 1/5 (20%) | 1/5 (20%) | 1/3 | Active portable (`ADR-024` + `ADR-076`): `P5-M01` / `FX-16` passed [EV-0481](evidence/2026-12-15-EV-0481-p5-m01-document-import-and-fx16-closure.md); next `P5-M02` (`FX-17`) |
+| P5 | Documents and evidence review | 3/5 (60%) | 3/5 (60%) | 2/3 | Active portable (`ADR-024` + `ADR-076`): `P5-M01/FX-16` [EV-0481](evidence/2026-12-15-EV-0481-p5-m01-document-import-and-fx16-closure.md), `P5-M02/M03/FX-17` bounded portable [EV-0482](evidence/2026-12-15-EV-0482-p5-m02-m03-extraction-and-fx17-corpus.md); next `P5-M04` (`FX-18`) |
 | P6 | Academic updates and revisions | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P7 | Curriculum coverage | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 | P8 | Optional AI organization | 0/3 (0%) | 0/3 (0%) | 0/3 | Not started; conditional scoring unresolved |
 | P9 | Integrated quality and recovery | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 | P10 | Packaging and release readiness | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 
-Packages formally closed: 5/11 (45.5%). Original delivery checks earned: 15/33 (45.5%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. Deferred installed/terminated-process `P4-C02/FX-14` and `TG02` remain mandatory `P9`/`P10` release obligations (no unearned credit). P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
+Packages formally closed: 5/11 (45.5%). Original delivery checks earned: 16/33 (48.5%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. Deferred installed/terminated-process `P4-C02/FX-14` and `TG02` remain mandatory `P9`/`P10` release obligations (no unearned credit). P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
 
 Supplemental notification engine: [ANE scorecard](implementation/P4_ANE_ACCOUNTABILITY_CURRENT.md) 9/9 (100.0%) verified at bounded synthetic ordinary-user scope via [EV-0479](evidence/2026-12-15-EV-0479-ane-ev0477-complete-and-ane09-awarded.md); this is not formal P4 acceptance.
 
@@ -29,7 +29,9 @@ Supplemental notification engine: [ANE scorecard](implementation/P4_ANE_ACCOUNTA
 | Milestone | Status | Decisive evidence / remaining work |
 | --- | --- | --- |
 | P5-M01 | Verified, bounded portable; `FX-16 / P5-C01` passed | [EV-0481](evidence/2026-12-15-EV-0481-p5-m01-document-import-and-fx16-closure.md): [document_import.cjs](../src/portable/core/document_import.cjs) & `63/63` WSL POSIX custody tests (`p5_document_import_fx16.test.cjs` + `revision_records` + `file_custody` + `source_records` + `fx15`): PDF/text/markdown validation, quarantine without revisions, blob dedup across shared-source modules, zero-based `pageIndex=0`/`printedLabel='5'` anchors, missing-blob detection, and restart persistence. |
-| P5-M02 | Pending (`P5-C02 / FX-17`) | Extraction jobs and source-anchored reviewable fact candidates (`extraction_job` + `fact_candidate` traceability and missing/ambiguous flags). |
+| P5-M02 | Verified, bounded portable | [EV-0482](evidence/2026-12-15-EV-0482-p5-m02-m03-extraction-and-fx17-corpus.md): [document_extraction.cjs](../src/portable/core/document_extraction.cjs) + candidate/anchor ports: `StartExtraction`, `ReviewCandidate` (`CONFLICT` refusal on non-`VALID`), `ReopenCandidate`, explicit missing/ambiguous/conflicting/image-only flagging, zero confirmed-fact mutation. |
+| P5-M03 | Verified, bounded portable; `FX-17 / P5-C02` passed (full `TG03` target benchmarks open) | [EV-0482](evidence/2026-12-15-EV-0482-p5-m02-m03-extraction-and-fx17-corpus.md): frozen [corpus manifest](../tests/portable/fixtures/p5_heldout_corpus_manifest.json) (`2ffa1ecc...`, 7 docs) evaluated by [extraction_evaluator.cjs](../src/portable/core/extraction_evaluator.cjs): `15 TP / 0 FP / 0 FN`, `1.000` precision/recall, `15/15` exact anchors, `362.036 ms`, `zeroFabricatedConfirmedFacts=true` (`65/65` WSL checks). |
+| P5-M04 | Pending (`P5-C03 / FX-18`) | Bounded isolated document worker (cancel/timeout/reap), forged/cross-scope/path-attack rejection, manual fallback, and zero private path leakage. |
 
 ## Completed P4 milestone evidence (bounded ADR-050 / ADR-076 scope)
 
@@ -90,7 +92,7 @@ Counts apply at their exact pins; never sum overlapping suites. P2-C01/FX-07 EV-
 | --- | ---: |
 | Accepted planning milestones | 5/8 (62.5%) |
 | P-series packages started (including active P5) | 6/11 (54.5%) |
-| Full delivery checks | 15/33 (45.5%) |
+| Full delivery checks | 16/33 (48.5%) |
 | Product AC-01–AC-12 | 0/12 |
 | Foundation F-01–F-04 | 0/4 |
 | Technical gates TG01–TG08 | 0/8 |
@@ -113,7 +115,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [EV-0481](evidence/2026-12-15-EV-0481-p5-m01-document-import-and-fx16-closure.md) closes `P5-M01` (`FX-16 / P5-C01`, `63/63` WSL tests). Next authorized milestone: **`P5-M02` (`FX-17 / P5-C02`)** extraction and source-anchored candidate facts (missing/ambiguous flagging without modifying confirmed facts).
+Next: [EV-0482](evidence/2026-12-15-EV-0482-p5-m02-m03-extraction-and-fx17-corpus.md) closes `P5-M02` and `P5-M03` (`FX-17 / P5-C02` bounded portable, `65/65` WSL checks). Next authorized milestone: **`P5-M04` (`FX-18 / P5-C03`)** bounded document worker with cancellation/timeout/reap, forged/cross-scope output rejection, manual fallback, and integrated review UI/HTTP (`P5-M05`).
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).
@@ -122,4 +124,4 @@ Full prior P4 chronology and detailed evidence pointers preserved in the [exact 
 
 [Exact pre-maintenance version](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/0537e286458f093d7de20e765217101e69fbc96f/docs/PROJECT_STATUS_CURRENT.md) preserves the complete milestone evidence chronology removed from this current snapshot. Counts and acceptance unchanged.
 
-EV-0481 current disposition: **`P5-M01` (`FX-16 / P5-C01`) implemented & verified** (`63/63` WSL tests); P5 `1/5` milestones, `1/3` formal checks, overall `15/33` checks, `5/11` packages closed. Bounded P4 remains closed under ADR-076 (`FX-14/P4-C02` & `TG02` deferred to `P9`/`P10`). Next: `P5-M02` (`FX-17`). [Current takeover](continuation/ANTIGRAVITY_HANDOVER_CURRENT.md).
+EV-0482 current disposition: **`P5-M02` & `P5-M03` (`FX-17 / P5-C02` bounded portable) implemented & verified** (`65/65` WSL tests, `15 TP / 0 FP / 0 FN`, `15/15` anchors); P5 `3/5` milestones, `2/3` formal checks, overall `16/33` checks (`48.5%`), `5/11` packages closed. Bounded P4 remains closed under ADR-076 (`FX-14/P4-C02` & `TG02` deferred to `P9`/`P10`). Next: `P5-M04` (`FX-18`). [Current takeover](continuation/ANTIGRAVITY_HANDOVER_CURRENT.md).

@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P5 Documents and evidence review: P5-M02 Extraction & Source Anchors / FX-17 next)",
+      "title": "Working vertical slices (P5 Documents and evidence review: P5-M04 Bounded Worker & Manual Fallback / FX-18 next)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
@@ -111,7 +111,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12; foundation 0/4; original delivery checks 15/33 (45.5%), packages 5/11 closed (45.5%), P0-P4 bounded accepted (P4 under ADR-050 + ADR-076 with ANE 9/9 and FX-13/15; installed/terminated-process P4-C02/FX-14 & TG02 explicitly unexecuted and deferred to P9/P10). P5 active (1/5 milestones verified [P5-M01], 1/3 checks [P5-C01/FX-16]; next P5-M02/FX-17). All 8 TG and 37 full groups open. Optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+    "summary": "AC 0/12; foundation 0/4; original delivery checks 16/33 (48.5%), packages 5/11 closed (45.5%), P0-P4 bounded accepted (P4 under ADR-050 + ADR-076 with ANE 9/9 and FX-13/15; installed/terminated-process P4-C02/FX-14 & TG02 explicitly unexecuted and deferred to P9/P10). P5 active (3/5 milestones verified [P5-M01..M03], 2/3 checks [P5-C01/FX-16, P5-C02/FX-17 bounded portable]; next P5-M04/FX-18). All 8 TG and 37 full groups open. Optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -1451,6 +1451,31 @@
       "path": "docs/evidence/2026-12-15-EV-0481-p5-m01-document-import-and-fx16-closure.md",
       "purpose": "EV-0481 P5-M01 / FX-16 verification record (63/63 WSL checks across 5 suites; P5 1/5 milestones, 1/3 formal checks; overall 15/33).",
       "status": "verified"
+    },
+    {
+      "path": "src/portable/core/document_extraction.cjs",
+      "purpose": "EV-0482 P5-M02 deterministic extractor (balanced PDF text-layer/Tj extraction, image-only scan detection, Markdown table/pipe/narrative/time parsing, intra-doc & cross-revision contradiction flagging) and openExtractionService.",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/core/extraction_evaluator.cjs",
+      "purpose": "EV-0482 P5-M03 independent frozen held-out corpus manifest integrity verifier (SHA-256) and TP/FP/FN, per-field precision/recall, anchor exact-match, and confirmed-table isolation evaluator.",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/fixtures/p5_heldout_corpus_manifest.json",
+      "purpose": "EV-0482 frozen 7-document synthetic held-out corpus manifest (manifestSha256 2ffa1eccc906c2f2b7498dc0b03db2077505c87bd2d79156d775677916af5336) covering clean tables, prose dates, unzoned/cross-midnight times, missing TBA weight, intra-doc conflict, cross-revision conflict, and image-only scan.",
+      "status": "verified"
+    },
+    {
+      "path": "tests/portable/p5_extraction_fx17.test.cjs",
+      "purpose": "EV-0482 P5-M02 candidate review/CAS/reopen/zero-fabricated-facts suite and P5-M03 FX-17/P5-C02 held-out corpus evaluation suite (verified in WSL Node v22.16.0).",
+      "status": "tested"
+    },
+    {
+      "path": "docs/evidence/2026-12-15-EV-0482-p5-m02-m03-extraction-and-fx17-corpus.md",
+      "purpose": "EV-0482 P5-M02 extraction/anchors and P5-M03 FX-17/P5-C02 bounded portable verification record (65/65 WSL checks, 15 TP / 0 FP / 0 FN, 15/15 anchors; P5 3/5 milestones, 2/3 formal checks; overall 16/33).",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1459,10 +1484,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0481 implements and verifies P5-M01 (FX-16 / P5-C01) in isolated WSL Ubuntu-24.04 companion (~/.academiq-p1-verification/ev0481-p5m01, Node v22.16.0, SQLite 3.49.1, POSIX 0700/0600 custody): 63/63 checks passed (0 failed, 0 skipped) across p5_document_import_fx16.test.cjs + fx15_reminder_reconciliation.test.cjs (5/5, 3,301.4 ms), revision_records.test.cjs (19/19), file_custody.test.cjs (22/22), and source_records.test.cjs (17/17). P5 1/5 milestones & 1/3 checks (FX-16/P5-C01); overall 15/33 checks (45.5%), 5/11 packages closed (P4 closed under ADR-076 with FX-14/TG02 deferred to P9/P10).",
+    "evidenceSummary": "EV-0482 implements and verifies P5-M02 (Extraction and source anchors) and P5-M03 (FX-17 / P5-C02 bounded portable held-out corpus evaluation) in isolated WSL Ubuntu-24.04 companion (~/.academiq-p1-verification/ev0482-p5m02, Node v22.16.0, SQLite 3.49.1, POSIX 0700/0600 custody): 65/65 checks passed (0 failed, 0 skipped) across p5_extraction_fx17.test.cjs + p5_document_import_fx16.test.cjs + fx15_reminder_reconciliation.test.cjs (7/7, 3,770.78 ms), revision_records.test.cjs (19/19), file_custody.test.cjs (22/22), and source_records.test.cjs (17/17). FX17_EVALUATION_REPORT (manifestSha256 2ffa1eccc906c2f2b7498dc0b03db2077505c87bd2d79156d775677916af5336, 7 documents): 15 TP / 0 FP / 0 FN (precision 1.0, recall 1.0), 15/15 anchor exact matches (100%), 9 pending valid confirmable candidates, 6 flagged for manual resolution, zeroFabricatedConfirmedFacts=true, 362.036 ms. P5 3/5 milestones & 2/3 checks (FX-16/P5-C01, FX-17/P5-C02 bounded portable); overall 16/33 checks (48.5%), 5/11 packages closed.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
-      "Remaining 18 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076) plus P5-C02/C03 and P6-P10 checks (17 checks).",
+      "Remaining 17 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076) plus P5-C03 and P6-P10 checks (16 checks).",
       "TG01-TG08 (37 full experiment groups incomplete; TG02 deferred to P9/P10 under ADR-076)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
       "Broader accessibility, supported-target runtime and rights verification"
@@ -1501,7 +1526,8 @@
       "P3-C03",
       "P4-C01",
       "P4-C03",
-      "P5-C01"
+      "P5-C01",
+      "P5-C02"
     ],
     "sourceRevision": {
       "headSha": null,
@@ -1623,7 +1649,7 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "b35c0d85ce1644ecf4fad8319acae9753c71b5f3",
+      "headSha": "55ef925f04f12edace11970efa1471297f41e7d5",
       "treeHash": null,
       "dirty": false,
       "unpushedCommits": 0,
@@ -1634,7 +1660,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "b35c0d85ce1644ecf4fad8319acae9753c71b5f3",
+      "remoteHeadSha": "55ef925f04f12edace11970efa1471297f41e7d5",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1643,7 +1669,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0481 complete: P5-M01 (FX-16 / P5-C01) verified (63/63 WSL tests; P5 1/5 milestones, 1/3 checks; overall 15/33 checks, 5/11 packages closed). Next: P5-M02 (Extraction & Source Anchors / FX-17) implementing extraction_job + deterministic extractor + reviewable fact_candidate items with source_anchor traceability and explicit missing/ambiguous flags.",
+  "nextAuthorizedAction": "EV-0482 complete: P5-M02 extraction/anchors and P5-M03 FX-17/P5-C02 bounded portable verified (65/65 WSL tests, 15 TP / 0 FP / 0 FN, 15/15 anchors; P5 3/5, 2/3; overall 16/33 checks, 5/11 packages closed). Next: P5-M04 (Bounded Document Worker & Manual Fallback / FX-18) with child-worker cancel/timeout/reap, forged/cross-scope/path-attack rejection, manual fallback, and zero raw path leakage, followed by P5-M05 integrated P5 closure.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2212,6 +2238,10 @@
     {
       "path": "docs/evidence/2026-12-15-EV-0481-p5-m01-document-import-and-fx16-closure.md",
       "role": "EV-0481 P5-M01 / FX-16 private document import, quarantine, blob dedup, and anchor custody verified (63/63 WSL checks)."
+    },
+    {
+      "path": "docs/evidence/2026-12-15-EV-0482-p5-m02-m03-extraction-and-fx17-corpus.md",
+      "role": "EV-0482 P5-M02 extraction/anchors and P5-M03 FX-17 held-out corpus evaluation (15 TP / 0 FP / 0 FN, 65/65 WSL tests)."
     }
   ],
   "existingGovernance": {
@@ -2244,6 +2274,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "33c6dc009bf3640656c3d760bdc46fe8e6c837d1d8b74656d426ee8cbf282ffb"
+    "canonicalSha256": "bea717cff25d85001014a93c0898829fe35cbd12f9281ee4f322d151b4a0a4ab"
   }
 }

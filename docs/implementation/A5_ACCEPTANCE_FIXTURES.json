@@ -345,8 +345,9 @@
       "route": "portable+target",
       "input": "Held-out corpus manifest frozen before tuning; table weight 2500 bp, date-only, narrative date, missing weight, contradictory revision, distinct page labels.",
       "expected": "Gold values/anchors independent; measure TP/FP/FN and review time; no fabricated confirmed fact; compare reviewed empirical thresholds.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "note": "Bounded portable synthetic held-out corpus verified (EV-0482); full TG03 target packaging/resource measurements remain open.",
+      "evidence": "docs/evidence/2026-12-15-EV-0482-p5-m02-m03-extraction-and-fx17-corpus.md"
     },
     {
       "id": "FX-18",
