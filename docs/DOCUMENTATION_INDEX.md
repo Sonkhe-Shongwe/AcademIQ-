@@ -54,6 +54,6 @@ Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live
 - [Native schema](continuation/state.schema.json), [validator](continuation/validate_state.py), [migration mapping](continuation/MIGRATION_2026-12-09.md), [historical predecessor](evidence/history/2026-12-09-pre-eos-continuation.json)
 - [Operation template](continuation/OPERATION_TEMPLATE.md), [handover template](continuation/HANDOVER_TEMPLATE.md)
 - Compatibility entry points: [session handoff](SESSION_HANDOFF_CURRENT.md), [tab migration](TAB_MIGRATION_HANDOFF_CURRENT.md), [work journal](ACTIVE_WORK_JOURNAL.md). These redirect to live state; no second live manifest.
-- [Optional Antigravity entry](../GEMINI.md); no separate authority or required runtime.
+- [Antigravity lead entry](../GEMINI.md) and [current takeover handover](continuation/ANTIGRAVITY_HANDOVER_CURRENT.md); no expanded authority or required product runtime.
 
 The prior chronological index is preserved at [pre-audit revision](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/d58f0cae4d9cbe62360088577426def7a6b4aaf7/docs/DOCUMENTATION_INDEX.md). Keep future evidence links in the evidence register rather than duplicating them across current documents.

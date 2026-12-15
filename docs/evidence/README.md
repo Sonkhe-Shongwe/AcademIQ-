@@ -563,7 +563,9 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 
 | EV-0470 | [Reserve-only recovery](2026-12-15-EV-0470-ane-reserve-only-recovery.md) | Five binaries recovered, reserve-only confirmed, 17 static checks; no-build candidate pending approval |
 
-| EV-0471 | [Exact no-build target admitted](2026-12-15-EV-0471-ane-no-build-target-admitted.md) | ADR-073 one-use approval; unchanged five-binary target, PREPARED not issued |
+| EV-0471 | [Exact no-build target admitted](2026-12-15-EV-0471-ane-no-build-target-admitted.md) | ADR-073 one-use historical approval; consumed EV-0472 |
+
+| EV-0472 | [Issued STOP and Antigravity handover](2026-12-15-EV-0472-ane-issued-stop-and-antigravity-handover.md) | Reserve pass, first predicate unknown, duplicate guard; no acceptance credit; leadership transfer |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

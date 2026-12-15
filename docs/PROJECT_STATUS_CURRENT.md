@@ -12,7 +12,7 @@ P0/P1/P2/P3 accepted at bounded scope. P4-M01/M02 verified bounded portable; M03
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P2 | Tasks, assessments and overview | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P3 | Calendar and replanning | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic benchmark EV-0266 |
-| P4 | Reminder intent and native delivery | 2/5 (40%) | 2/5 (40%) | 1/3 | FX-13 passed EV-0298; ANE 8/9 supplemental. Original M03–M05 and FX-14/15 open; Windows routes parked. |
+| P4 | Reminder intent and native delivery | 2/5 (40%) | 2/5 (40%) | 1/3 | FX-13 passed EV-0298; ANE 8/9 supplemental. Original M03–M05 and FX-14/15 open; ADR-073 consumed, Windows routes parked. |
 | P5 | Documents and evidence review | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P6 | Academic updates and revisions | 0/5 (0%) | 0/5 (0%) | 0/3 | Not started |
 | P7 | Curriculum coverage | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
@@ -106,7 +106,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [EV-0457](evidence/2026-12-14-EV-0457-ane-heartbeat-snapshot-correction.md), source-only affected-evidence and Windows heartbeat compatibility readiness; no replay. Original FX-14/15 and M03-M05 remain open.
+Next: [EV-0472](evidence/2026-12-15-EV-0472-ane-issued-stop-and-antigravity-handover.md), Antigravity lead local read-only receipt reconciliation and causal source recovery; ADR-073 consumed, no replay. Original FX-14/15 and M03-M05 remain open.
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).
@@ -114,3 +114,5 @@ Detailed P2 chronology and superseded actions remain in the [pre-maintenance sco
 Full prior P4 chronology and detailed evidence pointers preserved in the [exact pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/f57248e11b6a5433341723b206b9081beb1d846e/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).
 
 [Exact pre-maintenance version](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/0537e286458f093d7de20e765217101e69fbc96f/docs/PROJECT_STATUS_CURRENT.md) preserves the complete milestone evidence chronology removed from this current snapshot. Counts and acceptance unchanged.
+
+EV-0472 current disposition: issued host STOP despite reserve pass, exact first predicate unresolved; duplicate invocation fenced. ANE 8/9, P4 2/5 and 1/3, overall 13/33 and 4/11 unchanged. [Current takeover](continuation/ANTIGRAVITY_HANDOVER_CURRENT.md).

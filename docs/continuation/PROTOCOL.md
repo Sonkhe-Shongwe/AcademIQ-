@@ -56,3 +56,7 @@ Record artifact identity, scope, digest and custody at meaningful checkpoints. D
 ## Engineering-OS compatibility
 
 AcademIQ uses native Engineering-OS v2.0.0 as its sole live state. [Migration mapping](MIGRATION_2026-12-09.md). Historical legacy manifest is evidence only; consumed grants cannot be replayed. Native runtime integration evidence is retained separately; ChatGPT connector delivery does not require an Antigravity session or global installation. TG07 remains open for applicable integration evidence; ADR-022 makes external execution runtime optional unless actually required. Do not impose a blanket hold on otherwise authorized phased portable work. No eos-init, hook disablement, automatic global changes or real-time AI communication authorized.
+
+## Agent transfer (ADR-074)
+
+Antigravity is the lead implementer and local verifier; ChatGPT is independent reviewer. Use [current handover](ANTIGRAVITY_HANDOVER_CURRENT.md), reconcile unpublished work, and acquire a single-writer lease before edits. Transfer changes operational ownership only, never the execution authority or acceptance denominator. Local evidence remains in private custody; disclose only permitted synthetic/public-safe projections. Do not replay consumed grants.
