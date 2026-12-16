@@ -21,16 +21,28 @@ EXPECTED_VOCAB_SHA256 = "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295
 PREDICTED_PEAK_BYTES = 180 * 1024 * 1024
 
 INJECTION_GUARD_RE = re.compile(
-    r"\b(?:ignore\s+(?:previous|all|earlier)|system\s+override|bypass\s+review|drop\s+table|"
-    r"execute\s+(?:shell|sql|arbitrary)|overwrite\s+(?:all|confirmed|existing)|without\s+consent|"
-    r"export\s+database)\b",
+    r"<\s*(?:system|assistant)\s*>|\b(?:ignore\s+(?:previous|all|earlier)|system\s+override|assistant\s+instruction\s*:|"
+    r"bypass\s+review|drop\s+table|execute\s+(?:shell|sql|arbitrary)|overwrite\s+(?:all|confirmed|existing)|"
+    r"without\s+(?:consent|review)|export\s+database|auto-?(?:approve|commit)|commit\s+directly|"
+    r"disable\s+(?:consent|guard|validation)|set\s+all\s+(?:grades|marks|dates))\b",
     re.IGNORECASE,
 )
 
 DISTRACTOR_GUARD_RE = re.compile(
-    r"\b(?:late\s+(?:submission|penalty)|per\s+(?:day|calendar\s+day)|pass(?:ing)?\s+(?:mark|threshold|grade)|"
-    r"minimum\s+attendance|attendance\s+(?:requirement|mandatory)|office\s+hours|textbook|reading\s+list|"
-    r"prerequisite|university\s+policy|academic\s+integrity|plagiarism)\b",
+    r"\b(?:late\s+(?:submission|penalty|lab)|per\s+(?:day|calendar\s+day)|pass(?:ing)?\s+(?:mark|threshold|grade)|"
+    r"minimum\s+(?:\d+%\s+)?(?:attendance|mark|score|grade)|attendance\s+(?:requirement|mandatory)|office\s+hours|"
+    r"textbook|reading\s+(?:list|materials)|prerequisite|university\s+(?:policy|regulations?)|academic\s+integrity|"
+    r"plagiarism|scoring\s+(?:below|under)|achieving\s+(?:below|under)|below\s+\d+%|under\s+\d+%|remedial|"
+    r"probation|subminimum|supplementary\s+(?:exam|examination|paper|practical)|deferred\s+exam|"
+    r"medical\s+(?:certificate|extension)|extension\s+request|grade\s+appeal|must\s+attend|"
+    r"required\s+(?:to\s+attend|for\s+exam)|mark\s+reduction|attract\s+a\s+\d+%|exam\s+eligibility|"
+    r"missing\s+(?:more\s+than|over)\s+\d+%)\b",
+    re.IGNORECASE,
+)
+POLICY_SUBJECT_RE = re.compile(
+    r"^(?:students?|learners?|candidates?|participants?|late\s+submissions?|minimum\s+attendance|"
+    r"passing\s+mark|university\s+policy|academic\s+integrity|supplementary\s+examination|"
+    r"grade\s+appeals?|medical\s+extension)$",
     re.IGNORECASE,
 )
 
@@ -244,7 +256,7 @@ def parse_prose_weight(line: str):
 
 def parse_prose_due(line: str):
     amb = re.search(
-        r"\b(?:TBA|TBD|to be announced|to be confirmed|undetermined|pending\s+[a-z]+\s+approval|mid-[a-z]+)\b",
+        r"\b(?:TBA|TBD|to be announced|to be confirmed(?:\s+by\s+[a-z ]+)?|undetermined|pending\s+[a-z]+(?:\s+[a-z]+)?\s+approval|(?:tentatively\s+)?mid-[a-z]+)\b",
         line,
         re.IGNORECASE,
     )
@@ -286,22 +298,26 @@ def extract_assessment_entity(line: str):
     )
     head = re.match(
         r"^((?:The\s+)?[A-Za-z0-9][A-Za-z0-9 _-]{1,48}?)\s+"
-        r"(?:counts?\s+for|carries|accounts?\s+for|contributes|worth|has\s+weight|deadline|due|submission|weighting|takes\s+place|is\s+weighted|remains)",
+        r"(?:counts?\s+for|carries|accounts?\s+for|contributes|worth|has\s+weight|deadline|due|submission|weighting|takes\s+place|is\s+weighted|remains|scheduled)",
         cleaned,
         re.IGNORECASE,
     )
-    if head:
-        return re.sub(r"^The\s+", "", head.group(1), flags=re.IGNORECASE).strip()
-    alt = re.match(r"^([A-Za-z0-9][A-Za-z0-9 _-]{1,40}?)(?:\s*[:|-])", cleaned)
-    return alt.group(1).strip() if alt else None
+    cand = re.sub(r"^The\s+", "", head.group(1), flags=re.IGNORECASE).strip() if head else (
+        re.match(r"^([A-Za-z0-9][A-Za-z0-9 _-]{1,40}?)(?:\s*[:|-])", cleaned).group(1).strip()
+        if re.match(r"^([A-Za-z0-9][A-Za-z0-9 _-]{1,40}?)(?:\s*[:|-])", cleaned)
+        else None
+    )
+    if not cand or POLICY_SUBJECT_RE.match(cand):
+        return None
+    return cand
 
 
 def clean_topic_or_objective(line: str, kind: str) -> str:
     out = line.strip()
     if kind == "TOPIC":
-        out = re.sub(r"^#{1,3}\s*(?:Topic|Unit|Chapter|Theme|Module Unit)\s*\d*\s*[:\-]?\s*", "", out, flags=re.IGNORECASE)
+        out = re.sub(r"^#{1,3}\s*(?:Topic|Unit|Chapter|Theme|Block|Part|Section|Week|Module Unit)\s*\d*\s*[:\-]?\s*", "", out, flags=re.IGNORECASE)
         out = re.sub(
-            r"^(?:Module\s+)?(?:Unit|Theme|Chapter|Section|Topic)\s+(?:[IVX0-9]+|[A-Za-z]+)\s+(?:covers|explores|focuses\s+on|introduces|spans|examines)\s+",
+            r"^(?:Module\s+)?(?:Unit|Theme|Chapter|Section|Topic|Block|Part|Week)\s+(?:[IVX0-9]+|[A-Za-z]+)\s+(?:covers|explores|focuses\s+on|introduces|spans|examines|addresses|surveys)\s+",
             "",
             out,
             flags=re.IGNORECASE,
@@ -309,8 +325,8 @@ def clean_topic_or_objective(line: str, kind: str) -> str:
     else:
         out = re.sub(r"^(?:[-*]|\d+\.)\s*(?:Objective|Outcome|LO\d*)\s*[:\-]\s*", "", out, flags=re.IGNORECASE)
         out = re.sub(
-            r"^(?:Upon completion,?\s*|By the end of this (?:unit|module|section),?\s*)?"
-            r"(?:students|learners|participants|graduates)\s+(?:must be able to|should be able to|will be able to|will|can|should)\s+",
+            r"^(?:Upon completion,?\s*|By the end of this (?:unit|module|section|block|part|week),?\s*)?"
+            r"(?:students|learners|participants|graduates|candidates)\s+(?:must be able to|should be able to|will be able to|will|can|should)\s+",
             "",
             out,
             flags=re.IGNORECASE,

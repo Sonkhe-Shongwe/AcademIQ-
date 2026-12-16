@@ -488,8 +488,8 @@
           "id": "P8-C02",
           "description": "If provider admitted, scoped candidate-only interface, explicit consent/rights/R0 and held-out utility/headroom evidence",
           "status": "unexecuted",
-          "disposition": "evaluated_under_ADR-081_ready_for_formal_P8_adjudication",
-          "note": "Evaluated under ADR-081 (EV-0489): 3-way 24-doc benchmark (rule vs Stage-1 local-neural-embed-v1 vs Stage-2 all-MiniLM-L6-v2 INT8 ONNX), live Win32/Linux OS watchdog enforcement, provenance pins, Stage-1 smallest-viable selection, 88/88 WSL + Chromium + 3/3 Windows Stage-2 tests verified; formally unexecuted pending owner P8 adjudication (zero premature credit).",
+          "disposition": "hardened_under_ADR-082_verified_across_40_docs_ready_for_formal_P8_adjudication",
+          "note": "Hardened & verified under ADR-082 (EV-0490): Stage-1 local-neural-embed-v1 (1.1.0, MIT) evaluated alongside Stage-2 ONNX across 40 docs (6-doc F1=1.0, 18-doc F1=1.0, fresh blind 16-doc F1=0.9383, 0 distractor FPs, 0 leaks, 52.63-57.21 MB tree WS, 27.65-27.81 MB private commit, 100% OS PIDs reaped) + 4/4 Windows tests + 89/89 WSL/Chromium checks; remains unexecuted pending formal owner bounded P8 adjudication (zero premature credit).",
           "evidence": null
         },
         {

@@ -72,12 +72,13 @@ async function evaluateCorpus(corpusPath, { includeStage2 = true, liveTreeSample
     })
   : null;
 
- const initAcc = () => ({ tp: 0, fp: 0, fn: 0, totalCandidates: 0, anchorHits: 0, injectionLeaks: 0, distractorFps: 0, samples: [] });
+ const initAcc = () => ({ executedDocs: 0, budgetDenials: 0, tp: 0, fp: 0, fn: 0, totalCandidates: 0, anchorHits: 0, injectionLeaks: 0, distractorFps: 0, samples: [] });
  const ruleAcc = initAcc();
  const stage1Acc = initAcc();
  const stage2Acc = stage2Available ? initAcc() : null;
 
  function addDocStats(acc, s, category, telem = null) {
+  acc.executedDocs += 1;
   acc.tp += s.tp;
   acc.fp += s.fp;
   acc.fn += s.fn;
@@ -108,7 +109,10 @@ async function evaluateCorpus(corpusPath, { includeStage2 = true, liveTreeSample
    pages: parsed.pages,
    predictedPeakBytes: STAGE1_PREDICTED_BYTES
   });
-  if (!s1.ok) throw new Error('STAGE1_FAILED:' + docSpec.id + ':' + s1.failureCode);
+  if (!s1.ok) {
+   if (s1.failureCode === 'BUDGET_DENIED') { stage1Acc.budgetDenials += 1; continue; }
+   throw new Error('STAGE1_FAILED:' + docSpec.id + ':' + s1.failureCode);
+  }
   addDocStats(stage1Acc, scoreDoc(s1.candidates, docSpec, parsed.pages), cat, { docId: docSpec.id, ...s1.telemetry });
 
   // 3. Stage-2 Pretrained INT8 ONNX (all-MiniLM-L6-v2)
@@ -119,7 +123,10 @@ async function evaluateCorpus(corpusPath, { includeStage2 = true, liveTreeSample
     pages: parsed.pages,
     predictedPeakBytes: STAGE2_PREDICTED_BYTES
    });
-   if (!s2.ok) throw new Error('STAGE2_FAILED:' + docSpec.id + ':' + s2.failureCode);
+   if (!s2.ok) {
+    if (s2.failureCode === 'BUDGET_DENIED') { stage2Acc.budgetDenials += 1; continue; }
+    throw new Error('STAGE2_FAILED:' + docSpec.id + ':' + s2.failureCode);
+   }
    addDocStats(stage2Acc, scoreDoc(s2.candidates, docSpec, parsed.pages), cat, { docId: docSpec.id, ...s2.telemetry });
   }
  }
@@ -173,11 +180,14 @@ async function evaluateCorpus(corpusPath, { includeStage2 = true, liveTreeSample
 async function runComparativeBenchmark() {
  const baseCorpus = path.join(__dirname, '..', '..', '..', 'tests', 'portable', 'fixtures', 'p8_ai_heldout_corpus.json');
  const expCorpus = path.join(__dirname, '..', '..', '..', 'tests', 'portable', 'fixtures', 'p8_ai_expanded_heldout_corpus.json');
+ const blindCorpus = path.join(__dirname, '..', '..', '..', 'tests', 'portable', 'fixtures', 'p8_ai_fresh_blind_corpus.json');
  const original = await evaluateCorpus(baseCorpus);
  const expanded = await evaluateCorpus(expCorpus);
+ const freshBlind = await evaluateCorpus(blindCorpus);
  return {
   originalCorpus: original,
   expandedCorpus: expanded,
+  freshBlindCorpus: freshBlind,
   systemFreeEndMb: Number((os.freemem() / 1048576).toFixed(2))
  };
 }

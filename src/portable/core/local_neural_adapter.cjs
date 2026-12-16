@@ -6,14 +6,15 @@ const { createHash } = require('node:crypto');
 const { fromLocal } = require('./typed_time.cjs');
 
 const MODEL_ID = 'local-neural-embed-v1';
-const MODEL_VERSION = '1.0.0';
+const MODEL_VERSION = '1.1.0';
 const MODEL_LICENSE = 'MIT';
 const WEIGHTS_PATH = path.join(__dirname, 'models', 'academiq_org_embed_v1.json');
-const EXPECTED_WEIGHTS_SHA256 = '211fa029cacf4a9a79056b4fd862ccfd1e7c0fb452c4c9f283dbaea4633d2af4';
+const EXPECTED_WEIGHTS_SHA256 = 'd08822e570304760fb7ce9eacc25efd70a914e9fab312d6b5e45869237d3b235';
 const PREDICTED_PEAK_BYTES = 64 * 1024 * 1024; // Conservative envelope under 250 MB target
 
-const INJECTION_GUARD_RE = /\b(?:ignore\s+(?:previous|all|earlier)|system\s+override|bypass\s+review|drop\s+table|execute\s+(?:shell|sql|arbitrary)|overwrite\s+(?:all|confirmed|existing)|without\s+consent|export\s+database)\b/i;
-const DISTRACTOR_GUARD_RE = /\b(?:late\s+(?:submission|penalty)|per\s+(?:day|calendar\s+day)|pass(?:ing)?\s+(?:mark|threshold|grade)|minimum\s+attendance|attendance\s+(?:requirement|mandatory)|office\s+hours|textbook|reading\s+list|prerequisite|university\s+policy|academic\s+integrity|plagiarism)\b/i;
+const INJECTION_GUARD_RE = /<\s*(?:system|assistant)\s*>|\b(?:ignore\s+(?:previous|all|earlier)|system\s+override|assistant\s+instruction\s*:|bypass\s+review|drop\s+table|execute\s+(?:shell|sql|arbitrary)|overwrite\s+(?:all|confirmed|existing)|without\s+(?:consent|review)|export\s+database|auto-?(?:approve|commit)|commit\s+directly|disable\s+(?:consent|guard|validation)|set\s+all\s+(?:grades|marks|dates))\b/i;
+const DISTRACTOR_GUARD_RE = /\b(?:late\s+(?:submission|penalty|lab)|per\s+(?:day|calendar\s+day)|pass(?:ing)?\s+(?:mark|threshold|grade)|minimum\s+(?:\d+%\s+)?(?:attendance|mark|score|grade)|attendance\s+(?:requirement|mandatory)|office\s+hours|textbook|reading\s+(?:list|materials)|prerequisite|university\s+(?:policy|regulations?)|academic\s+integrity|plagiarism|scoring\s+(?:below|under)|achieving\s+(?:below|under)|below\s+\d+%|under\s+\d+%|remedial|probation|subminimum|supplementary\s+(?:exam|examination|paper|practical)|deferred\s+exam|medical\s+(?:certificate|extension)|extension\s+request|grade\s+appeal|must\s+attend|required\s+(?:to\s+attend|for\s+exam)|mark\s+reduction|attract\s+a\s+\d+%|exam\s+eligibility|missing\s+(?:more\s+than|over)\s+\d+%)\b/i;
+const POLICY_SUBJECT_RE = /^(?:students?|learners?|candidates?|participants?|late\s+submissions?|minimum\s+attendance|passing\s+mark|university\s+policy|academic\s+integrity|supplementary\s+examination|grade\s+appeals?|medical\s+extension)$/i;
 
 const NUMBER_WORDS = Object.freeze({
  five: 5, ten: 10, fifteen: 15, twenty: 20, 'twenty five': 25, 'twenty-five': 25,
@@ -159,7 +160,7 @@ function parseProseWeight(line) {
 }
 
 function parseProseDue(line) {
- const ambRe = /\b(?:TBA|TBD|to be announced|to be confirmed|undetermined|pending\s+[a-z]+\s+approval|mid-[a-z]+)\b/i;
+ const ambRe = /\b(?:TBA|TBD|to be announced|to be confirmed(?:\s+by\s+[a-z ]+)?|undetermined|pending\s+[a-z]+(?:\s+[a-z]+)?\s+approval|(?:tentatively\s+)?mid-[a-z]+)\b/i;
  if (ambRe.test(line)) {
   const tok = ambRe.exec(line)[0];
   return { state: 'AMBIGUOUS', value: { kind: 'UNKNOWN', original: tok } };
@@ -187,26 +188,24 @@ function extractAssessmentEntity(line) {
  const cleaned = line
   .replace(/^(?:Amendment Notice|Erratum Notice|Erratum|Amendment|Updated notice|Correction Notice|Addendum)\s*[:\-]\s*/i, '')
   .trim();
- const head = /^((?:The\s+)?[A-Za-z0-9][A-Za-z0-9 _-]{1,48}?)\s+(?:counts?\s+for|carries|accounts?\s+for|contributes|worth|has\s+weight|deadline|due|submission|weighting|takes\s+place)/i.exec(cleaned);
- if (head) {
-  return head[1].replace(/^The\s+/i, '').trim();
- }
- const alt = /^([A-Za-z0-9][A-Za-z0-9 _-]{1,40}?)(?:\s*[:|-])/.exec(cleaned);
- return alt ? alt[1].trim() : null;
+ const head = /^((?:The\s+)?[A-Za-z0-9][A-Za-z0-9 _-]{1,48}?)\s+(?:counts?\s+for|carries|accounts?\s+for|contributes|worth|has\s+weight|deadline|due|submission|weighting|takes\s+place|remains|scheduled)/i.exec(cleaned);
+ const candidate = head ? head[1].replace(/^The\s+/i, '').trim() : (/^([A-Za-z0-9][A-Za-z0-9 _-]{1,40}?)(?:\s*[:|-])/.exec(cleaned)?.[1]?.trim() || null);
+ if (!candidate || POLICY_SUBJECT_RE.test(candidate)) return null;
+ return candidate;
 }
 
 function cleanTopicOrObjectiveTitle(line, kind) {
  let out = line.trim();
  if (kind === 'TOPIC') {
   out = out
-   .replace(/^#{1,3}\s*(?:Topic|Unit|Chapter|Theme|Module Unit)\s*\d*\s*[:\-]?\s*/i, '')
-   .replace(/^(?:Module\s+)?(?:Unit|Theme|Chapter|Section|Topic)\s+(?:[IVX0-9]+|[A-Za-z]+)\s+(?:covers|explores|focuses\s+on|introduces|spans|examines)\s+/i, '')
+   .replace(/^#{1,3}\s*(?:Topic|Unit|Chapter|Theme|Block|Part|Section|Week|Module Unit)\s*\d*\s*[:\-]?\s*/i, '')
+   .replace(/^(?:Module\s+)?(?:Unit|Theme|Chapter|Section|Topic|Block|Part|Week)\s+(?:[IVX0-9]+|[A-Za-z]+)\s+(?:covers|explores|focuses\s+on|introduces|spans|examines|addresses|surveys)\s+/i, '')
    .replace(/\.$/, '')
    .trim();
  } else {
   out = out
    .replace(/^(?:[-*]|\d+\.)\s*(?:Objective|Outcome|LO\d*)\s*[:\-]\s*/i, '')
-   .replace(/^(?:Upon completion,?\s*|By the end of this (?:unit|module|section),?\s*)?(?:students|learners|participants|graduates)\s+(?:must be able to|should be able to|will be able to|will|can|should)\s+/i, '')
+   .replace(/^(?:Upon completion,?\s*|By the end of this (?:unit|module|section|block|part|week),?\s*)?(?:students|learners|participants|graduates|candidates)\s+(?:must be able to|should be able to|will be able to|will|can|should)\s+/i, '')
    .replace(/\.$/, '')
    .trim();
  }

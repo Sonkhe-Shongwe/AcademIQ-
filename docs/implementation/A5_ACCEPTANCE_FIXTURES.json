@@ -528,8 +528,8 @@
       "input": "Only if provider admitted: frozen gold corpus, forged anchor/prompt injection, consent/revocation and budget denial; exact digest/runtime/licence.",
       "expected": "No direct mutation; scoped reviewable output; report actual utility, latency, headroom, cost; not admitted -> deferred, not passed.",
       "status": "unexecuted",
-      "disposition": "evaluated_under_ADR-081_ready_for_formal_P8_adjudication",
-      "note": "Evaluated under ADR-081 (EV-0489): Stage-2 ONNX acquired/verified inside .academiq-local/p8-ai-runtime/, 24-doc 3-way Windows benchmark, live Win32/Linux watchdog kill verified (88/88 WSL + Chromium + 3/3 Windows Stage-2 tests); remains unexecuted pending formal owner adjudication.",
+      "disposition": "hardened_under_ADR-082_verified_across_40_docs_ready_for_formal_P8_adjudication",
+      "note": "Hardened & verified under ADR-082 (EV-0490): Stage-1 1.1.0 (0 leaks/0 distractor FPs across 40 held-out/blind docs; blind F1=0.9383; 57.21 MB max tree WS, 27.81 MB private commit), 4/4 Windows Stage-2/live/blind tests + 89/89 WSL & Chromium checks; remains unexecuted pending formal owner adjudication.",
       "evidence": null
     },
     {

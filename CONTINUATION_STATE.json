@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P7 bounded closed under ADR-079; P8 SOLE ACTIVE PRIORITY under ADR-080/ADR-081: Stage-2 ONNX evaluated across 24 docs, live OS watchdog verified, Stage-1 smallest-viable selected, awaiting formal FX-26/P8 adjudication, P9 blocked)",
+      "title": "Working vertical slices (P7 bounded closed under ADR-079; P8 SOLE ACTIVE PRIORITY under ADR-080/081/082: Stage-1 1.1.0 hardened & verified across 40 blind/held-out docs with 0 leaks/FPs, live watchdog verified, FX-26 package ready for formal P8 adjudication, P9 blocked)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
@@ -79,7 +79,8 @@
         "ADR-078 / EV-0486 (2026-12-16): owner approves bounded P6 closure based on EV-0485 (5/5 portable milestones P6-M01..M05 and 3/3 portable checks FX-19..21 verified), explicitly defers remaining target-specific TG02, TG04, and ordinary-user Windows acceptance obligations to mandatory P9/P10 release gates (since they are not prerequisites for P7), preserves all original acceptance requirements without unearned credit, formally closes P6 (7/11 closed packages), and authorizes immediate P7 Curriculum Coverage implementation and verification. P7-M01..M04 (FX-22/P7-C01, FX-23/P7-C02, FX-24/P7-C03 with EX-01 omitted) verified (82/82 WSL + Chromium checks across 9 suites; P7 4/4 portable milestones, 3/3 bounded portable checks; overall delivery checks 23/33 = 69.7%). docs/evidence/2026-12-16-EV-0486-adr078-p6-bounded-closure-and-p7-curriculum.md",
         "ADR-079 / EV-0487 (2026-12-16): owner approves bounded P7 closure based on EV-0486 (4/4 portable milestones P7-M01..M04 and 3/3 portable checks FX-22..24 verified with EX-01 omitted), defers remaining target-specific TG05 and ordinary-user Windows acceptance obligations to mandatory P9/P10 gates (since they are not prerequisites for P8), retains EX-01 as unevaluated exploratory scope without acceptance credit, formally closes P7 (8/11 closed packages), and authorizes immediate P8 execution prioritizing mandatory manual/rule fallback (R0, confirmed-fact integrity, zero external AI provider without separate authorization) while explicitly resolving conditional P8 scoring without altering the 33-check denominator: P8-C01/FX-25 passed bounded portable, P8-C02/FX-26 explicitly unexecuted & deferred_provider_not_admitted_under_ADR-079, P8-C03/FX-27 passed bounded portable (81/81 WSL + Chromium checks across 10 suites; EX-02 disabled/unevaluated; overall checks 25/33 = 75.8%). docs/evidence/2026-12-16-EV-0487-adr079-p7-bounded-closure-and-p8-optional-ai.md (P8 disabled disposition superseded by ADR-080).",
         "ADR-080 / EV-0488 (2026-12-16): owner P8 AI Engineering Directive revises ADR-079 P8 disposition without closing P8 or advancing to P9: keep bounded P7 closure (8/11 closed) intact, revoke P8-C03/FX-27 back from passed to unexecuted (nonapplicable_provider_route_active_under_ADR-080, overall checks 25/33 -> 24/33 = 72.7%), retain P8-C01/FX-25 passed and P8-C02/FX-26 unexecuted (zero unearned credit), and prioritize genuine opt-in CPU-only local AI (<250 MB incremental target, <=500 MB cap, >=500 MB reserve, on-demand isolated PID-reaped worker, zero resident daemon/GPU/cloud/paid API, R0) alongside mandatory manual/rule fallback. Stage-1 local neural worker (local-neural-embed-v1, MIT, 117755 B, SHA-256 pinned, Windows 46.72 MB / WSL 60.41 MB peak RSS, F1=1.0 vs rule 0.2352, 85/85 WSL + Chromium checks) implemented & benchmarked; narrow R0 Stage-2 ONNX acquisition (onnxruntime MIT + all-MiniLM-L6-v2 INT8 Apache-2.0 into .academiq-local/p8-ai-runtime/) proposed next before formal FX-26 and P8 adjudication. docs/evidence/2026-12-16-EV-0488-adr080-p8-local-ai-architecture-and-benchmark.md",
-        "ADR-081 / EV-0489 (2026-12-16): narrow R0 Stage-2 local acquisition executed into Git-ignored .academiq-local/p8-ai-runtime/ (onnxruntime 1.32.0 MIT + Xenova/all-MiniLM-L6-v2 commit 751bff37182d3f1213fa05d7196b954e230abad9 Apache-2.0, LFS SHA-256 verified, 0 global installs; docs/implementation/P8_STAGE2_ONNX_PROVENANCE_CURRENT.json). Live Win32/Linux OS watchdog enforced mid-execution (RESOURCE_LIMIT_EXCEEDED); 3-way Windows x64 comparative benchmark across 24 docs (6-doc + 18-doc expanded unseen corpus) selected Stage-1 local-neural-embed-v1 (MIT) as smallest viable default (F1=1.0 / 0.9070 vs Stage-2 ONNX 0.9333 / 0.8966 vs rule 0.2352 / 0.2000; 57.70 MB tree WS & 27.94 MB private commit vs ONNX 109.99 MB & 323.66 MB private commit; 9.96 ms vs 565.5 ms cold start; Stage-2 retained optional with 0 distractor FPs). Passed 3/3 Windows Stage-2/live tests + 88/88 WSL & Chromium checks across 12 suites (0 failed, 0 skipped). P8 remains OPEN (24/33, 8/11 closed, P9 blocked) awaiting formal owner adjudication. docs/evidence/2026-12-16-EV-0489-adr081-p8-stage2-comparative-evaluation-and-live-enforcement.md"
+        "ADR-081 / EV-0489 (2026-12-16): narrow R0 Stage-2 local acquisition executed into Git-ignored .academiq-local/p8-ai-runtime/ (onnxruntime 1.32.0 MIT + Xenova/all-MiniLM-L6-v2 commit 751bff37182d3f1213fa05d7196b954e230abad9 Apache-2.0, LFS SHA-256 verified, 0 global installs; docs/implementation/P8_STAGE2_ONNX_PROVENANCE_CURRENT.json). Live Win32/Linux OS watchdog enforced mid-execution (RESOURCE_LIMIT_EXCEEDED); 3-way Windows x64 comparative benchmark across 24 docs (6-doc + 18-doc expanded unseen corpus) selected Stage-1 local-neural-embed-v1 (MIT) as smallest viable default (F1=1.0 / 0.9070 vs Stage-2 ONNX 0.9333 / 0.8966 vs rule 0.2352 / 0.2000; 57.70 MB tree WS & 27.94 MB private commit vs ONNX 109.99 MB & 323.66 MB private commit; 9.96 ms vs 565.5 ms cold start; Stage-2 retained optional with 0 distractor FPs). Passed 3/3 Windows Stage-2/live tests + 88/88 WSL & Chromium checks across 12 suites (0 failed, 0 skipped). P8 remains OPEN (24/33, 8/11 closed, P9 blocked) awaiting formal owner adjudication. docs/evidence/2026-12-16-EV-0489-adr081-p8-stage2-comparative-evaluation-and-live-enforcement.md",
+        "ADR-082 / EV-0490 (2026-12-16): owner approves Stage-1 local-neural-embed-v1 as primary AI architecture and Stage-2 ONNX as optional secondary adapter, directing one targeted AI quality-hardening cycle before formal P8 closure. Hardened local_neural_adapter.cjs (1.1.0, MIT, 118124 B, SHA-256 d08822e570304760fb7ce9eacc25efd70a914e9fab312d6b5e45869237d3b235, zero RAM bloat) + aligned ai_onnx_worker.py on XML/role injections, grading-threshold policy traps, and generic policy nouns; verified across 40 held-out/blind docs including fresh 16-doc blind corpus (6-doc F1=1.0, 18-doc F1=1.0, blind 16-doc F1=0.9383, 0 distractor FPs & 0 forbidden leaks across all 40 docs, 52.63-57.21 MB tree WS, 27.65-27.81 MB private commit, 40/40 reaped) + 4/4 Windows Stage-2/live/blind tests + 89/89 WSL & Chromium checks across 12 suites (0 failed, 0 skipped). P8 remains OPEN (24/33, 8/11 closed, P9 blocked) ready for formal bounded adjudication. docs/evidence/2026-12-16-EV-0490-adr082-p8-ai-hardening-blind-corpus-and-fx26-package.md"
       ],
       "authorizationRequired": false
     },
@@ -116,12 +117,12 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12; foundation 0/4; original delivery checks 24/33 (72.7%), packages 8/11 closed (72.7%), P0-P7 bounded accepted (P4 under ADR-050 + ADR-076 with ANE 9/9 and FX-13/15, P4-C02/FX-14 & TG02 deferred to P9/P10; P5 under ADR-077 with FX-16..18 portable verified, target TG03-E05 worker packaging/resource & production corpus certification deferred to P9/P10; P6 under ADR-078 with FX-19..21 portable verified, remaining target TG02/TG04 & ordinary-user Windows obligations deferred to P9/P10; P7 under ADR-079 with FX-22..24 portable verified, remaining target TG05 & ordinary-user Windows obligations deferred to P9/P10, EX-01 retained unevaluated). P8 SOLE ACTIVE PRIORITY under ADR-080 + ADR-081 (EV-0489): narrow R0 Stage-2 ONNX acquired/verified inside Git-ignored .academiq-local/p8-ai-runtime/, live Win32/Linux OS watchdog enforced, 24-doc 3-way Windows benchmark completed selecting Stage-1 local-neural-embed-v1 (MIT) smallest-viable default over Stage-2 ONNX (323.66 MB private commit) and mandatory manual/rule fallback (P8-M01 verified [FX-25/P8-C01 passed]; P8-M02..M03 implemented/evaluated awaiting formal FX-26/P8 adjudication; P8-C03/FX-27 revoked to unexecuted; EX-02 disabled/unevaluated; P9 blocked). All 8 TG and 37 full groups open. Scorecard owns earned credit."
+    "summary": "AC 0/12; foundation 0/4; original delivery checks 24/33 (72.7%), packages 8/11 closed (72.7%), P0-P7 bounded accepted (P4 under ADR-050 + ADR-076 with ANE 9/9 and FX-13/15, P4-C02/FX-14 & TG02 deferred to P9/P10; P5 under ADR-077 with FX-16..18 portable verified, target TG03-E05 worker packaging/resource & production corpus certification deferred to P9/P10; P6 under ADR-078 with FX-19..21 portable verified, remaining target TG02/TG04 & ordinary-user Windows obligations deferred to P9/P10; P7 under ADR-079 with FX-22..24 portable verified, remaining target TG05 & ordinary-user Windows obligations deferred to P9/P10, EX-01 retained unevaluated). P8 SOLE ACTIVE PRIORITY under ADR-080/081/082 (EV-0490): owner-approved primary Stage-1 local-neural-embed-v1 (1.1.0, MIT) hardened & verified alongside optional Stage-2 ONNX across 40 held-out/blind docs (0 leaks, 0 distractor FPs, blind F1=0.9383, expanded/baseline F1=1.0, 52.63-57.21 MB tree WS, 27.65-27.81 MB private commit, 4/4 Windows + 89/89 WSL/Chromium checks; P8-M01 verified [FX-25/P8-C01 passed]; P8-M02..M03 hardened/evaluated ready for formal FX-26/P8 adjudication; P8-C03/FX-27 revoked to unexecuted; EX-02 disabled/unevaluated; P9 blocked). All 8 TG and 37 full groups open. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
     "decisionRegisterRef": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-    "latestAdr": "ADR-081"
+    "latestAdr": "ADR-082"
   },
   "phases": [
     {
@@ -1706,6 +1707,16 @@
       "path": "docs/evidence/2026-12-16-EV-0489-adr081-p8-stage2-comparative-evaluation-and-live-enforcement.md",
       "purpose": "EV-0489 ADR-081 Stage-2 ONNX acquisition, 3-way 24-doc benchmark, live resource enforcement, and Stage-1 smallest-viable architecture selection",
       "status": "verified"
+    },
+    {
+      "path": "tests/portable/fixtures/p8_ai_fresh_blind_corpus.json",
+      "purpose": "Fresh 16-document blind unseen academic corpus spanning 10 new disciplines, XML/role prompt injections, and hard grading/policy traps for ADR-082 anti-overfitting verification",
+      "status": "tested"
+    },
+    {
+      "path": "docs/evidence/2026-12-16-EV-0490-adr082-p8-ai-hardening-blind-corpus-and-fx26-package.md",
+      "purpose": "EV-0490 ADR-082 Stage-1 hardening (1.1.0), 40-doc 3-corpus benchmark (0 leaks/0 distractor FPs, blind F1=0.9383), live watchdog, and final bounded P8 FX-26 evidence package",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1714,10 +1725,10 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0489 completes ADR-081 Stage-2 ONNX evaluation (keeping P8 OPEN, P9 blocked, P7 bounded closure 8/11 intact, P8-C03/FX-27 revoked to unexecuted, overall 24/33 = 72.7%): project-local onnxruntime 1.32.0 (MIT) + Xenova/all-MiniLM-L6-v2 INT8 (Apache-2.0, commit 751bff37182d, LFS SHA-256 verified) acquired inside Git-ignored .academiq-local/p8-ai-runtime/; 3-way 24-doc Windows x64 benchmark (Node v24.22.0, 20 ms Win32 kernel sampling) selects Stage-1 local-neural-embed-v1 (MIT) as smallest viable default (6-doc F1=1.0000, 18-doc F1=0.9070, 57.70 MB peak tree WS, 27.94 MB private commit, 99.57 MB aggregate WS, 9.96 ms cold start, 63 ms CPU, 0.11 MB weights) over Stage-2 ONNX (6-doc F1=0.9333, 18-doc F1=0.8966, 0 distractor FPs, 109.99 MB tree WS, 323.66 MB private commit, 565.5 ms cold start, ~125 MB unpacked) and rule baseline (F1=0.2352 / 0.2000). Verified 3/3 native Windows Stage-2/live watchdog tests + 88/88 WSL Ubuntu-24.04 & Chromium 143.0.7499.4 checks across 12 suites (20/20 node --test, 26/26 sqlite_store, 17/17 assessment_records, 12/12 P7 browser, 13/13 P8 browser; 0 failed, 0 skipped). Ready for owner formal P8 (FX-26/TG06/TG08) adjudication.",
+    "evidenceSummary": "EV-0490 completes ADR-082 targeted Stage-1 hardening (keeping P8 OPEN, P9 blocked, P7 bounded closure 8/11 intact, P8-C03/FX-27 revoked to unexecuted, overall 24/33 = 72.7% pending owner formal adjudication): hardened approved primary Stage-1 local-neural-embed-v1 (1.1.0, MIT, 118,124 B weights, canonical LF SHA-256 d08822e5..., zero RAM expansion) + aligned optional Stage-2 ai_onnx_worker.py; evaluated on Windows x64 across 40 held-out/blind docs (6-doc baseline F1=1.0000, 18-doc expanded F1=1.0000 eliminating prior FP/leak, and brand-new 16-doc fresh blind corpus F1=0.9383, 0 distractor FPs & 0 leaks across all 40 docs, 52.63-57.21 MB tree WS, 27.65-27.81 MB private commit, 0 budget denials under ~670 MB free headroom, 40/40 OS PIDs reaped vs Stage-2 ONNX F1=0.9333 / 0.8861 / 0.9136, 323.95 MB private commit, 3 budget denials); passed 4/4 native Windows Stage-2/live/blind tests + 89/89 WSL Ubuntu-24.04 & Chromium 143.0.7499.4 checks across 12 suites (21/21 node --test, 26/26 sqlite_store, 17/17 assessment_records, 12/12 P7 browser, 13/13 P8 browser blocking remedial policy & XML injection in rendered DOM; 0 failed, 0 skipped). Ready for owner formal bounded P8 (FX-26/TG06/TG08) adjudication.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
-      "Remaining 9 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076), evaluated P8-C02/FX-26 (evaluated under ADR-081 with Stage-1 smallest-viable selection ready for formal owner P8 adjudication, never self-awarded), nonapplicable P8-C03/FX-27 (revoked from EV-0487 back to unexecuted under ADR-080), plus P9-P10 checks (6 checks); target TG03-E05 worker packaging/resource & production corpus accuracy certification deferred to P9/P10 under ADR-077; remaining target TG02/TG04/TG05 & ordinary-user Windows obligations deferred to P9/P10 under ADR-078/079.",
+      "Remaining 9 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076), hardened P8-C02/FX-26 (Stage-1 1.1.0 + optional Stage-2 ONNX hardened & verified across 40 blind/held-out docs under ADR-082 ready for formal owner bounded P8 adjudication, never self-awarded), nonapplicable P8-C03/FX-27 (revoked from EV-0487 back to unexecuted under ADR-080), plus P9-P10 checks (6 checks); target TG03-E05 worker packaging/resource & production corpus accuracy certification deferred to P9/P10 under ADR-077; remaining target TG02/TG04/TG05 & ordinary-user Windows obligations deferred to P9/P10 under ADR-078/079.",
       "TG01-TG08 (37 full experiment groups incomplete; TG02 deferred to P9/P10 under ADR-076)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
       "Broader accessibility, supported-target runtime and rights verification"
@@ -1887,7 +1898,7 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "70f36da20c2460148eb610e13c97919c79231e53",
+      "headSha": "491a827e19d4dcc08234108ae548fc1e913178e1",
       "treeHash": null,
       "dirty": false,
       "unpushedCommits": 0,
@@ -1898,7 +1909,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "70f36da20c2460148eb610e13c97919c79231e53",
+      "remoteHeadSha": "491a827e19d4dcc08234108ae548fc1e913178e1",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1907,7 +1918,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0489 complete under ADR-081 (P8 remains OPEN, P9 blocked; P7 closure 8/11 retained; overall 24/33 = 72.7%): narrow R0 Stage-2 ONNX acquired/verified inside Git-ignored .academiq-local/p8-ai-runtime/, live OS watchdog kills verified, 24-doc 3-way Windows benchmark selects Stage-1 local-neural-embed-v1 (MIT) smallest-viable default (F1=1.0 / 0.9070, 57.70 MB tree WS, 27.94 MB private commit) over Stage-2 ONNX (323.66 MB private commit, 0 distractor FPs), and 3/3 Windows Stage-2 + 88/88 WSL/Chromium checks passed (0 failed, 0 skipped). Next actionable objective: owner formal P8 (FX-26 / P8-C02, TG06, TG08) bounded closure adjudication before unlocking P9.",
+  "nextAuthorizedAction": "EV-0490 complete under ADR-082 (P8 remains OPEN, P9 blocked; P7 closure 8/11 retained; overall 24/33 = 72.7% pending owner adjudication): owner-approved Stage-1 local-neural-embed-v1 (1.1.0, MIT) hardened & verified alongside optional Stage-2 ONNX across 40 held-out/blind docs (baseline F1=1.0000, expanded F1=1.0000, fresh blind F1=0.9383, 0 distractor FPs & 0 leaks across all 40 docs, 52.63-57.21 MB tree WS, 27.65-27.81 MB private commit, 40/40 OS PIDs reaped), live Win32/Linux watchdog verified, and 4/4 Windows + 89/89 WSL/Chromium checks passed (0 failed, 0 skipped). Next actionable objective: owner formal bounded P8 (FX-26 / P8-C02, TG06, TG08) closure adjudication before unlocking P9.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2508,6 +2519,10 @@
     {
       "path": "docs/evidence/2026-12-16-EV-0489-adr081-p8-stage2-comparative-evaluation-and-live-enforcement.md",
       "role": "EV-0489 ADR-081 Stage-2 ONNX provenance, 24-doc 3-way Windows benchmark, live OS watchdog, & Stage-1 smallest-viable selection (3/3 Win + 88/88 WSL)"
+    },
+    {
+      "path": "docs/evidence/2026-12-16-EV-0490-adr082-p8-ai-hardening-blind-corpus-and-fx26-package.md",
+      "role": "EV-0490 ADR-082 Stage-1 hardening (1.1.0), 40-doc blind/held-out verification (0 leaks/0 FPs, blind F1=0.9383), live watchdog, & final bounded P8 FX-26 package (4/4 Win + 89/89 WSL)"
     }
   ],
   "existingGovernance": {
@@ -2540,6 +2555,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "79b6fa3faf8248efc981e2e8226f87fbe0ad56e3b9afd7384a4cee290f8f6495"
+    "canonicalSha256": "19595b75be9998b0a93f7afb49cebe50c189278f25fa8038c614a86b2e41847f"
   }
 }

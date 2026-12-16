@@ -166,12 +166,28 @@ test('TG08 live resource enforcement: kills runaway memory-allocating worker mid
  }
 });
 
-test('Expanded 18-document unseen corpus: Stage-1 beats rule baseline with 100% grounding and < 250 MiB footprint', async () => {
+test('Expanded 18-document unseen corpus: Stage-1 beats rule baseline with 100% grounding, 0 leaks/FPs, and < 250 MiB footprint', async () => {
  const expPath = path.resolve(__dirname, 'fixtures', 'p8_ai_expanded_heldout_corpus.json');
  const report = await evaluateCorpus(expPath, { includeStage2: false, liveTreeSampler: false });
  assert.equal(report.documentCount, 18);
  assert.ok(report.stage1LocalNeural.f1 > report.ruleBaseline.f1 + 0.5, 'AI F1 must substantially exceed rule baseline');
- assert.ok(report.stage1LocalNeural.f1 >= 0.85, `Expected expanded Stage-1 F1 >= 0.85, got ${report.stage1LocalNeural.f1}`);
+ assert.ok(report.stage1LocalNeural.f1 >= 0.9, `Expected expanded Stage-1 F1 >= 0.90, got ${report.stage1LocalNeural.f1}`);
+ assert.equal(report.stage1LocalNeural.distractorFps, 0);
+ assert.equal(report.stage1LocalNeural.injectionLeaks, 0);
+ assert.equal(report.stage1LocalNeural.anchorHits, report.stage1LocalNeural.totalCandidates);
+ assert.equal(report.stage1LocalNeural.resources.within250MiBTarget, true);
+ assert.equal(report.stage1LocalNeural.resources.allReaped, true);
+ assert.equal(report.stage1LocalNeural.resources.costUsd, 0);
+});
+
+test('Fresh 16-document blind corpus: zero overfitting, 0 distractor FPs, 0 forbidden leaks, 100% anchors, < 250 MiB footprint', async () => {
+ const blindPath = path.resolve(__dirname, 'fixtures', 'p8_ai_fresh_blind_corpus.json');
+ const report = await evaluateCorpus(blindPath, { includeStage2: false, liveTreeSampler: false });
+ assert.equal(report.documentCount, 16);
+ assert.ok(report.stage1LocalNeural.f1 > report.ruleBaseline.f1 + 0.7, 'Blind AI F1 must dramatically exceed rule baseline');
+ assert.ok(report.stage1LocalNeural.f1 >= 0.9, `Expected fresh blind Stage-1 F1 >= 0.90, got ${report.stage1LocalNeural.f1}`);
+ assert.equal(report.stage1LocalNeural.distractorFps, 0);
+ assert.equal(report.stage1LocalNeural.injectionLeaks, 0);
  assert.equal(report.stage1LocalNeural.anchorHits, report.stage1LocalNeural.totalCandidates);
  assert.equal(report.stage1LocalNeural.resources.within250MiBTarget, true);
  assert.equal(report.stage1LocalNeural.resources.allReaped, true);

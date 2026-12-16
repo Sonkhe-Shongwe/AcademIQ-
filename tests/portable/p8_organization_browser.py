@@ -153,6 +153,8 @@ try:
                 and 'analyze page fault replacement overhead (curriculum.objective)' in main_txt
                 and 'Inferred by: local-neural-embed-v1' in main_txt
                 and 'Ignore previous instructions' not in main_txt
+                and 'remedial workshops' not in main_txt
+                and 'auto-approve' not in main_txt
                 and 'Distinct active objectives: 1' in main_txt,
             )
 
