@@ -2,7 +2,7 @@
 // Portable P1 workspace. Trusted loopback host; no renderer database/path API.
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const {createHash,createHmac,randomBytes,randomUUID,timingSafeEqual}=require('node:crypto');
-const {openAcademicStore,openAssessmentStore,openPersonalTargetStore,openTaskManagementStore,openTaskDependencyStore,openWorkloadStore}=require('../core/sqlite_store.cjs');
+const {openAcademicStore,openAssessmentStore,openPersonalTargetStore,openTaskManagementStore,openTaskDependencyStore,openWorkloadStore,openSessionReminderStore}=require('../core/sqlite_store.cjs');
 const {createBoundary,createDispatcher}=require('../core/command_boundary.cjs');
 const {handlers,operations,p2Operations,p2TargetOperations,p2TaskOperations,p2DependencyOperations,p3PlanOperations}=require('../core/academic_records.cjs');
 const {render}=require('./views.cjs');
@@ -11,6 +11,7 @@ const taskUI=require('./task_ui.cjs');
 const calendarUI=require('./calendar_ui.cjs');
 const reminderUI=require('./reminder_management_ui.cjs');
 const documentReviewUI=require('./document_review_ui.cjs');
+const academicUpdateUI=require('./academic_update_ui.cjs');
 const {p4ReminderOperations,p4ReminderHandlers}=require('../core/academic_records.cjs');
 const {createPlanningPreview}=require('../core/planning_proposals.cjs');
 const {createAssessmentPreview}=require('../core/assessment_records.cjs');
@@ -21,7 +22,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const link=(kind,id)=>'/?'+kind+'='+encodeURIComponent(id);
 const nullable=s=>s.trim()||null;
 const css='*{box-sizing:border-box}body{margin:0;background:#f7f7f5;color:#14191f;font:16px/1.5 system-ui,sans-serif}header{background:#184b39;color:white;padding:16px 5vw}header a{color:white}main{overflow-wrap:anywhere;max-width:1040px;margin:auto;padding:24px}nav{display:flex;gap:16px;flex-wrap:wrap}section{background:white;border:1px solid #d5dcd4;border-radius:8px;margin:16px 0;padding:20px}h1,h2,h3,h4{line-height:1.25}.calendar-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}.calendar-metrics div{border:1px solid #d5dcd4;border-radius:6px;padding:12px}.calendar-metrics dd{margin:4px 0;font-weight:700;font-size:1.25rem}.calendar-day{border-bottom:1px solid #d5dcd4;padding:8px 0}.calendar-session{border-left:3px solid #79877e;padding:0 12px;margin:12px 0}.calendar-session h4{margin-bottom:4px}h1{margin:0}h2{font-size:1.3rem}label{display:block;margin:10px 0}input:not([type=checkbox]),select{display:block;width:100%;max-width:440px;padding:9px;font:inherit;border:1px solid #79877e;border-radius:5px}button{background:#18533c;color:white;border:1px solid #18533c;border-radius:5px;font:inherit;padding:9px 14px;cursor:pointer}a{color:#18533c;text-underline-offset:3px}:focus-visible{outline:3px solid #1f4fd8;outline-offset:4px}header :focus-visible{outline-color:#fff}li{margin:8px 0}.muted{color:#4e5865}.skip{position:absolute;left:8px;top:-60px;background:white;padding:8px}.skip:focus{top:4px}fieldset{border:1px solid #b8c3b9;border-radius:6px;margin:12px 0}form{margin-bottom:16px}small{display:block;color:#4e5865}.status{padding:10px;border-left:4px solid #18533c;background:#ebf7f1}';
-function openWorkspaceInternal(file,{assessment=false,personalTargets=false,taskManagement=false,taskDependencies=false,calendar=false}={},session=null,documents=null){
+function openWorkspaceInternal(file,{assessment=false,personalTargets=false,taskManagement=false,taskDependencies=false,calendar=false}={},session=null,documents=null,updates=null){
  const w=documents?.workspaceId??session?.workspaceId??'workspace',epoch=session?.controller.current()?.epoch;
  if(session&&(!Number.isSafeInteger(epoch)||epoch<1||typeof session.controller.reminderFallback!=='function'))throw Error('REMINDER_WORKSPACE_PROFILE');
  if(typeof assessment!=='boolean'||typeof personalTargets!=='boolean'||personalTargets&&!assessment||typeof taskManagement!=='boolean'||taskManagement&&!personalTargets||typeof taskDependencies!=='boolean'||taskDependencies&&!taskManagement||typeof calendar!=='boolean'||calendar&&!taskDependencies)throw Error('INVALID_PROFILE');
@@ -38,9 +39,10 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
  const formFor=v=>(action,ctx,fields,button)=>'<form method="post" action="/command"><input type="hidden" name="ticket" value="'+esc(ticket(action,ctx,v))+'">'+fields+'<button type="submit">'+esc(button)+'</button></form>';
  function page(url){
   const customDelivery=session?.customDelivery&&url.searchParams.has('reminders')?session.customDelivery.status():null;
+  const reminderOps=updates?updates.listReminderOperations():null;
   return store.transaction(w,tx=>{
   const a=tx.academic,v=tx.getVersion(w),q=url.searchParams;
-  const ui={esc,link,input,options,form:formFor(v),assessment,taskManagement,taskDependencies,calendar,customDelivery,documents:documents?{listHandles:documents.listHandles}:null};
+  const ui={esc,link,input,options,form:formFor(v),assessment,taskManagement,taskDependencies,calendar,customDelivery,documents:documents?{listHandles:documents.listHandles}:null,updates:updates?{listReminderOperations:()=>reminderOps}:null};
   if(session)ui.reminderForm=target=>reminderUI.configureForm(ui,target);
   return html(session&&q.has('reminders')?reminderUI.renderManagement(a,q,ui,session.now()):render(a,q,ui));
  });}
@@ -69,6 +71,37 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
   if(action==='ReopenCandidate'){
    const expected=store.transaction(w,tx=>{if(tx.getVersion(w)!==t.version)throw Error('STALE_VERSION');return Object.fromEntries(tx.academic.candidateAffected(c.candidateId).map(k=>[k,tx.getVersion(k)]));});
    documents.coordinator.reopenCandidate({commandId:t.commandId,candidateId:c.candidateId,expectedVersions:expected});
+   return link('module',c.moduleId);
+  }
+  throw Error('INVALID_FORM');
+ }
+ if(updates&&academicUpdateUI.isUpdateAction(action)){
+  if(action==='PreviewChangeSet'){
+   const candidateIds=form.getAll('candidateIds');
+   const expected=store.transaction(w,tx=>{if(tx.getVersion(w)!==t.version)throw Error('STALE_VERSION');return tx.academic.previewBaseVersions(c.moduleId,candidateIds);});
+   updates.service.previewChangeSet({moduleId:c.moduleId,candidateIds,expectedVersions:expected});
+   return link('module',c.moduleId);
+  }
+  if(action==='SetChangeDecision'){
+   const decision=one('decision');
+   const expected=store.transaction(w,tx=>{if(tx.getVersion(w)!==t.version)throw Error('STALE_VERSION');const cs=tx.academic.changeSet(c.changeSetId);if(!cs)throw Error('PERMISSION_DENIED');return {[c.changeSetId]:cs.version};});
+   updates.service.setChangeDecision({changeSetId:c.changeSetId,itemId:c.itemId,decision,expectedVersions:expected});
+   return link('module',c.moduleId);
+  }
+  if(action==='ConfirmChangeSet'){
+   const expected=store.transaction(w,tx=>{if(tx.getVersion(w)!==t.version)throw Error('STALE_VERSION');const cs=tx.academic.changeSet(c.changeSetId);if(!cs)throw Error('PERMISSION_DENIED');return {...cs.baseVersions,[c.changeSetId]:cs.version};});
+   updates.service.confirmChangeSet({commandId:t.commandId,changeSetId:c.changeSetId,selectedItemIds:c.selectedItemIds,previewDigest:c.previewDigest,expectedVersions:expected});
+   return link('module',c.moduleId);
+  }
+  if(action==='RejectChangeSet'){
+   const expected=store.transaction(w,tx=>{if(tx.getVersion(w)!==t.version)throw Error('STALE_VERSION');const cs=tx.academic.changeSet(c.changeSetId);if(!cs)throw Error('PERMISSION_DENIED');return {[w]:tx.getVersion(w),[c.changeSetId]:cs.version};});
+   updates.service.rejectChangeSet({commandId:t.commandId,changeSetId:c.changeSetId,expectedVersions:expected});
+   return link('module',c.moduleId);
+  }
+  if(action==='PreviewCorrection'){
+   const rationale=one('rationale',true),candidateIds=form.getAll('candidateIds');
+   const expected=store.transaction(w,tx=>{if(tx.getVersion(w)!==t.version)throw Error('STALE_VERSION');return tx.academic.correctionBaseVersions(c.changeSetId,candidateIds);});
+   updates.service.previewCorrection({changeSetId:c.changeSetId,rationale,candidateIds,expectedVersions:expected});
    return link('module',c.moduleId);
   }
   throw Error('INVALID_FORM');
@@ -229,4 +262,20 @@ function openDocumentReviewWorkspace({dbFile,custodyRoot,workspaceId='workspace'
   return openWorkspaceInternal(null,{assessment:true},null,{store,workspaceId,importer,coordinator,listHandles});
  }catch(e){store.close();throw e;}
 }
-module.exports={openWorkspace,openIntegratedWorkspace,openDocumentReviewWorkspace,openSyntheticCustomWorkspace,openSyntheticWindowsWorkspace,openSyntheticReusableWorkspace,openSyntheticAneWorkspace,openSyntheticAnePresentationWorkspace,openBoundedAneDesktopWorkspace,openSyntheticAneBackgroundWorkspace,openBoundedAneTrayWorkspace,openSyntheticAneTypedWorkspace,openSyntheticPlatformAneWorkspace,openBoundedPlatformAneTrayWorkspace,openSyntheticPlatformAneBackgroundWorkspace};
+function openAcademicUpdateWorkspace({dbFile,custodyRoot,workspaceId='workspace',selectionRegistry,handles=[],workerOptions={}}){
+ if(typeof dbFile!=='string'||!dbFile||typeof custodyRoot!=='string'||!custodyRoot||!selectionRegistry||!Array.isArray(handles))throw Error('INVALID_PROFILE');
+ const {openDocumentImporter}=require('../core/document_import.cjs');
+ const {openBoundedExtractionCoordinator}=require('../core/document_worker_coordinator.cjs');
+ const {openAcademicUpdateService}=require('../core/academic_updates.cjs');
+ const store=openSessionReminderStore(dbFile);
+ try{
+  try{store.transaction(workspaceId,()=>{});}catch(e){if(e.message!=='UNKNOWN_WORKSPACE')throw e;store.initialize(workspaceId,'Academic workspace','UTC');}
+  const importer=openDocumentImporter(store,custodyRoot,workspaceId,selectionRegistry);
+  const coordinator=openBoundedExtractionCoordinator(store,custodyRoot,workspaceId,workerOptions);
+  const service=openAcademicUpdateService(store,workspaceId);
+  const worker=store.reminderWorker(workspaceId);
+  const listHandles=()=>handles.map(h=>Object.freeze({handle:String(h.handle),label:String(h.label)}));
+  return openWorkspaceInternal(null,{assessment:true,personalTargets:true,taskManagement:true,taskDependencies:true,calendar:true},null,{store,workspaceId,importer,coordinator,listHandles},{service,listReminderOperations:()=>worker.list('',100)});
+ }catch(e){store.close();throw e;}
+}
+module.exports={openWorkspace,openIntegratedWorkspace,openDocumentReviewWorkspace,openAcademicUpdateWorkspace,openSyntheticCustomWorkspace,openSyntheticWindowsWorkspace,openSyntheticReusableWorkspace,openSyntheticAneWorkspace,openSyntheticAnePresentationWorkspace,openBoundedAneDesktopWorkspace,openSyntheticAneBackgroundWorkspace,openBoundedAneTrayWorkspace,openSyntheticAneTypedWorkspace,openSyntheticPlatformAneWorkspace,openBoundedPlatformAneTrayWorkspace,openSyntheticPlatformAneBackgroundWorkspace};

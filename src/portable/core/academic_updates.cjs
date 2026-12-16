@@ -67,7 +67,7 @@ function normalizeVersions(expectedVersions) {
 }
 
 /** Build academicUpdatesPort wired into academicPort inside an active transaction. */
-function academicUpdatesPort({ db, w, guard, nextId, modules, lifecycle, assessments, record, getVersion }) {
+function academicUpdatesPort({ db, w, guard, nextId, modules, lifecycle, assessments, record, getVersion, reminderLifecycle = null }) {
  function hasTable(name) {
   return !!db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name=?").get(name);
  }
@@ -239,7 +239,44 @@ function academicUpdatesPort({ db, w, guard, nextId, modules, lifecycle, assessm
   return { items, matchedAssessmentIds: [...matchedAssessmentIds] };
  }
 
- function createChangeSetRecord({ operation, moduleId, items, baseIds, expectedVersions, supersedesChangeSetId = null, rationale = null }) {
+ function reminderContextForAssessments(assessmentIds) {
+  const uniqIds = [...new Set(assessmentIds.filter(Boolean))];
+  if (!reminderLifecycle || uniqIds.length === 0) {
+   return Object.freeze({ ids: [], reminders: [] });
+  }
+  const ids = new Set();
+  const seenRules = new Set();
+  const reminders = [];
+  const stmtRules = hasTable('reminder_rule')
+   ? db.prepare("SELECT r.* FROM reminder_rule r WHERE r.workspace_id=? AND r.enabled=1 AND ((r.target_kind='ASSESSMENT' AND r.assessment_id=?) OR (r.target_kind='TASK' AND EXISTS(SELECT 1 FROM task t WHERE t.workspace_id=r.workspace_id AND t.id=r.task_id AND t.assessment_id=?))) ORDER BY r.id LIMIT 201")
+   : null;
+  const stmtIntent = hasTable('reminder_intent')
+   ? db.prepare('SELECT generation,desired_state,trigger_utc_ms FROM reminder_intent WHERE workspace_id=? AND rule_id=? ORDER BY generation DESC LIMIT 1')
+   : null;
+  for (const aid of uniqIds) {
+   const plan = reminderLifecycle.prepare({ kind: 'ASSESSMENT', id: aid });
+   for (const k of plan.affected) ids.add(k);
+   if (stmtRules && stmtIntent) {
+    for (const r of stmtRules.all(w, aid, aid)) {
+     if (seenRules.has(r.id)) continue;
+     seenRules.add(r.id);
+     const latestIntent = stmtIntent.get(w, r.id);
+     reminders.push({
+      ruleId: r.id,
+      assessmentId: aid,
+      targetKind: r.target_kind,
+      version: r.version,
+      generation: latestIntent?.generation ?? null,
+      desiredState: latestIntent?.desired_state ?? null,
+      triggerUtcMs: latestIntent?.trigger_utc_ms ?? null
+     });
+    }
+   }
+  }
+  return Object.freeze({ ids: [...ids], reminders });
+ }
+
+ function createChangeSetRecord({ operation, moduleId, items, baseIds, expectedVersions, supersedesChangeSetId = null, rationale = null, reminderImpact = [] }) {
   if (db.prepare('SELECT count(*) AS n FROM change_set WHERE workspace_id=?').get(w).n >= 1000) fail('RESOURCE_LIMIT');
   const uniqueIds = [...new Set(baseIds)];
   const baseVersions = Object.fromEntries(uniqueIds.map(id => [id, getVersion(id)]));
@@ -255,6 +292,7 @@ function academicUpdatesPort({ db, w, guard, nextId, modules, lifecycle, assessm
     moduleId,
     items.map(i => i.assessmentId).filter(Boolean)
    ),
+   reminderImpact,
    items
   };
   db.prepare("INSERT INTO change_set VALUES(?,?,?,?,?,'READY_FOR_REVIEW',1,?)").run(
@@ -275,8 +313,21 @@ function academicUpdatesPort({ db, w, guard, nextId, modules, lifecycle, assessm
    baseVersions,
    expectedVersions: Object.freeze({ ...baseVersions, [k]: inserted.version }),
    protectedWorkSummary: impact.protectedWorkSummary,
+   reminderImpact: impact.reminderImpact,
    items: impact.items
   });
+ }
+
+ /** Compute exact expectedVersions required by PreviewChangeSet without mutating state. */
+ function previewBaseVersions(moduleId, candidateIds) {
+  guard();
+  if (!ID_RE.test(moduleId)) fail('INVALID_INPUT');
+  activeModule(moduleId);
+  const candidates = fetchScopedCandidates(moduleId, candidateIds);
+  const { matchedAssessmentIds } = buildDiffItems(moduleId, candidates);
+  const remCtx = reminderContextForAssessments(matchedAssessmentIds);
+  const baseIds = [...new Set([...moduleScopeIds(moduleId), ...matchedAssessmentIds, ...candidates.map(c => c.id), ...remCtx.ids])];
+  return Object.fromEntries(baseIds.map(id => [id, getVersion(id)]));
  }
 
  /** P6-M01: PreviewChangeSet produces typed diffs + source provenance without modifying confirmed facts. */
@@ -287,13 +338,15 @@ function academicUpdatesPort({ db, w, guard, nextId, modules, lifecycle, assessm
   activeModule(p.moduleId);
   const candidates = fetchScopedCandidates(p.moduleId, p.candidateIds);
   const { items, matchedAssessmentIds } = buildDiffItems(p.moduleId, candidates);
-  const baseIds = [...moduleScopeIds(p.moduleId), ...matchedAssessmentIds, ...candidates.map(c => c.id)];
+  const remCtx = reminderContextForAssessments(matchedAssessmentIds);
+  const baseIds = [...moduleScopeIds(p.moduleId), ...matchedAssessmentIds, ...candidates.map(c => c.id), ...remCtx.ids];
   return createChangeSetRecord({
    operation: 'PreviewChangeSet',
    moduleId: p.moduleId,
    items,
    baseIds,
-   expectedVersions: cmd.expectedVersions
+   expectedVersions: cmd.expectedVersions,
+   reminderImpact: remCtx.reminders
   });
  }
 
@@ -415,6 +468,16 @@ function academicUpdatesPort({ db, w, guard, nextId, modules, lifecycle, assessm
   const now = Date.now();
   const updatedAssessmentIds = [];
   const createdAssessmentIds = [];
+  const reconciledReminders = [];
+  const remPlans = new Map();
+
+  if (reminderLifecycle) {
+   for (const aid of updatesByAssessment.keys()) {
+    const plan = reminderLifecycle.prepare({ kind: 'ASSESSMENT', id: aid });
+    if (plan.affected.some(k => !Object.hasOwn(cmd.expectedVersions, k))) fail('STALE_VERSION');
+    remPlans.set(aid, plan);
+   }
+  }
 
   for (const [aid, group] of updatesByAssessment.entries()) {
    const cur = assessments.current(aid);
@@ -449,6 +512,12 @@ function academicUpdatesPort({ db, w, guard, nextId, modules, lifecycle, assessm
     now
    );
    updatedAssessmentIds.push(aid);
+
+   const remPlan = remPlans.get(aid);
+   if (remPlan) {
+    const changes = reminderLifecycle.reconcile({ ...cmd, workspaceId: w }, remPlan);
+    for (const ch of changes) reconciledReminders.push(ch);
+   }
   }
 
   for (const grp of addsByEntity.values()) {
@@ -490,7 +559,8 @@ function academicUpdatesPort({ db, w, guard, nextId, modules, lifecycle, assessm
    supersedesChangeSetId: impact.supersedesChangeSetId ?? null,
    updatedAssessmentIds,
    createdAssessmentIds,
-   skippedItemIds
+   skippedItemIds,
+   ...(reconciledReminders.length ? { reconciledReminders } : {})
   });
 
   return Object.freeze({
@@ -500,32 +570,27 @@ function academicUpdatesPort({ db, w, guard, nextId, modules, lifecycle, assessm
    version: r.version + 1,
    updatedAssessmentIds: Object.freeze(updatedAssessmentIds),
    createdAssessmentIds: Object.freeze(createdAssessmentIds),
-   skippedItemIds: Object.freeze(skippedItemIds)
+   skippedItemIds: Object.freeze(skippedItemIds),
+   reconciledReminders: Object.freeze(reconciledReminders)
   });
  }
 
- /** P6-M03: Create a superseding correction change_set (new revision on accept) preserving prior revision history. */
- function previewCorrection(cmd) {
-  guard();
-  const p = cmd.payload;
-  if (!p || !ID_RE.test(p.changeSetId) || typeof p.rationale !== 'string' || p.rationale.length > 2000) fail('INVALID_INPUT');
-  const prior = row(p.changeSetId);
+ function resolveCorrectionInputs(changeSetId, candidateIds = []) {
+  const prior = row(changeSetId);
   if (!prior) fail('PERMISSION_DENIED');
   activeModule(prior.module_id);
   if (prior.state !== 'ACCEPTED') fail('CONFLICT');
-
   const priorImpact = JSON.parse(prior.impact_json);
-  const candidateIds = Array.isArray(p.candidateIds) ? p.candidateIds : [];
+  const cids = Array.isArray(candidateIds) ? candidateIds : [];
   let items, matchedIds, extraBaseIds;
 
-  if (candidateIds.length > 0) {
-   const candidates = fetchScopedCandidates(prior.module_id, candidateIds);
+  if (cids.length > 0) {
+   const candidates = fetchScopedCandidates(prior.module_id, cids);
    const built = buildDiffItems(prior.module_id, candidates);
    items = built.items;
    matchedIds = built.matchedAssessmentIds;
    extraBaseIds = candidates.map(c => c.id);
   } else {
-   // Manual reversal/correction referencing existing assessments touched by the prior ACCEPTED change_set
    const affectedAssessments = [...new Set(priorImpact.items.map(i => i.assessmentId).filter(Boolean))];
    if (affectedAssessments.length === 0) fail('CONFLICT');
    items = [];
@@ -553,8 +618,24 @@ function academicUpdatesPort({ db, w, guard, nextId, modules, lifecycle, assessm
    }
    if (items.length === 0) fail('CONFLICT');
   }
+  const remCtx = reminderContextForAssessments(matchedIds);
+  const baseIds = [...new Set([...moduleScopeIds(prior.module_id), ...matchedIds, ...extraBaseIds, prior.id, ...remCtx.ids])];
+  return { prior, items, baseIds, remCtx };
+ }
 
-  const baseIds = [...moduleScopeIds(prior.module_id), ...matchedIds, ...extraBaseIds, prior.id];
+ function correctionBaseVersions(changeSetId, candidateIds = []) {
+  guard();
+  if (!ID_RE.test(changeSetId)) fail('INVALID_INPUT');
+  const { baseIds } = resolveCorrectionInputs(changeSetId, candidateIds);
+  return Object.fromEntries(baseIds.map(id => [id, getVersion(id)]));
+ }
+
+ /** P6-M03: Create a superseding correction change_set (new revision on accept) preserving prior revision history. */
+ function previewCorrection(cmd) {
+  guard();
+  const p = cmd.payload;
+  if (!p || !ID_RE.test(p.changeSetId) || typeof p.rationale !== 'string' || p.rationale.length > 2000) fail('INVALID_INPUT');
+  const { prior, items, baseIds, remCtx } = resolveCorrectionInputs(p.changeSetId, p.candidateIds);
   return createChangeSetRecord({
    operation: 'PreviewCorrection',
    moduleId: prior.module_id,
@@ -562,8 +643,31 @@ function academicUpdatesPort({ db, w, guard, nextId, modules, lifecycle, assessm
    baseIds,
    expectedVersions: cmd.expectedVersions,
    supersedesChangeSetId: prior.id,
-   rationale: p.rationale
+   rationale: p.rationale,
+   reminderImpact: remCtx.reminders
   });
+ }
+
+ function listChangeSets(moduleId, limit = 30) {
+  guard();
+  if (!ID_RE.test(moduleId) || !Number.isInteger(limit) || limit < 1 || limit > 100) fail('INVALID_INPUT');
+  if (!modules.module(moduleId)) fail('PERMISSION_DENIED');
+  const rows = db.prepare(
+   'SELECT * FROM change_set WHERE workspace_id=? AND module_id=? ORDER BY recorded_at_ms DESC, id DESC LIMIT ?'
+  ).all(w, moduleId, limit);
+  return Object.freeze(
+   rows
+    .map(cs => {
+     const impact = JSON.parse(cs.impact_json);
+     return Object.freeze({
+      ...cs,
+      impact,
+      baseVersions: JSON.parse(cs.base_versions_json),
+      previewDigest: computeChangeSetDigest(cs)
+     });
+    })
+    .filter(cs => ['PreviewChangeSet', 'PreviewCorrection'].includes(cs.impact.operation))
+  );
  }
 
  function readChangeSet(changeSetId) {
@@ -583,6 +687,9 @@ function academicUpdatesPort({ db, w, guard, nextId, modules, lifecycle, assessm
   rejectChangeSet,
   confirmChangeSet,
   previewCorrection,
+  previewBaseVersions,
+  correctionBaseVersions,
+  listChangeSets,
   changeSet: readChangeSet
  });
 }
@@ -673,6 +780,7 @@ function openAcademicUpdateService(store, workspaceId) {
  }
 
  const getChangeSet = changeSetId => store.transaction(workspaceId, tx => tx.academic.changeSet(changeSetId));
+ const listChangeSets = (moduleId, limit = 30) => store.transaction(workspaceId, tx => tx.academic.listChangeSets(moduleId, limit));
 
  return Object.freeze({
   previewChangeSet,
@@ -680,7 +788,8 @@ function openAcademicUpdateService(store, workspaceId) {
   confirmChangeSet,
   rejectChangeSet,
   previewCorrection,
-  getChangeSet
+  getChangeSet,
+  listChangeSets
  });
 }
 

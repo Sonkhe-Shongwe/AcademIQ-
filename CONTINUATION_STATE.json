@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P6 Academic updates and revisions: P6-M04 Recoverable Reminder Reconciliation / FX-21 & P6-M05 next)",
+      "title": "Working vertical slices (P6 Academic updates and revisions: P6-M01..M05 & FX-19..21 bounded portable verified; formal bounded P6 closure adjudication next before P7)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
@@ -112,7 +112,7 @@
       "docs/implementation/A5_GATE_CONSOLIDATION.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12; foundation 0/4; original delivery checks 19/33 (57.6%), packages 6/11 closed (54.5%), P0-P5 bounded accepted (P4 under ADR-050 + ADR-076 with ANE 9/9 and FX-13/15, P4-C02/FX-14 & TG02 deferred to P9/P10; P5 under ADR-077 with FX-16..18 portable verified, target TG03-E05 worker packaging/resource measurements & production corpus accuracy certification deferred to P9/P10). P6 active (3/5 milestones verified [P6-M01..M03], 2/3 checks [P6-C01/FX-19, P6-C02/FX-20]; next P6-M04/FX-21 & P6-M05). All 8 TG and 37 full groups open. Optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
+    "summary": "AC 0/12; foundation 0/4; original delivery checks 20/33 (60.6%), packages 6/11 closed (54.5%), P0-P5 bounded accepted (P4 under ADR-050 + ADR-076 with ANE 9/9 and FX-13/15, P4-C02/FX-14 & TG02 deferred to P9/P10; P5 under ADR-077 with FX-16..18 portable verified, target TG03-E05 worker packaging/resource measurements & production corpus accuracy certification deferred to P9/P10). P6 active (5/5 portable milestones verified [P6-M01..M05], 3/3 bounded portable checks [P6-C01/FX-19, P6-C02/FX-20, P6-C03/FX-21]; bounded P6 closure adjudication & separate TG02/TG04 disposition next before P7). All 8 TG and 37 full groups open. Optional AI initially disabled, EX-01/02 exploratory. Scorecard owns earned credit."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -1527,18 +1527,43 @@
       "path": "docs/evidence/2026-12-15-EV-0484-adr077-p5-bounded-closure-and-p6-m01-m03.md",
       "purpose": "EV-0484 ADR-077 bounded P5 closure + P6-M01..M03 verification record (61/61 WSL checks across 7 suites; P5 closed 6/11; P6 3/5 milestones, 2/3 checks; overall 19/33).",
       "status": "verified"
+    },
+    {
+      "path": "src/portable/workspace/academic_update_ui.cjs",
+      "purpose": "P6-M05 portable HTML academic update, conflict gate, protected-work summary, and durable reminder outbox renderer",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/p6_reminder_reconciliation_fx21.test.cjs",
+      "purpose": "P6-M04 FX-21 recoverable reminder reconciliation, crash-before-receipt UNKNOWN/backoff, DATE_ONLY suppression, and superseding erratum tests",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/p6_academic_update_browser_host.cjs",
+      "purpose": "P6-M05 synthetic loopback workspace host seeding A1, personal target, completed task, locked session, REGISTERED reminder, and WITHDRAWN quiz",
+      "status": "tested"
+    },
+    {
+      "path": "tests/portable/p6_academic_update_browser.py",
+      "purpose": "P6-M05 Playwright Chromium keyboard acceptance journey across conflict gate, atomic apply, outbox reconciliation, erratum, cold restart, and overflow/path-leak checks",
+      "status": "tested"
+    },
+    {
+      "path": "docs/evidence/2026-12-16-EV-0485-p6-m04-m05-fx21-reconciliation-and-integrated-updates.md",
+      "purpose": "EV-0485 verification evidence for P6-M04 (FX-21 / P6-C03) and P6-M05 integrated browser journey (61/61 WSL + Chromium checks)",
+      "status": "verified"
     }
   ],
   "verification": {
-    "lastRunAt": "2026-12-15",
+    "lastRunAt": "2026-12-16",
     "validatorCommand": "python docs/continuation/validate_state.py",
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0484 records ADR-077 bounded P5 closure (6/11 packages closed; target TG03-E05 worker packaging/resource measurements & production corpus accuracy certification deferred to P9/P10) and implements + verifies P6-M01..M03 (FX-19 / P6-C01 & FX-20 / P6-C02) in isolated WSL Ubuntu-24.04 companion (~/.academiq-p1-verification/ev0484-p6m01-m03, Node v22.16.0, SQLite 3.49.1, POSIX 0700/0600 custody): 61/61 checks passed (0 failed, 0 skipped) across p6_academic_updates_fx19_fx20.test.cjs + p5_bounded_worker_fx18.test.cjs + p5_extraction_fx17.test.cjs + p5_document_import_fx16.test.cjs (13/13, 2,857.47 ms), assessment_records.test.cjs (17/17), revision_records.test.cjs (19/19), and personal_target.test.cjs (12/12). P6 3/5 milestones & 2/3 checks (FX-19/P6-C01, FX-20/P6-C02); overall 19/33 checks (57.6%), 6/11 packages formally closed.",
+    "evidenceSummary": "EV-0485 implements and verifies P6-M04 (FX-21 / P6-C03 recoverable reminder reconciliation) and P6-M05 (integrated academic update HTTP + keyboard Chromium journey) in isolated WSL Ubuntu-24.04 companion (~/.academiq-p1-verification/ev0485-p6m04-m05, Node v22.16.0, SQLite 3.49.1, Playwright 1.57.0, Chromium 143.0.7499.4, POSIX 0700/0600 custody): 61/61 checks passed (0 failed, 0 skipped) across p6_reminder_reconciliation_fx21.test.cjs + p6_academic_updates_fx19_fx20.test.cjs + p5_bounded_worker_fx18.test.cjs + fx15_reminder_reconciliation.test.cjs (12/12, 3,639.27 ms), assessment_records.test.cjs (17/17), integrated_workspace_http.test.cjs (1/1, 2,572.34 ms), p5_document_review_browser.py (18/18), and p6_academic_update_browser.py (13/13). P6 5/5 portable milestones & 3/3 bounded portable checks (FX-19..FX-21); overall 20/33 checks (60.6%), 6/11 packages formally closed pending bounded P6 closure adjudication.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
-      "Remaining 14 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076) plus P6-C03 and P7-P10 checks (13 checks); target TG03-E05 worker packaging/resource & production corpus accuracy certification deferred to P9/P10 under ADR-077.",
+      "Remaining 13 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076) plus P7-P10 checks (12 checks); target TG03-E05 worker packaging/resource & production corpus accuracy certification deferred to P9/P10 under ADR-077.",
       "TG01-TG08 (37 full experiment groups incomplete; TG02 deferred to P9/P10 under ADR-076)",
       "AC-01-AC-12 and F-01-F-04 formal acceptance",
       "Broader accessibility, supported-target runtime and rights verification"
@@ -1581,7 +1606,8 @@
       "P5-C02",
       "P5-C03",
       "P6-C01",
-      "P6-C02"
+      "P6-C02",
+      "P6-C03"
     ],
     "sourceRevision": {
       "headSha": null,
@@ -1688,7 +1714,7 @@
   "branchOwnership": {
     "activeBranch": "main",
     "ownerAgent": "antigravity",
-    "leaseAcquiredAt": "2026-12-15",
+    "leaseAcquiredAt": "2026-12-16",
     "ownedPaths": [
       "research/probes/p4_ane_0475/",
       "docs/",
@@ -1703,7 +1729,7 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "a0d8d25b0a1c82d9d6eccc3f81115684ecdf5cf1",
+      "headSha": "0b2000ad7e9f421f32dcd3345164779c26e9985c",
       "treeHash": null,
       "dirty": false,
       "unpushedCommits": 0,
@@ -1714,7 +1740,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "a0d8d25b0a1c82d9d6eccc3f81115684ecdf5cf1",
+      "remoteHeadSha": "0b2000ad7e9f421f32dcd3345164779c26e9985c",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": false,
@@ -1723,7 +1749,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0484 complete: ADR-077 bounded P5 closed (6/11 packages closed; target TG03-E05 worker packaging/resource measurements & production corpus accuracy certification deferred to P9/P10) and P6-M01..M03 (FX-19 / P6-C01 & FX-20 / P6-C02) verified (61/61 WSL checks; P6 3/5 milestones, 2/3 checks; overall 19/33 = 57.6%). Next: P6-M04 (FX-21 / P6-C03 recoverable reminder reconciliation) and P6-M05 (integrated academic update HTTP/Chromium journey).",
+  "nextAuthorizedAction": "EV-0485 complete: P6-M04 (FX-21 / P6-C03) and P6-M05 integrated Chromium update journey verified (61/61 WSL checks across 8 suites; P6 5/5 portable milestones & 3/3 bounded portable checks [FX-19..FX-21]; overall 20/33 checks = 60.6%, 6/11 packages closed). Next: formal bounded P6 closure adjudication (including explicit disposition of separate native TG02/TG04 target obligations) before unlocking P7 (Curriculum coverage).",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2304,6 +2330,10 @@
     {
       "path": "docs/evidence/2026-12-15-EV-0484-adr077-p5-bounded-closure-and-p6-m01-m03.md",
       "role": "EV-0484 ADR-077 bounded P5 closure (6/11) and P6-M01..M03 FX-19/FX-20 verification (61/61 WSL tests, 19/33 checks)."
+    },
+    {
+      "path": "docs/evidence/2026-12-16-EV-0485-p6-m04-m05-fx21-reconciliation-and-integrated-updates.md",
+      "role": "EV-0485 P6-M04 (FX-21 / P6-C03) & P6-M05 browser journey evidence (61/61 WSL checks)"
     }
   ],
   "existingGovernance": {
@@ -2336,6 +2366,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "42360def5720000d957dcf19f262bfbd43d167e12d0dd560fad272cf67f5cadd"
+    "canonicalSha256": "093bd55cafeb47095ff0080216a70ed0e6a9828772a8a45ce93d636cf29ff9ca"
   }
 }

@@ -431,8 +431,9 @@
       "route": "portable+target",
       "input": "Crash after DB commit before native cancellation receipt; restart, enumerate, retry and correct revision.",
       "expected": "Committed facts and history intact; pending/unknown until actual reconciliation; no blind reschedule; native evidence separately measured.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "note": "Bounded portable FX-21 verified in WSL (EV-0485, P6+P5+FX-15 12/12 + P6 Chromium journey 13/13); separate native TG02/TG04 target evidence remains open.",
+      "evidence": "docs/evidence/2026-12-16-EV-0485-p6-m04-m05-fx21-reconciliation-and-integrated-updates.md"
     },
     {
       "id": "FX-22",

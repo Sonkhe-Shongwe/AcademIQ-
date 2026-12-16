@@ -412,8 +412,9 @@
         {
           "id": "P6-C03",
           "description": "Recoverable notification intent reconciliation, crash/stale/repeat safety and history preservation",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "note": "Bounded portable FX-21 & P6-M05 browser verification passed in WSL (EV-0485, 61/61 checks); separate native TG02/TG04 target evidence and formal P6 closure adjudication remain open.",
+          "evidence": "docs/evidence/2026-12-16-EV-0485-p6-m04-m05-fx21-reconciliation-and-integrated-updates.md"
         }
       ],
       "status": "in_progress"
