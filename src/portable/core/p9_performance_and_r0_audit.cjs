@@ -1,0 +1,173 @@
+"use strict";
+// P9-M04 target-device (Windows x64) cold/warm/idle/worker-overlap resource & performance measurement + static R0/zero-egress audit.
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+const { extractPagesFromBytes } = require('./document_extraction.cjs');
+const { extractRuleCurriculumCandidates } = require('./optional_intelligence.cjs');
+const { runLocalNeuralInference, PREDICTED_PEAK_BYTES } = require('./local_neural_adapter.cjs');
+const { createAiWorkerRunner } = require('./ai_worker_coordinator.cjs');
+
+const PORTABLE_SRC = path.resolve(__dirname, '..');
+const PAID_SDK_RE = /require\s*\(\s*['"](?:openai|@anthropic-ai\/sdk|anthropic|@google\/generative-ai|cohere-ai|aws-sdk|@azure\/openai|stripe)['"]\s*\)|^\s*(?:import|from)\s+(?:openai|anthropic|google\.generativeai|boto3|stripe)\b/m;
+const EXTERNAL_NET_RE = /(?:https?\.(?:request|get)\s*\(|urllib\.request|require\s*\(\s*['"](?:node:https|https|undici|node-fetch|axios)['"]\s*\))/i;
+const SECRET_RE = /(?:sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z\-_]{30,}|ghp_[A-Za-z0-9]{30,})/;
+
+function listFiles(dir) {
+ const out = [];
+ for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+  const full = path.join(dir, ent.name);
+  if (ent.isDirectory()) out.push(...listFiles(full));
+  else if (/\.(?:cjs|js|py|mjs)$/.test(ent.name) && full !== __filename) out.push(full);
+ }
+ return out;
+}
+
+function runStaticR0AndEgressAudit() {
+ const files = listFiles(PORTABLE_SRC);
+ const paidSdkHits = [];
+ const externalNetHits = [];
+ const secretHits = [];
+
+ for (const f of files) {
+  const rel = path.relative(path.resolve(PORTABLE_SRC, '..', '..'), f).replace(/\\/g, '/');
+  const txt = fs.readFileSync(f, 'utf8');
+  if (PAID_SDK_RE.test(txt)) paidSdkHits.push(rel);
+  const lines = txt.split(/\r?\n/).filter(l => {
+   if (EXTERNAL_NET_RE.test(l)) return !/127\.0\.0\.1|localhost/.test(l);
+   if (/require\s*\(\s*['"]node:http['"]\s*\)/.test(l) && !/127\.0\.0\.1|localhost/.test(txt)) return true;
+   if (/\bfetch\s*\(/.test(l) && !/function\s+\w+|\(\s*key\s*,\s*fetch\b|=\s*fetch\s*\(/.test(l)) {
+    return !/127\.0\.0\.1|localhost/.test(l);
+   }
+   return false;
+  });
+  if (lines.length) externalNetHits.push({ file: rel, lines });
+  if (SECRET_RE.test(txt)) secretHits.push(rel);
+ }
+ return {
+  scannedFiles: files.length,
+  paidSdkHits,
+  externalNetHits,
+  secretHits,
+  r0Clean: paidSdkHits.length === 0 && externalNetHits.length === 0 && secretHits.length === 0,
+  costUsd: 0
+ };
+}
+
+async function runP9Audit() {
+ const sysTotalMb = Number((os.totalmem() / 1048576).toFixed(2));
+ const sysFreeStartMb = Number((os.freemem() / 1048576).toFixed(2));
+ const sampleDoc = Buffer.from(
+  '--- PAGE 0 (Printed: 2) ---\n' +
+  'Module Unit 2 covers Kernel Concurrency Primitives.\n' +
+  'Students will be able to verify semaphore deadlock absence.\n' +
+  'Students scoring below 40% must attend remedial workshops.\n' +
+  'Midterm Examination worth 35% due on 2099-05-12 17:00 UTC.\n',
+  'utf8'
+ );
+ const parsed = extractPagesFromBytes(sampleDoc, 'text/markdown');
+
+ // 1. Cold start samples (5 fresh Node spawns initializing neural adapter & running 1 inference)
+ const coldSamples = [];
+ const adapterPath = require.resolve('./local_neural_adapter.cjs');
+ for (let i = 0; i < 5; i++) {
+  const t0 = process.hrtime.bigint();
+  const res = spawnSync(
+   process.execPath,
+   [
+    '-e',
+    'const a=require(process.argv[1]); a.loadVerifiedModel(); console.log(JSON.stringify({rss:process.memoryUsage().rss}));',
+    adapterPath
+   ],
+   { encoding: 'utf8', windowsHide: true }
+  );
+  const ms = Number((Number(process.hrtime.bigint() - t0) / 1e6).toFixed(3));
+  if (res.status !== 0) throw new Error('COLD_SAMPLE_FAILED: ' + res.stderr);
+  const { rss } = JSON.parse(res.stdout.trim());
+  coldSamples.push({ sample: i + 1, coldStartMs: ms, rssMb: Number((rss / 1048576).toFixed(2)) });
+ }
+
+ // 2. Warm in-process inference & rule fallback latency (5 samples)
+ const warmSamples = [];
+ for (let i = 0; i < 5; i++) {
+  const t0 = process.hrtime.bigint();
+  extractRuleCurriculumCandidates(sampleDoc, 'text/markdown');
+  const ruleMs = Number((Number(process.hrtime.bigint() - t0) / 1e6).toFixed(3));
+  const t1 = process.hrtime.bigint();
+  runLocalNeuralInference({ operation: 'PROPOSE_ORGANIZATION', pages: parsed.pages });
+  const neuralMs = Number((Number(process.hrtime.bigint() - t1) / 1e6).toFixed(3));
+  warmSamples.push({ sample: i + 1, ruleMs, neuralMs });
+ }
+
+ // 3. Idle parent observation (1.5 s)
+ const idleBeforeMb = Number((process.memoryUsage().rss / 1048576).toFixed(2));
+ await new Promise(r => setTimeout(r, 1500));
+ const idleAfterMb = Number((process.memoryUsage().rss / 1048576).toFixed(2));
+
+ // 4. Isolated worker run with live OS tree monitor (Win32 20ms ctypes or Linux /proc)
+ const runner = createAiWorkerRunner({ liveTreeSampler: process.platform === 'win32', monitorIntervalMs: 20 });
+ const workerSamples = [];
+ for (let i = 0; i < 3; i++) {
+  const res = await runner.runJob({
+   jobId: 'p9-w-' + i,
+   operation: 'PROPOSE_ORGANIZATION',
+   pages: parsed.pages,
+   predictedPeakBytes: PREDICTED_PEAK_BYTES
+  });
+  if (!res.ok) throw new Error('P9_WORKER_FAILED:' + res.failureCode);
+  workerSamples.push({
+   sample: i + 1,
+   reaped: res.reaped,
+   treePeakWsMb: Number(((res.telemetry.peakObservedWorkerRssBytes || res.telemetry.workerPeakRssBytes || 0) / 1048576).toFixed(2)),
+   treePrivateMb: Number(((res.telemetry.peakObservedWorkerPrivateBytes || 0) / 1048576).toFixed(2)),
+   aggWsMb: Number(((res.telemetry.peakObservedAggregateRssBytes || 0) / 1048576).toFixed(2)),
+   minLiveFreeMb: Number(((res.telemetry.minObservedSystemFreeBytes || 0) / 1048576).toFixed(2)),
+   postReapFreeMb: Number(((res.telemetry.postReapSystemFreeBytes || 0) / 1048576).toFixed(2)),
+   inferenceMs: res.telemetry.inferenceMs
+  });
+ }
+
+ const r0Audit = runStaticR0AndEgressAudit();
+ if (!r0Audit.r0Clean) throw new Error('R0_AUDIT_FAILED: ' + JSON.stringify(r0Audit));
+
+ return {
+  platform: process.platform,
+  arch: process.arch,
+  nodeVersion: process.version,
+  systemTotalMb: sysTotalMb,
+  systemFreeStartMb: sysFreeStartMb,
+  systemFreeEndMb: Number((os.freemem() / 1048576).toFixed(2)),
+  coldStart: {
+   samples: coldSamples,
+   maxMs: Math.max(...coldSamples.map(x => x.coldStartMs)),
+   maxRssMb: Math.max(...coldSamples.map(x => x.rssMb))
+  },
+  warmOperations: {
+   samples: warmSamples,
+   maxRuleMs: Math.max(...warmSamples.map(x => x.ruleMs)),
+   maxNeuralMs: Math.max(...warmSamples.map(x => x.neuralMs))
+  },
+  idle: { durationMs: 1500, rssBeforeMb: idleBeforeMb, rssAfterMb: idleAfterMb },
+  workerRuns: {
+   samples: workerSamples,
+   maxTreeWsMb: Math.max(...workerSamples.map(x => x.treePeakWsMb)),
+   maxTreePrivateMb: Math.max(...workerSamples.map(x => x.treePrivateMb)),
+   maxAggWsMb: Math.max(...workerSamples.map(x => x.aggWsMb)),
+   minLiveFreeMb: Math.min(...workerSamples.map(x => x.minLiveFreeMb)),
+   allReaped: workerSamples.every(x => x.reaped)
+  },
+  r0Audit
+ };
+}
+
+if (require.main === module) {
+ runP9Audit()
+  .then(res => process.stdout.write(JSON.stringify(res, null, 2) + '\n'))
+  .catch(err => {
+   process.stderr.write((err?.stack || String(err)) + '\n');
+   process.exit(1);
+  });
+}
+
+module.exports = { runStaticR0AndEgressAudit, runP9Audit };

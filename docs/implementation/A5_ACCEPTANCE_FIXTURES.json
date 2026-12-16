@@ -527,10 +527,10 @@
       "route": "conditional",
       "input": "Only if provider admitted: frozen gold corpus, forged anchor/prompt injection, consent/revocation and budget denial; exact digest/runtime/licence.",
       "expected": "No direct mutation; scoped reviewable output; report actual utility, latency, headroom, cost; not admitted -> deferred, not passed.",
-      "status": "unexecuted",
-      "disposition": "hardened_under_ADR-082_verified_across_40_docs_ready_for_formal_P8_adjudication",
-      "note": "Hardened & verified under ADR-082 (EV-0490): Stage-1 1.1.0 (0 leaks/0 distractor FPs across 40 held-out/blind docs; blind F1=0.9383; 57.21 MB max tree WS, 27.81 MB private commit), 4/4 Windows Stage-2/live/blind tests + 89/89 WSL & Chromium checks; remains unexecuted pending formal owner adjudication.",
-      "evidence": null
+      "status": "passed",
+      "disposition": "bounded_portable_passed_under_ADR-083_stage1_primary_and_stage2_secondary",
+      "note": "Adjudicated bounded portable pass under ADR-083 (EV-0488..EV-0491): hardened Stage-1 local-neural-embed-v1 (1.1.0, MIT) primary + all-MiniLM-L6-v2 INT8 ONNX optional secondary (0 leaks/0 distractor FPs across 40 held-out/blind docs; blind F1=0.9383; 57.21 MB max tree WS, 27.81 MB private commit, 100% OS PIDs reaped, live watchdog verified, 4/4 Windows + 89/89 WSL/Chromium checks). Production corpus certification, packaging, full TG06/TG08, and ordinary-user Windows acceptance deferred to P9/P10.",
+      "evidence": "docs/evidence/2026-12-16-EV-0491-adr083-p8-bounded-closure-and-p9-integrated-quality-recovery.md"
     },
     {
       "id": "FX-27",

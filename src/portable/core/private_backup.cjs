@@ -3,7 +3,7 @@ const {platformActive,platformCall,isV16Custody}=require('./v16_platform_custody
 // Explicit P0 and P1 private directory bundles; trusted core, serialized custody writers only.
 const fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto'),{DatabaseSync}=require('node:sqlite');
-const {migrations,academicMigrations,assessmentMigrations,personalTargetMigrations,taskManagementMigrations,taskDependencyMigrations,planningMigrations,workloadMigrations,reminderMigrations,sessionReminderMigrations}=require('./sqlite_store.cjs'),{assertSchema,assertPrivateDatabase}=require('./storage_guards.cjs');
+const {migrations,academicMigrations,assessmentMigrations,personalTargetMigrations,taskManagementMigrations,taskDependencyMigrations,planningMigrations,workloadMigrations,reminderMigrations,sessionReminderMigrations,curriculumMigrations,aiConsentMigrations}=require('./sqlite_store.cjs'),{assertSchema,assertPrivateDatabase}=require('./storage_guards.cjs');
 const {validateSessionReminderLineage}=require('./reminder_lineage.cjs');
 const {MAX,fileIO:{privateDir,syncDir,writeNew,read}}=require('./file_custody.cjs');
 const DB_MAX=32*1024*1024,TOTAL=64*1024*1024,MANIFEST=512*1024;
@@ -15,12 +15,13 @@ const json=o=>Buffer.from(JSON.stringify(o));
 function root(p){if(typeof p!=='string'||!path.isAbsolute(p)||p!==path.resolve(p)||!platformActive()&&typeof process.getuid!=='function')fail('PRIVATE_CUSTODY_UNVERIFIED');privateDir(p);}
 function names(p){const a=platformCall('list',[p],()=>fs.readdirSync(p)).sort();if(a.length>3004)fail('BACKUP_LIMIT');return a;}
 function exact(actual,expected){if(JSON.stringify(actual)!==JSON.stringify([...expected].sort()))fail('BACKUP_INVENTORY');}
-function snapshot(file,w,academic){const schema=academic===16?sessionReminderMigrations:academic===15?reminderMigrations:academic===14?workloadMigrations:academic===13?planningMigrations:academic===12?taskDependencyMigrations:academic===11?taskManagementMigrations:academic===10?personalTargetMigrations:academic===9?assessmentMigrations:academic===8?assessmentMigrations.slice(0,8):academic===6?academicMigrations.slice(0,6):academic?academicMigrations:migrations;if(platformActive())assertPrivateDatabase(file);const db=new DatabaseSync(file,{readOnly:true});try{
+function snapshot(file,w,academic){const schema=academic===18?aiConsentMigrations:academic===17?curriculumMigrations:academic===16?sessionReminderMigrations:academic===15?reminderMigrations:academic===14?workloadMigrations:academic===13?planningMigrations:academic===12?taskDependencyMigrations:academic===11?taskManagementMigrations:academic===10?personalTargetMigrations:academic===9?assessmentMigrations:academic===8?assessmentMigrations.slice(0,8):academic===6?academicMigrations.slice(0,6):academic?academicMigrations:migrations;if(platformActive())assertPrivateDatabase(file);const db=new DatabaseSync(file,{readOnly:true});try{
  const v=db.prepare('PRAGMA user_version').get().user_version;if(v!==schema.length)fail('BACKUP_SCHEMA');assertSchema(db,schema,v);
  if(db.prepare('PRAGMA integrity_check').all().some(r=>r.integrity_check!=='ok')||db.prepare('PRAGMA foreign_key_check').all().length)fail('DATABASE_INTEGRITY');
  const ledger=db.prepare('SELECT version,checksum FROM schema_migration ORDER BY version').all();if(ledger.length!==v||ledger.some((r,i)=>r.version!==i+1||r.checksum!==hash(schema[i])))fail('MIGRATION_LEDGER');
  const ws=db.prepare('SELECT id FROM workspace LIMIT 2').all();if(ws.length!==1||ws[0].id!==w)fail('BACKUP_SCOPE');
- if(academic===16)validateSessionReminderLineage(db,w,16);
+ if(academic===16||academic===17||academic===18)validateSessionReminderLineage(db,w,16);
+ if(academic===18&&db.prepare('SELECT 1 FROM ai_consent_receipt WHERE workspace_id<>? LIMIT 1').get(w))fail('BACKUP_SCOPE');
  const rows=db.prepare('SELECT * FROM custody_operation ORDER BY id LIMIT 1001').all();if(rows.length>1000)fail('BACKUP_LIMIT');const registered=academic?db.prepare('SELECT id,workspace_id,sha256,byte_length,storage_key,state FROM document_blob ORDER BY id LIMIT 1001').all():[];
  if(registered.length>1000)fail('BACKUP_LIMIT');
  return {version:v,rows,registered};
@@ -37,11 +38,11 @@ function closedAssessmentSnapshot(file,raw){
  }
 }
 function inventory(dir,w,source,copy=true,academic=false){
- if(platformActive()&&academic!==16)fail('V16_PLATFORM_PROFILE');
+ if(platformActive()&&![16,17,18].includes(academic))fail('V16_PLATFORM_PROFILE');
  const file=path.join(dir,'snapshot.sqlite'),db=read(file,DB_MAX);
- if(academic===16||academic===15||academic===14||academic===13||academic===12||academic===11||academic===10||academic===9||academic===8)closedAssessmentSnapshot(file,db);
+ if([8,9,10,11,12,13,14,15,16,17,18].includes(academic))closedAssessmentSnapshot(file,db);
  const {version,rows,registered}=snapshot(file,w,academic),entries=[],seen=new Set();let total=db.length;
- if(academic===16||academic===15||academic===14||academic===13||academic===12||academic===11||academic===10||academic===9||academic===8){const after=read(file,DB_MAX);closedAssessmentSnapshot(file,after);if(!db.equals(after))fail('ASSESSMENT_SNAPSHOT_CHANGED');}
+ if([8,9,10,11,12,13,14,15,16,17,18].includes(academic)){const after=read(file,DB_MAX);closedAssessmentSnapshot(file,after);if(!db.equals(after))fail('ASSESSMENT_SNAPSHOT_CHANGED');}
  function add(name,b){if(seen.has(name))return;total+=b.length;if(total>TOTAL)fail('BACKUP_LIMIT');seen.add(name);if(source&&copy)writeNew(path.join(dir,name),b);entries.push({name,sha256:hash(b),byteLength:b.length});}
  function get(name,folder,original,max){return read(source?path.join(source,folder,original):path.join(dir,name),max);}
  const expected={manifests:[],stages:[],blobs:new Set()};
@@ -68,7 +69,7 @@ function validate(dir,w,academic){root(dir);if(!id(w))fail('BACKUP_SCOPE');const
  const b=read(path.join(dir,'manifest.json'),MANIFEST),marker=read(path.join(dir,'complete.json'),1024);if(!marker.equals(json({version:1,manifestSha256:hash(b)})))fail('BACKUP_MARKER');
  const actual=inventory(dir,w,null,true,academic);if(!b.equals(json(actual)))fail('BACKUP_MANIFEST');exact(listed,['snapshot.sqlite','manifest.json','complete.json',...actual.files.map(x=>x.name)]);return Object.freeze({state:'VERIFIED',schemaVersion:actual.schemaVersion,files:actual.files.length,manifestSha256:hash(b)});
 }
-function create(store,custodyRoot,backupRoot,w,k,academic){if(platformActive()&&academic!==16)fail('V16_PLATFORM_PROFILE');root(custodyRoot);root(backupRoot);if(!id(w)||!id(k)||custodyRoot===backupRoot||custodyRoot.startsWith(backupRoot+path.sep)||backupRoot.startsWith(custodyRoot+path.sep))fail('BACKUP_SCOPE');
+function create(store,custodyRoot,backupRoot,w,k,academic){if(platformActive()&&![16,17,18].includes(academic))fail('V16_PLATFORM_PROFILE');root(custodyRoot);root(backupRoot);if(!id(w)||!id(k)||custodyRoot===backupRoot||custodyRoot.startsWith(backupRoot+path.sep)||backupRoot.startsWith(custodyRoot+path.sep))fail('BACKUP_SCOPE');
  const source=path.join(custodyRoot,w);for(const p of [source,...['manifests','stages','blobs'].map(n=>path.join(source,n))])privateDir(p);
  const dir=path.join(backupRoot,'backup-'+k);platformCall('mkdir',[dir],()=>fs.mkdirSync(dir,{mode:0o700}));syncDir(backupRoot);
  return store.withSnapshot(w,path.join(dir,'snapshot.sqlite'),()=>{syncDir(dir);const m=inventory(dir,w,source,true,academic),b=json(m);if(b.length>MANIFEST)fail('BACKUP_LIMIT');writeNew(path.join(dir,'manifest.json'),b);
@@ -105,6 +106,12 @@ const reminderInventory=(dir,w,source,copy=true)=>inventory(dir,w,source,copy,15
 const createSessionReminderBackup=(s,c,b,w,k)=>create(s,c,b,w,k,16);
 const validateSessionReminderBackup=(dir,w)=>validate(dir,w,16);
 const sessionReminderInventory=(dir,w,source,copy=true)=>inventory(dir,w,source,copy,16);
+const createCurriculumBackup=(s,c,b,w,k)=>create(s,c,b,w,k,17);
+const validateCurriculumBackup=(dir,w)=>validate(dir,w,17);
+const curriculumInventory=(dir,w,source,copy=true)=>inventory(dir,w,source,copy,17);
+const createAiWorkspaceBackup=(s,c,b,w,k)=>create(s,c,b,w,k,18);
+const validateAiWorkspaceBackup=(dir,w)=>validate(dir,w,18);
+const aiWorkspaceInventory=(dir,w,source,copy=true)=>inventory(dir,w,source,copy,18);
 // Explicit offline v6 profile. Caller must serialize all DB/custody writers.
 // Does not mutate the source database, migrate it or admit v6 into v7 restore.
 function createOfflineBackup(file,custodyRoot,backupRoot,w,k,profile){
@@ -129,4 +136,4 @@ const validatePreV7Backup=(dir,w)=>validate(dir,w,6);
 // Explicit offline v8 prior-custody profile; never admitted to ordinary restore.
 const createPreV9Backup=(f,c,b,w,k)=>createOfflineBackup(f,c,b,w,k,8);
 const validatePreV9Backup=(dir,w)=>validate(dir,w,8);
-module.exports={createSessionReminderBackup,validateSessionReminderBackup,createReminderBackup,validateReminderBackup,createWorkloadBackup,validateWorkloadBackup,createPlanningBackup,validatePlanningBackup,createTaskDependencyBackup,validateTaskDependencyBackup,createBackup,validateBackup,createAcademicBackup,validateAcademicBackup,createPreV7Backup,validatePreV7Backup,createPreV9Backup,validatePreV9Backup,createAssessmentBackup,validateAssessmentBackup,createPersonalTargetBackup,validatePersonalTargetBackup,createTaskManagementBackup,validateTaskManagementBackup,backupIO:Object.freeze({inventory,academicInventory,assessmentInventory,personalTargetInventory,taskManagementInventory,taskDependencyInventory,planningInventory,workloadInventory,reminderInventory,sessionReminderInventory,root,names,exact})};
+module.exports={createCurriculumBackup,validateCurriculumBackup,createAiWorkspaceBackup,validateAiWorkspaceBackup,createSessionReminderBackup,validateSessionReminderBackup,createReminderBackup,validateReminderBackup,createWorkloadBackup,validateWorkloadBackup,createPlanningBackup,validatePlanningBackup,createTaskDependencyBackup,validateTaskDependencyBackup,createBackup,validateBackup,createAcademicBackup,validateAcademicBackup,createPreV7Backup,validatePreV7Backup,createPreV9Backup,validatePreV9Backup,createAssessmentBackup,validateAssessmentBackup,createPersonalTargetBackup,validatePersonalTargetBackup,createTaskManagementBackup,validateTaskManagementBackup,backupIO:Object.freeze({inventory,academicInventory,assessmentInventory,personalTargetInventory,taskManagementInventory,taskDependencyInventory,planningInventory,workloadInventory,reminderInventory,sessionReminderInventory,curriculumInventory,aiWorkspaceInventory,root,names,exact})};

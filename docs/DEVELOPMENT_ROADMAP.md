@@ -138,9 +138,9 @@ Dependencies: P1, P5, P6. Applicable gates: TG05 (remaining target-specific TG05
 | P7-M03 | Accessible curriculum outline | P7-C03 / FX-24 | Core outline usable with keyboard, distinct stable identity and clear unknowns; optional spatial projection is separate EX-01 only. |
 | P7-M04 | Integrated coverage journey | P7-C01 / FX-22; P7-C02 / FX-23; P7-C03 / FX-24 | Demonstrate direct objectives with no textbook, shared edges and revisions; preserve history, accessible list and source trace. |
 
-### P8: Optional AI organization (3 milestones; ACTIVE sole priority under ADR-082 — hardened 40-doc blind verification & FX-26 package ready for adjudication)
+### P8: Optional AI organization (3 milestones; bounded accepted ADR-083)
 
-Dependencies: P5, P6. Applicable gates: TG06, TG08. AC: AC-02, AC-06, AC-08. Formal checks: P8-C01 (`FX-25` passed bounded portable `EV-0487`–`EV-0490`), P8-C02 (`FX-26` `unexecuted` — hardened Stage-1 + optional Stage-2 ONNX, 40-doc 3-corpus benchmark with `0` leaks/FPs, live OS watchdog, & E2E Chromium/Windows verification complete in `EV-0490`, ready for formal owner adjudication), P8-C03 (`FX-27` `unexecuted` — revoked under `ADR-080`, `EX-02` omitted); `P8` remains open (`P9` blocked) per [feasibility roadmap](implementation/P8_LOCAL_AI_FEASIBILITY_AND_ROADMAP_CURRENT.md) and [scorecard](PROJECT_STATUS_CURRENT.md).
+Dependencies: P5, P6. Applicable gates: TG06, TG08 (production corpus certification, target packaging, full `TG06`/`TG08`, and ordinary-user Windows acceptance deferred to P9/P10 under ADR-083). AC: AC-02, AC-06, AC-08. Formal checks: P8-C01 (`FX-25` passed bounded portable `EV-0487`–`EV-0490`), **P8-C02 (`FX-26` passed bounded portable `EV-0488`–`EV-0491` adopting hardened `local-neural-embed-v1` `v1.1.0` primary + `MiniLM` INT8 ONNX optional secondary)**, P8-C03 (`FX-27` `unexecuted` — revoked under `ADR-080`, `EX-02` omitted). Current milestone counts in [scorecard](PROJECT_STATUS_CURRENT.md) and [feasibility roadmap](implementation/P8_LOCAL_AI_FEASIBILITY_AND_ROADMAP_CURRENT.md).
 
 | Milestone | Deliverable | Existing check / fixture trace | Completion evidence required |
 | --- | --- | --- | --- |
@@ -148,9 +148,9 @@ Dependencies: P5, P6. Applicable gates: TG06, TG08. AC: AC-02, AC-06, AC-08. For
 | P8-M02 | Explicit optional-provider disposition and applicable implementation | P8-C02 / FX-26; P8-C03 / FX-27 | Owner records admitted or disabled route and formal scoring interpretation; admitted route is scoped candidate-only with consent/rights/R0 and holdout utility/headroom; disabled route refuses invocation and verifies fallback. Nonapplicable check stays deferred/unexecuted, never automatic pass. |
 | P8-M03 | Integrated organization and fallback demonstration | P8-C01 / FX-25; P8-C02 / FX-26; P8-C03 / FX-27 | Demonstrate mandatory manual path and explicitly approved optional disposition; only authorized provider evidence; EX-02 remains exploratory. |
 
-### P9: Integrated quality and recovery (4 milestones)
+### P9: Integrated quality and recovery (4 milestones; ACTIVE under ADR-083 — 4/4 engineering-verified `EV-0491`, formal checks FX-28..30 `unexecuted`)
 
-Dependencies: P0, P1, P2, P3, P4, P5, P6, P7, P8. Applicable gates: TG01, TG02, TG03, TG04, TG05, TG06, TG07, TG08. AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12. Formal closure: P9-C01, P9-C02, P9-C03; see original fixture specifications. Status: not started in current scorecard; this is a fixed reporting baseline, not new execution authority.
+Dependencies: P0, P1, P2, P3, P4, P5, P6, P7, P8. Applicable gates: TG01, TG02, TG03, TG04, TG05, TG06, TG07, TG08 (including deferred `FX-14 / TG02`, production corpus certification, `TG03-E05`, and ordinary-user Windows acceptance obligations per `ADR-076`..`ADR-083`). AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12. Formal closure: P9-C01, P9-C02, P9-C03 (`unexecuted` pending independent review and installed/target gates); portable + Windows x64 engineering verification complete via [EV-0491](evidence/2026-12-16-EV-0491-adr083-p8-bounded-closure-and-p9-integrated-quality-recovery.md).
 
 | Milestone | Deliverable | Existing check / fixture trace | Completion evidence required |
 | --- | --- | --- | --- |
