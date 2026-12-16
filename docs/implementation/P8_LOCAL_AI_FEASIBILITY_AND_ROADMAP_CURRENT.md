@@ -1,64 +1,79 @@
-# AcademIQ | P8 Local AI Feasibility, Architecture & Roadmap (`ADR-080`)
+# AcademIQ | P8 Local AI Feasibility, Comparative Benchmark & Architecture Selection (`ADR-080` / `ADR-081`)
 
-Status: **Active primary implementation direction** under the **P8 AI Engineering Directive (`ADR-080`, 2026-12-16)** — **P8 remains OPEN** (no advancement to `P9` until optional local AI is evaluated, integrated, and formally adjudicated against `TG06`/`TG08`/`FX-26`).
+Status: **Active primary implementation under `ADR-081` (`EV-0489`, 2026-12-16)** — **Stage-2 ONNX acquired, 3-way comparative evaluation completed on Windows x64 across 24 synthetic documents, live OS resource enforcement verified, smallest-viable architecture selected — `P8` remains OPEN pending formal owner adjudication (no advancement to `P9`).**
 
 ## 1. Governing Constraints & Hardware Envelope
 
-All candidate local AI architectures were evaluated against existing project contracts and hardware reality without relaxing any limit:
-
-| Constraint | Requirement | Source |
+| Constraint | Requirement | Verification |
 | --- | --- | --- |
-| Incremental AI memory target | `< 250 MB` (`262,144,000` bytes) active peak | P8 AI Engineering Directive |
-| Incremental AI memory ceiling | `<= 500 MB` (`524,288,000` bytes) hard max | P8 AI Engineering Directive |
-| Minimum system RAM reserve | `>= 500 MB` free headroom maintained before & during run | Application-wide resource guard (`ADR-050`/`TG08`) |
-| Execution model | On-demand CPU-only, lazy model load, concurrency `<= 1`, complete OS process termination & PID reap after job | P8 Directive & `TG06` |
-| Prohibited dependencies | No permanently resident daemon, mandatory GPU, cloud dependency, paid API, or private-data network transfer (`R0`) | `ADR-003`, `TG06`, P8 Directive |
-| Reference hardware observed (`EV-0488`) | Windows x64 `11th Gen Core i5-1135G7 @ 2.40GHz` (`4C/8L`), `7,991 MB` (`8,379,490,304` B) total RAM, `~1.25–2.07 GiB` observed free RAM; WSL `Ubuntu-24.04` `Node v22.16.0`, `3.73 GiB` total / `~3.18 GiB` free | Live host & WSL probes |
-| Truth & isolation contract | Candidate-only (`PENDING` review queue, zero auto-commit), explicit revocable consent receipt (`ai_consent_receipt`), SHA-256 weight pin, prompt-injection rejection, page/excerpt anchor verification, mandatory deterministic rule & manual fallback (`FX-25`) | `APPLICATION_CONTRACTS.md`, `TG06`, `TG08` |
+| Incremental AI memory target | `< 250 MiB` (`262,144,000` B) active peak | Measured via Win32 `GetProcessMemoryInfo` (`WorkingSetSize` + `PrivateUsage`) & Linux `/proc/<pid>/status` |
+| Incremental AI memory ceiling | `<= 500 MiB` (`524,288,000` B) hard max | Enforced live by [ai_worker_coordinator.cjs](../../src/portable/core/ai_worker_coordinator.cjs) watchdog (`RESOURCE_LIMIT_EXCEEDED`) |
+| Minimum system RAM reserve | `>= 500 MiB` free headroom before & during execution | Enforced preflight (`BUDGET_DENIED`) & live (`GlobalMemoryStatusEx` / `/proc/meminfo` -> `RESOURCE_LIMIT_EXCEEDED`) |
+| Execution model | On-demand CPU-only, lazy load, concurrency `<= 1`, complete OS child termination & PID reap (`ESRCH`) | Verified across Stage-1 (`Node`), Stage-2 (`Python` + `ONNX Runtime`), & runaway hog tests |
+| Prohibited dependencies | No resident daemon, mandatory GPU, cloud dependency, global install, or paid API (`R0`) | `$0.00` cost, offline local `--target` installation inside Git-ignored `.academiq-local/p8-ai-runtime/` |
+| Reference hardware (`EV-0489`) | Windows x64 `11th Gen Core i5-1135G7 @ 2.40GHz` (`4C/8L`), `7,991.3 MB` total RAM, `~868–1,072 MB` observed free RAM | Native Windows x64 + WSL `Ubuntu-24.04` |
 
-## 2. Feasibility Comparison Matrix
+## 2. Verified Stage-2 Provenance & Licenses ([manifest](P8_STAGE2_ONNX_PROVENANCE_CURRENT.json))
 
-| Architecture / Model | Footprint & Runtime Profile | License & Cost | CPU Latency / Headroom Fit (8 GB host, 1.3–2.1 GB free) | Verdict |
-| --- | --- | --- | --- | --- |
-| Small general LLMs (`qwen3:0.6b` ~523 MB Q4_K_M, `qwen3:1.7b` >1 GB) | Weights + KV cache + runtime overhead typically >550 MB–1.2 GB+ RSS; requires Ollama/llama.cpp daemon or heavy native runtime | Apache-2.0 (`qwen3`), `R0` weights | **Breaches `< 250 MB` target and risks exceeding `500 MB` cap / `500 MB` reserve** during cold load under normal Windows background load | **Rejected** |
-| Medium token/zero-shot NER (`gliner_small` q8 ~90–300 MB, `deberta-v3-xsmall` q8 ~70–85 MB) | Heavy tokenizer/transformer stack (~180–350 MB RSS peak with Python/ORT runtime) | Apache-2.0 / MIT, `R0` | Fits `<= 500 MB` max only tightly; higher distribution weight and cold-start overhead than compact sentence encoders | **Deferred / Secondary** |
-| Compact pretrained CPU ONNX encoders (`all-MiniLM-L6-v2` INT8 ONNX ~22–23 MB weights; `bge-micro-v2` INT8 ONNX ~17.5 MB weights + `onnxruntime` ~10–20 MB wheel) | Small disk bundle (`~35–45 MB` total); isolated on-demand CPU process peak typically ~80–160 MB RSS; zero GPU or resident daemon | Apache-2.0 (`all-MiniLM-L6-v2`) / MIT (`bge-micro-v2`, `onnxruntime`), `R0` | Strong margin inside `< 250 MB` target & `>= 500 MB` reserve; genuine pretrained semantic embeddings for unseen academic phrasing | **Selected Stage-2 Upgrade** (requires narrow owner R0 acquisition approval) |
-| Stage-1 Zero-Download CPU Neural Embedder + MLP (`local-neural-embed-v1` INT/FP32 JSON) | **117,755 bytes** weights (`256 -> 48 ReLU -> 5 Softmax` + class cosine prototypes), SHA-256 pinned, `Node v24/v22` zero external packages | MIT, `R0` (`$0.00`) | **Windows x64 max worker RSS `46.72 MB`**, WSL `60.41 MB`, cold start `3.8–5.5 ms`, max inference `30.4–31.0 ms`, full PID reap | **Implemented & Benchmarked Now** |
-| Deterministic Rule + Manual Route (`optional_intelligence.cjs`) | Zero extra process / `< 1 ms` runtime | Core app, `R0` | `F1 = 0.2352` on unstructured academic prose (high precision `1.0` on structured labels, low recall `0.1333` on narrative prose) | **Mandatory Fallback Preserved** |
+Installed strictly project-local inside Git-ignored `.academiq-local/p8-ai-runtime/` (`--no-index` local wheels + pinned Hugging Face commit `751bff37182d3f1213fa05d7196b954e230abad9`, zero global changes):
 
-## 3. Implemented Architecture (`EV-0488`)
+| Component | Version / Pin | License | Bytes | SHA-256 (verified) |
+| --- | --- | --- | ---: | --- |
+| `onnxruntime` wheel | `1.32.0` (`win_amd64`, `CPUExecutionProvider`) | `MIT` | `16,698,767` | `efe7456952c243a05a53d5b8732953625144642c2f3989094277f6217f0c0c40` |
+| `numpy` wheel | `2.5.5` (`win_amd64`) | `BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0` | `12,580,189` | `919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30` |
+| `protobuf` wheel | `7.37.0` (`win_amd64`) | `BSD-3-Clause` | `473,735` | `ede61b5c93df06bbb412067ea5b07cd150e1eddafe368a4434186947a4ae4522` |
+| `packaging` / `flatbuffers` wheels | `26.4` / `26.12.11` | `Apache-2.0 OR BSD-2-Clause` / `Apache-2.0` | `140,049` + `30,962` | Verified in manifest |
+| `Xenova/all-MiniLM-L6-v2` (`model_quantized.onnx`) | `751bff37182d3f1213fa05d7196b954e230abad9` (LFS verified) | `Apache-2.0` | `22,972,370` | `afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1` |
+| `vocab.txt` (+ `config.json`, `tokenizer_config.json`, `README.md`) | `751bff37182d3f1213fa05d7196b954e230abad9` | `Apache-2.0` | `231,508` (+ `2,783`) | `07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3` |
 
-1. **Consent & Resource Policy Port ([ai_consent.cjs](../../src/portable/core/ai_consent.cjs), `v18` [sqlite_store.cjs](../../src/portable/core/sqlite_store.cjs))**:
-   - Durable STRICT SQLite table `ai_consent_receipt` (`GRANTED` / `REVOKED`), append-only mutation history, fails closed by default (`CONSENT_REQUIRED`) and on revocation (`CONSENT_REVOKED`).
-   - Enforces `RESOURCE_BUDGET` (`targetIncrementalBytes = 250 MiB`, `maxIncrementalBytes = 500 MiB`, `minSystemReserveBytes = 500 MiB`, `maxConcurrency = 1`, `maxInputBytes = 256 KiB`, `defaultTimeoutMs = 5000`) via `evaluateHeadroomBudget` (`BUDGET_DENIED`) *before* spawning any worker.
-2. **Replaceable Provider-Independent Worker Boundary ([ai_worker.cjs](../../src/portable/core/ai_worker.cjs) + [ai_worker_coordinator.cjs](../../src/portable/core/ai_worker_coordinator.cjs))**:
-   - Spawns an isolated OS child process per request with sanitized minimal environment (`NODE_ENV`, `ACADEMIQ_AI_WORKER`, `PATH` only), zero SQLite DB handle, zero file-custody access, and zero network egress.
-   - Enforces single-flight concurrency (`CONCURRENCY_LIMIT_EXCEEDED`), timeout kill & OS PID reap verification (`ESRCH`), output boundary clipping (`<= 512 KiB`), prompt-injection sanitization, exact source page/excerpt verification (`validateAiCandidates`), and private-path leak filtering.
-3. **Stage-1 Local Neural Inference Adapter ([local_neural_adapter.cjs](../../src/portable/core/local_neural_adapter.cjs) + [academiq_org_embed_v1.json](../../src/portable/core/models/academiq_org_embed_v1.json))**:
-   - Lazy-loads weights verified against pinned canonical LF SHA-256 `211fa029cacf4a9a79056b4fd862ccfd1e7c0fb452c4c9f283dbaea4633d2af4` (refuses tampered weights with `MODEL_INTEGRITY_MISMATCH`).
-   - Computes 256-dim unigram + bigram + char-trigram L2 embeddings, runs `256 -> 48 ReLU -> 5 Softmax` blended with class cosine prototypes across 5 classes (`ASSESSMENT_FACT`, `CURRICULUM_TOPIC`, `CURRICULUM_OBJECTIVE`, `REVISION_CHANGE`, `NOISE_OR_INJECTION`), extracts grounded weights/dates/entities, and enforces operation scope (`MAP_CURRICULUM`, `EXTRACT_FACTS`, `PROPOSE_ORGANIZATION`).
-4. **UI & Fallback Integration ([optional_intelligence.cjs](../../src/portable/core/optional_intelligence.cjs), [organization_ui.cjs](../../src/portable/workspace/organization_ui.cjs), [server.cjs](../../src/portable/workspace/server.cjs))**:
-   - Exposes `GrantAiConsent`, `RevokeAiConsent`, and `RequestOrganizationProposal` (`MAP_CURRICULUM` / `EXTRACT_FACTS` / `PROPOSE_ORGANIZATION`) with HMAC tokens, explicit consent/OFF badge, real worker RSS/latency telemetry display, `PENDING` grounded candidate inspection, and immediate fallback to deterministic rules and manual curriculum/assessment forms.
+## 3. Empirical 3-Way Comparative Evaluation (`Windows x64`, Constrained `~868–872 MB` Free RAM)
 
-## 4. Empirical Held-Out Benchmark (`tests/portable/fixtures/p8_ai_heldout_corpus.json`)
+Run via [ai_comparative_benchmark.cjs](../../src/portable/core/ai_comparative_benchmark.cjs) with live `20 ms` Win32 OS kernel sampling ([win_mem_sampler.py](../../src/portable/core/win_mem_sampler.py)) across both the 6-document baseline corpus ([p8_ai_heldout_corpus.json](../../tests/portable/fixtures/p8_ai_heldout_corpus.json)) and the independent 18-document unseen corpus ([p8_ai_expanded_heldout_corpus.json](../../tests/portable/fixtures/p8_ai_expanded_heldout_corpus.json)) spanning 8 disciplines, written fractions, hard policy/grade distractor traps, ambiguous due dates, multi-page errata, and adversarial prompt injections (both AI models evaluated strictly out-of-sample with aligned prose parsers and zero tuning on either corpus):
 
-| Metric | Rule Baseline (Windows x64) | Local AI Worker (Windows x64, `Node v24.22.0`) | Local AI Worker (WSL `Node v22.16.0`) |
+### A. 6-Document Baseline Held-Out Corpus (`p8-heldout-ai-org-v1`)
+
+| Metric | Rule Baseline (`offline-rule-org-v1`) | Stage-1 Local Neural (`local-neural-embed-v1`) | Stage-2 ONNX (`all-MiniLM-L6-v2-onnx-int8`) |
 | --- | ---: | ---: | ---: |
-| Corpus documents (`p8-heldout-ai-org-v1`) | 6 | 6 | 6 |
-| True Positives / False Positives / False Negatives | `2 / 0 / 13` | `15 / 0 / 0` | `15 / 0 / 0` |
-| Precision / Recall / F1 | `1.0000 / 0.1333 / 0.2352` | **`1.0000 / 1.0000 / 1.0000`** | **`1.0000 / 1.0000 / 1.0000`** |
-| Grounded Anchor Hits / Injection Leaks | `2/2` / `0` | **`15/15` / `0`** | **`15/15` / `0`** |
-| Max Worker Peak RSS (`< 250 MB` target) | `0 MB` (in-proc) | **`46.72 MB`** (`48,992,256` B) | **`60.41 MB`** (`63,348,736` B) |
-| Max Cold Start / Max Inference Latency | `0.89 ms` total | `5.536 ms` / `30.978 ms` | `3.804 ms` / `30.393 ms` |
-| Max Worker CPU Time | — | `46 ms` | `31.697 ms` |
-| Workers Reaped Post-Job (`ESRCH`) | — | **`6/6` (`100%`)** | **`6/6` (`100%`)** |
-| Incremental / API Cost | `$0.00` (`R0`) | **`$0.00` (`R0`)** | **`$0.00` (`R0`)** |
+| `TP / FP / FN` | `2 / 0 / 13` | **`15 / 0 / 0`** | `14 / 1 / 1` |
+| `Precision / Recall / F1` | `1.0000 / 0.1333 / 0.2352` | **`1.0000 / 1.0000 / 1.0000`** | `0.9333 / 0.9333 / 0.9333` |
+| Anchors / Distractor FPs / Injection Leaks | `2/2` / `0` / `0` | **`15/15` / `0` / `0`** | `15/15` / `0` / `0` |
+| Peak Worker Tree Working Set (`< 250 MiB`) | `0 MB` (in-proc) | **`54.41 MB`** | `107.59 MB` |
+| Peak Worker Tree Private Commit (`PrivateUsage`) | `0 MB` | **`27.58 MB`** (`< 250 MiB`) | `308.87 MB` (`> 250 MiB` commit charge) |
+| Peak Aggregate App Working Set | — | **`94.34 MB`** | `148.08 MB` |
+| Min Live System Free / Post-Reap Free | — | `773.83 MB` / `784.42 MB` | `725.22 MB` / `804.24 MB` |
+| Max Cold Start / Max Inference / Max CPU | `0.745 ms` total | **`9.571 ms`** / `57.044 ms` / **`78 ms`** | `638.029 ms` / `74.145 ms` / `734.375 ms` |
+| Workers Reaped Post-Job (`ESRCH`) | — | **`6/6` (`100%`)** | `6/6` (`100%`) |
 
-## 5. Two-Stage Roadmap & Narrow Stage-2 Owner Approval Request
+### B. 18-Document Expanded Unseen Corpus (`p8-expanded-heldout-ai-org-v1`, 45 Expected Items)
 
-- **Stage 1 (Done in `EV-0488`)**: Consent-gated isolated CPU worker, headroom guards, prompt-injection containment, grounded validation, Stage-1 CPU neural embedder + MLP (`local-neural-embed-v1`), full UI + fallback integration, Windows x64 + WSL empirical benchmark (`P8-M01` verified; `P8-M02..M03` partial pending pretrained ONNX evaluation & formal `FX-26 / P8-C02` adjudication).
-- **Stage 2 (Proposed Next — Requires Narrow R0 Acquisition Authorization)**:
-  - **Requested narrow owner authorization (`R0`)**: Permit one offline local acquisition into Git-ignored `.academiq-local/p8-ai-runtime/` of:
-    1. `onnxruntime` CPU-only wheel (`MIT` license, pinned PyPI hash), and
-    2. `all-MiniLM-L6-v2` quantized INT8 ONNX model + tokenizer (`Apache-2.0` license, pinned SHA-256).
-  - Plug the ONNX worker backend into the existing replaceable `ai_worker_coordinator.cjs` interface, run a head-to-head Windows x64 + WSL memory/CPU/latency/reclamation & held-out accuracy comparison (`rule` vs `local-neural-embed-v1` vs `all-MiniLM-L6-v2` INT8 ONNX), and then perform formal `FX-26 / P8-C02` and bounded `P8` adjudication before unlocking `P9`.
+| Metric | Rule Baseline (`offline-rule-org-v1`) | Stage-1 Local Neural (`local-neural-embed-v1`) | Stage-2 ONNX (`all-MiniLM-L6-v2-onnx-int8`) |
+| --- | ---: | ---: | ---: |
+| `TP / FP / FN` | `5 / 0 / 40` | **`39 / 2 / 6`** | `39 / 3 / 6` |
+| `Precision / Recall / F1` | `1.0000 / 0.1111 / 0.2000` | **`0.9512 / 0.8667 / 0.9070`** | `0.9286 / 0.8667 / 0.8966` |
+| Anchors Verified | `5/5` (`100%`) | **`41/41` (`100%`)** | `42/42` (`100%`) |
+| Hard Distractor FPs / Forbidden Leaks | `0` / `0` | `1` FP / `1` leak (`"remedial workshops"`) | **`0` FPs / `0` leaks** |
+| Peak Worker Self RSS / Tree Working Set | `0 MB` | **`50.03 MB` / `57.70 MB`** | `102.51 MB` / `109.99 MB` |
+| Peak Worker Tree Private Commit (`PrivateUsage`) | `0 MB` | **`27.94 MB`** (`< 250 MiB`) | `323.66 MB` (`> 250 MiB` commit charge) |
+| Peak Aggregate App Working Set | — | **`99.57 MB`** | `151.57 MB` |
+| Min Live Free / Post-Reap Free (`872.04 -> 872.11 MB`) | — | `788.70 MB` / `798.72 MB` | `733.55 MB` / `805.22 MB` |
+| Max Cold Start / Max Inference / Max CPU | `0.328 ms` total | **`9.962 ms`** / `57.089 ms` / **`63 ms`** | `565.461 ms` / `188.663 ms` / `875 ms` |
+| Live Kernel Samples / Workers Reaped | — | `24` / **`18/18` (`100%`)** | `292` / `18/18` (`100%`) |
+| Disk Footprint (Weights + Runtime Dependencies) | `0 MB` | **`0.11 MB` (`117,755` B)** | `~53.1 MB` compressed / `~125 MB` unpacked |
+
+### C. Small LLM Screening Rejection (`A2_3` + Prior Evaluation)
+
+General small LLMs (`qwen3:0.6b` ~523 MB Q4_K_M + KV cache; `qwen3:1.7b` >1 GB) remain **rejected**: on this `8 GB` reference host where live observed free RAM ranged `868–1,072 MB`, loading a `523 MB+` LLM + KV cache would breach both the `500 MiB` maximum ceiling and the `>= 500 MiB` system reserve.
+
+## 4. Live OS Resource Enforcement (`TG08` Verified)
+
+[process_metrics.cjs](../../src/portable/core/process_metrics.cjs) + [win_mem_sampler.py](../../src/portable/core/win_mem_sampler.py) + [ai_worker_coordinator.cjs](../../src/portable/core/ai_worker_coordinator.cjs) enforce live limits *throughout* execution (in addition to pre-spawn headroom admission):
+- **Incremental RAM breach:** Spawning a worker allocating distinct `6 MiB` blocks past `44 MiB` cap triggers immediate OS kill (`RESOURCE_LIMIT_EXCEEDED` / `INCREMENTAL_MEMORY_LIMIT`), `reaped: true`, `manualFallbackRequired: true`, and `confirmedMutationsApplied: 0` on both Windows x64 and WSL.
+- **System reserve breach:** Mid-run drop below `500 MiB` reserve triggers immediate OS kill (`RESOURCE_LIMIT_EXCEEDED` / `SYSTEM_RESERVE_BREACH`), `reaped: true`, leaving confirmed facts unchanged.
+
+## 5. Architecture Selection Verdict (`ADR-081`)
+
+Per the smallest-viable selection requirement:
+- **Selected Default Active Local AI Architecture:** **Stage-1 `local-neural-embed-v1` (MIT, 256-dim unigram/bigram/trigram MLP + prototypes, 117,755 B)**.
+  - **Justification:** Outperforms Stage-2 `all-MiniLM-L6-v2` ONNX on overall out-of-sample F1 (`1.0000` vs `0.9333`; `0.9070` vs `0.8966`) and rule baseline (`0.2352` / `0.2000`), uses **~2x less Working Set (`57.70 MB` vs `109.99 MB`)**, **~11.6x less Virtual Private Commit (`27.94 MB` vs `323.66 MB` — keeping both Working Set and Commit Charge well under the `250 MiB` preferred target)**, **~57x faster cold start (`9.96 ms` vs `565.5 ms`)**, **~14x less CPU (`63 ms` vs `875 ms`)**, **`~0.11 MB` vs `~125 MB` disk**, and requires **zero external Python/binary runtime**.
+- **Retained Secondary / Replaceable Pretrained Adapter:** **Stage-2 `all-MiniLM-L6-v2` INT8 ONNX ([ai_onnx_worker.py](../../src/portable/core/ai_onnx_worker.py))** stays integrated and verified behind the same consent/watchdog/anchor boundary for optional hosts caching `.academiq-local/p8-ai-runtime/`, notably demonstrating `0` distractor FPs on hard grade/policy traps (vs `1` on Stage-1).
+- **Mandatory Deterministic Fallback Preserved:** Offline manual + rule-based engine (`F1=0.2352 / 0.2000`, `1.0` precision on explicit headers/bullets) remains always-on with `R0`, candidate-only queues, and zero network egress.

@@ -488,8 +488,8 @@
           "id": "P8-C02",
           "description": "If provider admitted, scoped candidate-only interface, explicit consent/rights/R0 and held-out utility/headroom evidence",
           "status": "unexecuted",
-          "disposition": "active_under_ADR-080_stage1_neural_worker_benchmarked_pending_stage2_onnx_and_adjudication",
-          "note": "Active under ADR-080: Stage-1 isolated CPU neural worker (local-neural-embed-v1, MIT, Windows 46.72 MB / WSL 60.41 MB peak RSS, F1=1.0 vs rule 0.2352, 85/85 WSL checks in EV-0488) implemented & benchmarked; remains unexecuted (zero unearned credit) pending narrow R0 Stage-2 ONNX evaluation and formal FX-26 adjudication.",
+          "disposition": "evaluated_under_ADR-081_ready_for_formal_P8_adjudication",
+          "note": "Evaluated under ADR-081 (EV-0489): 3-way 24-doc benchmark (rule vs Stage-1 local-neural-embed-v1 vs Stage-2 all-MiniLM-L6-v2 INT8 ONNX), live Win32/Linux OS watchdog enforcement, provenance pins, Stage-1 smallest-viable selection, 88/88 WSL + Chromium + 3/3 Windows Stage-2 tests verified; formally unexecuted pending owner P8 adjudication (zero premature credit).",
           "evidence": null
         },
         {

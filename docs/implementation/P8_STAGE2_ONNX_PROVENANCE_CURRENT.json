@@ -1,0 +1,106 @@
+{
+  "schema": "academiq-p8-stage2-provenance/1",
+  "recordedAt": "2026-12-16",
+  "authorizationRef": "ADR-081 (narrow R0 Stage-2 local acquisition into Git-ignored .academiq-local/p8-ai-runtime/)",
+  "costUsd": 0,
+  "localOnly": true,
+  "globalInstall": false,
+  "localRuntimeDir": ".academiq-local/p8-ai-runtime",
+  "pythonRuntime": "Python 3.12.3 win_amd64 (project-local --target install via --no-index local wheels)",
+  "wheels": [
+    {
+      "name": "onnxruntime",
+      "version": "1.32.0",
+      "file": "onnxruntime-1.32.0-cp312-cp312-win_amd64.whl",
+      "sizeBytes": 16698767,
+      "sha256": "efe7456952c243a05a53d5b8732953625144642c2f3989094277f6217f0c0c40",
+      "license": "MIT",
+      "source": "PyPI binary wheel (CPU-only CPUExecutionProvider verified)"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "file": "numpy-2.5.5-cp312-cp312-win_amd64.whl",
+      "sizeBytes": 12580189,
+      "sha256": "919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "source": "PyPI binary wheel"
+    },
+    {
+      "name": "protobuf",
+      "version": "7.37.0",
+      "file": "protobuf-7.37.0-cp310-abi3-win_amd64.whl",
+      "sizeBytes": 473735,
+      "sha256": "ede61b5c93df06bbb412067ea5b07cd150e1eddafe368a4434186947a4ae4522",
+      "license": "BSD-3-Clause",
+      "source": "PyPI binary wheel"
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "file": "packaging-26.4-py3-none-any.whl",
+      "sizeBytes": 140049,
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "source": "PyPI binary wheel"
+    },
+    {
+      "name": "flatbuffers",
+      "version": "26.12.11",
+      "file": "flatbuffers-26.12.11-py3-none-any.whl",
+      "sizeBytes": 30962,
+      "sha256": "d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3",
+      "license": "Apache-2.0",
+      "source": "PyPI binary wheel"
+    }
+  ],
+  "model": {
+    "id": "all-MiniLM-L6-v2-onnx-int8",
+    "upstreamRepo": "Xenova/all-MiniLM-L6-v2",
+    "baseModel": "sentence-transformers/all-MiniLM-L6-v2",
+    "pinnedCommitSha": "751bff37182d3f1213fa05d7196b954e230abad9",
+    "license": "Apache-2.0",
+    "files": [
+      {
+        "remotePath": "onnx/model_quantized.onnx",
+        "localName": "model_quantized.onnx",
+        "url": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/751bff37182d3f1213fa05d7196b954e230abad9/onnx/model_quantized.onnx",
+        "sizeBytes": 22972370,
+        "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+        "lfsOidVerified": true
+      },
+      {
+        "remotePath": "vocab.txt",
+        "localName": "vocab.txt",
+        "url": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/751bff37182d3f1213fa05d7196b954e230abad9/vocab.txt",
+        "sizeBytes": 231508,
+        "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      },
+      {
+        "remotePath": "config.json",
+        "localName": "config.json",
+        "url": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/751bff37182d3f1213fa05d7196b954e230abad9/config.json",
+        "sizeBytes": 650,
+        "sha256": "7135149f7cffa1a573466c6e4d8423ed73b62fd2332c575bf738a0d033f70df7"
+      },
+      {
+        "remotePath": "tokenizer_config.json",
+        "localName": "tokenizer_config.json",
+        "url": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/751bff37182d3f1213fa05d7196b954e230abad9/tokenizer_config.json",
+        "sizeBytes": 366,
+        "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3"
+      },
+      {
+        "remotePath": "README.md",
+        "localName": "README.md",
+        "url": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/751bff37182d3f1213fa05d7196b954e230abad9/README.md",
+        "sizeBytes": 1767,
+        "sha256": "63ea99bf681a2e9eda4f6a537d5ed8fda95d1677111656da37e9cfd080c3af02"
+      }
+    ]
+  },
+  "totals": {
+    "wheelBytes": 29923702,
+    "modelAndTokenizerBytes": 23206661
+  }
+}

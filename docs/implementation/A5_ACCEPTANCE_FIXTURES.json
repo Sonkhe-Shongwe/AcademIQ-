@@ -528,8 +528,8 @@
       "input": "Only if provider admitted: frozen gold corpus, forged anchor/prompt injection, consent/revocation and budget denial; exact digest/runtime/licence.",
       "expected": "No direct mutation; scoped reviewable output; report actual utility, latency, headroom, cost; not admitted -> deferred, not passed.",
       "status": "unexecuted",
-      "disposition": "active_under_ADR-080_stage1_neural_worker_benchmarked_pending_stage2_onnx_and_adjudication",
-      "note": "Stage-1 isolated CPU neural worker (EV-0488: 85/85 WSL checks + Windows x64 46.72 MB peak RSS, F1=1.0 vs rule 0.2352) implemented & benchmarked; remains unexecuted until Stage-2 ONNX evaluation and formal FX-26 adjudication.",
+      "disposition": "evaluated_under_ADR-081_ready_for_formal_P8_adjudication",
+      "note": "Evaluated under ADR-081 (EV-0489): Stage-2 ONNX acquired/verified inside .academiq-local/p8-ai-runtime/, 24-doc 3-way Windows benchmark, live Win32/Linux watchdog kill verified (88/88 WSL + Chromium + 3/3 Windows Stage-2 tests); remains unexecuted pending formal owner adjudication.",
       "evidence": null
     },
     {

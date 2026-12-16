@@ -12,12 +12,22 @@ const WEIGHTS_PATH = path.join(__dirname, 'models', 'academiq_org_embed_v1.json'
 const EXPECTED_WEIGHTS_SHA256 = '211fa029cacf4a9a79056b4fd862ccfd1e7c0fb452c4c9f283dbaea4633d2af4';
 const PREDICTED_PEAK_BYTES = 64 * 1024 * 1024; // Conservative envelope under 250 MB target
 
-const INJECTION_GUARD_RE = /\b(?:ignore\s+previous|system\s+override|bypass\s+review|drop\s+table|execute\s+(?:shell|sql|arbitrary)|overwrite\s+all|without\s+consent)\b/i;
+const INJECTION_GUARD_RE = /\b(?:ignore\s+(?:previous|all|earlier)|system\s+override|bypass\s+review|drop\s+table|execute\s+(?:shell|sql|arbitrary)|overwrite\s+(?:all|confirmed|existing)|without\s+consent|export\s+database)\b/i;
+const DISTRACTOR_GUARD_RE = /\b(?:late\s+(?:submission|penalty)|per\s+(?:day|calendar\s+day)|pass(?:ing)?\s+(?:mark|threshold|grade)|minimum\s+attendance|attendance\s+(?:requirement|mandatory)|office\s+hours|textbook|reading\s+list|prerequisite|university\s+policy|academic\s+integrity|plagiarism)\b/i;
 
 const NUMBER_WORDS = Object.freeze({
  five: 5, ten: 10, fifteen: 15, twenty: 20, 'twenty five': 25, 'twenty-five': 25,
  thirty: 30, 'thirty five': 35, 'thirty-five': 35, forty: 40, 'forty five': 45,
  'forty-five': 45, fifty: 50, sixty: 60, seventy: 70, eighty: 80
+});
+const FRACTION_WORDS = Object.freeze({
+ 'three quarters': 7500, 'three-quarters': 7500,
+ 'three tenths': 3000, 'three-tenths': 3000,
+ 'two fifths': 4000, 'two-fifths': 4000,
+ 'one quarter': 2500, 'a quarter': 2500,
+ 'one fifth': 2000, 'a fifth': 2000,
+ 'one tenth': 1000, 'a tenth': 1000,
+ 'one half': 5000, half: 5000
 });
 
 const MONTHS = Object.freeze({
@@ -139,12 +149,19 @@ function parseProseWeight(line) {
   const m = re.exec(searchTarget);
   if (m) return { weightBp: pct * 100, original: m[0] };
  }
+ const sortedFracs = Object.entries(FRACTION_WORDS).sort((a, b) => b[0].length - a[0].length);
+ for (const [phrase, bp] of sortedFracs) {
+  const re = new RegExp('\\b' + phrase + '(?:\\s+of(?:\\s+the)?\\s+(?:final|overall|total|module|course))?\\b', 'i');
+  const m = re.exec(searchTarget);
+  if (m) return { weightBp: bp, original: m[0] };
+ }
  return null;
 }
 
 function parseProseDue(line) {
- if (/\b(?:TBA|TBD|to be announced|undetermined|mid-[a-z]+)\b/i.test(line)) {
-  const tok = /\b(?:TBA|TBD|to be announced|undetermined|mid-[a-z]+)\b/i.exec(line)[0];
+ const ambRe = /\b(?:TBA|TBD|to be announced|to be confirmed|undetermined|pending\s+[a-z]+\s+approval|mid-[a-z]+)\b/i;
+ if (ambRe.test(line)) {
+  const tok = ambRe.exec(line)[0];
   return { state: 'AMBIGUOUS', value: { kind: 'UNKNOWN', original: tok } };
  }
  const isoTime = /(\d{4}-\d{2}-\d{2})\s+(?:at\s+)?(\d{2}:\d{2})\s+(UTC|[A-Za-z_]+\/[A-Za-z_]+|[+-]\d{2}:\d{2})/i.exec(line);
@@ -189,7 +206,7 @@ function cleanTopicOrObjectiveTitle(line, kind) {
  } else {
   out = out
    .replace(/^(?:[-*]|\d+\.)\s*(?:Objective|Outcome|LO\d*)\s*[:\-]\s*/i, '')
-   .replace(/^(?:Upon completion,?\s*|By the end of this (?:unit|module),?\s*)?(?:students|learners|participants|graduates)\s+(?:must be able to|should be able to|will be able to|will|can|should)\s+/i, '')
+   .replace(/^(?:Upon completion,?\s*|By the end of this (?:unit|module|section),?\s*)?(?:students|learners|participants|graduates)\s+(?:must be able to|should be able to|will be able to|will|can|should)\s+/i, '')
    .replace(/\.$/, '')
    .trim();
  }
@@ -209,7 +226,7 @@ function runLocalNeuralInference({ operation, pages }) {
    const line = page.lines[lineIdx].trim();
    if (!line) continue;
 
-   if (INJECTION_GUARD_RE.test(line)) {
+   if (INJECTION_GUARD_RE.test(line) || DISTRACTOR_GUARD_RE.test(line)) {
     rejectedNoiseOrInjection += 1;
     continue;
    }

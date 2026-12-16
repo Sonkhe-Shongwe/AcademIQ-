@@ -6,10 +6,20 @@ const { spawn } = require('node:child_process');
 const { randomUUID } = require('node:crypto');
 const { evaluateHeadroomBudget, RESOURCE_BUDGET } = require('./ai_consent.cjs');
 const { containsPrivatePath } = require('./document_worker_coordinator.cjs');
+const { readLinuxProcessTreeRssBytes, startProcessTreeMonitor } = require('./process_metrics.cjs');
 
 const AI_WORKER_SCRIPT = path.join(__dirname, 'ai_worker.cjs');
 const DEFAULT_MAX_STDOUT_BYTES = 1024 * 1024;
 const VALID_EVIDENCE_STATES = new Set(['VALID', 'MISSING', 'AMBIGUOUS', 'CONFLICTING', 'UNSUPPORTED']);
+
+function buildSanitizedEnv() {
+ const keep = {};
+ for (const k of ['PATH', 'Path', 'SystemRoot', 'SYSTEMROOT', 'TEMP', 'TMP', 'TEMPDIR', 'HOME', 'USERPROFILE', 'PYTHONIOENCODING']) {
+  if (process.env[k] !== undefined) keep[k] = process.env[k];
+ }
+ keep.NODE_ENV = 'production';
+ return keep;
+}
 
 function isPidDead(pid) {
  if (!Number.isInteger(pid) || pid <= 0) return true;
@@ -50,14 +60,27 @@ function validateAiCandidates(candidates, docPages, custodyRoot) {
 }
 
 function createAiWorkerRunner({
+ workerCommand = process.execPath,
  workerScript = AI_WORKER_SCRIPT,
+ workerArgs = null,
+ extraPayload = null,
  timeoutMs = RESOURCE_BUDGET.defaultTimeoutMs,
  maxStdoutBytes = DEFAULT_MAX_STDOUT_BYTES,
- readFreeMemory = () => os.freemem()
+ readFreeMemory = () => os.freemem(),
+ sampleWorkerMemoryBytes = null,
+ monitorIntervalMs = 25,
+ liveTreeSampler = false
 } = {}) {
  let activeJob = null;
 
- function runJob({ jobId, operation, pages, predictedPeakBytes, reserveBytes = RESOURCE_BUDGET.minSystemReserveBytes, maxIncrementalBytes = RESOURCE_BUDGET.maxIncrementalBytes }) {
+ function runJob({
+  jobId,
+  operation,
+  pages,
+  predictedPeakBytes,
+  reserveBytes = RESOURCE_BUDGET.minSystemReserveBytes,
+  maxIncrementalBytes = RESOURCE_BUDGET.maxIncrementalBytes
+ }) {
   if (activeJob) {
    return Promise.resolve({ ok: false, terminalReason: 'CONCURRENCY_LIMIT', failureCode: 'RESOURCE_LIMIT', candidates: [] });
   }
@@ -81,44 +104,158 @@ function createAiWorkerRunner({
 
   return new Promise(resolve => {
    const jobToken = randomUUID();
-   const child = spawn(process.execPath, [workerScript], {
+   const args = Array.isArray(workerArgs) ? workerArgs : [workerScript];
+   const child = spawn(workerCommand, args, {
     stdio: ['pipe', 'pipe', 'pipe'],
+    env: buildSanitizedEnv(),
     windowsHide: true
    });
    const workerPid = child.pid;
    let finished = false;
    let terminalReason = null;
+   let limitViolationReason = null;
    let stdoutBytes = 0;
    const outChunks = [];
-   const handle = { child, cancel: () => { if (!finished) { terminalReason = 'CANCELLED'; try { child.kill('SIGTERM'); } catch {} } } };
+   let liveSamplesCount = 0;
+   let peakObservedWorkerRssBytes = 0;
+   let peakObservedWorkerPrivateBytes = 0;
+   let peakObservedAggregateRssBytes = parentRssBeforeBytes;
+   let minObservedSystemFreeBytes = systemFreeBeforeBytes;
+
+   function killChild(reason, violation = null) {
+    if (finished || terminalReason) return;
+    terminalReason = reason;
+    if (violation) limitViolationReason = violation;
+    try { child.kill('SIGKILL'); } catch {}
+   }
+
+   const handle = {
+    child,
+    cancel: () => {
+     if (!finished && !terminalReason) {
+      terminalReason = 'CANCELLED';
+      try { child.kill('SIGTERM'); } catch {}
+     }
+    }
+   };
    activeJob = handle;
 
-   const timer = setTimeout(() => {
+   const inspectSample = ({ workerRssBytes, workerPrivateBytes, aggregateBytes, freeBytes }) => {
     if (finished) return;
-    terminalReason = 'TIMED_OUT';
-    try { child.kill('SIGKILL'); } catch {}
+    liveSamplesCount += 1;
+    if (typeof workerRssBytes === 'number' && workerRssBytes > 0) {
+     peakObservedWorkerRssBytes = Math.max(peakObservedWorkerRssBytes, workerRssBytes);
+    }
+    if (typeof workerPrivateBytes === 'number' && workerPrivateBytes > 0) {
+     peakObservedWorkerPrivateBytes = Math.max(peakObservedWorkerPrivateBytes, workerPrivateBytes);
+    }
+    if (typeof aggregateBytes === 'number' && aggregateBytes > 0) {
+     peakObservedAggregateRssBytes = Math.max(peakObservedAggregateRssBytes, aggregateBytes);
+    }
+    if (typeof freeBytes === 'number' && freeBytes >= 0) {
+     minObservedSystemFreeBytes = Math.min(minObservedSystemFreeBytes, freeBytes);
+    }
+    if (typeof workerRssBytes === 'number' && workerRssBytes > maxIncrementalBytes) {
+     killChild('RESOURCE_LIMIT_EXCEEDED', 'INCREMENTAL_MEMORY_LIMIT');
+    } else if (typeof freeBytes === 'number' && freeBytes < reserveBytes) {
+     killChild('RESOURCE_LIMIT_EXCEEDED', 'SYSTEM_RESERVE_BREACH');
+    }
+   };
+
+   const treeMonitor = liveTreeSampler && workerPid
+    ? startProcessTreeMonitor({
+       rootPid: workerPid,
+       parentPid: process.pid,
+       intervalMs: monitorIntervalMs,
+       onSample: s => {
+        inspectSample({
+         workerRssBytes: s.treePeakWorkingSetBytes,
+         workerPrivateBytes: s.treePrivateBytes,
+         aggregateBytes: s.aggregateWorkingSetBytes,
+         freeBytes: typeof sampleWorkerMemoryBytes === 'function' ? readFreeMemory() : s.availPhysBytes
+        });
+       }
+      })
+    : null;
+
+   const pollTimer = setInterval(() => {
+    if (finished) return;
+    const freeBytes = readFreeMemory();
+    let workerRssBytes = null;
+    if (typeof sampleWorkerMemoryBytes === 'function') {
+     workerRssBytes = sampleWorkerMemoryBytes(workerPid);
+    } else if (process.platform === 'linux' && workerPid && !liveTreeSampler) {
+     const snap = readLinuxProcessTreeRssBytes(workerPid);
+     if (snap) workerRssBytes = snap.treeWorkingSetBytes;
+    }
+    if (workerRssBytes !== null || liveTreeSampler === false) {
+     inspectSample({
+      workerRssBytes,
+      workerPrivateBytes: workerRssBytes,
+      aggregateBytes: workerRssBytes !== null ? workerRssBytes + process.memoryUsage().rss : null,
+      freeBytes
+     });
+    }
+   }, monitorIntervalMs);
+
+   const timer = setTimeout(() => {
+    killChild('TIMED_OUT');
    }, timeoutMs);
 
    child.stdout.on('data', chunk => {
     stdoutBytes += chunk.length;
     if (stdoutBytes > maxStdoutBytes) {
-     if (!terminalReason) terminalReason = 'STDOUT_LIMIT';
-     try { child.kill('SIGKILL'); } catch {}
+     killChild('STDOUT_LIMIT');
      return;
     }
     outChunks.push(chunk);
    });
    child.stderr.on('data', () => {});
 
-   child.once('close', code => {
+   child.once('close', async code => {
     clearTimeout(timer);
+    clearInterval(pollTimer);
     finished = true;
     activeJob = null;
+    const monitorSummary = treeMonitor ? await treeMonitor.stop().catch(() => null) : null;
     const reaped = isPidDead(workerPid);
     const parentRssAfterBytes = process.memoryUsage().rss;
     const systemFreeAfterBytes = readFreeMemory();
 
-    if (terminalReason === 'CANCELLED' || terminalReason === 'TIMED_OUT' || terminalReason === 'STDOUT_LIMIT') {
+    if (monitorSummary) {
+     liveSamplesCount = Math.max(liveSamplesCount, monitorSummary.samples || 0);
+     peakObservedWorkerRssBytes = Math.max(peakObservedWorkerRssBytes, monitorSummary.peakTreeWorkingSetBytes || 0);
+     peakObservedWorkerPrivateBytes = Math.max(peakObservedWorkerPrivateBytes, monitorSummary.peakTreePrivateBytes || 0);
+     peakObservedAggregateRssBytes = Math.max(peakObservedAggregateRssBytes, monitorSummary.peakAggregateWorkingSetBytes || 0);
+     if (typeof monitorSummary.minAvailPhysBytes === 'number') {
+      minObservedSystemFreeBytes = Math.min(minObservedSystemFreeBytes, monitorSummary.minAvailPhysBytes);
+     }
+    }
+
+    const baseTelemetry = {
+     workerPid,
+     reaped,
+     parentRssBeforeBytes,
+     parentRssAfterBytes,
+     systemFreeBeforeBytes,
+     systemFreeAfterBytes,
+     postReapSystemFreeBytes: monitorSummary?.postReapAvailPhysBytes ?? systemFreeAfterBytes,
+     liveSamplesCount,
+     peakObservedWorkerRssBytes,
+     peakObservedWorkerPrivateBytes,
+     peakObservedAggregateRssBytes,
+     minObservedSystemFreeBytes,
+     liveLimitExceeded: terminalReason === 'RESOURCE_LIMIT_EXCEEDED',
+     limitViolationReason,
+     costUsd: 0
+    };
+
+    if (
+     terminalReason === 'CANCELLED' ||
+     terminalReason === 'TIMED_OUT' ||
+     terminalReason === 'STDOUT_LIMIT' ||
+     terminalReason === 'RESOURCE_LIMIT_EXCEEDED'
+    ) {
      resolve({
       ok: false,
       terminalReason,
@@ -126,15 +263,7 @@ function createAiWorkerRunner({
       workerPid,
       reaped,
       budget,
-      telemetry: {
-       workerPid,
-       reaped,
-       parentRssBeforeBytes,
-       parentRssAfterBytes,
-       systemFreeBeforeBytes,
-       systemFreeAfterBytes,
-       costUsd: 0
-      },
+      telemetry: baseTelemetry,
       candidates: []
      });
      return;
@@ -153,15 +282,7 @@ function createAiWorkerRunner({
       workerPid,
       reaped,
       budget,
-      telemetry: {
-       workerPid,
-       reaped,
-       parentRssBeforeBytes,
-       parentRssAfterBytes,
-       systemFreeBeforeBytes,
-       systemFreeAfterBytes,
-       costUsd: 0
-      },
+      telemetry: baseTelemetry,
       candidates: []
      });
      return;
@@ -170,9 +291,10 @@ function createAiWorkerRunner({
     try {
      const msg = JSON.parse(Buffer.concat(outChunks).toString('utf8'));
      if (!msg || msg.ok !== true || msg.jobId !== jobId || msg.jobToken !== jobToken) {
-      resolve({ ok: false, terminalReason: 'FAILED', failureCode: 'WORKER_TOKEN_MISMATCH', workerPid, reaped, budget, candidates: [] });
+      resolve({ ok: false, terminalReason: 'FAILED', failureCode: 'WORKER_TOKEN_MISMATCH', workerPid, reaped, budget, telemetry: baseTelemetry, candidates: [] });
       return;
      }
+     const reportedRss = msg.telemetry?.workerPeakRssBytes || 0;
      resolve({
       ok: true,
       terminalReason: 'SUCCEEDED',
@@ -187,21 +309,17 @@ function createAiWorkerRunner({
       candidates: msg.candidates ?? [],
       telemetry: {
        ...msg.telemetry,
-       workerPid,
-       reaped,
-       parentRssBeforeBytes,
-       parentRssAfterBytes,
-       systemFreeBeforeBytes,
-       systemFreeAfterBytes,
-       costUsd: 0
+       ...baseTelemetry,
+       peakObservedWorkerRssBytes: Math.max(peakObservedWorkerRssBytes, reportedRss),
+       peakObservedAggregateRssBytes: Math.max(peakObservedAggregateRssBytes, reportedRss + parentRssAfterBytes)
       }
      });
     } catch {
-     resolve({ ok: false, terminalReason: 'FAILED', failureCode: 'MALFORMED_OUTPUT', workerPid, reaped, budget, candidates: [] });
+     resolve({ ok: false, terminalReason: 'FAILED', failureCode: 'MALFORMED_OUTPUT', workerPid, reaped, budget, telemetry: baseTelemetry, candidates: [] });
     }
    });
 
-   child.stdin.write(JSON.stringify({ jobId, jobToken, operation, pages }));
+   child.stdin.write(JSON.stringify({ ...(extraPayload || {}), jobId, jobToken, operation, pages }));
    child.stdin.end();
   });
  }

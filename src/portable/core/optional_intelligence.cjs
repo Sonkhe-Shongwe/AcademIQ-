@@ -153,15 +153,22 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
  }
  const provider = Object.freeze({
   ...LOCAL_AI_PROVIDER,
+  ...(options.providerOverride && typeof options.providerOverride === 'object' ? options.providerOverride : {}),
   ...(Number.isSafeInteger(options.predictedPeakBytes) && options.predictedPeakBytes > 0
    ? { predictedPeakBytes: options.predictedPeakBytes }
    : {})
  });
  const testFaultProbe = typeof options.testFaultProbe === 'function' ? options.testFaultProbe : null;
  const runner = createAiWorkerRunner({
+  workerCommand: options.workerCommand,
   workerScript: options.workerScript,
+  workerArgs: options.workerArgs,
+  extraPayload: options.extraPayload,
   timeoutMs: options.timeoutMs ?? RESOURCE_BUDGET.defaultTimeoutMs,
-  readFreeMemory: options.readFreeMemory
+  readFreeMemory: options.readFreeMemory,
+  sampleWorkerMemoryBytes: options.sampleWorkerMemoryBytes,
+  monitorIntervalMs: options.monitorIntervalMs,
+  liveTreeSampler: options.liveTreeSampler
  });
 
  function readVerifiedBlob(rev) {
@@ -397,6 +404,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
      manualFallbackRequired: true,
      fallbackRequired: true,
      candidateCount: 0,
+     confirmedMutationsApplied: 0,
      externalTransferOccurred: false,
      paidFallbackOccurred: false,
      costUsd: 0,
@@ -436,6 +444,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
      fallbackRequired: true,
      manualFallbackRequired: true,
      candidateCount: 0,
+     confirmedMutationsApplied: 0,
      externalTransferOccurred: false,
      paidFallbackOccurred: false,
      costUsd: 0,
