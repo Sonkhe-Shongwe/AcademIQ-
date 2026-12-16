@@ -882,6 +882,28 @@
       "scope": "EV-0492 non-installed ordinary-user Windows x64 (WIN_IS_ADMIN=False) NTFS ACL custody + v18 recovery + Edge headless UI (3/3), 20-doc TG03/TG06 corpus + TG04/TG07/TG08 target certification (4/4 subtests), R0 static audit (107 files, costUsd=0), and 139/139 WSL/Chromium regression; installed TG01/TG03-E05 packaging & terminated-process TG02 remain open pending Batch A/B authorization and independent review",
       "passed": 7,
       "failed": 0
+    },
+    {
+      "ref": "docs/evidence/2026-12-16-EV-0493-adr084-consolidated-batches-a-b-installed-v18-and-notifications.md",
+      "caseIds": [
+        "TG01-E01",
+        "TG01-E02",
+        "TG01-E03",
+        "TG01-E04",
+        "TG02-E01",
+        "TG02-E02",
+        "TG02-E03",
+        "TG02-E04",
+        "TG02-E05",
+        "TG02-E06",
+        "TG03-E05",
+        "TG05-E05",
+        "TG06-E02",
+        "TG08-E01"
+      ],
+      "scope": "EV-0493 ADR-084 consolidated non-elevated per-user Batches A & B (historicalP0Substituted=false): MakeNSIS 3.13 v1.0.0 clean install + PRAGMA user_version=18 + Edge DOM + installed perf (42.32 MiB RSS, 58.49 MiB AI WS, 114.43 MiB agg WS, 108 files R0 clean) + 1.0.1 in-place upgrade retention & NTFS v18 backup/restore + clean uninstall; Batch B WinRT AddToSchedule/cancel/rev/snooze/dequeue while terminated & mandatory teardown verified, while ToastNotifier.Setting=UNKNOWN (0x80131501) and History.GetHistory=0 keep FX-14/TG02 open and high-fidelity UI/UX aesthetic refinement gate retains P10/release readiness open",
+      "passed": 7,
+      "failed": 0
     }
   ],
   "ownerDisposition": {

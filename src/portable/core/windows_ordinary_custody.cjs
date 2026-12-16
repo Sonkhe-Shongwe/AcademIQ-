@@ -19,12 +19,13 @@ const PINNED_CUSTODY_EXE = path.join(
 );
 const PINNED_CUSTODY_SHA256 = '314b8b222f0ca1bd2a09ee3bdc8d2a1fce4dbd8f4ac760e077f1a98b3d224575';
 
-function resolveVerifiedCustodyExe() {
+function resolveVerifiedCustodyExe(customPath = process.env.ACADEMIQ_V16_CUSTODY_WORKER) {
  if (process.platform !== 'win32') throw Error('WINDOWS_PLATFORM_REQUIRED');
- if (!fs.existsSync(PINNED_CUSTODY_EXE)) throw Error('PINNED_CUSTODY_WORKER_MISSING');
- const actualSha = createHash('sha256').update(fs.readFileSync(PINNED_CUSTODY_EXE)).digest('hex');
+ const candidate = customPath && String(customPath).trim() ? path.resolve(String(customPath).trim()) : PINNED_CUSTODY_EXE;
+ if (!fs.existsSync(candidate)) throw Error('PINNED_CUSTODY_WORKER_MISSING');
+ const actualSha = createHash('sha256').update(fs.readFileSync(candidate)).digest('hex');
  if (actualSha !== PINNED_CUSTODY_SHA256) throw Error('PINNED_CUSTODY_WORKER_DIGEST_MISMATCH');
- return PINNED_CUSTODY_EXE;
+ return candidate;
 }
 
 /** Verify current Windows process token does NOT hold built-in Administrators privilege. */
@@ -43,24 +44,34 @@ function isOrdinaryWindowsUser() {
  return res.status === 0 && res.stdout.trim().toLowerCase() === 'false';
 }
 
-/** Provision and open a private ordinary-user NTFS-ACL v16 custody scope for Windows target verification. */
-function openOrdinaryWindowsCustody(baseDir = os.tmpdir()) {
- const exe = resolveVerifiedCustodyExe();
- const outerDir = fs.mkdtempSync(path.join(baseDir, 'aq-win-custody-'));
- const fixtureDir = path.join(outerDir, 'v16-fixture');
- const nonce = randomUUID().replaceAll('-', '');
+/** Provision or reopen a private ordinary-user NTFS-ACL v16 custody scope for Windows target verification. */
+function openOrdinaryWindowsCustody(baseDir = os.tmpdir(), options = {}) {
+ const exe = resolveVerifiedCustodyExe(options?.executablePath);
+ const existingFixtureDir = options?.existingFixtureDir ? path.resolve(options.existingFixtureDir) : null;
+ let outerDir = null;
+ let fixtureDir = null;
  const childEnv = { SystemRoot: process.env.SystemRoot || 'C:\\Windows' };
 
- const prep = spawnSync(exe, ['--prepare-fixture', fixtureDir, nonce], {
-  cwd: outerDir,
-  env: childEnv,
-  input: 'AQ-ADMIT\t' + nonce + '\n',
-  encoding: 'utf8',
-  windowsHide: true
- });
- if (prep.status !== 0) {
-  try { fs.rmSync(outerDir, { recursive: true, force: true }); } catch {}
-  throw Error('PREPARE_FIXTURE_FAILED:' + String(prep.status) + ':' + (prep.stderr || '').trim());
+ if (existingFixtureDir) {
+  fixtureDir = existingFixtureDir;
+  outerDir = path.dirname(fixtureDir);
+  if (!fs.existsSync(fixtureDir)) throw Error('EXISTING_FIXTURE_MISSING:' + fixtureDir);
+ } else {
+  outerDir = fs.mkdtempSync(path.join(baseDir, 'aq-win-custody-'));
+  fixtureDir = path.join(outerDir, 'v16-fixture');
+  const nonce = randomUUID().replaceAll('-', '');
+
+  const prep = spawnSync(exe, ['--prepare-fixture', fixtureDir, nonce], {
+   cwd: outerDir,
+   env: childEnv,
+   input: 'AQ-ADMIT\t' + nonce + '\n',
+   encoding: 'utf8',
+   windowsHide: true
+  });
+  if (prep.status !== 0) {
+   try { fs.rmSync(outerDir, { recursive: true, force: true }); } catch {}
+   throw Error('PREPARE_FIXTURE_FAILED:' + String(prep.status) + ':' + (prep.stderr || '').trim());
+  }
  }
 
  const activeDir = path.join(fixtureDir, 'active');
@@ -87,7 +98,7 @@ function openOrdinaryWindowsCustody(baseDir = os.tmpdir()) {
   custody: worker.custody,
   run: fn => worker.custody.run(fn),
   settlement: worker.settlement,
-  close(cleanup = true) {
+  close(cleanup = !existingFixtureDir) {
    if (closed) return;
    closed = true;
    try {
@@ -95,7 +106,7 @@ function openOrdinaryWindowsCustody(baseDir = os.tmpdir()) {
     const s = worker.settlement();
     if (!s.exitObserved || !s.clean) throw Error('CUSTODY_WORKER_UNCLEAN_EXIT');
    } finally {
-    if (cleanup) {
+    if (cleanup && !existingFixtureDir) {
      try { fs.rmSync(outerDir, { recursive: true, force: true }); } catch {}
     }
    }
