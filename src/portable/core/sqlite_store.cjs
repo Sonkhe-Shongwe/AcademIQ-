@@ -6,6 +6,7 @@ const {createHash}=require('node:crypto');
 const fs=require('node:fs');
 const path=require('node:path');
 const {assertPrivateDatabase,assertSchema}=require('./storage_guards.cjs');
+const {toWinSqlitePath}=require('./win_long_path.cjs');
 const {migration:academicMigration,moduleMigration,sourceMigration,revisionMigration,workMigration,academicPort}=require('./academic_records.cjs');
 const {assessmentMigration,assessmentReviewMigration}=require('./assessment_records.cjs');
 const {personalTargetMigration}=require('./personal_target.cjs');
@@ -52,7 +53,7 @@ function migrate(db,file,migrations){
  check(db);if(start){ledger(db,start,migrations);assertSchema(db,migrations,start);}else if(db.prepare("SELECT name FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%'").all().length)fail('UNKNOWN_SCHEMA');
  if(start>0&&start<migrations.length){
   const dir=fs.mkdtempSync(path.join(path.dirname(file),'.migration-'));const backup=path.join(dir,'snapshot.sqlite');
-  db.prepare('VACUUM INTO ?').run(backup);fs.chmodSync(backup,0o600);assertPrivateDatabase(backup);const b=new DatabaseSync(backup,{readOnly:true});try{check(b);if(version(b)!==start)fail('BACKUP_VERSION');ledger(b,start,migrations);assertSchema(b,migrations,start);}finally{b.close();}
+  db.prepare('VACUUM INTO ?').run(toWinSqlitePath(backup));fs.chmodSync(backup,0o600);assertPrivateDatabase(backup);const b=new DatabaseSync(toWinSqlitePath(backup),{readOnly:true});try{check(b);if(version(b)!==start)fail('BACKUP_VERSION');ledger(b,start,migrations);assertSchema(b,migrations,start);}finally{b.close();}
  }
  for(let i=start;i<migrations.length;i++){
   db.exec('BEGIN IMMEDIATE');try{if(version(db)!==i)fail('MIGRATION_CONFLICT');db.exec(migrations[i]);db.prepare('INSERT INTO schema_migration VALUES(?,?,?)').run(i+1,hash(migrations[i]),Date.now());db.exec('PRAGMA user_version='+String(i+1));check(db);ledger(db,i+1,migrations);assertSchema(db,migrations,i+1);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}
@@ -65,7 +66,7 @@ function openStoreInternal(file,academicEnabled,assessmentEnabled=false,personal
  assertPrivateDatabase(file);
  if(!platformCall('exists',[file],()=>fs.existsSync(file)))platformCall('reserveDatabase',[file],()=>fs.closeSync(fs.openSync(file,'wx',0o600)));
  assertPrivateDatabase(file);
- const db=new DatabaseSync(file);let busy=false,closed=false;
+ const db=new DatabaseSync(toWinSqlitePath(file));let busy=false,closed=false;
  try{db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=1000;');
  if(aiConsentEnabled&&version(db)>0&&version(db)<18)fail('P8_AI_CONSENT_STAGED_UPGRADE_REQUIRED');
  if(curriculumEnabled&&version(db)>0&&version(db)<17)fail('P7_CURRICULUM_STAGED_UPGRADE_REQUIRED');
@@ -122,7 +123,7 @@ function openStoreInternal(file,academicEnabled,assessmentEnabled=false,personal
   },
   // Trusted synchronous snapshot lease. Caller serializes all custody writers.
   withSnapshot(w,dest,callback){available();if(!id(w)||!workspace(w)||typeof callback!=='function')fail('INVALID_SCOPE');assertPrivateDatabase(dest);if(platformCall('exists',[dest],()=>fs.existsSync(dest)))fail('SNAPSHOT_EXISTS');
-   busy=true;try{if(db.prepare('PRAGMA page_count').get().page_count*db.prepare('PRAGMA page_size').get().page_size>32*1024*1024)fail('SNAPSHOT_LIMIT');db.prepare('VACUUM INTO ?').run(dest);platformCall('finishSnapshot',[dest],()=>{fs.chmodSync(dest,0o600);const fd=fs.openSync(dest,'r');try{fs.fsyncSync(fd);}finally{fs.closeSync(fd);}});if(platformActive()){assertPrivateDatabase(file);assertPrivateDatabase(dest);}const out=callback();if(out&&typeof out.then==='function')fail('ASYNC_SNAPSHOT');return out;}finally{busy=false;}
+   busy=true;try{if(db.prepare('PRAGMA page_count').get().page_count*db.prepare('PRAGMA page_size').get().page_size>32*1024*1024)fail('SNAPSHOT_LIMIT');db.prepare('VACUUM INTO ?').run(toWinSqlitePath(dest));platformCall('finishSnapshot',[dest],()=>{fs.chmodSync(dest,0o600);const fd=fs.openSync(dest,'r');try{fs.fsyncSync(fd);}finally{fs.closeSync(fd);}});if(platformActive()){assertPrivateDatabase(file);assertPrivateDatabase(dest);}const out=callback();if(out&&typeof out.then==='function')fail('ASYNC_SNAPSHOT');return out;}finally{busy=false;}
   },
   close(){if(platformActive()){if(closed||busy)fail('STORE_UNAVAILABLE');}else available();db.close();closed=true;}
  });

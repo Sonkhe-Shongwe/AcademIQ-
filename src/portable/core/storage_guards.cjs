@@ -7,7 +7,7 @@ const fail=code=>{throw new Error(code);};
 // This portable implementation proves POSIX ownership/mode only. Native ACL
 // verification is a separate target gate, not inferred from Windows mode bits.
 function assertPrivateDatabase(file){
- if(typeof file!=='string'||!path.isAbsolute(file)||file!==path.resolve(file)||file.includes('\0'))fail('TRUSTED_PATH_REQUIRED');
+ if(typeof file!=='string'||!path.isAbsolute(file)||file!==path.resolve(file)||file.includes('\0')||file.startsWith('\\\\?\\'))fail('TRUSTED_PATH_REQUIRED');
  if(platformActive())return platformCall('assertDatabase',[file],()=>false);
  if(typeof process.getuid!=='function')fail('PRIVATE_CUSTODY_UNVERIFIED');
  const root=path.dirname(file),owner=process.getuid(),dir=fs.lstatSync(root);

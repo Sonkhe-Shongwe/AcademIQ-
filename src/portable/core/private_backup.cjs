@@ -5,6 +5,7 @@ const fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto'),{DatabaseSync}=require('node:sqlite');
 const {migrations,academicMigrations,assessmentMigrations,personalTargetMigrations,taskManagementMigrations,taskDependencyMigrations,planningMigrations,workloadMigrations,reminderMigrations,sessionReminderMigrations,curriculumMigrations,aiConsentMigrations}=require('./sqlite_store.cjs'),{assertSchema,assertPrivateDatabase}=require('./storage_guards.cjs');
 const {validateSessionReminderLineage}=require('./reminder_lineage.cjs');
+const {toWinSqlitePath}=require('./win_long_path.cjs');
 const {MAX,fileIO:{privateDir,syncDir,writeNew,read}}=require('./file_custody.cjs');
 const DB_MAX=32*1024*1024,TOTAL=64*1024*1024,MANIFEST=512*1024;
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -15,7 +16,7 @@ const json=o=>Buffer.from(JSON.stringify(o));
 function root(p){if(typeof p!=='string'||!path.isAbsolute(p)||p!==path.resolve(p)||!platformActive()&&typeof process.getuid!=='function')fail('PRIVATE_CUSTODY_UNVERIFIED');privateDir(p);}
 function names(p){const a=platformCall('list',[p],()=>fs.readdirSync(p)).sort();if(a.length>3004)fail('BACKUP_LIMIT');return a;}
 function exact(actual,expected){if(JSON.stringify(actual)!==JSON.stringify([...expected].sort()))fail('BACKUP_INVENTORY');}
-function snapshot(file,w,academic){const schema=academic===18?aiConsentMigrations:academic===17?curriculumMigrations:academic===16?sessionReminderMigrations:academic===15?reminderMigrations:academic===14?workloadMigrations:academic===13?planningMigrations:academic===12?taskDependencyMigrations:academic===11?taskManagementMigrations:academic===10?personalTargetMigrations:academic===9?assessmentMigrations:academic===8?assessmentMigrations.slice(0,8):academic===6?academicMigrations.slice(0,6):academic?academicMigrations:migrations;if(platformActive())assertPrivateDatabase(file);const db=new DatabaseSync(file,{readOnly:true});try{
+function snapshot(file,w,academic){const schema=academic===18?aiConsentMigrations:academic===17?curriculumMigrations:academic===16?sessionReminderMigrations:academic===15?reminderMigrations:academic===14?workloadMigrations:academic===13?planningMigrations:academic===12?taskDependencyMigrations:academic===11?taskManagementMigrations:academic===10?personalTargetMigrations:academic===9?assessmentMigrations:academic===8?assessmentMigrations.slice(0,8):academic===6?academicMigrations.slice(0,6):academic?academicMigrations:migrations;if(platformActive())assertPrivateDatabase(file);const db=new DatabaseSync(toWinSqlitePath(file),{readOnly:true});try{
  const v=db.prepare('PRAGMA user_version').get().user_version;if(v!==schema.length)fail('BACKUP_SCHEMA');assertSchema(db,schema,v);
  if(db.prepare('PRAGMA integrity_check').all().some(r=>r.integrity_check!=='ok')||db.prepare('PRAGMA foreign_key_check').all().length)fail('DATABASE_INTEGRITY');
  const ledger=db.prepare('SELECT version,checksum FROM schema_migration ORDER BY version').all();if(ledger.length!==v||ledger.some((r,i)=>r.version!==i+1||r.checksum!==hash(schema[i])))fail('MIGRATION_LEDGER');
@@ -117,14 +118,14 @@ const aiWorkspaceInventory=(dir,w,source,copy=true)=>inventory(dir,w,source,copy
 function createOfflineBackup(file,custodyRoot,backupRoot,w,k,profile){
  if(platformActive())fail('V16_PLATFORM_PROFILE');
  assertPrivateDatabase(file);if(!fs.existsSync(file))fail('BACKUP_SCHEMA');
- const db=new DatabaseSync(file,{readOnly:true});
+ const db=new DatabaseSync(toWinSqlitePath(file),{readOnly:true});
  try{
   snapshot(file,w,profile);
   const adapter={withSnapshot(scope,dest,callback){
    if(scope!==w||db.prepare('PRAGMA user_version').get().user_version!==profile)fail('BACKUP_SCHEMA');
    if(db.prepare('PRAGMA page_count').get().page_count*db.prepare('PRAGMA page_size').get().page_size>DB_MAX)fail('SNAPSHOT_LIMIT');
    assertPrivateDatabase(dest);if(fs.existsSync(dest))fail('SNAPSHOT_EXISTS');
-   db.prepare('VACUUM INTO ?').run(dest);fs.chmodSync(dest,0o600);
+   db.prepare('VACUUM INTO ?').run(toWinSqlitePath(dest));fs.chmodSync(dest,0o600);
    const fd=fs.openSync(dest,'r');try{fs.fsyncSync(fd);}finally{fs.closeSync(fd);}
    return callback();
   }};

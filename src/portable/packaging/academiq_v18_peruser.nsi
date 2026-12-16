@@ -60,10 +60,12 @@ FunctionEnd
 Section "Uninstall"
   ; Only remove installed application tree under $INSTDIR and HKCU Uninstall registration.
   ; External user data directory is strictly separate and never touched.
+  Delete "$INSTDIR\native\v16_custody_worker.exe.manifest"
   RMDir /r "$INSTDIR\app"
   RMDir /r "$INSTDIR\runtime"
   RMDir /r "$INSTDIR\native"
   Delete "$INSTDIR\AcademIQ.exe"
+  Delete "$INSTDIR\AcademIQ.exe.manifest"
   Delete "$INSTDIR\app-manifest.json"
   Delete "$INSTDIR\uninstall.exe"
   RMDir "$INSTDIR"

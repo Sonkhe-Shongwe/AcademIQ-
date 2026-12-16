@@ -9,6 +9,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { execFileSync, spawn, spawnSync } = require('node:child_process');
 const { isOrdinaryWindowsUser, PINNED_CUSTODY_SHA256 } = require('../../src/portable/core/windows_ordinary_custody.cjs');
+const { LONG_PATH_AWARE_MANIFEST_XML } = require('../../src/portable/core/win_long_path.cjs');
 
 const shaFile = p => createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 
@@ -107,7 +108,9 @@ function buildStage(stageDir, version, compiledExe) {
  );
  fs.copyFileSync(PINNED_NODE_EXE, path.join(stageDir, 'runtime', 'node.exe'));
  fs.copyFileSync(PINNED_CUSTODY_EXE, path.join(stageDir, 'native', 'v16_custody_worker.exe'));
+ fs.writeFileSync(path.join(stageDir, 'native', 'v16_custody_worker.exe.manifest'), LONG_PATH_AWARE_MANIFEST_XML, 'utf8');
  fs.copyFileSync(compiledExe, path.join(stageDir, 'AcademIQ.exe'));
+ fs.writeFileSync(path.join(stageDir, 'AcademIQ.exe.manifest'), LONG_PATH_AWARE_MANIFEST_XML, 'utf8');
 
  const modelFile = path.join(stageDir, 'app', 'src', 'portable', 'core', 'models', 'academiq_org_embed_v1.json');
  const manifest = {

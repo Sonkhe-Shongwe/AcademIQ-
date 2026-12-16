@@ -904,6 +904,27 @@
       "scope": "EV-0493 ADR-084 consolidated non-elevated per-user Batches A & B (historicalP0Substituted=false): MakeNSIS 3.13 v1.0.0 clean install + PRAGMA user_version=18 + Edge DOM + installed perf (42.32 MiB RSS, 58.49 MiB AI WS, 114.43 MiB agg WS, 108 files R0 clean) + 1.0.1 in-place upgrade retention & NTFS v18 backup/restore + clean uninstall; Batch B WinRT AddToSchedule/cancel/rev/snooze/dequeue while terminated & mandatory teardown verified, while ToastNotifier.Setting=UNKNOWN (0x80131501) and History.GetHistory=0 keep FX-14/TG02 open and high-fidelity UI/UX aesthetic refinement gate retains P10/release readiness open",
       "passed": 7,
       "failed": 0
+    },
+    {
+      "ref": "docs/evidence/2026-12-16-EV-0494-adr085-long-path-fx14-contracts-and-codex-handover.md",
+      "caseIds": [
+        "TG02-E01",
+        "TG02-E02",
+        "TG02-E03",
+        "TG02-E04",
+        "TG02-E05",
+        "TG02-E06",
+        "TG05-E03",
+        "TG05-E04",
+        "TG05-E05",
+        "TG07-E01",
+        "TG07-E02",
+        "TG07-E03",
+        "TG08-E01"
+      ],
+      "scope": "EV-0494 ADR-085 under WIN_IS_ADMIN=False: resolved Windows extended-length path support > 260 chars (2/2 p9_windows_long_path_custody.test.cjs: 342-char promoted blob, 341-char backup blob, 369-char restore blob, 291-char reopened v18 DB under SxS longPathAware manifest + pinned v16_custody_worker.exe), resolved FX-14/TG02 WinRT closed-app Action Center delivery (1/1 p9_fx14_tg02_native_notifications.test.cjs: Setting=Enabled after immediate toast, closedWaitScheduledCount=0, closedWaitHistoryCount=1 tg02-e02-closed while 0 procs ran, cancellation-fence/fallback/UNKNOWN recovery, 0-residue teardown), froze & documented backend HTTP/CSRF/v18 contracts for exclusive Codex UI/UX modernization (1/1 Win + 1/1 WSL p9_backend_contract_stability.test.cjs), plus 3/3 Win E2E, 4/4 target gates, 4/4 Stage-2/watchdog, 109-file R0 clean, and 140/140 WSL/Chromium across 18 suites with zero UI edits; gates remain open pending independent adjudication and P10 held for Codex UI/UX integration",
+      "passed": 8,
+      "failed": 0
     }
   ],
   "ownerDisposition": {

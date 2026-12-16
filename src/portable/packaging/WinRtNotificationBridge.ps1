@@ -1,6 +1,6 @@
 param(
   [Parameter(Mandatory = $true)]
-  [ValidateSet('register-identity', 'check-setting', 'schedule', 'list-scheduled', 'cancel', 'query-history', 'teardown')]
+  [ValidateSet('register-identity', 'check-setting', 'show-immediate', 'schedule', 'list-scheduled', 'cancel', 'query-history', 'teardown')]
   [string]$Action,
   [string]$Aumid = 'AcademIQ.PerUser.EV0493',
   [string]$DisplayName = 'AcademIQ PerUser Test',
@@ -9,6 +9,7 @@ param(
   [string]$Tag = '',
   [string]$Group = 'academiq-ev0493',
   [int]$DelaySeconds = 12,
+  [int]$WaitReadySeconds = 0,
   [string]$Title = 'AcademIQ Scheduled Reminder',
   [string]$Body = 'Coursework session starting soon.'
 )
@@ -18,11 +19,16 @@ $ErrorActionPreference = 'Stop'
 function Get-DefaultShortcutPath {
   if ($ShortcutPath -and $ShortcutPath.Trim()) { return $ShortcutPath.Trim() }
   $programs = [Environment]::GetFolderPath('Programs')
-  return (Join-Path $programs 'AcademIQ PerUser EV0493.lnk')
+  if ($Aumid -eq 'AcademIQ.PerUser.EV0493') {
+    return (Join-Path $programs 'AcademIQ PerUser EV0493.lnk')
+  }
+  $safe = ($Aumid -replace '[^A-Za-z0-9._-]', '_')
+  return (Join-Path $programs ("AcademIQ PerUser " + $safe + ".lnk"))
 }
 
 function Load-WinRtToastTypes {
   $null = [Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime]
+  $null = [Windows.UI.Notifications.ToastNotification, Windows.UI.Notifications, ContentType = WindowsRuntime]
   $null = [Windows.UI.Notifications.ScheduledToastNotification, Windows.UI.Notifications, ContentType = WindowsRuntime]
   $null = [Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom.XmlDocument, ContentType = WindowsRuntime]
 }
@@ -40,12 +46,18 @@ public struct AqPropertyKey {
     public uint pid;
 }
 
-[StructLayout(LayoutKind.Explicit)]
+[StructLayout(LayoutKind.Explicit, Size = 24)]
 public struct AqPropVariant : IDisposable {
     [FieldOffset(0)] public ushort vt;
     [FieldOffset(8)] public IntPtr pwszVal;
     public static AqPropVariant FromString(string val) {
         return new AqPropVariant { vt = 31 /* VT_LPWSTR */, pwszVal = Marshal.StringToCoTaskMemUni(val) };
+    }
+    public string AsString() {
+        if (vt == 31 && pwszVal != IntPtr.Zero) {
+            return Marshal.PtrToStringUni(pwszVal);
+        }
+        return null;
     }
     public void Dispose() {
         if (pwszVal != IntPtr.Zero) {
@@ -83,19 +95,35 @@ internal interface IAqShellLinkW {
 
 [ComImport, InterfaceType(ComInterfaceType.InterfaceIsIUnknown), Guid("886D8EEB-8CF2-4446-8D02-CDBA1DBDCF99")]
 internal interface IAqPropertyStore {
-    int GetCount(out uint cProps);
-    int GetAt(uint iProp, out AqPropertyKey pkey);
-    int GetValue(ref AqPropertyKey key, out AqPropVariant pv);
-    int SetValue(ref AqPropertyKey key, ref AqPropVariant pv);
-    int Commit();
+    [PreserveSig] int GetCount(out uint cProps);
+    [PreserveSig] int GetAt(uint iProp, out AqPropertyKey pkey);
+    [PreserveSig] int GetValue(ref AqPropertyKey key, out AqPropVariant pv);
+    [PreserveSig] int SetValue(ref AqPropertyKey key, ref AqPropVariant pv);
+    [PreserveSig] int Commit();
 }
 
 public static class AcademIQShelLinkHelper {
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+    private static extern void SHChangeNotify(uint wEventId, uint uFlags, string dwItem1, string dwItem2);
+
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode, PreserveSig = false)]
+    private static extern void SHGetPropertyStoreFromParsingName(string pszPath, IntPtr pbc, uint flags, ref Guid riid, [MarshalAs(UnmanagedType.Interface)] out IAqPropertyStore ppv);
+
+    [DllImport("ole32.dll")]
+    private static extern int PropVariantClear(ref AqPropVariant pv);
+
+    private const uint SHCNE_CREATE = 0x00000002;
+    private const uint SHCNE_DELETE = 0x00000004;
+    private const uint SHCNE_ASSOCCHANGED = 0x08000000;
+    private const uint SHCNF_PATHW = 0x0005;
+    private const uint SHCNF_IDLIST = 0x0000;
+
     public static void CreateAumidShortcut(string shortcutPath, string targetExe, string workDir, string description, string aumid) {
         var link = (IAqShellLinkW)new AqShellLinkCoClass();
         link.SetPath(targetExe);
         link.SetWorkingDirectory(workDir);
         link.SetDescription(description);
+        link.SetIconLocation(targetExe, 0);
         var propStore = (IAqPropertyStore)link;
         var aumidKey = new AqPropertyKey { fmtid = new Guid("9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3"), pid = 5 };
         var pv = AqPropVariant.FromString(aumid);
@@ -108,13 +136,81 @@ public static class AcademIQShelLinkHelper {
             pv.Dispose();
         }
         ((IPersistFile)link).Save(shortcutPath, true);
+        SHChangeNotify(SHCNE_CREATE, SHCNF_PATHW, shortcutPath, null);
+        SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, null, null);
+    }
+
+    public static string ReadAumidFromShortcut(string shortcutPath) {
+        Guid iid = new Guid("886D8EEB-8CF2-4446-8D02-CDBA1DBDCF99");
+        IAqPropertyStore propStore;
+        SHGetPropertyStoreFromParsingName(shortcutPath, IntPtr.Zero, 0, ref iid, out propStore);
+        var aumidKey = new AqPropertyKey { fmtid = new Guid("9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3"), pid = 5 };
+        AqPropVariant pv;
+        int hrGet = propStore.GetValue(ref aumidKey, out pv);
+        if (hrGet != 0) Marshal.ThrowExceptionForHR(hrGet);
+        try {
+            return pv.AsString();
+        } finally {
+            PropVariantClear(ref pv);
+        }
+    }
+
+    public static void NotifyShortcutDeleted(string shortcutPath) {
+        SHChangeNotify(SHCNE_DELETE, SHCNF_PATHW, shortcutPath, null);
+        SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, null, null);
     }
 }
 '@
 }
 
+function Read-NotifierSettingSafe([string]$TargetAumid) {
+  try {
+    $n = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($TargetAumid)
+    $s = $n.get_Setting()
+    return @{ ok = $true; setting = $s.ToString(); hresult = $null; error = $null }
+  } catch {
+    $hr = $_.Exception.HResult
+    if ($_.Exception.InnerException) { $hr = $_.Exception.InnerException.HResult }
+    return @{
+      ok = $false
+      setting = 'UNKNOWN'
+      hresult = ('0x{0:X8}' -f $hr)
+      error = $_.Exception.Message
+    }
+  }
+}
+
+function Read-HistoryListSafe([string]$TargetAumid) {
+  $list = [Windows.UI.Notifications.ToastNotificationManager]::History.GetHistory($TargetAumid)
+  $out = @()
+  if ($null -ne $list) {
+    foreach ($item in $list) {
+      if ($null -ne $item) {
+        $exp = $null
+        try {
+          if ($item.ExpirationTime) {
+            $exp = $item.ExpirationTime.ToUniversalTime().ToString('o')
+          }
+        } catch {}
+        $out += @{ tag = $item.Tag; group = $item.Group; expiresUtc = $exp }
+      }
+    }
+  }
+  return ,$out
+}
+
+function New-ToastXmlDocument([string]$TitleText, [string]$BodyText) {
+  $safeTitle = [Security.SecurityElement]::Escape($TitleText)
+  $safeBody = [Security.SecurityElement]::Escape($BodyText)
+  $xmlStr = "<toast><visual><binding template=`"ToastGeneric`"><text>$safeTitle</text><text>$safeBody</text></binding></visual></toast>"
+  $doc = New-Object Windows.Data.Xml.Dom.XmlDocument
+  $doc.LoadXml($xmlStr)
+  return $doc
+}
+
 $lnk = Get-DefaultShortcutPath
 $aumidRegPath = "HKCU:\Software\Classes\AppUserModelId\$Aumid"
+$notifSettingsPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\$Aumid"
 
 switch ($Action) {
   'register-identity' {
@@ -124,12 +220,15 @@ switch ($Action) {
     $lnkDir = Split-Path -Parent $lnk
     if (-not (Test-Path $lnkDir)) { New-Item -ItemType Directory -Path $lnkDir -Force | Out-Null }
     [AcademIQShelLinkHelper]::CreateAumidShortcut($lnk, $ExePath, $workDir, $DisplayName, $Aumid)
+    $readBackAumid = [AcademIQShelLinkHelper]::ReadAumidFromShortcut($lnk)
     New-Item -Path $aumidRegPath -Force | Out-Null
     Set-ItemProperty -Path $aumidRegPath -Name 'DisplayName' -Value $DisplayName -Type String
+    Set-ItemProperty -Path $aumidRegPath -Name 'ShowInSettings' -Value 1 -Type DWord
     @{
-      ok = $true
+      ok = ($readBackAumid -eq $Aumid)
       action = 'register-identity'
       aumid = $Aumid
+      readBackAumid = $readBackAumid
       shortcutPath = $lnk
       shortcutExists = (Test-Path $lnk)
       aumidKeyExists = (Test-Path $aumidRegPath)
@@ -138,23 +237,65 @@ switch ($Action) {
 
   'check-setting' {
     Load-WinRtToastTypes
+    $sw = [Diagnostics.Stopwatch]::StartNew()
+    $attempts = 0
+    $last = $null
+    $deadlineMs = [Math]::Max(0, $WaitReadySeconds) * 1000
+    do {
+      $attempts++
+      $last = Read-NotifierSettingSafe -TargetAumid $Aumid
+      if ($last.ok) { break }
+      if ($sw.ElapsedMilliseconds -ge $deadlineMs) { break }
+      Start-Sleep -Milliseconds 300
+    } while ($true)
+    $sw.Stop()
+    @{
+      ok = $last.ok
+      action = 'check-setting'
+      aumid = $Aumid
+      setting = $last.setting
+      hresult = $last.hresult
+      error = $last.error
+      attempts = $attempts
+      elapsedMs = [int]$sw.ElapsedMilliseconds
+    } | ConvertTo-Json -Compress
+  }
+
+  'show-immediate' {
+    if (-not $Tag) { throw 'TAG_REQUIRED' }
+    Load-WinRtToastTypes
     try {
+      $doc = New-ToastXmlDocument -TitleText $Title -BodyText $Body
+      $toast = New-Object Windows.UI.Notifications.ToastNotification($doc)
+      $toast.Tag = $Tag
+      $toast.Group = $Group
       $notifier = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($Aumid)
-      $setting = $notifier.Setting.ToString()
+      $notifier.Show($toast)
+      $shownAt = [DateTimeOffset]::UtcNow.ToString('o')
+      Start-Sleep -Milliseconds 350
+      $settingInfo = Read-NotifierSettingSafe -TargetAumid $Aumid
+      $histList = Read-HistoryListSafe -TargetAumid $Aumid
       @{
         ok = $true
-        action = 'check-setting'
+        action = 'show-immediate'
         aumid = $Aumid
-        setting = $setting
-        hresult = $null
-      } | ConvertTo-Json -Compress
+        tag = $Tag
+        group = $Group
+        shownAtUtc = $shownAt
+        setting = $settingInfo.setting
+        settingHresult = $settingInfo.hresult
+        historyCount = $histList.Count
+        history = $histList
+      } | ConvertTo-Json -Depth 4 -Compress
     } catch {
+      $hr = $_.Exception.HResult
+      if ($_.Exception.InnerException) { $hr = $_.Exception.InnerException.HResult }
       @{
         ok = $false
-        action = 'check-setting'
+        action = 'show-immediate'
         aumid = $Aumid
-        setting = 'UNKNOWN'
-        hresult = ('0x{0:X8}' -f ($_.Exception.HResult))
+        tag = $Tag
+        hresult = ('0x{0:X8}' -f $hr)
         error = $_.Exception.Message
       } | ConvertTo-Json -Compress
     }
@@ -164,17 +305,14 @@ switch ($Action) {
     if (-not $Tag) { throw 'TAG_REQUIRED' }
     Load-WinRtToastTypes
     try {
-      $safeTitle = [Security.SecurityElement]::Escape($Title)
-      $safeBody = [Security.SecurityElement]::Escape($Body)
-      $xmlStr = "<toast><visual><binding template=`"ToastGeneric`"><text>$safeTitle</text><text>$safeBody</text></binding></visual></toast>"
-      $doc = New-Object Windows.Data.Xml.Dom.XmlDocument
-      $doc.LoadXml($xmlStr)
+      $doc = New-ToastXmlDocument -TitleText $Title -BodyText $Body
       $fireAt = [DateTimeOffset]::UtcNow.AddSeconds($DelaySeconds)
       $toast = New-Object Windows.UI.Notifications.ScheduledToastNotification($doc, $fireAt)
       $toast.Tag = $Tag
       $toast.Group = $Group
       $notifier = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($Aumid)
       $notifier.AddToSchedule($toast)
+      $settingInfo = Read-NotifierSettingSafe -TargetAumid $Aumid
       $scheduled = @($notifier.GetScheduledToastNotifications() | Where-Object { $_.Group -eq $Group } | ForEach-Object {
         @{ tag = $_.Tag; group = $_.Group; deliveryTimeUtc = $_.DeliveryTime.ToUniversalTime().ToString('o') }
       })
@@ -185,16 +323,20 @@ switch ($Action) {
         tag = $Tag
         group = $Group
         deliveryTimeUtc = $fireAt.ToString('o')
+        setting = $settingInfo.setting
+        settingHresult = $settingInfo.hresult
         scheduledCount = $scheduled.Count
         scheduled = $scheduled
       } | ConvertTo-Json -Depth 4 -Compress
     } catch {
+      $hr = $_.Exception.HResult
+      if ($_.Exception.InnerException) { $hr = $_.Exception.InnerException.HResult }
       @{
         ok = $false
         action = 'schedule'
         aumid = $Aumid
         tag = $Tag
-        hresult = ('0x{0:X8}' -f ($_.Exception.HResult))
+        hresult = ('0x{0:X8}' -f $hr)
         error = $_.Exception.Message
       } | ConvertTo-Json -Compress
     }
@@ -241,12 +383,14 @@ switch ($Action) {
         scheduled = $after
       } | ConvertTo-Json -Depth 4 -Compress
     } catch {
+      $hr = $_.Exception.HResult
+      if ($_.Exception.InnerException) { $hr = $_.Exception.InnerException.HResult }
       @{
         ok = $false
         action = 'cancel'
         aumid = $Aumid
         tag = $Tag
-        hresult = ('0x{0:X8}' -f ($_.Exception.HResult))
+        hresult = ('0x{0:X8}' -f $hr)
         error = $_.Exception.Message
       } | ConvertTo-Json -Compress
     }
@@ -255,30 +399,33 @@ switch ($Action) {
   'query-history' {
     Load-WinRtToastTypes
     try {
+      $settingInfo = Read-NotifierSettingSafe -TargetAumid $Aumid
       $notifier = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($Aumid)
       $scheduled = @($notifier.GetScheduledToastNotifications() | ForEach-Object {
         @{ tag = $_.Tag; group = $_.Group; deliveryTimeUtc = $_.DeliveryTime.ToUniversalTime().ToString('o') }
       })
-      $histList = @([Windows.UI.Notifications.ToastNotificationManager]::History.GetHistory($Aumid) | ForEach-Object {
-        @{ tag = $_.Tag; group = $_.Group; expiresUtc = if ($_.ExpirationTime) { $_.ExpirationTime.ToUniversalTime().ToString('o') } else { $null } }
-      })
+      $histList = Read-HistoryListSafe -TargetAumid $Aumid
       @{
         ok = $true
         action = 'query-history'
         aumid = $Aumid
+        setting = $settingInfo.setting
+        settingHresult = $settingInfo.hresult
         scheduledCount = $scheduled.Count
         scheduled = $scheduled
         historyCount = $histList.Count
         history = $histList
       } | ConvertTo-Json -Depth 4 -Compress
     } catch {
+      $hr = $_.Exception.HResult
+      if ($_.Exception.InnerException) { $hr = $_.Exception.InnerException.HResult }
       @{
         ok = $false
         action = 'query-history'
         aumid = $Aumid
         scheduledCount = 0
         historyCount = 0
-        hresult = ('0x{0:X8}' -f ($_.Exception.HResult))
+        hresult = ('0x{0:X8}' -f $hr)
         error = $_.Exception.Message
       } | ConvertTo-Json -Compress
     }
@@ -294,31 +441,59 @@ switch ($Action) {
         $notifier.RemoveFromSchedule($item)
         $schedCleared++
       }
-      [Windows.UI.Notifications.ToastNotificationManager]::History.Clear($Aumid)
+      $histMgr = [Windows.UI.Notifications.ToastNotificationManager]::History
+      foreach ($hItem in (Read-HistoryListSafe -TargetAumid $Aumid)) {
+        try {
+          if ($hItem.group) { $histMgr.Remove($hItem.tag, $hItem.group, $Aumid) }
+          else { $histMgr.Remove($hItem.tag) }
+        } catch {}
+      }
+      $histMgr.Clear($Aumid)
       $histCleared = $true
     } catch {
-      # Keep going so shortcut & HKCU key are always removed
+      # Keep going so shortcut & HKCU keys are always removed
     }
-    if (Test-Path $lnk) { Remove-Item -Path $lnk -Force -ErrorAction SilentlyContinue }
+    if (Test-Path $lnk) {
+      Remove-Item -Path $lnk -Force -ErrorAction SilentlyContinue
+      try {
+        Ensure-ShellLinkHelper
+        [AcademIQShelLinkHelper]::NotifyShortcutDeleted($lnk)
+      } catch {}
+    }
     if (Test-Path $aumidRegPath) { Remove-Item -Path $aumidRegPath -Recurse -Force -ErrorAction SilentlyContinue }
+    if ($Aumid -like 'AcademIQ.PerUser.*' -and (Test-Path $notifSettingsPath)) {
+      Remove-Item -Path $notifSettingsPath -Recurse -Force -ErrorAction SilentlyContinue
+    }
 
     $remSched = 0
     $remHist = 0
-    try {
-      Load-WinRtToastTypes
-      $n2 = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($Aumid)
-      $remSched = @($n2.GetScheduledToastNotifications()).Count
-      $remHist = @([Windows.UI.Notifications.ToastNotificationManager]::History.GetHistory($Aumid)).Count
-    } catch { }
+    for ($i = 0; $i -lt 20; $i++) {
+      try {
+        Load-WinRtToastTypes
+        $n2 = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($Aumid)
+        $remSched = @($n2.GetScheduledToastNotifications()).Count
+        $remHist = (Read-HistoryListSafe -TargetAumid $Aumid).Count
+        if ($remSched -eq 0 -and $remHist -eq 0) { break }
+        if ($remHist -gt 0 -and ($i -eq 5 -or $i -eq 12)) {
+          $hm = [Windows.UI.Notifications.ToastNotificationManager]::History
+          foreach ($hi in (Read-HistoryListSafe -TargetAumid $Aumid)) {
+            try { if ($hi.group) { $hm.Remove($hi.tag, $hi.group, $Aumid) } } catch {}
+          }
+          $hm.Clear($Aumid)
+        }
+      } catch { break }
+      Start-Sleep -Milliseconds 150
+    }
 
     @{
-      ok = (-not (Test-Path $lnk)) -and (-not (Test-Path $aumidRegPath)) -and ($remSched -eq 0) -and ($remHist -eq 0)
+      ok = (-not (Test-Path $lnk)) -and (-not (Test-Path $aumidRegPath)) -and (-not (Test-Path $notifSettingsPath)) -and ($remSched -eq 0) -and ($remHist -eq 0)
       action = 'teardown'
       aumid = $Aumid
       scheduledCleared = $schedCleared
       historyCleared = $histCleared
       shortcutExists = (Test-Path $lnk)
       aumidKeyExists = (Test-Path $aumidRegPath)
+      notifSettingsKeyExists = (Test-Path $notifSettingsPath)
       remainingScheduledCount = $remSched
       remainingHistoryCount = $remHist
     } | ConvertTo-Json -Compress

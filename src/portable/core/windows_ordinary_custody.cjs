@@ -6,6 +6,7 @@ const path = require('node:path');
 const { createHash, randomUUID } = require('node:crypto');
 const { spawnSync } = require('node:child_process');
 const { openV16CustodyWorker } = require('./v16_custody_worker.cjs');
+const { ensureSideBySideLongPathManifest, isWindowsLongPathsEnabled } = require('./win_long_path.cjs');
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..', '..');
 const PINNED_CUSTODY_EXE = path.join(
@@ -44,9 +45,51 @@ function isOrdinaryWindowsUser() {
  return res.status === 0 && res.stdout.trim().toLowerCase() === 'false';
 }
 
+function hasLongPathManifest(exePath) {
+ try {
+  const mPath = exePath + '.manifest';
+  return fs.existsSync(mPath) && fs.readFileSync(mPath, 'utf8').includes('<longPathAware');
+ } catch {
+  return false;
+ }
+}
+
+function resolveLongPathAwareCustodyExe(verifiedExe, options = {}) {
+ if (options?.longPathAware === false) {
+  return { exe: verifiedExe, longPathManifestActive: hasLongPathManifest(verifiedExe) };
+ }
+ if (hasLongPathManifest(verifiedExe)) {
+  return { exe: verifiedExe, longPathManifestActive: true };
+ }
+ const runtimeDir = options?.runtimeStagingDir
+  ? path.resolve(options.runtimeStagingDir)
+  : path.join(REPO_ROOT, '.academiq-local', 'v16-lpa-runtime');
+ fs.mkdirSync(runtimeDir, { recursive: true });
+ const stagedExe = path.join(runtimeDir, 'v16_custody_worker.exe');
+ let needsCopy = !fs.existsSync(stagedExe);
+ if (!needsCopy) {
+  try {
+   const actualSha = createHash('sha256').update(fs.readFileSync(stagedExe)).digest('hex');
+   needsCopy = actualSha !== PINNED_CUSTODY_SHA256;
+  } catch {
+   needsCopy = true;
+  }
+ }
+ if (needsCopy) {
+  const tmpExe = stagedExe + '.tmp-' + process.pid;
+  fs.copyFileSync(verifiedExe, tmpExe);
+  fs.renameSync(tmpExe, stagedExe);
+ }
+ ensureSideBySideLongPathManifest(stagedExe);
+ const reverifiedExe = resolveVerifiedCustodyExe(stagedExe);
+ return { exe: reverifiedExe, longPathManifestActive: hasLongPathManifest(reverifiedExe) };
+}
+
 /** Provision or reopen a private ordinary-user NTFS-ACL v16 custody scope for Windows target verification. */
 function openOrdinaryWindowsCustody(baseDir = os.tmpdir(), options = {}) {
- const exe = resolveVerifiedCustodyExe(options?.executablePath);
+ const baseExe = resolveVerifiedCustodyExe(options?.executablePath);
+ const { exe, longPathManifestActive } = resolveLongPathAwareCustodyExe(baseExe, options);
+ const osLongPathsEnabled = isWindowsLongPathsEnabled();
  const existingFixtureDir = options?.existingFixtureDir ? path.resolve(options.existingFixtureDir) : null;
  let outerDir = null;
  let fixtureDir = null;
@@ -62,7 +105,7 @@ function openOrdinaryWindowsCustody(baseDir = os.tmpdir(), options = {}) {
   const nonce = randomUUID().replaceAll('-', '');
 
   const prep = spawnSync(exe, ['--prepare-fixture', fixtureDir, nonce], {
-   cwd: outerDir,
+   cwd: path.dirname(exe),
    env: childEnv,
    input: 'AQ-ADMIT\t' + nonce + '\n',
    encoding: 'utf8',
@@ -79,7 +122,7 @@ function openOrdinaryWindowsCustody(baseDir = os.tmpdir(), options = {}) {
  const worker = openV16CustodyWorker({
   roots: [activeDir, dataDir],
   executable: exe,
-  cwd: fixtureDir,
+  cwd: path.dirname(exe),
   env: childEnv,
   admit: () => true,
   admitChild: pid => Number.isInteger(pid) && pid > 0,
@@ -91,6 +134,8 @@ function openOrdinaryWindowsCustody(baseDir = os.tmpdir(), options = {}) {
  return Object.freeze({
   executable: exe,
   executableSha256: PINNED_CUSTODY_SHA256,
+  longPathManifestActive,
+  osLongPathsEnabled,
   outerDir,
   fixtureDir,
   activeDir,
@@ -117,6 +162,7 @@ function openOrdinaryWindowsCustody(baseDir = os.tmpdir(), options = {}) {
 module.exports = {
  PINNED_CUSTODY_SHA256,
  resolveVerifiedCustodyExe,
+ resolveLongPathAwareCustodyExe,
  isOrdinaryWindowsUser,
  openOrdinaryWindowsCustody
 };
