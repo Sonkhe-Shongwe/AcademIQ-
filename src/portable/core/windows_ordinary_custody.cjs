@@ -1,0 +1,111 @@
+"use strict";
+// P9 ordinary-user Windows x64 NTFS private-ACL custody bridge reusing the SHA-256 verified Rust v16_custody_worker.exe.
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { createHash, randomUUID } = require('node:crypto');
+const { spawnSync } = require('node:child_process');
+const { openV16CustodyWorker } = require('./v16_custody_worker.cjs');
+
+const REPO_ROOT = path.resolve(__dirname, '..', '..', '..');
+const PINNED_CUSTODY_EXE = path.join(
+ REPO_ROOT,
+ '.academiq-local',
+ 'p4-ane-0475',
+ '.academiq-local',
+ 'p4-ane-0434',
+ 'windows-attempt',
+ 'v16_custody_worker.exe'
+);
+const PINNED_CUSTODY_SHA256 = '314b8b222f0ca1bd2a09ee3bdc8d2a1fce4dbd8f4ac760e077f1a98b3d224575';
+
+function resolveVerifiedCustodyExe() {
+ if (process.platform !== 'win32') throw Error('WINDOWS_PLATFORM_REQUIRED');
+ if (!fs.existsSync(PINNED_CUSTODY_EXE)) throw Error('PINNED_CUSTODY_WORKER_MISSING');
+ const actualSha = createHash('sha256').update(fs.readFileSync(PINNED_CUSTODY_EXE)).digest('hex');
+ if (actualSha !== PINNED_CUSTODY_SHA256) throw Error('PINNED_CUSTODY_WORKER_DIGEST_MISMATCH');
+ return PINNED_CUSTODY_EXE;
+}
+
+/** Verify current Windows process token does NOT hold built-in Administrators privilege. */
+function isOrdinaryWindowsUser() {
+ if (process.platform !== 'win32') return false;
+ const res = spawnSync(
+  'powershell.exe',
+  [
+   '-NoProfile',
+   '-NonInteractive',
+   '-Command',
+   '[Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)'
+  ],
+  { encoding: 'utf8', windowsHide: true }
+ );
+ return res.status === 0 && res.stdout.trim().toLowerCase() === 'false';
+}
+
+/** Provision and open a private ordinary-user NTFS-ACL v16 custody scope for Windows target verification. */
+function openOrdinaryWindowsCustody(baseDir = os.tmpdir()) {
+ const exe = resolveVerifiedCustodyExe();
+ const outerDir = fs.mkdtempSync(path.join(baseDir, 'aq-win-custody-'));
+ const fixtureDir = path.join(outerDir, 'v16-fixture');
+ const nonce = randomUUID().replaceAll('-', '');
+ const childEnv = { SystemRoot: process.env.SystemRoot || 'C:\\Windows' };
+
+ const prep = spawnSync(exe, ['--prepare-fixture', fixtureDir, nonce], {
+  cwd: outerDir,
+  env: childEnv,
+  input: 'AQ-ADMIT\t' + nonce + '\n',
+  encoding: 'utf8',
+  windowsHide: true
+ });
+ if (prep.status !== 0) {
+  try { fs.rmSync(outerDir, { recursive: true, force: true }); } catch {}
+  throw Error('PREPARE_FIXTURE_FAILED:' + String(prep.status) + ':' + (prep.stderr || '').trim());
+ }
+
+ const activeDir = path.join(fixtureDir, 'active');
+ const dataDir = path.join(fixtureDir, 'fixture-data');
+ const worker = openV16CustodyWorker({
+  roots: [activeDir, dataDir],
+  executable: exe,
+  cwd: fixtureDir,
+  env: childEnv,
+  admit: () => true,
+  admitChild: pid => Number.isInteger(pid) && pid > 0,
+  synthetic: true,
+  consoleDetached: true
+ });
+
+ let closed = false;
+ return Object.freeze({
+  executable: exe,
+  executableSha256: PINNED_CUSTODY_SHA256,
+  outerDir,
+  fixtureDir,
+  activeDir,
+  dataDir,
+  custody: worker.custody,
+  run: fn => worker.custody.run(fn),
+  settlement: worker.settlement,
+  close(cleanup = true) {
+   if (closed) return;
+   closed = true;
+   try {
+    worker.close();
+    const s = worker.settlement();
+    if (!s.exitObserved || !s.clean) throw Error('CUSTODY_WORKER_UNCLEAN_EXIT');
+   } finally {
+    if (cleanup) {
+     try { fs.rmSync(outerDir, { recursive: true, force: true }); } catch {}
+    }
+   }
+  }
+ });
+}
+
+module.exports = {
+ PINNED_CUSTODY_SHA256,
+ resolveVerifiedCustodyExe,
+ isOrdinaryWindowsUser,
+ openOrdinaryWindowsCustody
+};

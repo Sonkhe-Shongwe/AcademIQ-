@@ -159,6 +159,9 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
    : {})
  });
  const testFaultProbe = typeof options.testFaultProbe === 'function' ? options.testFaultProbe : null;
+ if (options.custodyScope !== undefined && typeof options.custodyScope !== 'function') fail('INVALID_INPUT');
+ const custodyScope = options.custodyScope ?? (fn => fn());
+ const runTx = fn => custodyScope(() => store.transaction(workspaceId, fn));
  const runner = createAiWorkerRunner({
   workerCommand: options.workerCommand,
   workerScript: options.workerScript,
@@ -172,18 +175,20 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
  });
 
  function readVerifiedBlob(rev) {
-  const blobsDir = path.join(custodyRoot, workspaceId, 'blobs');
-  const blobPath = path.join(blobsDir, rev.storage_key + '.blob');
-  fileIO.privateDir(blobsDir);
-  const bytes = fileIO.read(blobPath, MAX);
-  if (bytes.length !== rev.byte_length || sha256(bytes) !== rev.sha256) fail('FILE_INTEGRITY');
-  return bytes;
+  return custodyScope(() => {
+   const blobsDir = path.join(custodyRoot, workspaceId, 'blobs');
+   const blobPath = path.join(blobsDir, rev.storage_key + '.blob');
+   fileIO.privateDir(blobsDir);
+   const bytes = fileIO.read(blobPath, MAX);
+   if (bytes.length !== rev.byte_length || sha256(bytes) !== rev.sha256) fail('FILE_INTEGRITY');
+   return bytes;
+  });
  }
 
  function runIdempotent(op, commandId, digestPayload, fn) {
   if (!ID_RE.test(String(commandId ?? ''))) fail('INVALID_COMMAND');
   const reqDigest = sha256(canonical({ op, workspaceId, ...digestPayload }));
-  return store.transaction(workspaceId, tx => {
+  return runTx(tx => {
    const prior = tx.readReceipt(commandId);
    if (prior) {
     if (prior.digest !== reqDigest) fail('IDEMPOTENCY_MISMATCH');
@@ -228,7 +233,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
 
  function organizationStatus(moduleId) {
   if (!ID_RE.test(String(moduleId ?? ''))) fail('INVALID_INPUT');
-  return store.transaction(workspaceId, tx => {
+  return runTx(tx => {
    tx.academic.moduleOverview(moduleId);
    const consents = tx.academic.listAiConsents ? tx.academic.listAiConsents(moduleId) : [];
    const active = tx.academic.activeAiConsent ? tx.academic.activeAiConsent(moduleId, provider.id, provider.modelDigest) : null;
@@ -277,7 +282,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   );
 
   // 1. Validate durable consent receipt, module scope, stale versions, and headroom BEFORE worker launch
-  const pre = store.transaction(workspaceId, tx => {
+  const pre = runTx(tx => {
    const prior = tx.readReceipt(input.commandId);
    if (prior) {
     if (prior.digest !== reqDigest) fail('IDEMPOTENCY_MISMATCH');
@@ -317,7 +322,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   const doc = extractPagesFromBytes(bytes, pre.target.rev.media_type);
 
   const jobCommandId = input.commandId + '-begin';
-  const began = store.transaction(workspaceId, tx => {
+  const began = runTx(tx => {
    const priorBegin = tx.readReceipt(jobCommandId);
    if (priorBegin) return priorBegin.result;
    const beginCmd = {
@@ -380,7 +385,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
    }
   }
 
-  return store.transaction(workspaceId, tx => {
+  return runTx(tx => {
    const existing = tx.readReceipt(input.commandId);
    if (existing) {
     if (existing.digest !== reqDigest) fail('IDEMPOTENCY_MISMATCH');
@@ -498,7 +503,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   const versions = normalizeVersions(expectedVersions);
   const reqDigest = sha256(canonical({ op: 'CancelProposal', workspaceId, commandId, jobId, expectedVersions: Object.fromEntries(versions) }));
   runner.cancelActive();
-  return store.transaction(workspaceId, tx => {
+  return runTx(tx => {
    const prior = tx.readReceipt(commandId);
    if (prior) {
     if (prior.digest !== reqDigest) fail('IDEMPOTENCY_MISMATCH');
@@ -541,7 +546,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   );
 
   if (input.operation === 'PROPOSE_ORGANIZATION') {
-   return store.transaction(workspaceId, tx => {
+   return runTx(tx => {
     const prior = tx.readReceipt(input.commandId);
     if (prior) {
      if (prior.digest !== reqDigest) fail('IDEMPOTENCY_MISMATCH');
@@ -573,7 +578,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
    });
   }
 
-  const pre = store.transaction(workspaceId, tx => {
+  const pre = runTx(tx => {
    const prior = tx.readReceipt(input.commandId);
    if (prior) {
     if (prior.digest !== reqDigest) fail('IDEMPOTENCY_MISMATCH');
@@ -590,7 +595,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   if (containsPrivatePath(extracted.candidates, custodyRoot)) fail('CONFLICT');
 
   const beginCmdId = input.commandId + '-begin';
-  const beginRes = store.transaction(workspaceId, tx => {
+  const beginRes = runTx(tx => {
    const prior = tx.readReceipt(beginCmdId);
    if (prior) return prior.result;
    const cmd = {
@@ -610,7 +615,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
    return res;
   });
 
-  return store.transaction(workspaceId, tx => {
+  return runTx(tx => {
    const prior = tx.readReceipt(input.commandId);
    if (prior) {
     if (prior.digest !== reqDigest) fail('IDEMPOTENCY_MISMATCH');

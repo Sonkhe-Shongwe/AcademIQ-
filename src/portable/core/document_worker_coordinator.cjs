@@ -122,15 +122,18 @@ function openBoundedExtractionCoordinator(store, custodyRoot, workspaceId, optio
   ? options.maxStdoutBytes
   : DEFAULT_MAX_STDOUT_BYTES;
  const workerScriptPath = typeof options.workerScriptPath === 'string' && options.workerScriptPath ? options.workerScriptPath : WORKER_SCRIPT;
+ if (options.custodyScope !== undefined && typeof options.custodyScope !== 'function') fail('INVALID_INPUT');
+ const custodyScope = options.custodyScope ?? (fn => fn());
+ const runTx = fn => custodyScope(() => store.transaction(workspaceId, fn));
 
  // Reconcile any previously RUNNING jobs left by an abrupt process termination.
- const recoveredOnStartup = store.transaction(workspaceId, tx => {
+ const recoveredOnStartup = runTx(tx => {
   const probe = tx.academic.reconcileInterruptedJobs(null);
   if (probe.count === 0) return probe;
   return null;
  });
  if (recoveredOnStartup === null) {
-  store.transaction(workspaceId, tx => {
+  runTx(tx => {
    const cmdId = 'recov-' + randomUUID();
    const wv = tx.getVersion(workspaceId);
    const recCmd = { commandId: cmdId, operation: 'RecoverInterruptedJobs', expectedVersions: { [workspaceId]: wv }, payload: {} };
@@ -232,7 +235,7 @@ function openBoundedExtractionCoordinator(store, custodyRoot, workspaceId, optio
   const cmdDigest = sha256(JSON.stringify({ commandId: input.commandId, operation: 'StartExtraction', expectedVersions: expectedMap, payload }));
 
   const beginCmdId = ('b-' + input.commandId).slice(0, 96);
-  const meta = store.transaction(workspaceId, tx => {
+  const meta = runTx(tx => {
    const prior = tx.readReceipt(input.commandId);
    if (prior) {
     if (prior.digest !== cmdDigest) fail('IDEMPOTENCY_MISMATCH');
@@ -265,13 +268,13 @@ function openBoundedExtractionCoordinator(store, custodyRoot, workspaceId, optio
   const blobFile = path.join(custodyRoot, workspaceId, 'blobs', meta.rev.storage_key + '.blob');
   let bytes;
   try {
-   bytes = fileIO.read(blobFile, MAX);
+   bytes = custodyScope(() => fileIO.read(blobFile, MAX));
   } catch {
    bytes = null;
   }
   const actualDigest = bytes ? sha256(bytes) : null;
   if (!bytes || bytes.length !== meta.rev.byte_length || actualDigest !== meta.rev.sha256) {
-   return store.transaction(workspaceId, tx => {
+   return runTx(tx => {
     const existing = tx.readReceipt(input.commandId);
     if (existing) return existing.result;
     const wv = tx.getVersion(workspaceId);
@@ -341,7 +344,7 @@ function openBoundedExtractionCoordinator(store, custodyRoot, workspaceId, optio
    }
   }
 
-  return store.transaction(workspaceId, tx => {
+  return runTx(tx => {
    const existing = tx.readReceipt(input.commandId);
    if (existing) {
     if (existing.digest !== cmdDigest) fail('IDEMPOTENCY_MISMATCH');
@@ -399,7 +402,7 @@ function openBoundedExtractionCoordinator(store, custodyRoot, workspaceId, optio
   const payload = { jobId: input.jobId };
   const cmdDigest = sha256(JSON.stringify({ commandId: input.commandId, operation: 'CancelJob', expectedVersions: expectedMap, payload }));
 
-  const pre = store.transaction(workspaceId, tx => {
+  const pre = runTx(tx => {
    const prior = tx.readReceipt(input.commandId);
    if (prior) {
     if (prior.digest !== cmdDigest) fail('IDEMPOTENCY_MISMATCH');
@@ -427,7 +430,7 @@ function openBoundedExtractionCoordinator(store, custodyRoot, workspaceId, optio
    reaped = true;
   }
 
-  return store.transaction(workspaceId, tx => {
+  return runTx(tx => {
    const prior = tx.readReceipt(input.commandId);
    if (prior) {
     if (prior.digest !== cmdDigest) fail('IDEMPOTENCY_MISMATCH');
@@ -455,7 +458,7 @@ function openBoundedExtractionCoordinator(store, custodyRoot, workspaceId, optio
   const payload = { candidateId: input.candidateId, decision: input.decision, rationale: input.rationale };
   const cmdDigest = sha256(JSON.stringify({ commandId: input.commandId, operation: 'ReviewCandidate', expectedVersions: expectedMap, payload }));
 
-  return store.transaction(workspaceId, tx => {
+  return runTx(tx => {
    const prior = tx.readReceipt(input.commandId);
    if (prior) {
     if (prior.digest !== cmdDigest) fail('IDEMPOTENCY_MISMATCH');
@@ -485,7 +488,7 @@ function openBoundedExtractionCoordinator(store, custodyRoot, workspaceId, optio
   const payload = { candidateId: input.candidateId };
   const cmdDigest = sha256(JSON.stringify({ commandId: input.commandId, operation: 'ReopenCandidate', expectedVersions: expectedMap, payload }));
 
-  return store.transaction(workspaceId, tx => {
+  return runTx(tx => {
    const prior = tx.readReceipt(input.commandId);
    if (prior) {
     if (prior.digest !== cmdDigest) fail('IDEMPOTENCY_MISMATCH');
@@ -500,9 +503,9 @@ function openBoundedExtractionCoordinator(store, custodyRoot, workspaceId, optio
   });
  }
 
- const listJobs = moduleId => store.transaction(workspaceId, tx => tx.academic.listExtractionJobs(moduleId));
- const listCandidates = moduleId => store.transaction(workspaceId, tx => tx.academic.candidatesWithAnchors(moduleId));
- const jobById = jobId => store.transaction(workspaceId, tx => tx.academic.jobById(jobId));
+ const listJobs = moduleId => runTx(tx => tx.academic.listExtractionJobs(moduleId));
+ const listCandidates = moduleId => runTx(tx => tx.academic.candidatesWithAnchors(moduleId));
+ const jobById = jobId => runTx(tx => tx.academic.jobById(jobId));
 
  return Object.freeze({
   startExtraction,

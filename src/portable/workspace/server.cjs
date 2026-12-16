@@ -3,6 +3,7 @@
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const {createHash,createHmac,randomBytes,randomUUID,timingSafeEqual}=require('node:crypto');
 const {openAcademicStore,openAssessmentStore,openPersonalTargetStore,openTaskManagementStore,openTaskDependencyStore,openWorkloadStore,openSessionReminderStore,openCurriculumStore,openAiWorkspaceStore}=require('../core/sqlite_store.cjs');
+const {platformActive}=require('../core/v16_platform_custody.cjs');
 const {createBoundary,createDispatcher}=require('../core/command_boundary.cjs');
 const {handlers,operations,p2Operations,p2TargetOperations,p2TaskOperations,p2DependencyOperations,p3PlanOperations}=require('../core/academic_records.cjs');
 const {render}=require('./views.cjs');
@@ -367,24 +368,33 @@ function openCurriculumWorkspace({dbFile,custodyRoot,workspaceId='workspace',sel
   return openWorkspaceInternal(null,{assessment:true,personalTargets:true,taskManagement:true,taskDependencies:true,calendar:true},null,{store,workspaceId,importer,coordinator,listHandles},{service:updateService,listReminderOperations:()=>worker.list('',100)},{service:curriculumService});
  }catch(e){store.close();throw e;}
 }
-function openOrganizationWorkspace({dbFile,custodyRoot,workspaceId='workspace',selectionRegistry,handles=[],workerOptions={}}){
- if(typeof dbFile!=='string'||!dbFile||typeof custodyRoot!=='string'||!custodyRoot||!selectionRegistry||!Array.isArray(handles))throw Error('INVALID_PROFILE');
+function openOrganizationWorkspace({dbFile,custodyRoot,workspaceId='workspace',selectionRegistry,handles=[],workerOptions={},custodyScope}){
+ if(typeof dbFile!=='string'||!dbFile||typeof custodyRoot!=='string'||!custodyRoot||!selectionRegistry||!Array.isArray(handles)||(custodyScope!==undefined&&typeof custodyScope!=='function'))throw Error('INVALID_PROFILE');
  const {openDocumentImporter}=require('../core/document_import.cjs');
  const {openBoundedExtractionCoordinator}=require('../core/document_worker_coordinator.cjs');
  const {openAcademicUpdateService}=require('../core/academic_updates.cjs');
  const {openCurriculumService}=require('../core/curriculum_records.cjs');
  const {openOptionalIntelligenceService}=require('../core/optional_intelligence.cjs');
- const store=openAiWorkspaceStore(dbFile);
+ const runScope=custodyScope?(fn=>platformActive()?fn():custodyScope(fn)):(fn=>fn());
+ const rawStore=runScope(()=>openAiWorkspaceStore(dbFile));
+ const store=custodyScope?Object.freeze({
+  initialize:(id,label,zone)=>runScope(()=>rawStore.initialize(id,label,zone)),
+  transaction:(scope,fn)=>runScope(()=>rawStore.transaction(scope,fn)),
+  withSnapshot:(scope,dest,fn)=>runScope(()=>rawStore.withSnapshot(scope,dest,fn)),
+  reminderWorker:scope=>rawStore.reminderWorker(scope),
+  close:()=>runScope(()=>rawStore.close())
+ }):rawStore;
  try{
   try{store.transaction(workspaceId,()=>{});}catch(e){if(e.message!=='UNKNOWN_WORKSPACE')throw e;store.initialize(workspaceId,'Academic workspace','UTC');}
-  const importer=openDocumentImporter(store,custodyRoot,workspaceId,selectionRegistry);
-  const coordinator=openBoundedExtractionCoordinator(store,custodyRoot,workspaceId,workerOptions);
+  const importer=runScope(()=>openDocumentImporter(store,custodyRoot,workspaceId,selectionRegistry));
+  const importWrapped=custodyScope?Object.freeze({importDocument:input=>runScope(()=>importer.importDocument(input))}):importer;
+  const coordinator=openBoundedExtractionCoordinator(store,custodyRoot,workspaceId,{...workerOptions,custodyScope:runScope});
   const updateService=openAcademicUpdateService(store,workspaceId);
   const curriculumService=openCurriculumService(store,workspaceId);
-  const orgService=openOptionalIntelligenceService(store,custodyRoot,workspaceId);
+  const orgService=openOptionalIntelligenceService(store,custodyRoot,workspaceId,{custodyScope:runScope});
   const worker=store.reminderWorker(workspaceId);
   const listHandles=()=>handles.map(h=>Object.freeze({handle:String(h.handle),label:String(h.label)}));
-  return openWorkspaceInternal(null,{assessment:true,personalTargets:true,taskManagement:true,taskDependencies:true,calendar:true},null,{store,workspaceId,importer,coordinator,listHandles},{service:updateService,listReminderOperations:()=>worker.list('',100)},{service:curriculumService},{service:orgService});
+  return openWorkspaceInternal(null,{assessment:true,personalTargets:true,taskManagement:true,taskDependencies:true,calendar:true},null,{store,workspaceId,importer:importWrapped,coordinator,listHandles},{service:updateService,listReminderOperations:()=>runScope(()=>worker.list('',100))},{service:curriculumService},{service:orgService});
  }catch(e){store.close();throw e;}
 }
 module.exports={openWorkspace,openIntegratedWorkspace,openDocumentReviewWorkspace,openAcademicUpdateWorkspace,openCurriculumWorkspace,openOrganizationWorkspace,openSyntheticCustomWorkspace,openSyntheticWindowsWorkspace,openSyntheticReusableWorkspace,openSyntheticAneWorkspace,openSyntheticAnePresentationWorkspace,openBoundedAneDesktopWorkspace,openSyntheticAneBackgroundWorkspace,openBoundedAneTrayWorkspace,openSyntheticAneTypedWorkspace,openSyntheticPlatformAneWorkspace,openBoundedPlatformAneTrayWorkspace,openSyntheticPlatformAneBackgroundWorkspace};
