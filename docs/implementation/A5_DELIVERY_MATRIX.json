@@ -488,16 +488,17 @@
           "id": "P8-C02",
           "description": "If provider admitted, scoped candidate-only interface, explicit consent/rights/R0 and held-out utility/headroom evidence",
           "status": "unexecuted",
-          "disposition": "deferred_provider_not_admitted_under_ADR-079",
-          "note": "Conditional check: no external AI provider is admitted under ADR-079 and R0; remains unexecuted (zero unearned credit, original 33-check denominator preserved).",
+          "disposition": "active_under_ADR-080_stage1_neural_worker_benchmarked_pending_stage2_onnx_and_adjudication",
+          "note": "Active under ADR-080: Stage-1 isolated CPU neural worker (local-neural-embed-v1, MIT, Windows 46.72 MB / WSL 60.41 MB peak RSS, F1=1.0 vs rule 0.2352, 85/85 WSL checks in EV-0488) implemented & benchmarked; remains unexecuted (zero unearned credit) pending narrow R0 Stage-2 ONNX evaluation and formal FX-26 adjudication.",
           "evidence": null
         },
         {
           "id": "P8-C03",
           "description": "If optional provider not admitted, record decision and verify capability disabled/manual route; EX-02 stays exploratory",
-          "status": "passed",
-          "note": "Bounded portable FX-27 verified in WSL + Chromium (EV-0487, P8_ORGANIZATION_BROWSER_PASSED 10): ADR-079 disabled decision enforced (PROVIDER_DISABLED), manual & rule fallback verified, EX-02 remains disabled/unevaluated.",
-          "evidence": "docs/evidence/2026-12-16-EV-0487-adr079-p7-bounded-closure-and-p8-optional-ai.md"
+          "status": "unexecuted",
+          "disposition": "nonapplicable_provider_route_active_under_ADR-080",
+          "note": "Revoked from EV-0487 bounded pass under ADR-080 (P8 AI Engineering Directive makes opt-in local CPU AI active rather than wholly disabled); historical EV-0487 evidence retained without active pass credit, EX-02 remains unevaluated.",
+          "evidence": null
         }
       ],
       "status": "in_progress"

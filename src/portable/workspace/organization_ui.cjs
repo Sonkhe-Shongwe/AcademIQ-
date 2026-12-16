@@ -1,23 +1,25 @@
 "use strict";
-// P8-M03 accessible organization assistant, disabled optional-AI policy banner, and offline rule-based fallback UI.
-// Zero script tags, zero remote transfer, zero paid fallback, EX-02 explicitly separated, and candidate-only output.
+// P8 opt-in local AI organization UI: explicit consent/revocation, isolated CPU worker telemetry,
+// mandatory offline rule/manual fallback, R0 enforcement, and EX-02 exploratory separation.
 
 const ORG_ACTIONS = Object.freeze([
+ 'GrantAiConsent',
+ 'RevokeAiConsent',
  'RunRuleOrganization',
  'RequestOrganizationProposal',
  'CancelProposal'
 ]);
 
 const RULE_OPS = Object.freeze([
- { id: 'MAP_CURRICULUM', label: 'Map curriculum topics and objectives (offline rules from staged revision)' },
+ { id: 'MAP_CURRICULUM', label: 'Map curriculum topics and objectives (offline rules)' },
  { id: 'PROPOSE_ORGANIZATION', label: 'Generate offline organization checklist (missing fields / coverage gaps)' }
 ]);
 
 const AI_OPS = Object.freeze([
- { id: 'MAP_CURRICULUM', label: 'MAP_CURRICULUM (disabled)' },
- { id: 'EXTRACT_FACTS', label: 'EXTRACT_FACTS (disabled)' },
- { id: 'COMPARE_REVISIONS', label: 'COMPARE_REVISIONS (disabled)' },
- { id: 'PROPOSE_ORGANIZATION', label: 'PROPOSE_ORGANIZATION (disabled)' }
+ { id: 'MAP_CURRICULUM', label: 'MAP_CURRICULUM (local CPU AI worker — reviewable candidates only)' },
+ { id: 'EXTRACT_FACTS', label: 'EXTRACT_FACTS (local CPU AI worker — narrative dates/weights)' },
+ { id: 'COMPARE_REVISIONS', label: 'COMPARE_REVISIONS (local CPU AI worker)' },
+ { id: 'PROPOSE_ORGANIZATION', label: 'PROPOSE_ORGANIZATION (local CPU AI worker)' }
 ]);
 
 function isOrganizationAction(action) {
@@ -29,10 +31,17 @@ function renderOrganization(a, q, ui, m, active) {
  const section = (title, body) => '<section><h2>' + esc(title) + '</h2>' + body + '</section>';
  const ul = rows => (rows.length ? '<ul>' + rows.map(r => '<li>' + r + '</li>').join('') + '</ul>' : '<p class="muted">No records.</p>');
 
+ const provider = ui.organization.provider;
+ const activeConsent = a.activeAiConsent ? a.activeAiConsent(m.id, provider.id, provider.modelDigest) : null;
+
  const statusBanner =
   '<p role="status" class="status">' +
-  'Optional AI provider: Disabled (not admitted under ADR-079) · Offline manual and deterministic rule-based organization active · R0 cost · Zero remote transfer · Confirmed facts cannot be mutated automatically.' +
-  '</p><p class="muted">Exploratory natural-language / conversational AI commands (EX-02) are not enabled and are evaluated separately.</p>';
+  'Local AI status: ' +
+  (activeConsent
+   ? 'Opted-in active (' + esc(provider.id) + '@' + esc(provider.version) + ' · License: ' + esc(provider.license) + ' · Consent: ' + esc(activeConsent.id) + ')'
+   : 'Opt-in available (currently OFF — consent required)') +
+  ' · Mandatory manual and deterministic rule-based organization active · R0 cost ($0.00) · Zero remote transfer · Confirmed facts cannot be mutated automatically.</p>' +
+  '<p class="muted">Exploratory natural-language / conversational AI commands (EX-02) are not enabled and are evaluated separately.</p>';
 
  const sources = a.workspaceRead('sources', m.id, '', 50).filter(s => s.kind === 'DOCUMENT' && !s.archived);
  const revisions = [];
@@ -41,49 +50,103 @@ function renderOrganization(a, q, ui, m, active) {
    revisions.push({ id: r.id, label: s.title + ' · Rev ' + r.id + ' (' + (r.effective_date ?? 'Unknown date') + ')' });
   }
  }
- const revOpts = [{ id: '', label: 'None (checklist only)' }, ...revisions];
+ const revOpts = [{ id: '', label: 'None (checklist / unconsented probe)' }, ...revisions];
+
+ const consentForm = active
+  ? activeConsent
+   ? form(
+      'RevokeAiConsent',
+      { moduleId: m.id, consentId: activeConsent.id },
+      '<label><input type="checkbox" name="confirmed" value="yes" required> Revoke local AI consent for ' + esc(provider.id) + '</label>',
+      'Revoke local AI consent'
+     )
+   : form(
+      'GrantAiConsent',
+      { moduleId: m.id },
+      '<label><input type="checkbox" name="confirmed" value="yes" required> Grant opt-in offline local AI consent (' +
+       esc(provider.id) +
+       ' · digest ' +
+       esc(provider.modelDigest.slice(0, 12)) +
+       ' · license ' +
+       esc(provider.license) +
+       ' · R0 offline CPU worker &lt; 250 MB target)</label>',
+      'Grant local AI consent'
+     )
+  : '';
+
+ const aiForm = active
+  ? form(
+     'RequestOrganizationProposal',
+     { moduleId: m.id, consentId: activeConsent?.id ?? '' },
+     '<label for="org-ai-op">Local AI operation (candidate-only isolated worker)</label><select id="org-ai-op" name="operation">' +
+      options(AI_OPS, 'MAP_CURRICULUM') +
+      '</select>' +
+      '<label for="org-ai-rev">Staged document revision for local AI inference</label><select id="org-ai-rev" name="sourceRevisionId">' +
+      options(revOpts, revisions[0]?.id ?? '') +
+      '</select>',
+     'Run local AI organization'
+    )
+  : '';
 
  const ruleForm = active
   ? form(
      'RunRuleOrganization',
      { moduleId: m.id },
-     '<label for="org-rule-op">Offline rule operation</label><select id="org-rule-op" name="operation">' +
+     '<label for="org-rule-op">Offline rule fallback operation (zero model required)</label><select id="org-rule-op" name="operation">' +
       options(RULE_OPS, 'MAP_CURRICULUM') +
       '</select>' +
-      '<label for="org-rule-rev">Staged document revision</label><select id="org-rule-rev" name="sourceRevisionId">' +
+      '<label for="org-rule-rev">Staged document revision for offline rules</label><select id="org-rule-rev" name="sourceRevisionId">' +
       options(revOpts, revisions[0]?.id ?? '') +
       '</select>',
      'Run offline rule-based organization'
     )
   : '';
 
- const disabledAiForm = active
-  ? form(
-     'RequestOrganizationProposal',
-     { moduleId: m.id },
-     '<label for="org-ai-op">Optional AI operation (disabled by policy)</label><select id="org-ai-op" name="operation">' +
-      options(AI_OPS, 'MAP_CURRICULUM') +
-      '</select>',
-     'Attempt optional AI proposal (disabled)'
+ const jobs = a.listExtractionJobs(m.id, '', 50).filter(j => j.adapter_version.startsWith(provider.id));
+ const jobsHtml = jobs.length
+  ? ul(
+     jobs.map(j => {
+      let lim = {};
+      try { lim = JSON.parse(j.limits_json); } catch {}
+      const tel = lim.telemetry;
+      const rssMb = tel?.workerPeakRssBytes ? (tel.workerPeakRssBytes / (1024 * 1024)).toFixed(1) + ' MB RSS' : 'N/A';
+      const latMs = tel?.inferenceMs !== undefined ? String(tel.inferenceMs) + ' ms infer' : '';
+      return (
+       'Worker job ' +
+       esc(j.id) +
+       ' · Adapter: ' +
+       esc(j.adapter_version) +
+       ' · State: <strong>' +
+       esc(j.state) +
+       '</strong>' +
+       (lim.reaped ? ' · OS PID reaped' : '') +
+       (tel ? ' · ' + esc(rssMb) + (latMs ? ' · ' + esc(latMs) : '') : '') +
+       ' · Cost $0.00'
+      );
+     })
     )
-  : '';
+  : '<p class="muted">No local AI worker runs recorded yet.</p>';
 
- const ruleCandidates = a
+ const orgCandidates = a
   .candidatesWithAnchors(m.id, '', 50)
-  .filter(c => c.field.startsWith('curriculum.') || c.field === 'organization.checklist' || c.field === 'document.text_layer');
+  .filter(c => c.field.startsWith('curriculum.') || c.field.startsWith('assessment.') || c.field === 'organization.checklist' || c.field === 'document.text_layer');
  const candList = ul(
-  ruleCandidates.map(c => {
+  orgCandidates.map(c => {
    let label = c.field;
+   let meta = '';
    try {
     const v = JSON.parse(c.value_json);
     label = String(v.title ?? v.entityKey ?? c.field);
+    if (v.inferredBy) meta = ' · Inferred by: ' + v.inferredBy + (v.confidence !== undefined ? ' (conf ' + v.confidence + ')' : '');
    } catch {}
    return (
     '<strong>' +
     esc(label) +
     '</strong> (' +
     esc(c.field) +
-    ') · Evidence: ' +
+    ')' +
+    esc(meta) +
+    ' · Evidence: ' +
     esc(c.evidence_state) +
     ' · Review state: <strong>' +
     esc(c.review_state) +
@@ -98,8 +161,15 @@ function renderOrganization(a, q, ui, m, active) {
  );
 
  return section(
-  'Organization assistant and optional AI policy',
-  statusBanner + ruleForm + disabledAiForm + '<h3>Offline rule-based candidates (review required)</h3>' + candList
+  'Organization assistant and local AI opt-in (ADR-080)',
+  statusBanner +
+   consentForm +
+   aiForm +
+   ruleForm +
+   '<h3>Isolated local AI worker runs</h3>' +
+   jobsHtml +
+   '<h3>Organization and fallback candidates (review required)</h3>' +
+   candList
  );
 }
 

@@ -2,7 +2,7 @@
 // Portable P1 workspace. Trusted loopback host; no renderer database/path API.
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const {createHash,createHmac,randomBytes,randomUUID,timingSafeEqual}=require('node:crypto');
-const {openAcademicStore,openAssessmentStore,openPersonalTargetStore,openTaskManagementStore,openTaskDependencyStore,openWorkloadStore,openSessionReminderStore,openCurriculumStore}=require('../core/sqlite_store.cjs');
+const {openAcademicStore,openAssessmentStore,openPersonalTargetStore,openTaskManagementStore,openTaskDependencyStore,openWorkloadStore,openSessionReminderStore,openCurriculumStore,openAiWorkspaceStore}=require('../core/sqlite_store.cjs');
 const {createBoundary,createDispatcher}=require('../core/command_boundary.cjs');
 const {handlers,operations,p2Operations,p2TargetOperations,p2TaskOperations,p2DependencyOperations,p3PlanOperations}=require('../core/academic_records.cjs');
 const {render}=require('./views.cjs');
@@ -44,7 +44,7 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
   const reminderOps=updates?updates.listReminderOperations():null;
   return store.transaction(w,tx=>{
   const a=tx.academic,v=tx.getVersion(w),q=url.searchParams;
-  const ui={esc,link,input,options,form:formFor(v),assessment,taskManagement,taskDependencies,calendar,customDelivery,documents:documents?{listHandles:documents.listHandles}:null,updates:updates?{listReminderOperations:()=>reminderOps}:null,curriculum:!!curriculum,organization:organization?{policy:organization.service.policy}:null};
+  const ui={esc,link,input,options,form:formFor(v),assessment,taskManagement,taskDependencies,calendar,customDelivery,documents:documents?{listHandles:documents.listHandles}:null,updates:updates?{listReminderOperations:()=>reminderOps}:null,curriculum:!!curriculum,organization:organization?{provider:organization.service.provider}:null};
   if(session)ui.reminderForm=target=>reminderUI.configureForm(ui,target);
   return html(session&&q.has('reminders')?reminderUI.renderManagement(a,q,ui,session.now()):render(a,q,ui));
  });}
@@ -150,15 +150,26 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
   throw Error('INVALID_FORM');
  }
  if(organization&&organizationUI.isOrganizationAction(action)){
-  const modExpected=store.transaction(w,tx=>{if(tx.getVersion(w)!==t.version)throw Error('STALE_VERSION');const r=tx.academic.module(c.moduleId);if(!r)throw Error('PERMISSION_DENIED');return Object.fromEntries([w,c.moduleId,r.programme_id,...tx.academic.memberships(c.moduleId).map(p=>p.period_id)].map(k=>[k,tx.getVersion(k)]));});
+  const modExpected=store.transaction(w,tx=>{if(tx.getVersion(w)!==t.version)throw Error('STALE_VERSION');const r=tx.academic.module(c.moduleId);if(!r)throw Error('PERMISSION_DENIED');return Object.fromEntries([w,c.moduleId,r.programme_id,...tx.academic.memberships(c.moduleId).map(p=>p.period_id),...(c.consentId?[c.consentId]:[])].map(k=>[k,tx.getVersion(k)]));});
+  if(action==='GrantAiConsent'){
+   if(!checked('confirmed'))throw Error('INVALID_FORM');
+   organization.service.grantConsent({commandId:t.commandId,moduleId:c.moduleId,expectedVersions:modExpected});
+   return link('module',c.moduleId);
+  }
+  if(action==='RevokeAiConsent'){
+   if(!checked('confirmed'))throw Error('INVALID_FORM');
+   organization.service.revokeConsent({commandId:t.commandId,consentId:c.consentId,expectedVersions:modExpected});
+   return link('module',c.moduleId);
+  }
   if(action==='RunRuleOrganization'){
    const operation=one('operation'),sourceRevisionId=nullable(one('sourceRevisionId',true));
    organization.service.runRuleBasedOrganization({commandId:t.commandId,moduleId:c.moduleId,sourceRevisionId,operation,expectedVersions:modExpected});
    return link('module',c.moduleId);
   }
   if(action==='RequestOrganizationProposal'){
-   const operation=one('operation');
-   organization.service.requestOrganizationProposal({commandId:t.commandId,moduleId:c.moduleId,sourceRevisionIds:[],operation,consentReceiptId:'ui-disabled-probe',expectedVersions:modExpected});
+   const operation=one('operation'),revId=nullable(one('sourceRevisionId',true));
+   const consentId=c.consentId||'missing-consent';
+   await organization.service.requestOrganizationProposal({commandId:t.commandId,moduleId:c.moduleId,sourceRevisionIds:revId?[revId]:['rev-unconsented'],operation,consentReceiptId:consentId,expectedVersions:modExpected});
    return link('module',c.moduleId);
   }
   if(action==='CancelProposal'){
@@ -209,7 +220,7 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
  if(previewRequest){const result=preview.execute(raw,context);return {review:html(assessmentUI.renderReview(result,c,{esc,link,form:formFor(expected[w]),reminderManagement:!!session}))};}
  const result=dispatch.execute(raw,context);if(createdTask)where=taskUI.url(c.moduleId,result.recordIds[0]);if(action==='CreateProgramme')where=link('programme',result.recordIds[0]);if(action==='RegisterAssessment')where+='&assessment='+encodeURIComponent(result.recordIds[0]);return where;}
  const send=(res,code,body)=>{res.writeHead(code,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'});res.end(body);};
- const error=(res,e)=>send(res,session&&e.message==='STALE_STORE_EPOCH'?409:400,html('<h1>Request not completed</h1><p role="alert">'+esc(['STALE_VERSION','INVALID_INPUT','PERMISSION_DENIED','CONFLICT','NOT_FOUND','INVALID_FORM','RESOURCE_LIMIT','STALE_STORE_EPOCH','CUSTOM_EFFECT_UNSETTLED','CUSTOM_UNAVAILABLE','IDEMPOTENCY_MISMATCH','PROVIDER_DISABLED'].includes(e.code??e.message)?e.code??e.message:'REQUEST_FAILED')+'</p><a href="/">Return to workspace</a>'));
+ const error=(res,e)=>send(res,session&&e.message==='STALE_STORE_EPOCH'?409:400,html('<h1>Request not completed</h1><p role="alert">'+esc(['STALE_VERSION','INVALID_INPUT','PERMISSION_DENIED','CONFLICT','NOT_FOUND','INVALID_FORM','RESOURCE_LIMIT','STALE_STORE_EPOCH','CUSTOM_EFFECT_UNSETTLED','CUSTOM_UNAVAILABLE','IDEMPOTENCY_MISMATCH','PROVIDER_DISABLED','CONSENT_REQUIRED','CONSENT_REVOKED','BUDGET_DENIED'].includes(e.code??e.message)?e.code??e.message:'REQUEST_FAILED')+'</p><a href="/">Return to workspace</a>'));
  const server=http.createServer(async(req,res)=>{try{if(!origin||req.headers.host!==new URL(origin).host||session&&(req.headers.origin&&req.headers.origin!==origin||req.headers['sec-fetch-site']==='cross-site')){send(res,403,'Forbidden');return;}const url=new URL(req.url,origin);if(url.origin!==origin)throw Error('INVALID_FORM');if(req.method==='GET'&&url.pathname==='/'){send(res,200,page(url));return;}if(req.method!=='POST'||url.pathname!=='/command'||req.headers.origin!==origin||req.headers['content-type']!=='application/x-www-form-urlencoded'){send(res,403,'Forbidden');return;}let size=0,chunks=[];for await(const b of req){size+=b.length;if(size>16384){send(res,413,'Request too large');return;}chunks.push(b);}const where=await command(new URLSearchParams(Buffer.concat(chunks).toString('utf8')));if(typeof where==='object'){send(res,200,where.review);return;}res.writeHead(303,{Location:where,'Cache-Control':'no-store'});res.end();}catch(e){error(res,e);}});
  return {listen(){return new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',()=>{origin='http://127.0.0.1:'+server.address().port;resolve(origin);});});},close(){return new Promise((resolve,reject)=>server.close(e=>{try{store.close();}catch(err){reject(err);return;}e?reject(e):resolve();}));}};
 }
@@ -363,7 +374,7 @@ function openOrganizationWorkspace({dbFile,custodyRoot,workspaceId='workspace',s
  const {openAcademicUpdateService}=require('../core/academic_updates.cjs');
  const {openCurriculumService}=require('../core/curriculum_records.cjs');
  const {openOptionalIntelligenceService}=require('../core/optional_intelligence.cjs');
- const store=openCurriculumStore(dbFile);
+ const store=openAiWorkspaceStore(dbFile);
  try{
   try{store.transaction(workspaceId,()=>{});}catch(e){if(e.message!=='UNKNOWN_WORKSPACE')throw e;store.initialize(workspaceId,'Academic workspace','UTC');}
   const importer=openDocumentImporter(store,custodyRoot,workspaceId,selectionRegistry);

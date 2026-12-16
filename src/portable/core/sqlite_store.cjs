@@ -16,6 +16,7 @@ const {reminderOutboxMigration}=require('./reminder_outbox.cjs');
 const {reminderTargetMigration}=require('./reminder_targets.cjs');
 const {sessionRetirementMigration}=require('./session_retirement.cjs');
 const {curriculumMigration}=require('./curriculum_records.cjs');
+const {aiConsentMigration}=require('./ai_consent.cjs');
 const {createReminderWorker}=require('./reminder_worker.cjs');
 const {planningInputMigration}=require('./planning_storage.cjs');
 const {dependencyMigration}=require('./task_dependency.cjs');
@@ -42,6 +43,7 @@ const workloadMigrations=Object.freeze([...planningMigrations,planningWorkloadMi
 const reminderMigrations=Object.freeze([...workloadMigrations,reminderTargetMigration+'\n'+reminderOutboxMigration]);
 const sessionReminderMigrations=Object.freeze([...reminderMigrations,sessionRetirementMigration]);
 const curriculumMigrations=Object.freeze([...sessionReminderMigrations,curriculumMigration]);
+const aiConsentMigrations=Object.freeze([...curriculumMigrations,aiConsentMigration]);
 const version=db=>db.prepare('PRAGMA user_version').get().user_version;
 function check(db){if(db.prepare('PRAGMA integrity_check').get().integrity_check!=='ok'||db.prepare('PRAGMA foreign_key_check').all().length)fail('DATABASE_INTEGRITY');}
 function ledger(db,v,migrations){const rows=db.prepare('SELECT version,checksum FROM schema_migration ORDER BY version').all();if(rows.length!==v||rows.some((r,i)=>r.version!==i+1||r.checksum!==hash(migrations[i])))fail('MIGRATION_LEDGER');}
@@ -57,14 +59,15 @@ function migrate(db,file,migrations){
  }
 }
 function boundedJson(v){if(!v||typeof v!=='object'||Array.isArray(v))fail('INVALID_RESULT');const s=JSON.stringify(v);if(typeof s!=='string'||Buffer.byteLength(s)>65536)fail('RESULT_LIMIT');return s;}
-function openStoreInternal(file,academicEnabled,assessmentEnabled=false,personalTargets=false,taskManagement=false,taskDependencies=false,planningEnabled=false,workloadEnabled=false,reminderEnabled=false,sessionRetirementEnabled=false,curriculumEnabled=false){
+function openStoreInternal(file,academicEnabled,assessmentEnabled=false,personalTargets=false,taskManagement=false,taskDependencies=false,planningEnabled=false,workloadEnabled=false,reminderEnabled=false,sessionRetirementEnabled=false,curriculumEnabled=false,aiConsentEnabled=false){
  if(platformActive()&&!sessionRetirementEnabled)fail('V16_PLATFORM_PROFILE');
- const migrationsForStore=curriculumEnabled?curriculumMigrations:sessionRetirementEnabled?sessionReminderMigrations:reminderEnabled?reminderMigrations:workloadEnabled?workloadMigrations:planningEnabled?planningMigrations:taskDependencies?taskDependencyMigrations:taskManagement?taskManagementMigrations:personalTargets?personalTargetMigrations:assessmentEnabled?assessmentMigrations:academicEnabled?academicMigrations:migrations;
+ const migrationsForStore=aiConsentEnabled?aiConsentMigrations:curriculumEnabled?curriculumMigrations:sessionRetirementEnabled?sessionReminderMigrations:reminderEnabled?reminderMigrations:workloadEnabled?workloadMigrations:planningEnabled?planningMigrations:taskDependencies?taskDependencyMigrations:taskManagement?taskManagementMigrations:personalTargets?personalTargetMigrations:assessmentEnabled?assessmentMigrations:academicEnabled?academicMigrations:migrations;
  assertPrivateDatabase(file);
  if(!platformCall('exists',[file],()=>fs.existsSync(file)))platformCall('reserveDatabase',[file],()=>fs.closeSync(fs.openSync(file,'wx',0o600)));
  assertPrivateDatabase(file);
  const db=new DatabaseSync(file);let busy=false,closed=false;
  try{db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=1000;');
+ if(aiConsentEnabled&&version(db)>0&&version(db)<18)fail('P8_AI_CONSENT_STAGED_UPGRADE_REQUIRED');
  if(curriculumEnabled&&version(db)>0&&version(db)<17)fail('P7_CURRICULUM_STAGED_UPGRADE_REQUIRED');
  if(sessionRetirementEnabled&&version(db)>0&&version(db)<16)fail('P4_SESSION_STAGED_UPGRADE_REQUIRED');
  if(reminderEnabled&&version(db)>0&&version(db)<15)fail('P4_REMINDER_STAGED_UPGRADE_REQUIRED');
@@ -100,7 +103,7 @@ function openStoreInternal(file,academicEnabled,assessmentEnabled=false,personal
      if(db.prepare('UPDATE workspace SET version=version+1 WHERE id=? AND version=?').run(w,expected).changes!==1)fail('STALE_VERSION');
      const invalidatedPlans=invalidate();
      db.prepare('INSERT INTO domain_event SELECT ?,COALESCE(MAX(seq),0)+1,?,?,?,?,?,? FROM domain_event WHERE workspace_id=?').run(w,cmd.commandId,cmd.operation,entityId,entityVersion,Date.now(),boundedJson(invalidatedPlans?{...payload,invalidatedPlans}:payload),w);changed=true;eventCommand=cmd.commandId;
-    },assessmentEnabled,personalTargets,taskManagement,taskDependencies,planningEnabled,workloadEnabled,reminderEnabled,sessionRetirementEnabled,curriculumEnabled):null;
+    },assessmentEnabled,personalTargets,taskManagement,taskDependencies,planningEnabled,workloadEnabled,reminderEnabled,sessionRetirementEnabled,curriculumEnabled,aiConsentEnabled):null;
     const tx=Object.freeze({
      ...(academic?{academic}:{}),
      // Internal custody port; only core-owned opaque IDs and manifest hashes.
@@ -143,4 +146,6 @@ const openReminderStore=file=>openStoreInternal(file,true,true,true,true,true,tr
 const openSessionReminderStore=file=>openStoreInternal(file,true,true,true,true,true,true,true,true,true);
 // Isolated v17 candidate (P7 curriculum coverage); no production admission.
 const openCurriculumStore=file=>openStoreInternal(file,true,true,true,true,true,true,true,true,true,true);
-module.exports={openCurriculumStore,curriculumMigrations,openSessionReminderStore,sessionReminderMigrations,openReminderStore,reminderMigrations,openWorkloadStore,workloadMigrations,openPlanningStore,planningMigrations,openTaskDependencyStore,taskDependencyMigrations,openStore,migrations,openAcademicStore,academicMigrations,openAssessmentStore,assessmentMigrations,openPersonalTargetStore,personalTargetMigrations,openTaskManagementStore,taskManagementMigrations};
+// Isolated v18 candidate (P8 opt-in local AI consent ledger); no production admission.
+const openAiWorkspaceStore=file=>openStoreInternal(file,true,true,true,true,true,true,true,true,true,true,true);
+module.exports={openAiWorkspaceStore,aiConsentMigrations,openCurriculumStore,curriculumMigrations,openSessionReminderStore,sessionReminderMigrations,openReminderStore,reminderMigrations,openWorkloadStore,workloadMigrations,openPlanningStore,planningMigrations,openTaskDependencyStore,taskDependencyMigrations,openStore,migrations,openAcademicStore,academicMigrations,openAssessmentStore,assessmentMigrations,openPersonalTargetStore,personalTargetMigrations,openTaskManagementStore,taskManagementMigrations};

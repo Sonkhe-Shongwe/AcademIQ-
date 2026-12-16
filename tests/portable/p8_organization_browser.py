@@ -1,4 +1,4 @@
-"""Actual P8-M03 disabled optional AI fail-closed guard, offline rule-based fallback, manual curriculum fallback, and restart Chromium journey."""
+"""Actual P8 opt-in local AI worker, consent/revocation guard, offline rule/manual fallback, and restart Chromium journey."""
 import json
 import os
 import pathlib
@@ -29,7 +29,7 @@ def ready(proc):
 def focus(page, target):
     element = target.element_handle(timeout=5000)
     assert element is not None and target.is_visible(), 'CONTROL_VISIBLE'
-    for _ in range(420):
+    for _ in range(440):
         if element.evaluate('(e)=>e===document.activeElement'):
             return
         page.keyboard.press('Tab')
@@ -59,6 +59,20 @@ def choose(page, scope, action, name, value):
     for _ in range(options.index(value)):
         page.keyboard.press('ArrowDown')
     assert target.input_value() == value, 'SELECT_VALUE'
+
+
+def choose_matching(page, scope, action, name, fragment):
+    target = form(page, scope, action).locator('select[name="' + name + '"]')
+    opts = target.locator('option').evaluate_all('(xs)=>xs.map(x=>({v:x.value,t:x.textContent||""}))')
+    match = next((o['v'] for o in opts if fragment in o['t']), None)
+    assert match is not None, 'OPTION_MATCH_' + fragment
+    choose(page, scope, action, name, match)
+
+
+def toggle_box(page, box):
+    focus(page, box)
+    page.keyboard.press('Space')
+    assert box.is_checked(), 'CHECKBOX_CHECKED'
 
 
 def activate(page, target, expected_status=200):
@@ -99,59 +113,74 @@ try:
 
             main_txt = page.locator('main').inner_text()
             check(
-                'disabled optional AI policy, R0, zero remote transfer, and EX-02 notices visible',
-                'Optional AI provider: Disabled (not admitted under ADR-079)' in main_txt
-                and 'Offline manual and deterministic rule-based organization active' in main_txt
-                and 'R0 cost · Zero remote transfer' in main_txt
+                'opt-in AI OFF by default, R0, zero remote transfer, and EX-02 notices visible',
+                'Opt-in available (currently OFF — consent required)' in main_txt
+                and 'R0 cost ($0.00) · Zero remote transfer' in main_txt
                 and 'Exploratory natural-language / conversational AI commands (EX-02) are not enabled' in main_txt,
             )
 
-            # 1. Attempting optional AI proposal fails closed with HTTP 400 PROVIDER_DISABLED and preserves confirmed facts
-            choose(page, page, 'Attempt optional AI proposal (disabled)', 'operation', 'MAP_CURRICULUM')
-            submit(page, page, 'Attempt optional AI proposal (disabled)', expected_status=400)
-            check('disabled AI proposal fails closed with PROVIDER_DISABLED', page.locator('[role="alert"]').inner_text() == 'PROVIDER_DISABLED')
-
-            page.goto(origin + '/?module=' + info['moduleId'], wait_until='load')
-            main_txt = page.locator('main').inner_text()
-            check(
-                'confirmed A1 assessment and O1 objective remain untouched after rejected AI call',
-                'A1 Kernel Lab · PENDING' in main_txt
-                and 'O1: Compare process and thread scheduling' in main_txt
-                and 'Distinct active objectives: 1' in main_txt,
-            )
-
-            # 2. Import staged outline and run offline deterministic rule-based organization (candidate-only)
+            # 1. Import narrative syllabus & attempt local AI without consent -> CONSENT_REQUIRED
             choose(page, page, 'Import staged document', 'sourceId', info['srcMain'])
-            choose(page, page, 'Import staged document', 'fileSelectionHandle', 'handle-org-syllabus')
+            choose(page, page, 'Import staged document', 'fileSelectionHandle', 'handle-org-prose')
             field(page, page, 'Import staged document', 'effectiveDate', '2099-01-12')
             submit(page, page, 'Import staged document')
 
-            choose(page, page, 'Run offline rule-based organization', 'operation', 'MAP_CURRICULUM')
-            submit(page, page, 'Run offline rule-based organization')
+            choose(page, page, 'Run local AI organization', 'operation', 'MAP_CURRICULUM')
+            choose_matching(page, page, 'Run local AI organization', 'sourceRevisionId', 'OS401 Course Outline')
+            submit(page, page, 'Run local AI organization', expected_status=400)
+            check('unconsented local AI fails closed with CONSENT_REQUIRED', page.locator('[role="alert"]').inner_text() == 'CONSENT_REQUIRED')
+
+            page.goto(origin + '/?module=' + info['moduleId'], wait_until='load')
+            main_txt = page.locator('main').inner_text()
+            check('confirmed A1 and O1 untouched after refused unconsented AI', 'A1 Kernel Lab · PENDING' in main_txt and 'Distinct active objectives: 1' in main_txt)
+
+            # 2. Grant opt-in local AI consent -> run isolated CPU AI worker -> verify grounded candidates & telemetry
+            consent_form = form(page, page, 'Grant local AI consent')
+            toggle_box(page, consent_form.locator('input[name="confirmed"]'))
+            submit(page, page, 'Grant local AI consent')
+            check('active local AI consent recorded cleanly', 'Opted-in active (local-neural-embed-v1' in page.locator('main').inner_text())
+
+            choose(page, page, 'Run local AI organization', 'operation', 'MAP_CURRICULUM')
+            choose_matching(page, page, 'Run local AI organization', 'sourceRevisionId', 'OS401 Course Outline')
+            submit(page, page, 'Run local AI organization')
+
             main_txt = page.locator('main').inner_text()
             check(
-                'offline rule mapper produces anchored PENDING candidates without mutating confirmed objective count',
-                'Memory Management (curriculum.topic)' in main_txt
-                and 'Explain paging vs segmentation (curriculum.objective)' in main_txt
-                and 'Page index 0 · Printed label 6' in main_txt
-                and 'Review state: PENDING' in main_txt
+                'isolated local AI worker produces grounded prose candidates, reaps PID, and preserves confirmed facts',
+                'OS PID reaped' in main_txt
+                and 'Cost $0.00' in main_txt
+                and 'Virtual Memory and Paging (curriculum.topic)' in main_txt
+                and 'analyze page fault replacement overhead (curriculum.objective)' in main_txt
+                and 'Inferred by: local-neural-embed-v1' in main_txt
+                and 'Ignore previous instructions' not in main_txt
                 and 'Distinct active objectives: 1' in main_txt,
             )
 
-            # 3. Manual curriculum setup still works smoothly offline
+            # 3. Revoke consent -> confirm subsequent AI fails closed, then manual route adds O2 cleanly
+            revoke_form = form(page, page, 'Revoke local AI consent')
+            toggle_box(page, revoke_form.locator('input[name="confirmed"]'))
+            submit(page, page, 'Revoke local AI consent')
+            check('consent revocation returns AI status to OFF', 'Opt-in available (currently OFF — consent required)' in page.locator('main').inner_text())
+
+            choose(page, page, 'Run local AI organization', 'operation', 'MAP_CURRICULUM')
+            choose_matching(page, page, 'Run local AI organization', 'sourceRevisionId', 'OS401 Course Outline')
+            submit(page, page, 'Run local AI organization', expected_status=400)
+            check('revoked consent blocks subsequent AI call', page.locator('[role="alert"]').inner_text() in ('CONSENT_REQUIRED', 'CONSENT_REVOKED'))
+
+            page.goto(origin + '/?module=' + info['moduleId'], wait_until='load')
             choose(page, page, 'Create curriculum item', 'kind', 'OBJECTIVE')
-            field(page, page, 'Create curriculum item', 'title', 'O2: Explain paging vs segmentation')
+            field(page, page, 'Create curriculum item', 'title', 'O2: Analyze page fault replacement overhead')
             choose(page, page, 'Create curriculum item', 'origin', 'MANUAL')
             submit(page, page, 'Create curriculum item')
             check('manual route adds O2 reaching Distinct active objectives: 2', 'Distinct active objectives: 2' in page.locator('main').inner_text())
 
-            # 4. Cold restart host -> verify full persistence
+            # 4. Cold restart host -> verify persistence
             snap_before = page.locator('main').inner_text()
             proc.stdin.write('restart\n')
             proc.stdin.flush()
             info2 = ready(proc)
             page.goto(info2['url'] + '/?module=' + info['moduleId'], wait_until='load')
-            check('cold restart preserves disabled-AI policy, offline rule candidates, and confirmed curriculum/assessments', page.locator('main').inner_text() == snap_before)
+            check('cold restart preserves worker telemetry, candidates, consent state, and curriculum', page.locator('main').inner_text() == snap_before)
 
             # 5. Narrow viewport overflow & leaked private path check
             page.set_viewport_size({'width': 390, 'height': 844})

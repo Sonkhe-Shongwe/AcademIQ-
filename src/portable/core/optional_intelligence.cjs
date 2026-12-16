@@ -1,19 +1,21 @@
 "use strict";
-// P8-M01..M03 (FX-25 / FX-27) Optional AI organization policy (disabled under ADR-079),
-// fail-closed provider guard, fault-isolated candidate validation, and offline manual/rule-based fallback.
+// P8 (ADR-080): replaceable on-demand local CPU AI inference (opt-in consent, headroom guard, isolated child worker,
+// grounded candidate-only output) alongside mandatory offline manual and deterministic rule-based fallback.
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { CommandError } = require('./command_boundary.cjs');
 const { fileIO, MAX } = require('./file_custody.cjs');
 const { extractPagesFromBytes } = require('./document_extraction.cjs');
 const { containsPrivatePath } = require('./document_worker_coordinator.cjs');
+const { RESOURCE_BUDGET, evaluateHeadroomBudget } = require('./ai_consent.cjs');
+const { MODEL_ID, MODEL_VERSION, MODEL_LICENSE, EXPECTED_WEIGHTS_SHA256, PREDICTED_PEAK_BYTES } = require('./local_neural_adapter.cjs');
+const { createAiWorkerRunner, validateAiCandidates } = require('./ai_worker_coordinator.cjs');
 
 const fail = code => { throw new CommandError(code); };
 const sha256 = v => createHash('sha256').update(v).digest('hex');
 const ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/;
 const MAX_VERSION = 2147483647;
 const RULE_ADAPTER_VERSION = 'offline-rule-org-v1';
-const VALID_EVIDENCE_STATES = new Set(['VALID', 'MISSING', 'AMBIGUOUS', 'CONFLICTING', 'UNSUPPORTED']);
 
 const ORGANIZATION_OPERATIONS = Object.freeze([
  'EXTRACT_FACTS',
@@ -22,12 +24,17 @@ const ORGANIZATION_OPERATIONS = Object.freeze([
  'PROPOSE_ORGANIZATION'
 ]);
 
-const DEFAULT_PROVIDER_POLICY = Object.freeze({
- admitted: false,
- enabled: false,
- mode: 'DISABLED_MANUAL_RULE_ONLY',
+const LOCAL_AI_PROVIDER = Object.freeze({
+ id: MODEL_ID,
+ version: MODEL_VERSION,
+ license: MODEL_LICENSE,
+ modelDigest: EXPECTED_WEIGHTS_SHA256,
+ predictedPeakBytes: PREDICTED_PEAK_BYTES,
+ offlineOnly: true,
  externalNetworkAllowed: false,
  paidFallbackAllowed: false,
+ candidateOnly: true,
+ costUsd: 0,
  exploratoryEx02Enabled: false
 });
 
@@ -139,50 +146,23 @@ function extractRuleCurriculumCandidates(bytes, mediaType) {
  return Object.freeze({ state: 'SUCCEEDED', doc, candidates: Object.freeze(found) });
 }
 
-function validateProbeCandidates(candidates, docPages, custodyRoot) {
- if (!Array.isArray(candidates) || candidates.length === 0 || candidates.length > 100) {
-  return { ok: false, failureCode: 'MALFORMED_OUTPUT' };
- }
- if (containsPrivatePath(candidates, custodyRoot)) {
-  return { ok: false, failureCode: 'PRIVATE_PATH_LEAK' };
- }
- for (const cand of candidates) {
-  if (!cand || typeof cand !== 'object' || Array.isArray(cand)) return { ok: false, failureCode: 'MALFORMED_OUTPUT' };
-  if (typeof cand.field !== 'string' || !cand.field.trim() || cand.field.length > 128) {
-   return { ok: false, failureCode: 'MALFORMED_OUTPUT' };
-  }
-  if (cand.mutateConfirmedFacts === true || cand.applyDirectly === true) {
-   return { ok: false, failureCode: 'DIRECT_MUTATION_FORBIDDEN' };
-  }
-  if (!VALID_EVIDENCE_STATES.has(cand.evidenceState)) return { ok: false, failureCode: 'MALFORMED_OUTPUT' };
-  if (!cand.value || typeof cand.value !== 'object' || Array.isArray(cand.value)) {
-   return { ok: false, failureCode: 'MALFORMED_OUTPUT' };
-  }
-  if (!cand.locator || typeof cand.locator !== 'object' || Array.isArray(cand.locator)) {
-   return { ok: false, failureCode: 'FORGED_ANCHOR' };
-  }
-  if (!Number.isSafeInteger(cand.pageIndex) || cand.pageIndex < 0) return { ok: false, failureCode: 'FORGED_ANCHOR' };
-  const gtPage = docPages.find(p => p.pageIndex === cand.pageIndex);
-  if (!gtPage) return { ok: false, failureCode: 'FORGED_ANCHOR' };
-  if (gtPage.printedLabel !== null && cand.printedLabel !== null && cand.printedLabel !== gtPage.printedLabel) {
-   return { ok: false, failureCode: 'FORGED_ANCHOR' };
-  }
-  const snippet = typeof cand.locator.excerpt === 'string' ? cand.locator.excerpt : '';
-  if (!snippet.trim() || !gtPage.lines.join('\n').includes(snippet)) {
-   return { ok: false, failureCode: 'FORGED_ANCHOR' };
-  }
- }
- return { ok: true };
-}
-
-/** Open trusted P8 optional intelligence & offline rule-based organization service. */
+/** Open trusted P8 optional local AI + mandatory offline manual/rule organization service. */
 function openOptionalIntelligenceService(store, custodyRoot, workspaceId, options = {}) {
  if (!store || typeof store.transaction !== 'function' || typeof custodyRoot !== 'string' || !custodyRoot || !ID_RE.test(workspaceId)) {
   fail('INVALID_INPUT');
  }
- // ADR-079: No external AI provider is admitted; optional AI stays permanently disabled without separate owner authorization.
- const providerPolicy = DEFAULT_PROVIDER_POLICY;
+ const provider = Object.freeze({
+  ...LOCAL_AI_PROVIDER,
+  ...(Number.isSafeInteger(options.predictedPeakBytes) && options.predictedPeakBytes > 0
+   ? { predictedPeakBytes: options.predictedPeakBytes }
+   : {})
+ });
  const testFaultProbe = typeof options.testFaultProbe === 'function' ? options.testFaultProbe : null;
+ const runner = createAiWorkerRunner({
+  workerScript: options.workerScript,
+  timeoutMs: options.timeoutMs ?? RESOURCE_BUDGET.defaultTimeoutMs,
+  readFreeMemory: options.readFreeMemory
+ });
 
  function readVerifiedBlob(rev) {
   const blobsDir = path.join(custodyRoot, workspaceId, 'blobs');
@@ -193,19 +173,68 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   return bytes;
  }
 
+ function runIdempotent(op, commandId, digestPayload, fn) {
+  if (!ID_RE.test(String(commandId ?? ''))) fail('INVALID_COMMAND');
+  const reqDigest = sha256(canonical({ op, workspaceId, ...digestPayload }));
+  return store.transaction(workspaceId, tx => {
+   const prior = tx.readReceipt(commandId);
+   if (prior) {
+    if (prior.digest !== reqDigest) fail('IDEMPOTENCY_MISMATCH');
+    return prior.result;
+   }
+   const result = fn(tx);
+   tx.writeReceipt(commandId, { operation: op, digest: reqDigest, result });
+   return result;
+  });
+ }
+
+ function grantConsent({ commandId, moduleId, operations = ORGANIZATION_OPERATIONS, expectedVersions }) {
+  return runIdempotent('GrantAiConsent', commandId, { moduleId, providerId: provider.id, modelDigest: provider.modelDigest, operations, expectedVersions }, tx => {
+   if (!tx.academic.grantAiConsent) fail('PERMISSION_DENIED');
+   return tx.academic.grantAiConsent({
+    workspaceId,
+    commandId,
+    operation: 'GrantAiConsent',
+    expectedVersions,
+    payload: {
+     moduleId,
+     providerId: provider.id,
+     modelDigest: provider.modelDigest,
+     operations
+    }
+   });
+  });
+ }
+
+ function revokeConsent({ commandId, consentId, expectedVersions }) {
+  return runIdempotent('RevokeAiConsent', commandId, { consentId, expectedVersions }, tx => {
+   if (!tx.academic.revokeAiConsent) fail('PERMISSION_DENIED');
+   return tx.academic.revokeAiConsent({
+    workspaceId,
+    commandId,
+    operation: 'RevokeAiConsent',
+    expectedVersions,
+    payload: { consentId }
+   });
+  });
+ }
+
  function organizationStatus(moduleId) {
   if (!ID_RE.test(String(moduleId ?? ''))) fail('INVALID_INPUT');
   return store.transaction(workspaceId, tx => {
    tx.academic.moduleOverview(moduleId);
+   const consents = tx.academic.listAiConsents ? tx.academic.listAiConsents(moduleId) : [];
+   const active = tx.academic.activeAiConsent ? tx.academic.activeAiConsent(moduleId, provider.id, provider.modelDigest) : null;
    const jobs = tx.academic.listExtractionJobs(moduleId, '', 50);
    const candidates = tx.academic
     .candidatesWithAnchors(moduleId, '', 50)
-    .filter(c => c.field.startsWith('curriculum.') || c.field === 'organization.checklist');
+    .filter(c => c.field.startsWith('curriculum.') || c.field.startsWith('assessment.') || c.field === 'organization.checklist');
    return Object.freeze({
     moduleId,
-    providerAdmitted: providerPolicy.admitted,
-    providerEnabled: providerPolicy.enabled,
-    mode: providerPolicy.mode,
+    provider,
+    consented: !!active,
+    activeConsentId: active?.id ?? null,
+    consents,
     manualFallbackReady: true,
     ruleBasedFallbackReady: true,
     externalNetworkUsed: false,
@@ -217,7 +246,8 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   });
  }
 
- function requestOrganizationProposal(input) {
+ /** Run opt-in isolated CPU-only local AI worker (or fault-isolated probe) returning candidate-only output. */
+ async function requestOrganizationProposal(input) {
   if (
    !input ||
    typeof input !== 'object' ||
@@ -227,39 +257,62 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
    !ID_RE.test(String(input.consentReceiptId ?? '')) ||
    !ORGANIZATION_OPERATIONS.includes(input.operation) ||
    !Array.isArray(input.sourceRevisionIds) ||
+   input.sourceRevisionIds.length < 1 ||
    input.sourceRevisionIds.length > 20 ||
    input.sourceRevisionIds.some(id => !ID_RE.test(String(id ?? '')))
   ) {
    fail('INVALID_INPUT');
   }
   const versions = normalizeVersions(input.expectedVersions);
-
-  // Default & ADR-079 policy: refuse any optional provider proposal when provider is not admitted.
-  if (!providerPolicy.admitted && !testFaultProbe) {
-   fail('PROVIDER_DISABLED');
-  }
-
-  // Test-only isolated fault-injection harness verifying FX-25 failure resilience without external network calls.
-  if (input.sourceRevisionIds.length < 1) fail('INVALID_INPUT');
   const revId = input.sourceRevisionIds[0];
-  const reqDigest = sha256(canonical({ op: 'RequestOrganizationProposal', workspaceId, ...input, expectedVersions: Object.fromEntries(versions) }));
+  const reqDigest = sha256(
+   canonical({ op: 'RequestOrganizationProposal', workspaceId, ...input, expectedVersions: Object.fromEntries(versions) })
+  );
 
+  // 1. Validate durable consent receipt, module scope, stale versions, and headroom BEFORE worker launch
   const pre = store.transaction(workspaceId, tx => {
    const prior = tx.readReceipt(input.commandId);
    if (prior) {
     if (prior.digest !== reqDigest) fail('IDEMPOTENCY_MISMATCH');
     return { replay: prior.result };
    }
+   if (!tx.academic.readAiConsent) fail('CONSENT_REQUIRED');
+   const consent = tx.academic.readAiConsent(input.consentReceiptId);
+   if (!consent) fail('CONSENT_REQUIRED');
+   if (consent.module_id !== input.moduleId) fail('PERMISSION_DENIED');
+   if (consent.provider_id !== provider.id || consent.model_digest !== provider.modelDigest) fail('PERMISSION_DENIED');
+   if (consent.state !== 'GRANTED') fail('CONSENT_REVOKED');
+   const scope = JSON.parse(consent.scope_json);
+   if (!Array.isArray(scope.operations) || !scope.operations.includes(input.operation)) fail('PERMISSION_DENIED');
+
    const target = tx.academic.extractionTarget(input.moduleId, revId);
    if (versions.some(([k, v]) => tx.getVersion(k) !== v)) fail('STALE_VERSION');
-   return { target };
+   return { target, consent };
   });
   if (pre.replay) return pre.replay;
 
+  if (runner.hasActiveJob()) fail('RESOURCE_LIMIT');
+
+  // Preflight memory budget check before writing RUNNING job or launching child worker
+  if (!testFaultProbe) {
+   const freeBytes = typeof options.readFreeMemory === 'function' ? options.readFreeMemory() : require('node:os').freemem();
+   const budget = evaluateHeadroomBudget({
+    freeBytes,
+    predictedPeakBytes: provider.predictedPeakBytes,
+    reserveBytes: options.reserveBytes ?? RESOURCE_BUDGET.minSystemReserveBytes,
+    maxIncrementalBytes: options.maxIncrementalBytes ?? RESOURCE_BUDGET.maxIncrementalBytes
+   });
+   if (!budget.admitted) fail('BUDGET_DENIED');
+  }
+
   const bytes = readVerifiedBlob(pre.target.rev);
+  if (bytes.length > RESOURCE_BUDGET.maxInputBytes) fail('RESOURCE_LIMIT');
   const doc = extractPagesFromBytes(bytes, pre.target.rev.media_type);
+
   const jobCommandId = input.commandId + '-begin';
   const began = store.transaction(workspaceId, tx => {
+   const priorBegin = tx.readReceipt(jobCommandId);
+   if (priorBegin) return priorBegin.result;
    const beginCmd = {
     workspaceId,
     commandId: jobCommandId,
@@ -268,39 +321,63 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
     payload: { moduleId: input.moduleId, sourceRevisionId: revId }
    };
    const res = tx.academic.beginExtractionJob(beginCmd, {
-    inputDigest: sha256(canonical({ revId, sha: pre.target.rev.sha256, operation: input.operation })),
-    adapterVersion: 'isolated-fault-probe-v1',
+    inputDigest: sha256(canonical({ revId, sha: pre.target.rev.sha256, operation: input.operation, modelId: provider.id })),
+    adapterVersion: provider.id + '@' + provider.version,
     attempt: 1,
-    limits: { providerMode: 'FAULT_PROBE', externalTransferOccurred: false, paidFallbackOccurred: false }
+    limits: {
+     providerId: provider.id,
+     modelDigest: provider.modelDigest,
+     consentReceiptId: pre.consent.id,
+     externalTransferOccurred: false,
+     paidFallbackOccurred: false
+    }
    });
    tx.writeReceipt(jobCommandId, { operation: 'StartExtraction', digest: sha256(jobCommandId), result: res });
    return res;
   });
 
-  let failureCode = 'PROVIDER_UNAVAILABLE';
-  let candidates = null;
-  try {
-   const probeOut = testFaultProbe({
-    moduleId: input.moduleId,
-    operation: input.operation,
-    pages: doc.pages
-   });
-   if (!probeOut || probeOut.ok !== true) {
-    failureCode = typeof probeOut?.failureCode === 'string' && probeOut.failureCode ? probeOut.failureCode : 'PROVIDER_UNAVAILABLE';
-   } else {
-    const check = validateProbeCandidates(probeOut.candidates, doc.pages, custodyRoot);
-    if (!check.ok) failureCode = check.failureCode;
-    else candidates = probeOut.candidates;
+  let runOutcome;
+  if (testFaultProbe) {
+   let probeOut;
+   let failureCode = 'PROVIDER_UNAVAILABLE';
+   let candidates = null;
+   try {
+    probeOut = await testFaultProbe({ moduleId: input.moduleId, operation: input.operation, pages: doc.pages, jobId: began.jobId });
+    if (!probeOut || probeOut.ok !== true) {
+     failureCode = typeof probeOut?.failureCode === 'string' && probeOut.failureCode ? probeOut.failureCode : 'PROVIDER_UNAVAILABLE';
+    } else {
+     const check = validateAiCandidates(probeOut.candidates, doc.pages, custodyRoot);
+     if (!check.ok) failureCode = check.failureCode;
+     else candidates = probeOut.candidates;
+    }
+   } catch (e) {
+    failureCode = typeof e?.code === 'string' ? e.code : typeof e?.message === 'string' && /^[A-Z0-9_]+$/.test(e.message) ? e.message : 'PROVIDER_UNAVAILABLE';
    }
-  } catch (e) {
-   failureCode = typeof e?.code === 'string' ? e.code : typeof e?.message === 'string' && /^[A-Z0-9_]+$/.test(e.message) ? e.message : 'PROVIDER_UNAVAILABLE';
+   runOutcome = candidates
+    ? { ok: true, terminalReason: 'SUCCEEDED', candidates, telemetry: { reaped: true, workerPeakRssBytes: 0, costUsd: 0 }, rejectedNoiseOrInjection: 0 }
+    : { ok: false, terminalReason: 'FAILED', failureCode, candidates: [], telemetry: { reaped: true, costUsd: 0 } };
+  } else {
+   runOutcome = await runner.runJob({
+    jobId: began.jobId,
+    operation: input.operation,
+    pages: doc.pages,
+    predictedPeakBytes: provider.predictedPeakBytes,
+    reserveBytes: options.reserveBytes ?? RESOURCE_BUDGET.minSystemReserveBytes,
+    maxIncrementalBytes: options.maxIncrementalBytes ?? RESOURCE_BUDGET.maxIncrementalBytes
+   });
+   if (runOutcome.ok) {
+    const check = validateAiCandidates(runOutcome.candidates, doc.pages, custodyRoot);
+    if (!check.ok) {
+     runOutcome = { ...runOutcome, ok: false, terminalReason: 'FAILED', failureCode: check.failureCode, candidates: [] };
+    }
+   }
   }
 
   return store.transaction(workspaceId, tx => {
-   const prior = tx.readReceipt(input.commandId);
-   if (prior) {
-    if (prior.digest !== reqDigest) fail('IDEMPOTENCY_MISMATCH');
-    return prior.result;
+   const existing = tx.readReceipt(input.commandId);
+   if (existing) {
+    if (existing.digest !== reqDigest) fail('IDEMPOTENCY_MISMATCH');
+    return existing.result;
    }
    const wv = tx.getVersion(workspaceId);
    const finCmd = {
@@ -310,54 +387,131 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
     expectedVersions: { ...Object.fromEntries(versions), [workspaceId]: wv },
     payload: { moduleId: input.moduleId, operation: input.operation }
    };
-   if (!candidates) {
+   const jobRow = tx.academic.jobById(began.jobId);
+   if (jobRow && jobRow.state === 'CANCELLED') {
+    const cancelled = Object.freeze({
+     ok: false,
+     jobId: began.jobId,
+     state: 'CANCELLED',
+     failureCode: 'CANCELLED_BY_USER',
+     manualFallbackRequired: true,
+     fallbackRequired: true,
+     candidateCount: 0,
+     externalTransferOccurred: false,
+     paidFallbackOccurred: false,
+     costUsd: 0,
+     telemetry: runOutcome.telemetry ?? null
+    });
+    tx.writeReceipt(input.commandId, { operation: 'RequestOrganizationProposal', digest: reqDigest, result: cancelled });
+    return cancelled;
+   }
+
+   if (!runOutcome.ok) {
+    const finalState = runOutcome.terminalReason === 'TIMED_OUT' ? 'TIMED_OUT' : runOutcome.terminalReason === 'CANCELLED' ? 'CANCELLED' : 'FAILED';
     tx.academic.finalizeExtractionJob(
      finCmd,
      began.jobId,
      {
-      state: 'FAILED',
-      failureCode,
+      state: finalState,
+      failureCode: runOutcome.failureCode ?? 'PROVIDER_UNAVAILABLE',
       manualFallbackRequired: true,
-      limits: { providerMode: 'FAULT_FALLBACK', manualFallbackRequired: true, externalTransferOccurred: false, paidFallbackOccurred: false }
+      reaped: !!runOutcome.reaped,
+      limits: {
+       providerId: provider.id,
+       providerMode: 'LOCAL_AI_FALLBACK',
+       manualFallbackRequired: true,
+       reaped: !!runOutcome.reaped,
+       externalTransferOccurred: false,
+       paidFallbackOccurred: false,
+       costUsd: 0
+      }
      },
      []
     );
     const out = Object.freeze({
      ok: false,
      jobId: began.jobId,
-     state: 'FAILED',
-     failureCode,
+     state: finalState,
+     failureCode: runOutcome.failureCode ?? 'PROVIDER_UNAVAILABLE',
      fallbackRequired: true,
      manualFallbackRequired: true,
      candidateCount: 0,
      externalTransferOccurred: false,
-     paidFallbackOccurred: false
+     paidFallbackOccurred: false,
+     costUsd: 0,
+     telemetry: runOutcome.telemetry ?? null
     });
     tx.writeReceipt(input.commandId, { operation: 'RequestOrganizationProposal', digest: reqDigest, result: out });
     return out;
    }
-   // Candidate-only output even when a test probe returns valid candidates (zero confirmed mutation).
+
    const fin = tx.academic.finalizeExtractionJob(
     finCmd,
     began.jobId,
-    { state: 'SUCCEEDED', limits: { providerMode: 'CANDIDATE_ONLY', externalTransferOccurred: false, paidFallbackOccurred: false } },
-    candidates
+    {
+     state: runOutcome.candidates.length ? 'SUCCEEDED' : 'PARTIAL',
+     reaped: !!runOutcome.reaped,
+     limits: {
+      providerId: provider.id,
+      modelDigest: provider.modelDigest,
+      consentReceiptId: pre.consent.id,
+      reaped: !!runOutcome.reaped,
+      telemetry: runOutcome.telemetry,
+      rejectedNoiseOrInjection: runOutcome.rejectedNoiseOrInjection ?? 0,
+      externalTransferOccurred: false,
+      paidFallbackOccurred: false,
+      costUsd: 0
+     }
+    },
+    runOutcome.candidates
    );
-   tx.writeReceipt(input.commandId, { operation: 'RequestOrganizationProposal', digest: reqDigest, result: fin });
-   return fin;
+   const out = Object.freeze({
+    ...fin,
+    ok: true,
+    mode: 'LOCAL_AI_ISOLATED_WORKER',
+    providerId: provider.id,
+    modelDigest: provider.modelDigest,
+    consentReceiptId: pre.consent.id,
+    rejectedNoiseOrInjection: runOutcome.rejectedNoiseOrInjection ?? 0,
+    externalTransferOccurred: false,
+    paidFallbackOccurred: false,
+    confirmedMutationsApplied: 0,
+    costUsd: 0,
+    telemetry: runOutcome.telemetry
+   });
+   tx.writeReceipt(input.commandId, { operation: 'RequestOrganizationProposal', digest: reqDigest, result: out });
+   return out;
   });
  }
 
- function cancelProposal(input) {
-  if (!input || typeof input !== 'object' || Array.isArray(input) || !ID_RE.test(String(input.commandId ?? '')) || !ID_RE.test(String(input.jobId ?? ''))) {
-   fail('INVALID_INPUT');
-  }
-  normalizeVersions(input.expectedVersions);
-  if (!providerPolicy.admitted) fail('PROVIDER_DISABLED');
-  return null;
+ function cancelProposal({ commandId, jobId, expectedVersions }) {
+  if (!ID_RE.test(String(commandId ?? '')) || !ID_RE.test(String(jobId ?? ''))) fail('INVALID_INPUT');
+  const versions = normalizeVersions(expectedVersions);
+  const reqDigest = sha256(canonical({ op: 'CancelProposal', workspaceId, commandId, jobId, expectedVersions: Object.fromEntries(versions) }));
+  runner.cancelActive();
+  return store.transaction(workspaceId, tx => {
+   const prior = tx.readReceipt(commandId);
+   if (prior) {
+    if (prior.digest !== reqDigest) fail('IDEMPOTENCY_MISMATCH');
+    return prior.result;
+   }
+   const row = tx.academic.jobById(jobId);
+   if (!row) fail('PERMISSION_DENIED');
+   if (versions.some(([k, v]) => tx.getVersion(k) !== v)) fail('STALE_VERSION');
+   const cancelCmd = {
+    workspaceId,
+    commandId,
+    operation: 'CancelProposal',
+    expectedVersions: Object.fromEntries(versions),
+    payload: { jobId }
+   };
+   const res = tx.academic.cancelExtractionJob(cancelCmd, jobId, { reaped: true });
+   tx.writeReceipt(commandId, { operation: 'CancelProposal', digest: reqDigest, result: res });
+   return res;
+  });
  }
 
- /** Offline deterministic rule-based organization fallback (R0, zero provider, candidate-only). */
+ /** Offline deterministic rule-based organization fallback (R0, zero AI model, candidate-only). */
  function runRuleBasedOrganization(input) {
   if (
    !input ||
@@ -397,6 +551,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
      confirmedMutationsApplied: 0,
      externalTransferOccurred: false,
      paidFallbackOccurred: false,
+     costUsd: 0,
      suggestions: Object.freeze({
       assessmentsMissingWeightOrDue: Object.freeze(missingDetails),
       curriculumScopeKnown: curOutline ? curOutline.scopeKnown : Boolean(mod.scope_known),
@@ -409,7 +564,6 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
    });
   }
 
-  // MAP_CURRICULUM over staged sourceRevisionId -> writes candidate-only extraction_job + fact_candidate rows.
   const pre = store.transaction(workspaceId, tx => {
    const prior = tx.readReceipt(input.commandId);
    if (prior) {
@@ -441,7 +595,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
     inputDigest: sha256(canonical({ revId, sha: pre.target.rev.sha256, adapter: RULE_ADAPTER_VERSION })),
     adapterVersion: RULE_ADAPTER_VERSION,
     attempt: 1,
-    limits: { providerMode: 'OFFLINE_RULE_ONLY', externalTransferOccurred: false, paidFallbackOccurred: false }
+    limits: { providerMode: 'OFFLINE_RULE_ONLY', externalTransferOccurred: false, paidFallbackOccurred: false, costUsd: 0 }
    });
    tx.writeReceipt(beginCmdId, { operation: 'StartExtraction', digest: sha256(beginCmdId), result: res });
    return res;
@@ -466,7 +620,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
     beginRes.jobId,
     {
      state: extracted.state,
-     limits: { providerMode: 'OFFLINE_RULE_ONLY', externalTransferOccurred: false, paidFallbackOccurred: false }
+     limits: { providerMode: 'OFFLINE_RULE_ONLY', externalTransferOccurred: false, paidFallbackOccurred: false, costUsd: 0 }
     },
     extracted.candidates
    );
@@ -475,7 +629,8 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
     mode: 'OFFLINE_RULE_ONLY',
     externalTransferOccurred: false,
     paidFallbackOccurred: false,
-    confirmedMutationsApplied: 0
+    confirmedMutationsApplied: 0,
+    costUsd: 0
    });
    tx.writeReceipt(input.commandId, { operation: 'RunRuleOrganization', digest: reqDigest, result: out });
    return out;
@@ -483,7 +638,9 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
  }
 
  return Object.freeze({
-  policy: providerPolicy,
+  provider,
+  grantConsent,
+  revokeConsent,
   organizationStatus,
   requestOrganizationProposal,
   cancelProposal,
@@ -493,7 +650,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
 
 module.exports = {
  ORGANIZATION_OPERATIONS,
- DEFAULT_PROVIDER_POLICY,
+ LOCAL_AI_PROVIDER,
  extractRuleCurriculumCandidates,
  openOptionalIntelligenceService
 };
