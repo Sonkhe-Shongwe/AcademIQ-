@@ -23,16 +23,21 @@ function renderOverview(a,q,ui){
     '<dt>Official due</dt><dd>'+esc(x.when.label)+'</dd><dt>Personal target</dt><dd>'+esc(x.personalTargetLabel??'Not set')+'</dd><dt>Submission status</dt><dd>'+esc(x.submissionStatus)+'</dd>')+
    (x.when.bucket==='FOLLOW_UP'?'<dt>Follow-up</dt><dd>Confirm date or time zone; not classified as overdue.</dd>':'')+'</dl></li>';
  };
- let body='<h1>Today &amp; Overview</h1><p>Workspace date: '+esc(r.today)+' · Time zone: '+esc(r.zone)+'</p><p class="muted">As of '+esc(new Date(r.asOfUtcMs).toISOString())+' (UTC). Refresh to recalculate from current records.</p><p><a href="/?overview=1">Refresh overview</a></p><p>Outstanding records: '+esc(r.total)+'</p><p class="muted">Tasks and pending assessments are separate records. Completing a task does not submit an assessment. Official deadlines determine assessment groups; personal targets are shown separately.</p>';
+ let body='<header class="workspace-hero"><div><h1>Today &amp; Overview</h1><p>Workspace date: '+esc(r.today)+' · Time zone: '+esc(r.zone)+'</p><p>Outstanding records: '+esc(r.total)+'</p></div><a class="action-link" href="/?overview=1">Refresh overview</a></header>';
+ body+='<ul class="overview-summary">'+keys.map(k=>{
+  const slug=k.toLowerCase().replace('_','-');
+  return '<li><a href="#overview-'+k.toLowerCase()+'"><span>'+titles[k]+'</span> <strong class="is-'+slug+'">'+esc(r.groups[k].length)+'</strong></a></li>';
+ }).join('')+'</ul>';
+ body+='<p class="muted">As of '+esc(new Date(r.asOfUtcMs).toISOString())+' (UTC). Refresh to recalculate from current records.</p><p class="muted">Tasks and pending assessments are separate records. Completing a task does not submit an assessment. Official deadlines determine assessment groups; personal targets are shown separately.</p><div class="overview-grid">';
  for(const k of keys){
   const n=pages[k],rows=r.groups[k],start=n*size,shown=rows.slice(start,start+size),id='overview-'+k.toLowerCase();
-  body+='<section id="'+id+'" aria-labelledby="'+id+'-heading"><h2 id="'+id+'-heading">'+titles[k]+'</h2><p>'+esc(rows.length)+' outstanding records</p>';
-  if(shown.length)body+='<ol start="'+(start+1)+'">'+shown.map(details).join('')+'</ol>';
-  else body+='<p>'+(rows.length?'No records on this page. Refresh to return to the first page.':'No outstanding records in this group.')+'</p>';
+  body+='<section id="'+id+'" tabindex="-1" aria-labelledby="'+id+'-heading"><h2 id="'+id+'-heading">'+titles[k]+'</h2><p>'+esc(rows.length)+' outstanding records</p>';
+  if(shown.length)body+='<ol class="overview-items" start="'+(start+1)+'">'+shown.map(details).join('')+'</ol>';
+  else body+='<p class="empty-state">'+(rows.length?'No records on this page. Refresh to return to the first page.':'No outstanding records in this group.')+'</p>';
   if(n>0)body+='<a href="'+esc(href(k,0))+'">First '+titles[k]+' page</a> <a href="'+esc(href(k,n-1))+'">Previous '+titles[k]+' page</a> ';
   if(start+size<rows.length)body+='<a href="'+esc(href(k,n+1))+'">Next '+titles[k]+' page</a>';
   body+='</section>';
  }
- return body;
+ return body+'</div>';
 }
 module.exports={renderOverview};

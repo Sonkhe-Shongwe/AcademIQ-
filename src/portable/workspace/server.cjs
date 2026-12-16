@@ -7,6 +7,7 @@ const {platformActive}=require('../core/v16_platform_custody.cjs');
 const {createBoundary,createDispatcher}=require('../core/command_boundary.cjs');
 const {handlers,operations,p2Operations,p2TargetOperations,p2TaskOperations,p2DependencyOperations,p3PlanOperations}=require('../core/academic_records.cjs');
 const {render}=require('./views.cjs');
+const {renderShell}=require('./workspace_shell.cjs');
 const assessmentUI=require('./assessment_ui.cjs');
 const taskUI=require('./task_ui.cjs');
 const calendarUI=require('./calendar_ui.cjs');
@@ -24,7 +25,6 @@ const digest=s=>createHash('sha256').update(s).digest('hex');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=(kind,id)=>'/?'+kind+'='+encodeURIComponent(id);
 const nullable=s=>s.trim()||null;
-const css='*{box-sizing:border-box}body{margin:0;background:#f7f7f5;color:#14191f;font:16px/1.5 system-ui,sans-serif}header{background:#184b39;color:white;padding:16px 5vw}header a{color:white}main{overflow-wrap:anywhere;max-width:1040px;margin:auto;padding:24px}nav{display:flex;gap:16px;flex-wrap:wrap}section{background:white;border:1px solid #d5dcd4;border-radius:8px;margin:16px 0;padding:20px}h1,h2,h3,h4{line-height:1.25}.calendar-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}.calendar-metrics div{border:1px solid #d5dcd4;border-radius:6px;padding:12px}.calendar-metrics dd{margin:4px 0;font-weight:700;font-size:1.25rem}.calendar-day{border-bottom:1px solid #d5dcd4;padding:8px 0}.calendar-session{border-left:3px solid #79877e;padding:0 12px;margin:12px 0}.calendar-session h4{margin-bottom:4px}h1{margin:0}h2{font-size:1.3rem}label{display:block;margin:10px 0}input:not([type=checkbox]),select{display:block;width:100%;max-width:440px;padding:9px;font:inherit;border:1px solid #79877e;border-radius:5px}button{background:#18533c;color:white;border:1px solid #18533c;border-radius:5px;font:inherit;padding:9px 14px;cursor:pointer}a{color:#18533c;text-underline-offset:3px}:focus-visible{outline:3px solid #1f4fd8;outline-offset:4px}header :focus-visible{outline-color:#fff}li{margin:8px 0}.muted{color:#4e5865}.skip{position:absolute;left:8px;top:-60px;background:white;padding:8px}.skip:focus{top:4px}fieldset{border:1px solid #b8c3b9;border-radius:6px;margin:12px 0}form{margin-bottom:16px}small{display:block;color:#4e5865}.status{padding:10px;border-left:4px solid #18533c;background:#ebf7f1}';
 function openWorkspaceInternal(file,{assessment=false,personalTargets=false,taskManagement=false,taskDependencies=false,calendar=false}={},session=null,documents=null,updates=null,curriculum=null,organization=null){
  const w=documents?.workspaceId??session?.workspaceId??'workspace',epoch=session?.controller.current()?.epoch;
  if(session&&(!Number.isSafeInteger(epoch)||epoch<1||typeof session.controller.reminderFallback!=='function'))throw Error('REMINDER_WORKSPACE_PROFILE');
@@ -47,9 +47,9 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
   const a=tx.academic,v=tx.getVersion(w),q=url.searchParams;
   const ui={esc,link,input,options,form:formFor(v),assessment,taskManagement,taskDependencies,calendar,customDelivery,documents:documents?{listHandles:documents.listHandles}:null,updates:updates?{listReminderOperations:()=>reminderOps}:null,curriculum:!!curriculum,organization:organization?{provider:organization.service.provider}:null};
   if(session)ui.reminderForm=target=>reminderUI.configureForm(ui,target);
-  return html(session&&q.has('reminders')?reminderUI.renderManagement(a,q,ui,session.now()):render(a,q,ui));
+  return html(session&&q.has('reminders')?reminderUI.renderManagement(a,q,ui,session.now()):render(a,q,ui),q);
  });}
- function html(body){return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AcademIQ | Academic workspace</title><style>'+css+'</style><a class="skip" href="#main">Skip to content</a><header><strong>AcademIQ</strong> · Academic workspace'+(session?'<nav aria-label="Main navigation"><a href="/">Programmes</a><a href="/?overview=1">Today &amp; Overview</a><a href="/?work=1">Independent tasks</a><a href="/?calendar=1">Calendar</a><a href="/?reminders=1">Reminders</a></nav>':'')+'</header><main id="main" tabindex="-1">'+body+'</main></html>';}
+ function html(body,query){return renderShell(body,{query,overview:taskDependencies,tasks:taskManagement,calendar,reminders:!!session});}
  async function command(form){const t=verify(form.get('ticket')??''),c=t.context,action=t.action,one=(k,optional=false)=>{const a=form.getAll(k);if(optional&&a.length===0)return '';if(a.length!==1)throw Error('INVALID_FORM');return a[0];},checked=k=>{const v=form.getAll(k);if(v.length>1||v.length===1&&v[0]!=='yes')throw Error('INVALID_FORM');return v.length===1;};let payload,where='/',previewRequest=false,planRequest=false,taskReview=null,createdTask=false;
  // All command/preview paths, including trusted transaction-backed previews, share the custom fence.
  if(session?.customDelivery&&!session.customDelivery.canClose())throw Error('CUSTOM_EFFECT_UNSETTLED');

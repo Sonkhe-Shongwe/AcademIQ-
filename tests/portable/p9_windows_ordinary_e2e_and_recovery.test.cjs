@@ -504,6 +504,10 @@ test('Windows ordinary-user Test 3 (AC-06 / AC-07): native loopback HTTP + CSRF 
   assert.ok(!/[A-Za-z]:\\Users\\/i.test(forgedBody));
 
   // 2. Native Windows Microsoft Edge headless DOM verification (async spawn so loopback HTTP server event loop stays responsive)
+  const moduleUrl = origin + '/?module=' + encodeURIComponent(mod);
+  const moduleResponse = await fetch(moduleUrl);
+  assert.equal(moduleResponse.status, 200, 'Module response must succeed before browser verification');
+  assert.ok((await moduleResponse.text()).includes('<main id="main"'), 'Module response must include the main landmark');
   const edge = await new Promise((resolve, reject) => {
    const child = spawn(
     edgeExe,
@@ -514,7 +518,7 @@ test('Windows ordinary-user Test 3 (AC-06 / AC-07): native loopback HTTP + CSRF 
      '--no-default-browser-check',
      '--user-data-dir=' + profileDir,
      '--dump-dom',
-     origin + '/?module=' + encodeURIComponent(mod)
+     moduleUrl
     ],
     { windowsHide: true }
    );
@@ -531,7 +535,7 @@ test('Windows ordinary-user Test 3 (AC-06 / AC-07): native loopback HTTP + CSRF 
   });
   assert.equal(edge.status, 0, 'msedge headless dump-dom failed: ' + (edge.stderr || '').slice(0, 300));
   const dom = edge.stdout || '';
-  assert.ok(dom.includes('<main id="main"'), 'Rendered DOM missing <main id="main"> landmark');
+  assert.match(dom, /<main\b[^>]*\bid="main"/, 'Rendered DOM missing its main landmark (Edge stdout ' + Buffer.byteLength(dom) + ' bytes, stderr ' + Buffer.byteLength(edge.stderr) + ' bytes)');
   assert.ok(dom.includes('href="#main"'), 'Rendered DOM missing skip link');
   assert.equal((dom.match(/<h1[\s>]/gi) || []).length, 1, 'Expected exactly one <h1>');
   assert.equal((dom.match(/<script[\s>]/gi) || []).length, 0, 'Expected zero <script> tags (static CSP)');

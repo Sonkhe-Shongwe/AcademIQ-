@@ -1812,6 +1812,21 @@
       "path": "docs/evidence/2026-12-16-EV-0493-adr084-consolidated-batches-a-b-installed-v18-and-notifications.md",
       "purpose": "EV-0493 ADR-084 consolidated Batches A & B empirical receipt, post-edit Windows + 139/139 WSL/Chromium results, FX-14 honesty, and retained UI/UX aesthetic refinement gate",
       "status": "verified"
+    },
+    {
+      "path": "src/portable/workspace/workspace_shell.cjs",
+      "purpose": "ADR-085 capability-aware loopback workspace shell",
+      "status": "tested"
+    },
+    {
+      "path": "src/portable/workspace/workspace.css",
+      "purpose": "Offline midnight navy workspace presentation and responsive controls",
+      "status": "tested"
+    },
+    {
+      "path": "docs/evidence/2026-12-16-EV-0495-codex-midnight-workspace.md",
+      "purpose": "EV-0495 source pins, Windows and portable verification, visual review and P9 acceptance boundary",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1820,7 +1835,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0494 (ADR-085, WIN_IS_ADMIN=False) resolves Windows long-path custody (>260 chars, 2/2 up to 369-char restore blob & 291-char reopened v18 DB), resolves FX-14/TG02 WinRT closed-app Action Center delivery (1/1 Setting=Enabled, closedWaitScheduledCount=0, closedWaitHistoryCount=1 while 0 procs ran, 0-residue teardown), freezes & verifies backend HTTP/CSRF/v18 contracts for exclusive Codex frontend modernization (CODEX_FRONTEND_HANDOVER_CONTRACT_CURRENT.md, 1/1 Win + 1/1 WSL, 0 UI files modified), and re-verifies 3/3 Win E2E, 4/4 target gates, 4/4 Stage-2/watchdog, 109-file R0 audit (costUsd=0, maxAggWsMb=110.02), and 140/140 WSL/Chromium across 18 suites alongside EV-0493 Batches A & B. Scorecard unchanged at 9/11 closed (81.8%) and 25/33 checks (75.8%); final P10 release readiness HELD exclusively for Codex UI/UX integration & visual verification.",
+    "evidenceSummary": "EV-0495 introduces the offline midnight navy v18 production workspace under ADR-085. Actual evidence includes 140/140 WSL baseline, 103/103 additional browser assertions, 14/14 supplemental visual and interaction checks, 15/15 Windows ordinary-user TAP checks, and 110-file R0 and performance audit (combined peak 110.10 MiB, minimum observed reserve 1530.46 MiB, worker peak 58.46 MiB, all reaped, costUsd=0). EV-0494 long-path and closed-app WinRT evidence remains at its original pins. P9 remains 4/4 implemented, 0/4 formally verified, 0/3 original checks. Overall 9/11 packages closed and 25/33 checks earned; independent P9 and installed P10 acceptance remain open.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 8 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076), nonapplicable P8-C03/FX-27 (revoked from EV-0487 back to unexecuted under ADR-080), plus P9-P10 checks (6 checks: P9-C01..C03 / FX-28..30 active after EV-0491 engineering verification pending independent review and installed/target obligations; P10-C01..C03 / FX-31..33); target TG03-E05 worker packaging/resource & production corpus accuracy certification deferred to P9/P10 under ADR-077; remaining target TG02/TG04/TG05/TG06/TG08 & ordinary-user Windows obligations deferred to P9/P10 under ADR-078..083.",
@@ -1978,15 +1993,17 @@
   "interruptedOperation": null,
   "branchOwnership": {
     "activeBranch": "main",
-    "ownerAgent": "antigravity",
+    "ownerAgent": "codex",
     "leaseAcquiredAt": "2026-12-16",
     "ownedPaths": [
-      "research/probes/p4_ane_0475/",
-      "docs/",
-      "CONTINUATION_STATE.json",
-      "START_HERE.md",
-      "tests/portable/",
-      "src/portable/"
+      "src/portable/workspace/",
+      "tests/portable/p6_academic_update_browser.py",
+      "tests/portable/p9_windows_ordinary_e2e_and_recovery.test.cjs",
+      "docs/continuation/ANTIGRAVITY_HANDOVER_CURRENT.md",
+      "docs/PROJECT_STATUS_CURRENT.md",
+      "docs/evidence/README.md",
+      "docs/evidence/2026-12-16-EV-0495-codex-midnight-workspace.md",
+      "CONTINUATION_STATE.json"
     ],
     "concurrentModificationGuard": true
   },
@@ -1994,8 +2011,8 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "a6487cbe998bc49f8607d1b4e413782150e41bd9",
-      "treeHash": null,
+      "headSha": "e767540dc1b9358476c7c967c6f5039afd787b0f",
+      "treeHash": "981f86942e8274bf92874e537be35f726e59a529",
       "dirty": false,
       "unpushedCommits": 0,
       "remoteSyncState": "in_sync_live",
@@ -2005,16 +2022,16 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "a6487cbe998bc49f8607d1b4e413782150e41bd9",
+      "remoteHeadSha": "e767540dc1b9358476c7c967c6f5039afd787b0f",
       "publishedTag": null,
       "remotePublished": true,
-      "synchronized": false,
+      "synchronized": true,
       "remoteSyncSource": "live_remote_verified",
       "remoteSyncState": "in_sync_live"
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0494 (ADR-085) completes Windows long-path (>260 chars, 2/2), FX-14/TG02 closed-app WinRT Action Center delivery (1/1 Setting=Enabled, historyCount=1, 0-residue teardown), frozen/verified backend HTTP/CSRF/v18 contracts (1/1 Win + 1/1 WSL, 0 UI edits), and full cross-platform regression (140/140 WSL/Chromium + 7 Windows suites, 9/11 closed = 81.8% & 25/33 checks = 75.8% unchanged). Next: (1) Codex executes exclusive high-fidelity production UI/UX integration & visual verification against design/prototype-next/ A4.2 visual baseline per docs/implementation/CODEX_FRONTEND_HANDOVER_CONTRACT_CURRENT.md while keeping all Windows + 140/140 WSL/Chromium gates green, and (2) independent acceptance review of P9 (FX-28..30, FX-14/TG02) before P10 packaging & release readiness.",
+  "nextAuthorizedAction": "EV-0495 completed the Codex-owned production frontend and passed the ADR-085 browser and source-level Windows regression gate. Independently adjudicate P9 (FX-28..30 and deferred FX-14/TG02) against the pinned EV-0491..0495 evidence. Retain unresolved native sleep/resume/reboot dispositions, require applicable authority for any new target effects and keep final P10 installed acceptance and release readiness held. Codex retains exclusive production frontend ownership for confirmed integration findings.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2671,6 +2688,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "0929f35a21418c296820f52015139f7bd55d52f0213c9c7fc637095d6ff1b442"
+    "canonicalSha256": "5a26c6d0e71f61c5316b3fb8ae0d21992bfb17e22a848d969342d6171d52cda6"
   }
 }

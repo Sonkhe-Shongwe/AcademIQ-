@@ -53,13 +53,20 @@ function renderAssessments(a,q,ui,m,active){
  const confirmation='<label><input type="checkbox" name="confirmed" value="yes" required> Confirm this action</label>';
  const rationale=input('rationale','Reason (optional)');
  const cursor=q.get('assessmentAfter')??'',list=a.assessmentsForModule(m.id,cursor,21),shown=list.slice(0,20);
- let body=section('Assessments',ul(shown.map(x=>'<a href="'+esc(url(x.id))+'">'+esc(x.revision.title)+'</a> · '+esc(x.status.state)+' · '+esc(dateLabel(JSON.parse(x.revision.official_time_json)))+' · '+esc(weight(x.revision.weight_bp))))+(cursor?'<a href="'+esc(base)+'">First assessment page</a> ':'')+(list.length>20?'<a href="'+esc(base+'&assessmentAfter='+encodeURIComponent(shown.at(-1).id))+'">Next assessment page</a>':'')+(active?form('RegisterAssessment',{moduleId:m.id},details(),'Register assessment'):'<p>Assessment history is read-only while the module is inactive.</p>'));
+ const assessmentRows=shown.map(x=>'<li><a href="'+esc(url(x.id))+'">'+esc(x.revision.title)+'</a> · '+esc(x.status.state)+
+  '<small>Official due: '+esc(dateLabel(JSON.parse(x.revision.official_time_json)))+' · Weight: '+esc(weight(x.revision.weight_bp))+'</small></li>').join('');
+ const records='<div>'+(assessmentRows?'<ul class="assessment-list">'+assessmentRows+'</ul>':'<p class="empty-state">No records.</p>')+
+  (cursor?'<a href="'+esc(base)+'">First assessment page</a> ':'')+
+  (list.length>20?'<a href="'+esc(base+'&assessmentAfter='+encodeURIComponent(shown.at(-1).id))+'">Next assessment page</a>':'')+'</div>';
+ const registration=active?'<div class="assessment-registration"><h3>Register assessment</h3>'+form('RegisterAssessment',{moduleId:m.id},details(),'Register assessment')+'</div>':'';
+ const listPanel=section('Assessments',active?'<div class="assessment-layout">'+records+registration+'</div>':records+'<p>Assessment history is read-only while the module is inactive.</p>');
+ let body=listPanel;
  if(!q.has('assessment'))return body;
  const x=a.assessmentCurrent(q.get('assessment'));
  if(x.module_id!==m.id)throw Error('NOT_FOUND');
  const c={moduleId:m.id,assessmentId:x.id},state=x.status.state,editable=active&&!x.archived&&state!=='WITHDRAWN';
  const target=a.personalTarget?a.personalTarget(x.id):null,value=target?JSON.parse(target.value_json):null;
- body+=section('Assessment: '+x.revision.title,description(x.revision)+'<p>Submission status: <strong>'+esc(state)+'</strong></p><p>Personal target: '+(a.personalTarget?esc(value?dateLabel(value):'Unknown'):'Not available in this milestone.')+'</p>');
+ body=section('Assessment: '+x.revision.title,description(x.revision)+'<p>Submission status: <strong>'+esc(state)+'</strong></p><p>Personal target: '+(a.personalTarget?esc(value?dateLabel(value):'Unknown'):'Not available in this milestone.')+'</p>');
  if(ui.reminderForm&&editable&&state==='PENDING')body+=section('Reminders',ui.reminderForm({kind:'ASSESSMENT',assessmentId:x.id})+'<p><a href="/?reminders=1">Manage current reminders</a></p>');
  if(a.personalTarget&&editable)body+=section('Personal planning target',form('SetPersonalTarget',c,targetFields(value),'Save personal target'));
  if(editable){
@@ -81,7 +88,7 @@ function renderAssessments(a,q,ui,m,active){
  const review=id=>{if(!id)return '';const r=a.assessmentReview(id);if(!r)return '';const i=JSON.parse(r.impact_json);return ' · Review: '+esc(i.rationale||'No reason supplied');};
  body+=section('Official revision history',history('revision','assessmentRevisions','revision_no',r=>'Revision '+r.revision_no+' · '+esc(r.title)+description(r)+review(r.change_id)));
  body+=section('Submission status history',history('status','assessmentEvents','seq',r=>esc(r.state)+' · '+esc(new Date(r.recorded_at_ms).toISOString())+review(r.change_id)));
- return body;
+ return body+listPanel;
 }
 function renderReview(result,c,ui){
  const {esc,link,form}=ui,i=result.impact,r=i.before.revision,old=JSON.parse(r.official_time_json),withdraw=i.operation==='PreviewWithdrawal';

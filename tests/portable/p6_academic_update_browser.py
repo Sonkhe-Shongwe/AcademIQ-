@@ -164,9 +164,12 @@ try:
 
             submit(page, page, 'Confirm accepted updates')
             main_txt = page.locator('main').inner_text()
+            exam = page.get_by_role('listitem').filter(has=page.get_by_role('link', name='Exam 1', exact=True))
             check(
                 'atomic confirm updates A1, creates Exam 1, leaves W1 withdrawn, and queues CANCEL gen 1 + SCHEDULE gen 2',
-                'Exam 1 · PENDING · 2099-06-10 (date only) · 40%' in main_txt
+                exam.count() == 1
+                and 'Exam 1 · PENDING' in exam.inner_text()
+                and exam.get_by_text('Official due: 2099-06-10 (date only) · Weight: 40%', exact=True).count() == 1
                 and 'W1 Withdrawn Quiz · WITHDRAWN' in main_txt
                 and 'CANCEL gen 1' in main_txt
                 and 'SCHEDULE gen 2' in main_txt,
