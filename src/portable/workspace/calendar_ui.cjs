@@ -53,16 +53,15 @@ function renderCalendar(a,q,ui){
  const taskName=k=>k===null?'Independent session':labels.get(k)??k;
  const moduleName=k=>k===null?'Independent session':a.module(k)?.label??k;
  const choices=[['','Independent session'],...s.tasks.filter(t=>t.eligible).map(t=>[t.id,labels.get(t.id)+' ('+t.remainingMinutes+' min remaining)'])];
- const section=(h,b)=>'<section><h2>'+esc(h)+'</h2>'+b+'</section>';
+ const section=(h,b,anchor)=>'<section'+(anchor?' id="'+anchor+'" tabindex="-1"':'')+'><h2>'+esc(h)+'</h2>'+b+'</section>';
  let body='<header class="workspace-hero"><div><h1>Calendar and replanning</h1><p>Time zone: '+esc(s.zone)+' · Confirmed workspace version: '+s.workspaceVersion+'</p></div></header><p class="muted">Dates and times are local to the indicated zone. End dates are exclusive. No availability is assumed. Preferences apply only to the reviewed proposal, not future defaults.</p>';
  body+='<nav aria-label="Calendar views">'+['day','week','period'].map(mode=>'<a href="'+esc(url({...v,mode,end:add(v.date,mode==='day'?1:7)}))+'"'+(v.mode===mode?' aria-current="page"':'')+'>'+mode[0].toUpperCase()+mode.slice(1)+'</a>').join('')+'</nav>';
- body+='<div class="calendar-controls"><form method="get" action="/"><input type="hidden" name="calendar" value="1">'+pick('view','View',[['day','Day'],['week','Week']],v.mode==='period'?'day':v.mode,esc)+input('date','Start date',v.date,'date',true)+'<button type="submit">Go to date</button></form>';
+ let dateControls='<form method="get" action="/"><input type="hidden" name="calendar" value="1">'+pick('view','View',[['day','Day'],['week','Week']],v.mode==='period'?'day':v.mode,esc)+input('date','Start date',v.date,'date',true)+'<button type="submit">Go to date</button></form>';
  // A separate period form avoids an extraneous until field in day/week requests.
- body+='<form method="get" action="/"><input type="hidden" name="calendar" value="1"><input type="hidden" name="view" value="period">'+input('date','Period start',v.date,'date',true)+input('until','Period end (exclusive, up to 31 days)',v.end,'date',true)+'<button type="submit">Show period</button></form></div>';
- body+='<p>Showing '+esc(v.date)+' to '+esc(v.end)+' (exclusive) · '+sessions.length+' confirmed sessions.</p>';
+ dateControls+='<form method="get" action="/"><input type="hidden" name="calendar" value="1"><input type="hidden" name="view" value="period">'+input('date','Period start',v.date,'date',true)+input('until','Period end (exclusive, up to 31 days)',v.end,'date',true)+'<button type="submit">Show period</button></form>';
  const span=(day(v.end)-day(v.date))/DAY,prev={...v,date:add(v.date,-span),end:v.date},next={...v,date:v.end,end:add(v.end,span)};
  body+='<nav aria-label="Calendar range"><a href="'+esc(url(prev))+'">Previous range</a><a href="/?calendar=1">Today</a><a href="'+esc(url(next))+'">Next range</a></nav>';
- body+=section('Calendar capacity',renderCapacity(s,v,ui));
+ body+='<nav class="calendar-jumps" aria-label="Calendar sections"><a href="#calendar-capacity">Capacity</a><a href="#calendar-availability">Availability</a><a href="#calendar-commitments">Commitments</a><a href="#calendar-placement">Place a session</a><a href="#calendar-planning">Deadlines and plan</a></nav>';
  const rules=(list,op,key,title)=>{
   let h='';
   for(const r of list){
@@ -72,14 +71,21 @@ function renderCalendar(a,q,ui){
   for(const kind of ['ONCE','WEEKLY'])h+=form(op,{...ctx,[key]:null,kind,zone:v.zone},(op==='SetCommitment'?input('label','Commitment name','','text',true):'')+ruleFields(ui,v,null,kind)+check('active','Active',true),'Add '+(kind==='ONCE'?'one-off ':'weekly ')+title.toLowerCase());
   return h;
  };
- body+=section('Availability',rules(s.availability,'SetAvailability','ruleId','Availability'));
- body+=section('Fixed commitments',rules(s.commitments,'SetCommitment','commitmentId','Commitment'));
+ const agenda=new Map();
  let rows='',lastDay=null;
  for(const x of sessions){
-  const shownDay=local(Math.max(x.interval.startUtcMs,v.startUtcMs),v.zone).slice(0,10);
+  const start=local(x.interval.startUtcMs,v.zone),end=local(x.interval.endUtcMs,v.zone);
+  const shownDay=x.interval.startUtcMs<v.startUtcMs?v.date:start.slice(0,10);
   if(lastDay!==shownDay){rows+='<h3 class="calendar-day">'+esc(shownDay)+'</h3>';lastDay=shownDay;}
   const risk=s.sessionRisks.find(r=>r.sessionId===x.id);
-  rows+='<article class="calendar-session"><h4>'+esc(x.taskId===null?moduleName(x.moduleId):taskName(x.taskId))+'</h4><p>'+esc(localInterval(x.interval,v.zone))+' · '+esc(x.state)+' · '+(x.locked?'Locked':'Unlocked')+' · '+(x.planId===null?'Manual':'Generated')+'</p>';
+  const title=esc(x.taskId===null?moduleName(x.moduleId):taskName(x.taskId));
+  const target='calendar-session-'+esc(x.id);
+  const duration=start.slice(0,10)===shownDay&&end.slice(0,10)===shownDay
+   ?start.slice(11)+' to '+end.slice(11):start.replace('T',' ')+' to '+end.replace('T',' ');
+  const state=x.state.charAt(0)+x.state.slice(1).toLowerCase();
+  if(!agenda.has(shownDay))agenda.set(shownDay,[]);
+  agenda.get(shownDay).push('<li><a href="#'+target+'"><strong>'+title+'</strong><span>'+esc(duration)+'</span><small'+(x.state==='MISSED'?' class="agenda-missed"':'')+'>'+esc(state)+(x.locked?' · Locked':'')+'</small></a></li>');
+  rows+='<article class="calendar-session" id="'+target+'" tabindex="-1"><h4>'+title+'</h4><p>'+esc(start.replace('T',' ')+' to '+end.replace('T',' ')+' ('+v.zone+')')+' · '+esc(x.state)+' · '+(x.locked?'Locked':'Unlocked')+' · '+(x.planId===null?'Manual':'Generated')+'</p>';
   if(risk)rows+='<p role="status">Review required: '+esc(risk.reasons.join(', '))+'</p>';
   if(x.state==='PLANNED'){
    if(ui.reminderForm)rows+='<details><summary>Create session reminder</summary>'+ui.reminderForm({kind:'SESSION',sessionId:x.id})+'</details>';
@@ -91,10 +97,18 @@ function renderCalendar(a,q,ui){
   const history=a.sessionHistory(x.id);if(history.length)rows+='<details><summary>Recorded session history ('+history.length+')</summary><ol>'+history.slice(-20).map(e=>'<li>'+esc(e.kind)+' · '+esc(e.actualMinutes===null?'Actual time unknown':e.actualMinutes+' minutes')+'</li>').join('')+'</ol>'+(history.length>20?'<p>Showing most recent 20 events; earlier history remains stored.</p>':'')+'</details>';
   rows+='</article>';
  }
+ const dateLabel=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric'});
+ const groups=[...agenda].map(([date,items])=>'<li><h3><time datetime="'+date+'">'+esc(dateLabel.format(day(date)))+'</time></h3><ul>'+items.join('')+'</ul></li>').join('');
+ body+=section('Study agenda','<p class="muted">Showing '+esc(v.date)+' to '+esc(v.end)+' (exclusive) · '+sessions.length+' confirmed sessions.</p>'+
+  (groups?'<ul class="calendar-agenda">'+groups+'</ul>':'<p class="empty-state">No study sessions in this range.</p>'));
+ body+=section('Calendar capacity',renderCapacity(s,v,ui),'calendar-capacity');
+ body+=section('Jump to a date','<div class="calendar-controls">'+dateControls+'</div>');
  body+=section('Confirmed study sessions',rows||'<p>No confirmed sessions in this view.</p>');
- body+=section('Manual placement',form('PlaceSession',{...ctx,sessionId:null},pick('taskId','Task association',choices,'',esc)+rangeFields(ui,v.zone,null)+check('locked','Lock placement'),'Place session'));
+ body+=section('Manual placement',form('PlaceSession',{...ctx,sessionId:null},pick('taskId','Task association',choices,'',esc)+rangeFields(ui,v.zone,null)+check('locked','Lock placement'),'Place session'),'calendar-placement');
+ body+=section('Availability',rules(s.availability,'SetAvailability','ruleId','Availability'),'calendar-availability');
+ body+=section('Fixed commitments',rules(s.commitments,'SetCommitment','commitmentId','Commitment'),'calendar-commitments');
  const due=s.deadlines.map(d=>'<li><a href="/?module='+encodeURIComponent(d.moduleId)+'&amp;assessment='+encodeURIComponent(d.assessmentId)+'">'+esc(a.assessmentCurrent(d.assessmentId)?.revision?.title??d.assessmentId)+'</a> · Official due: '+esc(labelTime(d.official))+' · Personal target: '+esc(d.personalTarget===null?'Not set':labelTime(d.personalTarget))+' <span class="muted">Review personal target on assessment page.</span></li>');
- body+=section('Planning inputs and deadlines','<p>Official dates and personal targets remain separate. An unresolved cutoff is not guessed. For a date-only official deadline, a strictly earlier explicit personal date and time in the workspace zone can supply a conservative cutoff. Same-day policy remains unresolved.</p><ul>'+due.join('')+'</ul>'+form('PreviewPlan',{...ctx},pick('reason','Planning reason',[['INITIAL','Initial plan'],['CHANGED_AVAILABILITY','Changed availability'],['CHANGED_ESTIMATE','Changed estimate'],['ACADEMIC_CHANGE','Confirmed academic change']] ,'INITIAL',esc)+preferenceFields(ui),'Preview plan'));
+ body+=section('Planning inputs and deadlines','<p>Official dates and personal targets remain separate. An unresolved cutoff is not guessed. For a date-only official deadline, a strictly earlier explicit personal date and time in the workspace zone can supply a conservative cutoff. Same-day policy remains unresolved.</p><ul>'+due.join('')+'</ul>'+form('PreviewPlan',{...ctx},pick('reason','Planning reason',[['INITIAL','Initial plan'],['CHANGED_AVAILABILITY','Changed availability'],['CHANGED_ESTIMATE','Changed estimate'],['ACADEMIC_CHANGE','Confirmed academic change']] ,'INITIAL',esc)+preferenceFields(ui),'Preview plan'),'calendar-planning');
  return body;
 }
 function command(action,c,one,checked,a,form){

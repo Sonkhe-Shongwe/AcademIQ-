@@ -1827,6 +1827,11 @@
       "path": "docs/evidence/2026-12-16-EV-0495-codex-midnight-workspace.md",
       "purpose": "EV-0495 source pins, Windows and portable verification, visual review and P9 acceptance boundary",
       "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-16-EV-0496-owner-walkthrough-study-agenda.md",
+      "purpose": "EV-0496 owner walkthrough, frontend library decision, scoped agenda benchmark and regression results",
+      "status": "verified"
     }
   ],
   "verification": {
@@ -1835,7 +1840,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0495 introduces the offline midnight navy v18 production workspace under ADR-085. Actual evidence includes 140/140 WSL baseline, 103/103 additional browser assertions, 14/14 supplemental visual and interaction checks, 15/15 Windows ordinary-user TAP checks, and 110-file R0 and performance audit (combined peak 110.10 MiB, minimum observed reserve 1530.46 MiB, worker peak 58.46 MiB, all reaped, costUsd=0). EV-0494 long-path and closed-app WinRT evidence remains at its original pins. P9 remains 4/4 implemented, 0/4 formally verified, 0/3 original checks. Overall 9/11 packages closed and 25/33 checks earned; independent P9 and installed P10 acceptance remain open.",
+    "evidenceSummary": "EV-0496 launched an ordinary-user Windows v18 synthetic owner walkthrough and an isolated no-OS reminder fallback. The calendar study agenda uses zero new runtime dependencies. Matched 32-session WSL host benchmark peak RSS 110.875 to 114.094 MiB and median response 30.765 to 31.524 ms. Calendar browser 16/16, v18 contract 1/1 each on WSL and Windows, ordinary-user NTFS/Edge 3/3. Windows audit combined 117.51 MiB, worker 60.23 MiB, reserve 1177.59 MiB, R0 costUsd=0. EV-0495 retains 140/140 baseline and supplementary evidence at its original source pins. P9 4/4 implemented, 0/4 formally verified, 0/3 checks; overall 9/11 packages and 25/33 checks.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 8 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076), nonapplicable P8-C03/FX-27 (revoked from EV-0487 back to unexecuted under ADR-080), plus P9-P10 checks (6 checks: P9-C01..C03 / FX-28..30 active after EV-0491 engineering verification pending independent review and installed/target obligations; P10-C01..C03 / FX-31..33); target TG03-E05 worker packaging/resource & production corpus accuracy certification deferred to P9/P10 under ADR-077; remaining target TG02/TG04/TG05/TG06/TG08 & ordinary-user Windows obligations deferred to P9/P10 under ADR-078..083.",
@@ -1968,6 +1973,12 @@
       "severity": "medium",
       "summary": "EV-0304/0305 ADR-036 consumed, incomplete evidence. EV-0307 ADR-037 consumed, actual launch and stage 33 stop with saved exit, cleanup confirmed by runner; owner notification attribution unresolved. EV-0308 disabled Admin Approval Mode documented strong explanation for stage 33, individual helper token booleans not captured.",
       "mitigation": "Native route parked, preserve token guard and portable fallback. ADR-038 separately admits isolated custom popup/tray feasibility, no UAC or startup changes or scope reduction. Actual native FX-14/15 still held."
+    },
+    {
+      "id": "AQ-P9-PLAN-INSPECTION",
+      "severity": "medium",
+      "summary": "EV-0496 synthetic Windows walkthrough initial-plan preview for week starting 2026-12-16 returned UNKNOWN / VALIDATION_REJECTED on EV-0495 and EV-0496. Missed-session preview returned PARTIAL and 50 minutes unscheduled. Exact validator predicate remains unresolved.",
+      "mitigation": "Keep confirmed sessions protected. Reconcile the observed result during owner inspection and source-level planning diagnosis before independently adjudicating the affected P9 journey."
     }
   ],
   "blockers": [
@@ -1996,13 +2007,12 @@
     "ownerAgent": "codex",
     "leaseAcquiredAt": "2026-12-16",
     "ownedPaths": [
-      "src/portable/workspace/",
-      "tests/portable/p6_academic_update_browser.py",
-      "tests/portable/p9_windows_ordinary_e2e_and_recovery.test.cjs",
-      "docs/continuation/ANTIGRAVITY_HANDOVER_CURRENT.md",
+      "src/portable/workspace/calendar_ui.cjs",
+      "src/portable/workspace/workspace.css",
+      "tests/portable/calendar_workspace_browser.py",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/evidence/README.md",
-      "docs/evidence/2026-12-16-EV-0495-codex-midnight-workspace.md",
+      "docs/evidence/2026-12-16-EV-0496-owner-walkthrough-study-agenda.md",
       "CONTINUATION_STATE.json"
     ],
     "concurrentModificationGuard": true
@@ -2011,8 +2021,8 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "e767540dc1b9358476c7c967c6f5039afd787b0f",
-      "treeHash": "981f86942e8274bf92874e537be35f726e59a529",
+      "headSha": "806306a531c6f3fd567301512a3210de18aa4400",
+      "treeHash": "c94e5aca73dda224bf1aa6ab29ccf213f31af53e",
       "dirty": false,
       "unpushedCommits": 0,
       "remoteSyncState": "in_sync_live",
@@ -2022,7 +2032,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "e767540dc1b9358476c7c967c6f5039afd787b0f",
+      "remoteHeadSha": "806306a531c6f3fd567301512a3210de18aa4400",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": true,
@@ -2031,7 +2041,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "EV-0495 completed the Codex-owned production frontend and passed the ADR-085 browser and source-level Windows regression gate. Independently adjudicate P9 (FX-28..30 and deferred FX-14/TG02) against the pinned EV-0491..0495 evidence. Retain unresolved native sleep/resume/reboot dispositions, require applicable authority for any new target effects and keep final P10 installed acceptance and release readiness held. Codex retains exclusive production frontend ownership for confirmed integration findings.",
+  "nextAuthorizedAction": "Continue owner inspection of the EV-0495 v18 walkthrough and EV-0496 calendar agenda. Reconcile owner observations and the demonstrated weekly initial-plan validation rejection before independent P9 adjudication (FX-28..30 and deferred FX-14/TG02). Codex retains exclusive frontend authority under ADR-085. Keep final P10 installed acceptance and release readiness held; restricted target effects require applicable authority.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2688,6 +2698,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "5a26c6d0e71f61c5316b3fb8ae0d21992bfb17e22a848d969342d6171d52cda6"
+    "canonicalSha256": "15cfff991c51bfc0b57aff346cd595bb7fdaff4ae487ed53f0ef2394cd54d5aa"
   }
 }

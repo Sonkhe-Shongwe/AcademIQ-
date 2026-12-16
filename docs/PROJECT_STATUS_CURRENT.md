@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-16. The production v18 workspace now has Codex’s midnight navy frontend. The 140-check WSL/Chromium baseline and ordinary-user Windows regression suites passed on the revised source. Formal acceptance stands at **9/11 closed packages (81.8%)** and **25/33 original checks (75.8%)**. [EV-0495 frontend evidence](evidence/2026-12-16-EV-0495-codex-midnight-workspace.md) · [EV-0494 backend and WinRT baseline](evidence/2026-12-16-EV-0494-adr085-long-path-fx14-contracts-and-codex-handover.md)
+Updated 2026-12-16. The midnight navy v18 workspace was demonstrated with synthetic records on ordinary-user Windows. The calendar now includes a keyboard-accessible study agenda. The matched benchmark and the affected Windows and WSL checks passed. Formal acceptance stands at **9/11 closed packages (81.8%)** and **25/33 original checks (75.8%)**. [EV-0496 walkthrough and benchmark](evidence/2026-12-16-EV-0496-owner-walkthrough-study-agenda.md) · [EV-0495 frontend regression baseline](evidence/2026-12-16-EV-0495-codex-midnight-workspace.md)
 
 ## Product development dashboard (primary)
 
@@ -144,7 +144,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-The midnight navy production workspace is integrated and has passed the portable browser and regression checks for the revised presentation. [EV-0495](evidence/2026-12-16-EV-0495-codex-midnight-workspace.md) records the exact source and platform evidence. [Live state](../CONTINUATION_STATE.json) carries the next action. Independent `FX-28..30` and `FX-14/TG02` adjudication and the installed release-readiness gates remain open.
+Owner inspection is open. The general weekly preview returned `VALIDATION_REJECTED` in the walkthrough, while the missed-session path produced a partial proposal. Independent `FX-28..30` and `FX-14/TG02` adjudication and the installed release-readiness gates remain open. [EV-0496 evidence](evidence/2026-12-16-EV-0496-owner-walkthrough-study-agenda.md) · [Live state](../CONTINUATION_STATE.json)
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).
