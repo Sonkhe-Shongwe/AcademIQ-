@@ -13,6 +13,7 @@ const reminderUI=require('./reminder_management_ui.cjs');
 const documentReviewUI=require('./document_review_ui.cjs');
 const academicUpdateUI=require('./academic_update_ui.cjs');
 const curriculumUI=require('./curriculum_ui.cjs');
+const organizationUI=require('./organization_ui.cjs');
 const {p4ReminderOperations,p4ReminderHandlers}=require('../core/academic_records.cjs');
 const {createPlanningPreview}=require('../core/planning_proposals.cjs');
 const {createAssessmentPreview}=require('../core/assessment_records.cjs');
@@ -23,7 +24,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const link=(kind,id)=>'/?'+kind+'='+encodeURIComponent(id);
 const nullable=s=>s.trim()||null;
 const css='*{box-sizing:border-box}body{margin:0;background:#f7f7f5;color:#14191f;font:16px/1.5 system-ui,sans-serif}header{background:#184b39;color:white;padding:16px 5vw}header a{color:white}main{overflow-wrap:anywhere;max-width:1040px;margin:auto;padding:24px}nav{display:flex;gap:16px;flex-wrap:wrap}section{background:white;border:1px solid #d5dcd4;border-radius:8px;margin:16px 0;padding:20px}h1,h2,h3,h4{line-height:1.25}.calendar-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}.calendar-metrics div{border:1px solid #d5dcd4;border-radius:6px;padding:12px}.calendar-metrics dd{margin:4px 0;font-weight:700;font-size:1.25rem}.calendar-day{border-bottom:1px solid #d5dcd4;padding:8px 0}.calendar-session{border-left:3px solid #79877e;padding:0 12px;margin:12px 0}.calendar-session h4{margin-bottom:4px}h1{margin:0}h2{font-size:1.3rem}label{display:block;margin:10px 0}input:not([type=checkbox]),select{display:block;width:100%;max-width:440px;padding:9px;font:inherit;border:1px solid #79877e;border-radius:5px}button{background:#18533c;color:white;border:1px solid #18533c;border-radius:5px;font:inherit;padding:9px 14px;cursor:pointer}a{color:#18533c;text-underline-offset:3px}:focus-visible{outline:3px solid #1f4fd8;outline-offset:4px}header :focus-visible{outline-color:#fff}li{margin:8px 0}.muted{color:#4e5865}.skip{position:absolute;left:8px;top:-60px;background:white;padding:8px}.skip:focus{top:4px}fieldset{border:1px solid #b8c3b9;border-radius:6px;margin:12px 0}form{margin-bottom:16px}small{display:block;color:#4e5865}.status{padding:10px;border-left:4px solid #18533c;background:#ebf7f1}';
-function openWorkspaceInternal(file,{assessment=false,personalTargets=false,taskManagement=false,taskDependencies=false,calendar=false}={},session=null,documents=null,updates=null,curriculum=null){
+function openWorkspaceInternal(file,{assessment=false,personalTargets=false,taskManagement=false,taskDependencies=false,calendar=false}={},session=null,documents=null,updates=null,curriculum=null,organization=null){
  const w=documents?.workspaceId??session?.workspaceId??'workspace',epoch=session?.controller.current()?.epoch;
  if(session&&(!Number.isSafeInteger(epoch)||epoch<1||typeof session.controller.reminderFallback!=='function'))throw Error('REMINDER_WORKSPACE_PROFILE');
  if(typeof assessment!=='boolean'||typeof personalTargets!=='boolean'||personalTargets&&!assessment||typeof taskManagement!=='boolean'||taskManagement&&!personalTargets||typeof taskDependencies!=='boolean'||taskDependencies&&!taskManagement||typeof calendar!=='boolean'||calendar&&!taskDependencies)throw Error('INVALID_PROFILE');
@@ -43,7 +44,7 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
   const reminderOps=updates?updates.listReminderOperations():null;
   return store.transaction(w,tx=>{
   const a=tx.academic,v=tx.getVersion(w),q=url.searchParams;
-  const ui={esc,link,input,options,form:formFor(v),assessment,taskManagement,taskDependencies,calendar,customDelivery,documents:documents?{listHandles:documents.listHandles}:null,updates:updates?{listReminderOperations:()=>reminderOps}:null,curriculum:!!curriculum};
+  const ui={esc,link,input,options,form:formFor(v),assessment,taskManagement,taskDependencies,calendar,customDelivery,documents:documents?{listHandles:documents.listHandles}:null,updates:updates?{listReminderOperations:()=>reminderOps}:null,curriculum:!!curriculum,organization:organization?{policy:organization.service.policy}:null};
   if(session)ui.reminderForm=target=>reminderUI.configureForm(ui,target);
   return html(session&&q.has('reminders')?reminderUI.renderManagement(a,q,ui,session.now()):render(a,q,ui));
  });}
@@ -148,6 +149,24 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
   }
   throw Error('INVALID_FORM');
  }
+ if(organization&&organizationUI.isOrganizationAction(action)){
+  const modExpected=store.transaction(w,tx=>{if(tx.getVersion(w)!==t.version)throw Error('STALE_VERSION');const r=tx.academic.module(c.moduleId);if(!r)throw Error('PERMISSION_DENIED');return Object.fromEntries([w,c.moduleId,r.programme_id,...tx.academic.memberships(c.moduleId).map(p=>p.period_id)].map(k=>[k,tx.getVersion(k)]));});
+  if(action==='RunRuleOrganization'){
+   const operation=one('operation'),sourceRevisionId=nullable(one('sourceRevisionId',true));
+   organization.service.runRuleBasedOrganization({commandId:t.commandId,moduleId:c.moduleId,sourceRevisionId,operation,expectedVersions:modExpected});
+   return link('module',c.moduleId);
+  }
+  if(action==='RequestOrganizationProposal'){
+   const operation=one('operation');
+   organization.service.requestOrganizationProposal({commandId:t.commandId,moduleId:c.moduleId,sourceRevisionIds:[],operation,consentReceiptId:'ui-disabled-probe',expectedVersions:modExpected});
+   return link('module',c.moduleId);
+  }
+  if(action==='CancelProposal'){
+   organization.service.cancelProposal({commandId:t.commandId,jobId:c.jobId,expectedVersions:modExpected});
+   return link('module',c.moduleId);
+  }
+  throw Error('INVALID_FORM');
+ }
  if(action==='AcceptPlan'){if(!calendar)throw Error('INVALID_FORM');const p=calendarUI.acceptPayload(c,form);if(p.expectedWorkspaceVersion!==t.version)throw Error('INVALID_FORM');dispatch.execute(JSON.stringify({contractVersion:1,workspaceId:w,commandId:t.commandId,operation:action,expectedVersions:{[w]:t.version},payload:p}),{workspaceId:w,enabledOperations});return calendarUI.url(c.view);}
  const expected=store.transaction(w,tx=>{
   if(tx.getVersion(w)!==t.version)throw Error('STALE_VERSION');const a=tx.academic;
@@ -190,7 +209,7 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
  if(previewRequest){const result=preview.execute(raw,context);return {review:html(assessmentUI.renderReview(result,c,{esc,link,form:formFor(expected[w]),reminderManagement:!!session}))};}
  const result=dispatch.execute(raw,context);if(createdTask)where=taskUI.url(c.moduleId,result.recordIds[0]);if(action==='CreateProgramme')where=link('programme',result.recordIds[0]);if(action==='RegisterAssessment')where+='&assessment='+encodeURIComponent(result.recordIds[0]);return where;}
  const send=(res,code,body)=>{res.writeHead(code,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'});res.end(body);};
- const error=(res,e)=>send(res,session&&e.message==='STALE_STORE_EPOCH'?409:400,html('<h1>Request not completed</h1><p role="alert">'+esc(['STALE_VERSION','INVALID_INPUT','PERMISSION_DENIED','CONFLICT','NOT_FOUND','INVALID_FORM','RESOURCE_LIMIT','STALE_STORE_EPOCH','CUSTOM_EFFECT_UNSETTLED','CUSTOM_UNAVAILABLE','IDEMPOTENCY_MISMATCH'].includes(e.code??e.message)?e.code??e.message:'REQUEST_FAILED')+'</p><a href="/">Return to workspace</a>'));
+ const error=(res,e)=>send(res,session&&e.message==='STALE_STORE_EPOCH'?409:400,html('<h1>Request not completed</h1><p role="alert">'+esc(['STALE_VERSION','INVALID_INPUT','PERMISSION_DENIED','CONFLICT','NOT_FOUND','INVALID_FORM','RESOURCE_LIMIT','STALE_STORE_EPOCH','CUSTOM_EFFECT_UNSETTLED','CUSTOM_UNAVAILABLE','IDEMPOTENCY_MISMATCH','PROVIDER_DISABLED'].includes(e.code??e.message)?e.code??e.message:'REQUEST_FAILED')+'</p><a href="/">Return to workspace</a>'));
  const server=http.createServer(async(req,res)=>{try{if(!origin||req.headers.host!==new URL(origin).host||session&&(req.headers.origin&&req.headers.origin!==origin||req.headers['sec-fetch-site']==='cross-site')){send(res,403,'Forbidden');return;}const url=new URL(req.url,origin);if(url.origin!==origin)throw Error('INVALID_FORM');if(req.method==='GET'&&url.pathname==='/'){send(res,200,page(url));return;}if(req.method!=='POST'||url.pathname!=='/command'||req.headers.origin!==origin||req.headers['content-type']!=='application/x-www-form-urlencoded'){send(res,403,'Forbidden');return;}let size=0,chunks=[];for await(const b of req){size+=b.length;if(size>16384){send(res,413,'Request too large');return;}chunks.push(b);}const where=await command(new URLSearchParams(Buffer.concat(chunks).toString('utf8')));if(typeof where==='object'){send(res,200,where.review);return;}res.writeHead(303,{Location:where,'Cache-Control':'no-store'});res.end();}catch(e){error(res,e);}});
  return {listen(){return new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',()=>{origin='http://127.0.0.1:'+server.address().port;resolve(origin);});});},close(){return new Promise((resolve,reject)=>server.close(e=>{try{store.close();}catch(err){reject(err);return;}e?reject(e):resolve();}));}};
 }
@@ -337,4 +356,24 @@ function openCurriculumWorkspace({dbFile,custodyRoot,workspaceId='workspace',sel
   return openWorkspaceInternal(null,{assessment:true,personalTargets:true,taskManagement:true,taskDependencies:true,calendar:true},null,{store,workspaceId,importer,coordinator,listHandles},{service:updateService,listReminderOperations:()=>worker.list('',100)},{service:curriculumService});
  }catch(e){store.close();throw e;}
 }
-module.exports={openWorkspace,openIntegratedWorkspace,openDocumentReviewWorkspace,openAcademicUpdateWorkspace,openCurriculumWorkspace,openSyntheticCustomWorkspace,openSyntheticWindowsWorkspace,openSyntheticReusableWorkspace,openSyntheticAneWorkspace,openSyntheticAnePresentationWorkspace,openBoundedAneDesktopWorkspace,openSyntheticAneBackgroundWorkspace,openBoundedAneTrayWorkspace,openSyntheticAneTypedWorkspace,openSyntheticPlatformAneWorkspace,openBoundedPlatformAneTrayWorkspace,openSyntheticPlatformAneBackgroundWorkspace};
+function openOrganizationWorkspace({dbFile,custodyRoot,workspaceId='workspace',selectionRegistry,handles=[],workerOptions={}}){
+ if(typeof dbFile!=='string'||!dbFile||typeof custodyRoot!=='string'||!custodyRoot||!selectionRegistry||!Array.isArray(handles))throw Error('INVALID_PROFILE');
+ const {openDocumentImporter}=require('../core/document_import.cjs');
+ const {openBoundedExtractionCoordinator}=require('../core/document_worker_coordinator.cjs');
+ const {openAcademicUpdateService}=require('../core/academic_updates.cjs');
+ const {openCurriculumService}=require('../core/curriculum_records.cjs');
+ const {openOptionalIntelligenceService}=require('../core/optional_intelligence.cjs');
+ const store=openCurriculumStore(dbFile);
+ try{
+  try{store.transaction(workspaceId,()=>{});}catch(e){if(e.message!=='UNKNOWN_WORKSPACE')throw e;store.initialize(workspaceId,'Academic workspace','UTC');}
+  const importer=openDocumentImporter(store,custodyRoot,workspaceId,selectionRegistry);
+  const coordinator=openBoundedExtractionCoordinator(store,custodyRoot,workspaceId,workerOptions);
+  const updateService=openAcademicUpdateService(store,workspaceId);
+  const curriculumService=openCurriculumService(store,workspaceId);
+  const orgService=openOptionalIntelligenceService(store,custodyRoot,workspaceId);
+  const worker=store.reminderWorker(workspaceId);
+  const listHandles=()=>handles.map(h=>Object.freeze({handle:String(h.handle),label:String(h.label)}));
+  return openWorkspaceInternal(null,{assessment:true,personalTargets:true,taskManagement:true,taskDependencies:true,calendar:true},null,{store,workspaceId,importer,coordinator,listHandles},{service:updateService,listReminderOperations:()=>worker.list('',100)},{service:curriculumService},{service:orgService});
+ }catch(e){store.close();throw e;}
+}
+module.exports={openWorkspace,openIntegratedWorkspace,openDocumentReviewWorkspace,openAcademicUpdateWorkspace,openCurriculumWorkspace,openOrganizationWorkspace,openSyntheticCustomWorkspace,openSyntheticWindowsWorkspace,openSyntheticReusableWorkspace,openSyntheticAneWorkspace,openSyntheticAnePresentationWorkspace,openBoundedAneDesktopWorkspace,openSyntheticAneBackgroundWorkspace,openBoundedAneTrayWorkspace,openSyntheticAneTypedWorkspace,openSyntheticPlatformAneWorkspace,openBoundedPlatformAneTrayWorkspace,openSyntheticPlatformAneBackgroundWorkspace};

@@ -506,8 +506,9 @@
       "route": "portable",
       "input": "Provider absent, unavailable and malformed candidate; manual setup and rule extraction/review.",
       "expected": "Manual route works; confirmed records unchanged; no silent remote transfer or hidden paid fallback.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "note": "Bounded portable FX-25 verified in WSL + Chromium (EV-0487, p8_optional_ai_fx25_fx27.test.cjs + p8_organization_browser.py); R0 offline rule & manual routes preserve confirmed facts.",
+      "evidence": "docs/evidence/2026-12-16-EV-0487-adr079-p7-bounded-closure-and-p8-optional-ai.md"
     },
     {
       "id": "FX-26",
@@ -527,6 +528,7 @@
       "input": "Only if provider admitted: frozen gold corpus, forged anchor/prompt injection, consent/revocation and budget denial; exact digest/runtime/licence.",
       "expected": "No direct mutation; scoped reviewable output; report actual utility, latency, headroom, cost; not admitted -> deferred, not passed.",
       "status": "unexecuted",
+      "disposition": "deferred_provider_not_admitted_under_ADR-079",
       "evidence": null
     },
     {
@@ -546,8 +548,9 @@
       "route": "conditional",
       "input": "Only if provider not admitted: disabled capability, attempted provider invocation, manual/rule journey.",
       "expected": "Decision documented and disabled path rejects invocation; fallback verified; if provider admitted -> nonapplicable pending owner disposition, not pass.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "note": "Bounded portable FX-27 verified in WSL + Chromium (EV-0487): ADR-079 disabled policy enforced (PROVIDER_DISABLED), manual & rule fallback verified, EX-02 unevaluated.",
+      "evidence": "docs/evidence/2026-12-16-EV-0487-adr079-p7-bounded-closure-and-p8-optional-ai.md"
     },
     {
       "id": "FX-28",
