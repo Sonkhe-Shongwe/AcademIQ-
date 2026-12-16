@@ -6,6 +6,7 @@ const {renderOverview}=require('./overview_ui.cjs');
 const {renderCalendar}=require('./calendar_ui.cjs');
 const {renderDocumentReview}=require('./document_review_ui.cjs');
 const {renderAcademicUpdates}=require('./academic_update_ui.cjs');
+const {renderCurriculum}=require('./curriculum_ui.cjs');
 function render(a,q,ui){
  const {esc,link,input,options,form}=ui, size=20;
  const lookup=(kind,id)=>{const r=a[kind](id);if(!r)throw Error('NOT_FOUND');return r;};
@@ -48,6 +49,7 @@ function render(a,q,ui){
   if(active)body+=section('Candidate information (not confirmed)',page('candidates',(c,n)=>a.candidatesForModule(m.id,c,n),rr=>ul(rr.map(r=>esc(r.field)+': '+esc(r.value_json)+' · '+esc(r.review_state)))));
  }
  if(ui.updates)body+=renderAcademicUpdates(a,q,ui,m,active);
+ if(ui.curriculum)body+=renderCurriculum(a,q,ui,m,active);
  if(ui.taskManagement)body+=renderTasks(a,q,ui,m,active);
  else {
  body+=section('Active work',active?page('open',(c,n)=>a.activeTasks(m.id,c,n),rr=>ul(rr.map(t=>esc(t.title))))+page('pending',(c,n)=>a.pendingReminders(m.id,c,n),rr=>ul(rr.map(r=>'Desired reminder · '+esc(new Date(r.trigger_utc_ms).toISOString()))),'occurrence_id')+'<small>No native delivery.</small>'+form('CreateTask',{moduleId:m.id},input('title','Task title','','text',true)+input('minutes','Remaining minutes','30','number',true)+input('date','Target date (optional)','','date'),'Create task'):'<p>Active work and reminders suppressed.</p>');

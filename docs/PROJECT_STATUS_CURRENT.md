@@ -1,10 +1,10 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-16: [EV-0485](evidence/2026-12-16-EV-0485-p6-m04-m05-fx21-reconciliation-and-integrated-updates.md) implements and verifies **`P6-M04` (`FX-21 / P6-C03` recoverable reminder reconciliation)** and **`P6-M05` (integrated academic update HTTP + keyboard `Chromium 143.0.7499.4` journey)** (`61/61` WSL checks across 8 suites: `12/12` P6+P5+FX-15, `17/17` assessment, `1/1` integrated HTTP, `18/18` P5 browser, `13/13` P6 browser; zero failed, zero skipped). Advances **P6 to `5/5 (100.0%)` milestones implemented/verified & `3/3 (100.0%)` bounded portable formal checks (`FX-19..FX-21`)**, and **overall checks `19/33 -> 20/33 (60.6%, +3.0 pp)`** (`6/11` packages formally closed pending bounded P6 closure adjudication). [Exact preceding scorecard chronology](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/0b2000ad7e9f421f32dcd3345164779c26e9985c/docs/PROJECT_STATUS_CURRENT.md) is historical; [evidence register](evidence/README.md) owns chronology.
+Updated 2026-12-16: [EV-0486](evidence/2026-12-16-EV-0486-adr078-p6-bounded-closure-and-p7-curriculum.md) records **`ADR-078` bounded `P6` closure** (`5/5` portable milestones, `3/3` portable checks [`FX-19`, `FX-20`, `FX-21`], deferring remaining target-specific `TG02`, `TG04`, and ordinary-user Windows obligations to mandatory `P9`/`P10` gates) and implements + verifies **`P7-M01..M04` Curriculum Coverage (`FX-22`, `FX-23`, `FX-24` with `EX-01` omitted)** (`82/82` WSL checks across 9 suites: `14/14` P7+P6+P5+FX-15, `26/26` `sqlite_store`, `17/17` assessment, `13/13` P6 browser, `12/12` P7 browser; zero failed, zero skipped). Advances **closed packages `6/11 -> 7/11 (63.6%, +9.1 pp)`**, **`P7` to `4/4 (100.0%)` milestones & `3/3 (100.0%)` bounded portable checks**, and **overall checks `20/33 -> 23/33 (69.7%, +9.1 pp)`**. [Exact preceding scorecard chronology](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/1f6be9351ca57784d8fab22446d97151eefd50da/docs/PROJECT_STATUS_CURRENT.md) is historical; [evidence register](evidence/README.md) owns chronology.
 
 ## Product development dashboard (primary)
 
-P0–P5 bounded accepted (`P4` under `ADR-050` + `ADR-076`, `P5` under `ADR-077` with `TG03-E05` target worker packaging/resource & production corpus certification deferred to `P9`/`P10`; `FX-14/P4-C02` and `TG02` also deferred to `P9`/`P10`). **P6 active (`Academic updates and revisions`, `5/5` portable milestones & `3/3` bounded portable checks [`FX-19..FX-21`] verified; formal bounded P6 closure adjudication next).** [Fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
+P0–P6 bounded accepted (`P4` under `ADR-050` + `ADR-076`, `P5` under `ADR-077`, `P6` under `ADR-078`; target `TG02`, `TG03-E05` & corpus certification, `TG04`, and ordinary-user Windows acceptance obligations deferred to mandatory `P9`/`P10` gates). **P7 active (`Curriculum coverage`, `4/4` portable milestones & `3/3` bounded portable checks [`FX-22..FX-24`, `EX-01` omitted] verified; formal bounded P7 closure adjudication next before `P8`).** [Fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue).
 
 | Package | Deliverable | Implemented milestones | Verified milestones | Formal checks | Closure |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -14,17 +14,26 @@ P0–P5 bounded accepted (`P4` under `ADR-050` + `ADR-076`, `P5` under `ADR-077`
 | P3 | Calendar and replanning | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic benchmark EV-0266 |
 | P4 | Reminder intent and native delivery | 5/5 (100%) | 5/5 (100%) | 2/3 | Bounded accepted ADR-050/ADR-076 (`FX-13` EV-0298, `FX-15` EV-0480, `ANE 9/9` EV-0479); `FX-14/P4-C02` & `TG02` explicitly `unexecuted` and deferred to `P9`/`P10`. |
 | P5 | Documents and evidence review | 5/5 (100%) | 5/5 (100%) | 3/3 | Bounded accepted **ADR-077** ([EV-0481](evidence/2026-12-15-EV-0481-p5-m01-document-import-and-fx16-closure.md), [EV-0482](evidence/2026-12-15-EV-0482-p5-m02-m03-extraction-and-fx17-corpus.md), [EV-0483](evidence/2026-12-15-EV-0483-p5-m04-m05-worker-fx18-and-integrated-review.md)); target worker packaging/`TG03-E05` & production corpus certification explicitly deferred to `P9`/`P10`. |
-| P6 | Academic updates and revisions | 5/5 (100%) | 5/5 (100%) | 3/3 | Active (`ADR-024` + `ADR-077`): `P6-M01..M05` & `FX-19..FX-21` bounded portable verified ([EV-0484](evidence/2026-12-15-EV-0484-adr077-p5-bounded-closure-and-p6-m01-m03.md), [EV-0485](evidence/2026-12-16-EV-0485-p6-m04-m05-fx21-reconciliation-and-integrated-updates.md)); bounded P6 closure adjudication & separate `TG02`/`TG04` disposition next |
-| P7 | Curriculum coverage | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
+| P6 | Academic updates and revisions | 5/5 (100%) | 5/5 (100%) | 3/3 | Bounded accepted **ADR-078** ([EV-0484](evidence/2026-12-15-EV-0484-adr077-p5-bounded-closure-and-p6-m01-m03.md), [EV-0485](evidence/2026-12-16-EV-0485-p6-m04-m05-fx21-reconciliation-and-integrated-updates.md)); remaining `TG02`/`TG04`/ordinary-user Windows obligations deferred to `P9`/`P10`. |
+| P7 | Curriculum coverage | 4/4 (100%) | 4/4 (100%) | 3/3 | Active (`ADR-024` + `ADR-078`): `P7-M01..M04` & `FX-22..FX-24` (`EX-01` omitted) bounded portable verified [EV-0486](evidence/2026-12-16-EV-0486-adr078-p6-bounded-closure-and-p7-curriculum.md); bounded P7 closure adjudication & conditional `P8` / `EX-01` disposition next |
 | P8 | Optional AI organization | 0/3 (0%) | 0/3 (0%) | 0/3 | Not started; conditional scoring unresolved |
 | P9 | Integrated quality and recovery | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 | P10 | Packaging and release readiness | 0/4 (0%) | 0/4 (0%) | 0/3 | Not started |
 
-Packages formally closed: 6/11 (54.5%). Original delivery checks earned: 20/33 (60.6%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. Deferred obligations (`P4-C02/FX-14`, `TG02`, target `TG03-E05` worker packaging/resource measurements & production corpus accuracy certification) remain mandatory `P9`/`P10` release obligations (no unearned credit). P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
+Packages formally closed: 7/11 (63.6%). Original delivery checks earned: 23/33 (69.7%). No overall milestone-based completion percentage; equal-count package milestones are not comparable effort. Deferred obligations (`P4-C02/FX-14`, `TG02`, target `TG03-E05` worker packaging/resource measurements & production corpus accuracy certification, remaining target `TG04` & ordinary-user Windows acceptance obligations, full `TG05`, and omitted exploratory `EX-01`) remain mandatory open gates (no unearned credit). P9/P10 remain subject to applicable A7 and release/installation authority. Future package milestone evidence/status will be recorded here when authorized work begins; no speculative implementation.
 
 Supplemental notification engine: [ANE scorecard](implementation/P4_ANE_ACCOUNTABILITY_CURRENT.md) 9/9 (100.0%) verified at bounded synthetic ordinary-user scope via [EV-0479](evidence/2026-12-15-EV-0479-ane-ev0477-complete-and-ane09-awarded.md); this is not formal P4 acceptance.
 
-## Active P6 milestone evidence
+## Active P7 milestone evidence
+
+| Milestone | Status | Decisive evidence / remaining work |
+| --- | --- | --- |
+| P7-M01 | Verified, bounded portable (`FX-22 / P7-C01` passed) | [EV-0486](evidence/2026-12-16-EV-0486-adr078-p6-bounded-closure-and-p7-curriculum.md): [curriculum_records.cjs](../src/portable/core/curriculum_records.cjs) + `v17` [sqlite_store.cjs](../src/portable/core/sqlite_store.cjs): direct module objectives without textbook (`O1`), shared multi-parent `CONTAINS` objectives (`O2` counted once), `scopeKnown=false` explicit `null` denominator/ratio, acyclic containment DAG & `RELATED` separation, cross-module evidence/edge rejection, and deactivated edge history. |
+| P7-M02 | Verified, bounded portable (`FX-23 / P7-C02` passed) | [EV-0486](evidence/2026-12-16-EV-0486-adr078-p6-bounded-closure-and-p7-curriculum.md): non-mutating `PreviewCurriculumRevision`, atomic `ConfirmCurriculumRevision` preserving stable `item.id` & prior coverage applicability (`PRIOR_REVISION_ONLY`), archive/restore retaining history, replay/stale guards, zero fabricated mastery/grade fields, and cold restart persistence (`14/14` node tests, `26/26` `sqlite_store`). |
+| P7-M03 | Verified, bounded portable (`FX-24 / P7-C03` passed, `EX-01` omitted) | [EV-0486](evidence/2026-12-16-EV-0486-adr078-p6-bounded-closure-and-p7-curriculum.md): [curriculum_ui.cjs](../src/portable/workspace/curriculum_ui.cjs) accessible keyboard outline with zero `<script>` tags, explicit unknown-scope banner, shared-objective identity markers, and explicit `"Optional spatial Curriculum Explorer (EX-01) is not enabled and is evaluated separately."` (omitted `EX-01` earns zero `EX-01` credit). |
+| P7-M04 | Verified, bounded portable (`Chromium 143.0.7499.4`) | [EV-0486](evidence/2026-12-16-EV-0486-adr078-p6-bounded-closure-and-p7-curriculum.md): [p7_curriculum_browser.py](../tests/portable/p7_curriculum_browser.py) (`12/12` assertions; `82/82` total WSL checks): keyboard direct `O1` creation, shared `T1/T2 -> O2` linking, Rev 1 coverage -> document extraction -> Rev 2 source provenance (`PRIOR_REVISION_ONLY`), archive/restore, cold restart, `390x844` zero overflow, zero leaked paths. |
+
+## Completed P6 milestone evidence (bounded ADR-078 scope)
 
 | Milestone | Status | Decisive evidence / remaining work |
 | --- | --- | --- |
@@ -96,14 +105,14 @@ Counts apply at their exact pins; never sum overlapping suites. P2-C01/FX-07 EV-
 | A3 | Provisionally accepted logical architecture for design |
 | A4 | Accepted current design; A4.1 historical comparison verified; A4.2 accepted |
 | A5 | Owner-adopted blueprint, accepted 1/1; runtime debt retained |
-| A6 | In progress; bounded P0/P1/P2/P3/P4/P5 accepted; P6 active (`Academic updates and revisions`, `5/5` portable milestones & `3/3` portable checks verified, closure adjudication next) |
+| A6 | In progress; bounded P0–P6 accepted; P7 implemented & verified (`Curriculum coverage`, `4/4` portable milestones & `3/3` portable checks [`FX-22..24`, `EX-01` omitted], closure adjudication next) |
 | A7 | Not started; separate authorization |
 
 | Metric | Current |
 | --- | ---: |
 | Accepted planning milestones | 5/8 (62.5%) |
-| P-series packages started (including active P6) | 7/11 (63.6%) |
-| Full delivery checks | 20/33 (60.6%) |
+| P-series packages started (including active P7) | 8/11 (72.7%) |
+| Full delivery checks | 23/33 (69.7%) |
 | Product AC-01–AC-12 | 0/12 |
 | Foundation F-01–F-04 | 0/4 |
 | Technical gates TG01–TG08 | 0/8 |
@@ -126,7 +135,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Next: [EV-0485](evidence/2026-12-16-EV-0485-p6-m04-m05-fx21-reconciliation-and-integrated-updates.md) verifies `P6-M04` (`FX-21 / P6-C03`) and `P6-M05` (`Chromium 143.0.7499.4`, `61/61` WSL checks). Next actionable objective: formal **bounded P6 closure adjudication** (with explicit disposition of remaining native `TG02` / `TG04` target obligations) before unlocking `P7` (`Curriculum coverage`).
+Next: [EV-0486](evidence/2026-12-16-EV-0486-adr078-p6-bounded-closure-and-p7-curriculum.md) records `ADR-078` bounded P6 closure (`7/11` closed) and verifies `P7-M01..M04` (`FX-22..24`, `EX-01` omitted, `82/82` WSL checks). Next actionable objective: formal **bounded P7 closure adjudication** (with explicit disposition of remaining `TG05` / ordinary-user Windows / `EX-01` obligations and `P8` fallback scope) before unlocking `P8` (`Optional AI organization`).
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).
@@ -135,4 +144,4 @@ Full prior P4 chronology and detailed evidence pointers preserved in the [exact 
 
 [Exact pre-maintenance version](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/0537e286458f093d7de20e765217101e69fbc96f/docs/PROJECT_STATUS_CURRENT.md) preserves the complete milestone evidence chronology removed from this current snapshot. Counts and acceptance unchanged.
 
-EV-0485 current disposition: **P6 `5/5` portable milestones (`M01..M05`) & `3/3` bounded portable checks (`FX-19..FX-21`) verified (`61/61` WSL checks across 8 suites)**; overall `20/33` checks (`60.6%`), `6/11` packages formally closed. Next: formal **bounded P6 closure adjudication** before `P7`. [Current takeover](continuation/ANTIGRAVITY_HANDOVER_CURRENT.md).
+EV-0486 current disposition: **`ADR-078` bounded P6 closed (`7/11` packages closed; remaining `TG02`/`TG04`/ordinary-user Windows obligations deferred to `P9`/`P10`) and `P7-M01..M04` (`FX-22..24`, `EX-01` omitted) verified (`82/82` WSL checks across 9 suites)**; P7 `4/4` portable milestones, `3/3` bounded portable checks, overall `23/33` checks (`69.7%`). Next: formal **bounded P7 closure adjudication** before `P8`. [Current takeover](continuation/ANTIGRAVITY_HANDOVER_CURRENT.md).

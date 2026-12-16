@@ -449,8 +449,9 @@
       "route": "portable",
       "input": "Module direct objective O1, topics T1/T2 both link O2; O3 unknown scope; shared source; cross-module edge.",
       "expected": "O2 counted once; direct objective valid; scope unknown explicitly; cross-module containment rejected.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "note": "Bounded portable FX-22 verified in WSL (EV-0486, p7_curriculum_fx22_fx23.test.cjs); full TG05 remains open.",
+      "evidence": "docs/evidence/2026-12-16-EV-0486-adr078-p6-bounded-closure-and-p7-curriculum.md"
     },
     {
       "id": "FX-23",
@@ -466,8 +467,9 @@
       "route": "portable",
       "input": "O2 covered at revision 1, revised title/source at revision 2; archive and restore; restart.",
       "expected": "Stable O2 ID and prior coverage event retained; current applicability explicit; no inferred grade/mastery.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "note": "Bounded portable FX-23 verified in WSL (EV-0486, p7_curriculum_fx22_fx23.test.cjs); full TG05 remains open.",
+      "evidence": "docs/evidence/2026-12-16-EV-0486-adr078-p6-bounded-closure-and-p7-curriculum.md"
     },
     {
       "id": "FX-24",
@@ -483,8 +485,9 @@
       "route": "portable+target",
       "input": "Keyboard accessible non-graph curriculum list; optional spatial map if admitted; shared objective paths.",
       "expected": "Core list usable and distinct identity; EX-01 map evaluated separately only if authorized; omitted optional map not a pass for EX-01.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "note": "Bounded portable accessible outline verified in Chromium (EV-0486, P7_CURRICULUM_BROWSER_PASSED 12); optional spatial EX-01 explicitly omitted and not passed.",
+      "evidence": "docs/evidence/2026-12-16-EV-0486-adr078-p6-bounded-closure-and-p7-curriculum.md"
     },
     {
       "id": "FX-25",

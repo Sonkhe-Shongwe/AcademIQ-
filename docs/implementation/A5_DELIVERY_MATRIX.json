@@ -417,7 +417,8 @@
           "evidence": "docs/evidence/2026-12-16-EV-0485-p6-m04-m05-fx21-reconciliation-and-integrated-updates.md"
         }
       ],
-      "status": "in_progress"
+      "status": "accepted",
+      "disposition": "Bounded P6 closed under ADR-078 based on EV-0485 (5/5 portable milestones P6-M01..M05 and 3/3 portable checks FX-19..21 verified). Remaining target-specific TG02, TG04, and ordinary-user Windows acceptance obligations are explicitly deferred to mandatory P9/P10 release gates (no unearned credit or relaxed requirements)."
     },
     {
       "id": "P7",
@@ -437,23 +438,26 @@
         {
           "id": "P7-C01",
           "description": "Direct and hierarchical objectives, source links, shared edges and unknown scope",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "note": "Bounded portable FX-22 verified in WSL (EV-0486, 82/82 checks); full TG05 and ordinary-user Windows verification remain open.",
+          "evidence": "docs/evidence/2026-12-16-EV-0486-adr078-p6-bounded-closure-and-p7-curriculum.md"
         },
         {
           "id": "P7-C02",
           "description": "Coverage changes and revisions preserve stable identities; no fabricated mastery/grade",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "note": "Bounded portable FX-23 verified in WSL (EV-0486, 82/82 checks); full TG05 and ordinary-user Windows verification remain open.",
+          "evidence": "docs/evidence/2026-12-16-EV-0486-adr078-p6-bounded-closure-and-p7-curriculum.md"
         },
         {
           "id": "P7-C03",
           "description": "Accessible outline and optional spatial projection evaluated separately under EX-01",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "note": "Bounded portable accessible outline verified in keyboard Chromium (EV-0486, FX-24 / P7_CURRICULUM_BROWSER_PASSED 12); optional spatial EX-01 explicitly omitted/not evaluated and earns zero EX-01 credit.",
+          "evidence": "docs/evidence/2026-12-16-EV-0486-adr078-p6-bounded-closure-and-p7-curriculum.md"
         }
       ],
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "P8",
