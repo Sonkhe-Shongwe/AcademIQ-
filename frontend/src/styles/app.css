@@ -486,26 +486,6 @@ main.is-calendar-canvas {
   gap: 8px;
 }
 
-.workspace-shell.is-calendar-focus {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.workspace-shell.is-calendar-focus .workspace-rail,
-.workspace-shell.is-calendar-focus .workspace-topbar {
-  display: none;
-}
-
-.workspace-shell.is-calendar-focus main.is-calendar-canvas {
-  height: 100dvh;
-  padding: 6px 10px 8px;
-  gap: 6px;
-}
-
-.workspace-shell.is-calendar-focus .calendar-toolbar {
-  padding: 4px 8px;
-  gap: 5px 8px;
-}
-
 @keyframes v2-view-in {
   from {
     opacity: 0;
@@ -1422,40 +1402,7 @@ dialog.session-drawer::backdrop {
   min-height: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0;
   position: relative;
-}
-
-.calendar-stage.is-split {
-  grid-template-columns: minmax(0, 1fr) 10px var(--dock-w, 320px);
-}
-
-.calendar-splitter {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 10px;
-  cursor: col-resize;
-  user-select: none;
-  touch-action: none;
-  background: transparent;
-  padding: 0;
-  border: 0;
-}
-
-.calendar-splitter-grip {
-  width: 3px;
-  height: 40px;
-  border-radius: 999px;
-  background: var(--line-strong);
-  transition: background var(--t-fast) var(--ease-out), height var(--t-fast) var(--ease-out);
-}
-
-.calendar-splitter:hover .calendar-splitter-grip,
-.calendar-splitter.is-active .calendar-splitter-grip,
-.calendar-splitter:focus-visible .calendar-splitter-grip {
-  background: var(--royal);
-  height: 58px;
 }
 
 .calendar-dock-scrim {
@@ -1463,7 +1410,7 @@ dialog.session-drawer::backdrop {
   inset: 0;
   z-index: 20;
   border-radius: var(--radius-md);
-  background: rgba(4, 10, 26, 0.36);
+  background: rgba(4, 10, 26, 0.34);
 }
 
 .calendar-dock.is-overlay {
@@ -1471,8 +1418,8 @@ dialog.session-drawer::backdrop {
   top: 0;
   right: 0;
   bottom: 0;
-  width: var(--dock-w, 336px);
-  max-width: 94%;
+  width: min(92%, 376px);
+  max-width: 100%;
   z-index: 25;
   box-shadow: var(--shadow-dialog);
   animation: v2-dock-slide var(--t-base) var(--ease-drawer);
@@ -1487,25 +1434,6 @@ dialog.session-drawer::backdrop {
     opacity: 1;
     transform: translateX(0);
   }
-}
-
-.calendar-display-trigger {
-  position: relative;
-}
-
-.calendar-display-popover {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  z-index: 45;
-  width: min(92vw, 310px);
-  padding: 12px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  box-shadow: var(--shadow-md);
-  display: grid;
-  gap: 10px;
 }
 
 .calendar-canvas-panel {
@@ -1592,14 +1520,14 @@ dialog.session-drawer::backdrop {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  padding: 4px 2px;
+  gap: 4px;
+  padding: 5px 4px;
   border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 0.69rem;
+  font-size: 0.74rem;
   font-weight: 650;
   cursor: pointer;
   white-space: nowrap;
@@ -1910,17 +1838,16 @@ dialog.session-drawer::backdrop {
   background: #e11d48;
 }
 
-/* Unified Adaptive Multi-Category Event Block */
+/* Clean, Readable Multi-Category Event Card */
 .timetable-event {
-  container-type: inline-size;
   position: absolute;
   top: var(--start);
   height: var(--height);
-  min-height: 12px;
+  min-height: 22px;
   left: calc(var(--left) + 2px);
   width: calc(var(--lane) - 4px);
-  padding: 3px 6px;
-  border-radius: 7px;
+  padding: 5px 8px;
+  border-radius: 8px;
   border: 1px solid var(--cat-border, var(--royal-border));
   background: var(--cat-bg, var(--royal-soft));
   color: var(--cat-ink, var(--ink));
@@ -1930,9 +1857,9 @@ dialog.session-drawer::backdrop {
   flex-direction: column;
   justify-content: flex-start;
   gap: 2px;
-  line-height: 1.2;
+  line-height: 1.24;
   z-index: 4;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   text-align: left;
   cursor: pointer;
   user-select: none;
@@ -1947,113 +1874,99 @@ dialog.session-drawer::backdrop {
   }
 }
 
-.timetable-event.is-tier-micro {
-  padding: 0 4px;
-  border-radius: 4px;
-  font-size: 0.67rem;
-  line-height: 1.05;
-  justify-content: center;
+.timetable-event.is-short-card {
+  padding: 3px 6px;
+  gap: 1px;
+  border-radius: 6px;
 }
 
-.timetable-event.is-tier-micro .timetable-event-meta,
-.timetable-event.is-tier-micro .event-context-note,
-.timetable-event.is-tier-micro .event-rich-head {
-  display: none;
-}
-
-.timetable-event.is-tier-compact {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  padding: 2px 5px;
-  font-size: 0.72rem;
-}
-
-.timetable-event.is-tier-compact .timetable-event-meta {
-  flex: none;
-}
-
-.timetable-event.is-tier-compact .event-context-note,
-.timetable-event.is-tier-compact .event-rich-head,
-.timetable-event.is-tier-narrow .event-context-note,
-.timetable-event.is-tier-narrow .event-rich-head {
-  display: none;
-}
-
-.timetable-event.is-tier-narrow {
-  padding: 2px 4px;
-  gap: 2px;
-}
-
-.timetable-event.is-tier-narrow .timetable-event-title {
-  align-items: flex-start;
-  font-size: 0.7rem;
-  line-height: 1.15;
-}
-
-.timetable-event.is-tier-narrow .timetable-event-title span {
-  white-space: normal;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-
-.timetable-event.is-tier-narrow .timetable-event-cat-icon {
-  margin-top: 1px;
-}
-
-.timetable-event.is-tier-rich {
-  padding: 5px 8px;
-  gap: 3px;
-}
-
-.event-rich-head {
+.event-card-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 4px;
-  font-size: 0.66rem;
-  font-weight: 720;
+  min-width: 0;
+  flex: none;
+  font-size: 0.67rem;
+  font-weight: 740;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--cat-accent, var(--royal));
 }
 
-.event-context-note {
-  margin-top: auto;
-  font-size: 0.68rem;
-  font-weight: 560;
-  color: var(--cat-ink, var(--ink-secondary));
-  opacity: 0.85;
+.event-card-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.event-card-cat span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.timetable-overflow-pill {
-  position: absolute;
-  right: 4px;
-  z-index: 9;
+.event-card-status-icons {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  border: 1px solid var(--royal-border);
-  background: var(--surface);
-  color: var(--royal);
-  font: inherit;
-  font-size: 0.69rem;
-  font-weight: 740;
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
+  flex: none;
+  color: var(--cat-ink, var(--ink));
+  opacity: 0.85;
 }
 
-.timetable-overflow-pill:hover {
-  background: var(--royal);
-  color: #ffffff;
-  border-color: var(--royal);
+.event-card-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--title-lines, 2);
+  overflow: hidden;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--cat-ink, var(--ink));
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.timetable-event.is-short-card .event-card-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+
+.timetable-event.is-short-card .event-card-title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-card-time {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.2;
+  color: var(--cat-ink, var(--ink-secondary));
+  opacity: 0.9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: none;
+}
+
+.event-card-context {
+  margin-top: auto;
+  font-size: 0.69rem;
+  font-weight: 560;
+  color: var(--cat-ink, var(--ink-secondary));
+  opacity: 0.84;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .timetable-event.is-draggable {
@@ -2103,58 +2016,6 @@ dialog.session-drawer::backdrop {
 
 .timetable-event[data-state='COMPLETED'] {
   opacity: 0.88;
-}
-
-.timetable-event.is-short {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  padding: 2px 6px;
-}
-
-.timetable-event.is-short .timetable-event-meta {
-  flex: none;
-}
-
-.timetable-event-title {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-  font-weight: 700;
-  color: var(--cat-ink, var(--ink));
-}
-
-.timetable-event-title span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.timetable-event.is-extended .timetable-event-title span {
-  white-space: normal;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-
-.timetable-event-cat-icon {
-  color: var(--cat-accent, var(--royal));
-  flex: none;
-}
-
-.timetable-event-meta {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-  font-size: 0.69rem;
-  color: var(--cat-ink, var(--ink-secondary));
-  opacity: 0.85;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .event-resize-handle {
@@ -2462,20 +2323,12 @@ progress.v2-progress {
   accent-color: var(--royal);
 }
 
-/* Responsive Breakpoints (Adaptive across Desktop, Tablet, and 390x844 Mobile) */
+/* Responsive Breakpoints */
 @media (max-width: 960px) {
   main.is-calendar-canvas {
     height: auto;
     overflow: visible;
     padding: 8px 10px 14px;
-  }
-
-  .calendar-splitter {
-    display: none;
-  }
-
-  .calendar-dock:not(.is-overlay) {
-    max-height: 460px;
   }
 
   .calendar-dock-scrim {
@@ -2492,7 +2345,7 @@ progress.v2-progress {
     bottom: 0;
     left: auto;
     height: 100dvh;
-    width: min(92vw, 356px);
+    width: min(92vw, 368px);
     max-width: 100vw;
     z-index: 65;
     border-radius: 14px 0 0 14px;
@@ -2570,9 +2423,9 @@ progress.v2-progress {
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 720px) {
   .timetable-grid:not(.is-day) {
-    min-width: 600px;
+    min-width: 680px;
   }
 }
 

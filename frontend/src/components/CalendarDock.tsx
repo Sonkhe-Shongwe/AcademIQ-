@@ -5,10 +5,8 @@ import {
   CheckCircle2,
   Eye,
   Filter,
-  Layers,
   ListChecks,
   Lock,
-  PanelRight,
   RotateCcw,
   SlidersHorizontal,
   Sparkles,
@@ -34,9 +32,6 @@ interface CalendarDockProps {
   activeTab: DockTabId;
   onTabChange: (tab: DockTabId) => void;
   onClose: () => void;
-  dockMode: 'split' | 'overlay';
-  canSplit: boolean;
-  onToggleDockMode: () => void;
   data: any;
   tickets: Record<string, string | null>;
   visibleCategories: Record<EventCategoryId, boolean>;
@@ -57,9 +52,6 @@ export function CalendarDock({
   activeTab,
   onTabChange,
   onClose,
-  dockMode,
-  canSplit,
-  onToggleDockMode,
   data,
   tickets,
   visibleCategories,
@@ -173,10 +165,7 @@ export function CalendarDock({
     .sort((a, b) => a.sortKey.localeCompare(b.sortKey));
 
   return (
-    <aside
-      className={`calendar-dock${dockMode === 'overlay' ? ' is-overlay' : ''}`}
-      aria-label="Planner intelligence and controls"
-    >
+    <aside className="calendar-dock is-overlay" aria-label="Planner intelligence and controls">
       <div className="calendar-dock-tabs">
         <div className="calendar-dock-tabstrip" role="tablist" aria-label="Dock panels">
           {tabs.map((tab) => {
@@ -192,7 +181,7 @@ export function CalendarDock({
                 aria-selected={activeTab === tab.id}
                 onClick={() => onTabChange(tab.id)}
               >
-                <Icon size={11} aria-hidden="true" />
+                <Icon size={12} aria-hidden="true" />
                 <span>{tab.label}</span>
                 {tab.dot && <span className="dock-alert-dot" aria-hidden="true" />}
               </button>
@@ -200,17 +189,6 @@ export function CalendarDock({
           })}
         </div>
         <div className="dock-actions">
-          {canSplit && (
-            <button
-              type="button"
-              className="dock-close-btn"
-              title={dockMode === 'overlay' ? 'Dock panel side-by-side' : 'Float panel as overlay'}
-              aria-label={dockMode === 'overlay' ? 'Dock panel side-by-side' : 'Float panel as overlay'}
-              onClick={onToggleDockMode}
-            >
-              {dockMode === 'overlay' ? <PanelRight size={13} aria-hidden="true" /> : <Layers size={13} aria-hidden="true" />}
-            </button>
-          )}
           <button
             type="button"
             className="dock-close-btn"

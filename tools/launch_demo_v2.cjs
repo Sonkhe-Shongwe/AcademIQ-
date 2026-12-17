@@ -247,7 +247,7 @@ async function main() {
 
   const t0 = workCmd('CreateTask', {
    moduleId: modOs, assessmentId: aOs1, objectiveId: null, parentId: null,
-   title: 'Draft lock ordering & starvation proof', remainingMinutes: 45, priority: 'HIGH',
+   title: 'Draft lock ordering & starvation proof', remainingMinutes: 60, priority: 'HIGH',
    target: fromLocal(addDays(today, 2), '12:00', zone), splittable: false
   });
 
@@ -378,9 +378,9 @@ async function main() {
    });
   };
 
-  // Completed locked session on Monday 08:00-08:45 (never overlaps Mon 09:00 lecture), then complete t0
-  const sMon = makeSession(t0, modOs, monday, 8, 0, 8, 45, true);
-  sessionCmd('RecordSessionEvent', { sessionId: sMon, kind: 'COMPLETE', actualMinutes: 45 });
+  // Completed locked session on Monday 08:00-09:00 (cleanly meets Mon 09:00 lecture), then complete t0
+  const sMon = makeSession(t0, modOs, monday, 8, 0, 9, 0, true);
+  sessionCmd('RecordSessionEvent', { sessionId: sMon, kind: 'COMPLETE', actualMinutes: 60 });
   workCmd('CompleteTask', { taskId: t0 });
 
   // Missed session on Tuesday 12:00-13:30 (does not consume capacity, fuels Missed-Session intelligence)

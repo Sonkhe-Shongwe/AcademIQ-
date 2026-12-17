@@ -10,16 +10,10 @@ import {
   ChevronRight,
   Clock,
   Eye,
-  Filter,
-  ListChecks,
   Lock,
-  Maximize2,
-  Minimize2,
   Plus,
   ShieldCheck,
-  SlidersHorizontal,
   Sparkles,
-  Tag,
   X
 } from 'lucide-react';
 import type { V2State } from '../types';
@@ -28,7 +22,6 @@ import {
   CATEGORY_META,
   CATEGORY_ORDER,
   COMMITMENT_CATEGORY_OPTIONS,
-  LIFECYCLE_META,
   detectSlotConflicts,
   fmtClock24,
   hmToMins,
@@ -38,13 +31,10 @@ import {
   type LifecycleStatusId
 } from '../lib/categories';
 import {
-  computeFitHourPx,
+  DENSITY_HOUR_PX,
   computeSmartBounds,
-  layoutAdaptiveEvents,
-  resolveDockLayout,
-  useElementSize,
-  type DensityId,
-  type DockModePref
+  layoutConcurrentEvents,
+  type DensityId
 } from '../lib/calendarLayout';
 import { CheckField, Field, SelectField, SignedForm } from '../components/SignedForm';
 import { StatusBadge } from '../components/StatusBadge';
@@ -52,44 +42,16 @@ import { Tooltip } from '../components/Tooltip';
 import { CalendarMiniMonth } from '../components/CalendarMiniMonth';
 import { CalendarDock, type DockTabId } from '../components/CalendarDock';
 
-const FIXED_DENSITY_PX: Record<Exclude<DensityId, 'fit'>, number> = {
-  compact: 42,
-  balanced: 60,
-  spacious: 84
-};
+const SCALE_KEY = 'academiq.calScale';
 
-const DENSITY_KEY = 'academiq.calDensity';
-const DOCK_WIDTH_KEY = 'academiq.calDockWidth';
-const DOCK_MODE_KEY = 'academiq.calDockMode';
-
-function readInitialDensity(): DensityId {
+function readInitialScale(): DensityId {
   try {
-    const raw = localStorage.getItem(DENSITY_KEY);
-    if (raw === 'fit' || raw === 'compact' || raw === 'balanced' || raw === 'spacious') return raw;
+    const raw = localStorage.getItem(SCALE_KEY);
+    if (raw === 'compact' || raw === 'comfortable' || raw === 'spacious') return raw;
   } catch {
     // ignore
   }
-  return 'fit';
-}
-
-function readInitialDockWidth(): number {
-  try {
-    const n = Number(localStorage.getItem(DOCK_WIDTH_KEY));
-    if (Number.isFinite(n) && n >= 260 && n <= 460) return Math.round(n);
-  } catch {
-    // ignore
-  }
-  return 320;
-}
-
-function readInitialDockMode(): DockModePref {
-  try {
-    const raw = localStorage.getItem(DOCK_MODE_KEY);
-    if (raw === 'auto' || raw === 'split' || raw === 'overlay') return raw;
-  } catch {
-    // ignore
-  }
-  return 'auto';
+  return 'comfortable';
 }
 
 function defaultVisibilityMap(): Record<EventCategoryId, boolean> {
@@ -115,8 +77,7 @@ type InspectorState =
   | { kind: 'session'; sessionId: string }
   | { kind: 'commitment'; commitmentId: string }
   | { kind: 'proposal'; proposalId: string; sessionId: string }
-  | { kind: 'exam'; assessmentId: string }
-  | { kind: 'cluster'; day: string; startMin: number; endMin: number; items: any[] };
+  | { kind: 'exam'; assessmentId: string };
 
 interface DragInteraction {
   mode: 'move' | 'resize';
@@ -158,16 +119,10 @@ export function CalendarView({ state }: { state: V2State }) {
     intelligence
   } = state.data;
 
-  const [density, setDensity] = useState<DensityId>(() => readInitialDensity());
+  const [scale, setScale] = useState<DensityId>(() => readInitialScale());
   const [fullDay24h, setFullDay24h] = useState(false);
-  const [focusMode, setFocusMode] = useState(false);
-  const [showLegendStrip, setShowLegendStrip] = useState(true);
   const [miniMonthOpen, setMiniMonthOpen] = useState(false);
-  const [displayOpen, setDisplayOpen] = useState(false);
-  const [dockTab, setDockTab] = useState<DockTabId | null>('intelligence');
-  const [dockWidthPref, setDockWidthPref] = useState<number>(() => readInitialDockWidth());
-  const [dockModePref, setDockModePref] = useState<DockModePref>(() => readInitialDockMode());
-  const [splitterActive, setSplitterActive] = useState(false);
+  const [dockTab, setDockTab] = useState<DockTabId | null>(null);
   const [visibleCategories, setVisibleCategories] = useState<Record<EventCategoryId, boolean>>(defaultVisibilityMap);
   const [showAvailability, setShowAvailability] = useState(true);
   const [showProposedOverlay, setShowProposedOverlay] = useState(true);
@@ -180,46 +135,14 @@ export function CalendarView({ state }: { state: V2State }) {
 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
-  const displayPopRef = useRef<HTMLDivElement>(null);
-  const toolbarRef = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const colRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const dragRef = useRef<DragInteraction | null>(null);
   dragRef.current = drag;
 
-  const toolbarSize = useElementSize(toolbarRef);
-  const stageSize = useElementSize(stageRef);
-  const wrapSize = useElementSize(wrapRef);
-
-  const toolbarTier: 'wide' | 'medium' | 'narrow' =
-    toolbarSize.width >= 1060 || toolbarSize.width === 0 ? 'wide' : toolbarSize.width >= 700 ? 'medium' : 'narrow';
-
-  const dockLayout = useMemo(
-    () =>
-      resolveDockLayout({
-        stageWidth: stageSize.width,
-        dockWidthPref,
-        dockModePref,
-        focusMode
-      }),
-    [stageSize.width, dockWidthPref, dockModePref, focusMode]
-  );
-
-  // Sync AppShell focus mode
-  useEffect(() => {
-    window.dispatchEvent(new CustomEvent('academiq:calendar-focus', { detail: { active: focusMode } }));
-  }, [focusMode]);
-
-  const toggleFocusMode = (next?: boolean) => {
-    setFocusMode((prev) => {
-      const target = typeof next === 'boolean' ? next : !prev;
-      setShowLegendStrip(!target);
-      return target;
-    });
-  };
-
+  const hourPx = DENSITY_HOUR_PX[scale];
   const drawerOpen = inspector !== null;
+
   useEffect(() => {
     const dlg = dialogRef.current;
     if (!dlg) return;
@@ -229,19 +152,6 @@ export function CalendarView({ state }: { state: V2State }) {
       dlg.close();
     }
   }, [drawerOpen]);
-
-  // Outside click close for Display popover
-  useEffect(() => {
-    if (!displayOpen) return;
-    const onDown = (e: MouseEvent) => {
-      if (displayPopRef.current && !displayPopRef.current.contains(e.target as Node)) {
-        const trigger = (e.target as HTMLElement | null)?.closest('.calendar-display-trigger');
-        if (!trigger) setDisplayOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', onDown);
-    return () => document.removeEventListener('mousedown', onDown);
-  }, [displayOpen]);
 
   const closeDrawer = () => {
     setInspector(null);
@@ -273,34 +183,10 @@ export function CalendarView({ state }: { state: V2State }) {
     setInspector({ kind: 'exam', assessmentId });
   };
 
-  const openClusterDrawer = (day: string, startMin: number, endMin: number, items: any[], triggerEl?: HTMLElement | null) => {
-    openerRef.current = triggerEl ?? (document.activeElement as HTMLElement | null);
-    setInspector({ kind: 'cluster', day, startMin, endMin, items });
-  };
-
-  const handleDensityChange = (next: DensityId) => {
-    setDensity(next);
+  const handleScaleChange = (next: DensityId) => {
+    setScale(next);
     try {
-      localStorage.setItem(DENSITY_KEY, next);
-    } catch {
-      // ignore
-    }
-  };
-
-  const updateDockWidth = (nextW: number) => {
-    const clamped = Math.min(dockLayout.maxSplitWidth, Math.max(260, Math.round(nextW)));
-    setDockWidthPref(clamped);
-    try {
-      localStorage.setItem(DOCK_WIDTH_KEY, String(clamped));
-    } catch {
-      // ignore
-    }
-  };
-
-  const handleDockModePrefChange = (next: DockModePref) => {
-    setDockModePref(next);
-    try {
-      localStorage.setItem(DOCK_MODE_KEY, next);
+      localStorage.setItem(SCALE_KEY, next);
     } catch {
       // ignore
     }
@@ -325,37 +211,20 @@ export function CalendarView({ state }: { state: V2State }) {
     visibleCategories.DEADLINE !== false &&
     days.some((d: string) => deadlines.some((dl: any) => dl.date === d && dl.category !== 'EXAM'));
 
-  const headHeight = hasAnyDeadlines ? 76 : 44;
-
-  const hourPx = useMemo(() => {
-    if (density !== 'fit') return FIXED_DENSITY_PX[density];
-    return computeFitHourPx({
-      wrapHeight: wrapSize.height,
-      headHeight,
-      hoursCount: hours.length,
-      fullDay24h
-    });
-  }, [density, wrapSize.height, headHeight, hours.length, fullDay24h]);
-
-  const gutterPx = view.mode === 'day' ? 52 : 48;
-  const fallbackWrapW = dockTab && dockLayout.effectiveMode === 'split' ? 760 : 1080;
-  const effectiveWrapW = wrapSize.width > 0 ? wrapSize.width : fallbackWrapW;
-  const dayColWidthPx =
-    view.mode === 'day'
-      ? Math.max(240, effectiveWrapW - gutterPx)
-      : Math.max(78, (effectiveWrapW - gutterPx) / Math.max(1, days.length));
+  const headHeight = hasAnyDeadlines ? 72 : 46;
+  const gutterPx = view.mode === 'day' ? 58 : 54;
 
   const pct = (m: number) => `${(((m - firstHour) / rangeMins) * 100).toFixed(4)}%`;
   const minToPx = (m: number) => ((m - firstHour) / 60) * hourPx;
 
-  // Gentle morning scroll when Full 24h turns on in non-fit mode
+  // Scroll smoothly into morning workday when 24h turns on
   useEffect(() => {
     const el = wrapRef.current;
     if (!el) return;
-    if (fullDay24h && density !== 'fit' && firstHour === 0) {
+    if (fullDay24h && firstHour === 0) {
       el.scrollTop = Math.max(0, minToPx(450));
     }
-  }, [fullDay24h, density]);
+  }, [fullDay24h]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -365,22 +234,17 @@ export function CalendarView({ state }: { state: V2State }) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key;
       if (k === 'Escape') {
-        if (displayOpen) setDisplayOpen(false);
-        else if (miniMonthOpen) setMiniMonthOpen(false);
+        if (miniMonthOpen) setMiniMonthOpen(false);
         else if (pendingMove) setPendingMove(null);
-        else if (dockTab && dockLayout.effectiveMode === 'overlay') setDockTab(null);
-        else if (focusMode) toggleFocusMode(false);
+        else if (dockTab) setDockTab(null);
         return;
       }
-      if (k === 'f' || k === 'F') {
-        e.preventDefault();
-        toggleFocusMode();
-      } else if (k === 'n' || k === 'N') {
+      if (k === 'n' || k === 'N') {
         e.preventDefault();
         openCreateDrawer(`${view.date}T09:00`, `${view.date}T10:00`, document.querySelector<HTMLElement>('[data-session-inspector]'));
       } else if (k === 'i' || k === 'I') {
         e.preventDefault();
-        setDockTab((prev) => (prev === 'intelligence' ? null : 'intelligence'));
+        setDockTab((prev) => (prev ? null : 'intelligence'));
       } else if (k === 't' || k === 'T') {
         window.location.href = '/?calendar=1&view=week';
       } else if (k === '1') {
@@ -398,7 +262,7 @@ export function CalendarView({ state }: { state: V2State }) {
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [drawerOpen, displayOpen, miniMonthOpen, pendingMove, dockTab, dockLayout.effectiveMode, focusMode, view.date, prevUrl, nextUrl]);
+  }, [drawerOpen, miniMonthOpen, pendingMove, dockTab, view.date, prevUrl, nextUrl]);
 
   // Global Pointer Drag / Resize tracking for sessions
   useEffect(() => {
@@ -476,27 +340,6 @@ export function CalendarView({ state }: { state: V2State }) {
       window.removeEventListener('pointercancel', onUp);
     };
   }, [Boolean(drag), hourPx, days]);
-
-  const startSplitterDrag = (downEvt: React.PointerEvent<HTMLButtonElement>) => {
-    if (downEvt.button !== 0 || dockLayout.effectiveMode !== 'split') return;
-    downEvt.preventDefault();
-    const startX = downEvt.clientX;
-    const startWidth = dockLayout.effectiveWidth;
-    setSplitterActive(true);
-
-    const onMove = (e: PointerEvent) => {
-      updateDockWidth(startWidth + (startX - e.clientX));
-    };
-    const onUp = () => {
-      setSplitterActive(false);
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('pointerup', onUp);
-      window.removeEventListener('pointercancel', onUp);
-    };
-    window.addEventListener('pointermove', onMove);
-    window.addEventListener('pointerup', onUp);
-    window.addEventListener('pointercancel', onUp);
-  };
 
   const activeMoveSpec = drag?.activated
     ? {
@@ -647,13 +490,7 @@ export function CalendarView({ state }: { state: V2State }) {
       ? deadlines.find((dl: any) => dl.assessmentId === inspector.assessmentId) ?? null
       : null;
 
-  const hoursBadge = fullDay24h ? '24h' : `${fmtClock24(firstHour).slice(0, 2)}–${fmtClock24(lastHour).slice(0, 2)}`;
-  const densityLabel = density[0].toUpperCase() + density.slice(1);
-
-  const stageClass =
-    'calendar-stage' +
-    (dockTab && dockLayout.effectiveMode === 'split' ? ' is-split' : '') +
-    (dockTab && dockLayout.effectiveMode === 'overlay' ? ' has-overlay' : '');
+  const hoursLabel = fullDay24h ? '24h' : `${fmtClock24(firstHour).slice(0, 2)}–${fmtClock24(lastHour).slice(0, 2)}`;
 
   const triggerInspectItem = (sl: any, triggerEl: HTMLElement | null) => {
     if (sl.itemKind === 'commitment') openCommitmentDrawer(sl.commitmentId, triggerEl);
@@ -664,8 +501,8 @@ export function CalendarView({ state }: { state: V2State }) {
 
   return (
     <div className="calendar-workspace">
-      {/* Adaptive Single-Row Calendar Command Header */}
-      <div className="calendar-toolbar" ref={toolbarRef}>
+      {/* Clean Single-Row Command Toolbar */}
+      <div className="calendar-toolbar">
         <div className="calendar-toolbar-group">
           <nav className="segmented-control" aria-label="Calendar views">
             {(['day', 'week', 'period'] as const).map((m) => {
@@ -721,31 +558,25 @@ export function CalendarView({ state }: { state: V2State }) {
               deadlines={deadlines}
             />
           </div>
-
-          {toolbarTier === 'wide' && (
-            <span className="muted" style={{ fontSize: '0.75rem', fontWeight: 600 }}>
-              {clock.zoneLabel}
-            </span>
-          )}
         </div>
 
         <div className="calendar-toolbar-group">
-          {view.mode !== 'period' && toolbarTier === 'wide' && (
+          {view.mode !== 'period' && (
             <>
-              <div className="segmented-control" role="group" aria-label="Grid vertical scaling">
-                {(['fit', 'compact', 'balanced', 'spacious'] as DensityId[]).map((d) => (
+              <div className="segmented-control" role="group" aria-label="Time-grid scale">
+                {(['compact', 'comfortable', 'spacious'] as DensityId[]).map((d) => (
                   <button
                     key={d}
                     type="button"
-                    aria-pressed={density === d}
-                    onClick={() => handleDensityChange(d)}
+                    aria-pressed={scale === d}
+                    onClick={() => handleScaleChange(d)}
                   >
-                    {d === 'fit' ? 'Fit' : d === 'compact' ? 'Compact' : d === 'balanced' ? 'Balanced' : 'Spacious'}
+                    {d === 'compact' ? 'Compact' : d === 'comfortable' ? 'Comfortable' : 'Spacious'}
                   </button>
                 ))}
               </div>
 
-              <Tooltip content={fullDay24h ? 'Fit smart academic hours' : 'Expand to full 24-hour day'}>
+              <Tooltip content={fullDay24h ? 'Show smart academic hours' : 'Expand to full 24-hour day'}>
                 <button
                   type="button"
                   className="btn btn-secondary btn-sm"
@@ -753,201 +584,21 @@ export function CalendarView({ state }: { state: V2State }) {
                   onClick={() => setFullDay24h((prev) => !prev)}
                 >
                   <Clock size={13} aria-hidden="true" />
-                  <span>{hoursBadge}</span>
-                </button>
-              </Tooltip>
-
-              <Tooltip content={showLegendStrip ? 'Hide category legend strip' : 'Show category legend strip'}>
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  aria-pressed={showLegendStrip}
-                  onClick={() => setShowLegendStrip((prev) => !prev)}
-                >
-                  <Tag size={13} aria-hidden="true" />
-                  <span>Tags</span>
+                  <span>{hoursLabel}</span>
                 </button>
               </Tooltip>
             </>
           )}
 
-          {toolbarTier !== 'wide' && (
-            <div className="calendar-display-trigger">
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                aria-expanded={displayOpen}
-                onClick={() => setDisplayOpen((prev) => !prev)}
-              >
-                <SlidersHorizontal size={13} aria-hidden="true" />
-                <span>{toolbarTier === 'narrow' ? 'Display' : `${densityLabel} · ${hoursBadge}`}</span>
-                <ChevronDown size={12} aria-hidden="true" />
-              </button>
-
-              {displayOpen && (
-                <div ref={displayPopRef} className="calendar-display-popover" role="dialog" aria-label="Calendar display options">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <strong style={{ fontSize: '0.84rem' }}>Spatial &amp; Display Options</strong>
-                    <button type="button" className="btn btn-ghost btn-sm" onClick={() => setDisplayOpen(false)} aria-label="Close display options">
-                      <X size={14} aria-hidden="true" />
-                    </button>
-                  </div>
-
-                  {view.mode !== 'period' && (
-                    <>
-                      <div style={{ display: 'grid', gap: 5 }}>
-                        <span className="muted" style={{ fontSize: '0.73rem', fontWeight: 650 }}>Vertical time scaling</span>
-                        <div className="segmented-control" role="group" aria-label="Grid vertical scaling">
-                          {(['fit', 'compact', 'balanced', 'spacious'] as DensityId[]).map((d) => (
-                            <button
-                              key={d}
-                              type="button"
-                              aria-pressed={density === d}
-                              onClick={() => handleDensityChange(d)}
-                              style={{ flex: 1 }}
-                            >
-                              {d[0].toUpperCase() + d.slice(1)}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-
-                      <label className="layer-chip" style={{ justifySelf: 'stretch' }}>
-                        <input
-                          type="checkbox"
-                          checked={fullDay24h}
-                          onChange={(e) => setFullDay24h(e.target.checked)}
-                        />
-                        <span>Full 24-hour timeline (currently {hoursBadge})</span>
-                      </label>
-
-                      <label className="layer-chip" style={{ justifySelf: 'stretch' }}>
-                        <input
-                          type="checkbox"
-                          checked={showLegendStrip}
-                          onChange={(e) => setShowLegendStrip(e.target.checked)}
-                        />
-                        <span>Show 9-category legend bar</span>
-                      </label>
-                    </>
-                  )}
-
-                  <div style={{ display: 'grid', gap: 5 }}>
-                    <span className="muted" style={{ fontSize: '0.73rem', fontWeight: 650 }}>Planner dock placement</span>
-                    <div className="segmented-control" role="group" aria-label="Dock placement">
-                      {(['auto', 'split', 'overlay'] as DockModePref[]).map((m) => (
-                        <button
-                          key={m}
-                          type="button"
-                          aria-pressed={dockModePref === m}
-                          disabled={m === 'split' && !dockLayout.canSplit}
-                          onClick={() => handleDockModePrefChange(m)}
-                          style={{ flex: 1 }}
-                        >
-                          {m[0].toUpperCase() + m.slice(1)}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div style={{ display: 'grid', gap: 5 }}>
-                    <span className="muted" style={{ fontSize: '0.73rem', fontWeight: 650 }}>Open planner tool</span>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-                      {(
-                        [
-                          ['intelligence', 'Intelligence', BrainCircuit],
-                          ['filters', 'Categories', Filter],
-                          ['plan', 'Plan', Sparkles],
-                          ['commitments', 'Rules', SlidersHorizontal],
-                          ['agenda', 'Agenda', ListChecks]
-                        ] as const
-                      ).map(([id, lbl, Ic]) => (
-                        <button
-                          key={id}
-                          type="button"
-                          className={`btn btn-sm${dockTab === id ? '' : ' btn-secondary'}`}
-                          onClick={() => {
-                            setDockTab(id);
-                            setDisplayOpen(false);
-                          }}
-                        >
-                          <Ic size={12} aria-hidden="true" />
-                          <span>{lbl}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          <Tooltip content={focusMode ? 'Exit distraction-free mode (Esc / F)' : 'Expand calendar to full viewport (F)'}>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              aria-pressed={focusMode}
-              onClick={() => toggleFocusMode()}
-            >
-              {focusMode ? <Minimize2 size={13} aria-hidden="true" /> : <Maximize2 size={13} aria-hidden="true" />}
-              {toolbarTier !== 'narrow' && <span>{focusMode ? 'Exit focus' : 'Focus'}</span>}
-            </button>
-          </Tooltip>
-
-          {toolbarTier === 'wide' ? (
-            <div className="segmented-control" role="group" aria-label="Contextual planner drawers">
-              <button
-                type="button"
-                aria-pressed={dockTab === 'intelligence'}
-                onClick={() => setDockTab((prev) => (prev === 'intelligence' ? null : 'intelligence'))}
-              >
-                <BrainCircuit size={12} aria-hidden="true" style={{ verticalAlign: -1, marginRight: 4 }} />
-                Intelligence{intelBadgeCount > 0 ? ` (${intelBadgeCount})` : ''}
-              </button>
-              <button
-                type="button"
-                aria-pressed={dockTab === 'filters'}
-                onClick={() => setDockTab((prev) => (prev === 'filters' ? null : 'filters'))}
-              >
-                <Filter size={12} aria-hidden="true" style={{ verticalAlign: -1, marginRight: 4 }} />
-                Filters
-              </button>
-              <button
-                type="button"
-                aria-pressed={dockTab === 'plan'}
-                onClick={() => setDockTab((prev) => (prev === 'plan' ? null : 'plan'))}
-              >
-                <Sparkles size={12} aria-hidden="true" style={{ verticalAlign: -1, marginRight: 4 }} />
-                Plan
-              </button>
-              <button
-                type="button"
-                aria-pressed={dockTab === 'commitments'}
-                onClick={() => setDockTab((prev) => (prev === 'commitments' ? null : 'commitments'))}
-              >
-                <SlidersHorizontal size={12} aria-hidden="true" style={{ verticalAlign: -1, marginRight: 4 }} />
-                Rules
-              </button>
-              <button
-                type="button"
-                aria-pressed={dockTab === 'agenda'}
-                onClick={() => setDockTab((prev) => (prev === 'agenda' ? null : 'agenda'))}
-              >
-                <ListChecks size={12} aria-hidden="true" style={{ verticalAlign: -1, marginRight: 4 }} />
-                Agenda
-              </button>
-            </div>
-          ) : (
-            <button
-              type="button"
-              className={`btn btn-sm${dockTab ? '' : ' btn-secondary'}`}
-              aria-pressed={dockTab !== null}
-              onClick={() => setDockTab((prev) => (prev ? null : 'intelligence'))}
-            >
-              <BrainCircuit size={13} aria-hidden="true" />
-              <span>{toolbarTier === 'narrow' ? (intelBadgeCount > 0 ? `${intelBadgeCount}` : 'Intel') : `Intelligence${intelBadgeCount > 0 ? ` (${intelBadgeCount})` : ''}`}</span>
-            </button>
-          )}
+          <button
+            type="button"
+            className={`btn btn-sm${dockTab ? '' : ' btn-secondary'}`}
+            aria-pressed={dockTab !== null}
+            onClick={() => setDockTab((prev) => (prev ? null : 'intelligence'))}
+          >
+            <BrainCircuit size={13} aria-hidden="true" />
+            <span>Intelligence{intelBadgeCount > 0 ? ` (${intelBadgeCount})` : ''}</span>
+          </button>
 
           <a
             href="#calendar-placement"
@@ -959,54 +610,48 @@ export function CalendarView({ state }: { state: V2State }) {
             }}
           >
             <Plus size={14} aria-hidden="true" />
-            <span>{toolbarTier === 'narrow' ? 'New' : 'New session'}</span>
+            <span>New session</span>
           </a>
         </div>
       </div>
 
-      {/* Main Dynamic Stage: Calendar Canvas + Resizable Split or Overlay Dock */}
-      <div
-        ref={stageRef}
-        className={stageClass}
-        style={{ ['--dock-w' as any]: `${dockLayout.effectiveWidth}px` }}
-      >
+      {/* Main Calendar Stage (100% Width Grid + Non-Crushing Contextual Overlay Drawer) */}
+      <div className="calendar-stage">
         <section className="panel calendar-canvas-panel" aria-label="Calendar grid">
-          {showLegendStrip && (
-            <div className="calendar-legend-strip" aria-label="Category filters and legend">
-              {CATEGORY_ORDER.map((catId) => {
-                const meta = CATEGORY_META[catId];
-                const Icon = meta.icon;
-                const pressed = visibleCategories[catId] !== false;
-                const count = categoryCounts[catId] ?? 0;
-                return (
-                  <button
-                    key={catId}
-                    type="button"
-                    className="cat-filter-chip"
-                    data-category={catId}
-                    aria-pressed={pressed}
-                    title={meta.description}
-                    onClick={() => toggleCategory(catId)}
-                  >
-                    <Icon size={12} aria-hidden="true" />
-                    <span>{meta.shortLabel}</span>
-                    {count > 0 && <span className="mono" style={{ opacity: 0.78 }}>{count}</span>}
-                  </button>
-                );
-              })}
-              {activeProposals.length > 0 && (
-                <label className="layer-chip" style={{ marginLeft: 'auto', flex: 'none' }}>
-                  <input
-                    type="checkbox"
-                    checked={showProposedOverlay}
-                    onChange={(e) => setShowProposedOverlay(e.target.checked)}
-                  />
-                  <Eye size={12} aria-hidden="true" />
-                  <span>Proposed overlay</span>
-                </label>
-              )}
-            </div>
-          )}
+          <div className="calendar-legend-strip" aria-label="Category filters and legend">
+            {CATEGORY_ORDER.map((catId) => {
+              const meta = CATEGORY_META[catId];
+              const Icon = meta.icon;
+              const pressed = visibleCategories[catId] !== false;
+              const count = categoryCounts[catId] ?? 0;
+              return (
+                <button
+                  key={catId}
+                  type="button"
+                  className="cat-filter-chip"
+                  data-category={catId}
+                  aria-pressed={pressed}
+                  title={meta.description}
+                  onClick={() => toggleCategory(catId)}
+                >
+                  <Icon size={12} aria-hidden="true" />
+                  <span>{meta.shortLabel}</span>
+                  {count > 0 && <span className="mono" style={{ opacity: 0.78 }}>{count}</span>}
+                </button>
+              );
+            })}
+            {activeProposals.length > 0 && (
+              <label className="layer-chip" style={{ marginLeft: 'auto', flex: 'none' }}>
+                <input
+                  type="checkbox"
+                  checked={showProposedOverlay}
+                  onChange={(e) => setShowProposedOverlay(e.target.checked)}
+                />
+                <Eye size={12} aria-hidden="true" />
+                <span>Proposed overlay</span>
+              </label>
+            )}
+          </div>
 
           {view.mode === 'period' ? (
             <div className="timetable-wrap" ref={wrapRef} style={{ padding: 12 }}>
@@ -1146,7 +791,7 @@ export function CalendarView({ state }: { state: V2State }) {
                 <div className="timetable-axis" aria-hidden="true">
                   <div className="timetable-axis-head" style={{ minHeight: headHeight }}>
                     <Tooltip content={clock.zoneLabel}>
-                      <span className="muted mono" style={{ fontSize: '0.66rem', fontWeight: 700, textAlign: 'center', display: 'block' }}>
+                      <span className="muted mono" style={{ fontSize: '0.69rem', fontWeight: 700, textAlign: 'center', display: 'block' }}>
                         {clock.zoneLabel.match(/\(([^)]+)\)/)?.[1] ?? clock.zoneLabel}
                       </span>
                     </Tooltip>
@@ -1155,7 +800,7 @@ export function CalendarView({ state }: { state: V2State }) {
                     {hours.map((h) => (
                       <div
                         key={h}
-                        style={{ height: hourPx, padding: '2px 5px', fontSize: '0.7rem', color: 'var(--muted)' }}
+                        style={{ height: hourPx, padding: '3px 6px', fontSize: '0.73rem', color: 'var(--muted)' }}
                         className="mono"
                       >
                         {formatClockMinutes(h, timeFormat)}
@@ -1252,8 +897,7 @@ export function CalendarView({ state }: { state: V2State }) {
                     }
                   }
 
-                  rawTimedItems.sort((a, b) => a.startMin - b.startMin || a.endMin - b.endMin);
-                  const { visibleSlots, overflowClusters } = layoutAdaptiveEvents(rawTimedItems, dayColWidthPx, hourPx);
+                  const daySlots = layoutConcurrentEvents(rawTimedItems);
 
                   const showNowLine =
                     d === today &&
@@ -1276,12 +920,12 @@ export function CalendarView({ state }: { state: V2State }) {
                           <a
                             href={`/?calendar=1&view=day&date=${encodeURIComponent(d)}`}
                             aria-current={d === today ? 'date' : undefined}
-                            style={{ fontWeight: 700, fontSize: '0.8rem', textDecoration: 'none', whiteSpace: 'nowrap' }}
+                            style={{ fontWeight: 700, fontSize: '0.84rem', textDecoration: 'none', whiteSpace: 'nowrap' }}
                           >
                             {(view.mode === 'day' ? dayFmt : colDayFmt).format(Date.parse(d + 'T00:00:00Z'))}
                           </a>
                           {d === today && (
-                            <span className="state-pill" data-tone="royal" style={{ fontSize: '0.63rem', padding: '1px 5px', flex: 'none' }}>
+                            <span className="state-pill" data-tone="royal" style={{ fontSize: '0.65rem', padding: '1px 6px', flex: 'none' }}>
                               Today
                             </span>
                           )}
@@ -1292,18 +936,13 @@ export function CalendarView({ state }: { state: V2State }) {
                               const dlCat = (dl.category ?? 'DEADLINE') as EventCategoryId;
                               const DlIcon = CATEGORY_META[dlCat].icon;
                               return (
-                                <Tooltip
-                                  key={dl.assessmentId}
-                                  content={`${CATEGORY_META[dlCat].shortLabel}: ${dl.title}${dl.localTime ? ` at ${formatClockMinutes(hmToMins(dl.localTime), timeFormat)}` : ' (date-only)'}`}
-                                >
-                                  <a href={dl.url} className="timetable-deadline-chip" data-category={dlCat}>
-                                    <DlIcon size={11} aria-hidden="true" />
-                                    <span>
-                                      {dl.title}
-                                      {dl.localTime ? ` · ${formatClockMinutes(hmToMins(dl.localTime), timeFormat)}` : ''}
-                                    </span>
-                                  </a>
-                                </Tooltip>
+                                <a key={dl.assessmentId} href={dl.url} className="timetable-deadline-chip" data-category={dlCat}>
+                                  <DlIcon size={11} aria-hidden="true" />
+                                  <span>
+                                    {dl.title}
+                                    {dl.localTime ? ` · ${formatClockMinutes(hmToMins(dl.localTime), timeFormat)}` : ''}
+                                  </span>
+                                </a>
                               );
                             })}
                           </div>
@@ -1350,26 +989,29 @@ export function CalendarView({ state }: { state: V2State }) {
                           <div
                             className={`drag-ghost-card${moveConflicts?.hasCommitmentOverlap || moveConflicts?.outsideAvailability ? ' has-conflict' : ''}`}
                             style={{
-                              top: `${minToPx(Math.max(firstHour, drag.currentStartMin))}px`,
-                              height: `${Math.max(24, minToPx(Math.min(lastHour, drag.currentEndMin)) - minToPx(Math.max(firstHour, drag.currentStartMin)) - 2)}px`
+                              top: `${minToPx(Math.max(firstHour, drag.currentStartMin)) + 1}px`,
+                              height: `${Math.max(24, minToPx(Math.min(lastHour, drag.currentEndMin)) - minToPx(Math.max(firstHour, drag.currentStartMin)) - 3)}px`
                             }}
                           >
                             <span>{drag.session.title}</span>
-                            <span className="mono" style={{ fontSize: '0.68rem' }}>
+                            <span className="mono" style={{ fontSize: '0.7rem' }}>
                               {formatClockMinutes(drag.currentStartMin, timeFormat)}–{formatClockMinutes(drag.currentEndMin, timeFormat)}
                               {moveConflicts?.warnings.length ? ` · ${moveConflicts.warnings[0]}` : ' · Clear slot'}
                             </span>
                           </div>
                         )}
 
-                        {visibleSlots.map((sl: any) => {
+                        {daySlots.map((sl: any) => {
                           const cs = Math.max(firstHour, sl.startMin);
                           const ce = Math.min(lastHour, sl.endMin);
                           if (ce <= cs) return null;
-                          const topPx = minToPx(cs);
-                          const heightPx = Math.max(12, minToPx(ce) - topPx - 1);
-                          const durMins = sl.endMin - sl.startMin;
-                          const tier = sl.cardTier as 'micro' | 'compact' | 'narrow' | 'standard' | 'rich';
+                          const rawTop = minToPx(cs);
+                          const rawEnd = minToPx(ce);
+                          const topPx = rawTop + 1;
+                          const heightPx = Math.max(22, rawEnd - rawTop - 3);
+                          const isShortCard = heightPx < 50;
+                          const titleLines = Math.max(1, Math.min(4, Math.floor((heightPx - 36) / 15)));
+                          const showContextLine = heightPx >= 106;
                           const startLabel = formatClockMinutes(sl.startMin, timeFormat);
                           const endLabel = formatClockMinutes(sl.endMin, timeFormat);
                           const catMeta = CATEGORY_META[sl.category as EventCategoryId] ?? CATEGORY_META.STUDY;
@@ -1385,7 +1027,8 @@ export function CalendarView({ state }: { state: V2State }) {
                             top: `${topPx}px`,
                             height: `${heightPx}px`,
                             '--left': `${((100 * sl.col) / sl.colCount).toFixed(4)}%`,
-                            '--lane': `${(100 / sl.colCount).toFixed(4)}%`
+                            '--lane': `${(100 / sl.colCount).toFixed(4)}%`,
+                            '--title-lines': titleLines
                           } as any;
 
                           const contextNote =
@@ -1397,122 +1040,91 @@ export function CalendarView({ state }: { state: V2State }) {
                                 : null);
 
                           return (
-                            <Tooltip
+                            <button
                               key={sl.id}
-                              content={
-                                <div>
-                                  <strong>{sl.title}</strong>
-                                  <div>
-                                    {catMeta.label} · {startLabel}–{endLabel} ({durMins} min)
-                                  </div>
-                                  {sl.moduleCode && <div>Module: {sl.moduleCode}</div>}
-                                  {sl.itemKind === 'session' && (
-                                    <div>
-                                      {LIFECYCLE_META[(sl.lifecycleStatus ?? sl.state) as LifecycleStatusId]?.label ?? sl.state}
-                                      {sl.editable ? ' · Drag to reschedule' : ''}
-                                    </div>
-                                  )}
-                                  {sl.itemKind === 'proposal' && <div>Solver suggestion · Click to inspect or accept</div>}
-                                </div>
-                              }
+                              type="button"
+                              className={`timetable-event${isShortCard ? ' is-short-card' : ''}${sl.editable ? ' is-draggable' : ''}${isDraggingThis ? ' is-dragging' : ''}`}
+                              data-category={sl.category}
+                              data-state={sl.state}
+                              data-selected={isSelected ? 'true' : undefined}
+                              style={style}
+                              onPointerDown={(e) => {
+                                if (e.button !== 0 || !sl.editable) return;
+                                e.stopPropagation();
+                                setDrag({
+                                  mode: 'move',
+                                  session: sl,
+                                  originDay: d,
+                                  originStartMin: sl.startMin,
+                                  originEndMin: sl.endMin,
+                                  currentDay: d,
+                                  currentStartMin: sl.startMin,
+                                  currentEndMin: sl.endMin,
+                                  startClientX: e.clientX,
+                                  startClientY: e.clientY,
+                                  activated: false
+                                });
+                              }}
+                              onClick={(e) => {
+                                if (sl.editable) return;
+                                triggerInspectItem(sl, e.currentTarget);
+                              }}
                             >
-                              <button
-                                type="button"
-                                className={`timetable-event is-tier-${tier}${sl.editable ? ' is-draggable' : ''}${isDraggingThis ? ' is-dragging' : ''}`}
-                                data-category={sl.category}
-                                data-state={sl.state}
-                                data-selected={isSelected ? 'true' : undefined}
-                                style={style}
-                                onPointerDown={(e) => {
-                                  if (e.button !== 0 || !sl.editable) return;
-                                  e.stopPropagation();
-                                  setDrag({
-                                    mode: 'move',
-                                    session: sl,
-                                    originDay: d,
-                                    originStartMin: sl.startMin,
-                                    originEndMin: sl.endMin,
-                                    currentDay: d,
-                                    currentStartMin: sl.startMin,
-                                    currentEndMin: sl.endMin,
-                                    startClientX: e.clientX,
-                                    startClientY: e.clientY,
-                                    activated: false
-                                  });
-                                }}
-                                onClick={(e) => {
-                                  if (sl.editable) return;
-                                  triggerInspectItem(sl, e.currentTarget);
-                                }}
-                              >
-                                {tier === 'rich' && (
-                                  <div className="event-rich-head">
+                              {!isShortCard && (
+                                <div className="event-card-head">
+                                  <span className="event-card-cat">
+                                    <CatIcon size={12} aria-hidden="true" />
                                     <span>{catMeta.shortLabel}</span>
-                                    <span>
-                                      {LIFECYCLE_META[(sl.lifecycleStatus ?? sl.state) as LifecycleStatusId]?.label ?? ''}
-                                    </span>
-                                  </div>
-                                )}
-                                <div className="timetable-event-title">
-                                  <CatIcon size={12} className="timetable-event-cat-icon" aria-hidden="true" />
-                                  {sl.locked && sl.itemKind === 'session' && <Lock size={10} aria-hidden="true" />}
-                                  {sl.state === 'COMPLETED' && <CheckCircle2 size={10} aria-hidden="true" />}
-                                  {sl.state === 'MISSED' && <AlertTriangle size={10} aria-hidden="true" />}
-                                  <span>{sl.title}</span>
+                                  </span>
+                                  <span className="event-card-status-icons">
+                                    {sl.locked && sl.itemKind === 'session' && <Lock size={11} aria-hidden="true" />}
+                                    {sl.state === 'COMPLETED' && <CheckCircle2 size={11} aria-hidden="true" />}
+                                    {sl.state === 'MISSED' && <AlertTriangle size={11} aria-hidden="true" />}
+                                  </span>
                                 </div>
-                                <div className="timetable-event-meta">
-                                  {tier === 'compact' || tier === 'narrow' ? (
-                                    <span className="mono">{startLabel}</span>
-                                  ) : (
-                                    <>
-                                      <span className="mono">{startLabel}–{endLabel}</span>
-                                      {sl.moduleCode && <span>· {sl.moduleCode}</span>}
-                                      {sl.itemKind === 'proposal' && <span>· Proposed</span>}
-                                    </>
-                                  )}
-                                </div>
-                                {tier === 'rich' && contextNote && (
-                                  <div className="event-context-note">{contextNote}</div>
-                                )}
-                                {sl.editable && (
-                                  <div
-                                    className="event-resize-handle"
-                                    aria-hidden="true"
-                                    onPointerDown={(e) => {
-                                      if (e.button !== 0) return;
-                                      e.stopPropagation();
-                                      setDrag({
-                                        mode: 'resize',
-                                        session: sl,
-                                        originDay: d,
-                                        originStartMin: sl.startMin,
-                                        originEndMin: sl.endMin,
-                                        currentDay: d,
-                                        currentStartMin: sl.startMin,
-                                        currentEndMin: sl.endMin,
-                                        startClientX: e.clientX,
-                                        startClientY: e.clientY,
-                                        activated: false
-                                      });
-                                    }}
-                                  />
-                                )}
-                              </button>
-                            </Tooltip>
+                              )}
+
+                              <div className="event-card-title">
+                                {isShortCard && <CatIcon size={12} style={{ color: 'var(--cat-accent)', flex: 'none' }} aria-hidden="true" />}
+                                <span>{sl.title}</span>
+                              </div>
+
+                              <div className="event-card-time">
+                                {startLabel}–{endLabel}
+                                {sl.moduleCode ? ` · ${sl.moduleCode}` : ''}
+                                {sl.itemKind === 'proposal' ? ' · Proposed' : ''}
+                              </div>
+
+                              {!isShortCard && showContextLine && contextNote && (
+                                <div className="event-card-context">{contextNote}</div>
+                              )}
+
+                              {sl.editable && (
+                                <div
+                                  className="event-resize-handle"
+                                  aria-hidden="true"
+                                  onPointerDown={(e) => {
+                                    if (e.button !== 0) return;
+                                    e.stopPropagation();
+                                    setDrag({
+                                      mode: 'resize',
+                                      session: sl,
+                                      originDay: d,
+                                      originStartMin: sl.startMin,
+                                      originEndMin: sl.endMin,
+                                      currentDay: d,
+                                      currentStartMin: sl.startMin,
+                                      currentEndMin: sl.endMin,
+                                      startClientX: e.clientX,
+                                      startClientY: e.clientY,
+                                      activated: false
+                                    });
+                                  }}
+                                />
+                              )}
+                            </button>
                           );
                         })}
-
-                        {overflowClusters.map((ov) => (
-                          <button
-                            key={ov.id}
-                            type="button"
-                            className="timetable-overflow-pill"
-                            style={{ top: `${Math.max(2, minToPx(Math.max(firstHour, ov.startMin)) + 2)}px` }}
-                            onClick={(e) => openClusterDrawer(d, ov.startMin, ov.endMin, ov.items, e.currentTarget)}
-                          >
-                            +{ov.hiddenItems.length} more
-                          </button>
-                        ))}
                       </div>
                     </div>
                   );
@@ -1572,69 +1184,37 @@ export function CalendarView({ state }: { state: V2State }) {
           })()}
         </section>
 
-        {dockTab && dockLayout.effectiveMode === 'split' && (
-          <button
-            type="button"
-            role="separator"
-            aria-orientation="vertical"
-            aria-label="Resize planner intelligence dock"
-            aria-valuenow={dockLayout.effectiveWidth}
-            aria-valuemin={260}
-            aria-valuemax={dockLayout.maxSplitWidth}
-            className={`calendar-splitter${splitterActive ? ' is-active' : ''}`}
-            onPointerDown={startSplitterDrag}
-            onDoubleClick={() => updateDockWidth(320)}
-            onKeyDown={(e) => {
-              if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                updateDockWidth(dockLayout.effectiveWidth + 16);
-              } else if (e.key === 'ArrowRight') {
-                e.preventDefault();
-                updateDockWidth(dockLayout.effectiveWidth - 16);
-              }
-            }}
-          >
-            <span className="calendar-splitter-grip" aria-hidden="true" />
-          </button>
-        )}
-
-        {dockTab && dockLayout.effectiveMode === 'overlay' && (
-          <div
-            className="calendar-dock-scrim"
-            aria-hidden="true"
-            onClick={() => setDockTab(null)}
-          />
-        )}
-
         {dockTab && (
-          <CalendarDock
-            activeTab={dockTab}
-            onTabChange={setDockTab}
-            onClose={() => setDockTab(null)}
-            dockMode={dockLayout.effectiveMode}
-            canSplit={dockLayout.canSplit}
-            onToggleDockMode={() =>
-              handleDockModePrefChange(dockLayout.effectiveMode === 'overlay' ? 'split' : 'overlay')
-            }
-            data={state.data}
-            tickets={state.tickets}
-            visibleCategories={visibleCategories}
-            onToggleCategory={toggleCategory}
-            onResetCategories={() => setVisibleCategories(defaultVisibilityMap())}
-            showAvailability={showAvailability}
-            onToggleAvailability={setShowAvailability}
-            showProposedOverlay={showProposedOverlay}
-            onToggleProposedOverlay={setShowProposedOverlay}
-            categoryCounts={categoryCounts}
-            timeFormat={timeFormat}
-            onInspectSession={openSessionDrawer}
-            onInspectCommitment={openCommitmentDrawer}
-            onInspectProposal={openProposalDrawer}
-          />
+          <>
+            <div
+              className="calendar-dock-scrim"
+              aria-hidden="true"
+              onClick={() => setDockTab(null)}
+            />
+            <CalendarDock
+              activeTab={dockTab}
+              onTabChange={setDockTab}
+              onClose={() => setDockTab(null)}
+              data={state.data}
+              tickets={state.tickets}
+              visibleCategories={visibleCategories}
+              onToggleCategory={toggleCategory}
+              onResetCategories={() => setVisibleCategories(defaultVisibilityMap())}
+              showAvailability={showAvailability}
+              onToggleAvailability={setShowAvailability}
+              showProposedOverlay={showProposedOverlay}
+              onToggleProposedOverlay={setShowProposedOverlay}
+              categoryCounts={categoryCounts}
+              timeFormat={timeFormat}
+              onInspectSession={openSessionDrawer}
+              onInspectCommitment={openCommitmentDrawer}
+              onInspectProposal={openProposalDrawer}
+            />
+          </>
         )}
       </div>
 
-      {/* Preserve #calendar-placement anchor & form in DOM when dialog is closed (0px layout footprint + non-JS fallback) */}
+      {/* Preserve #calendar-placement anchor & form in DOM when dialog is closed (0px footprint + non-JS fallback) */}
       {!drawerOpen && (
         <section
           id="calendar-placement"
@@ -1654,7 +1234,7 @@ export function CalendarView({ state }: { state: V2State }) {
         </section>
       )}
 
-      {/* Accessible Event Detail, Cluster & Intelligence Drawer */}
+      {/* Accessible Event Detail & Intelligence Drawer */}
       <dialog
         ref={dialogRef}
         id="session-dialog"
@@ -1672,9 +1252,7 @@ export function CalendarView({ state }: { state: V2State }) {
                   ? 'Proposed study session'
                   : inspector?.kind === 'exam'
                     ? 'Examination details'
-                    : inspector?.kind === 'cluster'
-                      ? 'Concurrent schedule items'
-                      : 'Study session'}
+                    : 'Study session'}
           </h2>
           <button
             type="button"
@@ -1690,47 +1268,6 @@ export function CalendarView({ state }: { state: V2State }) {
           {inspector?.kind === 'create' && (
             <div id="calendar-placement">
               {placementFormMarkup(inspector.start, inspector.end)}
-            </div>
-          )}
-
-          {inspector?.kind === 'cluster' && (
-            <div style={{ display: 'grid', gap: 10 }}>
-              <p className="muted" style={{ margin: 0, fontSize: '0.84rem' }}>
-                {inspector.day} · {formatClockMinutes(inspector.startMin, timeFormat)}–{formatClockMinutes(inspector.endMin, timeFormat)} ({inspector.items.length} overlapping entries)
-              </p>
-              <ul className="clean-list" style={{ gap: 8 }}>
-                {inspector.items.map((item) => {
-                  const cat = (item.category ?? 'OTHER') as EventCategoryId;
-                  const meta = CATEGORY_META[cat];
-                  const Icon = meta.icon;
-                  return (
-                    <li
-                      key={item.id}
-                      className="panel"
-                      data-category={cat}
-                      style={{ padding: '9px 11px', borderColor: 'var(--cat-border)', background: 'var(--cat-bg)' }}
-                    >
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: '0.73rem', fontWeight: 700, color: 'var(--cat-accent)' }}>
-                          <Icon size={12} aria-hidden="true" />
-                          {meta.label}
-                        </span>
-                        <span className="mono muted" style={{ fontSize: '0.74rem' }}>
-                          {formatClockMinutes(item.startMin, timeFormat)}–{formatClockMinutes(item.endMin, timeFormat)}
-                        </span>
-                      </div>
-                      <button
-                        type="button"
-                        className="btn btn-ghost btn-sm"
-                        style={{ padding: '3px 0 0', minHeight: 'auto', fontWeight: 720, fontSize: '0.86rem', textAlign: 'left', color: 'var(--cat-ink)' }}
-                        onClick={() => triggerInspectItem(item, openerRef.current)}
-                      >
-                        {item.title}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
             </div>
           )}
 
