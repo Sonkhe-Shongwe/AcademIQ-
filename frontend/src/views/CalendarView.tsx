@@ -19,6 +19,7 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
+  Tag,
   X
 } from 'lucide-react';
 import type { V2State } from '../types';
@@ -36,30 +37,59 @@ import {
   type EventCategoryId,
   type LifecycleStatusId
 } from '../lib/categories';
+import {
+  computeFitHourPx,
+  computeSmartBounds,
+  layoutAdaptiveEvents,
+  resolveDockLayout,
+  useElementSize,
+  type DensityId,
+  type DockModePref
+} from '../lib/calendarLayout';
 import { CheckField, Field, SelectField, SignedForm } from '../components/SignedForm';
 import { StatusBadge } from '../components/StatusBadge';
 import { Tooltip } from '../components/Tooltip';
 import { CalendarMiniMonth } from '../components/CalendarMiniMonth';
 import { CalendarDock, type DockTabId } from '../components/CalendarDock';
 
-type DensityId = 'compact' | 'balanced' | 'spacious';
-
-const DENSITY_PX: Record<DensityId, number> = {
-  compact: 44,
+const FIXED_DENSITY_PX: Record<Exclude<DensityId, 'fit'>, number> = {
+  compact: 42,
   balanced: 60,
   spacious: 84
 };
 
 const DENSITY_KEY = 'academiq.calDensity';
+const DOCK_WIDTH_KEY = 'academiq.calDockWidth';
+const DOCK_MODE_KEY = 'academiq.calDockMode';
 
 function readInitialDensity(): DensityId {
   try {
     const raw = localStorage.getItem(DENSITY_KEY);
-    if (raw === 'compact' || raw === 'balanced' || raw === 'spacious') return raw;
+    if (raw === 'fit' || raw === 'compact' || raw === 'balanced' || raw === 'spacious') return raw;
   } catch {
     // ignore
   }
-  return 'balanced';
+  return 'fit';
+}
+
+function readInitialDockWidth(): number {
+  try {
+    const n = Number(localStorage.getItem(DOCK_WIDTH_KEY));
+    if (Number.isFinite(n) && n >= 260 && n <= 460) return Math.round(n);
+  } catch {
+    // ignore
+  }
+  return 320;
+}
+
+function readInitialDockMode(): DockModePref {
+  try {
+    const raw = localStorage.getItem(DOCK_MODE_KEY);
+    if (raw === 'auto' || raw === 'split' || raw === 'overlay') return raw;
+  } catch {
+    // ignore
+  }
+  return 'auto';
 }
 
 function defaultVisibilityMap(): Record<EventCategoryId, boolean> {
@@ -80,45 +110,13 @@ function snap15(mins: number): number {
   return Math.max(0, Math.min(1440, Math.round(mins / 15) * 15));
 }
 
-function layoutConcurrentEvents(sortedSlots: any[]) {
-  const placed: any[] = [];
-  let cluster: any[] = [];
-  let clusterEnd = -1;
-
-  const flushCluster = () => {
-    if (cluster.length === 0) return;
-    const laneEnds: number[] = [];
-    for (const item of cluster) {
-      const idx = laneEnds.findIndex((endM) => endM <= item.startMin);
-      item.col = idx === -1 ? laneEnds.length : idx;
-      laneEnds[item.col] = item.endMin;
-    }
-    const colCount = Math.max(1, laneEnds.length);
-    for (const item of cluster) {
-      item.colCount = colCount;
-      placed.push(item);
-    }
-    cluster = [];
-    clusterEnd = -1;
-  };
-
-  for (const sl of sortedSlots) {
-    if (cluster.length > 0 && sl.startMin >= clusterEnd) {
-      flushCluster();
-    }
-    cluster.push({ ...sl });
-    clusterEnd = Math.max(clusterEnd, sl.endMin);
-  }
-  flushCluster();
-  return placed;
-}
-
 type InspectorState =
   | { kind: 'create'; start: string; end: string }
   | { kind: 'session'; sessionId: string }
   | { kind: 'commitment'; commitmentId: string }
   | { kind: 'proposal'; proposalId: string; sessionId: string }
-  | { kind: 'exam'; assessmentId: string };
+  | { kind: 'exam'; assessmentId: string }
+  | { kind: 'cluster'; day: string; startMin: number; endMin: number; items: any[] };
 
 interface DragInteraction {
   mode: 'move' | 'resize';
@@ -163,8 +161,13 @@ export function CalendarView({ state }: { state: V2State }) {
   const [density, setDensity] = useState<DensityId>(() => readInitialDensity());
   const [fullDay24h, setFullDay24h] = useState(false);
   const [focusMode, setFocusMode] = useState(false);
+  const [showLegendStrip, setShowLegendStrip] = useState(true);
   const [miniMonthOpen, setMiniMonthOpen] = useState(false);
+  const [displayOpen, setDisplayOpen] = useState(false);
   const [dockTab, setDockTab] = useState<DockTabId | null>('intelligence');
+  const [dockWidthPref, setDockWidthPref] = useState<number>(() => readInitialDockWidth());
+  const [dockModePref, setDockModePref] = useState<DockModePref>(() => readInitialDockMode());
+  const [splitterActive, setSplitterActive] = useState(false);
   const [visibleCategories, setVisibleCategories] = useState<Record<EventCategoryId, boolean>>(defaultVisibilityMap);
   const [showAvailability, setShowAvailability] = useState(true);
   const [showProposedOverlay, setShowProposedOverlay] = useState(true);
@@ -177,19 +180,46 @@ export function CalendarView({ state }: { state: V2State }) {
 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
+  const displayPopRef = useRef<HTMLDivElement>(null);
+  const toolbarRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const colRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const dragRef = useRef<DragInteraction | null>(null);
   dragRef.current = drag;
 
-  const hourPx = DENSITY_PX[density];
-  const drawerOpen = inspector !== null;
+  const toolbarSize = useElementSize(toolbarRef);
+  const stageSize = useElementSize(stageRef);
+  const wrapSize = useElementSize(wrapRef);
 
-  // Keep AppShell focus state synced
+  const toolbarTier: 'wide' | 'medium' | 'narrow' =
+    toolbarSize.width >= 1060 || toolbarSize.width === 0 ? 'wide' : toolbarSize.width >= 700 ? 'medium' : 'narrow';
+
+  const dockLayout = useMemo(
+    () =>
+      resolveDockLayout({
+        stageWidth: stageSize.width,
+        dockWidthPref,
+        dockModePref,
+        focusMode
+      }),
+    [stageSize.width, dockWidthPref, dockModePref, focusMode]
+  );
+
+  // Sync AppShell focus mode
   useEffect(() => {
     window.dispatchEvent(new CustomEvent('academiq:calendar-focus', { detail: { active: focusMode } }));
   }, [focusMode]);
 
+  const toggleFocusMode = (next?: boolean) => {
+    setFocusMode((prev) => {
+      const target = typeof next === 'boolean' ? next : !prev;
+      setShowLegendStrip(!target);
+      return target;
+    });
+  };
+
+  const drawerOpen = inspector !== null;
   useEffect(() => {
     const dlg = dialogRef.current;
     if (!dlg) return;
@@ -199,6 +229,19 @@ export function CalendarView({ state }: { state: V2State }) {
       dlg.close();
     }
   }, [drawerOpen]);
+
+  // Outside click close for Display popover
+  useEffect(() => {
+    if (!displayOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (displayPopRef.current && !displayPopRef.current.contains(e.target as Node)) {
+        const trigger = (e.target as HTMLElement | null)?.closest('.calendar-display-trigger');
+        if (!trigger) setDisplayOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onDown);
+    return () => document.removeEventListener('mousedown', onDown);
+  }, [displayOpen]);
 
   const closeDrawer = () => {
     setInspector(null);
@@ -230,6 +273,11 @@ export function CalendarView({ state }: { state: V2State }) {
     setInspector({ kind: 'exam', assessmentId });
   };
 
+  const openClusterDrawer = (day: string, startMin: number, endMin: number, items: any[], triggerEl?: HTMLElement | null) => {
+    openerRef.current = triggerEl ?? (document.activeElement as HTMLElement | null);
+    setInspector({ kind: 'cluster', day, startMin, endMin, items });
+  };
+
   const handleDensityChange = (next: DensityId) => {
     setDensity(next);
     try {
@@ -239,59 +287,75 @@ export function CalendarView({ state }: { state: V2State }) {
     }
   };
 
-  // Compute time grid hours (default smart academic window 07:00-21:00 unless out-of-range events or Full 24h)
-  const { firstHour, lastHour, hours, rangeMins } = useMemo(() => {
-    let first = fullDay24h ? 0 : 420; // 07:00
-    let last = fullDay24h ? 1440 : 1260; // 21:00
-    if (!fullDay24h) {
-      const expandForStamp = (sLoc: string, eLoc: string) => {
-        const sDate = sLoc.slice(0, 10);
-        const eDate = eLoc.slice(0, 10);
-        for (const d of days) {
-          if (d < sDate || d > eDate) continue;
-          const sm = d === sDate ? minsFromIso(sLoc) : 0;
-          const em = d === eDate ? minsFromIso(eLoc) : 1440;
-          if (em > sm) {
-            first = Math.min(first, Math.floor(sm / 60) * 60);
-            last = Math.max(last, Math.ceil(em / 60) * 60);
-          }
-        }
-      };
-      for (const s of sessions) expandForStamp(s.startLocal, s.endLocal);
-      if (showProposedOverlay) {
-        for (const p of activeProposals) {
-          for (const ps of p.proposedSessions ?? []) expandForStamp(ps.startLocal, ps.endLocal);
-        }
-      }
-      for (const c of commitments) {
-        for (const d of days) {
-          const band = projectRuleForDay(c, d, 0, 1440);
-          if (band) {
-            first = Math.min(first, Math.floor(band.startMin / 60) * 60);
-            last = Math.max(last, Math.ceil(band.endMin / 60) * 60);
-          }
-        }
-      }
-      for (const dl of deadlines) {
-        if (dl.examStartLocal && dl.examEndLocal) expandForStamp(dl.examStartLocal, dl.examEndLocal);
-      }
+  const updateDockWidth = (nextW: number) => {
+    const clamped = Math.min(dockLayout.maxSplitWidth, Math.max(260, Math.round(nextW)));
+    setDockWidthPref(clamped);
+    try {
+      localStorage.setItem(DOCK_WIDTH_KEY, String(clamped));
+    } catch {
+      // ignore
     }
-    const rMins = Math.max(60, last - first);
-    const hrs = Array.from({ length: rMins / 60 }, (_, i) => first + i * 60);
-    return { firstHour: first, lastHour: last, hours: hrs, rangeMins: rMins };
-  }, [fullDay24h, days, sessions, activeProposals, showProposedOverlay, commitments, deadlines]);
+  };
+
+  const handleDockModePrefChange = (next: DockModePref) => {
+    setDockModePref(next);
+    try {
+      localStorage.setItem(DOCK_MODE_KEY, next);
+    } catch {
+      // ignore
+    }
+  };
+
+  const { firstHour, lastHour, hours, rangeMins } = useMemo(() => {
+    const b = computeSmartBounds({
+      fullDay24h,
+      days,
+      sessions,
+      commitments,
+      deadlines,
+      activeProposals,
+      showProposedOverlay
+    });
+    const rMins = Math.max(60, b.lastHour - b.firstHour);
+    const hrs = Array.from({ length: rMins / 60 }, (_, i) => b.firstHour + i * 60);
+    return { firstHour: b.firstHour, lastHour: b.lastHour, hours: hrs, rangeMins: rMins };
+  }, [fullDay24h, days, sessions, commitments, deadlines, activeProposals, showProposedOverlay]);
+
+  const hasAnyDeadlines =
+    visibleCategories.DEADLINE !== false &&
+    days.some((d: string) => deadlines.some((dl: any) => dl.date === d && dl.category !== 'EXAM'));
+
+  const headHeight = hasAnyDeadlines ? 76 : 44;
+
+  const hourPx = useMemo(() => {
+    if (density !== 'fit') return FIXED_DENSITY_PX[density];
+    return computeFitHourPx({
+      wrapHeight: wrapSize.height,
+      headHeight,
+      hoursCount: hours.length,
+      fullDay24h
+    });
+  }, [density, wrapSize.height, headHeight, hours.length, fullDay24h]);
+
+  const gutterPx = view.mode === 'day' ? 52 : 48;
+  const fallbackWrapW = dockTab && dockLayout.effectiveMode === 'split' ? 760 : 1080;
+  const effectiveWrapW = wrapSize.width > 0 ? wrapSize.width : fallbackWrapW;
+  const dayColWidthPx =
+    view.mode === 'day'
+      ? Math.max(240, effectiveWrapW - gutterPx)
+      : Math.max(78, (effectiveWrapW - gutterPx) / Math.max(1, days.length));
 
   const pct = (m: number) => `${(((m - firstHour) / rangeMins) * 100).toFixed(4)}%`;
   const minToPx = (m: number) => ((m - firstHour) / 60) * hourPx;
 
-  // Initial scroll into morning window when Full 24h is toggled on
+  // Gentle morning scroll when Full 24h turns on in non-fit mode
   useEffect(() => {
     const el = wrapRef.current;
     if (!el) return;
-    if (fullDay24h && firstHour === 0) {
-      el.scrollTop = Math.max(0, minToPx(450)); // 07:30
+    if (fullDay24h && density !== 'fit' && firstHour === 0) {
+      el.scrollTop = Math.max(0, minToPx(450));
     }
-  }, [fullDay24h]);
+  }, [fullDay24h, density]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -301,14 +365,16 @@ export function CalendarView({ state }: { state: V2State }) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key;
       if (k === 'Escape') {
-        if (pendingMove) setPendingMove(null);
+        if (displayOpen) setDisplayOpen(false);
         else if (miniMonthOpen) setMiniMonthOpen(false);
-        else if (focusMode) setFocusMode(false);
+        else if (pendingMove) setPendingMove(null);
+        else if (dockTab && dockLayout.effectiveMode === 'overlay') setDockTab(null);
+        else if (focusMode) toggleFocusMode(false);
         return;
       }
       if (k === 'f' || k === 'F') {
         e.preventDefault();
-        setFocusMode((prev) => !prev);
+        toggleFocusMode();
       } else if (k === 'n' || k === 'N') {
         e.preventDefault();
         openCreateDrawer(`${view.date}T09:00`, `${view.date}T10:00`, document.querySelector<HTMLElement>('[data-session-inspector]'));
@@ -322,7 +388,8 @@ export function CalendarView({ state }: { state: V2State }) {
       } else if (k === '2') {
         window.location.href = `/?calendar=1&view=week&date=${encodeURIComponent(view.date)}`;
       } else if (k === '3') {
-        window.location.href = `/?calendar=1&view=period&date=${encodeURIComponent(view.date)}&until=${encodeURIComponent(view.end)}`;
+        const until = new Date(Date.parse(view.date + 'T00:00:00Z') + 14 * 86400000).toISOString().slice(0, 10);
+        window.location.href = `/?calendar=1&view=period&date=${encodeURIComponent(view.date)}&until=${encodeURIComponent(until)}`;
       } else if (k === '[') {
         window.location.href = prevUrl;
       } else if (k === ']') {
@@ -331,9 +398,9 @@ export function CalendarView({ state }: { state: V2State }) {
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [drawerOpen, pendingMove, miniMonthOpen, focusMode, view.date, view.end, prevUrl, nextUrl]);
+  }, [drawerOpen, displayOpen, miniMonthOpen, pendingMove, dockTab, dockLayout.effectiveMode, focusMode, view.date, prevUrl, nextUrl]);
 
-  // Global Pointer Drag / Resize tracking
+  // Global Pointer Drag / Resize tracking for sessions
   useEffect(() => {
     if (!drag) return;
     const onMove = (e: PointerEvent) => {
@@ -349,7 +416,6 @@ export function CalendarView({ state }: { state: V2State }) {
         const nextEnd = Math.min(1440, Math.max(cur.originStartMin + 15, cur.originEndMin + deltaMins));
         setDrag((prev) => (prev ? { ...prev, activated: true, currentEndMin: nextEnd } : null));
       } else {
-        // Detect day column under pointer X
         let targetDay = cur.currentDay;
         for (const d of days) {
           const el = colRefs.current[d];
@@ -411,7 +477,27 @@ export function CalendarView({ state }: { state: V2State }) {
     };
   }, [Boolean(drag), hourPx, days]);
 
-  // Compute live conflict checks for drag ghost & pending confirmation bar
+  const startSplitterDrag = (downEvt: React.PointerEvent<HTMLButtonElement>) => {
+    if (downEvt.button !== 0 || dockLayout.effectiveMode !== 'split') return;
+    downEvt.preventDefault();
+    const startX = downEvt.clientX;
+    const startWidth = dockLayout.effectiveWidth;
+    setSplitterActive(true);
+
+    const onMove = (e: PointerEvent) => {
+      updateDockWidth(startWidth + (startX - e.clientX));
+    };
+    const onUp = () => {
+      setSplitterActive(false);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+    };
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+  };
+
   const activeMoveSpec = drag?.activated
     ? {
         session: drag.session,
@@ -442,7 +528,6 @@ export function CalendarView({ state }: { state: V2State }) {
     });
   }, [activeMoveSpec, commitments, availability, sessions]);
 
-  // Category counts across the current view
   const categoryCounts = useMemo(() => {
     const counts: Record<EventCategoryId, number> = {
       LECTURE: 0,
@@ -474,8 +559,8 @@ export function CalendarView({ state }: { state: V2State }) {
         counts[cat] = (counts[cat] ?? 0) + 1;
       }
     }
-    for (const p of activeProposals) {
-      counts.AI_PROPOSED += (p.proposedSessions ?? []).length;
+    if (activeProposals.length > 0) {
+      counts.AI_PROPOSED += (activeProposals[0].proposedSessions ?? []).length;
     }
     return counts;
   }, [sessions, commitments, days, deadlines, view.date, view.end, activeProposals]);
@@ -513,10 +598,6 @@ export function CalendarView({ state }: { state: V2State }) {
   const proposalCount = activeProposals.length;
   const intelBadgeCount = missedCount + conflictsCount + proposalCount;
 
-  const hasAnyDeadlines =
-    visibleCategories.DEADLINE !== false &&
-    days.some((d: string) => deadlines.some((dl: any) => dl.date === d));
-
   const taskOptions = [
     { id: '', label: 'Independent session' },
     ...eligibleTasks.map((t: any) => ({ id: t.id, label: `${t.title} (${t.remainingMinutes} min remaining)` }))
@@ -549,7 +630,6 @@ export function CalendarView({ state }: { state: V2State }) {
     </SignedForm>
   );
 
-  // Lookup objects for inspector dialog
   const inspectedSession =
     inspector?.kind === 'session' ? sessions.find((s: any) => s.id === inspector.sessionId) ?? null : null;
   const inspectedCommitment =
@@ -567,10 +647,25 @@ export function CalendarView({ state }: { state: V2State }) {
       ? deadlines.find((dl: any) => dl.assessmentId === inspector.assessmentId) ?? null
       : null;
 
+  const hoursBadge = fullDay24h ? '24h' : `${fmtClock24(firstHour).slice(0, 2)}–${fmtClock24(lastHour).slice(0, 2)}`;
+  const densityLabel = density[0].toUpperCase() + density.slice(1);
+
+  const stageClass =
+    'calendar-stage' +
+    (dockTab && dockLayout.effectiveMode === 'split' ? ' is-split' : '') +
+    (dockTab && dockLayout.effectiveMode === 'overlay' ? ' has-overlay' : '');
+
+  const triggerInspectItem = (sl: any, triggerEl: HTMLElement | null) => {
+    if (sl.itemKind === 'commitment') openCommitmentDrawer(sl.commitmentId, triggerEl);
+    else if (sl.itemKind === 'proposal') openProposalDrawer(sl.proposalId, sl.id, triggerEl);
+    else if (sl.itemKind === 'exam') openExamDrawer(sl.assessmentId, triggerEl);
+    else openSessionDrawer(sl.id, triggerEl);
+  };
+
   return (
     <div className="calendar-workspace">
-      {/* Unified Single-Row Calendar Command Header */}
-      <div className="calendar-toolbar">
+      {/* Adaptive Single-Row Calendar Command Header */}
+      <div className="calendar-toolbar" ref={toolbarRef}>
         <div className="calendar-toolbar-group">
           <nav className="segmented-control" aria-label="Calendar views">
             {(['day', 'week', 'period'] as const).map((m) => {
@@ -627,28 +722,30 @@ export function CalendarView({ state }: { state: V2State }) {
             />
           </div>
 
-          <span className="muted" style={{ fontSize: '0.75rem', fontWeight: 600 }}>
-            {clock.zoneLabel}
-          </span>
+          {toolbarTier === 'wide' && (
+            <span className="muted" style={{ fontSize: '0.75rem', fontWeight: 600 }}>
+              {clock.zoneLabel}
+            </span>
+          )}
         </div>
 
         <div className="calendar-toolbar-group">
-          {view.mode !== 'period' && (
+          {view.mode !== 'period' && toolbarTier === 'wide' && (
             <>
-              <div className="segmented-control" role="group" aria-label="Grid density">
-                {(['compact', 'balanced', 'spacious'] as DensityId[]).map((d) => (
+              <div className="segmented-control" role="group" aria-label="Grid vertical scaling">
+                {(['fit', 'compact', 'balanced', 'spacious'] as DensityId[]).map((d) => (
                   <button
                     key={d}
                     type="button"
                     aria-pressed={density === d}
                     onClick={() => handleDensityChange(d)}
                   >
-                    {d === 'compact' ? 'Compact' : d === 'balanced' ? 'Balanced' : 'Spacious'}
+                    {d === 'fit' ? 'Fit' : d === 'compact' ? 'Compact' : d === 'balanced' ? 'Balanced' : 'Spacious'}
                   </button>
                 ))}
               </div>
 
-              <Tooltip content={fullDay24h ? 'Show smart academic hours' : 'Expand to full 24-hour day'}>
+              <Tooltip content={fullDay24h ? 'Fit smart academic hours' : 'Expand to full 24-hour day'}>
                 <button
                   type="button"
                   className="btn btn-secondary btn-sm"
@@ -656,10 +753,133 @@ export function CalendarView({ state }: { state: V2State }) {
                   onClick={() => setFullDay24h((prev) => !prev)}
                 >
                   <Clock size={13} aria-hidden="true" />
-                  <span>{fullDay24h ? '24h' : 'Academic hrs'}</span>
+                  <span>{hoursBadge}</span>
+                </button>
+              </Tooltip>
+
+              <Tooltip content={showLegendStrip ? 'Hide category legend strip' : 'Show category legend strip'}>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  aria-pressed={showLegendStrip}
+                  onClick={() => setShowLegendStrip((prev) => !prev)}
+                >
+                  <Tag size={13} aria-hidden="true" />
+                  <span>Tags</span>
                 </button>
               </Tooltip>
             </>
+          )}
+
+          {toolbarTier !== 'wide' && (
+            <div className="calendar-display-trigger">
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                aria-expanded={displayOpen}
+                onClick={() => setDisplayOpen((prev) => !prev)}
+              >
+                <SlidersHorizontal size={13} aria-hidden="true" />
+                <span>{toolbarTier === 'narrow' ? 'Display' : `${densityLabel} · ${hoursBadge}`}</span>
+                <ChevronDown size={12} aria-hidden="true" />
+              </button>
+
+              {displayOpen && (
+                <div ref={displayPopRef} className="calendar-display-popover" role="dialog" aria-label="Calendar display options">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <strong style={{ fontSize: '0.84rem' }}>Spatial &amp; Display Options</strong>
+                    <button type="button" className="btn btn-ghost btn-sm" onClick={() => setDisplayOpen(false)} aria-label="Close display options">
+                      <X size={14} aria-hidden="true" />
+                    </button>
+                  </div>
+
+                  {view.mode !== 'period' && (
+                    <>
+                      <div style={{ display: 'grid', gap: 5 }}>
+                        <span className="muted" style={{ fontSize: '0.73rem', fontWeight: 650 }}>Vertical time scaling</span>
+                        <div className="segmented-control" role="group" aria-label="Grid vertical scaling">
+                          {(['fit', 'compact', 'balanced', 'spacious'] as DensityId[]).map((d) => (
+                            <button
+                              key={d}
+                              type="button"
+                              aria-pressed={density === d}
+                              onClick={() => handleDensityChange(d)}
+                              style={{ flex: 1 }}
+                            >
+                              {d[0].toUpperCase() + d.slice(1)}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <label className="layer-chip" style={{ justifySelf: 'stretch' }}>
+                        <input
+                          type="checkbox"
+                          checked={fullDay24h}
+                          onChange={(e) => setFullDay24h(e.target.checked)}
+                        />
+                        <span>Full 24-hour timeline (currently {hoursBadge})</span>
+                      </label>
+
+                      <label className="layer-chip" style={{ justifySelf: 'stretch' }}>
+                        <input
+                          type="checkbox"
+                          checked={showLegendStrip}
+                          onChange={(e) => setShowLegendStrip(e.target.checked)}
+                        />
+                        <span>Show 9-category legend bar</span>
+                      </label>
+                    </>
+                  )}
+
+                  <div style={{ display: 'grid', gap: 5 }}>
+                    <span className="muted" style={{ fontSize: '0.73rem', fontWeight: 650 }}>Planner dock placement</span>
+                    <div className="segmented-control" role="group" aria-label="Dock placement">
+                      {(['auto', 'split', 'overlay'] as DockModePref[]).map((m) => (
+                        <button
+                          key={m}
+                          type="button"
+                          aria-pressed={dockModePref === m}
+                          disabled={m === 'split' && !dockLayout.canSplit}
+                          onClick={() => handleDockModePrefChange(m)}
+                          style={{ flex: 1 }}
+                        >
+                          {m[0].toUpperCase() + m.slice(1)}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'grid', gap: 5 }}>
+                    <span className="muted" style={{ fontSize: '0.73rem', fontWeight: 650 }}>Open planner tool</span>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
+                      {(
+                        [
+                          ['intelligence', 'Intelligence', BrainCircuit],
+                          ['filters', 'Categories', Filter],
+                          ['plan', 'Plan', Sparkles],
+                          ['commitments', 'Rules', SlidersHorizontal],
+                          ['agenda', 'Agenda', ListChecks]
+                        ] as const
+                      ).map(([id, lbl, Ic]) => (
+                        <button
+                          key={id}
+                          type="button"
+                          className={`btn btn-sm${dockTab === id ? '' : ' btn-secondary'}`}
+                          onClick={() => {
+                            setDockTab(id);
+                            setDisplayOpen(false);
+                          }}
+                        >
+                          <Ic size={12} aria-hidden="true" />
+                          <span>{lbl}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
           )}
 
           <Tooltip content={focusMode ? 'Exit distraction-free mode (Esc / F)' : 'Expand calendar to full viewport (F)'}>
@@ -667,55 +887,67 @@ export function CalendarView({ state }: { state: V2State }) {
               type="button"
               className="btn btn-secondary btn-sm"
               aria-pressed={focusMode}
-              onClick={() => setFocusMode((prev) => !prev)}
+              onClick={() => toggleFocusMode()}
             >
               {focusMode ? <Minimize2 size={13} aria-hidden="true" /> : <Maximize2 size={13} aria-hidden="true" />}
-              <span>{focusMode ? 'Exit focus' : 'Focus'}</span>
+              {toolbarTier !== 'narrow' && <span>{focusMode ? 'Exit focus' : 'Focus'}</span>}
             </button>
           </Tooltip>
 
-          <div className="segmented-control" role="group" aria-label="Contextual planner drawers">
+          {toolbarTier === 'wide' ? (
+            <div className="segmented-control" role="group" aria-label="Contextual planner drawers">
+              <button
+                type="button"
+                aria-pressed={dockTab === 'intelligence'}
+                onClick={() => setDockTab((prev) => (prev === 'intelligence' ? null : 'intelligence'))}
+              >
+                <BrainCircuit size={12} aria-hidden="true" style={{ verticalAlign: -1, marginRight: 4 }} />
+                Intelligence{intelBadgeCount > 0 ? ` (${intelBadgeCount})` : ''}
+              </button>
+              <button
+                type="button"
+                aria-pressed={dockTab === 'filters'}
+                onClick={() => setDockTab((prev) => (prev === 'filters' ? null : 'filters'))}
+              >
+                <Filter size={12} aria-hidden="true" style={{ verticalAlign: -1, marginRight: 4 }} />
+                Filters
+              </button>
+              <button
+                type="button"
+                aria-pressed={dockTab === 'plan'}
+                onClick={() => setDockTab((prev) => (prev === 'plan' ? null : 'plan'))}
+              >
+                <Sparkles size={12} aria-hidden="true" style={{ verticalAlign: -1, marginRight: 4 }} />
+                Plan
+              </button>
+              <button
+                type="button"
+                aria-pressed={dockTab === 'commitments'}
+                onClick={() => setDockTab((prev) => (prev === 'commitments' ? null : 'commitments'))}
+              >
+                <SlidersHorizontal size={12} aria-hidden="true" style={{ verticalAlign: -1, marginRight: 4 }} />
+                Rules
+              </button>
+              <button
+                type="button"
+                aria-pressed={dockTab === 'agenda'}
+                onClick={() => setDockTab((prev) => (prev === 'agenda' ? null : 'agenda'))}
+              >
+                <ListChecks size={12} aria-hidden="true" style={{ verticalAlign: -1, marginRight: 4 }} />
+                Agenda
+              </button>
+            </div>
+          ) : (
             <button
               type="button"
-              aria-pressed={dockTab === 'intelligence'}
-              onClick={() => setDockTab((prev) => (prev === 'intelligence' ? null : 'intelligence'))}
+              className={`btn btn-sm${dockTab ? '' : ' btn-secondary'}`}
+              aria-pressed={dockTab !== null}
+              onClick={() => setDockTab((prev) => (prev ? null : 'intelligence'))}
             >
-              <BrainCircuit size={12} aria-hidden="true" style={{ verticalAlign: -1, marginRight: 4 }} />
-              Intelligence{intelBadgeCount > 0 ? ` (${intelBadgeCount})` : ''}
+              <BrainCircuit size={13} aria-hidden="true" />
+              <span>{toolbarTier === 'narrow' ? (intelBadgeCount > 0 ? `${intelBadgeCount}` : 'Intel') : `Intelligence${intelBadgeCount > 0 ? ` (${intelBadgeCount})` : ''}`}</span>
             </button>
-            <button
-              type="button"
-              aria-pressed={dockTab === 'filters'}
-              onClick={() => setDockTab((prev) => (prev === 'filters' ? null : 'filters'))}
-            >
-              <Filter size={12} aria-hidden="true" style={{ verticalAlign: -1, marginRight: 4 }} />
-              Filters
-            </button>
-            <button
-              type="button"
-              aria-pressed={dockTab === 'plan'}
-              onClick={() => setDockTab((prev) => (prev === 'plan' ? null : 'plan'))}
-            >
-              <Sparkles size={12} aria-hidden="true" style={{ verticalAlign: -1, marginRight: 4 }} />
-              Plan
-            </button>
-            <button
-              type="button"
-              aria-pressed={dockTab === 'commitments'}
-              onClick={() => setDockTab((prev) => (prev === 'commitments' ? null : 'commitments'))}
-            >
-              <SlidersHorizontal size={12} aria-hidden="true" style={{ verticalAlign: -1, marginRight: 4 }} />
-              Rules
-            </button>
-            <button
-              type="button"
-              aria-pressed={dockTab === 'agenda'}
-              onClick={() => setDockTab((prev) => (prev === 'agenda' ? null : 'agenda'))}
-            >
-              <ListChecks size={12} aria-hidden="true" style={{ verticalAlign: -1, marginRight: 4 }} />
-              Agenda
-            </button>
-          </div>
+          )}
 
           <a
             href="#calendar-placement"
@@ -727,52 +959,57 @@ export function CalendarView({ state }: { state: V2State }) {
             }}
           >
             <Plus size={14} aria-hidden="true" />
-            <span>New session</span>
+            <span>{toolbarTier === 'narrow' ? 'New' : 'New session'}</span>
           </a>
         </div>
       </div>
 
-      {/* Main Split Stage: Calendar Canvas + Optional Contextual Right Dock */}
-      <div className={`calendar-stage${dockTab ? ' is-dock-open' : ''}`}>
+      {/* Main Dynamic Stage: Calendar Canvas + Resizable Split or Overlay Dock */}
+      <div
+        ref={stageRef}
+        className={stageClass}
+        style={{ ['--dock-w' as any]: `${dockLayout.effectiveWidth}px` }}
+      >
         <section className="panel calendar-canvas-panel" aria-label="Calendar grid">
-          {/* Interactive 9-Category Accessible Legend & Quick Filter Bar */}
-          <div className="calendar-legend-strip" aria-label="Category filters and legend">
-            {CATEGORY_ORDER.map((catId) => {
-              const meta = CATEGORY_META[catId];
-              const Icon = meta.icon;
-              const pressed = visibleCategories[catId] !== false;
-              const count = categoryCounts[catId] ?? 0;
-              return (
-                <button
-                  key={catId}
-                  type="button"
-                  className="cat-filter-chip"
-                  data-category={catId}
-                  aria-pressed={pressed}
-                  title={meta.description}
-                  onClick={() => toggleCategory(catId)}
-                >
-                  <Icon size={12} aria-hidden="true" />
-                  <span>{meta.shortLabel}</span>
-                  {count > 0 && <span className="mono" style={{ opacity: 0.78 }}>{count}</span>}
-                </button>
-              );
-            })}
-            {activeProposals.length > 0 && (
-              <label className="layer-chip" style={{ marginLeft: 'auto', flex: 'none' }}>
-                <input
-                  type="checkbox"
-                  checked={showProposedOverlay}
-                  onChange={(e) => setShowProposedOverlay(e.target.checked)}
-                />
-                <Eye size={12} aria-hidden="true" />
-                <span>Proposed overlay</span>
-              </label>
-            )}
-          </div>
+          {showLegendStrip && (
+            <div className="calendar-legend-strip" aria-label="Category filters and legend">
+              {CATEGORY_ORDER.map((catId) => {
+                const meta = CATEGORY_META[catId];
+                const Icon = meta.icon;
+                const pressed = visibleCategories[catId] !== false;
+                const count = categoryCounts[catId] ?? 0;
+                return (
+                  <button
+                    key={catId}
+                    type="button"
+                    className="cat-filter-chip"
+                    data-category={catId}
+                    aria-pressed={pressed}
+                    title={meta.description}
+                    onClick={() => toggleCategory(catId)}
+                  >
+                    <Icon size={12} aria-hidden="true" />
+                    <span>{meta.shortLabel}</span>
+                    {count > 0 && <span className="mono" style={{ opacity: 0.78 }}>{count}</span>}
+                  </button>
+                );
+              })}
+              {activeProposals.length > 0 && (
+                <label className="layer-chip" style={{ marginLeft: 'auto', flex: 'none' }}>
+                  <input
+                    type="checkbox"
+                    checked={showProposedOverlay}
+                    onChange={(e) => setShowProposedOverlay(e.target.checked)}
+                  />
+                  <Eye size={12} aria-hidden="true" />
+                  <span>Proposed overlay</span>
+                </label>
+              )}
+            </div>
+          )}
 
           {view.mode === 'period' ? (
-            <div className="timetable-wrap" style={{ padding: 12 }}>
+            <div className="timetable-wrap" ref={wrapRef} style={{ padding: 12 }}>
               <div className="period-calendar-header" aria-hidden="true">
                 {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((wd) => (
                   <span key={wd}>{wd}</span>
@@ -800,11 +1037,12 @@ export function CalendarView({ state }: { state: V2State }) {
                   const dayDeadlines = deadlines.filter(
                     (dl: any) => dl.date === d && visibleCategories[(dl.category ?? 'DEADLINE') as EventCategoryId] !== false
                   );
-                  const dayProposed = showProposedOverlay && visibleCategories.AI_PROPOSED !== false
-                    ? activeProposals.flatMap((p: any) =>
-                        (p.proposedSessions ?? []).filter((ps: any) => ps.startLocal.slice(0, 10) === d).map((ps: any) => ({ ...ps, proposalId: p.id }))
-                      )
-                    : [];
+                  const dayProposed =
+                    showProposedOverlay && visibleCategories.AI_PROPOSED !== false && activeProposals.length > 0
+                      ? (activeProposals[0].proposedSessions ?? [])
+                          .filter((ps: any) => ps.startLocal.slice(0, 10) === d)
+                          .map((ps: any) => ({ ...ps, proposalId: activeProposals[0].id }))
+                      : [];
 
                   return (
                     <div key={d} className={`period-day-cell${d === today ? ' is-today' : ''}`}>
@@ -825,12 +1063,7 @@ export function CalendarView({ state }: { state: V2State }) {
                         const cat = (dl.category ?? 'DEADLINE') as EventCategoryId;
                         const Icon = CATEGORY_META[cat].icon;
                         return (
-                          <a
-                            key={dl.assessmentId}
-                            href={dl.url}
-                            className="timetable-deadline-chip"
-                            data-category={cat}
-                          >
+                          <a key={dl.assessmentId} href={dl.url} className="timetable-deadline-chip" data-category={cat}>
                             <Icon size={11} aria-hidden="true" />
                             <span>{dl.title}</span>
                           </a>
@@ -905,15 +1138,15 @@ export function CalendarView({ state }: { state: V2State }) {
                 className={`timetable-grid${view.mode === 'day' ? ' is-day' : ''}`}
                 style={{
                   gridTemplateColumns:
-                    view.mode === 'day' ? '50px minmax(0, 1fr)' : `50px repeat(${days.length}, minmax(78px, 1fr))`,
+                    view.mode === 'day' ? `${gutterPx}px minmax(0, 1fr)` : `${gutterPx}px repeat(${days.length}, minmax(0, 1fr))`,
                   ['--hours' as any]: hours.length,
                   ['--hour-px' as any]: `${hourPx}px`
                 }}
               >
                 <div className="timetable-axis" aria-hidden="true">
-                  <div className="timetable-axis-head" style={{ minHeight: hasAnyDeadlines ? 72 : 46 }}>
+                  <div className="timetable-axis-head" style={{ minHeight: headHeight }}>
                     <Tooltip content={clock.zoneLabel}>
-                      <span className="muted mono" style={{ fontSize: '0.67rem', fontWeight: 700, textAlign: 'center', display: 'block' }}>
+                      <span className="muted mono" style={{ fontSize: '0.66rem', fontWeight: 700, textAlign: 'center', display: 'block' }}>
                         {clock.zoneLabel.match(/\(([^)]+)\)/)?.[1] ?? clock.zoneLabel}
                       </span>
                     </Tooltip>
@@ -922,7 +1155,7 @@ export function CalendarView({ state }: { state: V2State }) {
                     {hours.map((h) => (
                       <div
                         key={h}
-                        style={{ height: hourPx, padding: '3px 7px', fontSize: '0.71rem', color: 'var(--muted)' }}
+                        style={{ height: hourPx, padding: '2px 5px', fontSize: '0.7rem', color: 'var(--muted)' }}
                         className="mono"
                       >
                         {formatClockMinutes(h, timeFormat)}
@@ -941,7 +1174,6 @@ export function CalendarView({ state }: { state: V2State }) {
                       ? deadlines.filter((dl: any) => dl.date === d && dl.category === 'EXAM')
                       : [];
 
-                  // Gather ALL timed items for concurrency layout (commitments + sessions + timed exams + proposed sessions)
                   const rawTimedItems: any[] = [];
 
                   for (const cm of commitments) {
@@ -1003,26 +1235,25 @@ export function CalendarView({ state }: { state: V2State }) {
                     }
                   }
 
-                  if (showProposedOverlay && visibleCategories.AI_PROPOSED !== false) {
-                    for (const p of activeProposals) {
-                      for (const ps of p.proposedSessions ?? []) {
-                        if (ps.startLocal.slice(0, 10) !== d) continue;
-                        rawTimedItems.push({
-                          itemKind: 'proposal',
-                          ...ps,
-                          proposalId: p.id,
-                          category: 'AI_PROPOSED' as EventCategoryId,
-                          lifecycleStatus: 'AWAITING_APPROVAL' as LifecycleStatusId,
-                          startMin: minsFromIso(ps.startLocal),
-                          endMin: minsFromIso(ps.endLocal),
-                          editable: false
-                        });
-                      }
+                  if (showProposedOverlay && visibleCategories.AI_PROPOSED !== false && activeProposals.length > 0) {
+                    const latestProp = activeProposals[0];
+                    for (const ps of latestProp.proposedSessions ?? []) {
+                      if (ps.startLocal.slice(0, 10) !== d) continue;
+                      rawTimedItems.push({
+                        itemKind: 'proposal',
+                        ...ps,
+                        proposalId: latestProp.id,
+                        category: 'AI_PROPOSED' as EventCategoryId,
+                        lifecycleStatus: 'AWAITING_APPROVAL' as LifecycleStatusId,
+                        startMin: minsFromIso(ps.startLocal),
+                        endMin: minsFromIso(ps.endLocal),
+                        editable: false
+                      });
                     }
                   }
 
                   rawTimedItems.sort((a, b) => a.startMin - b.startMin || a.endMin - b.endMin);
-                  const daySlots = layoutConcurrentEvents(rawTimedItems);
+                  const { visibleSlots, overflowClusters } = layoutAdaptiveEvents(rawTimedItems, dayColWidthPx, hourPx);
 
                   const showNowLine =
                     d === today &&
@@ -1040,7 +1271,7 @@ export function CalendarView({ state }: { state: V2State }) {
                       }}
                       className={`timetable-day-col${d === today ? ' is-today' : ''}`}
                     >
-                      <div className="timetable-day-head" style={{ minHeight: hasAnyDeadlines ? 72 : 46 }}>
+                      <div className="timetable-day-head" style={{ minHeight: headHeight }}>
                         <div className="timetable-day-head-row">
                           <a
                             href={`/?calendar=1&view=day&date=${encodeURIComponent(d)}`}
@@ -1131,16 +1362,14 @@ export function CalendarView({ state }: { state: V2State }) {
                           </div>
                         )}
 
-                        {daySlots.map((sl: any) => {
+                        {visibleSlots.map((sl: any) => {
                           const cs = Math.max(firstHour, sl.startMin);
                           const ce = Math.min(lastHour, sl.endMin);
                           if (ce <= cs) return null;
                           const topPx = minToPx(cs);
                           const heightPx = Math.max(12, minToPx(ce) - topPx - 1);
                           const durMins = sl.endMin - sl.startMin;
-                          const isTiny = heightPx < 22;
-                          const isShort = !isTiny && (heightPx < 42 || durMins <= 35);
-                          const isExtended = heightPx >= 76;
+                          const tier = sl.cardTier as 'micro' | 'compact' | 'narrow' | 'standard' | 'rich';
                           const startLabel = formatClockMinutes(sl.startMin, timeFormat);
                           const endLabel = formatClockMinutes(sl.endMin, timeFormat);
                           const catMeta = CATEGORY_META[sl.category as EventCategoryId] ?? CATEGORY_META.STUDY;
@@ -1158,6 +1387,14 @@ export function CalendarView({ state }: { state: V2State }) {
                             '--left': `${((100 * sl.col) / sl.colCount).toFixed(4)}%`,
                             '--lane': `${(100 / sl.colCount).toFixed(4)}%`
                           } as any;
+
+                          const contextNote =
+                            sl.linkedAssessment?.title ??
+                            (sl.itemKind === 'proposal'
+                              ? 'Awaiting confirmation'
+                              : sl.itemKind === 'commitment' && sl.raw?.description
+                                ? sl.raw.description
+                                : null);
 
                           return (
                             <Tooltip
@@ -1181,7 +1418,7 @@ export function CalendarView({ state }: { state: V2State }) {
                             >
                               <button
                                 type="button"
-                                className={`timetable-event${isTiny ? ' is-tiny is-short' : isShort ? ' is-short' : ''}${isExtended ? ' is-extended' : ''}${sl.editable ? ' is-draggable' : ''}${isDraggingThis ? ' is-dragging' : ''}`}
+                                className={`timetable-event is-tier-${tier}${sl.editable ? ' is-draggable' : ''}${isDraggingThis ? ' is-dragging' : ''}`}
                                 data-category={sl.category}
                                 data-state={sl.state}
                                 data-selected={isSelected ? 'true' : undefined}
@@ -1204,13 +1441,18 @@ export function CalendarView({ state }: { state: V2State }) {
                                   });
                                 }}
                                 onClick={(e) => {
-                                  if (sl.editable) return; // handled by pointerup when not dragged
-                                  if (sl.itemKind === 'commitment') openCommitmentDrawer(sl.commitmentId, e.currentTarget);
-                                  else if (sl.itemKind === 'proposal') openProposalDrawer(sl.proposalId, sl.id, e.currentTarget);
-                                  else if (sl.itemKind === 'exam') openExamDrawer(sl.assessmentId, e.currentTarget);
-                                  else openSessionDrawer(sl.id, e.currentTarget);
+                                  if (sl.editable) return;
+                                  triggerInspectItem(sl, e.currentTarget);
                                 }}
                               >
+                                {tier === 'rich' && (
+                                  <div className="event-rich-head">
+                                    <span>{catMeta.shortLabel}</span>
+                                    <span>
+                                      {LIFECYCLE_META[(sl.lifecycleStatus ?? sl.state) as LifecycleStatusId]?.label ?? ''}
+                                    </span>
+                                  </div>
+                                )}
                                 <div className="timetable-event-title">
                                   <CatIcon size={12} className="timetable-event-cat-icon" aria-hidden="true" />
                                   {sl.locked && sl.itemKind === 'session' && <Lock size={10} aria-hidden="true" />}
@@ -1219,7 +1461,7 @@ export function CalendarView({ state }: { state: V2State }) {
                                   <span>{sl.title}</span>
                                 </div>
                                 <div className="timetable-event-meta">
-                                  {isShort ? (
+                                  {tier === 'compact' || tier === 'narrow' ? (
                                     <span className="mono">{startLabel}</span>
                                   ) : (
                                     <>
@@ -1229,6 +1471,9 @@ export function CalendarView({ state }: { state: V2State }) {
                                     </>
                                   )}
                                 </div>
+                                {tier === 'rich' && contextNote && (
+                                  <div className="event-context-note">{contextNote}</div>
+                                )}
                                 {sl.editable && (
                                   <div
                                     className="event-resize-handle"
@@ -1256,6 +1501,18 @@ export function CalendarView({ state }: { state: V2State }) {
                             </Tooltip>
                           );
                         })}
+
+                        {overflowClusters.map((ov) => (
+                          <button
+                            key={ov.id}
+                            type="button"
+                            className="timetable-overflow-pill"
+                            style={{ top: `${Math.max(2, minToPx(Math.max(firstHour, ov.startMin)) + 2)}px` }}
+                            onClick={(e) => openClusterDrawer(d, ov.startMin, ov.endMin, ov.items, e.currentTarget)}
+                          >
+                            +{ov.hiddenItems.length} more
+                          </button>
+                        ))}
                       </div>
                     </div>
                   );
@@ -1264,10 +1521,13 @@ export function CalendarView({ state }: { state: V2State }) {
             </div>
           )}
 
-          {/* Drag-and-Drop / Resize Confirmation Bar (Non-destructive Signed Submit) */}
           {pendingMove && (() => {
             const hasBlockingConflict = Boolean(
-              moveConflicts && (moveConflicts.hasCommitmentOverlap || moveConflicts.hasSessionOverlap || moveConflicts.outsideAvailability || moveConflicts.pastCutoff)
+              moveConflicts &&
+                (moveConflicts.hasCommitmentOverlap ||
+                  moveConflicts.hasSessionOverlap ||
+                  moveConflicts.outsideAvailability ||
+                  moveConflicts.pastCutoff)
             );
             return (
               <div className="pending-move-bar" role="region" aria-label="Confirm schedule adjustment">
@@ -1312,11 +1572,50 @@ export function CalendarView({ state }: { state: V2State }) {
           })()}
         </section>
 
+        {dockTab && dockLayout.effectiveMode === 'split' && (
+          <button
+            type="button"
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Resize planner intelligence dock"
+            aria-valuenow={dockLayout.effectiveWidth}
+            aria-valuemin={260}
+            aria-valuemax={dockLayout.maxSplitWidth}
+            className={`calendar-splitter${splitterActive ? ' is-active' : ''}`}
+            onPointerDown={startSplitterDrag}
+            onDoubleClick={() => updateDockWidth(320)}
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                updateDockWidth(dockLayout.effectiveWidth + 16);
+              } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                updateDockWidth(dockLayout.effectiveWidth - 16);
+              }
+            }}
+          >
+            <span className="calendar-splitter-grip" aria-hidden="true" />
+          </button>
+        )}
+
+        {dockTab && dockLayout.effectiveMode === 'overlay' && (
+          <div
+            className="calendar-dock-scrim"
+            aria-hidden="true"
+            onClick={() => setDockTab(null)}
+          />
+        )}
+
         {dockTab && (
           <CalendarDock
             activeTab={dockTab}
             onTabChange={setDockTab}
             onClose={() => setDockTab(null)}
+            dockMode={dockLayout.effectiveMode}
+            canSplit={dockLayout.canSplit}
+            onToggleDockMode={() =>
+              handleDockModePrefChange(dockLayout.effectiveMode === 'overlay' ? 'split' : 'overlay')
+            }
             data={state.data}
             tickets={state.tickets}
             visibleCategories={visibleCategories}
@@ -1355,7 +1654,7 @@ export function CalendarView({ state }: { state: V2State }) {
         </section>
       )}
 
-      {/* Accessible Event Detail & Intelligence Drawer */}
+      {/* Accessible Event Detail, Cluster & Intelligence Drawer */}
       <dialog
         ref={dialogRef}
         id="session-dialog"
@@ -1373,7 +1672,9 @@ export function CalendarView({ state }: { state: V2State }) {
                   ? 'Proposed study session'
                   : inspector?.kind === 'exam'
                     ? 'Examination details'
-                    : 'Study session'}
+                    : inspector?.kind === 'cluster'
+                      ? 'Concurrent schedule items'
+                      : 'Study session'}
           </h2>
           <button
             type="button"
@@ -1389,6 +1690,47 @@ export function CalendarView({ state }: { state: V2State }) {
           {inspector?.kind === 'create' && (
             <div id="calendar-placement">
               {placementFormMarkup(inspector.start, inspector.end)}
+            </div>
+          )}
+
+          {inspector?.kind === 'cluster' && (
+            <div style={{ display: 'grid', gap: 10 }}>
+              <p className="muted" style={{ margin: 0, fontSize: '0.84rem' }}>
+                {inspector.day} · {formatClockMinutes(inspector.startMin, timeFormat)}–{formatClockMinutes(inspector.endMin, timeFormat)} ({inspector.items.length} overlapping entries)
+              </p>
+              <ul className="clean-list" style={{ gap: 8 }}>
+                {inspector.items.map((item) => {
+                  const cat = (item.category ?? 'OTHER') as EventCategoryId;
+                  const meta = CATEGORY_META[cat];
+                  const Icon = meta.icon;
+                  return (
+                    <li
+                      key={item.id}
+                      className="panel"
+                      data-category={cat}
+                      style={{ padding: '9px 11px', borderColor: 'var(--cat-border)', background: 'var(--cat-bg)' }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: '0.73rem', fontWeight: 700, color: 'var(--cat-accent)' }}>
+                          <Icon size={12} aria-hidden="true" />
+                          {meta.label}
+                        </span>
+                        <span className="mono muted" style={{ fontSize: '0.74rem' }}>
+                          {formatClockMinutes(item.startMin, timeFormat)}–{formatClockMinutes(item.endMin, timeFormat)}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        style={{ padding: '3px 0 0', minHeight: 'auto', fontWeight: 720, fontSize: '0.86rem', textAlign: 'left', color: 'var(--cat-ink)' }}
+                        onClick={() => triggerInspectItem(item, openerRef.current)}
+                      >
+                        {item.title}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           )}
 
@@ -1422,7 +1764,6 @@ export function CalendarView({ state }: { state: V2State }) {
                   </p>
                 </div>
 
-                {/* Transparent Scheduling Intelligence Rationale */}
                 <section className="dock-card">
                   <div className="dock-card-head">
                     <strong style={{ fontSize: '0.84rem', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
@@ -1449,7 +1790,6 @@ export function CalendarView({ state }: { state: V2State }) {
                   )}
                 </section>
 
-                {/* Quick Contextual Actions */}
                 {inspectedSession.state === 'PLANNED' ? (
                   <div style={{ display: 'grid', gap: 10 }}>
                     <SignedForm

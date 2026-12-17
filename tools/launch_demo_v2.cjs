@@ -338,6 +338,17 @@ async function main() {
     }
    }
   });
+  cmd('SetCommitment', ver(w), {
+   commitmentId: null, label: '[PERSONAL] Academic Advising Check-in', active: true,
+   recurrence: {
+    kind: 'ONCE',
+    interval: {
+     startUtcMs: fromLocal(addDays(monday, 3), '10:30', zone).utcMs,
+     endUtcMs: fromLocal(addDays(monday, 3), '11:15', zone).utcMs,
+     zone
+    }
+   }
+  });
 
   const sessionCmd = (operation, payload) => step(tx => {
    const id = `demo-${++seq}`;
