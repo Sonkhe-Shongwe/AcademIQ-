@@ -22,11 +22,6 @@ function renderDashboard(a,r,ui,recordUrl,moduleFor){
  const tasks=all.filter(x=>x.kind==='TASK');
  const upcoming=[...r.groups.TODAY,...r.groups.UPCOMING].filter(x=>x.kind==='ASSESSMENT');
  const weekStart=idate-(new Date(idate).getUTCDay()+6)%7*dayMs;
- const week=ui.calendar?'<nav class="dashboard-week" aria-label="This study week">'+Array.from({length:7},(_,i)=>{
-  const ms=weekStart+i*dayMs,date=dateAt(ms);
-  return '<a href="'+dayUrl(date)+'"'+(date===r.today?' aria-current="date"':'')+' aria-label="'+esc(displayDate.format(ms))+'"><small>'+esc(displayShort.format(ms))+'</small><strong>'+Number(date.slice(-2))+'</strong></a>';
- }).join('')+'</nav>':'';
-
  let snapshot=null;
  if(ui.calendar){
   try { snapshot=a.planningSnapshot(); } catch(e) { if(e.code!=='RESOURCE_LIMIT'&&e.message!=='RESOURCE_LIMIT')throw e; }
@@ -37,6 +32,18 @@ function renderDashboard(a,r,ui,recordUrl,moduleFor){
  const planned=sessions.filter(s=>s.state!=='MISSED');
  const finished=planned.filter(s=>s.state==='COMPLETED').length;
  const plannedTime=planned.reduce((n,s)=>n+Math.min(end.utcMs,s.interval.endUtcMs)-Math.max(start.utcMs,s.interval.startUtcMs),0);
+ const weekData=Array.from({length:7},(_,i)=>{
+  const ms=weekStart+i*dayMs,date=dateAt(ms),start=fromLocal(date,'00:00',r.zone),end=fromLocal(dateAt(ms+dayMs),'00:00',r.zone);
+  const valid=snapshot&&start.kind==='INSTANT'&&end.kind==='INSTANT';
+  const workload=valid?snapshot.sessions.reduce((n,s)=>s.state==='MISSED'?n:n+Math.max(0,Math.min(end.utcMs,s.interval.endUtcMs)-Math.max(start.utcMs,s.interval.startUtcMs)),0):null;
+  return {ms,date,workload};
+ });
+ const scale=Math.max(1,...weekData.map(x=>x.workload??0));
+ const week='<nav class="dashboard-week week-chart" aria-label="This study week">'+weekData.map(({ms,date,workload})=>{
+  const label=displayDate.format(ms)+(workload===null?' · schedule unavailable':' · '+duration(workload)+' scheduled');
+  const height=workload?Math.max(6,Math.round(workload/scale*100)):0;
+  return '<a href="'+dayUrl(date)+'" aria-label="'+esc(label)+'"'+(date===r.today?' aria-current="date"':'')+'><span class="week-bar-track" aria-hidden="true"><i style="--bar:'+height+'%"></i></span><small>'+esc(displayShort.format(ms))+'</small><strong>'+Number(date.slice(8))+'</strong></a>';
+ }).join('')+'</nav>';
  const modules=ui.curriculum?a.list('module_instance','',12).filter(m=>!m.archived&&a.moduleActivity(m.id).active).slice(0,4):[];
  const scope=m=>link('module',m.id);
  const modulesCoverage=modules.map(m=>{
@@ -48,7 +55,7 @@ function renderDashboard(a,r,ui,recordUrl,moduleFor){
     '<small>'+(!outline?'Coverage unavailable':outline.scopeKnown?'No objectives recorded':'Scope unknown')+'</small>')+'</li>';
  });
  const priority=tasks.filter(t=>t.priority==='URGENT'||t.priority==='HIGH').sort((x,y)=>Number(y.priority==='URGENT')-Number(x.priority==='URGENT')).slice(0,4);
- const cards=(title,iconId,content,action='')=>'<section class="dashboard-panel"><div class="dashboard-panel-head"><h2>'+icon(iconId)+esc(title)+'</h2>'+action+'</div>'+content+'</section>';
+ const cards=(title,iconId,content,action='')=>'<section class="dashboard-panel" data-panel="'+iconId+'"><div class="dashboard-panel-head"><h2>'+icon(iconId)+esc(title)+'</h2>'+action+'</div>'+content+'</section>';
  const linkTo=(url,label)=>'<a class="panel-link" href="'+esc(url)+'">'+esc(label)+'</a>';
  const list=(items,empty)=>items.length?'<ul class="dashboard-list">'+items.join('')+'</ul>':'<p class="empty-state">'+esc(empty)+'</p>';
  const missed=sessions.some(s=>s.state==='MISSED');
@@ -67,13 +74,15 @@ function renderDashboard(a,r,ui,recordUrl,moduleFor){
  const record=x=>'<li><div><a href="'+esc(recordUrl(x))+'">'+esc(x.title)+'</a><small>'+esc((x.moduleId===null?'Independent task':moduleFor(x.moduleId)?.code||moduleFor(x.moduleId)?.label)+' · '+x.when.label)+'</small></div>'+(x.kind==='TASK'?'<span class="state-pill">'+esc(x.priority)+'</span>':'')+'</li>';
  const schedule=list(sessionsHtml,available?'No study sessions today.':'Today’s study schedule is unavailable.')+
   (planned.length?'<div class="dashboard-completion"><small>'+finished+' of '+planned.length+' sessions complete</small><progress value="'+finished+'" max="'+planned.length+'" aria-label="Study sessions completed"></progress></div>':'');
- return '<header class="workspace-hero dashboard-intro"><div><h1>Today &amp; Overview</h1><p>'+esc(displayDate.format(idate))+' · '+esc(r.zone)+'</p></div>'+linkTo('/?overview=1','Refresh overview')+'</header>'+
-  '<div class="dashboard-summary"><ul>'+metrics.map(([label,value,mark])=>'<li><span class="metric-icon">'+icon(mark)+'</span><div><small>'+label+'</small><strong>'+esc(value)+'</strong></div></li>').join('')+'</ul>'+week+'</div>'+
-  '<div class="dashboard-grid">'+cards('Today’s study timetable','calendar',schedule,ui.calendar?linkTo(dayUrl(r.today),'Open calendar'):'')+
+ return '<header class="dashboard-welcome"><div class="dashboard-welcome-content"><p class="dashboard-date">'+esc(displayDate.format(idate))+'</p><h1>Today</h1><p>'+
+  (available?esc(planned.length?duration(plannedTime)+' of study on your timetable.':'Your timetable is clear today.'):'Today’s schedule is unavailable.')+'</p><div class="welcome-actions"><a class="action-link" href="'+dayUrl(r.today)+'">Open study planner '+icon('arrow')+'</a>'+linkTo('#overview-today','Review workload')+'</div></div>'+
+  '<div class="welcome-chart"><div><h2>This study week</h2><small>Scheduled study by day</small></div>'+week+'</div></header>'+
+  '<div class="dashboard-summary"><ul>'+metrics.map(([label,value,mark])=>'<li data-metric="'+mark+'"><span class="metric-icon">'+icon(mark)+'</span><div><small>'+label+'</small><strong>'+esc(value)+'</strong></div></li>').join('')+'</ul></div>'+
+  '<div class="dashboard-grid">'+cards('Today’s study timetable','calendar',schedule,linkTo(dayUrl(r.today),'Day view'))+
   cards('Academic next steps','insights',list(suggested,'Nothing needs attention here.'))+
-  (ui.curriculum?cards('Curriculum coverage','curriculum',list(modulesCoverage,'No active modules in this view.')+'<small>Coverage counts distinct objectives at their current revision.</small>',linkTo('/?area=curriculum','All modules')):'')+
-  cards('Upcoming assessments','assessments',list(upcoming.slice(0,5).map(record),'No upcoming assessments.'),ui.organization?linkTo('/?area=assessments','Assessments'):'')+
-  cards('Priority tasks','work',list(priority.map(record),'No urgent or high-priority tasks.'),ui.organization?linkTo('/?area=tasks','Tasks'):'')+'</div>';
+  cards('Upcoming assessments','assessments',list(upcoming.slice(0,5).map(record),'No upcoming assessments.'),linkTo('/?area=assessments','Assessments'))+
+  cards('Priority tasks','work',list(priority.map(record),'No urgent or high-priority tasks.'),linkTo('/?area=tasks','Tasks'))+
+  cards('Curriculum coverage','curriculum',list(modulesCoverage,'No active modules in this view.')+'<small>Coverage counts distinct objectives at their current revision.</small>',linkTo('/?area=curriculum','All modules'))+'</div>';
 }
 
 function renderOverview(a,q,ui){

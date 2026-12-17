@@ -1,6 +1,6 @@
 # AcademIQ | Codex Frontend Handover & Backend Interface Contract
 
-Status: Authoritative (`ADR-085`, `EV-0494`, `v18` schema across 40 SQLite tables).
+Status: Authoritative for the v18 schema and command contracts under `ADR-085`, with the presentation amendment in [ADR-086](../ENGINEERING_DECISIONS_CURRENT.md#adr-086--offline-frontend-component-and-read-architecture).
 Purpose: Define the exact, stable backend interfaces, HTTP routes, CSRF ticket semantics, domain commands, data contracts, custody/long-path invariants, and verification gates so **Codex** holds exclusive ownership of production UI/UX design, aesthetic refinement, and frontend modernization without modifying core storage, domain state machines, or Windows custody guarantees.
 
 ---
@@ -9,7 +9,7 @@ Purpose: Define the exact, stable backend interfaces, HTTP routes, CSRF ticket s
 
 ### 1.1 Frontend Surface Reserved Exclusively for Codex
 
-Codex owns all visual presentation, layout, typography, color system, navigation chrome, progressive disclosure, responsive design, and HTML/CSS rendering anchored to the owner-adopted `A4.2` design baseline ([`design/prototype-next/README.md`](../../design/prototype-next/README.md)), **without** introducing runtime dependencies, paid assets, or CDN fetches:
+Codex owns production visual design, layout, typography, navigation, responsive behaviour and frontend architecture. ADR-086 admits an audited local component runtime and scoped read projections where they improve an academic workflow. R0 and offline operation govern all assets. The earlier A4.2 prototype remains design history.
 
 | Frontend File | Responsibility | Notes for Codex |
 | --- | --- | --- |
@@ -24,7 +24,9 @@ Codex owns all visual presentation, layout, typography, color system, navigation
 | [`src/portable/workspace/academic_update_ui.cjs`](../../src/portable/workspace/academic_update_ui.cjs) | Change-set diffs, conflict resolution, protected-work summary | Keep `CONFLICTING` / `MISSING` / `AMBIGUOUS` hard-blocked from blind `ACCEPT` |
 | [`src/portable/workspace/curriculum_ui.cjs`](../../src/portable/workspace/curriculum_ui.cjs) | Curriculum DAG outline, coverage states, revision preview | Keep `EX-01` explicitly disabled & `"Coverage is not mastery or a grade."` notice |
 | [`src/portable/workspace/organization_ui.cjs`](../../src/portable/workspace/organization_ui.cjs) | Opt-in local AI consent, CPU worker telemetry, offline rule fallback | Keep `EX-02` disabled, explicit consent toggle, & zero auto-mutation of confirmed facts |
-| [`src/portable/workspace/server.cjs`](../../src/portable/workspace/server.cjs) (`css` & `html()` shell only) | Page document chrome & styles inside `html()` | **Preserve** all HTTP security headers, CSRF checks, `ticket`/`verify`, & `command()` dispatch unchanged |
+| [`src/portable/workspace/server.cjs`](../../src/portable/workspace/server.cjs) | Page composition, fixed local asset routes and HTTP boundary | Preserve loopback, CSRF tickets, same-origin submission, error mapping and the domain command dispatcher |
+| [`src/portable/workspace/workspace_client.js`](../../src/portable/workspace/workspace_client.js) | Preact workspace controls, native dialog navigation and session inspector | Only appearance preference persists client-side. Signed forms remain normal same-origin POSTs. |
+| [`src/portable/core/workspace_reads.cjs`](../../src/portable/core/workspace_reads.cjs) | Bounded workspace-scoped academic hub projections | Prepared read queries, current assessment revisions and statuses, and no raw document or custody access |
 
 ### 1.2 Stable Backend Modules (Do NOT Break Contracts)
 
@@ -77,10 +79,10 @@ Every HTTP response and mutation in `server.cjs` enforces strict security bounda
 3. **Required Security Headers on HTML responses (`200`, `400`, `403`, `409`, `413`)**:
    - `Content-Type: text/html; charset=utf-8`
    - `Cache-Control: no-store`
-   - `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`
+   - CSP retains `default-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`. v18 adds `style-src 'unsafe-inline' 'self'`, `script-src 'sha384-<exact asset digest>'`, and `script-src-attr 'none'`. Older profiles retain inline styles and their script denial.
    - `X-Content-Type-Options: nosniff`
    - `Referrer-Policy: same-origin`
-   - **CSP invariant**: Zero inline `<script>` tags and zero external fonts/CDNs/network fetches (`R0 = $0.00` offline). If a progressive enhancement `<script>` is ever desired by an approved aesthetic update, it MUST be explicitly justified and covered cleanly via hashed/nonce CSP rules without breaking `R0`, offline launch, or `default-src 'none'`. Prefer pure HTML/CSS (`<details>`, semantic forms, `:focus-visible`) matching existing tests unless an approved asset explicitly adds static local CSS/JS.
+   - **CSP invariant**: The v18 page admits one same-origin deferred script with SRI matching the CSP hash, and a same-origin stylesheet with its own SRI. Both are content-addressed and served from an exact allowlist under `/_academiq/`. The two GETs are the only new asset routes. They reject cross-site use and carry `nosniff` plus same-origin resource policy. Academic responses remain `no-store`. The client needs no CDN, font requests, AJAX, inline scripts, eval, or script event-handler attributes.
 4. **Signed Form Ticket (`ui.form(action, ctx, fields, button)`)**:
    - Every `<form method="post" action="/command">` embeds `<input type="hidden" name="ticket" value="<base64url>.<hmac-sha256>">`.
    - Payload inside `ticket`: `{ action, context, version, commandId }` signed with an ephemeral per-server-lifetime 256-bit `secret`.
@@ -106,6 +108,8 @@ Every HTTP response and mutation in `server.cjs` enforces strict security bounda
 | `GET /?module=<id>&task=<tid>` or `GET /?work=1&task=<tid>` | Task detail, effort, dependencies, split/postpone, reminder rules | `a.task`, `a.taskDependencyList`, `a.taskHistory`, `a.workspaceRead('rules')`, `a.reminderRule`, `a.reminderHistory` |
 | `GET /?work=1` | Independent tasks outside modules | `a.taskList(null, ...)` |
 | `GET /?area=assessments\|documents\|curriculum\|tasks[&module=<id>]` | v18 academic area index and module workspace. The document area also supports title or issuer search, review-state filtering, and source selection. | Existing module, assessment, task, document, organisation and curriculum read ports used by the module workbench |
+| `GET /?search=<term>` | Read-only v18 search across module names and codes, assessment titles, task titles, and document titles or issuers | `a.academicHub()` bound to the active workspace |
+| `GET /?area=organisation[&module=<id>]` | Module consent overview and scoped local organisation workflow | `a.academicHub('modules')`, `a.activeAiConsent`, existing organisation read and command paths |
 | `GET /?overview=1` | Today & Overview (`OVERDUE`, `TODAY`, `UPCOMING`, `FOLLOW_UP`) | `a.dailyOverview()` + pagination `page_<KEY>` |
 | `GET /?calendar=1[&view=day\|week\|period&date=YYYY-MM-DD[&until=YYYY-MM-DD]]` | Calendar capacity metrics, availability, commitments, sessions | `a.planningSnapshot()`, `capacity()`, `a.task` |
 | `GET /?reminders=1[&offset=N]` | Active reminder cards with links to their academic records on v18. The session host also provides acknowledgement and custom delivery controls. | `a.reminderFallback(now, offset, 20)`, `a.task`, `a.assessmentCurrent`, `ui.customDelivery.status()` (session host) |

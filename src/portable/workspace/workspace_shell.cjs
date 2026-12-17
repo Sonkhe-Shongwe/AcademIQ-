@@ -2,6 +2,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const {script,style}=require('./workspace_assets.cjs');
 
 // Embed the owned stylesheet so the restrictive loopback CSP needs no asset routes.
 const styles = fs.readFileSync(path.join(__dirname, 'workspace.css'), 'utf8');
@@ -18,6 +19,8 @@ const icons = {
   insights: '<path d="m12 3 2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3z"/>',
   arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+  chevron: '<path d="m9 7 5 5-5 5"/>',
 };
 const academicAreas = Object.freeze([
   ['assessments', 'Assessments'], ['documents', 'Documents'],
@@ -31,30 +34,34 @@ function icon(name) {
 function renderShell(body, { query, overview, tasks, calendar, reminders, flagship }) {
   const entries = [];
   if (overview) entries.push(['overview', '/?overview=1', 'Today &amp; Overview']);
-  if (calendar) entries.push(['calendar', '/?calendar=1', 'Calendar']);
+  if (calendar) entries.push(['calendar', flagship?'/?calendar=1&view=week':'/?calendar=1', 'Calendar']);
   entries.push(['programmes', '/', 'Programmes']);
   if (flagship) entries.push(...academicAreas.map(([key, label]) => [key, '/?area='+key, label]));
   if (tasks && !flagship) entries.push(['work', '/?work=1', 'Independent tasks']);
   if (reminders) entries.push(['reminders', '/?reminders=1', 'Reminders']);
+  if (flagship) entries.push(['organisation', '/?area=organisation', 'Local AI']);
   const area = query?.get('area');
-  const current = query && (flagship && query.has('work') ? 'tasks' : entries.find(([key]) => key === area || query.has(key))?.[0] ?? 'programmes');
-  const currentLabel = entries.find(([key]) => key === current)?.[2] ?? 'Academic workspace';
+  const current = query && (flagship && query.has('search') ? 'search' : flagship && (query.has('work')||query.has('task')) ? 'tasks' : flagship && query.has('assessment') ? 'assessments' : entries.find(([key]) => key === area || query.has(key))?.[0] ?? 'programmes');
+  const currentLabel = entries.find(([key]) => key === current)?.[2] ?? (current==='search'?'Search':'Academic workspace');
   const navigation = entries.map(([key, href, label]) => {
     // Programme descendants keep their section highlighted without implying the index is open.
     const state = key !== current ? '' : key === 'programmes' &&
       ['programme', 'period', 'module'].some(name => query.has(name)) ? 'location' : 'page';
-    return `<a href="${href}"${state ? ` aria-current="${state}"` : ''}>${icon(key === 'tasks' ? 'work' : key)}<span>${label}</span></a>`;
+    return `<a href="${href}"${state ? ` aria-current="${state}"` : ''}>${icon(key === 'tasks' ? 'work' : key === 'organisation' ? 'insights' : key)}<span>${label}</span></a>`;
   }).join('');
+  const assets = flagship ? `<link rel="stylesheet" href="${style.path}" integrity="${style.integrity}">\n<script defer src="${script.path}" integrity="${script.integrity}"></script>` : `<style>${styles}</style>`;
+  const search = '<div id="workspace-controls"><a class="command-trigger" href="/?search=">'+icon('search')+'<span>Search AcademIQ</span></a></div>';
+  const context = flagship ? `<div class="topbar-location"><span>Workspace</span>${icon('chevron')}<strong>${currentLabel}</strong></div>${search}` : `<span>Academic workspace</span><span aria-hidden="true">/</span><strong>${currentLabel}</strong>`;
 
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AcademIQ | Academic workspace</title>
-<style>${styles}</style>
+<title>${flagship?'AcademIQ | '+currentLabel:'AcademIQ | Academic workspace'}</title>
+${assets}
 </head>
-<body>
+<body${flagship?` class="product-workspace" data-workspace="${current??'review'}"`:''}>
 <a class="skip" href="#main">Skip to content</a>
 <div class="workspace-shell">
   <header class="workspace-rail">
@@ -63,9 +70,10 @@ function renderShell(body, { query, overview, tasks, calendar, reminders, flagsh
       <strong>Academ<span>IQ</span></strong>
     </a>
     <nav class="primary-nav" aria-label="Main navigation">${navigation}</nav>
+    ${flagship?'<div class="rail-status"><span aria-hidden="true"></span><span>Local workspace</span></div>':''}
   </header>
   <div class="workspace-main">
-    <div class="workspace-topbar"><span>Academic workspace</span><span aria-hidden="true">/</span><strong>${currentLabel}</strong></div>
+    <div class="workspace-topbar">${context}</div>
     <main id="main" tabindex="-1">${body}</main>
   </div>
 </div>

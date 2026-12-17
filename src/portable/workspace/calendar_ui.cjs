@@ -17,7 +17,8 @@ function view(q,z,now=Date.now()){
  const allowed=new Set(['calendar','view','date','until']);
  for(const k of q.keys())if(!allowed.has(k)||q.getAll(k).length!==1)fail();
  if(q.get('calendar')!=='1')fail();
- const mode=q.get('view')??'day',date=q.get('date')??local(now,z).slice(0,10);
+ const mode=q.get('view')??'day',today=local(now,z).slice(0,10);
+ const date=q.get('date')??(mode==='week'?add(today,-(new Date(day(today)).getUTCDay()+6)%7):today);
  if(!['day','week','period'].includes(mode))fail();day(date);
  const end=mode==='period'?q.get('until'):add(date,mode==='day'?1:7);
  if(mode!=='period'&&q.has('until')||end===null)fail();
@@ -55,7 +56,10 @@ function renderCalendar(a,q,ui){
  const moduleName=k=>k===null?'Independent session':a.module(k)?.label??k;
  const choices=[['','Independent session'],...s.tasks.filter(t=>t.eligible).map(t=>[t.id,labels.get(t.id)+' ('+t.remainingMinutes+' min remaining)'])];
  const section=(h,b,anchor)=>'<section'+(anchor?' id="'+anchor+'" tabindex="-1"':'')+'><h2>'+esc(h)+'</h2>'+b+'</section>';
- let body='<header class="workspace-hero"><div><h1>Calendar and replanning</h1><p>'+esc(s.zone)+' · '+esc(v.date)+' to '+esc(add(v.end,-1))+'</p></div><a class="action-link" href="#calendar-placement">New session</a></header><div class="calendar-toolbar">';
+ const formatRange=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'});
+ const inspector=ui.organization?' data-session-inspector':'';
+ const productRange=esc(formatRange.formatRange(day(v.date),day(add(v.end,-1))));
+ let body='<header class="workspace-hero'+(ui.organization?' planner-hero':'')+'"><div><h1>'+(ui.organization?'Study planner':'Calendar and replanning')+'</h1><p>'+esc(s.zone)+' · '+(ui.organization?productRange:esc(v.date)+' to '+esc(add(v.end,-1)))+'</p></div><a class="action-link" href="#calendar-placement"'+inspector+'>New session</a></header><div class="calendar-toolbar">';
  body+='<nav aria-label="Calendar views">'+['day','week','period'].map(mode=>'<a href="'+esc(url({...v,mode,end:add(v.date,mode==='day'?1:7)}))+'"'+(v.mode===mode?' aria-current="page"':'')+'>'+mode[0].toUpperCase()+mode.slice(1)+'</a>').join('')+'</nav>';
  let dateControls='<form method="get" action="/"><input type="hidden" name="calendar" value="1">'+pick('view','View',[['day','Day'],['week','Week']],v.mode==='period'?'day':v.mode,esc)+input('date','Start date',v.date,'date',true)+'<button type="submit">Go to date</button></form>';
  // A separate period form avoids an extraneous until field in day/week requests.
@@ -95,8 +99,11 @@ function renderCalendar(a,q,ui){
    rows+=form('LockSession',{...ctx,sessionId:x.id,locked:!x.locked},'',x.locked?'Unlock session':'Lock session');
    if(!x.locked&&x.planId===null&&!s.historySessionIds.includes(x.id))rows+=form('PlaceSession',{...ctx,sessionId:x.id,moduleId:x.moduleId},pick('taskId','Task association',choices,x.taskId??'',esc)+rangeFields(ui,v.zone,x.interval)+check('locked','Lock placement'),'Save manual session');
    for(const kind of ['COMPLETE','MISSED'])rows+=form('RecordSessionEvent',{...ctx,sessionId:x.id,kind},input('actualMinutes','Actual minutes (blank means unknown)','','number'),kind==='COMPLETE'?'Complete session':'Mark missed');
-  }else rows+=form('RecordSessionEvent',{...ctx,sessionId:x.id,kind:'REOPEN'},'','Reopen session');
-  if(x.state==='MISSED')rows+=form('PreviewPlan',{...ctx,reason:'MISSED',missedSessionId:x.id},preferenceFields(ui),'Preview missed-session replan');
+  }else{
+   const replan=x.state==='MISSED'?form('PreviewPlan',{...ctx,reason:'MISSED',missedSessionId:x.id},ui.organization?'<details class="planning-preferences"><summary>Optional planning preferences</summary>'+preferenceFields(ui)+'</details>':preferenceFields(ui),'Preview missed-session replan'):'';
+   const reopen=form('RecordSessionEvent',{...ctx,sessionId:x.id,kind:'REOPEN'},'','Reopen session');
+   rows+=ui.organization?replan+reopen:reopen+replan;
+  }
   const history=a.sessionHistory(x.id);if(history.length)rows+='<details><summary>Recorded session history ('+history.length+')</summary><ol>'+history.slice(-20).map(e=>'<li>'+esc(e.kind)+' · '+esc(e.actualMinutes===null?'Actual time unknown':e.actualMinutes+' minutes')+'</li>').join('')+'</ol>'+(history.length>20?'<p>Showing most recent 20 events; earlier history remains stored.</p>':'')+'</details>';
   rows+='</article>';
  }
@@ -111,7 +118,7 @@ function renderCalendar(a,q,ui){
  const days=Array.from({length:span},(_,i)=>add(v.date,i));
  const missed=timetableEvents.filter(event=>event.state==='MISSED');
  const board=renderTimetable({days,today:local(now,v.zone).slice(0,10),events:timetableEvents,deadlines,mode:v.mode,esc,dayLink:date=>url({...v,mode:'day',date})});
- const replan=missed.length?'<aside class="planner-review"><h2>Replan missed sessions</h2><p>'+missed.length+' missed '+(missed.length===1?'session':'sessions')+' in this range</p><ul>'+missed.slice(0,5).map(event=>'<li><a href="#'+esc(event.target)+'">'+esc(event.title)+'</a></li>').join('')+'</ul><small>Open a missed session to preview changes before confirming.</small></aside>':'';
+ const replan=missed.length?'<aside class="planner-review"><span class="planner-review-mark" aria-hidden="true">↺</span><h2>Replan missed sessions</h2><p>'+missed.length+' missed '+(missed.length===1?'session':'sessions')+' in this range</p><ul>'+missed.slice(0,5).map(event=>'<li><a href="#'+esc(event.target)+'"'+inspector+'>'+esc(event.title)+'</a></li>').join('')+'</ul><small>Open a missed session to preview changes before confirming.</small></aside>':'';
  body+='<div class="planner-board'+(replan?' with-review':'')+'"><section class="timetable-panel"><div class="dashboard-panel-head"><h2>Study timetable</h2><small>Study sessions · Official deadlines</small></div>'+board+'</section>'+replan+'</div>';
  body+=section('Study agenda','<p class="muted">Showing '+esc(v.date)+' to '+esc(v.end)+' (exclusive) · '+sessions.length+' confirmed sessions.</p>'+
   (groups?'<ul class="calendar-agenda">'+groups+'</ul>':'<p class="empty-state">No study sessions in this range.</p>'),'study-agenda');
@@ -123,6 +130,7 @@ function renderCalendar(a,q,ui){
  body+=section('Fixed commitments',rules(s.commitments,'SetCommitment','commitmentId','Commitment'),'calendar-commitments');
  const due=assessmentRows.map(d=>'<li><a href="'+esc(d.url)+'">'+esc(d.title)+'</a> · Official due: '+esc(labelTime(d.official))+' · Personal target: '+esc(d.personalTarget===null?'Not set':labelTime(d.personalTarget))+'</li>');
  body+=section('Planning inputs and deadlines','<p>Official dates and personal targets remain separate. An unresolved cutoff is not guessed. For a date-only official deadline, a strictly earlier explicit personal date and time in the workspace zone can supply a conservative cutoff. Same-day policy remains unresolved.</p><ul>'+due.join('')+'</ul>'+form('PreviewPlan',{...ctx},pick('reason','Planning reason',[['INITIAL','Initial plan'],['CHANGED_AVAILABILITY','Changed availability'],['CHANGED_ESTIMATE','Changed estimate'],['ACADEMIC_CHANGE','Confirmed academic change']] ,'INITIAL',esc)+preferenceFields(ui),'Preview plan'),'calendar-planning');
+ if(ui.organization)body+='<dialog id="session-dialog" class="session-dialog" aria-labelledby="session-dialog-title"><div class="dialog-header"><h2 id="session-dialog-title">Study session</h2><form method="dialog"><button aria-label="Close session details">Close</button></form></div><div class="session-dialog-content"></div></dialog>';
  return body;
 }
 function command(action,c,one,checked,a,form){

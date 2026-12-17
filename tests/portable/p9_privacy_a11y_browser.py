@@ -70,17 +70,19 @@ try:
 
             # 2. Structural accessibility & security audit at desktop (1280x900)
             a11y = page.evaluate("""() => {
-                const scripts = document.querySelectorAll('script').length;
+                const scripts = [...document.querySelectorAll('script')];
+                const scriptSafe = scripts.length === 1 && scripts.every(s =>
+                    s.src.startsWith(location.origin + '/_academiq/') && s.integrity.startsWith('sha384-') && !s.textContent.trim());
                 const mains = document.querySelectorAll('main').length;
                 const h1s = document.querySelectorAll('h1').length;
                 const controls = [...document.querySelectorAll('input:not([type="hidden"]), select, textarea')];
-                const unlabeled = controls.filter(c => !c.labels || c.labels.length < 1).map(c => c.name || c.id);
+                const unlabeled = controls.filter(c => !c.labels?.length && !c.getAttribute('aria-label')).map(c => c.name || c.id);
                 const skip = document.querySelector('a[href="#main"]');
-                return { scripts, mains, h1s, totalControls: controls.length, unlabeled, hasSkip: !!skip };
+                return { scriptSafe, mains, h1s, totalControls: controls.length, unlabeled, hasSkip: !!skip };
             }""")
             check(
-                'accessibility landmarks, single h1, skip link, 100% labeled controls, and zero scripts',
-                a11y['scripts'] == 0
+                'accessibility landmarks, single h1, skip link, named controls, and one integrity-pinned local script',
+                a11y['scriptSafe']
                 and a11y['mains'] == 1
                 and a11y['h1s'] == 1
                 and a11y['hasSkip']

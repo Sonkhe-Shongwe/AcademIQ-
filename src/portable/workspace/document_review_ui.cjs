@@ -54,9 +54,9 @@ function organisationSummary(a,m,ui,current){
  for(const candidate of current?.evidence??[]){
   if(candidate.review_state!=='PENDING')continue;
   const value=jobMeta(candidate.value_json);
-  if(typeof value.inferredBy==='string'&&typeof value.title==='string'&&candidate.evidence_state==='VALID'){
-   suggestion={candidate,value};
-   break;
+  const score=Number.isFinite(value.confidence)?value.confidence:-1;
+  if(typeof value.inferredBy==='string'&&typeof value.title==='string'&&candidate.evidence_state==='VALID'&&(!suggestion||score>suggestion.score)){
+   suggestion={candidate,value,score};
   }
  }
  const proposal=suggestion?'<div class="evidence-preview"><small>Local model suggestion</small><strong>'+esc(suggestion.value.title)+'</strong><small>'+esc(suggestion.value.inferredBy)+' · '+esc(suggestion.candidate.evidence_state)+(Number.isFinite(suggestion.value.confidence)?' · Model score '+esc(suggestion.value.confidence.toFixed(2)):'')+'</small><p><a href="#candidate-'+esc(suggestion.candidate.id)+'">Review candidate</a></p></div>':

@@ -538,7 +538,9 @@ test('Windows ordinary-user Test 3 (AC-06 / AC-07): native loopback HTTP + CSRF 
   assert.match(dom, /<main\b[^>]*\bid="main"/, 'Rendered DOM missing its main landmark (Edge stdout ' + Buffer.byteLength(dom) + ' bytes, stderr ' + Buffer.byteLength(edge.stderr) + ' bytes)');
   assert.ok(dom.includes('href="#main"'), 'Rendered DOM missing skip link');
   assert.equal((dom.match(/<h1[\s>]/gi) || []).length, 1, 'Expected exactly one <h1>');
-  assert.equal((dom.match(/<script[\s>]/gi) || []).length, 0, 'Expected zero <script> tags (static CSP)');
+  assert.equal((dom.match(/<script[\s>]/gi) || []).length, 1, 'Expected only the integrity-pinned workspace script');
+  assert.match(dom, /<script defer="" src="\/_academiq\/[a-f0-9]{24}\.js" integrity="sha384-[a-zA-Z0-9+/=]+"><\/script>/);
+  assert.ok(dom.includes('class="chrome-actions"'), 'Edge did not mount the Preact workspace controls');
   assert.ok(dom.includes('Opt-in available (currently OFF'), 'Consent must remain OFF after CSRF attack');
   assert.ok(dom.includes('O1 Native Windows Edge Objective'), 'Confirmed curriculum objective missing');
   assert.ok(!dom.includes(custody.fixtureDir), 'Private custody fixture path leaked into DOM');

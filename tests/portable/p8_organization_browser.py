@@ -109,7 +109,9 @@ try:
             )
             page.keyboard.press('Enter')
             check('skip link reaches main', page.locator(':focus').get_attribute('id') == 'main')
-            check('zero script tags rendered', page.locator('script').count() == 0)
+            check('only the integrity-pinned local workspace asset can run',
+                  page.locator('script').count() == 1
+                  and page.locator('script[src^="/_academiq/"][integrity^="sha384-"]').count() == 1)
 
             main_txt = page.locator('main').inner_text()
             check(

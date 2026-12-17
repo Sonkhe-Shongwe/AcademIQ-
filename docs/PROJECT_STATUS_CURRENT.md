@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-17. The v18 flagship workspace is running with synthetic records for owner inspection on ordinary-user Windows. It includes the redesigned Today dashboard, visual study planner, focused academic workspaces, document evidence and local organisation, and reminders that link to their academic records. Formal acceptance stands at **9/11 closed packages (81.8%)** and **25/33 original checks (75.8%)**. [EV-0497 flagship verification](evidence/2026-12-17-EV-0497-flagship-workspace.md) · [EV-0496 walkthrough baseline](evidence/2026-12-16-EV-0496-owner-walkthrough-study-agenda.md)
+Updated 2026-12-17. The ADR-086 v18 candidate is open for owner inspection on ordinary-user Windows with synthetic records. It adds a local component runtime, workspace-wide search, purpose-built cross-module academic hubs and a study-session inspector. The owner withheld acceptance of the prior presentation and requested this architectural change. Formal acceptance stands at **9/11 closed packages (81.8%)** and **25/33 original checks (75.8%)**. [EV-0498 architecture and verification](evidence/2026-12-17-EV-0498-offline-component-workspace.md) · [EV-0497 baseline](evidence/2026-12-17-EV-0497-flagship-workspace.md)
 
 ## Product development dashboard (primary)
 

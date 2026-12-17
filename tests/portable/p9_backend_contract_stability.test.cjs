@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const http = require('node:http');
 const os = require('node:os');
 const path = require('node:path');
+const { createHash } = require('node:crypto');
 const { openOrganizationWorkspace } = require('../../src/portable/workspace/server.cjs');
 const { createSelectionRegistry } = require('../../src/portable/core/document_import.cjs');
 const { platformActive, platformCall } = require('../../src/portable/core/v16_platform_custody.cjs');
@@ -69,6 +70,18 @@ function assertSecurityHeaders(res) {
  );
 }
 
+function admittedScript(res){
+ const scripts=[...res.body.matchAll(/<script\b[^>]*>/gi)];
+ assert.equal(scripts.length,1);
+ const tag=/^<script defer src="(\/_academiq\/[a-f0-9]{24}\.js)" integrity="(sha384-[a-zA-Z0-9+/=]+)">$/.exec(scripts[0][0]);
+ assert.ok(tag,'Expected the single integrity-pinned local script');
+ const directives=res.headers['content-security-policy'].split(';').map(part=>part.trim());
+ assert.ok(directives.includes("script-src '"+tag[2]+"'"));
+ assert.ok(directives.includes("script-src-attr 'none'"));
+ assert.ok(!directives.some(value=>value.startsWith('connect-src ')));
+ return {path:tag[1],integrity:tag[2]};
+}
+
 test('Backend HTTP/CSRF/action/v18 contract stability across full workspace lifecycle (platform-native custody)', async () => {
  const isWin = process.platform === 'win32';
  let custody = null;
@@ -128,11 +141,18 @@ test('Backend HTTP/CSRF/action/v18 contract stability across full workspace life
    });
   };
 
-  // 1. Verify GET / security headers and zero host path leakage
+  // 1. Verify GET / security headers, immutable local assets and zero host path leakage.
   const home = await rawHttpRequest(`${origin}/`);
   assert.equal(home.status, 200);
   assertSecurityHeaders(home);
-  assert.ok(!/<script\b/i.test(home.body), 'Must not emit script tags');
+  const moduleScript=admittedScript(home);
+  const asset=await rawHttpRequest(origin+moduleScript.path);
+  assert.equal(asset.status,200);
+  assert.equal(asset.headers['cross-origin-resource-policy'],'same-origin');
+  assert.match(asset.headers['cache-control'],/immutable/);
+  assert.equal('sha384-'+createHash('sha384').update(asset.body).digest('base64'),moduleScript.integrity);
+  assert.equal((await rawHttpRequest(origin+moduleScript.path,{headers:{'Sec-Fetch-Site':'cross-site'}})).status,403);
+  assert.equal((await rawHttpRequest(origin+moduleScript.path+'?unexpected=1')).status,403);
   assert.ok(!home.body.toLowerCase().includes(custodyRoot.toLowerCase()), 'Must never leak custody root');
 
   // 2. Security & CSRF negative gates
@@ -340,12 +360,13 @@ test('Backend HTTP/CSRF/action/v18 contract stability across full workspace life
    `/?period=${encodeURIComponent(perId)}`,
    '/?work=1',
    '/?overview=1',
-   '/?calendar=1'
+   '/?calendar=1', '/?area=assessments', '/?area=documents', '/?area=tasks',
+   '/?area=curriculum', '/?area=organisation', '/?search=Software'
   ]) {
    const r = await rawHttpRequest(`${origin}${route}`);
    assert.equal(r.status, 200, `Expected 200 for ${route}, got ${r.status}`);
    assertSecurityHeaders(r);
-   assert.ok(!/<script\b/i.test(r.body), `Script tag found on ${route}`);
+   assert.deepEqual(admittedScript(r),moduleScript);
   }
 
   await ws.close();

@@ -10,6 +10,7 @@ const {renderCurriculum}=require('./curriculum_ui.cjs');
 const {renderOrganization}=require('./organization_ui.cjs');
 const {renderReminderPage}=require('./reminder_fallback_ui.cjs');
 const {icon,academicAreas}=require('./workspace_shell.cjs');
+const {renderAcademicHub,renderSearch}=require('./academic_hub.cjs');
 function render(a,q,ui){
  const {esc,link,input,options,form}=ui, size=20;
  const lookup=(kind,id)=>{const r=a[kind](id);if(!r)throw Error('NOT_FOUND');return r;};
@@ -42,6 +43,7 @@ function render(a,q,ui){
  const boundedChoices='<p role="status">Period choices exceed the safe form limit; membership changes unavailable. No existing memberships are removed.</p>';
  const history=(kind,id)=>page('history',(after,n)=>a.academicHistory(kind,id,after,n),rr=>ul(rr.map(x=>esc(x.event_kind)+' · version '+x.version)),'seq',true);
  const lifecycle=(kind,r)=>{const name=kind.toLowerCase();if(r.archived)return form('RestoreAcademicRecord',{kind,recordId:r.id},'','Restore '+name);const i=a.impact(name,r.id);return i.blocked?'<p>Archive blocked: archive active descendants first.</p>':form('Archive'+(name==='programme'?'Programme':'Period'),{[name+'Id']:r.id,reviewedImpactDigest:i.digest},confirm,'Archive '+name);};
+ if(q.has('search')&&ui.organization)return renderSearch(a,q,ui);
  if(q.has('calendar')){if(!ui.calendar)throw Error('NOT_FOUND');return renderCalendar(a,q,ui);}
  if(q.has('overview')){if(!ui.taskDependencies||q.getAll('overview').length!==1||q.get('overview')!=='1'||m||p||g||q.has('work')||q.has('task')||q.has('assessment'))throw Error('NOT_FOUND');return renderOverview(a,q,ui);}
  if(q.has('reminders')&&ui.organization){
@@ -56,35 +58,38 @@ function render(a,q,ui){
     case 'SESSION':return openTarget('/?calendar=1&view=day&date='+calendarLocal(sessionStartUtcMs,page.zone).slice(0,10)+'#calendar-session-'+encodeURIComponent(target.sessionId),'Open study session');
     default:return '';
    }
-  });
+  },{product:true});
   const more=(n,label)=>n===null?'':'<a href="/?reminders=1&amp;offset='+n+'">'+label+'</a>';
   return reminders.html+'<nav aria-label="Reminder pages">'+more(reminders.previousOffset,'Previous page')+more(reminders.nextOffset,'Next page')+'</nav>';
  }
  if(q.has('area')){
-  const area=q.get('area'),definition=academicAreas.find(([key])=>key===area);
+  const area=q.get('area'),definition=area==='organisation'?[area,'Local AI']:academicAreas.find(([key])=>key===area);
   if(!ui.organization||!definition||q.getAll('area').length!==1||q.getAll('module').length>1||p||(g&&!m))throw Error('NOT_FOUND');
   const areaUrl='/?area='+area;
   const areaTitle=area==='documents'?'Document library':definition[1];
-  const moduleArea=id=>areaUrl+'&module='+encodeURIComponent(id);
-  if(!m){
-   const index=page('modules',(c,n)=>a.list('module_instance',c,n),items=>ul(items.map(r=>'<a href="'+esc(moduleArea(r.id))+'">'+info(r)+(r.code?' · '+esc(r.code):'')+'</a>')),'id',false,areaUrl);
-   const independent=area==='tasks'?'<a class="action-link" href="/?work=1">Open independent tasks</a>':'';
-   return hero(areaTitle,'<p>Choose a module to open its '+(area==='documents'?'documents':esc(area))+'.</p>',independent)+section('Modules',index);
-  }
+  if(!m)return renderAcademicHub(a,q,ui,area);
   const navigation='<nav class="breadcrumbs" aria-label="Workspace"><a href="'+areaUrl+'">'+esc(areaTitle)+'</a><a href="'+link('module',m.id)+'">'+info(m)+' workspace</a></nav>';
   const active=a.moduleActivity(m.id).active;
   const heading=hero(esc(areaTitle),'<p>'+info(m)+(m.code?' · '+esc(m.code):'')+'</p>');
   if(area==='documents')return navigation+heading+renderDocumentReview(a,q,ui,m,active)+group('module-organization',renderOrganization(a,q,ui,m,active))+group('module-updates',renderAcademicUpdates(a,q,ui,m,active));
+  if(area==='organisation')return navigation+heading+renderOrganization(a,q,ui,m,active);
   if(area==='assessments')return navigation+heading+renderAssessments(a,q,ui,m,active);
   if(area==='curriculum')return navigation+heading+renderCurriculum(a,q,ui,m,active);
   return navigation+heading+renderTasks(a,q,ui,m,active);
  }
  if(ui.taskManagement&&q.has('work')){if(m||p||g)throw Error('NOT_FOUND');return hero('Independent work','<p>Manage tasks outside your modules.</p>')+renderTasks(a,q,ui,null,true);}
  if(!g){
-  const list=page('programmes',(c,n)=>a.list('programme',c,n),rr=>rows(rr,'programme'));
+  const programmeCards=rr=>rr.length?'<ul class="academic-module-grid programme-cards">'+rr.map(r=>{
+   const periods=a.workspaceRead('periods',r.id,'',12).filter(x=>!x.archived);
+   return '<li><a class="module-card" href="'+link('programme',r.id)+'"><span class="module-card-top"><span class="hub-icon">'+icon('programmes')+'</span><span class="state-pill" data-state="'+(r.archived?'':'COMPLETED')+'">'+(r.archived?'Archived':'Active')+'</span></span><strong>'+info(r)+'</strong>'+(r.institution?'<small>'+esc(r.institution)+'</small>':'')+(periods.length?'<p>'+periods.slice(0,2).map(p=>esc(p.label)).join(' · ')+'</p>':'')+'<span class="module-card-more">Open programme'+icon('arrow')+'</span></a></li>';
+  }).join('')+'</ul>':rows(rr,'programme');
+  const list=page('programmes',(c,n)=>a.list('programme',c,n),ui.organization?programmeCards:rr=>rows(rr,'programme'));
+  const create=form('CreateProgramme',{},programmeFields(null),'Create programme');
+  if(ui.organization)return hero('Programmes','<p>Follow your academic periods, modules and course material.</p>','<a class="action-link" href="#new-programme">'+icon('plus')+'New programme</a>')+
+   '<div class="programme-collection"><h2>Your programmes</h2>'+list+'</div><details class="product-disclosure new-programme" id="new-programme"><summary>Create programme</summary>'+create+'</details>';
   return hero('Programmes','<p>Open a programme to manage its academic periods and modules.</p>','<a class="action-link" href="#new-programme">'+icon('plus')+'New programme</a>')+
    '<div class="programme-grid">'+section('Your programmes',list)+
-   '<section class="new-programme" id="new-programme" tabindex="-1"><h2>Create programme</h2><p>Enter a name to get started.</p>'+form('CreateProgramme',{},programmeFields(null),'Create programme')+'</section></div>';
+   '<section class="new-programme" id="new-programme" tabindex="-1"><h2>Create programme</h2><p>Enter a name to get started.</p>'+create+'</section></div>';
  }
  const breadcrumbs=m||p?'<nav class="breadcrumbs" aria-label="Workspace"><a href="'+link('programme',g.id)+'">'+info(g)+'</a><span aria-hidden="true">/</span><span aria-current="location">'+info(m??p)+'</span></nav>':'';
  let body=breadcrumbs;

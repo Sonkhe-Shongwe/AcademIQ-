@@ -2,18 +2,18 @@
 
 ## Production design system
 
-The production workspace uses a midnight navy navigation rail, a royal blue action colour, and system-selected light and dark palettes. The current tokens and typography live in [workspace.css](../../src/portable/workspace/workspace.css). [workspace_shell.cjs](../../src/portable/workspace/workspace_shell.cjs) owns the wordmark, inline interface icons, skip link, context bar, and navigation. Screen headings use a compact scale. Panels group related records and actions, with secondary forms and diagnostics disclosed where the workflow permits it.
+The production workspace uses a midnight navy navigation rail, royal blue actions, and light and dark palettes with a System preference. [workspace_product.css](../../src/portable/workspace/workspace_product.css) refines the base tokens in [workspace.css](../../src/portable/workspace/workspace.css). The shell owns the wordmark, icon treatment, skip link, context bar and navigation. Panels group records around the user's next action, with form controls and diagnostics disclosed where appropriate.
 
 | Experience | Presentation contract |
 | --- | --- |
-| Today | Show current study sessions, scheduled minutes, open task estimates, official upcoming assessment dates, and distinct curriculum objectives. Limit the coverage sample to four active modules and identify unknown scope where it occurs. Keep personal dates available in assessment detail and triage. |
-| Calendar | Keep day, week and explicit period navigation. Place study sessions in their workspace-local time lanes, show official deadlines separately, and preserve a keyboard-accessible agenda. Session links reach the existing signed editing and replanning forms. |
-| Programmes and modules | Preserve programme and period membership. Provide focused assessment, document, curriculum and task views alongside module details and academic change review. |
+| Today | Chart scheduled study time by local date and link each bar to its day. Show today's sessions, open workload, official deadlines and distinct curriculum objectives. Identify unknown coverage and preserve personal dates in detail. |
+| Calendar | Open the study week from navigation. Retain day, week and explicit period navigation, a local-time grid, separate official deadlines and an accessible agenda. The session inspector places the original signed form in a modal drawer and returns focus on close. |
+| Programmes and modules | Start with programme cards and retain period memberships. The assessment, task and document hubs open records across modules, with scoped editing available through each record or the module chooser. Curriculum and local AI display per-module coverage and consent respectively. |
 | Documents | Search source titles and issuers within the selected module and filter on the visible evidence review state. Show source metadata, available excerpts, revision actions and local organisation side by side when space permits. Keep import handles opaque. |
 | Assessment, task and reminder status | Distinguish assessment weight, submission state, official deadline and personal target. Show priorities and reminder timing with text labels. Link reminders to their task, assessment or study session, with separate labels for observed delivery and acknowledgement. |
 | Local organisation | Identify model suggestions and their available evidence and score at the candidate. Keep offline rules available, consent explicit, and worker diagnostics secondary. Scheduling uses the existing deterministic planner. |
 
-Keyboard focus, wrapping controls, labelled statuses and visible source evidence take priority over visual density. The narrow weekly calendar uses the agenda for session navigation. The same server-rendered HTML brings both appearances to offline clients without a new runtime library or a change to CSP.
+Keyboard focus, wrap-safe controls, labelled states and visible evidence remain part of the design. On narrow screens, the rail becomes horizontally scrollable navigation and the weekly calendar uses the agenda. Keyboard search opens with Ctrl/Cmd+K and submits a normal local read. Core workflows retain link and form navigation with JavaScript disabled. [Frontend architecture and CSP](../implementation/CODEX_FRONTEND_HANDOVER_CONTRACT_CURRENT.md)
 
 ## Historical A4 design input
 
