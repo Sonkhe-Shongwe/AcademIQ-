@@ -217,7 +217,7 @@ export function LocalAiStudioView({ state }: { state: V2State }) {
             Primary local model: {provider.id}@{provider.version} ({provider.license}) · R0 cost ($0.00) · Zero remote transfer
           </strong>
           <div style={{ marginTop: 4 }}>
-            Genuine CPU-only isolated worker with OS PID reaping and &lt; 250 MiB peak RSS target. Distinct from deterministic rules (`offline-rule-org-v1`) and manual entry. Confirmed facts are never auto-mutated.
+            Genuine CPU-only isolated worker with OS PID reaping and &lt; 250 MiB peak RSS target. Distinct from deterministic rules (<code>offline-rule-org-v1</code>) and manual entry. Confirmed facts are never auto-mutated.
           </div>
           <small className="muted" style={{ display: 'block', marginTop: 4 }}>
             Exploratory natural-language / conversational AI commands (EX-02) are not enabled.

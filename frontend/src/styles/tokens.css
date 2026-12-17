@@ -169,3 +169,162 @@
 :root[data-theme='light'] {
   color-scheme: light;
 }
+
+/* Persistent 9-Category Palette (Colour-blind distinct + accessible contrast in Light & Dark) */
+[data-category='LECTURE'] {
+  --cat-bg: #EEF2FF;
+  --cat-border: #818CF8;
+  --cat-accent: #3730A3;
+  --cat-ink: #1E1B4B;
+  --cat-chip-bg: #E0E7FF;
+}
+[data-category='TUTORIAL'] {
+  --cat-bg: #ECFEFF;
+  --cat-border: #2DD4BF;
+  --cat-accent: #0F766E;
+  --cat-ink: #083344;
+  --cat-chip-bg: #CCFBF1;
+}
+[data-category='STUDY'] {
+  --cat-bg: #E8F0FF;
+  --cat-border: #60A5FA;
+  --cat-accent: #2468FF;
+  --cat-ink: #07123E;
+  --cat-chip-bg: #D5E4FF;
+}
+[data-category='ASSIGNMENT'] {
+  --cat-bg: #FEF5E4;
+  --cat-border: #F59E0B;
+  --cat-accent: #B45309;
+  --cat-ink: #451A03;
+  --cat-chip-bg: #FDE6B9;
+}
+[data-category='DEADLINE'] {
+  --cat-bg: #FDECEF;
+  --cat-border: #FB7185;
+  --cat-accent: #BE123C;
+  --cat-ink: #4C0519;
+  --cat-chip-bg: #FECDD3;
+}
+[data-category='EXAM'] {
+  --cat-bg: #F3E8FF;
+  --cat-border: #A855F7;
+  --cat-accent: #6D28D9;
+  --cat-ink: #2E1065;
+  --cat-chip-bg: #E9D5FF;
+}
+[data-category='PERSONAL'] {
+  --cat-bg: #F1F5F9;
+  --cat-border: #94A3B8;
+  --cat-accent: #475569;
+  --cat-ink: #1E293B;
+  --cat-chip-bg: #E2E8F0;
+}
+[data-category='AI_PROPOSED'] {
+  --cat-bg: #E7F5FE;
+  --cat-border: #0284C7;
+  --cat-accent: #0369A1;
+  --cat-ink: #082F49;
+  --cat-chip-bg: #BAE6FD;
+}
+[data-category='OTHER'] {
+  --cat-bg: #F4F4F5;
+  --cat-border: #A1A1AA;
+  --cat-accent: #52525B;
+  --cat-ink: #18181B;
+  --cat-chip-bg: #E4E4E7;
+}
+
+:root[data-theme='dark'] [data-category='LECTURE'] {
+  --cat-bg: #172159;
+  --cat-border: #6366F1;
+  --cat-accent: #A5B4FC;
+  --cat-ink: #EEF2FF;
+  --cat-chip-bg: #23307A;
+}
+:root[data-theme='dark'] [data-category='TUTORIAL'] {
+  --cat-bg: #083339;
+  --cat-border: #14B8A6;
+  --cat-accent: #5EEAD4;
+  --cat-ink: #CCFBF1;
+  --cat-chip-bg: #0D4B52;
+}
+:root[data-theme='dark'] [data-category='STUDY'] {
+  --cat-bg: #0E235C;
+  --cat-border: #3B82F6;
+  --cat-accent: #93C5FD;
+  --cat-ink: #F0F7FF;
+  --cat-chip-bg: #173687;
+}
+:root[data-theme='dark'] [data-category='ASSIGNMENT'] {
+  --cat-bg: #362208;
+  --cat-border: #D97706;
+  --cat-accent: #FCD34D;
+  --cat-ink: #FEF3C7;
+  --cat-chip-bg: #52340C;
+}
+:root[data-theme='dark'] [data-category='DEADLINE'] {
+  --cat-bg: #450F20;
+  --cat-border: #E11D48;
+  --cat-accent: #FDA4AF;
+  --cat-ink: #FFE4E6;
+  --cat-chip-bg: #661731;
+}
+:root[data-theme='dark'] [data-category='EXAM'] {
+  --cat-bg: #2B1252;
+  --cat-border: #9333EA;
+  --cat-accent: #D8B4FE;
+  --cat-ink: #F5F3FF;
+  --cat-chip-bg: #401B7A;
+}
+:root[data-theme='dark'] [data-category='PERSONAL'] {
+  --cat-bg: #162136;
+  --cat-border: #64748B;
+  --cat-accent: #CBD5E1;
+  --cat-ink: #F1F5F9;
+  --cat-chip-bg: #243352;
+}
+:root[data-theme='dark'] [data-category='AI_PROPOSED'] {
+  --cat-bg: #092647;
+  --cat-border: #38BDF8;
+  --cat-accent: #7DD3FC;
+  --cat-ink: #E0F2FE;
+  --cat-chip-bg: #0E3C6E;
+}
+:root[data-theme='dark'] [data-category='OTHER'] {
+  --cat-bg: #1E2438;
+  --cat-border: #71717A;
+  --cat-accent: #D4D4D8;
+  --cat-ink: #F4F4F5;
+  --cat-chip-bg: #2B334D;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) [data-category='LECTURE'] {
+    --cat-bg: #172159; --cat-border: #6366F1; --cat-accent: #A5B4FC; --cat-ink: #EEF2FF; --cat-chip-bg: #23307A;
+  }
+  :root:not([data-theme='light']) [data-category='TUTORIAL'] {
+    --cat-bg: #083339; --cat-border: #14B8A6; --cat-accent: #5EEAD4; --cat-ink: #CCFBF1; --cat-chip-bg: #0D4B52;
+  }
+  :root:not([data-theme='light']) [data-category='STUDY'] {
+    --cat-bg: #0E235C; --cat-border: #3B82F6; --cat-accent: #93C5FD; --cat-ink: #F0F7FF; --cat-chip-bg: #173687;
+  }
+  :root:not([data-theme='light']) [data-category='ASSIGNMENT'] {
+    --cat-bg: #362208; --cat-border: #D97706; --cat-accent: #FCD34D; --cat-ink: #FEF3C7; --cat-chip-bg: #52340C;
+  }
+  :root:not([data-theme='light']) [data-category='DEADLINE'] {
+    --cat-bg: #450F20; --cat-border: #E11D48; --cat-accent: #FDA4AF; --cat-ink: #FFE4E6; --cat-chip-bg: #661731;
+  }
+  :root:not([data-theme='light']) [data-category='EXAM'] {
+    --cat-bg: #2B1252; --cat-border: #9333EA; --cat-accent: #D8B4FE; --cat-ink: #F5F3FF; --cat-chip-bg: #401B7A;
+  }
+  :root:not([data-theme='light']) [data-category='PERSONAL'] {
+    --cat-bg: #162136; --cat-border: #64748B; --cat-accent: #CBD5E1; --cat-ink: #F1F5F9; --cat-chip-bg: #243352;
+  }
+  :root:not([data-theme='light']) [data-category='AI_PROPOSED'] {
+    --cat-bg: #092647; --cat-border: #38BDF8; --cat-accent: #7DD3FC; --cat-ink: #E0F2FE; --cat-chip-bg: #0E3C6E;
+  }
+  :root:not([data-theme='light']) [data-category='OTHER'] {
+    --cat-bg: #1E2438; --cat-border: #71717A; --cat-accent: #D4D4D8; --cat-ink: #F4F4F5; --cat-chip-bg: #2B334D;
+  }
+}

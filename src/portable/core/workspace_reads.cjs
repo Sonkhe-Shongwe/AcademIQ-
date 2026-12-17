@@ -163,6 +163,14 @@ function workspaceSummaryRead(db, workspace, guard) {
    LIMIT 25
   `).all(workspace);
 
+  const activePlanProposals = db.prepare(`
+   SELECT id, base_version, input_digest, solver_status, proposal_json, state, recorded_at_ms
+   FROM plan_revision
+   WHERE workspace_id = ? AND state = 'PROPOSED'
+   ORDER BY recorded_at_ms DESC, id DESC
+   LIMIT 5
+  `).all(workspace);
+
   return {
    workspace: {
     label: wsMeta?.label ?? 'AcademIQ',
@@ -192,7 +200,8 @@ function workspaceSummaryRead(db, workspace, guard) {
    modules,
    recentJobs,
    recentCandidates,
-   openChangeSets
+   openChangeSets,
+   activePlanProposals
   };
  };
 }

@@ -1,6 +1,9 @@
 "use strict";
 // Builds bounded, path-free, HMAC-ticketed state payloads for the v18 AcademIQ flagship workspace.
 const { fromLocal, labelTime } = require('../core/typed_time.cjs');
+const { buildCoreContext } = require('../core/planning_context.cjs');
+const { buildSessionDelta } = require('../core/planning_session_delta.cjs');
+const { parseCommitmentLabel, classifySession, classifyDeadline } = require('../core/event_classification.cjs');
 const { capacity } = require('./calendar_capacity.cjs');
 const { view: calendarView, url: calendarUrl, local: calendarLocal, taskLabels } = require('./calendar_ui.cjs');
 
@@ -11,6 +14,364 @@ function describeCalendarRule(r) {
   return `${calendarLocal(r.interval.startUtcMs, z)} to ${calendarLocal(r.interval.endUtcMs, z)} (${z})`;
  }
  return `Weekly ${r.weekdays.join(', ')} · ${r.startLocal} to ${r.endLocal} (${r.zone}) · ${r.fromDate} to ${r.untilDate ?? 'no end'} · exclusions: ${r.excludedDates.join(', ') || 'none'}`;
+}
+
+function buildCalendarLookups(a, s) {
+ const taskById = new Map();
+ const assessmentById = new Map();
+ const objectiveById = new Map();
+ const outlineCache = new Map();
+ const labels = taskLabels(a, s);
+
+ for (const d of s.deadlines) {
+  const ac = a.assessmentCurrent(d.assessmentId);
+  if (ac) {
+   assessmentById.set(d.assessmentId, {
+    id: d.assessmentId,
+    moduleId: d.moduleId,
+    title: ac.revision?.title ?? 'Assessment',
+    kind: ac.revision?.kind ?? 'assignment',
+    weightBp: ac.revision?.weight_bp ?? null,
+    official: d.official,
+    officialLabel: labelTime(d.official),
+    personalTarget: d.personalTarget,
+    personalTargetLabel: d.personalTarget ? labelTime(d.personalTarget) : null,
+    url: '/?module=' + encodeURIComponent(d.moduleId) + '&assessment=' + encodeURIComponent(d.assessmentId)
+   });
+  }
+ }
+
+ const loadModuleOutline = (modId) => {
+  if (!modId || outlineCache.has(modId)) return outlineCache.get(modId) ?? null;
+  let outline = null;
+  try {
+   if (typeof a.curriculumOutline === 'function') outline = a.curriculumOutline(modId);
+  } catch (e) {
+   if ((e.code ?? e.message) !== 'RESOURCE_LIMIT') throw e;
+  }
+  outlineCache.set(modId, outline);
+  if (outline?.items) {
+   for (const it of outline.items) {
+    objectiveById.set(it.id, {
+     id: it.id,
+     moduleId: modId,
+     kind: it.currentRevision?.kind ?? 'OBJECTIVE',
+     title: it.currentRevision?.title ?? it.id,
+     coverageState: it.coverage?.state ?? 'NOT_STARTED'
+    });
+   }
+  }
+  return outline;
+ };
+
+ for (const t of s.tasks) {
+  const row = a.task(t.id);
+  const mod = t.moduleId ? a.module(t.moduleId) : null;
+  const outline = t.moduleId ? loadModuleOutline(t.moduleId) : null;
+  let matchedObjectiveId = row?.objective_id ?? null;
+  let objectiveMatchKind = matchedObjectiveId ? 'DIRECT' : null;
+  if (!matchedObjectiveId && outline?.items?.length) {
+   const words = new Set(String(labels.get(t.id) ?? '').toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 4));
+   let best = null;
+   let bestScore = 0;
+   for (const it of outline.items) {
+    if (it.archived || (it.currentRevision?.kind ?? '') !== 'OBJECTIVE') continue;
+    const titleWords = String(it.currentRevision?.title ?? '').toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 4);
+    const hits = titleWords.filter(w => words.has(w)).length;
+    if (hits > bestScore) { bestScore = hits; best = it; }
+   }
+   if (best) {
+    matchedObjectiveId = best.id;
+    objectiveMatchKind = 'MODULE_KEYWORD';
+   }
+  }
+  if (t.assessmentId && !assessmentById.has(t.assessmentId)) {
+   const ac = a.assessmentCurrent(t.assessmentId);
+   if (ac) {
+    const pt = a.personalTarget ? a.personalTarget(t.assessmentId) : null;
+    const ptVal = pt ? safeJsonParse(pt.value_json) : null;
+    const offVal = safeJsonParse(ac.revision?.official_time_json, { kind: 'UNKNOWN', original: null });
+    assessmentById.set(t.assessmentId, {
+     id: t.assessmentId,
+     moduleId: ac.module_id,
+     title: ac.revision?.title ?? 'Assessment',
+     kind: ac.revision?.kind ?? 'assignment',
+     weightBp: ac.revision?.weight_bp ?? null,
+     official: offVal,
+     officialLabel: labelTime(offVal),
+     personalTarget: ptVal,
+     personalTargetLabel: ptVal ? labelTime(ptVal) : null,
+     url: '/?module=' + encodeURIComponent(ac.module_id) + '&assessment=' + encodeURIComponent(t.assessmentId)
+    });
+   }
+  }
+  taskById.set(t.id, {
+   ...t,
+   title: labels.get(t.id) ?? row?.title ?? t.id,
+   moduleLabel: mod?.label ?? 'Independent work',
+   moduleCode: mod?.code ?? null,
+   objectiveId: matchedObjectiveId,
+   objectiveMatchKind,
+   predecessors: [],
+   successors: []
+  });
+ }
+
+ for (const edge of s.dependencies ?? []) {
+  const pred = taskById.get(edge.predecessorId);
+  const succ = taskById.get(edge.successorId);
+  if (pred && succ) {
+   pred.successors.push({ id: succ.id, title: succ.title, state: succ.state });
+   succ.predecessors.push({ id: pred.id, title: pred.title, state: pred.state });
+  }
+ }
+
+ return { taskById, assessmentById, objectiveById, labels };
+}
+
+function buildSessionIntelligence({
+ session,
+ taskById,
+ assessmentById,
+ objectiveById,
+ cutoffByTaskId,
+ riskReasons,
+ zone,
+ isProposal = false,
+ proposalMeta = null
+}) {
+ const task = session.taskId ? taskById.get(session.taskId) ?? null : null;
+ const assessment = task?.assessmentId ? assessmentById.get(task.assessmentId) ?? null : null;
+ const objective = task?.objectiveId ? objectiveById.get(task.objectiveId) ?? null : null;
+ const cutoff = task ? cutoffByTaskId.get(task.id) ?? null : null;
+ const cls = classifySession({ ...session, isProposal }, task, assessment ? { revision: { kind: assessment.kind } } : null);
+
+ const rationale = [];
+ if (isProposal) {
+  rationale.push({
+   kind: 'SOLVER_PROPOSAL',
+   label: 'Proposed schedule change',
+   detail: proposalMeta?.reason === 'MISSED'
+    ? 'Generated by deterministic planner to recover missed study workload without moving locked or completed sessions.'
+    : 'Generated by deterministic planner into verified free availability while respecting fixed commitments and task cutoffs.'
+  });
+ } else if (session.planId !== null) {
+  rationale.push({
+   kind: 'SOLVER_GENERATED',
+   label: 'Placed by accepted plan',
+   detail: 'Slot selected by deterministic planner inside available study capacity prior to applicable cutoffs.'
+  });
+ } else {
+  rationale.push({
+   kind: 'USER_CONFIRMED',
+   label: 'Manual placement',
+   detail: 'Scheduled directly by the student; automatic replanning preserves manual sessions.'
+  });
+ }
+
+ if (task) {
+  rationale.push({
+   kind: 'CONFIRMED',
+   label: 'Task demand',
+   detail: `${task.priority} priority · ${task.remainingMinutes} min remaining (${task.splittable ? 'splittable across slots' : 'contiguous session'})`
+  });
+ }
+ if (assessment) {
+  const weightPct = assessment.weightBp ? `${(assessment.weightBp / 100).toFixed(0)}% weighting` : 'unweighted';
+  rationale.push({
+   kind: 'CONFIRMED',
+   label: 'Supports assessment',
+   detail: `${assessment.title} (${weightPct}) · Official due: ${assessment.officialLabel}${assessment.personalTargetLabel ? ` · Personal target: ${assessment.personalTargetLabel}` : ''}`
+  });
+ }
+ if (objective) {
+  rationale.push({
+   kind: task?.objectiveMatchKind === 'DIRECT' ? 'CONFIRMED' : 'DETERMINISTIC',
+   label: task?.objectiveMatchKind === 'DIRECT' ? 'Curriculum objective' : 'Related curriculum objective',
+   detail: `${objective.title} · Coverage: ${objective.coverageState.replace(/_/g, ' ').toLowerCase()}`
+  });
+ }
+ if (cutoff) {
+  if (cutoff.latestEndUtcMs !== null) {
+   rationale.push({
+    kind: 'DETERMINISTIC',
+    label: 'Effective cutoff',
+    detail: `Must complete before ${calendarLocal(cutoff.latestEndUtcMs, zone).replace('T', ' ')} (${zone})`
+   });
+  }
+  if (cutoff.issues?.length) {
+   rationale.push({
+    kind: 'DETERMINISTIC',
+    label: 'Cutoff precision notice',
+    detail: `Deadline nuance: ${cutoff.issues.map(x => x.replace(/_/g, ' ').toLowerCase()).join(', ')}`
+   });
+  }
+ }
+ if (task && (task.predecessors.length > 0 || task.successors.length > 0)) {
+  const parts = [];
+  if (task.predecessors.length) parts.push(`Depends on: ${task.predecessors.map(p => p.title).join(', ')}`);
+  if (task.successors.length) parts.push(`Unlocks: ${task.successors.map(p => p.title).join(', ')}`);
+  rationale.push({
+   kind: 'CONFIRMED',
+   label: 'Task dependencies',
+   detail: parts.join(' · ')
+  });
+ }
+ if (session.state === 'COMPLETED') {
+  rationale.push({ kind: 'CONFIRMED', label: 'Protected record', detail: 'Completed sessions are locked historical evidence and remain untouched.' });
+ } else if (session.state === 'MISSED') {
+  rationale.push({ kind: 'DETERMINISTIC', label: 'Missed session', detail: 'Does not consume remaining capacity. Remaining task work can be conservatively replanned.' });
+ } else if (session.locked) {
+  rationale.push({ kind: 'CONFIRMED', label: 'Locked protection', detail: 'Explicitly locked by student — automatic replanning will not move or remove this slot.' });
+ }
+ if (riskReasons?.length) {
+  rationale.push({
+   kind: 'DETERMINISTIC',
+   label: 'Conflict / eligibility warning',
+   detail: `Requires review: ${riskReasons.join(', ')}`
+  });
+ }
+
+ const lifecycleStatus = isProposal
+  ? 'AWAITING_APPROVAL'
+  : session.locked && session.state === 'PLANNED'
+   ? 'LOCKED'
+   : session.state;
+
+ return {
+  category: cls.category,
+  classificationSource: cls.classificationSource,
+  lifecycleStatus,
+  provenance: isProposal ? 'SOLVER_PROPOSAL' : session.planId ? 'SOLVER_GENERATED' : 'USER_CONFIRMED',
+  linkedAssessment: assessment,
+  linkedObjective: objective,
+  taskMeta: task ? {
+   id: task.id,
+   title: task.title,
+   priority: task.priority,
+   remainingMinutes: task.remainingMinutes,
+   splittable: !!task.splittable,
+   cutoffUtcMs: cutoff?.latestEndUtcMs ?? null,
+   cutoffLocal: cutoff?.latestEndUtcMs ? calendarLocal(cutoff.latestEndUtcMs, zone) : null,
+   cutoffIssues: cutoff?.issues ?? [],
+   predecessors: task.predecessors,
+   successors: task.successors
+  } : null,
+  rationale
+ };
+}
+
+function summarizePlanComparison({ a, snapshot, candidateSessions, horizon, labels, zone }) {
+ const inHorizon = (i) => i.startUtcMs < horizon.endUtcMs && horizon.startUtcMs < i.endUtcMs;
+ const baselineScoped = snapshot.sessions.filter(s => inHorizon(s.interval));
+ const candidateScoped = candidateSessions.filter(s => inHorizon(s.interval));
+ const delta = buildSessionDelta({
+  baseline: snapshot.sessions,
+  candidate: candidateSessions,
+  horizon,
+  historySessionIds: snapshot.historySessionIds ?? []
+ });
+
+ const removedIds = new Set(delta.status === 'READY' ? delta.remove.map(x => x.id) : []);
+ const retainedIds = new Set(delta.status === 'READY' ? delta.retainedIds : []);
+ const baselineIds = new Set(snapshot.sessions.map(x => x.id));
+ const historySet = new Set(snapshot.historySessionIds ?? []);
+ const modName = k => k === null ? 'Independent work' : (a.module(k)?.label ?? k);
+ const taskName = k => k === null ? 'Independent session' : (labels.get(k) ?? a.task(k)?.title ?? k);
+
+ const formatRow = (s, diffKind) => ({
+  id: s.id,
+  taskId: s.taskId,
+  moduleId: s.moduleId,
+  title: taskName(s.taskId),
+  moduleLabel: modName(s.moduleId),
+  startLocal: calendarLocal(s.interval.startUtcMs, zone),
+  endLocal: calendarLocal(s.interval.endUtcMs, zone),
+  durationMinutes: Math.round((s.interval.endUtcMs - s.interval.startUtcMs) / 60000),
+  state: s.state,
+  locked: !!s.locked,
+  diffKind
+ });
+
+ const added = [];
+ const retained = [];
+ const protectedRows = [];
+ const removed = baselineScoped.filter(s => removedIds.has(s.id)).map(s => formatRow(s, 'RETIRED'));
+
+ for (const s of candidateScoped) {
+  if (!baselineIds.has(s.id)) {
+   added.push(formatRow(s, 'NEW'));
+  } else {
+   const isProtected = s.locked || s.state !== 'PLANNED' || s.planId === null || s.taskId === null || historySet.has(s.id);
+   const row = formatRow(s, isProtected ? 'PROTECTED' : 'UNCHANGED');
+   if (isProtected) protectedRows.push(row);
+   retained.push(row);
+  }
+ }
+
+ const dayBuckets = new Map();
+ const putBucket = (row, side) => {
+  const day = row.startLocal.slice(0, 10);
+  if (!dayBuckets.has(day)) dayBuckets.set(day, { date: day, before: [], after: [] });
+  dayBuckets.get(day)[side].push(row);
+ };
+ for (const s of baselineScoped) {
+  const k = removedIds.has(s.id) ? 'RETIRED' : (retainedIds.has(s.id) && (s.locked || s.state !== 'PLANNED' || s.planId === null || s.taskId === null || historySet.has(s.id)) ? 'PROTECTED' : 'UNCHANGED');
+  putBucket(formatRow(s, k), 'before');
+ }
+ for (const r of [...retained, ...added]) {
+  putBucket(r, 'after');
+ }
+ const days = [...dayBuckets.values()].sort((x, y) => x.date.localeCompare(y.date)).map(d => ({
+  date: d.date,
+  before: d.before.sort((x, y) => x.startLocal.localeCompare(y.startLocal)),
+  after: d.after.sort((x, y) => x.startLocal.localeCompare(y.startLocal))
+ }));
+
+ const baselineMinutes = baselineScoped.filter(s => s.state !== 'MISSED').reduce((n, s) => n + Math.round((s.interval.endUtcMs - s.interval.startUtcMs) / 60000), 0);
+ const proposedMinutes = candidateScoped.filter(s => s.state !== 'MISSED').reduce((n, s) => n + Math.round((s.interval.endUtcMs - s.interval.startUtcMs) / 60000), 0);
+
+ return {
+  added,
+  removed,
+  retained,
+  protected: protectedRows,
+  baselineMinutes,
+  proposedMinutes,
+  days
+ };
+}
+
+function enrichPlanReview(a, review) {
+ if (!review || review.kind !== 'plan') return review;
+ const v = review.context?.view;
+ if (!v || !review.result?.candidate) {
+  return { ...review, zone: v?.zone ?? 'UTC' };
+ }
+ const s = a.planningSnapshot();
+ const labels = new Map(Object.entries(review.labels ?? {}));
+ const comparison = summarizePlanComparison({
+  a,
+  snapshot: s,
+  candidateSessions: review.result.candidate.sessions,
+  horizon: { startUtcMs: v.startUtcMs, endUtcMs: v.endUtcMs, zone: v.zone },
+  labels,
+  zone: v.zone
+ });
+ const unscheduled = (review.result.candidate.unscheduled ?? []).map(u => ({
+  ...u,
+  title: u.taskId === null ? 'Independent session' : (labels.get(u.taskId) ?? u.taskId)
+ }));
+ return {
+  ...review,
+  zone: v.zone,
+  viewRange: { date: v.date, end: v.end },
+  comparison: {
+   ...comparison,
+   unscheduled,
+   shortfallMinutes: unscheduled.reduce((n, u) => n + (u.remainingMinutes ?? 0), 0)
+  }
+ };
 }
 const { url: taskUrl } = require('./task_ui.cjs');
 
@@ -321,14 +682,15 @@ function buildV2Payload(a, q, ui, { ticket, now = Date.now(), review = null, err
  }
 
  if (review) {
+  const enrichedReview = enrichPlanReview(a, review);
   return serializePayload({
    nowMs: now,
-   route: { view: 'review', area: null, title: review.title, breadcrumbs: [{ label: 'Workspace', href: '/' }, { label: review.title, href: review.cancelHref || '/' }] },
+   route: { view: 'review', area: null, title: enrichedReview.title, breadcrumbs: [{ label: 'Workspace', href: '/' }, { label: enrichedReview.title, href: enrichedReview.cancelHref || '/' }] },
    summary,
    provider,
    searchIndex,
    tickets: baseTickets,
-   data: { review }
+   data: { review: enrichedReview }
   });
  }
 
@@ -463,12 +825,26 @@ function buildV2Payload(a, q, ui, { ticket, now = Date.now(), review = null, err
  if (q.has('calendar')) {
   const s = a.planningSnapshot();
   const v = calendarView(q, s.zone, now);
-  const labels = taskLabels(a, s);
+  const { taskById, assessmentById, objectiveById, labels } = buildCalendarLookups(a, s);
   const span = Math.round((Date.parse(v.end + 'T00:00:00Z') - Date.parse(v.date + 'T00:00:00Z')) / 86400000);
   const addDay = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
   const days = Array.from({ length: span }, (_, i) => addDay(v.date, i));
   const overlap = (i, r) => i.startUtcMs < r.endUtcMs && r.startUtcMs < i.endUtcMs;
   const ctx = { view: v };
+
+  let coreCtx = null;
+  try {
+   coreCtx = buildCoreContext(s, {
+    horizonStartUtcMs: v.startUtcMs,
+    horizonEndUtcMs: v.endUtcMs,
+    zone: v.zone,
+    reason: 'INITIAL',
+    missedSessionId: null
+   });
+  } catch (e) {
+   if ((e.code ?? e.message) !== 'RESOURCE_LIMIT') throw e;
+  }
+  const cutoffByTaskId = new Map((coreCtx?.cutoffs ?? []).map(c => [c.taskId, c]));
 
   const sessions = s.sessions.filter(x => overlap(x.interval, v)).sort((x, y) => x.interval.startUtcMs - y.interval.startUtcMs || x.id.localeCompare(y.id)).map(x => {
    const startLocal = calendarLocal(x.interval.startUtcMs, v.zone);
@@ -478,6 +854,16 @@ function buildV2Payload(a, q, ui, { ticket, now = Date.now(), review = null, err
    const risk = s.sessionRisks.find(r => r.sessionId === x.id);
    const history = a.sessionHistory(x.id);
    const editable = x.state === 'PLANNED' && !x.locked && x.planId === null && !s.historySessionIds.includes(x.id);
+   const intel = buildSessionIntelligence({
+    session: x,
+    taskById,
+    assessmentById,
+    objectiveById,
+    cutoffByTaskId,
+    riskReasons: risk?.reasons ?? [],
+    zone: v.zone,
+    isProposal: false
+   });
    return {
     ...x,
     startLocal,
@@ -488,6 +874,7 @@ function buildV2Payload(a, q, ui, { ticket, now = Date.now(), review = null, err
     riskReasons: risk?.reasons ?? [],
     history: history.slice(-20),
     editable,
+    ...intel,
     tickets: {
      lock: x.state === 'PLANNED' ? ticket('LockSession', { ...ctx, sessionId: x.id, locked: !x.locked }) : null,
      edit: editable ? ticket('PlaceSession', { ...ctx, sessionId: x.id, moduleId: x.moduleId }) : null,
@@ -503,18 +890,33 @@ function buildV2Payload(a, q, ui, { ticket, now = Date.now(), review = null, err
   const cap = capacity(s, v);
   const deadlines = s.deadlines.map(d => {
    const ac = a.assessmentCurrent(d.assessmentId);
+   const mod = a.module(d.moduleId);
    const officialLocal = d.official.kind === 'INSTANT' ? calendarLocal(d.official.utcMs, v.zone) : null;
+   const cls = classifyDeadline(ac);
+   const isExam = cls.category === 'EXAM';
+   const examStartLocal = isExam && officialLocal ? officialLocal : null;
+   const examEndLocal = isExam && d.official.kind === 'INSTANT'
+    ? calendarLocal(d.official.utcMs + 90 * 60000, v.zone)
+    : null;
    return {
     assessmentId: d.assessmentId,
     moduleId: d.moduleId,
+    moduleLabel: mod?.label ?? d.moduleId,
+    moduleCode: mod?.code ?? null,
     title: ac?.revision?.title ?? 'Assessment',
+    kind: ac?.revision?.kind ?? 'assignment',
+    weightBp: ac?.revision?.weight_bp ?? null,
+    category: cls.category,
+    classificationSource: cls.classificationSource,
     url: '/?module=' + encodeURIComponent(d.moduleId) + '&assessment=' + encodeURIComponent(d.assessmentId),
     official: d.official,
     officialLabel: labelTime(d.official),
     personalTarget: d.personalTarget,
     personalTargetLabel: d.personalTarget ? labelTime(d.personalTarget) : null,
     date: officialLocal ? officialLocal.slice(0, 10) : (d.official.kind === 'DATE_ONLY' ? d.official.date : null),
-    localTime: officialLocal ? officialLocal.slice(11) : null
+    localTime: officialLocal ? officialLocal.slice(11) : null,
+    examStartLocal,
+    examEndLocal
    };
   });
 
@@ -533,8 +935,13 @@ function buildV2Payload(a, q, ui, { ticket, now = Date.now(), review = null, err
   const commitments = s.commitments.map(r => {
    const kind = r.recurrence.kind;
    const zone = kind === 'ONCE' ? r.recurrence.interval.zone : r.recurrence.zone;
+   const parsed = parseCommitmentLabel(r.label);
    return {
     ...r,
+    label: parsed.cleanLabel,
+    rawLabel: r.label,
+    category: parsed.category,
+    classificationSource: parsed.classificationSource,
     description: describeCalendarRule(r.recurrence),
     startLocal: kind === 'ONCE' ? calendarLocal(r.recurrence.interval.startUtcMs, zone) : null,
     endLocal: kind === 'ONCE' ? calendarLocal(r.recurrence.interval.endUtcMs, zone) : null,
@@ -542,12 +949,182 @@ function buildV2Payload(a, q, ui, { ticket, now = Date.now(), review = null, err
    };
   });
 
-  const eligibleTasks = s.tasks.filter(t => t.eligible).map(t => ({
-   id: t.id,
-   moduleId: t.moduleId,
-   title: labels.get(t.id) ?? t.id,
-   remainingMinutes: t.remainingMinutes
+  const eligibleTasks = s.tasks.filter(t => t.eligible).map(t => {
+   const info = taskById.get(t.id);
+   const ac = t.assessmentId ? assessmentById.get(t.assessmentId) : null;
+   return {
+    id: t.id,
+    moduleId: t.moduleId,
+    title: info?.title ?? t.id,
+    remainingMinutes: t.remainingMinutes,
+    priority: t.priority,
+    splittable: !!t.splittable,
+    moduleCode: info?.moduleCode ?? null,
+    assessmentTitle: ac?.title ?? null
+   };
+  });
+
+  const activeProposals = (summary.activePlanProposals ?? []).slice(0, 1).map(row => {
+   const parsed = safeJsonParse(row.proposal_json, null);
+   if (!parsed?.candidate || !Array.isArray(parsed.candidate.sessions)) return null;
+   const baselineIds = new Set(s.sessions.map(x => x.id));
+   const isFresh = row.base_version === s.workspaceVersion;
+   const cmp = summarizePlanComparison({
+    a,
+    snapshot: s,
+    candidateSessions: parsed.candidate.sessions,
+    horizon: { startUtcMs: v.startUtcMs, endUtcMs: v.endUtcMs, zone: v.zone },
+    labels,
+    zone: v.zone
+   });
+   const proposedOverlaySessions = parsed.candidate.sessions
+    .filter(x => overlap(x.interval, v) && !baselineIds.has(x.id))
+    .map((x, idx) => {
+     const startLocal = calendarLocal(x.interval.startUtcMs, v.zone);
+     const endLocal = calendarLocal(x.interval.endUtcMs, v.zone);
+     const mod = x.moduleId === null ? null : a.module(x.moduleId);
+     const taskTitle = x.taskId === null ? null : (labels.get(x.taskId) ?? x.taskId);
+     const intel = buildSessionIntelligence({
+      session: x,
+      taskById,
+      assessmentById,
+      objectiveById,
+      cutoffByTaskId,
+      riskReasons: [],
+      zone: v.zone,
+      isProposal: true,
+      proposalMeta: parsed.request
+     });
+     return {
+      ...x,
+      id: `proposal-${row.id}-${x.id || idx}`,
+      proposalId: row.id,
+      isProposal: true,
+      startLocal,
+      endLocal,
+      title: taskTitle ?? mod?.label ?? 'Proposed session',
+      moduleLabel: mod?.label ?? 'Independent work',
+      moduleCode: mod?.code ?? null,
+      ...intel
+     };
+    });
+   const unscheduled = (parsed.candidate.unscheduled ?? []).map(u => ({
+    ...u,
+    title: u.taskId === null ? 'Independent session' : (labels.get(u.taskId) ?? u.taskId)
+   }));
+   return {
+    id: row.id,
+    recordedAtMs: row.recorded_at_ms,
+    solverStatus: row.solver_status,
+    reason: parsed.request?.reason ?? 'INITIAL',
+    isFresh,
+    proposedSessions: proposedOverlaySessions,
+    unscheduled,
+    shortfallMinutes: unscheduled.reduce((n, u) => n + (u.remainingMinutes ?? 0), 0),
+    comparison: cmp,
+    acceptTicket: isFresh ? ticket('AcceptPlan', {
+     view: v,
+     proposalId: row.id,
+     inputDigest: row.input_digest,
+     expectedWorkspaceVersion: row.base_version
+    }) : null,
+    rejectTicket: isFresh ? ticket('RejectPlan', { view: v, proposalId: row.id }) : null
+   };
+  }).filter(Boolean);
+
+  // Build transparent, strictly grounded calendar intelligence summary
+  const remainingMinutes = cap.status === 'READY' ? Math.round(cap.remainingMs / 60000) : null;
+  const openEligibleDemandMinutes = eligibleTasks.reduce((n, t) => n + t.remainingMinutes, 0);
+  const surplusOrShortfallMinutes = remainingMinutes !== null ? remainingMinutes - openEligibleDemandMinutes : null;
+
+  const missedInRange = sessions.filter(x => x.state === 'MISSED').map(x => ({
+   id: x.id,
+   title: x.title,
+   moduleCode: x.moduleCode,
+   startLocal: x.startLocal,
+   durationMinutes: Math.round((x.interval.endUtcMs - x.interval.startUtcMs) / 60000),
+   linkedAssessment: x.linkedAssessment,
+   replanTicket: x.tickets.replan
   }));
+
+  const conflicts = [];
+  if (cap.status === 'READY' && Array.isArray(cap.conflicts)) {
+   for (const cs of cap.conflicts) {
+    const sess = sessions.find(x => x.id === cs.id);
+    if (sess) {
+     conflicts.push({
+      kind: 'CAPACITY_CONFLICT',
+      severity: 'warning',
+      sessionId: sess.id,
+      taskId: sess.taskId,
+      title: sess.title,
+      detail: 'Planned session falls outside explicit free availability or overlaps a fixed commitment.'
+     });
+    }
+   }
+  }
+  for (const sess of sessions) {
+   if (sess.riskReasons.length > 0) {
+    conflicts.push({
+     kind: 'SESSION_RISK',
+     severity: 'warning',
+     sessionId: sess.id,
+     taskId: sess.taskId,
+     title: sess.title,
+     detail: `Academic status risk: ${sess.riskReasons.join(', ')}`
+    });
+   }
+  }
+  for (const c of cutoffByTaskId.values()) {
+   if (c.issues?.length) {
+    const taskInfo = taskById.get(c.taskId);
+    conflicts.push({
+     kind: 'UNRESOLVED_CUTOFF',
+     severity: 'info',
+     sessionId: null,
+     taskId: c.taskId,
+     title: taskInfo?.title ?? c.taskId,
+     detail: `Cutoff precision notice (${c.issues.map(x => x.replace(/_/g, ' ').toLowerCase()).join(', ')}). Confirm or set a personal target.`
+    });
+   }
+  }
+
+  const pendingCandidates = summary.recentCandidates.filter(c => c.review_state === 'PENDING');
+  const neuralAiPendingCount = pendingCandidates.filter(c => String(c.adapter_version ?? '').startsWith(provider.id)).length;
+  const deterministicPendingCount = pendingCandidates.length - neuralAiPendingCount;
+
+  const intelligence = {
+   capacitySufficiency: {
+    status: cap.status,
+    reason: cap.reason ?? null,
+    capacityMinutes: cap.status === 'READY' ? Math.round(cap.capacityMs / 60000) : null,
+    occupiedMinutes: cap.status === 'READY' ? Math.round(cap.occupiedMs / 60000) : null,
+    bookedMinutes: cap.status === 'READY' ? Math.round(cap.bookedMs / 60000) : null,
+    remainingMinutes,
+    openEligibleDemandMinutes,
+    surplusOrShortfallMinutes,
+    sufficient: surplusOrShortfallMinutes !== null ? surplusOrShortfallMinutes >= 0 : null
+   },
+   missedImpact: {
+    count: missedInRange.length,
+    totalMissedMinutes: missedInRange.reduce((n, m) => n + m.durationMinutes, 0),
+    sessions: missedInRange
+   },
+   conflicts,
+   protectedSummary: {
+    lockedCount: sessions.filter(x => x.locked && x.state === 'PLANNED').length,
+    completedCount: sessions.filter(x => x.state === 'COMPLETED').length,
+    manualCount: sessions.filter(x => x.planId === null).length,
+    historyLockedCount: sessions.filter(x => s.historySessionIds.includes(x.id)).length
+   },
+   aiSignals: {
+    pendingCandidatesCount: pendingCandidates.length,
+    neuralAiPendingCount,
+    deterministicPendingCount,
+    openChangeSetsCount: summary.openChangeSets.length,
+    activeProposalsCount: activeProposals.length
+   }
+  };
 
   const prev = { ...v, date: addDay(v.date, -span), end: v.date };
   const next = { ...v, date: v.end, end: addDay(v.end, span) };
@@ -578,7 +1155,9 @@ function buildV2Payload(a, q, ui, { ticket, now = Date.now(), review = null, err
     deadlines,
     availability,
     commitments,
-    eligibleTasks
+    eligibleTasks,
+    activeProposals,
+    intelligence
    }
   });
  }

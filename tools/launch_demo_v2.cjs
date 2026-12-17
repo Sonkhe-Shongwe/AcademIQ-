@@ -153,7 +153,7 @@ async function main() {
    moduleId: modOs,
    details: {
     title: 'Virtual Memory Midterm', kind: 'exam', weightBp: 3500,
-    officialTime: fromLocal(addDays(today, 12), '09:00', zone),
+    officialTime: fromLocal(addDays(today, 2), '13:30', zone),
     submissionDetails: 'Hall B2 · Closed book', origin: 'MANUAL', evidenceId: null
    }
   });
@@ -164,6 +164,15 @@ async function main() {
     title: 'Raft Consensus Implementation', kind: 'project', weightBp: 4000,
     officialTime: fromLocal(addDays(today, 5), '17:00', zone),
     submissionDetails: 'Automated Jepsen test suite', origin: 'MANUAL', evidenceId: null
+   }
+  });
+
+  const aComp1 = cmd('RegisterAssessment', ver(w, modComp, prog1, per1), {
+   moduleId: modComp,
+   details: {
+    title: 'Parser Generator Specification', kind: 'assignment', weightBp: 2000,
+    officialTime: { kind: 'DATE_ONLY', date: addDays(today, 4), original: null },
+    submissionDetails: 'Coursework repository tag', origin: 'MANUAL', evidenceId: null
    }
   });
 
@@ -179,109 +188,7 @@ async function main() {
    assessmentId: aEth1, state: 'COMPLETED', recordedAtUtcMs: Date.now() - 86400000 * 3
   });
 
-  // 4. Tasks
-  const t1 = cmd('CreateTask', ver(w, modOs, prog1, per1, aOs1), {
-   moduleId: modOs, assessmentId: aOs1, objectiveId: null, parentId: null,
-   title: 'Implement priority inheritance mutex', remainingMinutes: 240, priority: 'URGENT',
-   target: fromLocal(addDays(today, 3), '16:00', zone), splittable: true
-  });
-  const t2 = cmd('CreateTask', ver(w, modOs, prog1, per1, aOs2), {
-   moduleId: modOs, assessmentId: aOs2, objectiveId: null, parentId: null,
-   title: 'Revise multi-level page tables & TLB', remainingMinutes: 60, priority: 'HIGH',
-   target: fromLocal(addDays(today, 5), '18:00', zone), splittable: false
-  });
-  const t3 = cmd('CreateTask', ver(w, modDs, prog1, per1, aDs1), {
-   moduleId: modDs, assessmentId: aDs1, objectiveId: null, parentId: null,
-   title: 'Test leader election under network partition', remainingMinutes: 180, priority: 'HIGH',
-   target: fromLocal(addDays(today, 5), '16:00', zone), splittable: true
-  });
-  cmd('CreateTask', ver(w, modComp, prog1, per1), {
-   moduleId: modComp, assessmentId: null, objectiveId: null, parentId: null,
-   title: 'Resolve LR(1) shift-reduce table conflicts', remainingMinutes: 45, priority: 'HIGH',
-   target: fromLocal(addDays(today, -1), '17:00', zone), splittable: false
-  });
-  cmd('CreateTask', ver(w, modComp, prog1, per1), {
-   moduleId: modComp, assessmentId: null, objectiveId: null, parentId: null,
-   title: 'Trace LL(1) parser lookahead table', remainingMinutes: 45, priority: 'NORMAL',
-   target: { kind: 'UNKNOWN', original: null }, splittable: false
-  });
-  const tReading = cmd('CreateTask', ver(w), {
-   moduleId: null, assessmentId: null, objectiveId: null, parentId: null,
-   title: 'Organise semester reading archive & annotate peer papers', remainingMinutes: 45, priority: 'LOW',
-   target: fromLocal(addDays(today, 4), '18:00', zone), splittable: false
-  });
-
-  // 5. Availability, Commitments & Study Sessions across current week
-  cmd('SetAvailability', ver(w), {
-   ruleId: null, active: true,
-   recurrence: {
-    kind: 'WEEKLY', zone, weekdays: [1, 2, 3, 4, 5, 6, 7],
-    startLocal: '08:00', endLocal: '20:00',
-    fromDate: addDays(monday, -7), untilDate: addDays(monday, 45), excludedDates: [],
-    dstPolicy: 'REQUIRE_RESOLUTION'
-   }
-  });
-  cmd('SetCommitment', ver(w), {
-   commitmentId: null, label: 'CS301 Lecture & Lab', active: true,
-   recurrence: {
-    kind: 'WEEKLY', zone, weekdays: [1, 3, 5],
-    startLocal: '10:00', endLocal: '11:30',
-    fromDate: addDays(monday, -7), untilDate: addDays(monday, 45), excludedDates: [],
-    dstPolicy: 'REQUIRE_RESOLUTION'
-   }
-  });
-  cmd('SetCommitment', ver(w), {
-   commitmentId: null, label: 'CS304 Distributed Systems Seminar', active: true,
-   recurrence: {
-    kind: 'WEEKLY', zone, weekdays: [2, 4],
-    startLocal: '14:00', endLocal: '15:00',
-    fromDate: addDays(monday, -7), untilDate: addDays(monday, 45), excludedDates: [],
-    dstPolicy: 'REQUIRE_RESOLUTION'
-   }
-  });
-
-  const sessionCmd = (operation, payload) => step(tx => {
-   const id = `demo-${++seq}`;
-   const cmdArg = { workspaceId: w, commandId: id, operation, payload };
-   const aff = operation === 'RecordSessionEvent'
-    ? tx.academic.sessionEventAffected(cmdArg)
-    : tx.academic.manualSessionAffected(cmdArg);
-   const out = tx.academic.apply({
-    ...cmdArg,
-    expectedVersions: Object.fromEntries(aff.map(k => [k, tx.getVersion(k)]))
-   });
-   tx.writeReceipt(id, { operation, digest: sha(id), result: { out } });
-   return out;
-  });
-
-  const makeSession = (taskId, modId, dayStr, h1, m1, h2, m2, locked = false) => {
-   const tStart = `${String(h1).padStart(2, '0')}:${String(m1).padStart(2, '0')}`;
-   const tEnd = `${String(h2).padStart(2, '0')}:${String(m2).padStart(2, '0')}`;
-   return sessionCmd('PlaceSession', {
-    sessionId: null, moduleId: modId, taskId,
-    interval: {
-     startUtcMs: fromLocal(dayStr, tStart, zone).utcMs,
-     endUtcMs: fromLocal(dayStr, tEnd, zone).utcMs,
-     zone
-    },
-    locked
-   });
-  };
-
-  const sMon = makeSession(t1, modOs, monday, 8, 30, 9, 45, true);
-  sessionCmd('RecordSessionEvent', { sessionId: sMon, kind: 'COMPLETE', actualMinutes: 75 });
-
-  const sTue = makeSession(t3, modDs, addDays(monday, 1), 12, 0, 13, 30, false);
-  sessionCmd('RecordSessionEvent', { sessionId: sTue, kind: 'MISSED', actualMinutes: null });
-
-  // Today: short 30m block, extended 2h block, standard 60m block, and 45m long-title block
-  makeSession(null, modEth, today, 8, 15, 8, 45, false);
-  makeSession(t1, modOs, today, 11, 30, 13, 30, true);
-  makeSession(t2, modOs, today, 15, 30, 16, 30, false);
-  makeSession(tReading, null, today, 16, 45, 17, 30, false);
-  makeSession(t3, modDs, addDays(today, 1), 12, 0, 13, 30, false);
-
-  // 6. Curriculum DAG
+  // 4. Curriculum DAG (created before Tasks so tasks link directly to objectives)
   const cur = openCurriculumService(store, w);
   const topic1 = cur.createItem({
    commandId: 'demo-cur-1', moduleId: modOs, kind: 'TOPIC',
@@ -324,6 +231,159 @@ async function main() {
    commandId: 'demo-cur-ds-cov', itemId: dsObj1, revisionNo: 1, state: 'COVERED',
    expectedVersions: cur.itemScopeVersions(dsObj1)
   });
+
+  // 5. Tasks (linked to assessments + curriculum objectives + dependencies)
+  const workCmd = (operation, payload) => step(tx => {
+   const id = `demo-${++seq}`;
+   const cmdArg = { workspaceId: w, commandId: id, operation, payload };
+   const aff = tx.academic.workAffected(cmdArg);
+   const out = tx.academic.apply({
+    ...cmdArg,
+    expectedVersions: Object.fromEntries(aff.map(k => [k, tx.getVersion(k)]))
+   });
+   tx.writeReceipt(id, { operation, digest: sha(id), result: { out } });
+   return out;
+  });
+
+  const t0 = workCmd('CreateTask', {
+   moduleId: modOs, assessmentId: aOs1, objectiveId: null, parentId: null,
+   title: 'Draft lock ordering & starvation proof', remainingMinutes: 45, priority: 'HIGH',
+   target: fromLocal(addDays(today, 2), '12:00', zone), splittable: false
+  });
+
+  const t1 = workCmd('CreateTask', {
+   moduleId: modOs, assessmentId: aOs1, objectiveId: null, parentId: null,
+   title: 'Implement priority inheritance mutex', remainingMinutes: 240, priority: 'URGENT',
+   target: fromLocal(addDays(today, 3), '16:00', zone), splittable: true
+  });
+  workCmd('SetDependency', {
+   predecessorId: t0, successorId: t1, action: 'ADD', crossModuleConfirmed: false
+  });
+
+  const t2 = workCmd('CreateTask', {
+   moduleId: modOs, assessmentId: aOs2, objectiveId: null, parentId: null,
+   title: 'Revise multi-level page tables & TLB', remainingMinutes: 60, priority: 'HIGH',
+   target: fromLocal(addDays(today, 2), '12:30', zone), splittable: false
+  });
+  const t3 = workCmd('CreateTask', {
+   moduleId: modDs, assessmentId: aDs1, objectiveId: null, parentId: null,
+   title: 'Test leader election under network partition', remainingMinutes: 180, priority: 'HIGH',
+   target: fromLocal(addDays(today, 5), '16:00', zone), splittable: true
+  });
+  workCmd('CreateTask', {
+   moduleId: modComp, assessmentId: aComp1, objectiveId: null, parentId: null,
+   title: 'Resolve LR(1) shift-reduce table conflicts', remainingMinutes: 90, priority: 'NORMAL',
+   target: { kind: 'UNKNOWN', original: null }, splittable: true
+  });
+  const tReading = workCmd('CreateTask', {
+   moduleId: null, assessmentId: null, objectiveId: null, parentId: null,
+   title: 'Organise semester reading archive & annotate peer papers', remainingMinutes: 45, priority: 'LOW',
+   target: fromLocal(addDays(today, 4), '18:00', zone), splittable: false
+  });
+
+  // 6. Availability, Categorized Commitments & Study Sessions across current week
+  cmd('SetAvailability', ver(w), {
+   ruleId: null, active: true,
+   recurrence: {
+    kind: 'WEEKLY', zone, weekdays: [1, 2, 3, 4, 5, 6, 7],
+    startLocal: '08:00', endLocal: '20:00',
+    fromDate: addDays(monday, -7), untilDate: addDays(monday, 45), excludedDates: [],
+    dstPolicy: 'REQUIRE_RESOLUTION'
+   }
+  });
+  cmd('SetCommitment', ver(w), {
+   commitmentId: null, label: '[LECTURE] CS301 Operating Systems Lecture', active: true,
+   recurrence: {
+    kind: 'WEEKLY', zone, weekdays: [1, 3, 5],
+    startLocal: '09:00', endLocal: '10:30',
+    fromDate: addDays(monday, -7), untilDate: addDays(monday, 45), excludedDates: [],
+    dstPolicy: 'REQUIRE_RESOLUTION'
+   }
+  });
+  cmd('SetCommitment', ver(w), {
+   commitmentId: null, label: '[TUTORIAL] CS304 Distributed Systems Lab', active: true,
+   recurrence: {
+    kind: 'WEEKLY', zone, weekdays: [2, 4],
+    startLocal: '10:00', endLocal: '11:30',
+    fromDate: addDays(monday, -7), untilDate: addDays(monday, 45), excludedDates: [],
+    dstPolicy: 'REQUIRE_RESOLUTION'
+   }
+  });
+  cmd('SetCommitment', ver(w), {
+   commitmentId: null, label: '[OTHER] CS310 Compiler Study Syndicate', active: true,
+   recurrence: {
+    kind: 'WEEKLY', zone, weekdays: [2, 4],
+    startLocal: '10:30', endLocal: '11:30',
+    fromDate: addDays(monday, -7), untilDate: addDays(monday, 45), excludedDates: [],
+    dstPolicy: 'REQUIRE_RESOLUTION'
+   }
+  });
+  cmd('SetCommitment', ver(w), {
+   commitmentId: null, label: '[PERSONAL] Campus Athletics & Recovery', active: true,
+   recurrence: {
+    kind: 'WEEKLY', zone, weekdays: [1, 3, 5],
+    startLocal: '17:30', endLocal: '18:30',
+    fromDate: addDays(monday, -7), untilDate: addDays(monday, 45), excludedDates: [],
+    dstPolicy: 'REQUIRE_RESOLUTION'
+   }
+  });
+  cmd('SetCommitment', ver(w), {
+   commitmentId: null, label: '[EXAM] CS301 Mid-Semester Quiz Sitting', active: true,
+   recurrence: {
+    kind: 'ONCE',
+    interval: {
+     startUtcMs: fromLocal(addDays(monday, 3), '14:00', zone).utcMs,
+     endUtcMs: fromLocal(addDays(monday, 3), '15:30', zone).utcMs,
+     zone
+    }
+   }
+  });
+
+  const sessionCmd = (operation, payload) => step(tx => {
+   const id = `demo-${++seq}`;
+   const cmdArg = { workspaceId: w, commandId: id, operation, payload };
+   const aff = operation === 'RecordSessionEvent'
+    ? tx.academic.sessionEventAffected(cmdArg)
+    : tx.academic.manualSessionAffected(cmdArg);
+   const out = tx.academic.apply({
+    ...cmdArg,
+    expectedVersions: Object.fromEntries(aff.map(k => [k, tx.getVersion(k)]))
+   });
+   tx.writeReceipt(id, { operation, digest: sha(id), result: { out } });
+   return out;
+  });
+
+  const makeSession = (taskId, modId, dayStr, h1, m1, h2, m2, locked = false) => {
+   const tStart = `${String(h1).padStart(2, '0')}:${String(m1).padStart(2, '0')}`;
+   const tEnd = `${String(h2).padStart(2, '0')}:${String(m2).padStart(2, '0')}`;
+   return sessionCmd('PlaceSession', {
+    sessionId: null, moduleId: modId, taskId,
+    interval: {
+     startUtcMs: fromLocal(dayStr, tStart, zone).utcMs,
+     endUtcMs: fromLocal(dayStr, tEnd, zone).utcMs,
+     zone
+    },
+    locked
+   });
+  };
+
+  // Completed locked session on Monday 08:00-08:45 (never overlaps Mon 09:00 lecture), then complete t0
+  const sMon = makeSession(t0, modOs, monday, 8, 0, 8, 45, true);
+  sessionCmd('RecordSessionEvent', { sessionId: sMon, kind: 'COMPLETE', actualMinutes: 45 });
+  workCmd('CompleteTask', { taskId: t0 });
+
+  // Missed session on Tuesday 12:00-13:30 (does not consume capacity, fuels Missed-Session intelligence)
+  const sTue = makeSession(t3, modDs, addDays(monday, 1), 12, 0, 13, 30, false);
+  sessionCmd('RecordSessionEvent', { sessionId: sTue, kind: 'MISSED', actualMinutes: null });
+
+  // Today: short 30m independent block (18:45-19:15), extended 2h assignment block (11:30-13:30),
+  // 60m exam revision (15:30-16:30), and 45m long-title independent task (16:45-17:30)
+  makeSession(null, modEth, today, 18, 45, 19, 15, false);
+  makeSession(t1, modOs, today, 11, 30, 13, 30, true);
+  makeSession(t2, modOs, today, 15, 30, 16, 30, false);
+  makeSession(tReading, null, today, 16, 45, 17, 30, false);
+  // Tomorrow: 90m manual block of t3 (leaving 90m of t3 + 120m of t1 + 90m unresolved-cutoff t4 for PreviewPlan!)
+  makeSession(t3, modDs, addDays(today, 1), 15, 45, 17, 15, false);
 
   // 7. Documents, Extraction & Local AI
   const srcOs = cmd('RegisterSource', ver(w), {
@@ -393,6 +453,25 @@ async function main() {
     candidateIds: cands.slice(0, 3).map(c => c.id),
     expectedVersions: step(tx => tx.academic.previewBaseVersions(modOs, cands.slice(0, 3).map(c => c.id)))
    });
+  }
+
+  // 8. Persist one real PROPOSED plan_revision for immediate AI_PROPOSED overlay & before-vs-after visual comparison
+  const weekPreview = step(tx => tx.academic.planPreview({
+   contractVersion: 1,
+   workspaceId: w,
+   commandId: 'demo-plan-preview',
+   operation: 'PreviewPlan',
+   expectedVersions: { [w]: tx.getVersion(w) },
+   payload: {
+    horizonStartUtcMs: fromLocal(monday, '00:00', zone).utcMs,
+    horizonEndUtcMs: fromLocal(addDays(monday, 7), '00:00', zone).utcMs,
+    zone,
+    reason: 'INITIAL',
+    missedSessionId: null
+   }
+  }));
+  if (!weekPreview?.candidate) {
+   throw Error('DEMO_PLAN_PREVIEW_FAILED: ' + (weekPreview?.reason ?? 'UNKNOWN'));
   }
 
   store.close();

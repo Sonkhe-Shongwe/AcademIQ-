@@ -2,6 +2,7 @@
 // Trusted calendar presentation over existing scoped read/command ports.
 // No direct SQL, renderer-supplied proposal body, or new scheduling policy.
 const {fromLocal,labelTime}=require('../core/typed_time.cjs');
+const {COMMITMENT_CATEGORIES,encodeCommitmentLabel}=require('../core/event_classification.cjs');
 const {interval,recurrence}=require('../core/planning_inputs.cjs');
 const {capacity}=require('./calendar_capacity.cjs');
 const {renderTimetable}=require('./calendar_timetable.cjs');
@@ -142,13 +143,16 @@ function command(action,c,one,checked,a,form){
  if(action==='SetAvailability'||action==='SetCommitment'){
   const commitment=action==='SetCommitment',kind=c.kind,z=c.zone;
   if(!['ONCE','WEEKLY'].includes(kind))fail();
-  allowed([...(commitment?['label']:[]),'active',...(kind==='ONCE'?['start','end']:['weekdays','startLocal','endLocal','fromDate','untilDate','excludedDates'])]);
+  allowed([...(commitment?['label','category']:[]),'active',...(kind==='ONCE'?['start','end']:['weekdays','startLocal','endLocal','fromDate','untilDate','excludedDates'])]);
   let r;if(kind==='ONCE')r={kind,interval:intervalFrom(z)};else{
    const ds=one('weekdays');if(!/^[1-7](,[1-7]){0,6}$/.test(ds))fail();
    const excluded=one('excludedDates').trim();
    r={kind,zone:z,weekdays:ds.split(',').map(Number),startLocal:one('startLocal'),endLocal:one('endLocal'),fromDate:one('fromDate'),untilDate:one('untilDate')||null,excludedDates:excluded?excluded.split(',').map(x=>x.trim()):[],dstPolicy:'REQUIRE_RESOLUTION'};
   }
-  return result({...(commitment?{commitmentId:c.commitmentId,label:one('label')}:{ruleId:c.ruleId}),recurrence:recurrence(r),active:checked('active')});
+  const rawCategory=commitment&&form.has('category')?one('category').trim().toUpperCase():'';
+  if(rawCategory!==''&&!COMMITMENT_CATEGORIES.includes(rawCategory))fail();
+  const label=commitment?(rawCategory?encodeCommitmentLabel(one('label'),rawCategory):one('label')):null;
+  return result({...(commitment?{commitmentId:c.commitmentId,label}:{ruleId:c.ruleId}),recurrence:recurrence(r),active:checked('active')});
  }
  if(action==='PlaceSession'){
   allowed(['taskId','start','end','locked']);const k=one('taskId')||null,t=k===null?null:s.tasks.find(x=>x.id===k&&x.eligible);

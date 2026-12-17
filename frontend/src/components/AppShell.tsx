@@ -73,6 +73,21 @@ export function AppShell({ state, children }: AppShellProps) {
   }, [mobileOpen]);
   const { route, summary, searchIndex } = state;
   const counts = summary?.counts;
+  const isCalendarView = route.view === 'calendar';
+  const [calendarFocus, setCalendarFocus] = useState(false);
+
+  useEffect(() => {
+    if (!isCalendarView) {
+      setCalendarFocus(false);
+      return;
+    }
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent<{ active?: boolean }>).detail;
+      setCalendarFocus((prev) => (typeof detail?.active === 'boolean' ? detail.active : !prev));
+    };
+    window.addEventListener('academiq:calendar-focus', handler);
+    return () => window.removeEventListener('academiq:calendar-focus', handler);
+  }, [isCalendarView]);
 
   const isCurrent = (key: string) => {
     if (key === 'overview') return route.view === 'overview';
@@ -140,7 +155,7 @@ export function AppShell({ state, children }: AppShellProps) {
 
   return (
     <TooltipProvider>
-      <div className={`workspace-shell${railCollapsed ? ' is-rail-collapsed' : ''}`}>
+      <div className={`workspace-shell${railCollapsed ? ' is-rail-collapsed' : ''}${isCalendarView && calendarFocus ? ' is-calendar-focus' : ''}`}>
         {mobileOpen && (
           <div
             className="mobile-nav-backdrop"
@@ -278,7 +293,7 @@ export function AppShell({ state, children }: AppShellProps) {
             </div>
           </div>
 
-          <main id="main" tabIndex={-1}>
+          <main id="main" tabIndex={-1} className={isCalendarView ? 'is-calendar-canvas' : undefined}>
             {children}
           </main>
         </div>

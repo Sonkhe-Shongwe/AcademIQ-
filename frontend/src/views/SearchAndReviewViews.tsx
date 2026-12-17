@@ -1,5 +1,7 @@
-import { AlertTriangle, ArrowRight, Search } from 'lucide-react';
+import { AlertTriangle, ArrowRight, CheckCircle2, Lock, RotateCcw, Search, Sparkles } from 'lucide-react';
 import type { V2State } from '../types';
+import { formatClockMinutes, useTimePreferences } from '../lib/time';
+import { minsFromIso } from '../lib/categories';
 import { CheckField, Field, SignedForm } from '../components/SignedForm';
 import { StatusBadge } from '../components/StatusBadge';
 
@@ -79,50 +81,197 @@ export function ReviewPreviewView({ state }: { state: V2State }) {
     const r = review.result;
     const names = review.labels ?? {};
     const nameOf = (id: string | null) => (id === null ? 'Independent session' : names[id] ?? id);
+    const cmp = review.comparison;
+    const zone = review.zone ?? 'UTC';
+    const { timeFormat } = useTimePreferences(zone);
+
+    const diffBadge = (diffKind: string) => {
+      if (diffKind === 'NEW') return { tone: 'ai', label: 'New slot' };
+      if (diffKind === 'RETIRED') return { tone: 'danger', label: 'Replaced' };
+      if (diffKind === 'PROTECTED') return { tone: 'success', label: 'Protected' };
+      return { tone: 'neutral', label: 'Unchanged' };
+    };
+
     return (
-      <div style={{ display: 'grid', gap: 18 }}>
+      <div style={{ display: 'grid', gap: 16 }}>
         <header className="workspace-hero">
           <div>
-            <h1>Review proposed plan</h1>
-            <p role="status">Solver status: {r.solverStatus} · Confirmed sessions remain unchanged until you accept.</p>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+              <span className="provenance-pill" data-kind="SOLVER_PROPOSAL">Deterministic solver proposal</span>
+              <StatusBadge state={r.solverStatus} />
+            </div>
+            <h1>Review proposed schedule</h1>
+            <p role="status">
+              Confirmed sessions remain unchanged until you accept. Zone: {zone}
+              {review.viewRange ? ` · ${review.viewRange.date} to ${review.viewRange.end}` : ''}.
+            </p>
           </div>
           <a className="btn btn-secondary btn-sm" href={review.cancelHref}>Return to confirmed calendar</a>
         </header>
 
+        {r.preferences && (
+          <section className="notice-banner" data-tone="ai">
+            <Sparkles size={16} aria-hidden="true" style={{ flex: 'none', marginTop: 2 }} />
+            <span>
+              Scheduling preferences applied to newly generated work: <strong>{r.preferences.bufferMinutes} min buffer</strong>
+              {r.preferences.preferredWindows?.length
+                ? ` · ${r.preferences.preferredWindows.length} preferred window(s) (soft bias only)`
+                : ' · No preferred windows specified'}
+              . Protected sessions remain unchanged.
+            </span>
+          </section>
+        )}
+
         {!r.candidate ? (
-          <section className="panel">
-            <p>Unable to produce an acceptable proposal: <strong>{r.reason ?? 'UNKNOWN'}</strong></p>
+          <section className="panel" style={{ display: 'grid', gap: 12 }}>
+            <div className="notice-banner" data-tone="warning">
+              <AlertTriangle size={18} aria-hidden="true" />
+              <span>Unable to produce an acceptable proposal: <strong>{r.reason ?? 'UNKNOWN'}</strong></span>
+            </div>
+            <div>
+              <a className="btn btn-secondary" href={review.cancelHref}>Return to calendar</a>
+            </div>
           </section>
         ) : (
-          <div className="dashboard-grid">
-            <section className="panel">
-              <h2 style={{ marginBottom: 10 }}>Proposed sessions ({r.candidate.sessions.length})</h2>
-              <ul className="clean-list">
-                {r.candidate.sessions.slice(0, 30).map((s: any, i: number) => (
-                  <li key={i} className="row-card">
-                    <div>
-                      <strong>{nameOf(s.taskId)}</strong>
-                      <small className="muted mono" style={{ display: 'block' }}>
-                        {new Date(s.interval.startUtcMs).toISOString().slice(0, 16)} → {new Date(s.interval.endUtcMs).toISOString().slice(0, 16)}
-                      </small>
-                    </div>
-                    <StatusBadge state={s.state} locked={s.locked} />
-                  </li>
-                ))}
-              </ul>
-            </section>
+          <>
+            {cmp && (
+              <div className="kpi-strip" style={{ marginBottom: 0 }}>
+                <div className="kpi-tile">
+                  <span className="kpi-icon is-ai"><Sparkles size={17} aria-hidden="true" /></span>
+                  <div>
+                    <span className="kpi-label">New proposed sessions</span>
+                    <strong className="kpi-value">+{cmp.added.length}</strong>
+                  </div>
+                </div>
+                <div className="kpi-tile">
+                  <span className="kpi-icon"><RotateCcw size={17} aria-hidden="true" /></span>
+                  <div>
+                    <span className="kpi-label">Replaced unconfirmed</span>
+                    <strong className="kpi-value">{cmp.removed.length}</strong>
+                  </div>
+                </div>
+                <div className="kpi-tile">
+                  <span className="kpi-icon"><Lock size={17} aria-hidden="true" /></span>
+                  <div>
+                    <span className="kpi-label">Protected untouched</span>
+                    <strong className="kpi-value">{cmp.protected.length}</strong>
+                  </div>
+                </div>
+                <div className="kpi-tile">
+                  <span className="kpi-icon"><CheckCircle2 size={17} aria-hidden="true" /></span>
+                  <div>
+                    <span className="kpi-label">Unscheduled shortfall</span>
+                    <strong className="kpi-value">{cmp.shortfallMinutes ?? 0} min</strong>
+                  </div>
+                </div>
+              </div>
+            )}
 
-            <section className="panel" style={{ display: 'grid', gap: 12 }}>
-              <h2>Unscheduled work &amp; decision</h2>
-              <p className="muted">
-                Total shortfall: {r.candidate.unscheduled.reduce((n: number, u: any) => n + u.remainingMinutes, 0)} minutes
-              </p>
+            <section className="panel" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+              <div>
+                <strong>Confirm or reject this proposal</strong>
+                <p className="muted" style={{ margin: '3px 0 0', fontSize: '0.84rem' }}>
+                  {cmp
+                    ? `Active planned study minutes: ${cmp.baselineMinutes} min → ${cmp.proposedMinutes} min.`
+                    : `${r.candidate.sessions.length} session(s) in proposed horizon.`}
+                </p>
+              </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                 <SignedForm ticket={review.acceptTicket} submitLabel="Accept proposal" />
                 <SignedForm ticket={review.rejectTicket} submitLabel="Reject proposal" submitVariant="secondary" />
               </div>
             </section>
-          </div>
+
+            {cmp && cmp.days.length > 0 && (
+              <section className="panel" style={{ display: 'grid', gap: 12 }}>
+                <div className="panel-head" style={{ marginBottom: 0 }}>
+                  <div className="panel-head-title">
+                    <Sparkles aria-hidden="true" />
+                    <h2>Visual before vs. proposed comparison</h2>
+                  </div>
+                  <span className="muted" style={{ fontSize: '0.82rem' }}>{cmp.days.length} day(s) affected</span>
+                </div>
+
+                <div className="plan-compare-days">
+                  {cmp.days.map((dayGroup: any) => (
+                    <div key={dayGroup.date} className="plan-compare-day-card">
+                      <strong style={{ fontSize: '0.9rem' }}>{dayGroup.date}</strong>
+                      <div className="plan-compare-cols">
+                        <div className="plan-compare-col">
+                          <span className="muted" style={{ fontSize: '0.76rem', fontWeight: 700, textTransform: 'uppercase' }}>
+                            Current confirmed ({dayGroup.before.length})
+                          </span>
+                          {dayGroup.before.length === 0 ? (
+                            <span className="muted" style={{ fontSize: '0.8rem' }}>No confirmed sessions</span>
+                          ) : (
+                            dayGroup.before.map((item: any, idx: number) => {
+                              const b = diffBadge(item.diffKind);
+                              return (
+                                <div key={`${item.id}-${idx}`} className="plan-diff-row" data-diff={item.diffKind}>
+                                  <div style={{ minWidth: 0 }}>
+                                    <strong style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                      {item.title}
+                                    </strong>
+                                    <small className="muted mono">
+                                      {formatClockMinutes(minsFromIso(item.startLocal), timeFormat)}–{formatClockMinutes(minsFromIso(item.endLocal), timeFormat)} ({item.durationMinutes}m)
+                                    </small>
+                                  </div>
+                                  <span className="state-pill" data-tone={b.tone} style={{ fontSize: '0.7rem' }}>{b.label}</span>
+                                </div>
+                              );
+                            })
+                          )}
+                        </div>
+
+                        <div className="plan-compare-col">
+                          <span className="muted" style={{ fontSize: '0.76rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--royal)' }}>
+                            Proposed schedule ({dayGroup.after.length})
+                          </span>
+                          {dayGroup.after.length === 0 ? (
+                            <span className="muted" style={{ fontSize: '0.8rem' }}>No sessions</span>
+                          ) : (
+                            dayGroup.after.map((item: any, idx: number) => {
+                              const b = diffBadge(item.diffKind);
+                              return (
+                                <div key={`${item.id}-${idx}`} className="plan-diff-row" data-diff={item.diffKind}>
+                                  <div style={{ minWidth: 0 }}>
+                                    <strong style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                      {item.title}
+                                    </strong>
+                                    <small className="muted mono">
+                                      {formatClockMinutes(minsFromIso(item.startLocal), timeFormat)}–{formatClockMinutes(minsFromIso(item.endLocal), timeFormat)} ({item.durationMinutes}m)
+                                    </small>
+                                  </div>
+                                  <span className="state-pill" data-tone={b.tone} style={{ fontSize: '0.7rem' }}>{b.label}</span>
+                                </div>
+                              );
+                            })
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {cmp && cmp.unscheduled.length > 0 && (
+              <section className="panel" style={{ display: 'grid', gap: 10 }}>
+                <h2>Unscheduled shortfall ({cmp.shortfallMinutes} min)</h2>
+                <ul className="clean-list">
+                  {cmp.unscheduled.map((u: any, idx: number) => (
+                    <li key={idx} className="row-card">
+                      <div>
+                        <strong>{u.title ?? nameOf(u.taskId)}</strong>
+                        <small className="muted" style={{ display: 'block' }}>Reason: {u.reason}</small>
+                      </div>
+                      <span className="state-pill" data-tone="warning">{u.remainingMinutes} min</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </>
         )}
       </div>
     );

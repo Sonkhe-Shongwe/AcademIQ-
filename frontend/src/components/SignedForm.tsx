@@ -10,6 +10,7 @@ interface SignedFormProps {
   submittingLabel?: string;
   submitVariant?: 'primary' | 'secondary' | 'danger' | 'ghost';
   submitSize?: 'sm' | 'md';
+  submitDisabled?: boolean;
   onSubmit?: (e: React.FormEvent<HTMLFormElement>) => void;
 }
 
@@ -22,6 +23,7 @@ export function SignedForm({
   submittingLabel,
   submitVariant = 'primary',
   submitSize = 'md',
+  submitDisabled = false,
   onSubmit
 }: SignedFormProps) {
   const [submitting, setSubmitting] = useState(false);
@@ -49,7 +51,7 @@ export function SignedForm({
       {children}
       {submitLabel && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <button type="submit" className={btnCls} disabled={submitting}>
+          <button type="submit" className={btnCls} disabled={submitting || submitDisabled}>
             {submitting && <Loader2 size={15} className="spin" aria-hidden="true" />}
             <span>{submitting ? (submittingLabel ?? `${submitLabel}…`) : submitLabel}</span>
           </button>
