@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Bell, CheckSquare, Clock, LayoutList, Columns3, Plus } from 'lucide-react';
 import type { V2State } from '../types';
+import { formatLocalDateTime, formatTypedTimeDisplay, shortZoneLabel, useTimePreferences } from '../lib/time';
 import { CheckField, Field, SelectField, SignedForm } from '../components/SignedForm';
 import { StatusBadge } from '../components/StatusBadge';
 
@@ -28,6 +29,7 @@ const TARGET_KIND_LABELS: Record<string, string> = {
 
 export function TasksHubView({ state }: { state: V2State }) {
   const { find = '', status = '', page = 0, items = [], hasMore = false, createTicketsByModule = {} } = state.data;
+  const { timeFormat, activeZone } = useTimePreferences(state.summary?.workspace?.zone);
   const [layout, setLayout] = useState<'list' | 'board'>('list');
   const [targetMod, setTargetMod] = useState('');
   const [minutesPreset, setMinutesPreset] = useState('45');
@@ -147,7 +149,8 @@ export function TasksHubView({ state }: { state: V2State }) {
                   <div style={{ minWidth: 0 }}>
                     <strong>{t.title}</strong>
                     <small className="muted" style={{ display: 'block', marginTop: 2 }}>
-                      {t.module ? `${t.code ? `${t.code} · ` : ''}${t.module}` : 'Independent work'} · {t.timeLabel} · {t.remaining_minutes} min remaining
+                      {t.module ? `${t.code ? `${t.code} · ` : ''}${t.module}` : 'Independent work'} ·{' '}
+                      {formatTypedTimeDisplay(t.timeObj, t.timeLabel, activeZone, timeFormat)} · {t.remaining_minutes} min remaining
                     </small>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -252,21 +255,18 @@ export function TasksHubView({ state }: { state: V2State }) {
 
 export function RemindersView({ state }: { state: V2State }) {
   const { page, customDelivery } = state.data;
+  const { timeFormat, activeZone } = useTimePreferences(page?.zone ?? state.summary?.workspace?.zone);
   const [filter, setFilter] = useState<'ALL' | 'OVERDUE' | 'DUE' | 'UPCOMING'>('ALL');
   const items = (page?.items ?? []).filter((i: any) => filter === 'ALL' || i.timing === filter);
-  const fmt = new Intl.DateTimeFormat('en-GB', {
-    timeZone: page?.zone ?? 'UTC',
-    dateStyle: 'medium',
-    timeStyle: 'medium'
-  });
+  const displayZone = shortZoneLabel(activeZone);
 
   return (
-    <div style={{ display: 'grid', gap: 18 }}>
+    <div style={{ display: 'grid', gap: 16 }}>
       <header className="workspace-hero">
         <div>
           <h1 id="reminder-fallback-heading">In-app reminders</h1>
           <p>
-            As of <time dateTime={new Date(page.asOfUtcMs).toISOString()}>{fmt.format(page.asOfUtcMs)}</time> · {page.zone}
+            As of <time dateTime={new Date(page.asOfUtcMs).toISOString()}>{formatLocalDateTime(page.asOfUtcMs, activeZone, timeFormat, activeZone)}</time> · {displayZone}
           </p>
         </div>
         <div className="hero-actions">
@@ -318,9 +318,9 @@ export function RemindersView({ state }: { state: V2State }) {
               </div>
               <p className="muted" style={{ fontSize: '0.86rem', margin: 0 }}>
                 {TARGET_KIND_LABELS[item.target.kind] ?? item.target.kind} ·{' '}
-                <time dateTime={new Date(item.triggerUtcMs).toISOString()}>{fmt.format(item.triggerUtcMs)}</time>
+                <time dateTime={new Date(item.triggerUtcMs).toISOString()}>{formatLocalDateTime(item.triggerUtcMs, activeZone, timeFormat, activeZone)}</time>
                 {item.sessionStartUtcMs !== null && (
-                  <> · Session starts <time dateTime={new Date(item.sessionStartUtcMs).toISOString()}>{fmt.format(item.sessionStartUtcMs)}</time></>
+                  <> · Session starts <time dateTime={new Date(item.sessionStartUtcMs).toISOString()}>{formatLocalDateTime(item.sessionStartUtcMs, activeZone, timeFormat, activeZone)}</time></>
                 )}
               </p>
               <p className="muted" style={{ fontSize: '0.83rem', margin: 0 }}>

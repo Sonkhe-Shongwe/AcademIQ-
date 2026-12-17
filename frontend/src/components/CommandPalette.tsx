@@ -1,6 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Search, SunMoon, X } from 'lucide-react';
+import { ArrowUpRight, Clock, Search, SunMoon, X } from 'lucide-react';
 import type { SearchIndex } from '../types';
+import {
+  type DisplayZoneChoice,
+  type TimeFormatChoice,
+  deviceTimeZone,
+  useTimePreferences
+} from '../lib/time';
+import { notifyToast } from './ToastBanner';
+import { Tooltip } from './Tooltip';
 
 export type ThemeChoice = 'system' | 'light' | 'dark';
 
@@ -33,14 +41,23 @@ export function applyTheme(theme: ThemeChoice) {
 interface WorkspaceControlsProps {
   searchIndex: SearchIndex;
   navItems: Array<{ label: string; href: string }>;
+  workspaceZone?: string;
 }
 
-export function WorkspaceControls({ searchIndex, navItems }: WorkspaceControlsProps) {
+export function WorkspaceControls({ searchIndex, navItems, workspaceZone = 'UTC' }: WorkspaceControlsProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [panel, setPanel] = useState<'search' | 'theme'>('search');
   const [term, setTerm] = useState('');
   const [theme, setTheme] = useState<ThemeChoice>(() => readSavedTheme());
+  const { timeFormat, displayZone, setTimeFormat, setDisplayZone } = useTimePreferences(workspaceZone);
+  const hostZone = deviceTimeZone();
+
+  useEffect(() => {
+    const onOpenPrefs = () => openPanel('theme');
+    window.addEventListener('academiq:open-preferences', onOpenPrefs);
+    return () => window.removeEventListener('academiq:open-preferences', onOpenPrefs);
+  }, []);
 
   useEffect(() => {
     applyTheme(theme);
@@ -99,31 +116,36 @@ export function WorkspaceControls({ searchIndex, navItems }: WorkspaceControlsPr
   return (
     <div id="workspace-controls">
       <div className="chrome-actions">
-        <button
-          type="button"
-          className="command-trigger"
-          aria-label="Search AcademIQ"
-          aria-keyshortcuts="Control+K Meta+K"
-          onClick={() => openPanel('search')}
-        >
-          <Search size={16} aria-hidden="true" />
-          <span>Search AcademIQ</span>
-          <kbd>Ctrl K</kbd>
-        </button>
-        <button
-          type="button"
-          className="icon-button"
-          aria-label="Appearance"
-          title="Appearance"
-          onClick={() => openPanel('theme')}
-        >
-          <SunMoon size={18} aria-hidden="true" />
-        </button>
+        <Tooltip content="Quick search (Ctrl+K)">
+          <button
+            type="button"
+            className="command-trigger"
+            aria-label="Search AcademIQ"
+            aria-keyshortcuts="Control+K Meta+K"
+            onClick={() => openPanel('search')}
+          >
+            <Search size={16} aria-hidden="true" />
+            <span>Search AcademIQ</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+        </Tooltip>
+        <Tooltip content="Appearance & clock preferences">
+          <button
+            type="button"
+            className="icon-button"
+            aria-label="Appearance"
+            title="Appearance"
+            onClick={() => openPanel('theme')}
+          >
+            <SunMoon size={18} aria-hidden="true" />
+          </button>
+        </Tooltip>
       </div>
 
       <dialog
         ref={dialogRef}
         className="v2-dialog command-dialog"
+        data-mode={panel}
         aria-labelledby="command-title"
         onCancel={(e) => {
           e.preventDefault();
@@ -154,7 +176,7 @@ export function WorkspaceControls({ searchIndex, navItems }: WorkspaceControlsPr
             <fieldset className="v2-fieldset">
               <legend>Colour palette</legend>
               {THEMES.map(([value, label, desc]) => (
-                <label key={value} className="check-label" style={{ padding: '6px 0', alignItems: 'flex-start' }}>
+                <label key={value} className="check-label" style={{ padding: '5px 0', alignItems: 'flex-start' }}>
                   <input
                     type="radio"
                     name="theme"
@@ -163,6 +185,7 @@ export function WorkspaceControls({ searchIndex, navItems }: WorkspaceControlsPr
                     onChange={() => {
                       setTheme(value);
                       applyTheme(value);
+                      notifyToast(`Theme set to ${label}`);
                     }}
                     style={{ marginTop: 3 }}
                   />
@@ -172,6 +195,59 @@ export function WorkspaceControls({ searchIndex, navItems }: WorkspaceControlsPr
                   </span>
                 </label>
               ))}
+            </fieldset>
+
+            <fieldset className="v2-fieldset">
+              <legend style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <Clock size={14} aria-hidden="true" />
+                <span>Clock &amp; local time</span>
+              </legend>
+              <div style={{ display: 'grid', gap: 6 }}>
+                {([
+                  ['24h', '24-hour clock', 'e.g. 14:30'],
+                  ['12h', '12-hour clock', 'e.g. 2:30 PM']
+                ] as Array<[TimeFormatChoice, string, string]>).map(([fmt, lbl, ex]) => (
+                  <label key={fmt} className="check-label" style={{ padding: '3px 0' }}>
+                    <input
+                      type="radio"
+                      name="timeFormat"
+                      value={fmt}
+                      checked={timeFormat === fmt}
+                      onChange={() => {
+                        setTimeFormat(fmt);
+                        notifyToast(`Clock format set to ${lbl}`);
+                      }}
+                    />
+                    <span>
+                      <strong>{lbl}</strong> <small className="muted">({ex})</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+              <div style={{ borderTop: '1px solid var(--line)', paddingTop: 8, marginTop: 2, display: 'grid', gap: 6 }}>
+                {([
+                  ['workspace', `Workspace time zone (${workspaceZone})`, 'Matches timetable and period rules'],
+                  ['device', `Device local time zone (${hostZone})`, 'Adapts times to this device clock']
+                ] as Array<[DisplayZoneChoice, string, string]>).map(([mode, lbl, desc]) => (
+                  <label key={mode} className="check-label" style={{ padding: '3px 0', alignItems: 'flex-start' }}>
+                    <input
+                      type="radio"
+                      name="displayZone"
+                      value={mode}
+                      checked={displayZone === mode}
+                      onChange={() => {
+                        setDisplayZone(mode);
+                        notifyToast(`Display time zone: ${mode === 'workspace' ? workspaceZone : hostZone}`, 'info');
+                      }}
+                      style={{ marginTop: 3 }}
+                    />
+                    <span>
+                      <strong style={{ display: 'block' }}>{lbl}</strong>
+                      <small className="muted">{desc}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
             </fieldset>
           </div>
         ) : (

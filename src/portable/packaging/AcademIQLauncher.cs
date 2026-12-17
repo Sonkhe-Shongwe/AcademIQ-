@@ -5,6 +5,11 @@ using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
 
+[assembly: AssemblyTitle("AcademIQ")]
+[assembly: AssemblyDescription("AcademIQ — Offline-first Academic Operating Environment")]
+[assembly: AssemblyProduct("AcademIQ")]
+[assembly: AssemblyCompany("AcademIQ")]
+
 namespace AcademIQPackaging
 {
     internal static class Program

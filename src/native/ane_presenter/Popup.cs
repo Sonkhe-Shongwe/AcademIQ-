@@ -18,6 +18,8 @@ internal sealed class Popup : Form {
   FormBorderStyle=FormBorderStyle.FixedToolWindow;StartPosition=FormStartPosition.Manual;
   ShowInTaskbar=false;TopMost=true;MaximizeBox=false;MinimizeBox=false;AutoScaleMode=AutoScaleMode.Font;
   BackColor=Color.White;
+  string icoPath=System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"academiq.ico");
+  if(System.IO.File.Exists(icoPath)){try{Icon=new Icon(icoPath);}catch{}}
   var p=new TableLayoutPanel{Dock=DockStyle.Fill,Padding=new Padding(14),RowCount=3,ColumnCount=1};
   p.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));
   p.RowStyles.Add(new RowStyle(SizeType.AutoSize));p.RowStyles.Add(new RowStyle(SizeType.Percent,100));p.RowStyles.Add(new RowStyle(SizeType.AutoSize));

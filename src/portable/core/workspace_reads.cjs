@@ -59,6 +59,7 @@ function academicHubRead(db,workspace,guard){
 function workspaceSummaryRead(db, workspace, guard) {
  return () => {
   guard();
+  const wsMeta = db.prepare('SELECT name AS label, zone FROM workspace WHERE id = ?').get(workspace);
   const programmes = db.prepare(`
    SELECT p.id, p.label, p.institution, p.qualification, p.archived,
     (SELECT count(*) FROM academic_period ap WHERE ap.workspace_id = p.workspace_id AND ap.programme_id = p.id AND ap.archived = 0) AS period_count,
@@ -163,6 +164,10 @@ function workspaceSummaryRead(db, workspace, guard) {
   `).all(workspace);
 
   return {
+   workspace: {
+    label: wsMeta?.label ?? 'AcademIQ',
+    zone: wsMeta?.zone ?? 'UTC'
+   },
    counts: {
     programmes: programmes.filter(p => !p.archived).length,
     periods: periods.length,

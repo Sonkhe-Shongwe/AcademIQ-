@@ -8,6 +8,12 @@ import {
   Sparkles
 } from 'lucide-react';
 import type { V2State } from '../types';
+import {
+  formatLocalTimeFromMs,
+  formatTypedTimeDisplay,
+  shortZoneLabel,
+  useTimePreferences
+} from '../lib/time';
 import { StatusBadge } from '../components/StatusBadge';
 import { StackedCoverageBar } from '../components/Charts';
 
@@ -19,15 +25,6 @@ function formatDuration(ms: number): string {
     return m > 0 ? `${h}h ${m}m` : `${h}h`;
   }
   return `${mins}m`;
-}
-
-function formatShortTime(utcMs: number, zone: string): string {
-  return new Intl.DateTimeFormat('en-GB', {
-    timeZone: zone,
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23'
-  }).format(utcMs);
 }
 
 const BUCKET_META: Array<{ key: 'OVERDUE' | 'TODAY' | 'UPCOMING' | 'FOLLOW_UP'; label: string; tone: string }> = [
@@ -50,6 +47,9 @@ export function TodayOverviewView({ state }: { state: V2State }) {
     pendingCandidates = [],
     pages = { OVERDUE: 0, TODAY: 0, UPCOMING: 0, FOLLOW_UP: 0 }
   } = state.data;
+
+  const { timeFormat, activeZone } = useTimePreferences(overview.zone);
+  const displayZoneLabel = shortZoneLabel(activeZone);
 
   const displayDate = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'UTC',
@@ -117,7 +117,7 @@ export function TodayOverviewView({ state }: { state: V2State }) {
     <div style={{ display: 'grid', gap: 18 }}>
       <header className="command-hero">
         <div>
-          <p className="command-hero-date">{displayDate} · {overview.zone}</p>
+          <p className="command-hero-date">{displayDate} · {displayZoneLabel}</p>
           <h1>Today</h1>
           <p className="command-hero-lead">
             {available
@@ -232,8 +232,8 @@ export function TodayOverviewView({ state }: { state: V2State }) {
                         </strong>
                         <small className="muted">
                           <span className="mono">
-                            {formatShortTime(s.clippedStartUtcMs, overview.zone)} –{' '}
-                            {formatShortTime(s.clippedEndUtcMs, overview.zone)}
+                            {formatLocalTimeFromMs(s.clippedStartUtcMs, activeZone, timeFormat)} –{' '}
+                            {formatLocalTimeFromMs(s.clippedEndUtcMs, activeZone, timeFormat)}
                           </span>
                           {' · '}
                           {s.moduleCode ?? s.moduleLabel ?? 'Independent work'}
@@ -278,7 +278,7 @@ export function TodayOverviewView({ state }: { state: V2State }) {
                     {step.detail}
                   </small>
                 </div>
-                <a className="btn btn-secondary btn-sm" href={step.href}>
+                <a className="btn btn-secondary btn-sm" href={step.href} style={{ whiteSpace: 'nowrap', flex: 'none' }}>
                   {step.action}
                 </a>
               </li>
@@ -304,7 +304,8 @@ export function TodayOverviewView({ state }: { state: V2State }) {
                     <div style={{ minWidth: 0 }}>
                       <strong>{a.title}</strong>
                       <small className="muted" style={{ display: 'block' }}>
-                        {a.moduleCode || a.moduleLabel || 'Module'} · {a.when.label}
+                        {a.moduleCode || a.moduleLabel || 'Module'} ·{' '}
+                        {formatTypedTimeDisplay(a.when?.value, a.when?.label ?? '', activeZone, timeFormat)}
                       </small>
                     </div>
                     <StatusBadge state={a.submissionStatus ?? 'PENDING'} />
@@ -333,7 +334,8 @@ export function TodayOverviewView({ state }: { state: V2State }) {
                     <div style={{ minWidth: 0 }}>
                       <strong>{t.title}</strong>
                       <small className="muted" style={{ display: 'block' }}>
-                        {t.moduleCode || t.moduleLabel || 'Independent task'} · {t.remainingMinutes} min · {t.when.label}
+                        {t.moduleCode || t.moduleLabel || 'Independent task'} · {t.remainingMinutes} min ·{' '}
+                        {formatTypedTimeDisplay(t.when?.value, t.when?.label ?? '', activeZone, timeFormat)}
                       </small>
                     </div>
                     <StatusBadge state={t.priority} />

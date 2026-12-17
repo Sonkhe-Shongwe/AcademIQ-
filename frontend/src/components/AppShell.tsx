@@ -6,15 +6,32 @@ import {
   CheckSquare,
   ChevronRight,
   ClipboardCheck,
+  Clock,
   FileText,
   FolderKanban,
   LayoutDashboard,
   Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
   Sparkles,
   X
 } from 'lucide-react';
 import type { V2State } from '../types';
+import { useLiveClock, useTimePreferences } from '../lib/time';
+import { BrandMark } from './BrandMark';
 import { WorkspaceControls } from './CommandPalette';
+import { ToastRegion } from './ToastBanner';
+import { Tooltip, TooltipProvider } from './Tooltip';
+
+const RAIL_KEY = 'academiq.railCollapsed';
+
+function readRailCollapsed(): boolean {
+  try {
+    return localStorage.getItem(RAIL_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
 
 interface AppShellProps {
   state: V2State;
@@ -23,7 +40,24 @@ interface AppShellProps {
 
 export function AppShell({ state, children }: AppShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [railCollapsed, setRailCollapsed] = useState<boolean>(() => readRailCollapsed());
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
+
+  const workspaceZone = state.summary?.workspace?.zone ?? 'UTC';
+  const { timeFormat, activeZone } = useTimePreferences(workspaceZone);
+  const clock = useLiveClock(activeZone, timeFormat);
+
+  const toggleRail = () => {
+    setRailCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(RAIL_KEY, next ? '1' : '0');
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -105,40 +139,50 @@ export function AppShell({ state, children }: AppShellProps) {
   const flatNav = navGroups.flatMap((g) => g.items.map((i) => ({ label: i.label, href: i.href })));
 
   return (
-    <div className="workspace-shell">
-      {mobileOpen && (
-        <div
-          className="mobile-nav-backdrop"
-          aria-hidden="true"
-          onClick={() => setMobileOpen(false)}
-        />
-      )}
+    <TooltipProvider>
+      <div className={`workspace-shell${railCollapsed ? ' is-rail-collapsed' : ''}`}>
+        {mobileOpen && (
+          <div
+            className="mobile-nav-backdrop"
+            aria-hidden="true"
+            onClick={() => setMobileOpen(false)}
+          />
+        )}
 
-      <header className={`workspace-rail${mobileOpen ? ' is-mobile-open' : ''}`}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <a className="wordmark" href="/?overview=1">
-            <span className="brand-mark" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <i />
-            </span>
-            <strong>
-              Academ<span>IQ</span>
-            </strong>
-          </a>
-          {mobileOpen && (
-            <button
-              type="button"
-              className="icon-button"
-              aria-label="Close navigation"
-              onClick={() => setMobileOpen(false)}
-              style={{ background: 'var(--rail-hover)', borderColor: 'var(--rail-border)', color: '#fff' }}
-            >
-              <X size={18} aria-hidden="true" />
-            </button>
-          )}
-        </div>
+        <header className={`workspace-rail${mobileOpen ? ' is-mobile-open' : ''}`}>
+          <div className="rail-head">
+            <a className="wordmark" href="/?overview=1">
+              <span className="brand-mark" aria-hidden="true">
+                <BrandMark size={30} />
+              </span>
+              <strong>
+                Academ<span>IQ</span>
+              </strong>
+            </a>
+            {mobileOpen ? (
+              <button
+                type="button"
+                className="icon-button"
+                aria-label="Close navigation"
+                onClick={() => setMobileOpen(false)}
+                style={{ background: 'var(--rail-hover)', borderColor: 'var(--rail-border)', color: '#fff' }}
+              >
+                <X size={18} aria-hidden="true" />
+              </button>
+            ) : (
+              <Tooltip content={railCollapsed ? 'Expand sidebar' : 'Collapse sidebar'} side="right">
+                <button
+                  type="button"
+                  className="rail-collapse-btn"
+                  aria-label={railCollapsed ? 'Expand navigation sidebar' : 'Collapse navigation sidebar'}
+                  aria-pressed={railCollapsed}
+                  onClick={toggleRail}
+                >
+                  {railCollapsed ? <PanelLeftOpen size={15} aria-hidden="true" /> : <PanelLeftClose size={15} aria-hidden="true" />}
+                </button>
+              </Tooltip>
+            )}
+          </div>
 
         <nav className="primary-nav" aria-label="Main navigation">
           {navGroups.map((group) => (
@@ -152,7 +196,7 @@ export function AppShell({ state, children }: AppShellProps) {
                     : item.key === 'programmes' && ['programme', 'period', 'module'].includes(route.view)
                       ? 'location'
                       : 'page';
-                return (
+                const navLink = (
                   <a
                     key={item.key}
                     href={item.href}
@@ -165,6 +209,13 @@ export function AppShell({ state, children }: AppShellProps) {
                       <span className={`nav-badge${item.alert ? ' is-alert' : ''}`}>{item.badge}</span>
                     )}
                   </a>
+                );
+                return railCollapsed && !mobileOpen ? (
+                  <Tooltip key={item.key} content={item.label} side="right">
+                    {navLink}
+                  </Tooltip>
+                ) : (
+                  navLink
                 );
               })}
             </div>
@@ -200,7 +251,7 @@ export function AppShell({ state, children }: AppShellProps) {
               {route.breadcrumbs.map((crumb, idx) => {
                 const last = idx === route.breadcrumbs.length - 1;
                 return (
-                  <span key={`${crumb.href}-${idx}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
+                  <span key={`${crumb.href}-${idx}`} className={`topbar-crumb${last ? ' is-last' : ''}`}>
                     {idx > 0 && <ChevronRight size={14} aria-hidden="true" />}
                     {last ? <strong>{crumb.label}</strong> : <a href={crumb.href}>{crumb.label}</a>}
                   </span>
@@ -209,13 +260,30 @@ export function AppShell({ state, children }: AppShellProps) {
             </div>
           </div>
 
-          <WorkspaceControls searchIndex={searchIndex} navItems={flatNav} />
-        </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <Tooltip content={`Local time (${activeZone}) — click to adjust clock format or theme`}>
+                <button
+                  type="button"
+                  className="clock-pill"
+                  aria-label={`Current local time ${clock.timeText}, ${clock.dateText}, ${clock.zoneLabel}`}
+                  onClick={() => window.dispatchEvent(new CustomEvent('academiq:open-preferences'))}
+                >
+                  <Clock size={14} aria-hidden="true" style={{ color: 'var(--royal)' }} />
+                  <span>{clock.dateText}</span>
+                  <strong>{clock.timeText}</strong>
+                  <span className="muted" style={{ fontSize: '0.73rem' }}>{clock.zoneLabel}</span>
+                </button>
+              </Tooltip>
+              <WorkspaceControls searchIndex={searchIndex} navItems={flatNav} workspaceZone={workspaceZone} />
+            </div>
+          </div>
 
-        <main id="main" tabIndex={-1}>
-          {children}
-        </main>
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
+        </div>
       </div>
-    </div>
+      <ToastRegion />
+    </TooltipProvider>
   );
 }

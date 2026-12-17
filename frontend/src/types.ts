@@ -84,6 +84,7 @@ export interface SearchIndex {
 }
 
 export interface WorkspaceSummary {
+  workspace?: { label: string; zone: string };
   counts: WorkspaceCounts;
   programmes: SummaryProgramme[];
   periods: SummaryPeriod[];

@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { ArrowRight, ClipboardCheck, Plus } from 'lucide-react';
 import type { V2State } from '../types';
+import { formatTypedTimeDisplay, useTimePreferences } from '../lib/time';
 import { Field, SelectField, SignedForm } from '../components/SignedForm';
 import { StatusBadge } from '../components/StatusBadge';
 
 export function AssessmentsHubView({ state }: { state: V2State }) {
   const { find = '', status = '', page = 0, items = [], hasMore = false, registerTicketsByModule = {} } = state.data;
+  const { timeFormat, activeZone } = useTimePreferences(state.summary?.workspace?.zone);
   const modules = state.summary?.modules ?? [];
   const counts = state.summary?.counts;
   const [selectedModId, setSelectedModId] = useState(modules[0]?.id ?? '');
@@ -122,7 +124,8 @@ export function AssessmentsHubView({ state }: { state: V2State }) {
                       {item.code ? `${item.code} · ` : ''}{item.module}
                     </small>
                     <small className="muted" style={{ display: 'block', marginTop: 2 }}>
-                      Official due: {item.timeLabel} · Weight: {item.weight_bp === null ? 'Unknown' : `${(item.weight_bp / 100).toFixed(2).replace(/\.?0+$/, '')}%`}
+                      Official due: {formatTypedTimeDisplay(item.timeObj, item.timeLabel, activeZone, timeFormat)} · Weight:{' '}
+                      {item.weight_bp === null ? 'Unknown' : `${(item.weight_bp / 100).toFixed(2).replace(/\.?0+$/, '')}%`}
                     </small>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>

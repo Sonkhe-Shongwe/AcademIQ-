@@ -35,6 +35,8 @@ const P0_HIST_M09 = path.join(REPO_ROOT, '.academiq-local', 'p0-native', 'instal
 
 const NSI_SCRIPT = path.join(REPO_ROOT, 'src', 'portable', 'packaging', 'academiq_v18_peruser.nsi');
 const LAUNCHER_CS = path.join(REPO_ROOT, 'src', 'portable', 'packaging', 'AcademIQLauncher.cs');
+const BRAND_ICO = path.join(REPO_ROOT, 'assets', 'brand', 'academiq.ico');
+const BRAND_PNG_256 = path.join(REPO_ROOT, 'assets', 'brand', 'academiq-icon-256.png');
 const BRIDGE_PS1 = path.join(REPO_ROOT, 'src', 'portable', 'packaging', 'WinRtNotificationBridge.ps1');
 const AUMID = 'AcademIQ.PerUser.EV0493';
 
@@ -101,6 +103,7 @@ function buildStage(stageDir, version, compiledExe) {
  fs.mkdirSync(path.join(stageDir, 'runtime'), { recursive: true });
  fs.mkdirSync(path.join(stageDir, 'native'), { recursive: true });
  copyTree(path.join(REPO_ROOT, 'src', 'portable'), path.join(stageDir, 'app', 'src', 'portable'));
+ copyTree(path.join(REPO_ROOT, 'assets', 'brand'), path.join(stageDir, 'app', 'assets', 'brand'));
  fs.mkdirSync(path.join(stageDir, 'app', 'docs', 'implementation'), { recursive: true });
  fs.copyFileSync(
   path.join(REPO_ROOT, 'docs', 'implementation', 'A5_REQUEST_SCHEMAS.json'),
@@ -111,6 +114,8 @@ function buildStage(stageDir, version, compiledExe) {
  fs.writeFileSync(path.join(stageDir, 'native', 'v16_custody_worker.exe.manifest'), LONG_PATH_AWARE_MANIFEST_XML, 'utf8');
  fs.copyFileSync(compiledExe, path.join(stageDir, 'AcademIQ.exe'));
  fs.writeFileSync(path.join(stageDir, 'AcademIQ.exe.manifest'), LONG_PATH_AWARE_MANIFEST_XML, 'utf8');
+ if (fs.existsSync(BRAND_ICO)) fs.copyFileSync(BRAND_ICO, path.join(stageDir, 'academiq.ico'));
+ if (fs.existsSync(BRAND_PNG_256)) fs.copyFileSync(BRAND_PNG_256, path.join(stageDir, 'academiq-icon-256.png'));
 
  const modelFile = path.join(stageDir, 'app', 'src', 'portable', 'core', 'models', 'academiq_org_embed_v1.json');
  const manifest = {
@@ -173,7 +178,10 @@ async function run() {
 
  // Step 1: Compile launcher & offline NSIS installers (1.0.0 and 1.0.1)
  const launcherExe = path.join(DIST_DIR, 'AcademIQ.exe');
- const cscRes = spawnSync(CSC_EXE, ['/nologo', '/target:exe', '/optimize+', `/out:${launcherExe}`, LAUNCHER_CS], { encoding: 'utf8', windowsHide: true });
+ const cscArgs = ['/nologo', '/target:exe', '/optimize+'];
+ if (fs.existsSync(BRAND_ICO)) cscArgs.push(`/win32icon:${BRAND_ICO}`);
+ cscArgs.push(`/out:${launcherExe}`, LAUNCHER_CS);
+ const cscRes = spawnSync(CSC_EXE, cscArgs, { encoding: 'utf8', windowsHide: true });
  if (cscRes.status !== 0) throw Error('CSC_COMPILE_FAILED:' + cscRes.stderr + cscRes.stdout);
 
  const m100 = buildStage(STAGE_V100, '1.0.0', launcherExe);
@@ -182,7 +190,10 @@ async function run() {
  const setup100 = path.join(DIST_DIR, 'academiq-v18-setup-1.0.0.exe');
  const setup101 = path.join(DIST_DIR, 'academiq-v18-setup-1.0.1.exe');
  for (const [ver, stageDir, outExe] of [['1.0.0', STAGE_V100, setup100], ['1.0.1', STAGE_V101, setup101]]) {
-  const mk = spawnSync(MAKENSIS_EXE, [`/DINSTALL_ROOT=${APP_INSTALL_DIR}`, `/DSTAGE_DIR=${stageDir}`, `/DAPP_VERSION=${ver}`, `/DOUTPUT_EXE=${outExe}`, NSI_SCRIPT], { encoding: 'utf8', windowsHide: true });
+  const mkArgs = [`/DINSTALL_ROOT=${APP_INSTALL_DIR}`, `/DSTAGE_DIR=${stageDir}`, `/DAPP_VERSION=${ver}`, `/DOUTPUT_EXE=${outExe}`];
+  if (fs.existsSync(BRAND_ICO)) mkArgs.push(`/DICON_PATH=${BRAND_ICO}`);
+  mkArgs.push(NSI_SCRIPT);
+  const mk = spawnSync(MAKENSIS_EXE, mkArgs, { encoding: 'utf8', windowsHide: true });
   if (mk.status !== 0) throw Error(`MAKENSIS_FAILED:${ver}:${mk.stderr}:${mk.stdout}`);
  }
  receipt.packaging = {

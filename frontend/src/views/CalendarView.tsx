@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Calendar as CalendarIcon,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Clock,
@@ -11,16 +12,53 @@ import {
   X
 } from 'lucide-react';
 import type { V2State } from '../types';
+import { formatClockMinutes, useLiveClock, useTimePreferences } from '../lib/time';
 import { CheckField, Field, SelectField, SignedForm } from '../components/SignedForm';
 import { StatusBadge } from '../components/StatusBadge';
 import { CapacityBar } from '../components/Charts';
+import { Tooltip } from '../components/Tooltip';
+
+const HOUR_PX = 68;
 
 function minsFromIso(localStamp: string): number {
   return Number(localStamp.slice(11, 13)) * 60 + Number(localStamp.slice(14, 16));
 }
 
-function fmtClock(m: number): string {
+function fmtClock24(m: number): string {
   return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+}
+
+function layoutConcurrentEvents(sortedSlots: any[]) {
+  const placed: any[] = [];
+  let cluster: any[] = [];
+  let clusterEnd = -1;
+
+  const flushCluster = () => {
+    if (cluster.length === 0) return;
+    const laneEnds: number[] = [];
+    for (const item of cluster) {
+      const idx = laneEnds.findIndex((endM) => endM <= item.startMin);
+      item.col = idx === -1 ? laneEnds.length : idx;
+      laneEnds[item.col] = item.endMin;
+    }
+    const colCount = Math.max(1, laneEnds.length);
+    for (const item of cluster) {
+      item.colCount = colCount;
+      placed.push(item);
+    }
+    cluster = [];
+    clusterEnd = -1;
+  };
+
+  for (const sl of sortedSlots) {
+    if (cluster.length > 0 && sl.startMin >= clusterEnd) {
+      flushCluster();
+    }
+    cluster.push({ ...sl });
+    clusterEnd = Math.max(clusterEnd, sl.endMin);
+  }
+  flushCluster();
+  return placed;
 }
 
 function hmToMins(hm: string): number {
@@ -74,11 +112,15 @@ export function CalendarView({ state }: { state: V2State }) {
   const [activeTab, setActiveTab] = useState<'capacity' | 'rules' | 'plan' | 'agenda'>('capacity');
   const [showAvailability, setShowAvailability] = useState(true);
   const [showCommitments, setShowCommitments] = useState(true);
+  const [showDeadlines, setShowDeadlines] = useState(true);
   const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null);
   const [slotStart, setSlotStart] = useState<string>('');
   const [slotEnd, setSlotEnd] = useState<string>('');
   const [drawerMode, setDrawerMode] = useState<'create' | 'inspect'>('create');
   const [drawerOpen, setDrawerOpen] = useState(false);
+
+  const { timeFormat } = useTimePreferences(view.zone);
+  const clock = useLiveClock(view.zone, timeFormat);
 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
@@ -140,6 +182,7 @@ export function CalendarView({ state }: { state: V2State }) {
   const rangeMins = Math.max(60, lastHour - firstHour);
   const hours = Array.from({ length: rangeMins / 60 }, (_, i) => firstHour + i * 60);
   const pct = (m: number) => `${(((m - firstHour) / rangeMins) * 100).toFixed(4)}%`;
+  const minToPx = (m: number) => ((m - firstHour) / 60) * HOUR_PX;
 
   const dayFmt = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'UTC',
@@ -148,7 +191,23 @@ export function CalendarView({ state }: { state: V2State }) {
     month: 'short'
   });
 
+  const rangeFmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'UTC',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  });
+  const firstDayStr = days[0] ?? view.date;
+  const lastDayStr = days[days.length - 1] ?? view.date;
+  const rangeLabel =
+    firstDayStr === lastDayStr
+      ? rangeFmt.format(Date.parse(firstDayStr + 'T00:00:00Z'))
+      : `${dayFmt.format(Date.parse(firstDayStr + 'T00:00:00Z'))} – ${rangeFmt.format(Date.parse(lastDayStr + 'T00:00:00Z'))}`;
+
   const missedSessions = sessions.filter((s: any) => s.state === 'MISSED');
+  const activeAvailCount = availability.filter((r: any) => r.active).length;
+  const activeCommitCount = commitments.filter((r: any) => r.active).length;
+  const hasAnyDeadlines = showDeadlines && days.some((d: string) => deadlines.some((dl: any) => dl.date === d));
 
   const placementFormMarkup = (
     <SignedForm
@@ -178,38 +237,15 @@ export function CalendarView({ state }: { state: V2State }) {
   );
 
   return (
-    <div style={{ display: 'grid', gap: 18 }}>
-      <header className="workspace-hero">
-        <div>
-          <h1>Study planner</h1>
-          <p>
-            {view.zone} · {view.date} to {days[days.length - 1] ?? view.end} ({view.mode} view)
-          </p>
-        </div>
-        <div className="hero-actions">
-          <a
-            href="#calendar-placement"
-            className="action-link"
-            data-session-inspector="true"
-            onClick={(e) => {
-              e.preventDefault();
-              openNewSessionDrawer(`${view.date}T09:00`, `${view.date}T10:00`, e.currentTarget);
-            }}
-          >
-            <Plus size={16} aria-hidden="true" />
-            <span>New session</span>
-          </a>
-        </div>
-      </header>
-
-      <div className="panel" style={{ padding: '12px 16px' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-          <nav aria-label="Calendar views" style={{ display: 'flex', gap: 6 }}>
+    <div style={{ display: 'grid', gap: 12 }}>
+      <div className="calendar-toolbar">
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
+          <h1 style={{ fontSize: '1.22rem', marginRight: 4 }}>Study planner</h1>
+          <nav className="segmented-control" aria-label="Calendar views">
             {(['day', 'week', 'period'] as const).map((m) => (
               <a
                 key={m}
                 href={`/?calendar=1&view=${m}&date=${encodeURIComponent(view.date)}${m === 'period' ? `&until=${encodeURIComponent(view.end)}` : ''}`}
-                className={`btn btn-sm ${view.mode === m ? '' : 'btn-secondary'}`}
                 aria-current={view.mode === m ? 'page' : undefined}
               >
                 {m[0].toUpperCase() + m.slice(1)}
@@ -217,41 +253,92 @@ export function CalendarView({ state }: { state: V2State }) {
             ))}
           </nav>
 
-          <nav aria-label="Calendar range" style={{ display: 'flex', gap: 6 }}>
-            <a className="btn btn-secondary btn-sm" href={prevUrl}>
-              <ChevronLeft size={15} aria-hidden="true" />
-              <span>Previous range</span>
-            </a>
+          <nav aria-label="Calendar range" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+            <Tooltip content="Previous range">
+              <a className="btn btn-secondary btn-sm" href={prevUrl} aria-label="Previous range">
+                <ChevronLeft size={15} aria-hidden="true" />
+              </a>
+            </Tooltip>
             <a className="btn btn-secondary btn-sm" href="/?calendar=1">
               Today
             </a>
-            <a className="btn btn-secondary btn-sm" href={nextUrl}>
-              <span>Next range</span>
-              <ChevronRight size={15} aria-hidden="true" />
-            </a>
+            <Tooltip content="Next range">
+              <a className="btn btn-secondary btn-sm" href={nextUrl} aria-label="Next range">
+                <ChevronRight size={15} aria-hidden="true" />
+              </a>
+            </Tooltip>
           </nav>
+          <span style={{ fontWeight: 680, fontSize: '0.9rem', color: 'var(--ink)' }}>{rangeLabel}</span>
+          <span className="muted" style={{ fontSize: '0.78rem' }}>{clock.zoneLabel}</span>
+        </div>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+          {view.mode !== 'period' && (
+            <div className="calendar-legend">
+              <label className="layer-chip">
+                <input
+                  type="checkbox"
+                  checked={showAvailability}
+                  onChange={(e) => setShowAvailability(e.target.checked)}
+                />
+                <span className="swatch-dot" style={{ background: 'rgba(16, 185, 129, 0.55)' }} aria-hidden="true" />
+                <span>Availability ({activeAvailCount})</span>
+              </label>
+              <label className="layer-chip">
+                <input
+                  type="checkbox"
+                  checked={showCommitments}
+                  onChange={(e) => setShowCommitments(e.target.checked)}
+                />
+                <span className="swatch-dot" style={{ background: 'rgba(148, 163, 184, 0.7)' }} aria-hidden="true" />
+                <span>Commitments ({activeCommitCount})</span>
+              </label>
+              <label className="layer-chip">
+                <input
+                  type="checkbox"
+                  checked={showDeadlines}
+                  onChange={(e) => setShowDeadlines(e.target.checked)}
+                />
+                <span className="swatch-dot" style={{ background: 'var(--danger)' }} aria-hidden="true" />
+                <span>Deadlines ({deadlines.length})</span>
+              </label>
+            </div>
+          )}
+
+          <a
+            href="#calendar-placement"
+            className="action-link btn-sm"
+            data-session-inspector="true"
+            onClick={(e) => {
+              e.preventDefault();
+              openNewSessionDrawer(`${view.date}T09:00`, `${view.date}T10:00`, e.currentTarget);
+            }}
+          >
+            <Plus size={15} aria-hidden="true" />
+            <span>New session</span>
+          </a>
         </div>
       </div>
 
       {missedSessions.length > 0 && (
-        <aside className="notice-banner" data-tone="warning">
-          <RotateCcw size={18} aria-hidden="true" style={{ flex: 'none', marginTop: 2 }} />
-          <div style={{ flex: 1 }}>
-            <strong>
-              {missedSessions.length} missed study {missedSessions.length === 1 ? 'session' : 'sessions'} in this range
-            </strong>
-            <p style={{ margin: '4px 0 8px' }}>
-              Open any missed session to preview a conservative replan without overwriting completed or locked work.
-            </p>
+        <aside className="notice-banner" data-tone="warning" style={{ padding: '9px 13px' }}>
+          <RotateCcw size={16} aria-hidden="true" style={{ flex: 'none', marginTop: 2 }} />
+          <div style={{ flex: 1, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+            <span>
+              <strong>
+                {missedSessions.length} missed study {missedSessions.length === 1 ? 'session' : 'sessions'}
+              </strong>{' '}
+              in range — inspect to preview a conservative replan without moving completed or locked sessions.
+            </span>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-              {missedSessions.slice(0, 5).map((ms: any) => (
+              {missedSessions.slice(0, 4).map((ms: any) => (
                 <button
                   key={ms.id}
                   type="button"
                   className="btn btn-secondary btn-sm"
                   onClick={(e) => openSessionInspector(ms.id, e.currentTarget)}
                 >
-                  {ms.title} ({ms.startLocal.slice(11)})
+                  {ms.title} ({formatClockMinutes(minsFromIso(ms.startLocal), timeFormat)})
                 </button>
               ))}
             </div>
@@ -266,26 +353,45 @@ export function CalendarView({ state }: { state: V2State }) {
               <CalendarIcon aria-hidden="true" />
               <h2>Period overview</h2>
             </div>
-            <span className="muted" style={{ fontSize: '0.84rem' }}>{days.length} days</span>
+            <span className="muted" style={{ fontSize: '0.82rem' }}>{days.length} days in period</span>
           </div>
-          <div className="cards-grid">
+          <div className="period-calendar-header" aria-hidden="true">
+            {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((wd) => (
+              <span key={wd}>{wd}</span>
+            ))}
+          </div>
+          <div className="period-calendar-grid">
+            {Array.from(
+              { length: days.length > 0 ? (new Date(days[0] + 'T00:00:00Z').getUTCDay() + 6) % 7 : 0 },
+              (_, i) => (
+                <div key={`pad-${i}`} className="period-day-cell is-pad" aria-hidden="true" />
+              )
+            )}
             {days.map((d: string) => {
               const daySessions = sessions.filter((s: any) => s.startLocal.slice(0, 10) <= d && s.endLocal.slice(0, 10) >= d);
               const dayDeadlines = deadlines.filter((dl: any) => dl.date === d);
               return (
-                <div key={d} className="panel-subtle" style={{ display: 'grid', gap: 8 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div key={d} className={`period-day-cell${d === today ? ' is-today' : ''}`}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 4 }}>
                     <a
                       href={`/?calendar=1&view=day&date=${encodeURIComponent(d)}`}
-                      style={{ fontWeight: 700 }}
+                      style={{ fontWeight: 700, fontSize: '0.82rem', textDecoration: 'none' }}
                       aria-current={d === today ? 'date' : undefined}
                     >
                       {dayFmt.format(Date.parse(d + 'T00:00:00Z'))}
                     </a>
-                    <span className="state-pill">{daySessions.length} session(s)</span>
+                    {daySessions.length > 0 && (
+                      <span className="muted" style={{ fontSize: '0.72rem' }}>{daySessions.length}</span>
+                    )}
                   </div>
                   {dayDeadlines.map((dl: any) => (
-                    <a key={dl.assessmentId} href={dl.url} style={{ fontSize: '0.82rem', color: 'var(--danger)' }}>
+                    <a
+                      key={dl.assessmentId}
+                      href={dl.url}
+                      className="state-pill"
+                      data-tone="danger"
+                      style={{ fontSize: '0.7rem', textDecoration: 'none', whiteSpace: 'normal' }}
+                    >
                       Due: {dl.title}
                     </a>
                   ))}
@@ -293,12 +399,11 @@ export function CalendarView({ state }: { state: V2State }) {
                     <button
                       key={s.id}
                       type="button"
-                      className="row-card"
-                      style={{ width: '100%', cursor: 'pointer', textAlign: 'left', fontSize: '0.82rem' }}
+                      className="period-session-chip"
                       onClick={(e) => openSessionInspector(s.id, e.currentTarget)}
                     >
                       <span>{s.title}</span>
-                      <StatusBadge state={s.state} locked={s.locked} />
+                      <small className="muted mono">{formatClockMinutes(minsFromIso(s.startLocal), timeFormat)}</small>
                     </button>
                   ))}
                 </div>
@@ -308,58 +413,35 @@ export function CalendarView({ state }: { state: V2State }) {
         </section>
       ) : (
         <section className="panel" style={{ padding: 0, overflow: 'hidden' }}>
-          <div style={{ padding: '14px 18px', borderBottom: '1px solid var(--line)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
-            <div className="panel-head-title">
-              <CalendarIcon aria-hidden="true" />
-              <h2>Study timetable</h2>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-              <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.8rem', color: 'var(--ink-secondary)', cursor: 'pointer' }}>
-                <input
-                  type="checkbox"
-                  checked={showAvailability}
-                  onChange={(e) => setShowAvailability(e.target.checked)}
-                />
-                Availability ({availability.filter((r: any) => r.active).length})
-              </label>
-              <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.8rem', color: 'var(--ink-secondary)', cursor: 'pointer' }}>
-                <input
-                  type="checkbox"
-                  checked={showCommitments}
-                  onChange={(e) => setShowCommitments(e.target.checked)}
-                />
-                Commitments ({commitments.filter((r: any) => r.active).length})
-              </label>
-              <span className="muted" style={{ fontSize: '0.82rem' }}>
-                Click any open slot to schedule · Click a session to inspect
-              </span>
-            </div>
-          </div>
-
-          <div className="timetable-wrap" style={{ border: 0, borderRadius: 0 }}>
+          <div className="timetable-wrap">
             <div
-              className="timetable-grid"
+              className={`timetable-grid${view.mode === 'day' ? ' is-day' : ''}`}
               style={{
-                gridTemplateColumns: `72px repeat(${days.length}, minmax(130px, 1fr))`,
+                gridTemplateColumns:
+                  view.mode === 'day' ? '62px minmax(0, 1fr)' : `62px repeat(${days.length}, minmax(126px, 1fr))`,
                 ['--hours' as any]: hours.length
               }}
             >
               <div className="timetable-axis" aria-hidden="true">
-                <div className="timetable-axis-head">
-                  <span className="muted" style={{ fontSize: '0.78rem' }}>Time</span>
+                <div className="timetable-axis-head" style={{ minHeight: hasAnyDeadlines ? 78 : 50 }}>
+                  <span className="muted" style={{ fontSize: '0.74rem', fontWeight: 700 }}>{clock.zoneLabel}</span>
                 </div>
                 <div>
                   {hours.map((h) => (
-                    <div key={h} style={{ height: 64, padding: '4px 8px', fontSize: '0.76rem', color: 'var(--muted)' }} className="mono">
-                      {fmtClock(h)}
+                    <div
+                      key={h}
+                      style={{ height: HOUR_PX, padding: '4px 8px', fontSize: '0.73rem', color: 'var(--muted)' }}
+                      className="mono"
+                    >
+                      {formatClockMinutes(h, timeFormat)}
                     </div>
                   ))}
                 </div>
               </div>
 
               {days.map((d: string) => {
-                const dayDeadlines = deadlines.filter((dl: any) => dl.date === d);
-                const daySlots = sessions
+                const dayDeadlines = showDeadlines ? deadlines.filter((dl: any) => dl.date === d) : [];
+                const sortedDaySlots = sessions
                   .filter((s: any) => {
                     const sd = s.startLocal.slice(0, 10);
                     const ed = s.endLocal.slice(0, 10);
@@ -374,35 +456,46 @@ export function CalendarView({ state }: { state: V2State }) {
                   .filter((s: any) => s.endMin > s.startMin)
                   .sort((a: any, b: any) => a.startMin - b.startMin || a.endMin - b.endMin);
 
-                const lanes: number[] = [];
-                for (const sl of daySlots) {
-                  const freeIdx = lanes.findIndex((endM) => endM <= sl.startMin);
-                  sl.lane = freeIdx === -1 ? lanes.length : freeIdx;
-                  lanes[sl.lane] = sl.endMin;
-                }
-                const laneCount = Math.max(1, lanes.length);
+                const daySlots = layoutConcurrentEvents(sortedDaySlots);
+                const showNowLine = d === today && d === clock.isoDate && clock.minutesSinceMidnight >= firstHour && clock.minutesSinceMidnight <= lastHour;
 
                 return (
                   <div key={d} className={`timetable-day-col${d === today ? ' is-today' : ''}`}>
-                    <div className="timetable-day-head">
-                      <a
-                        href={`/?calendar=1&view=day&date=${encodeURIComponent(d)}`}
-                        aria-current={d === today ? 'date' : undefined}
-                        style={{ fontWeight: 700, fontSize: '0.86rem', textDecoration: 'none' }}
-                      >
-                        {dayFmt.format(Date.parse(d + 'T00:00:00Z'))}
-                      </a>
-                      {dayDeadlines.map((dl: any) => (
+                    <div className="timetable-day-head" style={{ minHeight: hasAnyDeadlines ? 78 : 50 }}>
+                      <div className="timetable-day-head-row">
                         <a
-                          key={dl.assessmentId}
-                          href={dl.url}
-                          className="state-pill"
-                          data-tone="danger"
-                          style={{ textDecoration: 'none', fontSize: '0.72rem' }}
+                          href={`/?calendar=1&view=day&date=${encodeURIComponent(d)}`}
+                          aria-current={d === today ? 'date' : undefined}
+                          style={{ fontWeight: 700, fontSize: '0.84rem', textDecoration: 'none' }}
                         >
-                          Due: {dl.title}{dl.localTime ? ` · ${dl.localTime}` : ''}
+                          {dayFmt.format(Date.parse(d + 'T00:00:00Z'))}
                         </a>
-                      ))}
+                        {d === today && (
+                          <span className="state-pill" data-tone="royal" style={{ fontSize: '0.67rem', padding: '1px 6px' }}>
+                            Today
+                          </span>
+                        )}
+                      </div>
+                      {dayDeadlines.length > 0 && (
+                        <div className="timetable-deadlines-band">
+                          {dayDeadlines.map((dl: any) => (
+                            <Tooltip
+                              key={dl.assessmentId}
+                              content={`Official deadline: ${dl.title}${dl.localTime ? ` at ${formatClockMinutes(hmToMins(dl.localTime), timeFormat)}` : ''}`}
+                            >
+                              <a
+                                href={dl.url}
+                                className="state-pill"
+                                data-tone="danger"
+                                style={{ textDecoration: 'none' }}
+                              >
+                                Due: {dl.title}
+                                {dl.localTime ? ` · ${formatClockMinutes(hmToMins(dl.localTime), timeFormat)}` : ''}
+                              </a>
+                            </Tooltip>
+                          ))}
+                        </div>
+                      )}
                     </div>
 
                     <div className="timetable-slots">
@@ -429,9 +522,12 @@ export function CalendarView({ state }: { state: V2State }) {
                               key={`cm-${r.commitmentId}`}
                               className="timetable-commit-band"
                               style={{ '--start': pct(band.startMin), '--end': pct(band.endMin) } as any}
-                              title={r.label}
+                              title={`${r.label} (${formatClockMinutes(band.startMin, timeFormat)}–${formatClockMinutes(band.endMin, timeFormat)})`}
                             >
-                              {r.label}
+                              <span>{r.label}</span>
+                              <small className="muted">
+                                {formatClockMinutes(band.startMin, timeFormat)}–{formatClockMinutes(band.endMin, timeFormat)}
+                              </small>
                             </div>
                           );
                         })}
@@ -441,41 +537,84 @@ export function CalendarView({ state }: { state: V2State }) {
                           key={h}
                           type="button"
                           className="timetable-slot-btn"
-                          style={{ top: idx * 64 }}
-                          aria-label={`Schedule session on ${d} at ${fmtClock(h)}`}
+                          style={{ top: idx * HOUR_PX }}
+                          aria-label={`Schedule session on ${d} at ${formatClockMinutes(h, timeFormat)}`}
                           onClick={(e) =>
-                            openNewSessionDrawer(`${d}T${fmtClock(h)}`, `${d}T${fmtClock(Math.min(1439, h + 60))}`, e.currentTarget)
+                            openNewSessionDrawer(`${d}T${fmtClock24(h)}`, `${d}T${fmtClock24(Math.min(1439, h + 60))}`, e.currentTarget)
                           }
                         />
                       ))}
 
+                      {showNowLine && (
+                        <div
+                          className="timetable-now-line"
+                          style={{ top: `${minToPx(clock.minutesSinceMidnight)}px` }}
+                          aria-hidden="true"
+                        />
+                      )}
+
                       {daySlots.map((sl: any) => {
+                        const cs = Math.max(firstHour, sl.startMin);
+                        const ce = Math.min(lastHour, sl.endMin);
+                        const topPx = minToPx(cs);
+                        const heightPx = Math.max(26, minToPx(ce) - topPx - 2);
+                        const durMins = sl.endMin - sl.startMin;
+                        const isShort = durMins <= 40;
+                        const isExtended = durMins >= 90;
+                        const startLabel = formatClockMinutes(sl.startMin, timeFormat);
+                        const endLabel = formatClockMinutes(sl.endMin, timeFormat);
                         const style = {
-                          '--start': pct(sl.startMin),
-                          '--end': pct(sl.endMin),
-                          '--left': `${((100 * sl.lane) / laneCount).toFixed(4)}%`,
-                          '--lane': `${(100 / laneCount).toFixed(4)}%`
+                          top: `${topPx}px`,
+                          height: `${heightPx}px`,
+                          '--left': `${((100 * sl.col) / sl.colCount).toFixed(4)}%`,
+                          '--lane': `${(100 / sl.colCount).toFixed(4)}%`
                         } as any;
                         return (
-                          <a
+                          <Tooltip
                             key={sl.id}
-                            href={`#calendar-session-${encodeURIComponent(sl.id)}`}
-                            className="timetable-event"
-                            data-state={sl.state}
-                            style={style}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              openSessionInspector(sl.id, e.currentTarget);
-                            }}
+                            content={
+                              <div>
+                                <strong>{sl.title}</strong>
+                                <div>
+                                  {sl.moduleCode ? `${sl.moduleCode} · ` : ''}
+                                  {startLabel}–{endLabel} ({durMins} min)
+                                </div>
+                                <div>
+                                  {sl.state}
+                                  {sl.locked ? ' · Locked' : ''}
+                                </div>
+                              </div>
+                            }
                           >
-                            <strong style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                              {sl.locked && <Lock size={11} aria-hidden="true" />}
-                              <span>{sl.title}</span>
-                            </strong>
-                            <small className="muted">
-                              {fmtClock(sl.startMin)}–{fmtClock(sl.endMin)} · {sl.state}
-                            </small>
-                          </a>
+                            <a
+                              href={`#calendar-session-${encodeURIComponent(sl.id)}`}
+                              className={`timetable-event${isShort ? ' is-short' : ''}${isExtended ? ' is-extended' : ''}`}
+                              data-state={sl.state}
+                              data-selected={drawerOpen && selectedSessionId === sl.id ? 'true' : undefined}
+                              style={style}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                openSessionInspector(sl.id, e.currentTarget);
+                              }}
+                            >
+                              <div className="timetable-event-title">
+                                {sl.locked && <Lock size={11} aria-hidden="true" />}
+                                {sl.state === 'COMPLETED' && <CheckCircle2 size={11} aria-hidden="true" />}
+                                {sl.state === 'MISSED' && <AlertTriangle size={11} aria-hidden="true" />}
+                                <span>{sl.title}</span>
+                              </div>
+                              <div className="timetable-event-meta">
+                                {isShort ? (
+                                  <span className="mono">{startLabel}</span>
+                                ) : (
+                                  <>
+                                    <span className="mono">{startLabel}–{endLabel}</span>
+                                    {sl.moduleCode && <span>· {sl.moduleCode}</span>}
+                                  </>
+                                )}
+                              </div>
+                            </a>
+                          </Tooltip>
                         );
                       })}
                     </div>
@@ -715,7 +854,10 @@ export function CalendarView({ state }: { state: V2State }) {
                         {s.title}
                       </button>
                       <small className="muted" style={{ display: 'block' }}>
-                        <span className="mono">{s.startLocal.replace('T', ' ')} → {s.endLocal.replace('T', ' ')}</span> · {s.moduleLabel}
+                        <span className="mono">
+                          {s.startLocal.slice(0, 10)} {formatClockMinutes(minsFromIso(s.startLocal), timeFormat)} → {formatClockMinutes(minsFromIso(s.endLocal), timeFormat)}
+                        </span>{' '}
+                        · {s.moduleLabel}
                       </small>
                     </div>
                     <StatusBadge state={s.state} locked={s.locked} />
@@ -769,7 +911,9 @@ export function CalendarView({ state }: { state: V2State }) {
               <div>
                 <h3>{selectedSession.title}</h3>
                 <p className="muted" style={{ fontSize: '0.86rem' }}>
-                  {selectedSession.startLocal.replace('T', ' ')} → {selectedSession.endLocal.replace('T', ' ')} ({view.zone})
+                  {selectedSession.startLocal.slice(0, 10)}{' '}
+                  {formatClockMinutes(minsFromIso(selectedSession.startLocal), timeFormat)} →{' '}
+                  {formatClockMinutes(minsFromIso(selectedSession.endLocal), timeFormat)} ({clock.zoneLabel})
                 </p>
                 <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
                   <StatusBadge state={selectedSession.state} locked={selectedSession.locked} />

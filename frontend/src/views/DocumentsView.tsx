@@ -391,7 +391,12 @@ export function ModuleDocumentsSection({
                                   </small>
                                 </div>
                                 {active && (
-                                  <SignedForm ticket={r.startExtractionTicket} submitLabel="Run bounded extraction" submitSize="sm" />
+                                  <SignedForm
+                                    ticket={r.startExtractionTicket}
+                                    submitLabel="Run bounded extraction"
+                                    submittingLabel="Extracting structured facts…"
+                                    submitSize="sm"
+                                  />
                                 )}
                               </li>
                             );
@@ -431,9 +436,12 @@ export function ModuleDocumentsSection({
                     No pending local model suggestion in the source evidence shown.
                   </p>
                 )}
-                <div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                   <a className="btn btn-secondary btn-sm" href="#module-organization">
                     Open organisation tools
+                  </a>
+                  <a className="btn btn-sm" href={`/?area=organisation&module=${encodeURIComponent(m.id)}`}>
+                    Open Local AI Studio
                   </a>
                 </div>
                 <small className="muted">On-demand local CPU inference · Offline rules available</small>

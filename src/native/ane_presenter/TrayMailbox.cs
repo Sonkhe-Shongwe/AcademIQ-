@@ -17,9 +17,12 @@ internal sealed class TrayMailbox : IDisposable {
   this.nonce=nonce;dir=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"tray-"+nonce);
   if(!Directory.Exists(dir)||(File.GetAttributes(dir)&FileAttributes.ReparsePoint)!=0)throw new IOException("TRAY_SCOPE");
   window=new Form{Text="AcademIQ | Synthetic tray verification",ClientSize=new Size(420,150),StartPosition=FormStartPosition.CenterScreen};
+  Icon appIcon = SystemIcons.Application;
+  string icoPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "academiq.ico");
+  if (File.Exists(icoPath)) { try { appIcon = new Icon(icoPath); window.Icon = appIcon; } catch {} }
   window.Controls.Add(new Label{Text="Synthetic verification window. Close to request background operation; use the tray menu to reopen or exit.",Dock=DockStyle.Fill,Padding=new Padding(12)});
   window.Show();
-  surface=new TraySurface(window,SystemIcons.Application,()=>Intent("REOPEN"),()=>Intent("CLOSE_MAIN"),()=>Intent("EXIT"));
+  surface=new TraySurface(window,appIcon,()=>Intent("REOPEN"),()=>Intent("CLOSE_MAIN"),()=>Intent("EXIT"));
   Save("ready",nonce+" VISIBLE");
  }
  void Save(string name,string text){

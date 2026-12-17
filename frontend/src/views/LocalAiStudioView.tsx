@@ -86,7 +86,11 @@ export function ModuleOrganizationSection({ moduleData }: { moduleData: any }) {
         <div className="dashboard-grid">
           <div className="panel-subtle">
             <h3 style={{ marginBottom: 10 }}>Local neural organisation</h3>
-            <SignedForm ticket={tickets.requestOrganizationProposal} submitLabel="Run local AI organization">
+            <SignedForm
+              ticket={tickets.requestOrganizationProposal}
+              submitLabel="Run local AI organization"
+              submittingLabel="Running isolated local CPU worker (< 250 MiB cap)…"
+            >
               <SelectField
                 label="Local AI operation (candidate-only isolated worker)"
                 name="operation"
@@ -106,7 +110,12 @@ export function ModuleOrganizationSection({ moduleData }: { moduleData: any }) {
 
           <div className="panel-subtle">
             <h3 style={{ marginBottom: 10 }}>Offline deterministic rules</h3>
-            <SignedForm ticket={tickets.runRuleOrganization} submitLabel="Run offline rule-based organization" submitVariant="secondary">
+            <SignedForm
+              ticket={tickets.runRuleOrganization}
+              submitLabel="Run offline rule-based organization"
+              submittingLabel="Applying offline rule engine…"
+              submitVariant="secondary"
+            >
               <SelectField
                 label="Offline rule fallback operation (zero model required)"
                 name="operation"
@@ -216,6 +225,29 @@ export function LocalAiStudioView({ state }: { state: V2State }) {
         </div>
       </div>
 
+      <section className="panel" aria-label="Local AI capability overview">
+        <div className="panel-head" style={{ marginBottom: 10 }}>
+          <div className="panel-head-title">
+            <Cpu aria-hidden="true" />
+            <h2>What Local AI Can Do</h2>
+          </div>
+          <span className="muted" style={{ fontSize: '0.8rem' }}>Review-only proposals · Human approval required</span>
+        </div>
+        <div className="cards-grid">
+          {[
+            ['Curriculum Mapping', 'Proposes module topics, learning objectives and hierarchy edges from staged documents.'],
+            ['Fact Extraction', 'Extracts narrative dates, weights and syllabus anchors with printed page provenance.'],
+            ['Revision Comparison', 'Compares newly imported syllabus revisions against confirmed academic facts without overwriting work.'],
+            ['Organisation Audit', 'Detects missing metadata or coverage gaps alongside offline deterministic rule checklists.']
+          ].map(([title, desc]) => (
+            <div key={title} className="panel-subtle" style={{ padding: '10px 12px', display: 'grid', gap: 4 }}>
+              <strong style={{ fontSize: '0.88rem' }}>{title}</strong>
+              <small className="muted">{desc}</small>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section className="kpi-strip">
         <div className="kpi-tile">
           <span className="kpi-icon is-ai"><Sparkles size={20} aria-hidden="true" /></span>
@@ -285,6 +317,7 @@ export function LocalAiStudioView({ state }: { state: V2State }) {
                   <SignedForm
                     ticket={m.consented ? m.runAiTicket : m.runRuleTicket}
                     submitLabel={m.consented ? 'Run local AI organization' : 'Run offline rule-based organization'}
+                    submittingLabel={m.consented ? 'Running isolated local CPU worker (< 250 MiB cap)…' : 'Applying offline rule engine…'}
                     submitVariant="secondary"
                     submitSize="sm"
                   >

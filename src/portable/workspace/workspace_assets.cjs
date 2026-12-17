@@ -50,4 +50,43 @@ if (hasBundle) {
  }
 }
 
+const brandDir = join(__dirname, '..', '..', '..', 'assets', 'brand');
+const tryReadBin = p => (fs.existsSync(p) ? fs.readFileSync(p) : null);
+
+for (const [route, file, type] of [
+ ['/_academiq/academiq-icon.svg', 'academiq-icon.svg', 'image/svg+xml; charset=utf-8'],
+ ['/_academiq/academiq-icon-32.png', 'academiq-icon-32.png', 'image/png'],
+ ['/_academiq/academiq-icon-256.png', 'academiq-icon-256.png', 'image/png'],
+ ['/_academiq/academiq.ico', 'academiq.ico', 'image/x-icon'],
+ ['/favicon.ico', 'academiq.ico', 'image/x-icon']
+]) {
+ const data = tryReadBin(join(brandDir, file));
+ if (data) assets.set(route, Object.freeze({ type, body: data }));
+}
+
+assets.set(
+ '/_academiq/manifest.webmanifest',
+ Object.freeze({
+  type: 'application/manifest+json; charset=utf-8',
+  body: JSON.stringify(
+   {
+    name: 'AcademIQ',
+    short_name: 'AcademIQ',
+    description: 'Offline-first local-first academic operating environment',
+    start_url: '/?overview=1',
+    display: 'standalone',
+    theme_color: '#07123E',
+    background_color: '#07123E',
+    icons: [
+     { src: '/_academiq/academiq-icon.svg', sizes: 'any', type: 'image/svg+xml' },
+     { src: '/_academiq/academiq-icon-256.png', sizes: '256x256', type: 'image/png' },
+     { src: '/_academiq/academiq-icon-32.png', sizes: '32x32', type: 'image/png' }
+    ]
+   },
+   null,
+   2
+  )
+ })
+);
+
 module.exports = { script, style, assets };

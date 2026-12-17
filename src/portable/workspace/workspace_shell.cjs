@@ -31,6 +31,19 @@ function icon(name) {
  return '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">' + icons[name] + '</svg>';
 }
 
+const brandMarkSvg = '<svg class="brand-mark-svg" viewBox="0 0 1024 1024" width="30" height="30" role="img" aria-hidden="true">' +
+ '<rect x="26" y="26" width="972" height="972" rx="192" fill="#07123E"/>' +
+ '<g fill="#F7FAFF">' +
+ '<path d="M512 230 L235 739 C333 701 417 729 512 825 C490 744 429 697 362 676 L512 380 Z"/>' +
+ '<path d="M512 230 L235 739 C333 701 417 729 512 825 C490 744 429 697 362 676 L512 380 Z" transform="translate(1024 0) scale(-1 1)"/>' +
+ '<path d="M223 763 C320 727 421 746 512 825 C409 782 324 805 191 825 Z"/>' +
+ '<path d="M223 763 C320 727 421 746 512 825 C409 782 324 805 191 825 Z" transform="translate(1024 0) scale(-1 1)"/>' +
+ '</g>' +
+ '<path d="M417 594 C474 529 550 529 607 594 C550 659 474 659 417 594 Z" fill="#2468FF"/>' +
+ '<circle cx="512" cy="594" r="35" fill="#07123E"/>' +
+ '<circle cx="523" cy="583" r="11" fill="#F7FAFF"/>' +
+ '</svg>';
+
 function escapeTemplate(json) {
  return String(json).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
@@ -53,14 +66,14 @@ function renderShell(body, { query, overview, tasks, calendar, reminders, flagsh
   return `<a href="${href}"${state ? ` aria-current="${state}"` : ''}>${icon(key === 'tasks' ? 'work' : key === 'organisation' ? 'insights' : key)}<span>${label}</span></a>`;
  }).join('');
  const assets = flagship
-  ? `<link rel="stylesheet" href="${style.path}" integrity="${style.integrity}">\n<script defer src="${script.path}" integrity="${script.integrity}"></script>`
+  ? `<meta name="theme-color" content="#07123E">\n<link rel="icon" href="/_academiq/academiq-icon.svg" type="image/svg+xml">\n<link rel="icon" href="/_academiq/academiq-icon-32.png" sizes="32x32" type="image/png">\n<link rel="shortcut icon" href="/favicon.ico">\n<link rel="manifest" href="/_academiq/manifest.webmanifest">\n<link rel="stylesheet" href="${style.path}" integrity="${style.integrity}">\n<script defer src="${script.path}" integrity="${script.integrity}"></script>`
   : `<style>${styles}</style>`;
  const search = '<div id="workspace-controls"><a class="command-trigger" href="/?search=">' + icon('search') + '<span>Search AcademIQ</span></a></div>';
  const context = flagship ? `<div class="topbar-location"><span>Workspace</span>${icon('chevron')}<strong>${currentLabel}</strong></div>${search}` : `<span>Academic workspace</span><span aria-hidden="true">/</span><strong>${currentLabel}</strong>`;
  const shellMarkup = `<div class="workspace-shell">
   <header class="workspace-rail">
     <a class="wordmark" href="${overview ? '/?overview=1' : '/'}">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-mark" aria-hidden="true">${brandMarkSvg}</span>
       <strong>Academ<span>IQ</span></strong>
     </a>
     <nav class="primary-nav" aria-label="Main navigation">${navigation}</nav>

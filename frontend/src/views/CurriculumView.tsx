@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertCircle, BookOpen, ChevronDown, ChevronRight, GitBranch } from 'lucide-react';
+import { AlertCircle, BookOpen, ChevronDown, ChevronRight, GitBranch, Sparkles } from 'lucide-react';
 import type { V2State } from '../types';
 import { CheckField, Field, SelectField, SignedForm } from '../components/SignedForm';
 import { StatusBadge } from '../components/StatusBadge';
@@ -43,6 +43,7 @@ function TreeNode({
                 type="button"
                 className="icon-button"
                 style={{ width: 26, height: 26 }}
+                aria-expanded={expanded}
                 aria-label={expanded ? 'Collapse children' : 'Expand children'}
                 onClick={() => setExpanded((v) => !v)}
               >
@@ -104,7 +105,7 @@ function TreeNode({
 }
 
 export function ModuleCurriculumSection({ moduleData }: { moduleData: any }) {
-  const { active, curriculum, tickets } = moduleData;
+  const { module: m, active, curriculum, organization, tickets } = moduleData;
   const o = curriculum?.outline;
   if (curriculum?.limitError || !o) {
     return (
@@ -158,6 +159,21 @@ export function ModuleCurriculumSection({ moduleData }: { moduleData: any }) {
           <p className="muted" style={{ fontSize: '0.82rem', margin: 0 }}>
             Optional spatial Curriculum Explorer (EX-01) is not enabled and is evaluated separately.
           </p>
+          {m && (
+            <div className="panel-subtle" style={{ padding: '8px 12px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.83rem' }}>
+                <Sparkles size={15} aria-hidden="true" style={{ color: 'var(--ai-accent)' }} />
+                <span>
+                  {organization?.activeConsent
+                    ? 'Local AI curriculum mapping is opted-in for this module.'
+                    : 'Local AI & offline rule curriculum mapping can propose topics/objectives for review.'}
+                </span>
+              </span>
+              <a className="btn btn-secondary btn-sm" href={`/?area=organisation&module=${encodeURIComponent(m.id)}`}>
+                Open Local AI Studio
+              </a>
+            </div>
+          )}
         </div>
       </div>
 

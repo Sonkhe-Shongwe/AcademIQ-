@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Loader2 } from 'lucide-react';
 
 interface SignedFormProps {
   ticket: string | null | undefined;
@@ -6,6 +7,7 @@ interface SignedFormProps {
   id?: string;
   children?: React.ReactNode;
   submitLabel?: string;
+  submittingLabel?: string;
   submitVariant?: 'primary' | 'secondary' | 'danger' | 'ghost';
   submitSize?: 'sm' | 'md';
   onSubmit?: (e: React.FormEvent<HTMLFormElement>) => void;
@@ -17,23 +19,39 @@ export function SignedForm({
   id,
   children,
   submitLabel,
+  submittingLabel,
   submitVariant = 'primary',
   submitSize = 'md',
   onSubmit
 }: SignedFormProps) {
+  const [submitting, setSubmitting] = useState(false);
+
   if (!ticket) return null;
   const btnCls =
     'btn' +
     (submitVariant !== 'primary' ? ` btn-${submitVariant}` : '') +
     (submitSize === 'sm' ? ' btn-sm' : '');
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    if (submitting) {
+      e.preventDefault();
+      return;
+    }
+    onSubmit?.(e);
+    if (!e.defaultPrevented) {
+      setSubmitting(true);
+    }
+  };
+
   return (
-    <form method="post" action="/command" className={className} id={id} onSubmit={onSubmit}>
+    <form method="post" action="/command" className={className} id={id} onSubmit={handleSubmit} aria-busy={submitting || undefined}>
       <input type="hidden" name="ticket" value={ticket} />
       {children}
       {submitLabel && (
-        <div>
-          <button type="submit" className={btnCls}>
-            {submitLabel}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <button type="submit" className={btnCls} disabled={submitting}>
+            {submitting && <Loader2 size={15} className="spin" aria-hidden="true" />}
+            <span>{submitting ? (submittingLabel ?? `${submitLabel}…`) : submitLabel}</span>
           </button>
         </div>
       )}

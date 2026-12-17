@@ -1,19 +1,34 @@
-# AcademIQ | A4 Design System ("Calm Academic Precision")
+# AcademIQ | Production Design System & Brand Standards
 
-## Production design system
+## Adopted Brand Identity & Visual Standards (v2 Production Flagship)
 
-The production workspace uses a midnight navy navigation rail, royal blue actions, and light and dark palettes with a System preference. [workspace_product.css](../../src/portable/workspace/workspace_product.css) refines the base tokens in [workspace.css](../../src/portable/workspace/workspace.css). The shell owns the wordmark, icon treatment, skip link, context bar and navigation. Panels group records around the user's next action, with form controls and diagnostics disclosed where appropriate.
+The adopted AcademIQ visual identity combines the canonical **A-Eye-Book** emblem ([assets/brand/academiq-icon.svg](../../assets/brand/academiq-icon.svg)) with an offline React 19 UI bundled under [src/portable/workspace/bundle/](../../src/portable/workspace/bundle/) and served with strict CSP (`script-src 'sha384-...'`, `font-src 'self'`, `manifest-src 'self'`). Legacy no-JS HTML and form contracts remain intact inside [workspace_shell.cjs](../../src/portable/workspace/workspace_shell.cjs) and [views.cjs](../../src/portable/workspace/views.cjs).
+
+### Official Brand Palette & Emblem
+- **Canonical Assets ([assets/brand/](../../assets/brand/)):** `academiq-icon.svg` (1024×1024 master SVG), `academiq-icon-1024.png`, `academiq-icon-256.png`, `academiq-icon-32.png`, and multi-size `academiq.ico` (`16..256px`).
+- **Adopted Colours:**
+  - **Midnight Sapphire (`#07123E`):** Navigation rail (`#07123E` -> `#040B27`), dark hero foundation, icon tile & iris.
+  - **Intelligence Blue (`#2468FF`):** Primary actions, active navigation border, focus rings, current-time line, eye almond.
+  - **Arctic White (`#F7FAFF`):** Light canvas base, dark-mode primary typography (`#F7FAFF`), open book & A silhouettes.
+- **Themes & Persistence:** Persistent `System`, `Light` (*Arctic Porcelain*), and `Dark` (*Midnight Sapphire*) themes (`localStorage` `academiq.appearance`). The A-Eye-Book emblem preserves identical colours across themes beside the wordmark without baked-in icon text.
+- **Web & Windows Packaging Integration:** Served on `/favicon.ico`, `/_academiq/academiq-icon.svg`, `/_academiq/academiq-icon-32.png`, `/_academiq/academiq-icon-256.png`, and `/_academiq/manifest.webmanifest`; embedded via `/win32icon` into `AcademIQ.exe` ([AcademIQLauncher.cs](../../src/portable/packaging/AcademIQLauncher.cs)), `academiq_v18_peruser.nsi` (installer, uninstaller, `DisplayIcon`, Start Menu/Desktop shortcuts), `WinRtNotificationBridge.ps1` (`IconLocation`, `IconBackgroundColor`, `IconUri`), `src/native/ane_presenter/`, and Tauri desktop icon bundles.
+
+### Live Local Clock, Time Formatting & Screen Utilisation
+- **Offline Local Clock:** Topbar live clock pill updates at minute boundaries (`setTimeout` -> `60s` interval, zero 1s polling), respecting persistent `24h`/`12h` (`academiq.timeFormat`) and `workspace`/`device` time zone (`academiq.displayZone`) preferences without spurious `UTC` labels when matching the active local zone.
+- **`1366×768` & `1280×800` Density:** Collapsible desktop rail (`224px` / `64px` collapsed), `48px` sticky topbar, compact hero & KPI tiles keeping primary actions and active work above the fold without shrinking readable typography (`14.5px` base).
+- **Accessible Micro-Interactions:** Instant `0ms` `Ctrl+K` Spotlight search; smooth `ease-out` / `ease-drawer` modal and contextual drawer animations via `@keyframes`; button press feedback (`scale(0.97)`), hover-gating (`@media (hover: hover)`), genuine form submission spinners (`aria-busy`), non-blocking preference toasts, and complete `@media (prefers-reduced-motion: reduce)` downgrade.
+
+### Purpose-Built Workspace Presentation Contracts
 
 | Experience | Presentation contract |
 | --- | --- |
-| Today | Chart scheduled study time by local date and link each bar to its day. Show today's sessions, open workload, official deadlines and distinct curriculum objectives. Identify unknown coverage and preserve personal dates in detail. |
-| Calendar | Open the study week from navigation. Retain day, week and explicit period navigation, a local-time grid, separate official deadlines and an accessible agenda. The session inspector places the original signed form in a modal drawer and returns focus on close. |
-| Programmes and modules | Start with programme cards and retain period memberships. The assessment, task and document hubs open records across modules, with scoped editing available through each record or the module chooser. Curriculum and local AI display per-module coverage and consent respectively. |
-| Documents | Search source titles and issuers within the selected module and filter on the visible evidence review state. Show source metadata, available excerpts, revision actions and local organisation side by side when space permits. Keep import handles opaque. |
-| Assessment, task and reminder status | Distinguish assessment weight, submission state, official deadline and personal target. Show priorities and reminder timing with text labels. Link reminders to their task, assessment or study session, with separate labels for observed delivery and acknowledgement. |
-| Local organisation | Identify model suggestions and their available evidence and score at the candidate. Keep offline rules available, consent explicit, and worker diagnostics secondary. Scheduling uses the existing deterministic planner. |
-
-Keyboard focus, wrap-safe controls, labelled states and visible evidence remain part of the design. On narrow screens, the rail becomes horizontally scrollable navigation and the weekly calendar uses the agenda. Keyboard search opens with Ctrl/Cmd+K and submits a normal local read. Core workflows retain link and form navigation with JavaScript disabled. [Frontend architecture and CSP](../implementation/CODEX_FRONTEND_HANDOVER_CONTRACT_CURRENT.md)
+| Today | Live local zone header, compact 7-day study bar chart linking each bar to its day view, today's local-time sessions, priority tasks, upcoming assessments, academic updates & contextual Local AI steps. |
+| Flagship Calendar | Unified sticky toolbar (Day/Week/Period switcher, range navigation, Availability/Commitments/Deadlines chips, `+ New session`), bounded scrollable timetable with sticky day headers & time axis (`68px/hr`), connected-cluster side-by-side concurrent session layout, adaptive short/standard/extended session cards with rich tooltips, live current-time line, distinct emerald availability & hatched commitment bands, pinned deadlines row, 7-column Period grid, and accessible modal drawer returning focus on `Escape`. |
+| Programmes and modules | Programme cards retaining period memberships; scoped module workspaces with Assessments, Tasks, Documents, Updates, Curriculum and Local AI jump sections. |
+| Documents | Split source list & provenance inspector, source excerpt cards with printed page vs. PDF index, bounded extraction spinner, academic update diff review preserving protected work, and direct Local AI Studio entry. |
+| Curriculum | Known-scope completion donut and stacked bar chart, collapsible topic/objective DAG tree distinguishing shared objectives and prior-revision applicability, honest `Scope unknown` ratio withholding (`CS310`), contextual Local AI link, and `EX-01` disabled notice. |
+| Assessments, Tasks & Reminders | Local-time deadline & priority views (list + priority board on Tasks), distinction between official deadlines and personal targets, reminder filtering (`All`/`Overdue`/`Due now`/`Upcoming`), and explicit separation of native scheduling vs observed delivery and user acknowledgement. |
+| Local AI Studio | Explicit separation between opt-in on-demand CPU neural inference (`local-neural-embed-v1@1.1.0`), deterministic offline rules (`offline-rule-org-v1`), and manual confirmed-fact authority; visible capability overview, per-module consent controls, live RSS budget gauge (`< 250 MiB`), OS PID reap telemetry, `$0.00` R0 badge, and `EX-02` disabled notice. |
 
 ## Historical A4 design input
 

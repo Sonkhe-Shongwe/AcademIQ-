@@ -118,12 +118,12 @@ public static class AcademIQShelLinkHelper {
     private const uint SHCNF_PATHW = 0x0005;
     private const uint SHCNF_IDLIST = 0x0000;
 
-    public static void CreateAumidShortcut(string shortcutPath, string targetExe, string workDir, string description, string aumid) {
+    public static void CreateAumidShortcut(string shortcutPath, string targetExe, string workDir, string description, string aumid, string iconPath) {
         var link = (IAqShellLinkW)new AqShellLinkCoClass();
         link.SetPath(targetExe);
         link.SetWorkingDirectory(workDir);
         link.SetDescription(description);
-        link.SetIconLocation(targetExe, 0);
+        link.SetIconLocation(string.IsNullOrEmpty(iconPath) ? targetExe : iconPath, 0);
         var propStore = (IAqPropertyStore)link;
         var aumidKey = new AqPropertyKey { fmtid = new Guid("9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3"), pid = 5 };
         var pv = AqPropVariant.FromString(aumid);
@@ -218,11 +218,18 @@ switch ($Action) {
     Ensure-ShellLinkHelper
     $workDir = Split-Path -Parent $ExePath
     $lnkDir = Split-Path -Parent $lnk
+    $icoCandidate = Join-Path $workDir 'academiq.ico'
+    $iconPath = if (Test-Path $icoCandidate) { $icoCandidate } else { $ExePath }
+    $pngCandidate = Join-Path $workDir 'academiq-icon-256.png'
     if (-not (Test-Path $lnkDir)) { New-Item -ItemType Directory -Path $lnkDir -Force | Out-Null }
-    [AcademIQShelLinkHelper]::CreateAumidShortcut($lnk, $ExePath, $workDir, $DisplayName, $Aumid)
+    [AcademIQShelLinkHelper]::CreateAumidShortcut($lnk, $ExePath, $workDir, $DisplayName, $Aumid, $iconPath)
     $readBackAumid = [AcademIQShelLinkHelper]::ReadAumidFromShortcut($lnk)
     New-Item -Path $aumidRegPath -Force | Out-Null
     Set-ItemProperty -Path $aumidRegPath -Name 'DisplayName' -Value $DisplayName -Type String
+    Set-ItemProperty -Path $aumidRegPath -Name 'IconBackgroundColor' -Value '07123E' -Type String
+    if (Test-Path $pngCandidate) {
+      Set-ItemProperty -Path $aumidRegPath -Name 'IconUri' -Value $pngCandidate -Type String
+    }
     Set-ItemProperty -Path $aumidRegPath -Name 'ShowInSettings' -Value 1 -Type DWord
     @{
       ok = ($readBackAumid -eq $Aumid)
