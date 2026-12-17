@@ -4,6 +4,7 @@
 const {fromLocal,labelTime}=require('../core/typed_time.cjs');
 const {interval,recurrence}=require('../core/planning_inputs.cjs');
 const {capacity}=require('./calendar_capacity.cjs');
+const {renderTimetable}=require('./calendar_timetable.cjs');
 const DAY=86400000,MAX_VIEW=31,MAX_DISPLAY=250;
 const ops=new Set(['SetAvailability','SetCommitment','PlaceSession','LockSession','RecordSessionEvent','PreviewPlan','RejectPlan','AcceptPlan']);
 const fail=()=>{throw Error('INVALID_FORM');};
@@ -45,7 +46,7 @@ function renderCapacity(s,v,ui){
 }
 function renderCalendar(a,q,ui){
  if(typeof a.planningSnapshot!=='function')throw Error('NOT_FOUND');
- const s=a.planningSnapshot(),v=view(q,s.zone),{esc,input,form}=ui;
+ const s=a.planningSnapshot(),now=Date.now(),v=view(q,s.zone,now),{esc,input,form}=ui;
  if(s.tasks.length>MAX_DISPLAY||s.availability.length+s.commitments.length>MAX_DISPLAY)throw Error('RESOURCE_LIMIT');
  const sessions=s.sessions.filter(x=>overlap(x.interval,v)).sort((a,b)=>a.interval.startUtcMs-b.interval.startUtcMs||a.id.localeCompare(b.id));
  if(sessions.length>MAX_DISPLAY||s.deadlines.length>MAX_DISPLAY)throw Error('RESOURCE_LIMIT');
@@ -54,14 +55,14 @@ function renderCalendar(a,q,ui){
  const moduleName=k=>k===null?'Independent session':a.module(k)?.label??k;
  const choices=[['','Independent session'],...s.tasks.filter(t=>t.eligible).map(t=>[t.id,labels.get(t.id)+' ('+t.remainingMinutes+' min remaining)'])];
  const section=(h,b,anchor)=>'<section'+(anchor?' id="'+anchor+'" tabindex="-1"':'')+'><h2>'+esc(h)+'</h2>'+b+'</section>';
- let body='<header class="workspace-hero"><div><h1>Calendar and replanning</h1><p>Time zone: '+esc(s.zone)+' · Confirmed workspace version: '+s.workspaceVersion+'</p></div></header><p class="muted">Dates and times are local to the indicated zone. End dates are exclusive. No availability is assumed. Preferences apply only to the reviewed proposal, not future defaults.</p>';
+ let body='<header class="workspace-hero"><div><h1>Calendar and replanning</h1><p>'+esc(s.zone)+' · '+esc(v.date)+' to '+esc(add(v.end,-1))+'</p></div><a class="action-link" href="#calendar-placement">New session</a></header><div class="calendar-toolbar">';
  body+='<nav aria-label="Calendar views">'+['day','week','period'].map(mode=>'<a href="'+esc(url({...v,mode,end:add(v.date,mode==='day'?1:7)}))+'"'+(v.mode===mode?' aria-current="page"':'')+'>'+mode[0].toUpperCase()+mode.slice(1)+'</a>').join('')+'</nav>';
  let dateControls='<form method="get" action="/"><input type="hidden" name="calendar" value="1">'+pick('view','View',[['day','Day'],['week','Week']],v.mode==='period'?'day':v.mode,esc)+input('date','Start date',v.date,'date',true)+'<button type="submit">Go to date</button></form>';
  // A separate period form avoids an extraneous until field in day/week requests.
  dateControls+='<form method="get" action="/"><input type="hidden" name="calendar" value="1"><input type="hidden" name="view" value="period">'+input('date','Period start',v.date,'date',true)+input('until','Period end (exclusive, up to 31 days)',v.end,'date',true)+'<button type="submit">Show period</button></form>';
  const span=(day(v.end)-day(v.date))/DAY,prev={...v,date:add(v.date,-span),end:v.date},next={...v,date:v.end,end:add(v.end,span)};
  body+='<nav aria-label="Calendar range"><a href="'+esc(url(prev))+'">Previous range</a><a href="/?calendar=1">Today</a><a href="'+esc(url(next))+'">Next range</a></nav>';
- body+='<nav class="calendar-jumps" aria-label="Calendar sections"><a href="#calendar-capacity">Capacity</a><a href="#calendar-availability">Availability</a><a href="#calendar-commitments">Commitments</a><a href="#calendar-placement">Place a session</a><a href="#calendar-planning">Deadlines and plan</a></nav>';
+ body+='</div><nav class="calendar-jumps" aria-label="Calendar sections"><a href="#study-agenda">Agenda</a><a href="#calendar-capacity">Capacity</a><a href="#calendar-availability">Availability</a><a href="#calendar-commitments">Commitments</a><a href="#calendar-planning">Deadlines and plan</a></nav>';
  const rules=(list,op,key,title)=>{
   let h='';
   for(const r of list){
@@ -72,17 +73,19 @@ function renderCalendar(a,q,ui){
   return h;
  };
  const agenda=new Map();
+ const timetableEvents=[];
  let rows='',lastDay=null;
  for(const x of sessions){
   const start=local(x.interval.startUtcMs,v.zone),end=local(x.interval.endUtcMs,v.zone);
   const shownDay=x.interval.startUtcMs<v.startUtcMs?v.date:start.slice(0,10);
   if(lastDay!==shownDay){rows+='<h3 class="calendar-day">'+esc(shownDay)+'</h3>';lastDay=shownDay;}
   const risk=s.sessionRisks.find(r=>r.sessionId===x.id);
-  const title=esc(x.taskId===null?moduleName(x.moduleId):taskName(x.taskId));
-  const target='calendar-session-'+esc(x.id);
+  const name=x.taskId===null?moduleName(x.moduleId):taskName(x.taskId),title=esc(name);
+  const rawTarget='calendar-session-'+x.id,target=esc(rawTarget);
   const duration=start.slice(0,10)===shownDay&&end.slice(0,10)===shownDay
    ?start.slice(11)+' to '+end.slice(11):start.replace('T',' ')+' to '+end.replace('T',' ');
   const state=x.state.charAt(0)+x.state.slice(1).toLowerCase();
+  timetableEvents.push({start,end,target:rawTarget,title:name,locked:x.locked,state:x.state,label:name+' · '+duration+' · '+state+(x.locked?' · Locked':'')});
   if(!agenda.has(shownDay))agenda.set(shownDay,[]);
   agenda.get(shownDay).push('<li><a href="#'+target+'"><strong>'+title+'</strong><span>'+esc(duration)+'</span><small'+(x.state==='MISSED'?' class="agenda-missed"':'')+'>'+esc(state)+(x.locked?' · Locked':'')+'</small></a></li>');
   rows+='<article class="calendar-session" id="'+target+'" tabindex="-1"><h4>'+title+'</h4><p>'+esc(start.replace('T',' ')+' to '+end.replace('T',' ')+' ('+v.zone+')')+' · '+esc(x.state)+' · '+(x.locked?'Locked':'Unlocked')+' · '+(x.planId===null?'Manual':'Generated')+'</p>';
@@ -99,15 +102,26 @@ function renderCalendar(a,q,ui){
  }
  const dateLabel=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric'});
  const groups=[...agenda].map(([date,items])=>'<li><h3><time datetime="'+date+'">'+esc(dateLabel.format(day(date)))+'</time></h3><ul>'+items.join('')+'</ul></li>').join('');
+ const assessmentRows=s.deadlines.map(d=>({title:a.assessmentCurrent(d.assessmentId)?.revision?.title??'Assessment',url:'/?module='+encodeURIComponent(d.moduleId)+'&assessment='+encodeURIComponent(d.assessmentId),official:d.official,personalTarget:d.personalTarget}));
+ const deadlines=assessmentRows.flatMap(item=>{
+  const time=item.official.kind==='INSTANT'?local(item.official.utcMs,v.zone):null;
+  if(time)return [{...item,date:time.slice(0,10),at:Number(time.slice(11,13))*60+Number(time.slice(14,16))}];
+  return item.official.kind==='DATE_ONLY'?[{...item,date:item.official.date,at:null}]:[];
+ });
+ const days=Array.from({length:span},(_,i)=>add(v.date,i));
+ const missed=timetableEvents.filter(event=>event.state==='MISSED');
+ const board=renderTimetable({days,today:local(now,v.zone).slice(0,10),events:timetableEvents,deadlines,mode:v.mode,esc,dayLink:date=>url({...v,mode:'day',date})});
+ const replan=missed.length?'<aside class="planner-review"><h2>Replan missed sessions</h2><p>'+missed.length+' missed '+(missed.length===1?'session':'sessions')+' in this range</p><ul>'+missed.slice(0,5).map(event=>'<li><a href="#'+esc(event.target)+'">'+esc(event.title)+'</a></li>').join('')+'</ul><small>Open a missed session to preview changes before confirming.</small></aside>':'';
+ body+='<div class="planner-board'+(replan?' with-review':'')+'"><section class="timetable-panel"><div class="dashboard-panel-head"><h2>Study timetable</h2><small>Study sessions · Official deadlines</small></div>'+board+'</section>'+replan+'</div>';
  body+=section('Study agenda','<p class="muted">Showing '+esc(v.date)+' to '+esc(v.end)+' (exclusive) · '+sessions.length+' confirmed sessions.</p>'+
-  (groups?'<ul class="calendar-agenda">'+groups+'</ul>':'<p class="empty-state">No study sessions in this range.</p>'));
+  (groups?'<ul class="calendar-agenda">'+groups+'</ul>':'<p class="empty-state">No study sessions in this range.</p>'),'study-agenda');
  body+=section('Calendar capacity',renderCapacity(s,v,ui),'calendar-capacity');
  body+=section('Jump to a date','<div class="calendar-controls">'+dateControls+'</div>');
  body+=section('Confirmed study sessions',rows||'<p>No confirmed sessions in this view.</p>');
  body+=section('Manual placement',form('PlaceSession',{...ctx,sessionId:null},pick('taskId','Task association',choices,'',esc)+rangeFields(ui,v.zone,null)+check('locked','Lock placement'),'Place session'),'calendar-placement');
  body+=section('Availability',rules(s.availability,'SetAvailability','ruleId','Availability'),'calendar-availability');
  body+=section('Fixed commitments',rules(s.commitments,'SetCommitment','commitmentId','Commitment'),'calendar-commitments');
- const due=s.deadlines.map(d=>'<li><a href="/?module='+encodeURIComponent(d.moduleId)+'&amp;assessment='+encodeURIComponent(d.assessmentId)+'">'+esc(a.assessmentCurrent(d.assessmentId)?.revision?.title??d.assessmentId)+'</a> · Official due: '+esc(labelTime(d.official))+' · Personal target: '+esc(d.personalTarget===null?'Not set':labelTime(d.personalTarget))+' <span class="muted">Review personal target on assessment page.</span></li>');
+ const due=assessmentRows.map(d=>'<li><a href="'+esc(d.url)+'">'+esc(d.title)+'</a> · Official due: '+esc(labelTime(d.official))+' · Personal target: '+esc(d.personalTarget===null?'Not set':labelTime(d.personalTarget))+'</li>');
  body+=section('Planning inputs and deadlines','<p>Official dates and personal targets remain separate. An unresolved cutoff is not guessed. For a date-only official deadline, a strictly earlier explicit personal date and time in the workspace zone can supply a conservative cutoff. Same-day policy remains unresolved.</p><ul>'+due.join('')+'</ul>'+form('PreviewPlan',{...ctx},pick('reason','Planning reason',[['INITIAL','Initial plan'],['CHANGED_AVAILABILITY','Changed availability'],['CHANGED_ESTIMATE','Changed estimate'],['ACADEMIC_CHANGE','Confirmed academic change']] ,'INITIAL',esc)+preferenceFields(ui),'Preview plan'),'calendar-planning');
  return body;
 }
@@ -177,4 +191,4 @@ function renderReview(r,c,ui,labels,baseline=[]){
  }
  return body+form('AcceptPlan',ctx,'','Accept proposal')+form('RejectPlan',ctx,'','Reject proposal')+back;
 }
-module.exports={isCalendar:op=>ops.has(op),renderCalendar,renderReview,command,acceptPayload,view,url,taskLabels,renderCapacity};
+module.exports={isCalendar:op=>ops.has(op),renderCalendar,renderReview,command,acceptPayload,view,url,local,taskLabels,renderCapacity};

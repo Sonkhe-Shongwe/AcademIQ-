@@ -160,14 +160,15 @@ function renderOrganization(a, q, ui, m, active) {
   })
  );
 
+ const focused=q.get('area')==='documents';
+ const controls=focused?'<div class="organization-actions"><div><h3>Local neural organisation</h3>'+aiForm+'</div><div><h3>Offline rules</h3>'+ruleForm+'</div></div>':aiForm+ruleForm;
+ const activity=focused?'<details class="diagnostic-disclosure"><summary>Worker runs and resource measurements</summary>'+jobsHtml+'</details>':'<h3>Isolated local AI worker runs</h3>'+jobsHtml;
  return section(
   'Organization assistant and local AI opt-in (ADR-080)',
   statusBanner +
    consentForm +
-   aiForm +
-   ruleForm +
-   '<h3>Isolated local AI worker runs</h3>' +
-   jobsHtml +
+   controls +
+   activity +
    '<h3>Organization and fallback candidates (review required)</h3>' +
    candList
  );

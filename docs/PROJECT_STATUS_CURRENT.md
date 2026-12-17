@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-16. The midnight navy v18 workspace was demonstrated with synthetic records on ordinary-user Windows. The calendar now includes a keyboard-accessible study agenda. The matched benchmark and the affected Windows and WSL checks passed. Formal acceptance stands at **9/11 closed packages (81.8%)** and **25/33 original checks (75.8%)**. [EV-0496 walkthrough and benchmark](evidence/2026-12-16-EV-0496-owner-walkthrough-study-agenda.md) · [EV-0495 frontend regression baseline](evidence/2026-12-16-EV-0495-codex-midnight-workspace.md)
+Updated 2026-12-17. The v18 flagship workspace is running with synthetic records for owner inspection on ordinary-user Windows. It includes the redesigned Today dashboard, visual study planner, focused academic workspaces, document evidence and local organisation, and reminders that link to their academic records. Formal acceptance stands at **9/11 closed packages (81.8%)** and **25/33 original checks (75.8%)**. [EV-0497 flagship verification](evidence/2026-12-17-EV-0497-flagship-workspace.md) · [EV-0496 walkthrough baseline](evidence/2026-12-16-EV-0496-owner-walkthrough-study-agenda.md)
 
 ## Product development dashboard (primary)
 

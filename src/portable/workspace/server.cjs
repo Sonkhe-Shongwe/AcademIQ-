@@ -49,7 +49,7 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
   if(session)ui.reminderForm=target=>reminderUI.configureForm(ui,target);
   return html(session&&q.has('reminders')?reminderUI.renderManagement(a,q,ui,session.now()):render(a,q,ui),q);
  });}
- function html(body,query){return renderShell(body,{query,overview:taskDependencies,tasks:taskManagement,calendar,reminders:!!session});}
+ function html(body,query){return renderShell(body,{query,overview:taskDependencies,tasks:taskManagement,calendar,reminders:!!session||!!organization,flagship:!!organization});}
  async function command(form){const t=verify(form.get('ticket')??''),c=t.context,action=t.action,one=(k,optional=false)=>{const a=form.getAll(k);if(optional&&a.length===0)return '';if(a.length!==1)throw Error('INVALID_FORM');return a[0];},checked=k=>{const v=form.getAll(k);if(v.length>1||v.length===1&&v[0]!=='yes')throw Error('INVALID_FORM');return v.length===1;};let payload,where='/',previewRequest=false,planRequest=false,taskReview=null,createdTask=false;
  // All command/preview paths, including trusted transaction-backed previews, share the custom fence.
  if(session?.customDelivery&&!session.customDelivery.canClose())throw Error('CUSTOM_EFFECT_UNSETTLED');

@@ -1,14 +1,15 @@
 "use strict";
 // HTML views over trusted read ports; no direct storage access.
 const {renderAssessments}=require('./assessment_ui.cjs');
-const {renderTasks}=require('./task_ui.cjs');
+const {renderTasks,url:taskUrl}=require('./task_ui.cjs');
 const {renderOverview}=require('./overview_ui.cjs');
-const {renderCalendar}=require('./calendar_ui.cjs');
+const {renderCalendar,local:calendarLocal}=require('./calendar_ui.cjs');
 const {renderDocumentReview}=require('./document_review_ui.cjs');
 const {renderAcademicUpdates}=require('./academic_update_ui.cjs');
 const {renderCurriculum}=require('./curriculum_ui.cjs');
 const {renderOrganization}=require('./organization_ui.cjs');
-const {icon}=require('./workspace_shell.cjs');
+const {renderReminderPage}=require('./reminder_fallback_ui.cjs');
+const {icon,academicAreas}=require('./workspace_shell.cjs');
 function render(a,q,ui){
  const {esc,link,input,options,form}=ui, size=20;
  const lookup=(kind,id)=>{const r=a[kind](id);if(!r)throw Error('NOT_FOUND');return r;};
@@ -43,6 +44,41 @@ function render(a,q,ui){
  const lifecycle=(kind,r)=>{const name=kind.toLowerCase();if(r.archived)return form('RestoreAcademicRecord',{kind,recordId:r.id},'','Restore '+name);const i=a.impact(name,r.id);return i.blocked?'<p>Archive blocked: archive active descendants first.</p>':form('Archive'+(name==='programme'?'Programme':'Period'),{[name+'Id']:r.id,reviewedImpactDigest:i.digest},confirm,'Archive '+name);};
  if(q.has('calendar')){if(!ui.calendar)throw Error('NOT_FOUND');return renderCalendar(a,q,ui);}
  if(q.has('overview')){if(!ui.taskDependencies||q.getAll('overview').length!==1||q.get('overview')!=='1'||m||p||g||q.has('work')||q.has('task')||q.has('assessment'))throw Error('NOT_FOUND');return renderOverview(a,q,ui);}
+ if(q.has('reminders')&&ui.organization){
+  const offset=q.get('offset')??'0';
+  if(q.get('reminders')!=='1'||q.getAll('reminders').length!==1||q.getAll('offset').length>1||!/^(?:0|[1-9]\d{0,3})$/.test(offset)||Number(offset)>1000||[...q.keys()].some(k=>!['reminders','offset'].includes(k)))throw Error('INVALID_FORM');
+  const page=a.reminderFallback(Date.now(),Number(offset),20);
+  const openTarget=(href,label)=>'<a href="'+esc(href)+'">'+label+'</a>';
+  const reminders=renderReminderPage(page,20,({target,sessionStartUtcMs})=>{
+   switch(target.kind){
+    case 'TASK':return openTarget(taskUrl(a.task(target.taskId).module_id,target.taskId),'Open task');
+    case 'ASSESSMENT':return openTarget(link('module',a.assessmentCurrent(target.assessmentId).module_id)+'&assessment='+encodeURIComponent(target.assessmentId),'Open assessment');
+    case 'SESSION':return openTarget('/?calendar=1&view=day&date='+calendarLocal(sessionStartUtcMs,page.zone).slice(0,10)+'#calendar-session-'+encodeURIComponent(target.sessionId),'Open study session');
+    default:return '';
+   }
+  });
+  const more=(n,label)=>n===null?'':'<a href="/?reminders=1&amp;offset='+n+'">'+label+'</a>';
+  return reminders.html+'<nav aria-label="Reminder pages">'+more(reminders.previousOffset,'Previous page')+more(reminders.nextOffset,'Next page')+'</nav>';
+ }
+ if(q.has('area')){
+  const area=q.get('area'),definition=academicAreas.find(([key])=>key===area);
+  if(!ui.organization||!definition||q.getAll('area').length!==1||q.getAll('module').length>1||p||(g&&!m))throw Error('NOT_FOUND');
+  const areaUrl='/?area='+area;
+  const areaTitle=area==='documents'?'Document library':definition[1];
+  const moduleArea=id=>areaUrl+'&module='+encodeURIComponent(id);
+  if(!m){
+   const index=page('modules',(c,n)=>a.list('module_instance',c,n),items=>ul(items.map(r=>'<a href="'+esc(moduleArea(r.id))+'">'+info(r)+(r.code?' · '+esc(r.code):'')+'</a>')),'id',false,areaUrl);
+   const independent=area==='tasks'?'<a class="action-link" href="/?work=1">Open independent tasks</a>':'';
+   return hero(areaTitle,'<p>Choose a module to open its '+(area==='documents'?'documents':esc(area))+'.</p>',independent)+section('Modules',index);
+  }
+  const navigation='<nav class="breadcrumbs" aria-label="Workspace"><a href="'+areaUrl+'">'+esc(areaTitle)+'</a><a href="'+link('module',m.id)+'">'+info(m)+' workspace</a></nav>';
+  const active=a.moduleActivity(m.id).active;
+  const heading=hero(esc(areaTitle),'<p>'+info(m)+(m.code?' · '+esc(m.code):'')+'</p>');
+  if(area==='documents')return navigation+heading+renderDocumentReview(a,q,ui,m,active)+group('module-organization',renderOrganization(a,q,ui,m,active))+group('module-updates',renderAcademicUpdates(a,q,ui,m,active));
+  if(area==='assessments')return navigation+heading+renderAssessments(a,q,ui,m,active);
+  if(area==='curriculum')return navigation+heading+renderCurriculum(a,q,ui,m,active);
+  return navigation+heading+renderTasks(a,q,ui,m,active);
+ }
  if(ui.taskManagement&&q.has('work')){if(m||p||g)throw Error('NOT_FOUND');return hero('Independent work','<p>Manage tasks outside your modules.</p>')+renderTasks(a,q,ui,null,true);}
  if(!g){
   const list=page('programmes',(c,n)=>a.list('programme',c,n),rr=>rows(rr,'programme'));
@@ -61,7 +97,13 @@ function render(a,q,ui){
  }
  if(p&&!m){body+=hero(info(p),'<p>'+esc(p.start_date??'Unknown start')+' to '+esc(p.end_date??'Unknown end')+'</p>')+section('Active modules',page('modules',(c,n)=>a.modulesForPeriod(p.id,c,n),rr=>rows(rr,'module')));if(!p.archived&&!g.archived)body+=section('Edit period',form('EditPeriod',{periodId:p.id},periodFields(p),'Save period'));return body+section('Period lifecycle',!p.archived&&g.archived?'<p>Restore programme first.</p>':lifecycle('PERIOD',p))+section('Record history',history('PERIOD',p.id));}
  const memberships=a.memberships(m.id),active=a.moduleActivity(m.id).active;
- body+=hero(info(m),m.code?'<p>'+esc(m.code)+'</p>':'');
+ const home=memberships.find(x=>x.is_home);
+ body+=hero(info(m),'<p>'+[m.code,home?lookup('period',home.period_id).label:null,active?'Active':'Read-only'].filter(Boolean).map(esc).join(' · ')+'</p>');
+ if(ui.organization&&!q.has('task')&&!q.has('assessment')){
+  const start=link('module',m.id);
+  body+='<ul class="workspace-destinations">'+academicAreas.map(([key,label])=>'<li><a href="/?area='+key+'&amp;module='+encodeURIComponent(m.id)+'">'+icon(key==='tasks'?'work':key)+'<strong>'+label+'</strong>'+icon('arrow')+'</a></li>').join('')+'</ul>';
+  body+='<nav class="module-secondary" aria-label="Module workbench"><a href="'+start+'#module-updates">Review academic updates</a><a href="'+start+'#module-details">Module details</a></nav>';
+ }
  const areas=[['module-tasks','Tasks'],['module-sources',ui.documents?'Documents':'Sources'],['module-details','Module details']];
  if(ui.assessment)areas.splice(1,0,['manual-assessment-fallback','Assessments']);
  if(ui.updates)areas.splice(-1,0,['module-updates','Updates']);

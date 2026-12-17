@@ -105,9 +105,10 @@ Every HTTP response and mutation in `server.cjs` enforces strict security bounda
 | `GET /?module=<id>&assessment=<aid>` | Assessment detail, personal target, revision/status history | `a.assessmentCurrent`, `a.personalTarget`, `a.assessmentHistory`, `a.assessmentReview` |
 | `GET /?module=<id>&task=<tid>` or `GET /?work=1&task=<tid>` | Task detail, effort, dependencies, split/postpone, reminder rules | `a.task`, `a.taskDependencyList`, `a.taskHistory`, `a.workspaceRead('rules')`, `a.reminderRule`, `a.reminderHistory` |
 | `GET /?work=1` | Independent tasks outside modules | `a.taskList(null, ...)` |
+| `GET /?area=assessments\|documents\|curriculum\|tasks[&module=<id>]` | v18 academic area index and module workspace. The document area also supports title or issuer search, review-state filtering, and source selection. | Existing module, assessment, task, document, organisation and curriculum read ports used by the module workbench |
 | `GET /?overview=1` | Today & Overview (`OVERDUE`, `TODAY`, `UPCOMING`, `FOLLOW_UP`) | `a.dailyOverview()` + pagination `page_<KEY>` |
 | `GET /?calendar=1[&view=day\|week\|period&date=YYYY-MM-DD[&until=YYYY-MM-DD]]` | Calendar capacity metrics, availability, commitments, sessions | `a.planningSnapshot()`, `capacity()`, `a.task` |
-| `GET /?reminders=1[&offset=N]` | Active reminders, custom delivery status, custom reminders (`session` host) | `a.reminderFallback(now, offset, 20)`, `ui.customDelivery.status()` |
+| `GET /?reminders=1[&offset=N]` | Active reminder cards with links to their academic records on v18. The session host also provides acknowledgement and custom delivery controls. | `a.reminderFallback(now, offset, 20)`, `a.task`, `a.assessmentCurrent`, `ui.customDelivery.status()` (session host) |
 
 > **IMPORTANT**: All query lookups fail closed with `400 NOT_FOUND` or `400 INVALID_FORM` / `INVALID_INPUT` when unknown IDs, cross-module mismatched IDs, or out-of-range parameters are supplied.
 

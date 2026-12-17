@@ -58,8 +58,11 @@ function renderAssessments(a,q,ui,m,active){
  const records='<div>'+(assessmentRows?'<ul class="assessment-list">'+assessmentRows+'</ul>':'<p class="empty-state">No records.</p>')+
   (cursor?'<a href="'+esc(base)+'">First assessment page</a> ':'')+
   (list.length>20?'<a href="'+esc(base+'&assessmentAfter='+encodeURIComponent(shown.at(-1).id))+'">Next assessment page</a>':'')+'</div>';
- const registration=active?'<div class="assessment-registration"><h3>Register assessment</h3>'+form('RegisterAssessment',{moduleId:m.id},details(),'Register assessment')+'</div>':'';
- const listPanel=section('Assessments',active?'<div class="assessment-layout">'+records+registration+'</div>':records+'<p>Assessment history is read-only while the module is inactive.</p>');
+ const registration=active?form('RegisterAssessment',{moduleId:m.id},details(),'Register assessment'):'';
+ const focused=q.get('area')==='assessments';
+ const progress=focused&&shown.length?'<div class="assessment-progress"><p><strong>Submission progress</strong> · '+shown.length+' assessments on this page</p><ul>'+['PENDING','SUBMITTED','COMPLETED','WITHDRAWN'].map(state=>'<li><strong>'+shown.filter(x=>x.status.state===state).length+'</strong> '+state.toLowerCase()+'</li>').join('')+'</ul></div>':'';
+ const registerPanel=focused?'<details class="assessment-registration"><summary>New assessment</summary>'+registration+'</details>':'<div class="assessment-registration"><h3>Register assessment</h3>'+registration+'</div>';
+ const listPanel=section('Assessments',progress+(active?(focused?records+registerPanel:'<div class="assessment-layout">'+records+registerPanel+'</div>'):records+'<p>Assessment history is read-only while the module is inactive.</p>'));
  let body=listPanel;
  if(!q.has('assessment'))return body;
  const x=a.assessmentCurrent(q.get('assessment'));
