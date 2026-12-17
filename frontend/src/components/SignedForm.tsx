@@ -1,0 +1,153 @@
+import React from 'react';
+
+interface SignedFormProps {
+  ticket: string | null | undefined;
+  className?: string;
+  id?: string;
+  children?: React.ReactNode;
+  submitLabel?: string;
+  submitVariant?: 'primary' | 'secondary' | 'danger' | 'ghost';
+  submitSize?: 'sm' | 'md';
+  onSubmit?: (e: React.FormEvent<HTMLFormElement>) => void;
+}
+
+export function SignedForm({
+  ticket,
+  className = 'v2-form',
+  id,
+  children,
+  submitLabel,
+  submitVariant = 'primary',
+  submitSize = 'md',
+  onSubmit
+}: SignedFormProps) {
+  if (!ticket) return null;
+  const btnCls =
+    'btn' +
+    (submitVariant !== 'primary' ? ` btn-${submitVariant}` : '') +
+    (submitSize === 'sm' ? ' btn-sm' : '');
+  return (
+    <form method="post" action="/command" className={className} id={id} onSubmit={onSubmit}>
+      <input type="hidden" name="ticket" value={ticket} />
+      {children}
+      {submitLabel && (
+        <div>
+          <button type="submit" className={btnCls}>
+            {submitLabel}
+          </button>
+        </div>
+      )}
+    </form>
+  );
+}
+
+interface FieldProps {
+  label: string;
+  name: string;
+  type?: string;
+  defaultValue?: string | number;
+  required?: boolean;
+  placeholder?: string;
+  min?: number;
+  max?: number;
+  step?: string | number;
+  id?: string;
+  onChange?: (val: string) => void;
+}
+
+export function Field({
+  label,
+  name,
+  type = 'text',
+  defaultValue = '',
+  required = false,
+  placeholder,
+  min,
+  max,
+  step,
+  id,
+  onChange
+}: FieldProps) {
+  return (
+    <label className="field-label" htmlFor={id}>
+      <span>{label}</span>
+      <input
+        id={id}
+        name={name}
+        type={type}
+        defaultValue={defaultValue}
+        required={required}
+        placeholder={placeholder}
+        min={min}
+        max={max}
+        step={step}
+        onChange={onChange ? (e) => onChange(e.target.value) : undefined}
+      />
+    </label>
+  );
+}
+
+interface SelectOption {
+  id: string;
+  label: string;
+}
+
+interface SelectFieldProps {
+  label: string;
+  name: string;
+  options: SelectOption[];
+  defaultValue?: string;
+  required?: boolean;
+  id?: string;
+  onChange?: (val: string) => void;
+}
+
+export function SelectField({
+  label,
+  name,
+  options,
+  defaultValue,
+  required = false,
+  id,
+  onChange
+}: SelectFieldProps) {
+  return (
+    <label className="field-label" htmlFor={id}>
+      <span>{label}</span>
+      <select
+        id={id}
+        name={name}
+        defaultValue={defaultValue ?? options[0]?.id ?? ''}
+        required={required}
+        onChange={onChange ? (e) => onChange(e.target.value) : undefined}
+      >
+        {options.map((o) => (
+          <option key={o.id} value={o.id}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+export function CheckField({
+  label,
+  name,
+  defaultChecked = false,
+  required = false,
+  value = 'yes'
+}: {
+  label: string;
+  name: string;
+  defaultChecked?: boolean;
+  required?: boolean;
+  value?: string;
+}) {
+  return (
+    <label className="check-label">
+      <input type="checkbox" name={name} value={value} defaultChecked={defaultChecked} required={required} />
+      <span>{label}</span>
+    </label>
+  );
+}

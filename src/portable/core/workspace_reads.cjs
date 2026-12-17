@@ -56,4 +56,140 @@ function academicHubRead(db,workspace,guard){
  };
 }
 
-module.exports={workspaceReads,academicHubRead};
+function workspaceSummaryRead(db, workspace, guard) {
+ return () => {
+  guard();
+  const programmes = db.prepare(`
+   SELECT p.id, p.label, p.institution, p.qualification, p.archived,
+    (SELECT count(*) FROM academic_period ap WHERE ap.workspace_id = p.workspace_id AND ap.programme_id = p.id AND ap.archived = 0) AS period_count,
+    (SELECT count(*) FROM module_instance m WHERE m.workspace_id = p.workspace_id AND m.programme_id = p.id AND m.archived = 0) AS module_count
+   FROM programme p
+   WHERE p.workspace_id = ?
+   ORDER BY p.archived, p.label COLLATE NOCASE, p.id
+   LIMIT 100
+  `).all(workspace);
+
+  const periods = db.prepare(`
+   SELECT ap.id, ap.programme_id, ap.label, ap.start_date, ap.end_date, ap.zone, ap.archived
+   FROM academic_period ap
+   WHERE ap.workspace_id = ? AND ap.archived = 0
+   ORDER BY coalesce(ap.start_date, '9999-12-31'), ap.label COLLATE NOCASE, ap.id
+   LIMIT 100
+  `).all(workspace);
+
+  const modules = db.prepare(`
+   SELECT m.id, m.label, m.code, m.programme_id, p.label AS programme_label, m.credits_milli,
+    m.start_date, m.end_date, m.scope_known, m.archived,
+    (SELECT count(*) FROM assessment a WHERE a.workspace_id = m.workspace_id AND a.module_id = m.id AND a.archived = 0) AS assessment_count,
+    (SELECT count(*) FROM task t WHERE t.workspace_id = m.workspace_id AND t.module_id = m.id AND t.state = 'OPEN') AS open_task_count,
+    (SELECT count(*) FROM source_association sa JOIN academic_source s ON s.id = sa.source_id AND s.workspace_id = sa.workspace_id
+      WHERE sa.workspace_id = m.workspace_id AND sa.module_id = m.id AND s.kind = 'DOCUMENT' AND s.archived = 0) AS document_count,
+    (SELECT count(*) FROM fact_candidate fc WHERE fc.workspace_id = m.workspace_id AND fc.module_id = m.id AND fc.review_state = 'PENDING') AS pending_candidate_count,
+    (SELECT count(*) FROM change_set cs WHERE cs.workspace_id = m.workspace_id AND cs.module_id = m.id AND cs.state = 'READY_FOR_REVIEW') AS open_changeset_count,
+    EXISTS(SELECT 1 FROM ai_consent_receipt ac WHERE ac.workspace_id = m.workspace_id AND ac.module_id = m.id AND ac.state = 'GRANTED') AS ai_consented
+   FROM module_instance m
+   JOIN programme p ON p.workspace_id = m.workspace_id AND p.id = m.programme_id
+   WHERE m.workspace_id = ? AND m.archived = 0 AND p.archived = 0
+   ORDER BY p.label COLLATE NOCASE, m.label COLLATE NOCASE, m.id
+   LIMIT 100
+  `).all(workspace);
+
+  const assessmentStats = db.prepare(`
+   SELECT
+    count(*) AS total,
+    sum(CASE WHEN s.state = 'PENDING' THEN 1 ELSE 0 END) AS pending,
+    sum(CASE WHEN s.state = 'SUBMITTED' THEN 1 ELSE 0 END) AS submitted,
+    sum(CASE WHEN s.state = 'COMPLETED' THEN 1 ELSE 0 END) AS completed,
+    sum(CASE WHEN s.state = 'WITHDRAWN' THEN 1 ELSE 0 END) AS withdrawn
+   FROM assessment a
+   JOIN assessment_status_event s ON s.workspace_id = a.workspace_id AND s.assessment_id = a.id
+    AND s.seq = (SELECT max(ss.seq) FROM assessment_status_event ss WHERE ss.workspace_id = a.workspace_id AND ss.assessment_id = a.id)
+   WHERE a.workspace_id = ? AND a.archived = 0
+  `).get(workspace);
+
+  const taskStats = db.prepare(`
+   SELECT
+    sum(CASE WHEN state = 'OPEN' THEN 1 ELSE 0 END) AS open_count,
+    sum(CASE WHEN state = 'OPEN' AND priority = 'URGENT' THEN 1 ELSE 0 END) AS urgent_count,
+    sum(CASE WHEN state = 'OPEN' AND priority = 'HIGH' THEN 1 ELSE 0 END) AS high_count,
+    sum(CASE WHEN state = 'COMPLETED' THEN 1 ELSE 0 END) AS completed_count,
+    coalesce(sum(CASE WHEN state = 'OPEN' THEN remaining_minutes ELSE 0 END), 0) AS total_remaining_minutes
+   FROM task
+   WHERE workspace_id = ?
+  `).get(workspace);
+
+  const docStats = db.prepare(`
+   SELECT
+    (SELECT count(DISTINCT s.id) FROM academic_source s WHERE s.workspace_id = ? AND s.kind = 'DOCUMENT' AND s.archived = 0) AS documents,
+    (SELECT count(*) FROM fact_candidate WHERE workspace_id = ? AND review_state = 'PENDING') AS pending_candidates,
+    (SELECT count(*) FROM change_set WHERE workspace_id = ? AND state = 'READY_FOR_REVIEW') AS open_changesets,
+    (SELECT count(DISTINCT module_id) FROM ai_consent_receipt WHERE workspace_id = ? AND state = 'GRANTED') AS ai_consents
+  `).get(workspace, workspace, workspace, workspace);
+
+  const recentJobs = db.prepare(`
+   SELECT j.id, j.module_id, m.label AS module_label, m.code AS module_code, j.source_id, s.title AS source_title,
+    j.revision_id, j.state, j.limits_json, j.adapter_version, j.attempt
+   FROM extraction_job j
+   JOIN module_instance m ON m.workspace_id = j.workspace_id AND m.id = j.module_id
+   JOIN academic_source s ON s.workspace_id = j.workspace_id AND s.id = j.source_id
+   WHERE j.workspace_id = ?
+   ORDER BY j.rowid DESC
+   LIMIT 40
+  `).all(workspace);
+
+  const recentCandidates = db.prepare(`
+   SELECT c.id, c.module_id, m.label AS module_label, m.code AS module_code, c.job_id, c.evidence_id,
+    c.field, c.value_json, c.origin, c.evidence_state, c.review_state, c.version,
+    j.source_id, s.title AS source_title, j.revision_id, j.adapter_version,
+    a.page_index, a.printed_label, a.section, a.locator_json
+   FROM fact_candidate c
+   JOIN extraction_job j ON j.id = c.job_id AND j.module_id = c.module_id AND j.workspace_id = c.workspace_id
+   JOIN module_instance m ON m.workspace_id = c.workspace_id AND m.id = c.module_id
+   JOIN academic_source s ON s.workspace_id = j.workspace_id AND s.id = j.source_id
+   LEFT JOIN evidence_link e ON e.id = c.evidence_id AND e.module_id = c.module_id AND e.workspace_id = c.workspace_id
+   LEFT JOIN source_anchor a ON a.id = e.anchor_id AND a.revision_id = e.revision_id AND a.source_id = e.source_id AND a.workspace_id = e.workspace_id
+   WHERE c.workspace_id = ?
+   ORDER BY (c.review_state = 'PENDING') DESC, c.rowid DESC
+   LIMIT 80
+  `).all(workspace);
+
+  const openChangeSets = db.prepare(`
+   SELECT cs.id, cs.module_id, m.label AS module_label, m.code AS module_code, cs.state, cs.impact_json, cs.recorded_at_ms
+   FROM change_set cs
+   JOIN module_instance m ON m.workspace_id = cs.workspace_id AND m.id = cs.module_id
+   WHERE cs.workspace_id = ? AND cs.state = 'READY_FOR_REVIEW'
+   ORDER BY cs.recorded_at_ms DESC, cs.id
+   LIMIT 25
+  `).all(workspace);
+
+  return {
+   counts: {
+    programmes: programmes.filter(p => !p.archived).length,
+    periods: periods.length,
+    modules: modules.length,
+    assessments: Number(assessmentStats?.total ?? 0),
+    assessmentsPending: Number(assessmentStats?.pending ?? 0),
+    assessmentsSubmitted: Number(assessmentStats?.submitted ?? 0),
+    assessmentsCompleted: Number(assessmentStats?.completed ?? 0),
+    assessmentsWithdrawn: Number(assessmentStats?.withdrawn ?? 0),
+    openTasks: Number(taskStats?.open_count ?? 0),
+    urgentTasks: Number(taskStats?.urgent_count ?? 0),
+    highTasks: Number(taskStats?.high_count ?? 0),
+    completedTasks: Number(taskStats?.completed_count ?? 0),
+    totalRemainingMinutes: Number(taskStats?.total_remaining_minutes ?? 0),
+    documents: Number(docStats?.documents ?? 0),
+    pendingCandidates: Number(docStats?.pending_candidates ?? 0),
+    openChangeSets: Number(docStats?.open_changesets ?? 0),
+    aiConsents: Number(docStats?.ai_consents ?? 0)
+   },
+   programmes,
+   periods,
+   modules,
+   recentJobs,
+   recentCandidates,
+   openChangeSets
+  };
+ };
+}
+
+module.exports={workspaceReads,academicHubRead,workspaceSummaryRead};

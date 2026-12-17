@@ -2013,38 +2013,10 @@
   ],
   "interruptedOperation": null,
   "branchOwnership": {
-    "activeBranch": "main",
-    "ownerAgent": "codex",
-    "leaseAcquiredAt": "2026-12-16",
-    "ownedPaths": [
-      "CONTINUATION_STATE.json",
-      "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/design/DESIGN_SYSTEM.md",
-      "docs/evidence/2026-12-17-EV-0498-offline-component-workspace.md",
-      "docs/evidence/README.md",
-      "docs/implementation/CODEX_FRONTEND_HANDOVER_CONTRACT_CURRENT.md",
-      "src/portable/core/academic_records.cjs",
-      "src/portable/core/workspace_reads.cjs",
-      "src/portable/workspace/PREACT-LICENSE.txt",
-      "src/portable/workspace/academic_hub.cjs",
-      "src/portable/workspace/calendar_ui.cjs",
-      "src/portable/workspace/document_review_ui.cjs",
-      "src/portable/workspace/overview_ui.cjs",
-      "src/portable/workspace/preact-10.28.4.umd.js",
-      "src/portable/workspace/reminder_fallback_ui.cjs",
-      "src/portable/workspace/server.cjs",
-      "src/portable/workspace/views.cjs",
-      "src/portable/workspace/workspace_assets.cjs",
-      "src/portable/workspace/workspace_client.js",
-      "src/portable/workspace/workspace_product.css",
-      "src/portable/workspace/workspace_shell.cjs",
-      "tests/portable/flagship_workspace_browser.py",
-      "tests/portable/p8_organization_browser.py",
-      "tests/portable/p9_backend_contract_stability.test.cjs",
-      "tests/portable/p9_privacy_a11y_browser.py",
-      "tests/portable/p9_windows_ordinary_e2e_and_recovery.test.cjs"
-    ],
+    "activeBranch": "experiment/antigravity-product-v2",
+    "ownerAgent": "antigravity",
+    "leaseAcquiredAt": "2026-12-17",
+    "ownedPaths": [],
     "concurrentModificationGuard": true
   },
   "checkpoints": {
@@ -2728,6 +2700,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "77d50f7e079478947a2228e1c5af9288776e8b5b1a88376e7305fd841c715080"
+    "canonicalSha256": "09c2500d5be62ef79a0aa7d057c1ca8de060ae777d86d9b9c139c7f8e6d36dd1"
   }
 }
