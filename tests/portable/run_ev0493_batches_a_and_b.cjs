@@ -14,6 +14,23 @@ const { LONG_PATH_AWARE_MANIFEST_XML } = require('../../src/portable/core/win_lo
 const shaFile = p => createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
+function resolveLocalCacheRoot() {
+ const candidates = [];
+ if (process.env.ACADEMIQ_LOCAL_CACHE_ROOT) candidates.push(path.resolve(process.env.ACADEMIQ_LOCAL_CACHE_ROOT));
+ candidates.push(path.join(REPO_ROOT, '.academiq-local'));
+ try {
+  const gitCommon = execFileSync('git', ['rev-parse', '--git-common-dir'], { cwd: REPO_ROOT, encoding: 'utf8', windowsHide: true }).trim();
+  if (gitCommon) candidates.push(path.join(path.dirname(path.resolve(REPO_ROOT, gitCommon)), '.academiq-local'));
+ } catch {}
+ for (const cand of candidates) {
+  if (fs.existsSync(path.join(cand, 'p0-native', 'tools', 'nsis-3.13-retry-002', 'extracted', 'nsis-3.13', 'makensis.exe'))) {
+   return cand;
+  }
+ }
+ return path.join(REPO_ROOT, '.academiq-local');
+}
+
+const LOCAL_CACHE_ROOT = resolveLocalCacheRoot();
 const INSTALL_WORK_ROOT = path.join(REPO_ROOT, '.academiq-local', 'p9t');
 const STAGE_V100 = path.join(INSTALL_WORK_ROOT, 's0');
 const STAGE_V101 = path.join(INSTALL_WORK_ROOT, 's1');
@@ -22,16 +39,16 @@ const APP_INSTALL_DIR = path.join(INSTALL_WORK_ROOT, 'app');
 const USERDATA_DIR = path.join(INSTALL_WORK_ROOT, 'u');
 const RECEIPT_PATH = path.join(INSTALL_WORK_ROOT, 'ev0493-receipt.json');
 
-const MAKENSIS_EXE = path.join(REPO_ROOT, '.academiq-local', 'p0-native', 'tools', 'nsis-3.13-retry-002', 'extracted', 'nsis-3.13', 'makensis.exe');
+const MAKENSIS_EXE = path.join(LOCAL_CACHE_ROOT, 'p0-native', 'tools', 'nsis-3.13-retry-002', 'extracted', 'nsis-3.13', 'makensis.exe');
 const CSC_EXE = 'C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe';
-const PINNED_NODE_EXE = path.join(REPO_ROOT, '.academiq-local', 'p4-ane-0475', '.academiq-local', 'p4-ane-0434', 'windows-attempt', 'node.exe');
+const PINNED_NODE_EXE = path.join(LOCAL_CACHE_ROOT, 'p4-ane-0475', '.academiq-local', 'p4-ane-0434', 'windows-attempt', 'node.exe');
 const PINNED_NODE_SHA = 'ba93f9a70bd86fce3ebbb39ec758501458453467aa92a34a0a3602d1e3fc2b9c';
-const PINNED_CUSTODY_EXE = path.join(REPO_ROOT, '.academiq-local', 'p4-ane-0475', '.academiq-local', 'p4-ane-0434', 'windows-attempt', 'v16_custody_worker.exe');
-const PINNED_JOURNAL_EXE = path.join(REPO_ROOT, '.academiq-local', 'p4-ane-0475', '.academiq-local', 'p4-ane-0434', 'windows-attempt', 'ane_journal_worker.exe');
-const PINNED_ANE_EXE = path.join(REPO_ROOT, '.academiq-local', 'p4-ane-0475', '.academiq-local', 'p4-ane-0434', 'windows-attempt', 'AcademIQ.ANE.exe');
-const PINNED_OBSERVER_EXE = path.join(REPO_ROOT, '.academiq-local', 'p4-ane-0475', '.academiq-local', 'p4-ane-0434', 'windows-attempt', 'AcademIQ.Observer.exe');
-const P0_HIST_SETUP = path.join(REPO_ROOT, '.academiq-local', 'p0-native', 'installer-candidates', 'compile-001', 'academiq-p0-setup.exe');
-const P0_HIST_M09 = path.join(REPO_ROOT, '.academiq-local', 'p0-native', 'installer-candidates', 'compile-001', 'academiq-p0-m09.exe');
+const PINNED_CUSTODY_EXE = path.join(LOCAL_CACHE_ROOT, 'p4-ane-0475', '.academiq-local', 'p4-ane-0434', 'windows-attempt', 'v16_custody_worker.exe');
+const PINNED_JOURNAL_EXE = path.join(LOCAL_CACHE_ROOT, 'p4-ane-0475', '.academiq-local', 'p4-ane-0434', 'windows-attempt', 'ane_journal_worker.exe');
+const PINNED_ANE_EXE = path.join(LOCAL_CACHE_ROOT, 'p4-ane-0475', '.academiq-local', 'p4-ane-0434', 'windows-attempt', 'AcademIQ.ANE.exe');
+const PINNED_OBSERVER_EXE = path.join(LOCAL_CACHE_ROOT, 'p4-ane-0475', '.academiq-local', 'p4-ane-0434', 'windows-attempt', 'AcademIQ.Observer.exe');
+const P0_HIST_SETUP = path.join(LOCAL_CACHE_ROOT, 'p0-native', 'installer-candidates', 'compile-001', 'academiq-p0-setup.exe');
+const P0_HIST_M09 = path.join(LOCAL_CACHE_ROOT, 'p0-native', 'installer-candidates', 'compile-001', 'academiq-p0-m09.exe');
 
 const NSI_SCRIPT = path.join(REPO_ROOT, 'src', 'portable', 'packaging', 'academiq_v18_peruser.nsi');
 const LAUNCHER_CS = path.join(REPO_ROOT, 'src', 'portable', 'packaging', 'AcademIQLauncher.cs');
@@ -74,7 +91,7 @@ function queryRunningAcademiqProcesses() {
   'powershell.exe',
   [
    '-NoProfile', '-NonInteractive', '-Command',
-   "@(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -match '^AcademIQ|^v16_custody_worker|^ane_journal_worker' -or ($_.Path -and $_.Path -like '*\\.academiq-local\\p9t*') } | Select-Object Id, ProcessName, Path) | ConvertTo-Json -Compress"
+   "@(Get-Process -ErrorAction SilentlyContinue | Where-Object { ($_.Path -and $_.Path -like '*\\.academiq-local\\p9t*') -or ($_.ProcessName -match '^AcademIQ') } | Select-Object Id, ProcessName, Path) | ConvertTo-Json -Compress"
   ],
   { encoding: 'utf8', windowsHide: true }
  );
@@ -118,12 +135,21 @@ function buildStage(stageDir, version, compiledExe) {
  if (fs.existsSync(BRAND_PNG_256)) fs.copyFileSync(BRAND_PNG_256, path.join(stageDir, 'academiq-icon-256.png'));
 
  const modelFile = path.join(stageDir, 'app', 'src', 'portable', 'core', 'models', 'academiq_org_embed_v1.json');
+ const bundleJsFile = path.join(stageDir, 'app', 'src', 'portable', 'workspace', 'bundle', 'academiq-v2.js');
+ const bundleCssFile = path.join(stageDir, 'app', 'src', 'portable', 'workspace', 'bundle', 'academiq-v2.css');
+ const stagedIcoFile = path.join(stageDir, 'academiq.ico');
+ assert.ok(fs.existsSync(bundleJsFile), 'React v2 bundle JS missing in staged payload');
+ assert.ok(fs.existsSync(bundleCssFile), 'React v2 bundle CSS missing in staged payload');
+ assert.ok(fs.existsSync(stagedIcoFile), 'Approved A-Eye-Book brand icon missing in staged payload');
  const manifest = {
   appName: 'AcademIQ',
   appVersion: version,
   schemaVersion: 18,
   historicalP0Substituted: false,
   modelSha256: createHash('sha256').update(fs.readFileSync(modelFile, 'utf8').replace(/\r\n/g, '\n')).digest('hex'),
+  bundleJsSha256: shaFile(bundleJsFile),
+  bundleCssSha256: shaFile(bundleCssFile),
+  brandIconSha256: shaFile(stagedIcoFile),
   custodyWorkerSha256: shaFile(path.join(stageDir, 'native', 'v16_custody_worker.exe')),
   nodeSha256: shaFile(path.join(stageDir, 'runtime', 'node.exe'))
  };
@@ -264,6 +290,9 @@ async function run() {
   // Wait 12s offline past DelaySeconds=8 so OS delivers/fires while app is completely closed
   await sleepMs(12500);
   const reconcileOut = runJsonExe(installedExe, ['batch-b-reconcile', '--fixtureDir', seedOut.fixtureDir, '--bridgePs1', BRIDGE_PS1, '--aumid', AUMID], APP_INSTALL_DIR);
+  assert.equal(schedOut.osSetting?.setting, 'Enabled', 'Expected WpnUserService NotificationSetting=Enabled on installed AUMID');
+  assert.equal(reconcileOut.osAfterWait?.scheduledCount, 0, 'OS must dequeue due scheduled toast while installed app is completely closed');
+  assert.ok(reconcileOut.osAfterWait?.historyCount >= 1, 'Expected closed-app toast delivery in OS Action Center history');
 
   // Mandatory Batch B Teardown BEFORE final uninstall
   const teardownOut = runPsBridge(['-Action', 'teardown', '-Aumid', AUMID]);

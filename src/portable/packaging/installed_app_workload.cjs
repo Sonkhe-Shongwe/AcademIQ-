@@ -22,11 +22,23 @@ const { runP9Audit } = require('../core/p9_performance_and_r0_audit.cjs');
 const sha = s => createHash('sha256').update(s).digest('hex');
 
 function parseArgs(argv) {
- const out = { mode: argv[2] || '' };
- for (let i = 3; i < argv.length; i += 2) {
+ const out = { mode: '', noOpen: false };
+ let idx = 2;
+ if (argv[2] && !argv[2].startsWith('--')) {
+  out.mode = argv[2];
+  idx = 3;
+ }
+ for (let i = idx; i < argv.length;) {
   const k = argv[i];
-  const v = argv[i + 1];
-  if (k && k.startsWith('--')) out[k.slice(2)] = v;
+  if (k === '--no-open') {
+   out.noOpen = true;
+   i += 1;
+  } else if (k && k.startsWith('--')) {
+   out[k.slice(2)] = argv[i + 1];
+   i += 2;
+  } else {
+   i += 1;
+  }
  }
  return out;
 }
@@ -216,8 +228,10 @@ async function seedAndVerifyV18(args) {
    const edgePath = findEdgeBinary();
    if (edgePath) {
     const domHtml = await dumpDomWithEdge(edgePath, `${origin}/?module=${encodeURIComponent(mod)}`, profileDir);
-    assert.ok(domHtml.includes('<main id="main"'), 'Main landmark missing');
-    assert.ok(!/<script\b/i.test(domHtml), 'Inline script tag found');
+    assert.match(domHtml, /<main\b[^>]*\bid="main"/, 'Main landmark missing');
+    assert.equal((domHtml.match(/<script[\s>]/gi) || []).length, 1, 'Expected only the single integrity-pinned workspace script');
+    assert.match(domHtml, /<script defer="" src="\/_academiq\/[a-f0-9]{24}\.js" integrity="sha384-[a-zA-Z0-9+/=]+"><\/script>/);
+    assert.ok(domHtml.includes('class="chrome-actions"'), 'Installed Edge did not mount React v2 workspace controls');
     assert.ok(domHtml.includes('Kernel Process Scheduling'), 'Confirmed v18 curriculum objective missing');
     assert.ok(!domHtml.toLowerCase().includes(custody.fixtureDir.toLowerCase()), 'Private custody path leaked in DOM');
     edgeChecked = true;
@@ -349,8 +363,21 @@ function batchBSchedule(args) {
  let passed = false;
 
  try {
-  // 1. Honest OS permission query (zero policy mutation, zero faked Enabled)
-  const osSetting = runBridge(args.bridgePs1, ['-Action', 'check-setting', '-Aumid', aumid]);
+  // 1. Initialize WinRT WpnUserService channel for installed AUMID & honest OS permission query
+  runBridge(args.bridgePs1, [
+   '-Action', 'show-immediate',
+   '-Aumid', aumid,
+   '-Tag', 'aq-init-imm',
+   '-Group', 'ev0493-init',
+   '-Title', 'AcademIQ Notification Ready',
+   '-Body', 'Local notification channel initialized.'
+  ]);
+  spawnSync('powershell.exe', [
+   '-NoProfile', '-NonInteractive', '-Command',
+   `$null = [Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime]; [Windows.UI.Notifications.ToastNotificationManager]::History.Clear('${aumid}')`
+  ], { encoding: 'utf8', windowsHide: true });
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 350);
+  const osSetting = runBridge(args.bridgePs1, ['-Action', 'check-setting', '-Aumid', aumid, '-WaitReadySeconds', '2']);
   const liveTag = 'aq-live-' + Date.now().toString().slice(-6);
   const cancelTag = 'aq-cancel-' + Date.now().toString().slice(-6);
   const rev1Tag = 'aq-rev1-' + Date.now().toString().slice(-6);
@@ -461,9 +488,106 @@ function batchBReconcile(args) {
  }
 }
 
+async function serveInteractive(args) {
+ assert.equal(isOrdinaryWindowsUser(), true, 'Interactive desktop app must run as an ordinary Windows user');
+ const dataDir = args.dataDir
+  ? path.resolve(args.dataDir)
+  : path.join(process.env.LOCALAPPDATA || os.tmpdir(), 'AcademIQ', 'userdata');
+ fs.mkdirSync(dataDir, { recursive: true });
+
+ let existingFixtureDir = null;
+ for (const ent of fs.readdirSync(dataDir, { withFileTypes: true })) {
+  if (!ent.isDirectory()) continue;
+  const cand = path.join(dataDir, ent.name, 'v16-fixture');
+  if (fs.existsSync(cand)) {
+   existingFixtureDir = cand;
+   break;
+  }
+ }
+
+ const custody = existingFixtureDir
+  ? openOrdinaryWindowsCustody(dataDir, { existingFixtureDir })
+  : openOrdinaryWindowsCustody(dataDir);
+ const runScope = fn => (platformActive() ? fn() : custody.run(fn));
+ const dbFile = path.join(custody.activeDir, 'snapshot.sqlite');
+ const docCustody = path.join(custody.dataDir, 'custody');
+ runScope(() => {
+  if (!platformCall('exists', [docCustody])) platformCall('mkdir', [docCustody]);
+ });
+
+ let workspaceId = 'WMAIN';
+ if (fs.existsSync(dbFile)) {
+  const existingId = runScope(() => {
+   const raw = new DatabaseSync(dbFile, { readOnly: true });
+   try {
+    const row = raw.prepare('SELECT id FROM workspace LIMIT 1').get();
+    return row ? row.id : null;
+   } finally {
+    raw.close();
+   }
+  });
+  if (existingId) workspaceId = existingId;
+  else {
+   const s = runScope(() => openAiWorkspaceStore(dbFile));
+   try {
+    let zone = 'UTC';
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch {}
+    try { runScope(() => s.initialize(workspaceId, 'AcademIQ Workspace', zone)); } catch {
+     runScope(() => s.initialize(workspaceId, 'AcademIQ Workspace', 'UTC'));
+    }
+   } finally {
+    runScope(() => s.close());
+   }
+  }
+ } else {
+  const s = runScope(() => openAiWorkspaceStore(dbFile));
+  try {
+   let zone = 'UTC';
+   try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch {}
+   try { runScope(() => s.initialize(workspaceId, 'AcademIQ Workspace', zone)); } catch {
+    runScope(() => s.initialize(workspaceId, 'AcademIQ Workspace', 'UTC'));
+   }
+  } finally {
+   runScope(() => s.close());
+  }
+ }
+
+ const ws = openOrganizationWorkspace({
+  dbFile,
+  custodyRoot: docCustody,
+  workspaceId,
+  selectionRegistry: createSelectionRegistry(),
+  handles: [],
+  custodyScope: runScope
+ });
+ const origin = await ws.listen();
+ const url = origin + '/?overview=1';
+ console.log('ACADEMIQ_INSTALLED_URL=' + url);
+
+ if (!args.noOpen) {
+  try {
+   spawn('cmd.exe', ['/c', 'start', '', url], { windowsHide: true, detached: true, stdio: 'ignore' }).unref();
+  } catch {}
+ }
+
+ await new Promise(resolve => {
+  let closing = false;
+  const shutdown = async () => {
+   if (closing) return;
+   closing = true;
+   try { await ws.close(); } catch {}
+   try { custody.close(false); } catch {}
+   resolve();
+  };
+  process.once('SIGINT', shutdown);
+  process.once('SIGTERM', shutdown);
+ });
+}
+
 (async () => {
  const args = parseArgs(process.argv);
- if (args.mode === 'seed-and-verify-v18') await seedAndVerifyV18(args);
+ if (args.mode === '' || args.mode === 'serve') await serveInteractive(args);
+ else if (args.mode === 'seed-and-verify-v18') await seedAndVerifyV18(args);
  else if (args.mode === 'perf-profile') await perfProfile();
  else if (args.mode === 'verify-upgrade-and-backup') verifyUpgradeAndBackup(args);
  else if (args.mode === 'batch-b-schedule') batchBSchedule(args);

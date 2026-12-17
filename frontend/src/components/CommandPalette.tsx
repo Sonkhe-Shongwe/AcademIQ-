@@ -14,7 +14,7 @@ export type ThemeChoice = 'system' | 'light' | 'dark';
 
 const THEME_KEY = 'academiq.appearance';
 const THEMES: Array<[ThemeChoice, string, string]> = [
-  ['system', 'System', 'Follow your operating system light or dark setting'],
+  ['system', 'System', 'Match your operating system theme automatically'],
   ['light', 'Light', 'Crisp Academic Porcelain with Midnight Navy rail'],
   ['dark', 'Dark', 'Midnight Navy & Royal Blue low-glare environment']
 ];

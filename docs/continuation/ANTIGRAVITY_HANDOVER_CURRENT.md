@@ -1,6 +1,6 @@
 # AcademIQ | Current engineering handover
 
-ADR-074 establishes Antigravity's engineering role and independent review. ADR-085 and the owner-directed transfer assign Codex exclusive ownership of production frontend implementation and visual verification. The [frontend handover contract](../implementation/CODEX_FRONTEND_HANDOVER_CONTRACT_CURRENT.md) defines the frozen backend boundary. The owner retains authority over phase progression, restricted platform effects and release.
+ADR-074 establishes Antigravity's engineering role and independent review. **ADR-087** ([EV-0499](../evidence/2026-12-17-EV-0499-owner-visual-approval-p9-p10-release-readiness.md)) records the owner's formal visual approval of the `experiment/antigravity-product-v2` React `19.3.1` + TypeScript workspace as the adopted production baseline, superseding ADR-085/ADR-086 UI-layer reservations while retaining all frozen `v18` backend, CSP, custody, and `R0` contracts. The owner retains authority over independent adjudication, phase progression, `main` integration, and `A7` release/distribution.
 
 [EV-0495](../evidence/2026-12-16-EV-0495-codex-midnight-workspace.md) records the first integrated midnight navy production checkpoint and the actual Windows and WSL regression results. Use the [live state](../../CONTINUATION_STATE.json) for the next action, the [scorecard](../PROJECT_STATUS_CURRENT.md) for earned acceptance, and the [engineering entry map](ENGINEERING_ENTRY_MAP.md) for source and test navigation.
 

@@ -6,7 +6,17 @@ const path = require('node:path');
 const { createHash, randomUUID } = require('node:crypto');
 const { spawnSync } = require('node:child_process');
 const { openV16CustodyWorker } = require('./v16_custody_worker.cjs');
-const { ensureSideBySideLongPathManifest, isWindowsLongPathsEnabled } = require('./win_long_path.cjs');
+const {
+ WIN32_EXTENDED_PREFIX,
+ ensureSideBySideLongPathManifest,
+ isWindowsLongPathsEnabled
+} = require('./win_long_path.cjs');
+
+function toWinFsPath(p) {
+ if (process.platform !== 'win32' || typeof p !== 'string' || p.startsWith(WIN32_EXTENDED_PREFIX)) return p;
+ const resolved = path.resolve(p);
+ return resolved.length >= 200 ? WIN32_EXTENDED_PREFIX + resolved : resolved;
+}
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..', '..');
 const PINNED_CUSTODY_EXE = path.join(
@@ -98,9 +108,11 @@ function openOrdinaryWindowsCustody(baseDir = os.tmpdir(), options = {}) {
  if (existingFixtureDir) {
   fixtureDir = existingFixtureDir;
   outerDir = path.dirname(fixtureDir);
-  if (!fs.existsSync(fixtureDir)) throw Error('EXISTING_FIXTURE_MISSING:' + fixtureDir);
+  if (!fs.existsSync(toWinFsPath(fixtureDir))) throw Error('EXISTING_FIXTURE_MISSING:' + fixtureDir);
  } else {
-  outerDir = fs.mkdtempSync(path.join(baseDir, 'aq-win-custody-'));
+  const mkBase = toWinFsPath(baseDir);
+  const rawOuter = fs.mkdtempSync(path.join(mkBase, 'aq-win-custody-'));
+  outerDir = rawOuter.startsWith(WIN32_EXTENDED_PREFIX) ? rawOuter.slice(WIN32_EXTENDED_PREFIX.length) : rawOuter;
   fixtureDir = path.join(outerDir, 'v16-fixture');
   const nonce = randomUUID().replaceAll('-', '');
 
@@ -112,7 +124,7 @@ function openOrdinaryWindowsCustody(baseDir = os.tmpdir(), options = {}) {
    windowsHide: true
   });
   if (prep.status !== 0) {
-   try { fs.rmSync(outerDir, { recursive: true, force: true }); } catch {}
+   try { fs.rmSync(toWinFsPath(outerDir), { recursive: true, force: true }); } catch {}
    throw Error('PREPARE_FIXTURE_FAILED:' + String(prep.status) + ':' + (prep.stderr || '').trim());
   }
  }
@@ -152,7 +164,7 @@ function openOrdinaryWindowsCustody(baseDir = os.tmpdir(), options = {}) {
     if (!s.exitObserved || !s.clean) throw Error('CUSTODY_WORKER_UNCLEAN_EXIT');
    } finally {
     if (cleanup && !existingFixtureDir) {
-     try { fs.rmSync(outerDir, { recursive: true, force: true }); } catch {}
+     try { fs.rmSync(toWinFsPath(outerDir), { recursive: true, force: true }); } catch {}
     }
    }
   }

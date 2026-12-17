@@ -12,6 +12,12 @@ Unicode true
 !ifndef OUTPUT_EXE
   !error "OUTPUT_EXE must be provided"
 !endif
+!ifndef UNINSTALL_KEY
+  !define UNINSTALL_KEY "AcademIQ-PerUser-EV0493"
+!endif
+!ifndef DISPLAY_NAME
+  !define DISPLAY_NAME "AcademIQ (Per-User Target)"
+!endif
 !ifndef ICON_PATH
   !define ICON_PATH "..\..\..\assets\brand\academiq.ico"
 !endif
@@ -38,14 +44,14 @@ Section "InstallOrUpgrade"
   WriteUninstaller "$INSTDIR\uninstall.exe"
   IfErrors fail 0
 
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AcademIQ-PerUser-EV0493" "DisplayName" "AcademIQ (Per-User Target)"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AcademIQ-PerUser-EV0493" "DisplayVersion" "${APP_VERSION}"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AcademIQ-PerUser-EV0493" "Publisher" "AcademIQ"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AcademIQ-PerUser-EV0493" "InstallLocation" "$INSTDIR"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AcademIQ-PerUser-EV0493" "DisplayIcon" "$INSTDIR\AcademIQ.exe,0"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AcademIQ-PerUser-EV0493" "UninstallString" '"$INSTDIR\uninstall.exe" /S'
-  WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AcademIQ-PerUser-EV0493" "NoModify" 1
-  WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AcademIQ-PerUser-EV0493" "NoRepair" 1
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${UNINSTALL_KEY}" "DisplayName" "${DISPLAY_NAME}"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${UNINSTALL_KEY}" "DisplayVersion" "${APP_VERSION}"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${UNINSTALL_KEY}" "Publisher" "AcademIQ"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${UNINSTALL_KEY}" "InstallLocation" "$INSTDIR"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${UNINSTALL_KEY}" "DisplayIcon" "$INSTDIR\AcademIQ.exe,0"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${UNINSTALL_KEY}" "UninstallString" '"$INSTDIR\uninstall.exe" /S'
+  WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${UNINSTALL_KEY}" "NoModify" 1
+  WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${UNINSTALL_KEY}" "NoRepair" 1
   IfErrors fail 0
 !ifdef CREATE_SHORTCUTS
   CreateShortCut "$SMPROGRAMS\AcademIQ.lnk" "$INSTDIR\AcademIQ.exe" "" "$INSTDIR\academiq.ico" 0
@@ -85,6 +91,6 @@ Section "Uninstall"
   Delete "$INSTDIR\app-manifest.json"
   Delete "$INSTDIR\uninstall.exe"
   RMDir "$INSTDIR"
-  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AcademIQ-PerUser-EV0493"
+  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${UNINSTALL_KEY}"
   ClearErrors
 SectionEnd
