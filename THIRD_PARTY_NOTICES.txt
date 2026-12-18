@@ -1,0 +1,106 @@
+AcademIQ v2.0.0 - Third-Party Software Notices and Licences
+================================================================
+
+AcademIQ is an offline-first academic operating environment operating strictly
+under the R0 ($0.00) zero-cost / zero-paid-external-API policy. All bundled and
+referenced third-party components below are open-source and do not require any
+paid cloud account, API key, telemetry endpoint, or internet connection.
+
+================================================================
+1. BUNDLED RUNTIME & INSTALLER PACKAGING COMPONENTS
+================================================================
+
+1.1 Node.js Runtime (v24.22.0, Windows x64)
+- Location in installer: runtime\node.exe
+- Licence: MIT License (with V8, libuv, OpenSSL, zlib, and ICU notices)
+- Source: https://nodejs.org/
+
+1.2 SQLite Embedded Engine (bundled via Node.js node:sqlite)
+- Schema version: v18 (40 tables)
+- Licence: Public Domain (SQLite Blessing)
+- Source: https://www.sqlite.org/
+
+1.3 Stage-1 Local Neural Embedding Artifact
+- Model: local-neural-embed-v1 (academiq_org_embed_v1.json)
+- Licence: MIT (repository-authored local static neural weights & tokenizer)
+- Purpose: Primary offline academic organization suggestion engine
+
+1.4 NSIS (Nullsoft Scriptable Install System, v3.13)
+- Purpose: Build-time per-user Windows installer/uninstaller packager
+- Licence: zlib/libpng and bzip2-style open-source licences
+- Note: Used offline at build time via makensis.exe; generated uninstaller stub
+  is covered by the NSIS permissive zlib/libpng licence.
+
+================================================================
+2. FRONTEND APPLICATION BUNDLE (BUILT VIA VITE / TYPESCRIPT)
+================================================================
+
+The compiled offline frontend bundle (app/src/portable/workspace/bundle/) is
+built from frontend/package.json and frontend/package-lock.json with zero
+external CDN requests, zero analytics, and exact SRI/CSP isolation.
+
+2.1 Direct Runtime Dependencies (frontend/package.json)
+- react (^19.1.0) — MIT
+- react-dom (^19.1.0) — MIT
+- @radix-ui/react-dialog (^1.1.14) — MIT
+- @radix-ui/react-tabs (^1.1.12) — MIT
+- @radix-ui/react-tooltip (^1.2.7) — MIT
+- clsx (^2.1.1) — MIT
+- d3-scale (^4.0.2) — ISC
+- d3-shape (^3.2.0) — ISC
+- date-fns (^4.1.0) — MIT
+- lucide-react (^0.511.0) — ISC
+- @fontsource-variable/manrope (^5.2.5) — OFL-1.1 (fonts) & MIT (package)
+- @fontsource-variable/jetbrains-mono (^5.2.5) — OFL-1.1 (fonts) & MIT (package)
+
+2.2 Complete Transitive Runtime Dependency Summary (frontend/package-lock.json)
+59 runtime package entries verified in lockfile:
+- MIT: 45 packages (react, react-dom, scheduler, @radix-ui/*, date-fns, clsx,
+  d3-array, d3-color, d3-format, d3-interpolate, d3-path, d3-time,
+  d3-time-format, @floating-ui/*, aria-hidden, react-remove-scroll,
+  use-callback-ref, use-sidecar, detect-node-es, get-nonce, etc.)
+- ISC: 11 packages (d3-scale, d3-shape, internmap, lucide-react, and scoped
+  Radix/D3 ISC transitive helpers)
+- OFL-1.1: 2 packages (@fontsource-variable/manrope, @fontsource-variable/jetbrains-mono)
+- 0BSD: 1 package (tslib)
+
+2.3 Build-Time DevDependencies Summary (not shipped as separate binaries;
+verified in frontend/package-lock.json)
+117 dev-only package entries verified in lockfile:
+- MIT: 108 packages (vite, @vitejs/plugin-react, esbuild, rollup, postcss, etc.)
+- ISC: 5 packages
+- Apache-2.0: 2 packages (typescript, @esbuild/win32-x64 / companion tooling)
+- BSD-3-Clause: 1 package (source-map-js)
+- CC-BY-4.0: 1 package (caniuse-lite)
+
+================================================================
+3. NATIVE CUSTODY WORKER & RUST WORKSPACE REFERENCES
+================================================================
+
+3.1 Bundled Windows Ordinary-User Custody Worker
+- Location in installer: native\v16_custody_worker.exe
+- SHA-256: 314b8b222f0ca1bd2a09ee3bdc8d2a1fce4dbd8f4ac760e077f1a98b3d224575
+- Cargo references (src/native/p0_store/Cargo.toml & sibling manifests):
+  - rusqlite (0.43.0) — MIT
+  - libsqlite3-sys (0.40.0, bundled SQLite) — MIT / SQLite Public Domain
+  - sha2 (0.11.3) — MIT OR Apache-2.0
+  - tauri (2.13.0) / tauri-build (2.8.0) — MIT OR Apache-2.0 (historical
+    P0/P1/P2 native shell Cargo manifests retained in repository; desktop
+    v2.0.0 ships AcademIQLauncher.cs + bundled Node v24.22.0 + Edge Web UI)
+
+================================================================
+4. OPTIONAL STAGE-2 LOCAL NEURAL BENCHMARK RUNTIME (NOT BUNDLED)
+================================================================
+
+AcademIQ runs fully out-of-the-box using Stage-1 local-neural-embed-v1 (MIT).
+If an optional local Stage-2 ONNX runtime directory is configured for target
+gate evaluation (ACADEMIQ_STAGE2_RUNTIME_DIR / .academiq-local/p8-ai-runtime):
+- onnxruntime-node / Microsoft ONNX Runtime — MIT
+- Sentence-Transformers all-MiniLM-L6-v2 INT8 quantized weights — Apache-2.0
+
+================================================================
+5. POLICY CONFIRMATION (R0)
+================================================================
+
+Zero paid third-party SDKs, zero cloud telemetry, zero remote license checks,
+and zero paid Authenticode certificates are included or required.

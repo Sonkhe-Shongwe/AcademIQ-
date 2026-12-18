@@ -21,7 +21,31 @@ const MANIFEST_PATH = path.join(REPO_ROOT, 'tests', 'portable', 'fixtures', 'p9_
 const STAGE1_MODEL_PATH = path.join(REPO_ROOT, 'src', 'portable', 'core', 'models', 'academiq_org_embed_v1.json');
 const STAGE2_PROVENANCE_PATH = path.join(REPO_ROOT, 'docs', 'implementation', 'P8_STAGE2_ONNX_PROVENANCE_CURRENT.json');
 const STAGE2_ONNX_WORKER = path.join(REPO_ROOT, 'src', 'portable', 'core', 'ai_onnx_worker.py');
-const STAGE2_RUNTIME_DIR = path.join(REPO_ROOT, '.academiq-local', 'p8-ai-runtime');
+function resolveStage2RuntimeDir() {
+ const candidates = [];
+ if (process.env.ACADEMIQ_STAGE2_RUNTIME_DIR) {
+  candidates.push(path.resolve(process.env.ACADEMIQ_STAGE2_RUNTIME_DIR));
+ }
+ candidates.push(path.join(REPO_ROOT, '.academiq-local', 'p8-ai-runtime'));
+ try {
+  const gitCommon = execFileSync('git', ['rev-parse', '--git-common-dir'], {
+   cwd: REPO_ROOT,
+   encoding: 'utf8',
+   windowsHide: true
+  }).trim();
+  if (gitCommon) {
+   candidates.push(path.join(path.dirname(path.resolve(REPO_ROOT, gitCommon)), '.academiq-local', 'p8-ai-runtime'));
+  }
+ } catch {}
+ for (const cand of candidates) {
+  if (fs.existsSync(path.join(cand, 'models', 'all-MiniLM-L6-v2', 'model_quantized.onnx'))) {
+   return cand;
+  }
+ }
+ return path.join(REPO_ROOT, '.academiq-local', 'p8-ai-runtime');
+}
+
+const STAGE2_RUNTIME_DIR = resolveStage2RuntimeDir();
 const STAGE2_PREDICTED_BYTES = 180 * 1024 * 1024;
 
 const sha256 = b => createHash('sha256').update(b).digest('hex');

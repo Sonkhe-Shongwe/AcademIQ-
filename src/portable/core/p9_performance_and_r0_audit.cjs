@@ -10,35 +10,42 @@ const { runLocalNeuralInference, PREDICTED_PEAK_BYTES } = require('./local_neura
 const { createAiWorkerRunner } = require('./ai_worker_coordinator.cjs');
 
 const PORTABLE_SRC = path.resolve(__dirname, '..');
+const REPO_ROOT = path.resolve(PORTABLE_SRC, '..', '..');
 const PAID_SDK_RE = /require\s*\(\s*['"](?:openai|@anthropic-ai\/sdk|anthropic|@google\/generative-ai|cohere-ai|aws-sdk|@azure\/openai|stripe)['"]\s*\)|^\s*(?:import|from)\s+(?:openai|anthropic|google\.generativeai|boto3|stripe)\b/m;
 const EXTERNAL_NET_RE = /(?:https?\.(?:request|get)\s*\(|urllib\.request|require\s*\(\s*['"](?:node:https|https|undici|node-fetch|axios)['"]\s*\))/i;
 const SECRET_RE = /(?:sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z\-_]{30,}|ghp_[A-Za-z0-9]{30,})/;
 
-function listFiles(dir) {
+function listFiles(dir, extRe = /\.(?:cjs|js|py|mjs)$/) {
  const out = [];
+ if (!fs.existsSync(dir)) return out;
  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
   const full = path.join(dir, ent.name);
-  if (ent.isDirectory()) out.push(...listFiles(full));
-  else if (/\.(?:cjs|js|py|mjs)$/.test(ent.name) && full !== __filename) out.push(full);
+  if (ent.isDirectory()) out.push(...listFiles(full, extRe));
+  else if (extRe.test(ent.name) && full !== __filename) out.push(full);
  }
  return out;
 }
 
 function runStaticR0AndEgressAudit() {
- const files = listFiles(PORTABLE_SRC);
+ const files = [
+  ...listFiles(PORTABLE_SRC, /\.(?:cjs|js|py|mjs)$/),
+  ...listFiles(path.join(REPO_ROOT, 'frontend', 'src'), /\.(?:ts|tsx|js|mjs)$/),
+  ...listFiles(path.join(REPO_ROOT, 'tools'), /\.(?:cjs|js|ps1)$/),
+  ...listFiles(path.join(REPO_ROOT, 'src', 'native'), /\.rs$/)
+ ];
  const paidSdkHits = [];
  const externalNetHits = [];
  const secretHits = [];
 
  for (const f of files) {
-  const rel = path.relative(path.resolve(PORTABLE_SRC, '..', '..'), f).replace(/\\/g, '/');
+  const rel = path.relative(REPO_ROOT, f).replace(/\\/g, '/');
   const txt = fs.readFileSync(f, 'utf8');
   if (PAID_SDK_RE.test(txt)) paidSdkHits.push(rel);
   const lines = txt.split(/\r?\n/).filter(l => {
    if (EXTERNAL_NET_RE.test(l)) return !/127\.0\.0\.1|localhost/.test(l);
    if (/require\s*\(\s*['"]node:http['"]\s*\)/.test(l) && !/127\.0\.0\.1|localhost/.test(txt)) return true;
    if (/\bfetch\s*\(/.test(l) && !/function\s+\w+|\(\s*key\s*,\s*fetch\b|=\s*fetch\s*\(/.test(l)) {
-    return !/127\.0\.0\.1|localhost/.test(l);
+    return !/127\.0\.0\.1|localhost|['"`]\/api\//.test(l);
    }
    return false;
   });

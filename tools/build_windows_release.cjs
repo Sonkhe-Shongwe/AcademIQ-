@@ -93,9 +93,13 @@ function buildRelease() {
  const bundleJsPath = path.join(stageDir, 'app', 'src', 'portable', 'workspace', 'bundle', 'academiq-v2.js');
  const bundleCssPath = path.join(stageDir, 'app', 'src', 'portable', 'workspace', 'bundle', 'academiq-v2.css');
  const modelPath = path.join(stageDir, 'app', 'src', 'portable', 'core', 'models', 'academiq_org_embed_v1.json');
+ const noticesSrc = path.join(REPO_ROOT, 'THIRD_PARTY_NOTICES.txt');
+ const stagedNotices = path.join(stageDir, 'THIRD_PARTY_NOTICES.txt');
  assert.ok(fs.existsSync(bundleJsPath), 'Built React v2 JS bundle missing');
  assert.ok(fs.existsSync(bundleCssPath), 'Built React v2 CSS bundle missing');
  assert.ok(fs.existsSync(modelPath), 'Stage-1 local neural model missing');
+ assert.ok(fs.existsSync(noticesSrc), 'THIRD_PARTY_NOTICES.txt missing');
+ fs.copyFileSync(noticesSrc, stagedNotices);
 
  const appManifest = {
   appName: 'AcademIQ',
@@ -108,6 +112,7 @@ function buildRelease() {
   bundleJsSha256: shaFile(bundleJsPath),
   bundleCssSha256: shaFile(bundleCssPath),
   brandIconSha256: shaFile(brandIco),
+  noticesSha256: shaFile(stagedNotices),
   modelSha256: createHash('sha256').update(fs.readFileSync(modelPath, 'utf8').replace(/\r\n/g, '\n')).digest('hex')
  };
  fs.writeFileSync(path.join(stageDir, 'app-manifest.json'), JSON.stringify(appManifest, null, 2) + '\n', 'utf8');
@@ -154,6 +159,7 @@ function buildRelease() {
   `${appManifest.bundleJsSha256}  stage/app/src/portable/workspace/bundle/academiq-v2.js`,
   `${appManifest.bundleCssSha256}  stage/app/src/portable/workspace/bundle/academiq-v2.css`,
   `${appManifest.brandIconSha256}  stage/academiq.ico`,
+  `${appManifest.noticesSha256}  stage/THIRD_PARTY_NOTICES.txt`,
   `${appManifest.modelSha256}  stage/app/src/portable/core/models/academiq_org_embed_v1.json`
  ].join('\n') + '\n';
  fs.writeFileSync(path.join(releaseDir, 'SHA256SUMS.txt'), sums, 'utf8');

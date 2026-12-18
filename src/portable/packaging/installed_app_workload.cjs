@@ -552,6 +552,36 @@ async function serveInteractive(args) {
   }
  }
 
+ const recoveryStore = runScope(() => openAiWorkspaceStore(dbFile));
+ try {
+  const recoveredOps = runScope(() => recoveryStore.reminderWorker(workspaceId).recover(Date.now()));
+  if (recoveredOps > 0) console.log('ACADEMIQ_REMINDER_RECOVERED=' + recoveredOps);
+ } finally {
+  runScope(() => recoveryStore.close());
+ }
+
+ if (!args.noOpen && process.env.ACADEMIQ_INSTALL_DIR) {
+  const bridgePs1 = path.join(__dirname, 'WinRtNotificationBridge.ps1');
+  const targetExe = path.join(process.env.ACADEMIQ_INSTALL_DIR, 'AcademIQ.exe');
+  if (fs.existsSync(bridgePs1) && fs.existsSync(targetExe)) {
+   try {
+    const bridgeArgs = [
+     '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
+     '-File', bridgePs1,
+     '-Action', 'register-identity',
+     '-Aumid', 'AcademIQ.Desktop',
+     '-DisplayName', 'AcademIQ',
+     '-ExePath', targetExe
+    ];
+    if (process.env.APPDATA) {
+     const startMenuShortcut = path.join(process.env.APPDATA, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'AcademIQ.lnk');
+     bridgeArgs.push('-ShortcutPath', startMenuShortcut);
+    }
+    spawnSync('powershell.exe', bridgeArgs, { windowsHide: true, timeout: 5000 });
+   } catch {}
+  }
+ }
+
  const ws = openOrganizationWorkspace({
   dbFile,
   custodyRoot: docCustody,

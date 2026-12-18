@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P0-P8 bounded closed ADR-083 [9/11 = 81.8%, 25/33 = 75.8%]; ADR-087 / EV-0499 owner visually approved experiment/antigravity-product-v2 production baseline; P9 [4/4] & P10 [4/4] engineering-verified post-edit [52/52 WSL Node, 8/8 Chromium Playwright incl. flagship 18/18 & a11y 5/5, 15/15 Win x64 incl. 405-char long-path & FX-14/TG02 Setting=Enabled closed-app historyCount=1, 118-file R0 clean/.00, Batches A+B install/Edge/perf/upgrade/uninstall, reproducible academiq-v2.0.0-setup.exe & release checklist]; independent adjudication ADR-074 & A7 release HELD)",
+      "title": "Working vertical slices (P0-P8 bounded closed ADR-083 [9/11 = 81.8%, 25/33 = 75.8%]; ADR-087/088 EV-0500 adopted v2.0.0 React 19 + TS production baseline integrated on main; 6/7 active P4/P9/P10 checks at internal BOUNDED_PASS [52/52 WSL Node, 103/103 Chromium Playwright, 7/7 Win x64 16/16 incl. Stage-2 ONNX + 405-char custody + FX-14/TG02 + power recovery, 191-file R0 clean .00, Batch A+B exit 0, THIRD_PARTY_NOTICES.txt bundled, academiq-v2.0.0-setup.exe 03ecf523...]; Local/Portfolio READY; Public distribution HELD under unsigned R0 policy & external ADR-074/A7)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
@@ -123,12 +123,12 @@
       "docs/implementation/CODEX_FRONTEND_HANDOVER_CONTRACT_CURRENT.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "AC 0/12; foundation 0/4; original delivery checks 25/33 (75.8%), packages 9/11 closed (81.8%), P0-P8 bounded accepted. P9 ACTIVE & P10 release readiness HELD under ADR-085 / EV-0494: Windows long-path >260 chars (2/2 up to 369-char restore blob), FX-14/TG02 WinRT closed-app Action Center delivery (1/1 Setting=Enabled, historyCount=1 while 0 procs ran, 0-residue teardown), frozen backend HTTP/CSRF/v18 contracts (1/1 Win + 1/1 WSL), EV-0493 Batches A/B, 3/3 Win E2E, 4/4 target gates, 4/4 Stage-2/watchdog, 109-file R0 clean, and 140/140 WSL/Chromium verified (0 UI edits). All production UI/UX integration & aesthetic refinement (design/prototype-next/) reserved exclusively for Codex before final P10 packaging/release readiness. Scorecard owns earned credit."
+    "summary": "AC 0/12; foundation 0/4; formal governed checks 25/33 (75.8%), formal closed packages 9/11 (81.8%), P0-P8 bounded accepted (P8-C03 nonapplicable ADR-080; ANE 9/9). Under ADR-087/ADR-088 & EV-0500 (2026-12-18), 6/7 active P4-C02/P9/P10 checks achieved internal BOUNDED_PASS after independent read-only audit remediation: 7/7 Windows x64 suites (16/16 incl. Stage-2 ONNX, >260-char 405-char custody, WinRT FX-14/TG02 Setting=Enabled closed-app historyCount=1, and simulated sleep/power-loss UNKNOWN recovery), Batch A+B install/Edge/perf/upgrade/uninstall, extended 191-file R0 clean (.00), 52/52 WSL Node + 103/103 Chromium Playwright, THIRD_PARTY_NOTICES.txt bundled, and final academiq-v2.0.0-setup.exe (03ecf523...). Local/Portfolio release READY on main; public distribution P10-C03/A7 HELD (unsigned R0 policy), physical S3 sleep/reboot optional owner drill ready, external ADR-074 sign-off distinct."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
     "decisionRegisterRef": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-    "latestAdr": "ADR-085"
+    "latestAdr": "ADR-088"
   },
   "phases": [
     {
@@ -1858,15 +1858,45 @@
       "path": "docs/evidence/2026-12-17-EV-0499-owner-visual-approval-p9-p10-release-readiness.md",
       "purpose": "EV-0499 ADR-087 owner visual approval, post-edit P9/P10 Windows & WSL verification, Batch A+B receipt, reproducible v2.0.0 installer, and release readiness",
       "status": "verified"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "purpose": "Complete direct/transitive frontend lockfile, Rust Cargo, Node v24.22.0, Stage-1/Stage-2 AI, and NSIS OSS notices bundled in stage/",
+      "status": "verified"
+    },
+    {
+      "path": "docs/release/PORTFOLIO_OVERVIEW.md",
+      "purpose": "Portfolio architecture showcase, verified R0 resource/accuracy benchmarks, and honest release readiness framing",
+      "status": "verified"
+    },
+    {
+      "path": "docs/release/INSTALL_AND_VERIFY.md",
+      "purpose": "Reproducible build, SHA-256 verification, ordinary-user install/upgrade/uninstall, unsigned R0 limits, and optional hardware power-transition guide",
+      "status": "verified"
+    },
+    {
+      "path": "tests/portable/p10_notification_power_transition_recovery.test.cjs",
+      "purpose": "Automated ordinary-user Windows x64 test for sleep/power-loss ISSUED->UNKNOWN recovery and closed-app WinRT delivery",
+      "status": "verified"
+    },
+    {
+      "path": "tools/verify_winrt_power_transition.ps1",
+      "purpose": "Bounded owner-local script for real hardware OS sleep/hibernate/reboot WinRT Action Center observation with 0-residue teardown",
+      "status": "verified"
+    },
+    {
+      "path": "docs/evidence/2026-12-18-EV-0500-independent-audit-p9-p10-adjudication-and-main-integration.md",
+      "purpose": "EV-0500 ADR-088 independent read-only audit remediation, post-edit verification, final v2.0.0 digests, and main fast-forward integration",
+      "status": "verified"
     }
   ],
   "verification": {
-    "lastRunAt": "2026-12-16",
+    "lastRunAt": "2026-12-18",
     "validatorCommand": "python docs/continuation/validate_state.py",
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0498 ADR-086 implements locally pinned Preact, an exact static asset CSP boundary, workspace search and academic hubs, and a signed session inspector. WSL and Chromium 140/140 baseline, 104/104 supplementary and 18/18 flagship, plus ordinary-user Windows 15/15 TAP. Matched WSL calendar host RSS 136.496 to 132.273 MiB, median response 33.048 to 30.322 ms. Windows audit 118.26 MiB combined, 60.73 MiB AI worker, 946.73 MiB reserve, workers reaped and R0 costUsd=0. P9 4/4 implemented, 0/4 formally verified, 0/3 checks; overall 9/11 packages and 25/33 checks.",
+    "evidenceSummary": "EV-0500 (ADR-088, 2026-12-18): Remediated independent read-only acceptance-auditor findings. Post-edit Windows x64 (isOrdinaryWindowsUser=true): 191-file extended R0 audit clean (.00, 0 leaks/secrets, maxTreeWs 56.80 MiB, maxAggWs 109.36 MiB, allReaped=true); 7/7 suites 16/16 pass (incl. Stage-2 ONNX stage2Checked=true, 405-char long-path restore, WinRT closed-app historyCount=1, power recovery UNKNOWN/OVERDUE); Batch A+B exit 0 (v1.0.0->1.0.1 upgrade retention, Edge DOM, closed-app WinRT, clean uninstall preserving userdata); final academiq-v2.0.0-setup.exe (36,958,499 B, SHA-256 03ecf523a2741814fff3042f6bc3c4769a98ebf303d5d45298247fa0084090ea) + --version & serve --no-open HTTP 200; WSL baseline 52/52 Node + 103/103 Chromium Playwright retained. Formal counts stay 9/11 closed (81.8%) & 25/33 checks (75.8%) with 6/7 active P4/P9/P10 checks BOUNDED_PASS.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 8 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076), nonapplicable P8-C03/FX-27 (revoked from EV-0487 back to unexecuted under ADR-080), plus P9-P10 checks (6 checks: P9-C01..C03 / FX-28..30 active after EV-0491 engineering verification pending independent review and installed/target obligations; P10-C01..C03 / FX-31..33); target TG03-E05 worker packaging/resource & production corpus accuracy certification deferred to P9/P10 under ADR-077; remaining target TG02/TG04/TG05/TG06/TG08 & ordinary-user Windows obligations deferred to P9/P10 under ADR-078..083.",
@@ -2002,9 +2032,15 @@
     },
     {
       "id": "AQ-P9-PLAN-INSPECTION",
+      "severity": "low",
+      "summary": "Root cause resolved (EV-0500): EV-0496 initial-plan preview UNKNOWN/VALIDATION_REJECTED resulted from planning_context.cjs (lines 47-55) recording OFFICIAL_DATE_ONLY when a DATE_ONLY official due date has no strictly earlier zoned personalTarget, causing planning_validator.cjs (lines 81-90) to reject conflicting fixed/manual sessions without fabricating same-day cutoff times.",
+      "mitigation": "Preserve conservative OFFICIAL_DATE_ONLY guard and fixed/manual session protection; users supply an explicit personal target instant when same-day deadline resolution is desired."
+    },
+    {
+      "id": "AQ-R0-UNSIGNED-INSTALLER",
       "severity": "medium",
-      "summary": "EV-0496 synthetic Windows walkthrough initial-plan preview for week starting 2026-12-16 returned UNKNOWN / VALIDATION_REJECTED on EV-0495 and EV-0496. Missed-session preview returned PARTIAL and 50 minutes unscheduled. Exact validator predicate remains unresolved.",
-      "mitigation": "Keep confirmed sessions protected. Reconcile the observed result during owner inspection and source-level planning diagnosis before independently adjudicating the affected P9 journey."
+      "summary": "Under R0 (.00) zero-cost mandate, academiq-v2.0.0-setup.exe and AcademIQ.exe are intentionally unsigned (no commercial Authenticode certificate), triggering SmartScreen warnings on external downloads.",
+      "mitigation": "Local & portfolio evaluation uses SHA-256 verification (INSTALL_AND_VERIFY.md); public internet distribution remains held under P10-C03 / A7 until Authenticode signing is explicitly authorized."
     }
   ],
   "blockers": [
@@ -2023,15 +2059,15 @@
     {
       "id": "AQ-P4-PROCESS-CHANNEL",
       "severity": "low",
-      "summary": "Bounded P4 closed under ADR-050 + ADR-076 (EV-0479 ANE 9/9, EV-0480 FX-15/P4-C03, EV-0298 FX-13/P4-C01). EV-0494 verified ordinary-user WinRT closed-app Action Center delivery (Setting=Enabled, closedWaitHistoryCount=1, 0-residue teardown) & TG02-E03..E06 reconciliation, while formal FX-14/P4-C02 & TG02 independent acceptance review (and sleep/resume/reboot disposition) remain open in P9/P10 without unearned credit.",
+      "summary": "Bounded P4 closed (ADR-050 + ADR-076, ANE 9/9). EV-0494/0500 verified ordinary-user WinRT closed-app Action Center delivery, startup recover(), and automated power-loss recovery (p10_notification_power_transition_recovery.test.cjs). Physical workstation sleep/reboot TG02-E05 awaits optional owner run (tools/verify_winrt_power_transition.ps1); formal external ADR-074 sign-off remains open.",
       "blockingTarget": "P9/P10 release gates (deferred P4-C02/FX-14 and TG02 obligations)"
     }
   ],
   "interruptedOperation": null,
   "branchOwnership": {
-    "activeBranch": "experiment/antigravity-product-v2",
+    "activeBranch": "main",
     "ownerAgent": "antigravity",
-    "leaseAcquiredAt": "2026-12-17",
+    "leaseAcquiredAt": "2026-12-18",
     "ownedPaths": [],
     "concurrentModificationGuard": true
   },
@@ -2039,27 +2075,27 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "d7e0d5187302ec49311ec889dfcf64537af3f6c9",
-      "treeHash": "22a5e573645dd3cac82af5048fd44572c4aec335",
+      "headSha": "6a97426b427179f60a428a6a0ed8595f3258cab4",
+      "treeHash": null,
       "dirty": false,
-      "unpushedCommits": 0,
-      "remoteSyncState": "in_sync_live",
+      "unpushedCommits": 2,
+      "remoteSyncState": "ahead",
       "checkpointTag": null
     },
     "published": {
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "d7e0d5187302ec49311ec889dfcf64537af3f6c9",
+      "remoteHeadSha": "482dc65ddfeefda321980988186cfa6b7ebdbb69",
       "publishedTag": null,
       "remotePublished": true,
-      "synchronized": true,
-      "remoteSyncSource": "live_remote_verified",
-      "remoteSyncState": "in_sync_live"
+      "synchronized": false,
+      "remoteSyncSource": "cached_tracking_ref",
+      "remoteSyncState": "ahead"
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "Conduct independent P9/P10 adjudication (FX-28..33 and deferred FX-14/TG02 under ADR-074), authorize fast-forward merge of experiment/antigravity-product-v2 into main (preserving 482dc65 history), and grant explicit A7 distribution approval when ready for release.",
+  "nextAuthorizedAction": "v2.0.0 production baseline integrated on local main (Local & Portfolio Release READY; Codex branches preserved at 482dc65). Optional/external next steps under owner control: (1) execute tools/verify_winrt_power_transition.ps1 on hardware for physical S3 sleep/reboot TG02-E05 observation; (2) complete external ChatGPT ADR-074 sign-off if required; (3) push main to origin when ready; (4) authorize Authenticode signing + A7 only if distributing publicly on the internet.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2688,6 +2724,10 @@
     {
       "path": "docs/evidence/2026-12-17-EV-0499-owner-visual-approval-p9-p10-release-readiness.md",
       "role": "EV-0499 ADR-087 owner visual approval, P9/P10 engineering verification, Batch A+B install/upgrade/WinRT/uninstall receipt, and v2.0.0 release readiness."
+    },
+    {
+      "path": "docs/evidence/2026-12-18-EV-0500-independent-audit-p9-p10-adjudication-and-main-integration.md",
+      "role": "EV-0500 ADR-088 independent read-only audit remediation, final Windows/WSL verification, v2.0.0 installer (03ecf523...), release/portfolio pack, and main fast-forward integration."
     }
   ],
   "existingGovernance": {
@@ -2720,6 +2760,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "577f8ef36a7e0c4f66356798984e78b4c236f8308c1e48b3e1a77c8f957d09e4"
+    "canonicalSha256": "0cfb46b3322647e1e84db5709b85417eed5797d66f1626ee76747ede2ec9a7cd"
   }
 }
