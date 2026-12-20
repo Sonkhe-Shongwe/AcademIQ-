@@ -95,6 +95,16 @@ Expected JSON output: `{"app":"AcademIQ","version":"2.0.0","schemaVersion":18,..
 
 ## 5. Physical Power-Transition Evidence (TG02-E05)
 
+Use the isolated installed-workflow runner with a current local build ID. Disconnect networking before starting when combining sleep with the offline-delivery check. In Administrator PowerShell at the repository root, run:
+
+```powershell
+.\tools\verify_installed_reminders.ps1 -BuildId native-reminders-b -Mode Sleep -Offline
+```
+
+The runner installs in the ignored workspace, creates a real reminder through the installed app, verifies its Windows queue entry and closes AcademIQ. When prompted, put Windows to sleep before the displayed due time. Wake it after that time and report whether you saw the test toast in Notification Center. Keep networking disconnected through collection for the offline case. The runner restarts AcademIQ, checks reminder history and attention, clears the test notifications and uninstalls the isolated copy. A missing Windows power event leaves the interval unverified.
+
+### Standalone Windows bridge probe
+
 Use Administrator PowerShell in the primary clone. Close AcademIQ and arm a unique test toast. For a staged build, pass the path to its stage/AcademIQ.exe with -ExePath.
 
 ```powershell

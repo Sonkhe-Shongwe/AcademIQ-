@@ -11,6 +11,7 @@ import {
 import type { V2State } from '../types';
 import { CheckField, Field, SelectField, SignedForm } from '../components/SignedForm';
 import { StatusBadge } from '../components/StatusBadge';
+import { ReminderForm } from '../components/ReminderForm';
 import { ModuleDocumentsSection, ModuleUpdatesSection } from './DocumentsView';
 import { ModuleCurriculumSection } from './CurriculumView';
 import { ModuleOrganizationSection } from './LocalAiStudioView';
@@ -69,6 +70,12 @@ export function AssessmentDetailView({
           )}
         </section>
 
+        {ax.tickets.configureReminder && (
+          <section className="panel">
+            <h2>Deadline reminder</h2>
+            <ReminderForm ticket={ax.tickets.configureReminder} relative={ax.officialTime?.kind === 'INSTANT'} />
+          </section>
+        )}
         {ax.editable && ax.tickets.setPersonalTarget && (
           <section className="panel">
             <h2 style={{ marginBottom: 8 }}>Personal planning target</h2>
@@ -188,6 +195,7 @@ export function TaskDetailView({
       <div className="dashboard-grid">
         <section className="panel" style={{ display: 'grid', gap: 12 }}>
           <h2>Task progress &amp; effort</h2>
+          <ReminderForm ticket={tx.tickets.configureReminder} relative={tx.target?.kind === 'INSTANT'} />
           <p className="muted" style={{ fontSize: '0.84rem', margin: 0 }}>
             Actual effort is independent of the remaining estimate. Completing a task does not submit an assessment.
           </p>

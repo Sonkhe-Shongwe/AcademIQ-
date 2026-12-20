@@ -37,6 +37,7 @@ import {
   type DensityId
 } from '../lib/calendarLayout';
 import { CheckField, Field, SelectField, SignedForm } from '../components/SignedForm';
+import { ReminderForm } from '../components/ReminderForm';
 import { StatusBadge } from '../components/StatusBadge';
 import { Tooltip } from '../components/Tooltip';
 import { CalendarMiniMonth } from '../components/CalendarMiniMonth';
@@ -1369,6 +1370,7 @@ export function CalendarView({ state }: { state: V2State }) {
                         </div>
                       </details>
                     )}
+                    <ReminderForm ticket={inspectedSession.tickets.reminder} />
                     <SignedForm
                       ticket={inspectedSession.tickets.complete}
                       submitLabel="Complete session"

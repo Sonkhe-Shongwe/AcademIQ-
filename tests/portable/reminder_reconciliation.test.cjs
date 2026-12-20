@@ -21,4 +21,19 @@ run('unsupported cancel never permits replacement', (db,p)=>{p.issue(S(1),1);p.r
 run('scope and invalid outcome fail closed', (db,p)=>{const other=openReminderReconciliation(db,'other');assert.equal(other.issue(S(1),1),null);p.issue(S(1),1);assert.throws(()=>p.record(S(1),1,'CANCELLED',2));assert.throws(()=>p.record(S(1),1,'DELIVERY_OBSERVED',2));assert.equal(other.record(S(1),1,'REGISTERED',2),'STALE');assert.equal(row(db,S(1)).state,'ISSUED');assert.deepEqual(obs(db,S(1)),[]);});
 run('intermediate never-issued generation is superseded', (db,p)=>{p.issue(S(1),1);p.record(S(1),1,'REGISTERED',2);add(db,2);add(db,3);assert.equal(row(db,S(2)).state,'SUPERSEDED');assert.equal(p.issue(S(3),3),null);p.issue(C(1),4);p.record(C(1),1,'CANCELLED',5);assert.ok(p.issue(S(3),6));});
 run('receipt and observation are atomic on failure', (db,p)=>{p.issue(S(1),1);db.exec("CREATE TRIGGER reject_obs BEFORE INSERT ON reminder_observation BEGIN SELECT RAISE(ABORT,'test'); END;");assert.throws(()=>p.record(S(1),1,'REGISTERED',2));assert.equal(row(db,S(1)).state,'ISSUED');assert.deepEqual(obs(db,S(1)),[]);});
+run('native history is idempotent and a withdrawn future registration requires explicit native rearm', (db,p)=>{
+ p.issue(S(1),1);
+ assert.equal(p.observeDelivery(S(1),1,2),false);
+ assert.equal(p.record(S(1),1,'REGISTERED',2),'RECORDED');
+ assert.equal(p.withdrawRegistration(S(1),2,3),false);
+ assert.equal(p.withdrawRegistration(S(1),1,3),true);
+ assert.equal(p.issue(S(1),4),null);
+ assert.equal(p.issue(S(1),4,true).attempts,2);
+ assert.equal(p.record(S(1),2,'REGISTERED',5),'RECORDED');
+ assert.equal(p.observeDelivery(S(1),1,100002),false);
+ assert.equal(p.observeDelivery(S(1),2,100002),true);
+ assert.equal(p.observeDelivery(S(1),2,100003),false);
+ assert.equal(p.withdrawRegistration(S(1),2,100003),false);
+ assert.deepEqual(obs(db,S(1)),[['REGISTERED','attempt-1'],['ABSENT','attempt-1'],['REGISTERED','attempt-2'],['DELIVERY_OBSERVED','attempt-2']]);
+});
 test('disk restart recovers issued cancel; synthetic adapter applied once despite lost response',()=>{const root=process.env.ACADEMIQ_QA_ROOT||path.resolve(__dirname,'../../.academiq-local/p4-portable');fs.mkdirSync(root,{recursive:true,mode:0o700});const file=path.join(fs.mkdtempSync(path.join(root,'reconciliation-')),'fixture.sqlite');let db=fixture(file);const native=new Set();try{add(db,1);let p=openReminderReconciliation(db,'w');p.issue(S(1),1);native.add(1);p.record(S(1),1,'REGISTERED',2);add(db,2);p.issue(C(1),3);native.delete(1);db.close();db=new DatabaseSync(file);db.exec('PRAGMA foreign_keys=ON');p=openReminderReconciliation(db,'w');assert.equal(p.recover(4),1);assert.equal(p.recover(5),0);assert.equal(p.issue(S(2),6),null);assert.equal(p.issue(C(1),6),null);assert.equal(native.has(1),false);p.record(C(1),1,'ABSENT',7);assert.equal(p.record(C(1),1,'ABSENT',8),'DUPLICATE');p.issue(S(2),9);native.add(2);p.record(S(2),1,'REGISTERED',10);assert.deepEqual([...native],[2]);assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);}finally{db.close();}});

@@ -18,6 +18,7 @@ const { createAiWorkspaceBackup, validateAiWorkspaceBackup } = require('../core/
 const { stageAiWorkspaceRestore, selectAiWorkspaceGeneration, validateAiWorkspaceGeneration } = require('../core/restore_staging.cjs');
 const { openOrganizationWorkspace } = require('../workspace/server.cjs');
 const { runP9Audit } = require('../core/p9_performance_and_r0_audit.cjs');
+const { openDesktopPreferences, makeWindowsReminderBridge, createNativeReminderDelivery } = require('./native_reminder_delivery.cjs');
 
 const sha = s => createHash('sha256').update(s).digest('hex');
 
@@ -494,6 +495,7 @@ async function serveInteractive(args) {
   ? path.resolve(args.dataDir)
   : path.join(process.env.LOCALAPPDATA || os.tmpdir(), 'AcademIQ', 'userdata');
  fs.mkdirSync(dataDir, { recursive: true });
+ const preferences = openDesktopPreferences(dataDir);
 
  let existingFixtureDir = null;
  for (const ent of fs.readdirSync(dataDir, { withFileTypes: true })) {
@@ -552,43 +554,17 @@ async function serveInteractive(args) {
   }
  }
 
- const recoveryStore = runScope(() => openAiWorkspaceStore(dbFile));
- try {
-  const recoveredOps = runScope(() => recoveryStore.reminderWorker(workspaceId).recover(Date.now()));
-  if (recoveredOps > 0) console.log('ACADEMIQ_REMINDER_RECOVERED=' + recoveredOps);
- } finally {
-  runScope(() => recoveryStore.close());
- }
-
- if (!args.noOpen && process.env.ACADEMIQ_INSTALL_DIR) {
-  const bridgePs1 = path.join(__dirname, 'WinRtNotificationBridge.ps1');
-  const targetExe = path.join(process.env.ACADEMIQ_INSTALL_DIR, 'AcademIQ.exe');
-  if (fs.existsSync(bridgePs1) && fs.existsSync(targetExe)) {
-   try {
-    const bridgeArgs = [
-     '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
-     '-File', bridgePs1,
-     '-Action', 'register-identity',
-     '-Aumid', 'AcademIQ.Desktop',
-     '-DisplayName', 'AcademIQ',
-     '-ExePath', targetExe
-    ];
-    if (process.env.APPDATA) {
-     const startMenuShortcut = path.join(process.env.APPDATA, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'AcademIQ.lnk');
-     bridgeArgs.push('-ShortcutPath', startMenuShortcut);
-    }
-    spawnSync('powershell.exe', bridgeArgs, { windowsHide: true, timeout: 5000 });
-   } catch {}
-  }
- }
-
  const ws = openOrganizationWorkspace({
   dbFile,
   custodyRoot: docCustody,
   workspaceId,
   selectionRegistry: createSelectionRegistry(),
   handles: [],
-  custodyScope: runScope
+  custodyScope: runScope,
+  createNativeReminders: worker => createNativeReminderDelivery({
+   worker, preferences,
+   bridge: makeWindowsReminderBridge({ installDir: process.env.ACADEMIQ_INSTALL_DIR, dataDir, isolated: !!args.dataDir })
+  })
  });
  const origin = await ws.listen();
  const url = origin + '/?overview=1';

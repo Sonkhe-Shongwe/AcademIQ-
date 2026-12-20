@@ -6,9 +6,16 @@ function createReminderWorker(db,workspace,withLease){
  const port=openReminderReconciliation(db,workspace);
  return Object.freeze({
   issue(id,now){return withLease(()=>port.issue(id,now));},
+  issueNative(id,now){return withLease(()=>port.issue(id,now,true));},
   record(id,attempt,result,now){return withLease(()=>port.record(id,attempt,result,now));},
   // Caller must establish prior worker quiescence; no automatic startup replay.
   recover(now){return withLease(()=>port.recover(now));},
+  nativeRows(after='',limit=100){
+   if(typeof after!=='string'||after.length>256||!Number.isInteger(limit)||limit<1||limit>100)throw new Error('REMINDER_SCAN_LIMIT');
+   return withLease(()=>port.nativeRows(after,limit));
+  },
+  observeDelivery(id,attempt,now){return withLease(()=>port.observeDelivery(id,attempt,now));},
+  withdrawRegistration(id,attempt,now){return withLease(()=>port.withdrawRegistration(id,attempt,now));},
   // Bounded keyset scan includes uncertain and terminal outcomes, without raw DB access.
   list(after='',limit=100){
    if(typeof after!=='string'||after.length>256||!Number.isInteger(limit)||limit<1||limit>100)throw new Error('REMINDER_SCAN_LIMIT');

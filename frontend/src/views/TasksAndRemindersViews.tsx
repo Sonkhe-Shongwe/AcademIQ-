@@ -3,6 +3,7 @@ import { ArrowRight, Bell, CheckSquare, Clock, LayoutList, Columns3, Plus } from
 import type { V2State } from '../types';
 import { formatLocalDateTime, formatTypedTimeDisplay, shortZoneLabel, useTimePreferences } from '../lib/time';
 import { CheckField, Field, SelectField, SignedForm } from '../components/SignedForm';
+import { ReminderForm } from '../components/ReminderForm';
 import { StatusBadge } from '../components/StatusBadge';
 
 const NATIVE_STATE_LABELS: Record<string, string> = {
@@ -254,7 +255,7 @@ export function TasksHubView({ state }: { state: V2State }) {
 }
 
 export function RemindersView({ state }: { state: V2State }) {
-  const { page, customDelivery } = state.data;
+  const { page, customDelivery, nativeReminders } = state.data;
   const { timeFormat, activeZone } = useTimePreferences(page?.zone ?? state.summary?.workspace?.zone);
   const [filter, setFilter] = useState<'ALL' | 'OVERDUE' | 'DUE' | 'UPCOMING'>('ALL');
   const items = (page?.items ?? []).filter((i: any) => filter === 'ALL' || i.timing === filter);
@@ -264,7 +265,7 @@ export function RemindersView({ state }: { state: V2State }) {
     <div style={{ display: 'grid', gap: 16 }}>
       <header className="workspace-hero">
         <div>
-          <h1 id="reminder-fallback-heading">In-app reminders</h1>
+          <h1 id="reminder-fallback-heading">{nativeReminders ? 'Reminders' : 'In-app reminders'}</h1>
           <p>
             As of <time dateTime={new Date(page.asOfUtcMs).toISOString()}>{formatLocalDateTime(page.asOfUtcMs, activeZone, timeFormat, activeZone)}</time> · {displayZone}
           </p>
@@ -282,6 +283,28 @@ export function RemindersView({ state }: { state: V2State }) {
           ))}
         </div>
       </header>
+
+      {nativeReminders && (
+        <section className="panel" aria-labelledby="windows-notifications">
+          <h2 id="windows-notifications">Windows notifications</h2>
+          <p>Windows can show upcoming reminders while AcademIQ is closed. Enabling may show a setup toast. Reminder toasts keep academic details in the app.</p>
+          <p role="status">{nativeReminders.clearPending
+            ? 'Windows cancellation is pending. AcademIQ will check for remaining schedules.'
+            : !nativeReminders.enabled
+              ? 'Windows notifications are off in AcademIQ.'
+              : nativeReminders.phase === 'READY'
+                ? 'Windows notifications are available. Banner visibility follows Windows settings.'
+                : nativeReminders.phase === 'WINDOWS_BLOCKED'
+                  ? 'Windows has blocked notifications for AcademIQ or its permission state is unavailable.'
+                  : 'Windows availability is being checked. In-app reminders are available.'}</p>
+          <SignedForm ticket={state.tickets.setNativeReminders}
+            submitLabel={nativeReminders.enabled ? 'Turn off Windows notifications' : 'Enable Windows notifications'}
+            submitVariant="secondary" submitSize="sm" submitDisabled={nativeReminders.clearPending}>
+            <input type="hidden" name="enabled" value={nativeReminders.enabled ? 'no' : 'yes'} />
+          </SignedForm>
+          <ReminderForm ticket={state.tickets.createCustomReminder} custom />
+        </section>
+      )}
 
       {customDelivery && (
         <div className="notice-banner" role="status">
@@ -332,6 +355,7 @@ export function RemindersView({ state }: { state: V2State }) {
                   Earlier native outcome unresolved; duplicate external alerts cannot be ruled out.
                 </div>
               )}
+              <ReminderForm ticket={item.editTicket} timing={item.editPolicy} edit custom={item.target.kind === 'CUSTOM'} />
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 4 }}>
                 <a className="btn btn-secondary btn-sm" href={item.targetHref}>
                   Open {TARGET_KIND_LABELS[item.target.kind]?.toLowerCase() ?? 'target'}

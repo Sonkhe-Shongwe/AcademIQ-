@@ -4,6 +4,8 @@ Updated 2026-12-18 (**ADR-088 / EV-0500**). The owner formally approved the Acad
 
 The owner transferred engineering to Codex at the adopted v2.0.0 baseline. EV-0501 verifies matching offline installers and an isolated ordinary-user Windows install, launch, upgrade, restore, rollback and uninstall. The normal installed reminder path still needs a production scheduling connection and physical sleep/catch-up evidence. EV-0500's 6/7 internal bounded results retain their recorded scope. See the [current verification and residuals](evidence/2026-12-20-EV-0501-owner-transfer-windows-lifecycle-and-release-reproducibility.md).
 
+EV-0502 verifies installed Windows native scheduling, generation replacement, cancellation, closed-app history, restart and opt-out. Physical sleep, offline delivery, system denial/quiet hours and independent closure remain open. [EV-0502](evidence/2026-12-20-EV-0502-installed-windows-reminder-workflow.md)
+
 ## Product development dashboard (primary)
 
 P0–P8 bounded accepted (`P4` under `ADR-050` + `ADR-076`, `P5` under `ADR-077`, `P6` under `ADR-078`, `P7` under `ADR-079`, `P8` under `ADR-083`; deferred `FX-14/TG02`, `TG03-E05` & production corpus certification, target `TG04`/`TG05`/`TG06`/`TG08`, and ordinary-user Windows acceptance obligations preserved for mandatory `P9`/`P10` gates; `EX-01` & `EX-02` retained unevaluated). **P9 & P10 INTEGRATED (`ADR-088 / EV-0500`: `6/7` active `P4-C02`, `P9-C01..C03`, `P10-C01..C02` checks at internal `BOUNDED_PASS`; `P10-C03/A7` held for unsigned R0 public distribution & external `ADR-074` formal sign-off).** [Fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue) | [P8 AI Feasibility & Roadmap](implementation/P8_LOCAL_AI_FEASIBILITY_AND_ROADMAP_CURRENT.md).

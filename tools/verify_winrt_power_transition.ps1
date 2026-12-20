@@ -9,6 +9,7 @@ param(
   [ValidateRange(60, 300)]
   [int]$DelaySeconds = 90,
   [string]$ExePath,
+  [string]$InstalledWorkflowReceipt,
   [switch]$ObservedInActionCenter
 )
 
@@ -80,6 +81,7 @@ $observedPath = Join-Path $directory 'observed.json'
 $aumid = "AcademIQ.PerUser.PowerDrill.$AttemptId"
 $tag = $AttemptId
 $group = 'aq-power-drill'
+$observeInstalled = $false
 $bridgeHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $BridgePs1).Hash
 $scriptHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $PSCommandPath).Hash
 
@@ -221,6 +223,17 @@ function Clear-DrillIdentity {
 }
 
 if ($Action -eq 'Arm') {
+  if ($InstalledWorkflowReceipt) {
+    $workflow = Get-Content -Raw -LiteralPath $InstalledWorkflowReceipt | ConvertFrom-Json
+    if ($workflow.aumid -notmatch '^AcademIQ\.PerUser\.Workflow\.[0-9a-f]{16}$' -or
+        $workflow.group -notmatch '^aq[0-9a-f]{14}$' -or $workflow.closedTag -notmatch '^[0-9a-f]{16}$') {
+      throw 'Use a fresh isolated installed-workflow receipt.'
+    }
+    $observeInstalled = $true
+    $aumid = $workflow.aumid
+    $tag = $workflow.closedTag
+    $group = $workflow.group
+  }
   if (-not $ExePath) { $ExePath = Join-Path $env:LOCALAPPDATA 'AcademIQ\AcademIQ.exe' }
   $exe = Get-Item -LiteralPath $ExePath
   if ($exe.PSIsContainer -or $exe.Name -ne 'AcademIQ.exe') { throw 'Provide the actual AcademIQ.exe path.' }
@@ -228,12 +241,31 @@ if ($Action -eq 'Arm') {
   [void](New-Item -ItemType Directory -Path $directory)
   $prepared = [ordered]@{
     attemptId = $AttemptId; aumid = $aumid; transition = $Transition
+    observeInstalled = $observeInstalled; tag = $tag; group = $group
     userSid = $identity.User.Value; administrator = $true
     bootTimeUtc = (Get-BootTime).ToUniversalTime().ToString('o')
     bridgeSha256 = $bridgeHash; drillSha256 = $scriptHash
     launcherSha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $exe.FullName).Hash
   }
   Write-Receipt $preparedPath $prepared
+  if ($observeInstalled) {
+    $armedAt = [DateTimeOffset]::UtcNow
+    $queue = Invoke-Bridge 'query-history'
+    $matching = @($queue.scheduled | Where-Object { $_.tag -ceq $tag -and $_.group -ceq $group })
+    $expected = [DateTimeOffset]$workflow.dueAtUtc
+    if (-not $queue.ok -or $queue.setting -ne 'Enabled' -or $matching.Count -ne 1 -or
+        [Math]::Abs((([DateTimeOffset]$matching[0].deliveryTimeUtc)-$expected).TotalSeconds) -ge 1 -or
+        $expected -le [DateTimeOffset]::UtcNow.AddSeconds(25)) {
+      throw 'The exact installed reminder is unavailable or too close to its due time.'
+    }
+    Write-Receipt $armedPath ([ordered]@{
+      armedAtUtc = $armedAt.ToString('o'); dueAtUtc = $expected.ToString('o')
+      setting = $queue.setting; ordinaryUserBridge = $true; runningAcademIQProcessCount = 0
+    })
+    Write-Host "Attempt $AttemptId. Leave AcademIQ closed across $expected, then collect with -Action Collect -AttemptId $AttemptId."
+    Write-Host 'Look for the Academic reminder toast before restarting AcademIQ. Report what you saw separately from the Windows receipt.'
+    return [pscustomobject]@{ attemptId = $AttemptId; dueAtUtc = $expected.ToUniversalTime().ToString('o') }
+  }
   Write-Host "Attempt $AttemptId. Use Cleanup with this ID if arming or collection is interrupted."
   try {
     $reg = Invoke-Bridge 'register-identity' @('-DisplayName', 'AcademIQ Power Drill', '-ExePath', $exe.FullName)
@@ -266,6 +298,17 @@ if ($Action -eq 'Arm') {
 $lock = [IO.File]::Open((Join-Path $directory 'collection.lock'), 'OpenOrCreate', 'Write', 'None')
 try {
   $prepared = Get-Content -Raw -LiteralPath $preparedPath | ConvertFrom-Json
+  if ($prepared.observeInstalled) {
+    if ($prepared.aumid -notmatch '^AcademIQ\.PerUser\.Workflow\.[0-9a-f]{16}$' -or
+        $prepared.group -notmatch '^aq[0-9a-f]{14}$' -or $prepared.tag -notmatch '^[0-9a-f]{16}$') {
+      throw 'Invalid installed attempt identity.'
+    }
+    $observeInstalled = $true
+    $aumid = $prepared.aumid
+    $tag = $prepared.tag
+    $group = $prepared.group
+    if ($Action -eq 'Cleanup') { throw 'Use the installed app notification switch to clear this fixture. This observer only reads its queue.' }
+  }
   if ($prepared.userSid -ne $identity.User.Value -or $prepared.attemptId -ne $AttemptId -or $prepared.aumid -ne $aumid) {
     throw 'Attempt identity differs. Return to the Windows account that armed this drill.'
   }
@@ -287,6 +330,7 @@ try {
     $observation = Get-DeliveryObservation $history $tag $group
     $receipt = [ordered]@{
       attemptId = $AttemptId; transition = $prepared.transition; administrator = $true
+      observedInstalledWorkflow = $observeInstalled
       dueAtUtc = $due.ToUniversalTime().ToString('o'); observedAtUtc = $observedAt.ToString('o')
       ordinaryUserBridge = $true
       powerIntervalSpansDue = [bool]$interval; powerEventRecordId = $interval.RecordId
@@ -297,5 +341,5 @@ try {
     }
     Write-Receipt $observedPath $receipt
     $receipt | ConvertTo-Json -Depth 4
-  } finally { Clear-DrillIdentity }
+  } finally { if (-not $observeInstalled) { Clear-DrillIdentity } }
 } finally { $lock.Dispose() }

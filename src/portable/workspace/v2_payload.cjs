@@ -1180,6 +1180,8 @@ function buildV2Payload(a, q, ui, { ticket, now = Date.now(), review = null, err
    return {
     ...i,
     targetHref,
+    editPolicy: ui.reminderForm ? safeJsonParse(a.reminderRule(i.ruleId)?.policy_json, {}) : null,
+    editTicket: ui.reminderForm ? ticket('ConfigureReminder', { target: i.target, ruleId: i.ruleId }) : null,
     acknowledgeTicket: ui.reminderForm && !i.acknowledged ? ticket('AcknowledgeReminder', { occurrenceId: i.occurrenceId, generation: i.generation }) : null,
     cancelTicket: ui.reminderForm ? ticket('CancelReminder', { ruleId: i.ruleId }) : null
    };
@@ -1192,11 +1194,13 @@ function buildV2Payload(a, q, ui, { ticket, now = Date.now(), review = null, err
    searchIndex,
    tickets: {
     ...baseTickets,
+    setNativeReminders: ui.nativeReminders ? ticket('SetNativeReminders', {}) : null,
     createCustomReminder: ui.reminderForm ? ticket('ConfigureReminder', { target: { kind: 'CUSTOM' }, ruleId: null }) : null
    },
    data: {
     page: { ...page, items },
-    customDelivery: ui.customDelivery ?? null
+    customDelivery: ui.customDelivery ?? null,
+    nativeReminders: ui.nativeReminders ?? null
    }
   });
  }

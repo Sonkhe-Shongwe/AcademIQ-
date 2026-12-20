@@ -9,7 +9,7 @@ function configureForm(ui,target,rule=null){
   '<label>Reminder timing<select name="policyKind"><option value="EXPLICIT_TRIGGER"'+(p?.kind!=='BEFORE_RESOLVED_EVENT'?' selected':'')+'>Explicit UTC time</option>'+(!custom?'<option value="BEFORE_RESOLVED_EVENT"'+(p?.kind==='BEFORE_RESOLVED_EVENT'?' selected':'')+'>Before resolved target time</option>':'')+'</select></label>'+
   input('trigger','Explicit UTC (YYYY-MM-DDTHH:mm:ssZ)',p&&p.kind!=='BEFORE_RESOLVED_EVENT'?new Date(p.triggerUtcMs).toISOString().replace('.000',''):'')+
   (!custom?input('offsetMinutes','Minutes before target (relative only)',p?.offsetMinutes??'15','number'):'')+
-  '<small>Choose a future time. Relative reminders need an exact resolved target time. Native delivery is not active.</small>';
+  '<small>Choose a future time. Relative reminders need an exact resolved target time. Check the Reminders page for Windows delivery settings.</small>';
  return form('ConfigureReminder',{target,ruleId:rule?.id??null},fields,rule?'Save reminder timing':'Create reminder');
 }
 function command(action,c,one,checked){
@@ -81,6 +81,8 @@ function renderManagement(a,q,ui,now){
   return customItem(ui.customDelivery,i)+'<details><summary>Manage reminder</summary>'+configureForm(ui,i.target,r)+(!i.acknowledged?ui.form('AcknowledgeReminder',{occurrenceId:i.occurrenceId,generation:i.generation},'','Acknowledge reminder'):'')+ui.form('CancelReminder',{ruleId:i.ruleId},confirm,'Cancel reminder')+'</details>';
  });
  const link=(n,label)=>'<a href="'+url+(n?'&amp;offset='+n:'')+'">'+label+'</a>';
- return customSummary(ui.customDelivery)+view.html+'<nav aria-label="Reminder pages">'+link(0,'Refresh from first page')+(view.previousOffset===null?'':link(view.previousOffset,'Previous page'))+(view.nextOffset===null?'':link(view.nextOffset,'Next page'))+'</nav><section><h2>Create custom reminder</h2>'+configureForm(ui,{kind:'CUSTOM'})+'</section>';
+ const native=ui.nativeReminders;
+ const settings=native?'<section><h2>Windows notifications</h2><p>'+ui.esc(native.enabled?'Enabled in AcademIQ.':'Off in AcademIQ.')+' Windows controls banner visibility and quiet hours.</p>'+ui.form('SetNativeReminders',{},'<input type="hidden" name="enabled" value="'+(native.enabled?'no':'yes')+'">',native.enabled?'Turn off Windows notifications':'Enable Windows notifications')+'</section>':'';
+ return settings+customSummary(ui.customDelivery)+view.html+'<nav aria-label="Reminder pages">'+link(0,'Refresh from first page')+(view.previousOffset===null?'':link(view.previousOffset,'Previous page'))+(view.nextOffset===null?'':link(view.nextOffset,'Next page'))+'</nav><section><h2>Create custom reminder</h2>'+configureForm(ui,{kind:'CUSTOM'})+'</section>';
 }
 module.exports={configureForm,command,renderManagement,url};

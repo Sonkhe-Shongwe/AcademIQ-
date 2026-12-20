@@ -1,6 +1,6 @@
 param(
   [Parameter(Mandatory = $true)]
-  [ValidateSet('register-identity', 'check-setting', 'show-immediate', 'schedule', 'list-scheduled', 'cancel', 'query-history', 'teardown')]
+  [ValidateSet('register-identity', 'check-setting', 'show-immediate', 'schedule', 'list-scheduled', 'cancel', 'query-history', 'apply-reminders', 'teardown')]
   [string]$Action,
   [string]$Aumid = 'AcademIQ.PerUser.EV0493',
   [string]$DisplayName = 'AcademIQ PerUser Test',
@@ -436,6 +436,72 @@ switch ($Action) {
         error = $_.Exception.Message
       } | ConvertTo-Json -Compress
     }
+  }
+
+  'apply-reminders' {
+    # Product-only batch. Accept opaque occurrence identities and fixed copy.
+    if ($Group -notmatch '^aq[0-9a-f]{14}$') { throw 'REMINDER_SCOPE' }
+    Load-WinRtToastTypes
+    $request = [Console]::In.ReadLine()
+    if (-not $request -or $request.Length -gt 8192) { throw 'REMINDER_REQUEST' }
+    $batch = $request | ConvertFrom-Json
+    $ops = @($batch.operations | Where-Object { $null -ne $_ })
+    if ($ops.Count -gt 12 -or ($batch.clear -and $ops.Count)) { throw 'REMINDER_BATCH' }
+    foreach ($op in $ops) {
+      if ($op.tag -notmatch '^[0-9a-f]{16}$' -or $op.kind -notin @('SCHEDULE', 'CANCEL')) { throw 'REMINDER_OPERATION' }
+      if ($op.kind -eq 'SCHEDULE' -and ($op.target -notin @('ASSESSMENT', 'SESSION', 'TASK', 'CUSTOM') -or $op.utc -notmatch '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$')) {
+        throw 'REMINDER_TRIGGER'
+      }
+    }
+    $notifier = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($Aumid)
+    $setting = Read-NotifierSettingSafe $Aumid
+    $copy = @{
+      ASSESSMENT = 'Assessment deadline reminder'
+      SESSION = 'Study session reminder'
+      TASK = 'Academic task reminder'
+      CUSTOM = 'Academic reminder'
+    }
+    if ($batch.clear -eq $true) {
+      foreach ($queued in @($notifier.GetScheduledToastNotifications() | Where-Object Group -eq $Group)) {
+        $notifier.RemoveFromSchedule($queued)
+      }
+    }
+    $results = @(foreach ($op in $ops) {
+      $result = 'UNKNOWN'
+      try {
+        $matching = @($notifier.GetScheduledToastNotifications() | Where-Object { $_.Tag -ceq $op.tag -and $_.Group -ceq $Group })
+        if ($op.kind -eq 'CANCEL') {
+          foreach ($queued in $matching) { $notifier.RemoveFromSchedule($queued) }
+          $remaining = @($notifier.GetScheduledToastNotifications() | Where-Object { $_.Tag -ceq $op.tag -and $_.Group -ceq $Group })
+          if ($remaining.Count -eq 0) { $result = 'CANCELLED' }
+        } elseif ($setting.setting -eq 'Enabled') {
+          $when = [DateTimeOffset]::Parse($op.utc, [Globalization.CultureInfo]::InvariantCulture)
+          if ($matching.Count -eq 1 -and [Math]::Abs(($matching[0].DeliveryTime - $when).TotalSeconds) -lt 1) {
+            $result = 'REGISTERED'
+          } elseif ($matching.Count -eq 0 -and $when -gt [DateTimeOffset]::UtcNow) {
+            $xml = New-ToastXmlDocument -TitleText $copy[$op.target] -BodyText 'Open AcademIQ to review your reminders.'
+            $toast = New-Object Windows.UI.Notifications.ScheduledToastNotification($xml, $when)
+            $toast.Tag = $op.tag
+            $toast.Group = $Group
+            $notifier.AddToSchedule($toast)
+            $verified = @($notifier.GetScheduledToastNotifications() | Where-Object { $_.Tag -ceq $op.tag -and $_.Group -ceq $Group })
+            if ($verified.Count -eq 1) { $result = 'REGISTERED' }
+          } elseif ($matching.Count -eq 0) {
+            $result = 'ABSENT'
+          }
+        } elseif ($setting.ok -and $matching.Count -eq 0) {
+          $result = 'ABSENT'
+        }
+      } catch {}
+      @{ tag = $op.tag; kind = $op.kind; result = $result }
+    })
+    $scheduled = @($notifier.GetScheduledToastNotifications() | Where-Object Group -ceq $Group | ForEach-Object { $_.Tag })
+    $history = $null
+    try { $history = @(Read-HistoryListSafe $Aumid | ForEach-Object { $_ } | Where-Object { $_.group -ceq $Group } | ForEach-Object { $_.tag }) } catch {}
+    @{
+      ok = $true; action = 'apply-reminders'; aumid = $Aumid; group = $Group
+      setting = $setting.setting; scheduled = $scheduled; history = $history; results = $results
+    } | ConvertTo-Json -Depth 5 -Compress
   }
 
   'teardown' {

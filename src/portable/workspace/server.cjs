@@ -29,11 +29,12 @@ const link=(kind,id)=>'/?'+kind+'='+encodeURIComponent(id);
 const nullable=s=>s.trim()||null;
 function openWorkspaceInternal(file,{assessment=false,personalTargets=false,taskManagement=false,taskDependencies=false,calendar=false}={},session=null,documents=null,updates=null,curriculum=null,organization=null){
  const w=documents?.workspaceId??session?.workspaceId??'workspace',epoch=session?.controller.current()?.epoch;
+ const native=organization?.nativeReminders, reminderManagement=!!(session||native);
  if(session&&(!Number.isSafeInteger(epoch)||epoch<1||typeof session.controller.reminderFallback!=='function'))throw Error('REMINDER_WORKSPACE_PROFILE');
  if(typeof assessment!=='boolean'||typeof personalTargets!=='boolean'||personalTargets&&!assessment||typeof taskManagement!=='boolean'||taskManagement&&!personalTargets||typeof taskDependencies!=='boolean'||taskDependencies&&!taskManagement||typeof calendar!=='boolean'||calendar&&!taskDependencies)throw Error('INVALID_PROFILE');
- const enabledOperations=session?p4ReminderOperations:calendar?p3PlanOperations:taskDependencies?p2DependencyOperations:taskManagement?p2TaskOperations:personalTargets?p2TargetOperations:assessment?p2Operations:operations,store=documents?documents.store:session?{transaction(scope,fn){if(scope!==w)throw Error('INVALID_SCOPE');return session.controller.read(epoch,fn);},close(){}}:(calendar?openWorkloadStore:taskDependencies?openTaskDependencyStore:taskManagement?openTaskManagementStore:personalTargets?openPersonalTargetStore:assessment?openAssessmentStore:openAcademicStore)(file),secret=randomBytes(32);let origin;
+ const enabledOperations=reminderManagement?p4ReminderOperations:calendar?p3PlanOperations:taskDependencies?p2DependencyOperations:taskManagement?p2TaskOperations:personalTargets?p2TargetOperations:assessment?p2Operations:operations,store=documents?documents.store:session?{transaction(scope,fn){if(scope!==w)throw Error('INVALID_SCOPE');return session.controller.read(epoch,fn);},close(){}}:(calendar?openWorkloadStore:taskDependencies?openTaskDependencyStore:taskManagement?openTaskManagementStore:personalTargets?openPersonalTargetStore:assessment?openAssessmentStore:openAcademicStore)(file),secret=randomBytes(32);let origin;
  try{store.transaction(w,tx=>{if(session&&(!tx.getVersion(w)||!tx.academic.reminderFallback))throw Error('INVALID_SCOPE');});}catch(e){if(session||e.message!=='UNKNOWN_WORKSPACE'){store.close();throw e;}store.initialize(w,'Academic workspace','UTC');}
- const boundary=createBoundary(makeContract(enabledOperations)),registry=session?p4ReminderHandlers():handlers(assessment,personalTargets,taskManagement,taskDependencies,calendar,calendar),dispatch=session?{execute(raw){return session.controller.execute(epoch,raw);}}:createDispatcher({boundary,store,digest,handlers:registry});
+ const boundary=createBoundary(makeContract(enabledOperations)),registry=reminderManagement?p4ReminderHandlers():handlers(assessment,personalTargets,taskManagement,taskDependencies,calendar,calendar),dispatch=session?{execute(raw){return session.controller.execute(epoch,raw);}}:createDispatcher({boundary,store,digest,handlers:registry});
  const planPreview=calendar?createPlanningPreview({boundary,store}):null;
  const preview=assessment?createAssessmentPreview({boundary,store}):null;
  const sign=s=>createHmac('sha256',secret).update(s).digest('hex');
@@ -47,14 +48,24 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
   const reminderOps=updates?updates.listReminderOperations():null;
   return store.transaction(w,tx=>{
   const a=tx.academic,v=tx.getVersion(w),q=url.searchParams;
-  const ui={esc,link,input,options,form:formFor(v),assessment,taskManagement,taskDependencies,calendar,customDelivery,documents:documents?{listHandles:documents.listHandles}:null,updates:updates?{listReminderOperations:()=>reminderOps}:null,curriculum:!!curriculum,organization:organization?{provider:organization.service.provider}:null};
-  if(session)ui.reminderForm=target=>reminderUI.configureForm(ui,target);
-  const htmlBody=session&&q.has('reminders')?reminderUI.renderManagement(a,q,ui,session.now()):render(a,q,ui);
+  const ui={esc,link,input,options,form:formFor(v),assessment,taskManagement,taskDependencies,calendar,customDelivery,nativeReminders:native&&q.has('reminders')?native.status():null,documents:documents?{listHandles:documents.listHandles}:null,updates:updates?{listReminderOperations:()=>reminderOps}:null,curriculum:!!curriculum,organization:organization?{provider:organization.service.provider}:null};
+  if(reminderManagement)ui.reminderForm=target=>reminderUI.configureForm(ui,target);
+  const htmlBody=reminderManagement&&q.has('reminders')?reminderUI.renderManagement(a,q,ui,session?.now()??Date.now()):render(a,q,ui);
   const v2State=organization?buildV2Payload(a,q,ui,{ticket:(act,ctx)=>ticket(act,ctx,v)}):null;
   return html(htmlBody,q,v2State);
  });}
  function html(body,query,v2State=null){return renderShell(body,{query,overview:taskDependencies,tasks:taskManagement,calendar,reminders:!!session||!!organization,flagship:!!organization,v2State});}
  async function command(form){const t=verify(form.get('ticket')??''),c=t.context,action=t.action,one=(k,optional=false)=>{const a=form.getAll(k);if(optional&&a.length===0)return '';if(a.length!==1)throw Error('INVALID_FORM');return a[0];},checked=k=>{const v=form.getAll(k);if(v.length>1||v.length===1&&v[0]!=='yes')throw Error('INVALID_FORM');return v.length===1;};let payload,where='/',previewRequest=false,planRequest=false,taskReview=null,createdTask=false;
+ if(native){
+  await native.wait();
+  if(action==='SetNativeReminders'){
+   const value=one('enabled');
+   if(value!=='yes'&&value!=='no')throw Error('INVALID_FORM');
+   if(store.transaction(w,tx=>tx.getVersion(w))!==t.version)throw Error('STALE_VERSION');
+   await native.setEnabled(value==='yes');
+   return reminderUI.url;
+  }
+ }
  // All command/preview paths, including trusted transaction-backed previews, share the custom fence.
  if(session?.customDelivery&&!session.customDelivery.canClose())throw Error('CUSTOM_EFFECT_UNSETTLED');
  if(documents&&documentReviewUI.isDocumentAction(action)){
@@ -187,8 +198,12 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
  const expected=store.transaction(w,tx=>{
   if(tx.getVersion(w)!==t.version)throw Error('STALE_VERSION');const a=tx.academic;
   const numeric=k=>{const v=one(k);if(!/^[0-9]+$/.test(v))throw Error('INVALID_FORM');return Number(v);};
-  if(session&&['ConfigureReminder','CancelReminder','AcknowledgeReminder'].includes(action)){
-   payload=reminderUI.command(action,c,one,checked);where=reminderUI.url;return Object.fromEntries(registry[action].affected(tx,{workspaceId:w,operation:action,payload}).map(k=>[k,tx.getVersion(k)]));
+  if(reminderManagement&&['ConfigureReminder','CancelReminder','AcknowledgeReminder'].includes(action)){
+   if(action==='ConfigureReminder'&&!c.target&&c.taskId){
+    payload=reminderUI.command(action,{target:{kind:'TASK',taskId:c.taskId},ruleId:c.ruleId},(key,optional)=>key==='policyKind'?'EXPLICIT_TRIGGER':one(key,optional),checked);
+    payload.enabled=checked('enabled');
+   }else payload=reminderUI.command(action,c,one,checked);
+   where=reminderUI.url;return Object.fromEntries(registry[action].affected(tx,{workspaceId:w,operation:action,payload}).map(k=>[k,tx.getVersion(k)]));
   }
   const metadata=()=>({label:one('label'),code:nullable(one('code')),creditsMilli:one('creditsMilli')===''?null:numeric('creditsMilli'),startDate:nullable(one('startDate')),endDate:nullable(one('endDate')),scopeKnown:checked('scopeKnown')});
   const membership=()=>({homePeriodId:one('homePeriodId'),additionalPeriodIds:form.getAll('additionalPeriodIds')});
@@ -232,8 +247,19 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
   if(asset&&req.method==='GET'&&!url.search&&req.headers['sec-fetch-site']!=='cross-site'&&(!req.headers.origin||req.headers.origin===origin)){
    res.writeHead(200,{'Content-Type':asset.type,'Cache-Control':'public, max-age=31536000, immutable','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin'});res.end(asset.body);return;
   }
-  if(req.method==='GET'&&url.pathname==='/'){send(res,200,page(url));return;}if(req.method!=='POST'||url.pathname!=='/command'||req.headers.origin!==origin||req.headers['content-type']!=='application/x-www-form-urlencoded'){send(res,403,'Forbidden');return;}let size=0,chunks=[];for await(const b of req){size+=b.length;if(size>16384){send(res,413,'Request too large');return;}chunks.push(b);}const where=await command(new URLSearchParams(Buffer.concat(chunks).toString('utf8')));if(typeof where==='object'){send(res,200,where.review);return;}res.writeHead(303,{Location:where,'Cache-Control':'no-store'});res.end();}catch(e){error(res,e);}});
- return {listen(){return new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',()=>{origin='http://127.0.0.1:'+server.address().port;resolve(origin);});});},close(){return new Promise((resolve,reject)=>server.close(e=>{try{store.close();}catch(err){reject(err);return;}e?reject(e):resolve();}));}};
+  if(req.method==='GET'&&url.pathname==='/'){send(res,200,page(url));return;}if(req.method!=='POST'||url.pathname!=='/command'||req.headers.origin!==origin||req.headers['content-type']!=='application/x-www-form-urlencoded'){send(res,403,'Forbidden');return;}let size=0,chunks=[];for await(const b of req){size+=b.length;if(size>16384){send(res,413,'Request too large');return;}chunks.push(b);}const form=new URLSearchParams(Buffer.concat(chunks).toString('utf8'));const where=await command(form);if(typeof where==='object'){send(res,200,where.review);return;}
+  if(native&&verify(form.get('ticket')).action!=='SetNativeReminders')await native.changed();
+  res.writeHead(303,{Location:where,'Cache-Control':'no-store'});res.end();}catch(e){error(res,e);}});
+ return {
+  listen(){return new Promise((resolve,reject)=>{
+   server.once('error',reject);
+   server.listen(0,'127.0.0.1',()=>{try{origin='http://127.0.0.1:'+server.address().port;native?.start();resolve(origin);}catch(error){server.close();reject(error);}});
+  });},
+  close(){return new Promise((resolve,reject)=>server.close(async error=>{
+   try{await native?.close();store.close();}catch(err){reject(err);return;}
+   error?reject(error):resolve();
+  }));}
+ };
 }
 function openWorkspace(file,profile){return openWorkspaceInternal(file,profile);}
 // Trusted host owns activation and controller lifetime; no direct file/migration admission.
@@ -378,7 +404,7 @@ function openCurriculumWorkspace({dbFile,custodyRoot,workspaceId='workspace',sel
   return openWorkspaceInternal(null,{assessment:true,personalTargets:true,taskManagement:true,taskDependencies:true,calendar:true},null,{store,workspaceId,importer,coordinator,listHandles},{service:updateService,listReminderOperations:()=>worker.list('',100)},{service:curriculumService});
  }catch(e){store.close();throw e;}
 }
-function openOrganizationWorkspace({dbFile,custodyRoot,workspaceId='workspace',selectionRegistry,handles=[],workerOptions={},custodyScope}){
+function openOrganizationWorkspace({dbFile,custodyRoot,workspaceId='workspace',selectionRegistry,handles=[],workerOptions={},custodyScope,createNativeReminders}){
  if(typeof dbFile!=='string'||!dbFile||typeof custodyRoot!=='string'||!custodyRoot||!selectionRegistry||!Array.isArray(handles)||(custodyScope!==undefined&&typeof custodyScope!=='function'))throw Error('INVALID_PROFILE');
  const {openDocumentImporter}=require('../core/document_import.cjs');
  const {openBoundedExtractionCoordinator}=require('../core/document_worker_coordinator.cjs');
@@ -403,8 +429,9 @@ function openOrganizationWorkspace({dbFile,custodyRoot,workspaceId='workspace',s
   const curriculumService=openCurriculumService(store,workspaceId);
   const orgService=openOptionalIntelligenceService(store,custodyRoot,workspaceId,{custodyScope:runScope});
   const worker=store.reminderWorker(workspaceId);
+  const nativeReminders=createNativeReminders?.(Object.fromEntries(Object.entries(worker).map(([name,fn])=>[name,(...args)=>runScope(()=>fn(...args))])));
   const listHandles=()=>handles.map(h=>Object.freeze({handle:String(h.handle),label:String(h.label)}));
-  return openWorkspaceInternal(null,{assessment:true,personalTargets:true,taskManagement:true,taskDependencies:true,calendar:true},null,{store,workspaceId,importer:importWrapped,coordinator,listHandles},{service:updateService,listReminderOperations:()=>runScope(()=>worker.list('',100))},{service:curriculumService},{service:orgService});
+  return openWorkspaceInternal(null,{assessment:true,personalTargets:true,taskManagement:true,taskDependencies:true,calendar:true},null,{store,workspaceId,importer:importWrapped,coordinator,listHandles},{service:updateService,listReminderOperations:()=>runScope(()=>worker.list('',100))},{service:curriculumService},{service:orgService,nativeReminders});
  }catch(e){store.close();throw e;}
 }
 module.exports={openWorkspace,openIntegratedWorkspace,openDocumentReviewWorkspace,openAcademicUpdateWorkspace,openCurriculumWorkspace,openOrganizationWorkspace,openSyntheticCustomWorkspace,openSyntheticWindowsWorkspace,openSyntheticReusableWorkspace,openSyntheticAneWorkspace,openSyntheticAnePresentationWorkspace,openBoundedAneDesktopWorkspace,openSyntheticAneBackgroundWorkspace,openBoundedAneTrayWorkspace,openSyntheticAneTypedWorkspace,openSyntheticPlatformAneWorkspace,openBoundedPlatformAneTrayWorkspace,openSyntheticPlatformAneBackgroundWorkspace};
