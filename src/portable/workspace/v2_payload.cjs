@@ -1182,6 +1182,7 @@ function buildV2Payload(a, q, ui, { ticket, now = Date.now(), review = null, err
     targetHref,
     editPolicy: ui.reminderForm ? safeJsonParse(a.reminderRule(i.ruleId)?.policy_json, {}) : null,
     editTicket: ui.reminderForm ? ticket('ConfigureReminder', { target: i.target, ruleId: i.ruleId }) : null,
+    snoozeTicket: ui.nativeReminders && i.timing !== 'UPCOMING' ? ticket('SnoozeReminder', { target: i.target, ruleId: i.ruleId }) : null,
     acknowledgeTicket: ui.reminderForm && !i.acknowledged ? ticket('AcknowledgeReminder', { occurrenceId: i.occurrenceId, generation: i.generation }) : null,
     cancelTicket: ui.reminderForm ? ticket('CancelReminder', { ruleId: i.ruleId }) : null
    };

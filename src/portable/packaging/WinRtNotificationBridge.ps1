@@ -11,7 +11,8 @@ param(
   [int]$DelaySeconds = 12,
   [int]$WaitReadySeconds = 0,
   [string]$Title = 'AcademIQ Scheduled Reminder',
-  [string]$Body = 'Coursework session starting soon.'
+  [string]$Body = 'Coursework session starting soon.',
+  [switch]$RequireClean
 )
 
 $ErrorActionPreference = 'Stop'
@@ -505,6 +506,12 @@ switch ($Action) {
   }
 
   'teardown' {
+    if ($RequireClean) {
+      $installDir = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..\..\..')).Path
+      $running = @(Get-CimInstance Win32_Process -Filter "Name='AcademIQ.exe' OR Name='node.exe' OR Name='v16_custody_worker.exe'" -OperationTimeoutSec 5 |
+        Where-Object { $_.ExecutablePath -and $_.ExecutablePath.StartsWith($installDir + '\', [StringComparison]::OrdinalIgnoreCase) })
+      if ($running.Count) { exit 13 }
+    }
     $schedCleared = 0
     $histCleared = $false
     try {
@@ -546,6 +553,7 @@ switch ($Action) {
       Start-Sleep -Milliseconds 150
     }
     $observationAvailable = ($null -ne $remSched -and $null -ne $remHist)
+    if ($RequireClean -and (-not $observationAvailable -or $remSched -ne 0 -or $remHist -ne 0)) { exit 13 }
     if (Test-Path $lnk) {
       Remove-Item -Path $lnk -Force -ErrorAction SilentlyContinue
       try {
@@ -558,8 +566,10 @@ switch ($Action) {
       Remove-Item -Path $notifSettingsPath -Recurse -Force -ErrorAction SilentlyContinue
     }
 
-    @{
-      ok = $observationAvailable -and (-not (Test-Path $lnk)) -and (-not (Test-Path $aumidRegPath)) -and (-not (Test-Path $notifSettingsPath)) -and ($remSched -eq 0) -and ($remHist -eq 0)
+    $preserveUserSetting = ($RequireClean -and $Aumid -eq 'AcademIQ.Desktop')
+    $cleanup = @{
+      ok = $observationAvailable -and (-not (Test-Path $lnk)) -and (-not (Test-Path $aumidRegPath)) -and
+        ($preserveUserSetting -or -not (Test-Path $notifSettingsPath)) -and ($remSched -eq 0) -and ($remHist -eq 0)
       action = 'teardown'
       observationAvailable = $observationAvailable
       aumid = $Aumid
@@ -570,6 +580,8 @@ switch ($Action) {
       notifSettingsKeyExists = (Test-Path $notifSettingsPath)
       remainingScheduledCount = $remSched
       remainingHistoryCount = $remHist
-    } | ConvertTo-Json -Compress
+    }
+    $cleanup | ConvertTo-Json -Compress
+    if ($RequireClean -and -not $cleanup.ok) { exit 13 }
   }
 }

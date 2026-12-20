@@ -1,7 +1,7 @@
 param(
  [ValidatePattern('^[a-z][a-z0-9-]{2,23}$')][string]$Attempt = ('nwf-' + [Guid]::NewGuid().ToString('N').Substring(0, 10)),
  [ValidatePattern('^[a-z0-9][a-z0-9-]{0,39}$')][Parameter(Mandatory=$true)][string]$BuildId,
- [ValidateSet('Awake','Sleep')][string]$Mode = 'Awake',
+ [ValidateSet('Awake','Sleep','Closure','Release')][string]$Mode = 'Awake',
  [switch]$Offline
 )
 $ErrorActionPreference = 'Stop'
@@ -28,6 +28,7 @@ $scopeData = '["' + $userData.ToUpperInvariant().Replace('\','\\') + '"]'
 $hash = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($scopeData))).Replace('-','').ToLowerInvariant()
 $aumid = 'AcademIQ.PerUser.Workflow.' + $hash.Substring(0,16)
 $group = 'aq' + $hash.Substring(0,14)
+$notificationName = 'AcademIQ Workflow Test ' + $hash.Substring(0,8)
 $null = New-Item -ItemType Directory -Path $work,$temp
 $result = [ordered]@{ stage='PREPARED'; administrator=$true; sourceParent=(git rev-parse HEAD); steps=[ordered]@{} }
 function Save {
@@ -91,6 +92,22 @@ function Read-Bridge($name,$action) {
  Wait-App $name 16
  return (Get-Content -Raw -LiteralPath (Join-Path $work "$name.out") | ConvertFrom-Json)
 }
+function At-Due([DateTimeOffset]$Due, [int]$Seconds = 5) {
+ $until = $Due.AddSeconds($Seconds)
+ Check (($until - [DateTimeOffset]::UtcNow).TotalSeconds -lt 60) 'Native wait exceeded scope'
+ while ([DateTimeOffset]::UtcNow -lt $until) { Start-Sleep -Milliseconds 240 }
+}
+function Start-ResourceSample {
+ $launcher = @(Processes | Where-Object Name -eq 'AcademIQ.exe')
+ Check ($launcher.Count -eq 1) 'Expected one scoped installed launcher for the resource sample'
+ $script = Join-Path $root 'src\portable\core\win_mem_sampler.py'
+ $sampler = Start-Process -FilePath (Get-Command python.exe).Source -ArgumentList '-B',('"'+$script+'"'),'--root',$launcher[0].ProcessId,'--interval-ms','25','--stream' -WindowStyle Hidden -RedirectStandardOutput (Join-Path $work 'resources.jsonl') -RedirectStandardError (Join-Path $work 'resources-sampler.err') -PassThru
+ $null = $sampler.Handle
+ return $sampler
+}
+function Read-ResourceSample {
+ return Get-Content -LiteralPath (Join-Path $work 'resources.jsonl') | Where-Object { $_ } | ForEach-Object { $_ | ConvertFrom-Json }
+}
 try {
  Save
  $shell = New-Object -ComObject Shell.Application
@@ -100,14 +117,20 @@ try {
  $nsis = Join-Path $root '.academiq-local\p0-native\tools\nsis-3.13-retry-002\extracted\nsis-3.13\makensis.exe'
  $nsi = Join-Path $root 'src\portable\packaging\academiq_v18_peruser.nsi'
  $icon = Join-Path $root 'assets\brand\academiq.ico'
- $installer = Join-Path $work 'setup.exe'
+ $installer = Join-Path $work 'AcademIQ-workflow-setup.exe'
  $stage = Join-Path $release 'stage'
  Check (Test-Path -LiteralPath (Join-Path $stage 'app\src\portable\packaging\native_reminder_delivery.cjs')) 'Release stage is missing native delivery'
- & $nsis "/DINSTALL_ROOT=$app" "/DSTAGE_DIR=$stage" "/DAPP_VERSION=2.0.0" "/DOUTPUT_EXE=$installer" "/DUNINSTALL_KEY=$keyName" '/DDISPLAY_NAME=AcademIQ (native workflow test)' "/DICON_PATH=$icon" $nsi > (Join-Path $work 'nsis.log')
+ $manifest = Get-Content -Raw -LiteralPath (Join-Path $release 'release-manifest.json') | ConvertFrom-Json
+ $licenseHash = $manifest.components.licenseBundleSha256
+ Check ($licenseHash -cmatch '^[0-9a-f]{64}$') 'Release manifest is missing the licence bundle'
+ & $nsis "/DINSTALL_ROOT=$app" "/DSTAGE_DIR=$stage" "/DAPP_VERSION=2.0.0" "/DOUTPUT_EXE=$installer" "/DUNINSTALL_KEY=$keyName" '/DDISPLAY_NAME=AcademIQ (native workflow test)' "/DICON_PATH=$icon" "/DNOTIFICATION_AUMID=$aumid" $nsi > (Join-Path $work 'nsis.log')
  Check ($LASTEXITCODE -eq 0) 'Isolated installer did not build'
  Start-App install $installer '/S'
  Wait-App install
  Check ((Get-ItemProperty -LiteralPath $key).InstallLocation -eq $app) 'Unexpected install location'
+ $installedLicenseHash = (Get-FileHash -LiteralPath (Join-Path $app 'THIRD_PARTY_LICENSES.txt')).Hash.ToLowerInvariant()
+ Check ($installedLicenseHash -ceq $licenseHash) 'Installed licence bundle differs from the manifest'
+ $result.steps.payload = [ordered]@{ releaseInstallerSha256=$manifest.installerSha256; scopedInstallerSha256=(Get-FileHash -LiteralPath $installer).Hash.ToLowerInvariant(); installedLicenseSha256=$installedLicenseHash }
  Start-App seed $exe ('seed-and-verify-v18 --baseDir "'+$userData+'"')
  Wait-App seed 40
  $seed = Get-Content -Raw -LiteralPath (Join-Path $work 'seed.out') | ConvertFrom-Json
@@ -116,7 +139,48 @@ try {
  $origin = Open-Workspace start
  $result.stage = 'PRODUCT_WORKFLOW'
  Save
- if ($Mode -eq 'Sleep') {
+ if ($Mode -eq 'Closure') {
+  Run-Driver enable $origin
+  $result.stage = 'AWAITING_WINDOWS_POLICY'
+  Save
+  Write-Host "Open Settings > System > Notifications. Turn off only '$notificationName'."
+  $null = Read-Host 'Press Enter after the test app switch is off'
+  try {
+   Run-Driver denied $origin
+   $denied = Get-Content -Raw -LiteralPath (Join-Path $work 'denied.out') | ConvertFrom-Json
+   $snapshot = Read-Bridge denied-queue query-history
+   Check ($snapshot.ok -and @($snapshot.scheduled | Where-Object { $_.tag -ceq $denied.tag -and $_.group -ceq $group }).Count -eq 0) 'Denied toast unexpectedly queued'
+   $result.steps.denial = $denied | Select-Object setting,inAppAvailable,nativeAttempted,deliveryObserved,cancelledBeforeReenable
+  } catch { $result.steps.denial = @{ failure = $_.Exception.Message } }
+  Write-Host "Turn '$notificationName' back on. Leave other app-specific settings as they were."
+  $dndBefore = Read-Host 'Enter the current Do not disturb setting, on or off'
+  Check ($dndBefore -in @('on','off')) 'Expected the original Do not disturb setting'
+  if ($dndBefore -eq 'off') { Write-Host 'Turn Do not disturb on for the next observation.' }
+  $null = Read-Host 'Press Enter when Do not disturb is on and the test app is not a priority exception'
+  try {
+   Run-Driver quiet $origin
+   $quiet = Get-Content -Raw -LiteralPath (Join-Path $work 'quiet.out') | ConvertFrom-Json
+   Stop-Workspace
+   Save
+   Write-Host "Watch for the Academic reminder banner across $($quiet.dueAtUtc). AcademIQ is closed."
+   At-Due ([DateTimeOffset]$quiet.dueAtUtc)
+   Check (@(Processes).Count -eq 0) 'AcademIQ was resident during the quiet-hours observation'
+   $banner = Read-Host 'Enter banner, no-banner, or unknown for what you saw'
+   Check ($banner -in @('banner','no-banner','unknown')) 'Expected a banner observation'
+   $history = Read-Bridge quiet-history query-history
+   $matching = @($history.history | Where-Object { $_.tag -ceq $quiet.tag -and $_.group -ceq $group })
+   $result.steps.quietHours = [ordered]@{ ownerConfirmedDoNotDisturb=$true; banner=$banner; historyAvailable=$history.ok; historyMatches=$matching.Count; residentProcessCount=0 }
+  } catch { $result.steps.quietHours = @{ failure = $_.Exception.Message } }
+  $restored = Read-Host "Dismiss the Academic reminder from '$notificationName' if present. Restore Do not disturb to $dndBefore, then enter restored"
+  Check ($restored -eq 'restored') 'Original Do not disturb setting restoration was not confirmed'
+  Save
+ }
+ if ($Mode -in @('Sleep','Closure')) {
+  if ($Offline) { Check ((ConnectedPhysicalAdapters) -eq 0) 'Networking was up before sleep arming' }
+  if ($Mode -eq 'Closure') {
+   Stop-Workspace
+   $origin = Open-Workspace before-sleep
+  }
   Run-Driver physical $origin ($hash.Substring(0,16))
   Stop-Workspace
   $powerScript = Join-Path $root 'tools\verify_winrt_power_transition.ps1'
@@ -124,7 +188,7 @@ try {
   $result.steps.sleepArm = $armed
   $result.stage = 'AWAITING_PHYSICAL_SLEEP'
   Save
-  $answer = Read-Host 'Sleep before the due time and wake after it. Check Notification Center. Enter seen or absent'
+  $answer = Read-Host "Sleep before the due time and wake after it. Check Notification Center for the Academic reminder from '$notificationName'. Enter seen or absent"
   Check ($answer -in @('seen','absent')) 'Expected the human observation seen or absent'
   $observed = (& $powerScript -Action Collect -AttemptId $armed.attemptId -ObservedInActionCenter:($answer -eq 'seen')) | ConvertFrom-Json
   $result.steps.sleep = $observed
@@ -140,13 +204,38 @@ try {
   Run-Driver physical-restart $origin $history
   $result.steps.wakeRecovery = Get-Content -Raw -LiteralPath (Join-Path $work 'physical-restart.out') | ConvertFrom-Json
   Check ($observed.powerIntervalSpansDue -eq $true) 'No qualifying power interval was recorded'
+  Check ($observed.runningAcademIQProcessCount -eq 0) 'AcademIQ was resident at wake collection'
   if ($Offline) { Check ($result.steps.offlineThroughoutOwnerObserved) 'Continuous offline operation was not confirmed' }
+  if ($Mode -eq 'Closure') {
+   Check ($result.steps.denial.setting -like 'Disabled*') 'Windows app-level notification denial was not verified'
+   Check ($result.steps.quietHours.banner -eq 'no-banner' -and $result.steps.quietHours.historyAvailable -and $result.steps.quietHours.historyMatches -eq 1) 'Do not disturb behaviour was not verified'
+  }
   $result.stage = 'COMPLETE'
   return
+ }
+ if ($Mode -eq 'Release') {
+  $sampler = Start-ResourceSample
+  Start-Sleep -Milliseconds 800
+  $idleSamples = @(Read-ResourceSample | Where-Object kind -eq 'sample')
+  Check ($idleSamples.Count -ge 3) 'Installed idle sample incomplete'
+  Run-Driver resources $origin
  }
  Run-Driver exercise $origin
  $arm = Get-Content -Raw -LiteralPath (Join-Path $work 'armed.json') | ConvertFrom-Json
  Stop-Workspace
+ if ($Mode -eq 'Release') {
+  Check ($sampler.WaitForExit(5000) -and $sampler.ExitCode -eq 0) 'Installed process-tree sampler did not settle'
+  $sampleSummary = Read-ResourceSample | Where-Object kind -eq 'summary' | Select-Object -Last 1
+  Check ($null -ne $sampleSummary -and $sampleSummary.samples -gt $idleSamples.Count) 'Installed workload sample incomplete'
+  $result.steps.resources = [ordered]@{
+   idleSamples=$idleSamples.Count
+   idlePeakPrivateBytes=($idleSamples | Measure-Object -Property treePrivateBytes -Maximum).Maximum
+   workload=$sampleSummary
+   extraction=(Get-Content -Raw -LiteralPath (Join-Path $work 'resources.out') | ConvertFrom-Json)
+  }
+  Check ($result.steps.resources.idlePeakPrivateBytes -le 350000000) 'Installed idle private memory exceeded 350 MB'
+  Check ($sampleSummary.minAvailPhysBytes -ge 500000000) 'Installed workload available memory fell below 500 MB'
+ }
  $before = Read-Bridge before query-history
  Check ($before.ok -and $before.setting -eq 'Enabled') 'OS pending-queue readback failed'
  foreach ($expected in @($arm.activeTags)+@($arm.closedTag)) {
@@ -158,9 +247,7 @@ try {
  $result.steps.productWorkflow = [ordered]@{ kinds=$arm.kinds; editAndCancellationReadback=$true; exactOnePerTag=$true; launchedProcessCountAfterClose=0 }
  $result.stage = 'CLOSED_WAIT'
  Save
- $until = ([DateTimeOffset]$arm.dueAtUtc).AddSeconds(5)
- Check (($until-[DateTimeOffset]::UtcNow).TotalSeconds -lt 55) 'Closed-app wait exceeded scope'
- while ([DateTimeOffset]::UtcNow -lt $until) { Start-Sleep -Milliseconds 240 }
+ At-Due ([DateTimeOffset]$arm.dueAtUtc)
  Check (@(Processes).Count -eq 0) 'AcademIQ was resident after due time'
  $history = Read-Bridge history query-history
  Check (@($history.history | Where-Object { $_.tag -ceq $arm.closedTag -and $_.group -ceq $group }).Count -eq 1) 'Expected one exact closed-app history observation'
@@ -169,11 +256,18 @@ try {
  $result.stage = 'RESTART_RECOVERY'
  Save
  $origin = Open-Workspace restart-app
- Run-Driver restart $origin
+ $restartMode = if ($Mode -eq 'Release') { 'snooze' } else { '' }
+ Run-Driver restart $origin $restartMode
  $result.steps.restartRecovery = Get-Content -Raw -LiteralPath (Join-Path $work 'restart.out') | ConvertFrom-Json
  Stop-Workspace
  $after = Read-Bridge after query-history
- Check ($after.ok -and @($after.scheduled | Where-Object Group -ceq $group).Count -eq 0) 'Opt-out left native schedules'
+ if ($Mode -eq 'Release') {
+  $snooze = $result.steps.restartRecovery
+  $matches = @($after.scheduled | Where-Object { $_.tag -ceq $snooze.snoozeTag -and $_.group -ceq $group })
+  Check ($after.ok -and $matches.Count -eq 1 -and [DateTimeOffset]$matches[0].deliveryTimeUtc -eq [DateTimeOffset]$snooze.snoozeDueUtc) 'Expected one active snooze at its committed time for installer cleanup'
+ } else {
+  Check ($after.ok -and @($after.scheduled | Where-Object Group -ceq $group).Count -eq 0) 'Opt-out left native schedules'
+ }
  $result.stage='COMPLETE'
 } catch {
  $result.failedAt=$result.stage
@@ -182,23 +276,27 @@ try {
 } finally {
  try {
   Stop-Workspace
-  if ((Test-Path -LiteralPath $bridge) -and (Test-Path -LiteralPath "HKCU:\Software\Classes\AppUserModelId\$aumid")) {
-   $cleanup = Read-Bridge teardown teardown
-   $result.steps.nativeCleanup = $cleanup | Select-Object ok,observationAvailable,shortcutExists,aumidKeyExists,notifSettingsKeyExists,remainingScheduledCount,remainingHistoryCount
-   Check ($cleanup.ok -and $cleanup.observationAvailable) 'Native cleanup could not be proved'
-  }
   if ((Test-Path -LiteralPath $key) -and (Test-Path -LiteralPath (Join-Path $app 'uninstall.exe'))) {
    Check ((Get-ItemProperty -LiteralPath $key).InstallLocation -eq $app) 'Scoped uninstall identity mismatch'
+   $registeredAtUninstall = Test-Path -LiteralPath "HKCU:\Software\Classes\AppUserModelId\$aumid"
    Start-App uninstall (Join-Path $app 'uninstall.exe') '/S'
    Wait-App uninstall
-   $until = [DateTimeOffset]::UtcNow.AddSeconds(8)
-   while ((Test-Path -LiteralPath $key) -and [DateTimeOffset]::UtcNow -lt $until) { Start-Sleep -Milliseconds 180 }
+   $until = [DateTimeOffset]::UtcNow.AddSeconds(20)
+   while (((Test-Path -LiteralPath $key) -or (Test-Path -LiteralPath $app)) -and [DateTimeOffset]::UtcNow -lt $until) { Start-Sleep -Milliseconds 180 }
    Check (-not (Test-Path -LiteralPath $key)) 'Scoped uninstall left a key'
-   $result.steps.uninstall = [ordered]@{ registryRemoved=$true; userDataPreserved=(Test-Path -LiteralPath $userData) }
+   Check (-not (Test-Path -LiteralPath $app)) 'Scoped uninstall left an install directory'
+   Check (-not (Test-Path -LiteralPath "HKCU:\Software\Classes\AppUserModelId\$aumid")) 'Scoped uninstall left a notification identity'
+   Check (-not (Test-Path -LiteralPath "HKCU:\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\$aumid")) 'Scoped uninstall left notification settings'
+   Check (Test-Path -LiteralPath $userData) 'Scoped uninstall removed user data'
+   $result.steps.uninstall = [ordered]@{ registryRemoved=$true; installDirectoryRemoved=$true; registeredAtUninstall=$registeredAtUninstall; scopedNativeCleanupVerified=$registeredAtUninstall; userDataPreserved=$true }
   }
  } catch {
   $result.stage='STOP'
   $result.cleanupFailure=$_.Exception.Message
  }
  Save
+ Write-Host "Windows verification: $($result.stage). Receipt: $(Join-Path $work 'receipt.json')"
+ if ($result.stage -eq 'STOP') {
+  throw ((@($result.failure, $result.cleanupFailure) | Where-Object { $_ }) -join ' / ')
+ }
 }

@@ -20,7 +20,7 @@ $env:ACADEMIQ_RELEASE_BUILD_ID = 'local-v2-first'
 node tools/build_windows_release.cjs
 ```
 
-The build creates .academiq-local/release-builds/local-v2-first. Use a new ID for each build. Omitting the ID creates .academiq-local/release when that directory is free. Each build includes the installer, a staged application tree, build-tool and lockfile hashes in release-manifest.json, and a SHA256SUMS.txt inventory of the installer and every staged file. Rebuilding the frontend itself requires the dependencies from frontend/package-lock.json. The release builder packages the tracked bundle.
+The build creates .academiq-local/release-builds/local-v2-first. Use a new ID for each build. Omitting the ID creates .academiq-local/release when that directory is free. Each build includes the installer, a staged application tree, build-tool, lockfile and bundled licence hashes in release-manifest.json, and a SHA256SUMS.txt inventory of the installer and every staged file. Rebuilding the frontend itself requires the dependencies from frontend/package-lock.json. The release builder packages the tracked frontend and licence bundles.
 
 ---
 
@@ -75,7 +75,7 @@ Expected JSON output: `{"app":"AcademIQ","version":"2.0.0","schemaVersion":18,..
      ```powershell
      & "$env:LOCALAPPDATA\AcademIQ\uninstall.exe" /S
      ```
-   - Removes installed application files, shortcuts, and `HKCU` uninstall entries while leaving `%LOCALAPPDATA%\AcademIQ\userdata` untouched unless you delete it manually.
+   - Close AcademIQ before uninstalling. The uninstaller clears this app's scheduled notifications and notification history before removing its registration, files and shortcuts. Your AcademIQ data and Windows notification preference are preserved.
 
 ---
 
@@ -93,15 +93,15 @@ Expected JSON output: `{"app":"AcademIQ","version":"2.0.0","schemaVersion":18,..
 
 ---
 
-## 5. Physical Power-Transition Evidence (TG02-E05)
+## 5. Combined Windows Acceptance (FX-14, TG02-E05 and FX-32)
 
-Use the isolated installed-workflow runner with a current local build ID. Disconnect networking before starting when combining sleep with the offline-delivery check. In Administrator PowerShell at the repository root, run:
+Save other work and disconnect Wi-Fi and Ethernet before the session. Keep them disconnected through collection. In Administrator PowerShell at the primary clone root, run the isolated workflow against the retained local build:
 
 ```powershell
-.\tools\verify_installed_reminders.ps1 -BuildId native-reminders-b -Mode Sleep -Offline
+.\tools\verify_installed_reminders.ps1 -BuildId acceptance-v2-c -Mode Closure -Offline
 ```
 
-The runner installs in the ignored workspace, creates a real reminder through the installed app, verifies its Windows queue entry and closes AcademIQ. When prompted, put Windows to sleep before the displayed due time. Wake it after that time and report whether you saw the test toast in Notification Center. Keep networking disconnected through collection for the offline case. The runner restarts AcademIQ, checks reminder history and attention, clears the test notifications and uninstalls the isolated copy. A missing Windows power event leaves the interval unverified.
+Follow the prompts to turn off and restore only the uniquely named test app's notification switch. Observe whether a test banner appears with Do not disturb enabled while AcademIQ is closed, then restore the original Do not disturb setting. The runner next schedules a real reminder through the installed app and closes AcademIQ. Put Windows to sleep before the printed due time, wake it after that time and report whether the toast appeared in Notification Center. The runner checks Windows event and notification history, restarts AcademIQ to check recovery, and uninstalls the isolated test copy. Reconnect networking after the runner finishes. Keep the local receipt for independent review. A missing Windows power event leaves the sleep interval unverified.
 
 ### Standalone Windows bridge probe
 

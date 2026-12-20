@@ -363,6 +363,9 @@ export function RemindersView({ state }: { state: V2State }) {
                 {item.acknowledgeTicket && (
                   <SignedForm ticket={item.acknowledgeTicket} submitLabel="Acknowledge reminder" submitSize="sm" />
                 )}
+                {item.snoozeTicket && (
+                  <SignedForm ticket={item.snoozeTicket} submitLabel="Snooze 10 minutes" submitVariant="secondary" submitSize="sm" />
+                )}
                 {item.cancelTicket && (
                   <SignedForm ticket={item.cancelTicket} submitLabel="Cancel reminder" submitVariant="danger" submitSize="sm">
                     <CheckField label="Confirm cancellation" name="confirmed" required />

@@ -34,7 +34,7 @@ The 59 production and 117 build-time dependency licence tags were counted agains
 - **Transitive runtime total (`59` entries):** `45` `MIT`, `11` `ISC` (incl. `d3-scale`, `d3-shape`, `internmap`, `lucide-react`), `2` `OFL-1.1`, `1` `0BSD` (`tslib`).
 - **Build-time devDependencies (`117` entries, Vite/TypeScript only — not shipped as separate runtimes):** `108` `MIT`, `5` `ISC`, `2` `Apache-2.0` (`typescript`), `1` `BSD-3-Clause` (`source-map-js`), `1` `CC-BY-4.0` (`caniuse-lite`).
 
-The lockfile categories and bundled notice hash were verified. Full upstream redistributable attribution and native dependency provenance require completion before formal FX-31 review.
+The installer includes [the upstream licence bundle](../../THIRD_PARTY_LICENSES.txt) with the pinned npm production archive notices, the custody worker's reviewed Windows Cargo graph notices, and the Node.js, Rust runtime, NSIS and retained Preact texts. The offline generator verifies the input hashes and checks the tracked output with `python -B tools/generate_release_licenses.py --check`. The release manifest and installed verification record the bundle's SHA-256. See the generator for its exact ignored input locations. Formal FX-31 review and any public distribution authorization still apply.
 
 ### Native, Packaging & AI Runtimes
 - **Node.js `v24.22.0` (`node:sqlite`, SQLite `v18` schema):** MIT / Public Domain (`sqlite3`).
@@ -52,7 +52,7 @@ See [INSTALL_AND_VERIFY.md](INSTALL_AND_VERIFY.md) for full user instructions. I
 1. **Per-User Clean Install (Non-Elevated):** Installs strictly into `%LOCALAPPDATA%\AcademIQ`, registers `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\AcademIQ`, creates Start Menu & Desktop shortcuts, and bundles `THIRD_PARTY_NOTICES.txt`. Interactive launches reconcile interrupted `ISSUED` reminders (`recover()`) and perform best-effort per-user AUMID registration (`AcademIQ.Desktop`).
 2. **In-Place Upgrade & Data Preservation:** Overwrites application binaries only; external `%LOCALAPPDATA%\AcademIQ\userdata` (`snapshot.sqlite`, NTFS-ACL staged files, sealed backups) stays intact (`EV-0500` Batch A+B verified `1.0.0 -> 1.0.1` retention + `PRAGMA integrity_check = ok`).
 3. **Backup, Restore & Rollback:** Sealed SHA-256 backups (`createAiWorkspaceBackup` / `stageAiWorkspaceRestore` / `selectAiWorkspaceGeneration`) verify integrity before switching generations. Uninstalling preserves user data for safe binary rollback.
-4. **Clean Uninstall:** Removes installed directory (incl. `THIRD_PARTY_NOTICES.txt`), shortcuts, and `HKCU` uninstall registration with `0` running processes and `0` leftover registry keys.
+4. **Clean Uninstall:** With AcademIQ closed, clears the app's Windows notification queue and history before removing the registration, installed licence files and shortcuts. Preserves userdata and the production app's Windows notification preference.
 
 ---
 

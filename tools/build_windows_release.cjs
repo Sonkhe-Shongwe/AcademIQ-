@@ -7,6 +7,7 @@ const path = require('node:path');
 const { execFileSync, spawnSync } = require('node:child_process');
 const { PINNED_CUSTODY_SHA256 } = require('../src/portable/core/windows_ordinary_custody.cjs');
 const { LONG_PATH_AWARE_MANIFEST_XML } = require('../src/portable/core/win_long_path.cjs');
+const { EXPECTED_WEIGHTS_SHA256 } = require('../src/portable/core/local_neural_adapter.cjs');
 
 const REPO_ROOT = path.resolve(__dirname, '..');
 const shaFile = p => createHash('sha256').update(fs.readFileSync(p)).digest('hex');
@@ -85,6 +86,14 @@ function buildRelease() {
  assert.ok(fs.existsSync(pinnedCustodyExe), 'Pinned v16_custody_worker.exe missing: ' + pinnedCustodyExe);
  assert.equal(shaFile(pinnedNodeExe), pinnedNodeSha, 'Pinned node.exe SHA-256 mismatch');
  assert.equal(shaFile(pinnedCustodyExe), PINNED_CUSTODY_SHA256, 'Pinned custody worker SHA-256 mismatch');
+ const frontendLockSha = shaFile(path.join(REPO_ROOT, 'frontend', 'package-lock.json'));
+ const licensesSrc = path.join(REPO_ROOT, 'THIRD_PARTY_LICENSES.txt');
+ const licenseHeader = fs.readFileSync(licensesSrc, 'utf8').split(/\r?\n/, 4);
+ assert.deepEqual(licenseHeader.slice(1), [
+  'Frontend lock SHA-256: ' + frontendLockSha,
+  'Node win-x64 executable SHA-256: ' + pinnedNodeSha,
+  'Custody worker executable SHA-256: ' + PINNED_CUSTODY_SHA256
+ ], 'Regenerate the licence bundle for the pinned release inputs');
 
  const localRoot = path.join(REPO_ROOT, '.academiq-local');
  const releaseParent = buildId ? path.join(localRoot, 'release-builds') : localRoot;
@@ -133,11 +142,15 @@ function buildRelease() {
  const modelPath = path.join(stageDir, 'app', 'src', 'portable', 'core', 'models', 'academiq_org_embed_v1.json');
  const noticesSrc = path.join(REPO_ROOT, 'THIRD_PARTY_NOTICES.txt');
  const stagedNotices = path.join(stageDir, 'THIRD_PARTY_NOTICES.txt');
+ const stagedLicenses = path.join(stageDir, 'THIRD_PARTY_LICENSES.txt');
  assert.ok(fs.existsSync(bundleJsPath), 'Built React v2 JS bundle missing');
  assert.ok(fs.existsSync(bundleCssPath), 'Built React v2 CSS bundle missing');
  assert.ok(fs.existsSync(modelPath), 'Stage-1 local neural model missing');
  assert.ok(fs.existsSync(noticesSrc), 'THIRD_PARTY_NOTICES.txt missing');
  fs.copyFileSync(noticesSrc, stagedNotices);
+ fs.copyFileSync(licensesSrc, stagedLicenses);
+ const modelSha256 = createHash('sha256').update(fs.readFileSync(modelPath, 'utf8').replace(/\r\n/g, '\n')).digest('hex');
+ assert.equal(modelSha256, EXPECTED_WEIGHTS_SHA256, 'Packaged model failed verification');
 
  const appManifest = {
   appName: 'AcademIQ',
@@ -151,8 +164,9 @@ function buildRelease() {
   bundleCssSha256: shaFile(bundleCssPath),
   brandIconSha256: shaFile(brandIco),
   noticesSha256: shaFile(stagedNotices),
-  frontendLockSha256: shaFile(path.join(REPO_ROOT, 'frontend', 'package-lock.json')),
-  modelSha256: createHash('sha256').update(fs.readFileSync(modelPath, 'utf8').replace(/\r\n/g, '\n')).digest('hex')
+  licenseBundleSha256: shaFile(stagedLicenses),
+  frontendLockSha256: frontendLockSha,
+  modelSha256
  };
  fs.writeFileSync(path.join(stageDir, 'app-manifest.json'), JSON.stringify(appManifest, null, 2) + '\n', 'utf8');
 

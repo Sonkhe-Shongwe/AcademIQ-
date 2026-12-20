@@ -62,7 +62,8 @@ function makeWindowsReminderBridge({ installDir, dataDir, isolated }) {
  }
  return {
   async register() {
-   const args = ['-DisplayName', 'AcademIQ', '-ExePath', path.join(installDir, 'AcademIQ.exe')];
+   const displayName = isolated ? 'AcademIQ Workflow Test ' + scopeKey.slice(0, 8) : 'AcademIQ';
+   const args = ['-DisplayName', displayName, '-ExePath', path.join(installDir, 'AcademIQ.exe')];
    if (!isolated && process.env.APPDATA) {
     args.push('-ShortcutPath', path.join(process.env.APPDATA, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'AcademIQ.lnk'));
    }
@@ -202,7 +203,10 @@ function createNativeReminderDelivery({ worker, preferences, bridge, now = Date.
    await running;
    const current = preferences.read();
    if (value && current.clear_pending) throw Error('WINDOWS_REMINDERS_CLEAR_PENDING');
-   if (Boolean(current.enabled) === value && !current.clear_pending) return;
+   if (Boolean(current.enabled) === value && !current.clear_pending) {
+    if (value) { pump(); await running; }
+    return;
+   }
    preferences.enable(value);
    initializeRequested = value;
    cursor = '';

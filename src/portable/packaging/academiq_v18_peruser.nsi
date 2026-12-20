@@ -21,8 +21,17 @@ Unicode true
 !ifndef ICON_PATH
   !define ICON_PATH "..\..\..\assets\brand\academiq.ico"
 !endif
+!ifdef CREATE_SHORTCUTS
+  !ifndef NOTIFICATION_AUMID
+    !define NOTIFICATION_AUMID "AcademIQ.Desktop"
+  !endif
+  !define NATIVE_SHORTCUT_ARG '-ShortcutPath "$SMPROGRAMS\AcademIQ.lnk"'
+!else
+  !define NATIVE_SHORTCUT_ARG ''
+!endif
 
 Name "AcademIQ"
+SetCompressor /FINAL zlib
 Icon "${ICON_PATH}"
 UninstallIcon "${ICON_PATH}"
 RequestExecutionLevel user
@@ -75,6 +84,25 @@ Function un.onInit
 FunctionEnd
 
 Section "Uninstall"
+!ifdef NOTIFICATION_AUMID
+  ; Retain the application files when native cleanup cannot be verified.
+  ReadRegStr $0 HKCU "Software\Classes\AppUserModelId\${NOTIFICATION_AUMID}" "DisplayName"
+  StrCmp $0 "" native_cleanup_complete
+  IfFileExists "$INSTDIR\app\src\portable\packaging\WinRtNotificationBridge.ps1" 0 native_cleanup_failed
+  ; The x86 NSIS stub otherwise resolves System32 to the 32-bit shell.
+  StrCpy $0 "$WINDIR\Sysnative\WindowsPowerShell\v1.0\powershell.exe"
+  IfFileExists "$0" native_cleanup_run
+  StrCpy $0 "$SYSDIR\WindowsPowerShell\v1.0\powershell.exe"
+  native_cleanup_run:
+  nsExec::ExecToLog /TIMEOUT=12000 '"$0" -NoProfile -NonInteractive -File "$INSTDIR\app\src\portable\packaging\WinRtNotificationBridge.ps1" -Action teardown -Aumid "${NOTIFICATION_AUMID}" ${NATIVE_SHORTCUT_ARG} -RequireClean'
+  Pop $0
+  StrCmp $0 "0" native_cleanup_complete
+  native_cleanup_failed:
+    SetErrorLevel 13
+    MessageBox MB_OK "AcademIQ could not verify Windows notification cleanup. Close AcademIQ and try uninstalling again." /SD IDOK
+    Abort
+  native_cleanup_complete:
+!endif
   ; Only remove installed application tree under $INSTDIR and HKCU Uninstall registration.
   ; External user data directory is strictly separate and never touched.
 !ifdef CREATE_SHORTCUTS
@@ -91,6 +119,7 @@ Section "Uninstall"
   Delete "$INSTDIR\academiq-icon-256.png"
   Delete "$INSTDIR\app-manifest.json"
   Delete "$INSTDIR\THIRD_PARTY_NOTICES.txt"
+  Delete "$INSTDIR\THIRD_PARTY_LICENSES.txt"
   Delete "$INSTDIR\uninstall.exe"
   RMDir "$INSTDIR"
   DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${UNINSTALL_KEY}"

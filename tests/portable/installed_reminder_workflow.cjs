@@ -44,6 +44,24 @@ async function untilItem(predicate) {
  throw Error('Expected installed reminder observation was not found');
 }
 
+async function exerciseResources() {
+ const module = (await read('/?overview=1')).searchIndex.modules[0];
+ assert.ok(module, 'Installed synthetic module missing');
+ const route = '/?area=documents&module=' + encodeURIComponent(module.id);
+ const before = (await read(route)).data.scopedModule.documents;
+ const revision = before.revisions.find(item => item.startExtractionTicket);
+ assert.ok(revision, 'Installed synthetic document missing');
+ await submit(revision.startExtractionTicket);
+ const after = (await read(route)).data.scopedModule.documents;
+ const added = after.jobs.filter(job => job.revision_id === revision.id && !before.jobs.some(prior => prior.id === job.id));
+ assert.equal(added.length, 1, 'Expected one new installed extraction job');
+ const [job] = added;
+ assert.ok(['SUCCEEDED', 'PARTIAL'].includes(job.state), 'Installed extraction reported ' + job.state);
+ assert.equal(job.limits.reaped, true);
+ assert.ok(Number.isFinite(job.limits.elapsedMs));
+ console.log(JSON.stringify({ extractionState: job.state, workerReaped: true, elapsedMs: job.limits.elapsedMs }));
+}
+
 async function exercise() {
  const initial = await read();
  assert.equal(initial.data.nativeReminders.enabled, false);
@@ -111,6 +129,19 @@ async function restart() {
  assert.equal(tag(current), expected.closedTag);
  const late = await untilItem(item => item.target.label === 'Late control' && item.timing === 'OVERDUE');
  assert.equal(late.deliveryObserved, false);
+ if (process.argv[5] === 'snooze') {
+  const pressedAt = Date.now();
+  await submit(late.snoozeTicket);
+  const receivedAt = Date.now();
+  const snoozed = await untilItem(item => item.occurrenceId === late.occurrenceId && item.generation === late.generation + 1);
+  assert.equal(snoozed.nativeState, 'REGISTERED');
+  assert.equal(snoozed.timing, 'UPCOMING');
+  assert.equal(snoozed.deliveryObserved, false);
+  assert.ok(snoozed.triggerUtcMs >= pressedAt + 600_000 && snoozed.triggerUtcMs <= receivedAt + 600_000);
+  console.log(JSON.stringify({ recoveryObserved: true, missedInApp: true, snoozeRegistered: true,
+   snoozeTag: tag(snoozed), snoozeDueUtc: new Date(snoozed.triggerUtcMs).toISOString() }));
+  return;
+ }
  const state = await read();
  assert.equal(state.data.nativeReminders.enabled, true);
  await submit(state.tickets.setNativeReminders, { enabled: 'no' });
@@ -120,15 +151,41 @@ async function restart() {
  console.log(JSON.stringify({ recoveryObserved: true, missedInApp: true, optedOut: true }));
 }
 
+async function enable() {
+ const before = await read();
+ await submit(before.tickets.setNativeReminders, { enabled: 'yes' });
+ const state = await read();
+ assert.equal(state.data.nativeReminders.setting, 'Enabled');
+ return state;
+}
+
+async function verifyDenied() {
+ const state = await read();
+ assert.equal(state.data.nativeReminders.enabled, true);
+ await submit(state.tickets.createCustomReminder, { ...explicit(Date.now() + 120_000), customLabel: 'Windows denial control' });
+ const after = await read();
+ assert.match(after.data.nativeReminders.setting, /^Disabled/);
+ const item = after.data.page.items.find(row => row.target.label === 'Windows denial control');
+ assert.equal(item.nativeState, 'NOT_ATTEMPTED');
+ assert.equal(item.deliveryObserved, false);
+ await submit(item.cancelTicket, { confirmed: 'yes' });
+ assert.equal((await read()).data.page.items.some(row => row.occurrenceId === item.occurrenceId), false);
+ console.log(JSON.stringify({ setting: after.data.nativeReminders.setting, inAppAvailable: true, nativeAttempted: false,
+  deliveryObserved: false, cancelledBeforeReenable: true, tag: tag(item) }));
+}
+
+async function prepareQuiet() {
+ const state = await enable();
+ await submit(state.tickets.createCustomReminder, { ...explicit(Date.now() + 30_000), customLabel: 'Quiet hours control' });
+ const item = await untilItem(row => row.target.label === 'Quiet hours control');
+ assert.equal(item.nativeState, 'REGISTERED');
+ console.log(JSON.stringify({ tag: tag(item), dueAtUtc: new Date(item.triggerUtcMs).toISOString() }));
+}
+
 async function preparePhysical() {
  const scope = process.argv[5];
  assert.match(scope, /^[0-9a-f]{16}$/);
- let state = await read();
- if (!state.data.nativeReminders.enabled) {
-  await submit(state.tickets.setNativeReminders, { enabled: 'yes' });
-  state = await read();
- }
- assert.equal(state.data.nativeReminders.setting, 'Enabled');
+ const state = await enable();
  await submit(state.tickets.createCustomReminder, { ...explicit(Date.now() + 150_000), customLabel: 'Physical sleep control' });
  const planned = await untilItem(item => item.target.label === 'Physical sleep control');
  assert.equal(planned.nativeState, 'REGISTERED');
@@ -151,6 +208,9 @@ async function recoverPhysical() {
  console.log(JSON.stringify({ attention: item.attention, observedByProduct: item.deliveryObserved, optedOut: true }));
 }
 
-(mode === 'exercise' ? exercise() : mode === 'restart' ? restart() : mode === 'physical' ? preparePhysical()
- : mode === 'physical-restart' ? recoverPhysical() : Promise.reject(Error('Unknown installed workflow stage')))
+const stages = {
+ exercise, resources: exerciseResources, restart, enable, denied: verifyDenied, quiet: prepareQuiet,
+ physical: preparePhysical, 'physical-restart': recoverPhysical
+};
+(Object.hasOwn(stages, mode) ? stages[mode]() : Promise.reject(Error('Unknown installed workflow stage')))
  .catch(error => { console.error(error.message); process.exitCode = 1; });

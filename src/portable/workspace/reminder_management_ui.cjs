@@ -78,7 +78,8 @@ function renderManagement(a,q,ui,now){
  const raw=q.get('offset')??'0';if(!/^(0|[1-9][0-9]{0,3})$/.test(raw)||Number(raw)>1000)throw Error('INVALID_FORM');
  const page=a.reminderFallback(now,Number(raw),20),view=renderReminderPage(page,20,i=>{
   const r=a.reminderRule(i.ruleId);if(!r)throw Error('CONFLICT');
-  return customItem(ui.customDelivery,i)+'<details><summary>Manage reminder</summary>'+configureForm(ui,i.target,r)+(!i.acknowledged?ui.form('AcknowledgeReminder',{occurrenceId:i.occurrenceId,generation:i.generation},'','Acknowledge reminder'):'')+ui.form('CancelReminder',{ruleId:i.ruleId},confirm,'Cancel reminder')+'</details>';
+  const snooze=ui.nativeReminders&&i.timing!=='UPCOMING'?ui.form('SnoozeReminder',{target:i.target,ruleId:i.ruleId},'','Snooze 10 minutes'):'';
+  return customItem(ui.customDelivery,i)+'<details><summary>Manage reminder</summary>'+configureForm(ui,i.target,r)+snooze+(!i.acknowledged?ui.form('AcknowledgeReminder',{occurrenceId:i.occurrenceId,generation:i.generation},'','Acknowledge reminder'):'')+ui.form('CancelReminder',{ruleId:i.ruleId},confirm,'Cancel reminder')+'</details>';
  });
  const link=(n,label)=>'<a href="'+url+(n?'&amp;offset='+n:'')+'">'+label+'</a>';
  const native=ui.nativeReminders;

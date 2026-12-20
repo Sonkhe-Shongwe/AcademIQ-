@@ -55,7 +55,7 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
   return html(htmlBody,q,v2State);
  });}
  function html(body,query,v2State=null){return renderShell(body,{query,overview:taskDependencies,tasks:taskManagement,calendar,reminders:!!session||!!organization,flagship:!!organization,v2State});}
- async function command(form){const t=verify(form.get('ticket')??''),c=t.context,action=t.action,one=(k,optional=false)=>{const a=form.getAll(k);if(optional&&a.length===0)return '';if(a.length!==1)throw Error('INVALID_FORM');return a[0];},checked=k=>{const v=form.getAll(k);if(v.length>1||v.length===1&&v[0]!=='yes')throw Error('INVALID_FORM');return v.length===1;};let payload,where='/',previewRequest=false,planRequest=false,taskReview=null,createdTask=false;
+ async function command(form){const t=verify(form.get('ticket')??''),c=t.context,snooze=!!native&&t.action==='SnoozeReminder',action=snooze?'ConfigureReminder':t.action,one=(k,optional=false)=>{const a=form.getAll(k);if(optional&&a.length===0)return '';if(a.length!==1)throw Error('INVALID_FORM');return a[0];},checked=k=>{const v=form.getAll(k);if(v.length>1||v.length===1&&v[0]!=='yes')throw Error('INVALID_FORM');return v.length===1;};let payload,where='/',previewRequest=false,planRequest=false,taskReview=null,createdTask=false;
  if(native){
   await native.wait();
   if(action==='SetNativeReminders'){
@@ -199,7 +199,9 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
   if(tx.getVersion(w)!==t.version)throw Error('STALE_VERSION');const a=tx.academic;
   const numeric=k=>{const v=one(k);if(!/^[0-9]+$/.test(v))throw Error('INVALID_FORM');return Number(v);};
   if(reminderManagement&&['ConfigureReminder','CancelReminder','AcknowledgeReminder'].includes(action)){
-   if(action==='ConfigureReminder'&&!c.target&&c.taskId){
+   if(snooze){
+    payload={ruleId:c.ruleId,target:c.target,enabled:true,policy:{kind:'EXPLICIT_TRIGGER',triggerUtcMs:Date.now()+600000,zone:'UTC'}};
+   }else if(action==='ConfigureReminder'&&!c.target&&c.taskId){
     payload=reminderUI.command(action,{target:{kind:'TASK',taskId:c.taskId},ruleId:c.ruleId},(key,optional)=>key==='policyKind'?'EXPLICIT_TRIGGER':one(key,optional),checked);
     payload.enabled=checked('enabled');
    }else payload=reminderUI.command(action,c,one,checked);
