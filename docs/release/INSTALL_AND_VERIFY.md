@@ -9,31 +9,27 @@ This guide documents how to reproducibly build, checksum-verify, install, upgrad
 ### Prerequisites
 - 64-bit Windows 10 or Windows 11 (ordinary user account; Administrator rights are **not** required to install or run the application)
 - Node.js `v24+` (only needed to rebuild from source; end users do **not** need Node.js installed)
-- Local offline packaging cache in `.academiq-local/` (contains pinned `makensis.exe` 3.13, bundled `node.exe` v24.22.0, and `v16_custody_worker.exe`), plus `.NET Framework 4.x csc.exe` (included in Windows)
+- Local offline packaging cache in `.academiq-local/` (contains pinned `makensis.exe` 3.13, bundled `node.exe` v24.22.0, and `v16_custody_worker.exe`), plus .NET SDK 10.0.404 for its deterministic Roslyn compiler and the Windows .NET Framework 4.x reference assemblies
 
-### Build Commands (PowerShell)
+### Build from Administrator PowerShell
+
+From the primary clone root, package the adopted tracked frontend bundle using the pinned local inputs:
+
 ```powershell
-# 1. Compile and typecheck the offline React 19 + TypeScript UI bundle
-npm --prefix frontend run build
-
-# 2. Compile AcademIQ.exe, verify pinned custody/runtime SHA-256, bundle notices, and compile NSIS setup
+$env:ACADEMIQ_RELEASE_BUILD_ID = 'local-v2-first'
 node tools/build_windows_release.cjs
 ```
 
-Artifacts produced under Git-ignored `.academiq-local/release/`:
-- `academiq-v2.0.0-setup.exe`
-- `release-manifest.json`
-- `SHA256SUMS.txt`
-- `stage/` (staged application tree for direct verification)
+The build creates .academiq-local/release-builds/local-v2-first. Use a new ID for each build. Omitting the ID creates .academiq-local/release when that directory is free. Each build includes the installer, a staged application tree, build-tool and lockfile hashes in release-manifest.json, and a SHA256SUMS.txt inventory of the installer and every staged file. Rebuilding the frontend itself requires the dependencies from frontend/package-lock.json. The release builder packages the tracked bundle.
 
 ---
 
-## 2. Checksum Verification (`EV-0500`, `2026-12-18`)
+## 2. Checksum Verification
 
-Before running the installer on any machine, verify the SHA-256 hash against the published digest:
+For a new build, compare the installer hash with its own release manifest. Both EV-0501 builds produced **6dad11697be12b3637c5e4897d9e9093c3549f4f78fe552ae59262fae32e2e53** under identical local inputs. The table below preserves the earlier EV-0500 artifact pins. See [EV-0501](../evidence/2026-12-20-EV-0501-owner-transfer-windows-lifecycle-and-release-reproducibility.md).
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\.academiq-local\release\academiq-v2.0.0-setup.exe
+Get-FileHash -Algorithm SHA256 .\.academiq-local\release-builds\local-v2-first\academiq-v2.0.0-setup.exe
 ```
 
 | File | Size (bytes) | Expected SHA-256 |
@@ -50,7 +46,7 @@ Get-FileHash -Algorithm SHA256 .\.academiq-local\release\academiq-v2.0.0-setup.e
 
 Also check CLI metadata cleanly without modifying any user data:
 ```powershell
-.\.academiq-local\release\stage\AcademIQ.exe --version
+.\.academiq-local\release-builds\local-v2-first\stage\AcademIQ.exe --version
 ```
 Expected JSON output: `{"app":"AcademIQ","version":"2.0.0","schemaVersion":18,...}`.
 
@@ -60,7 +56,7 @@ Expected JSON output: `{"app":"AcademIQ","version":"2.0.0","schemaVersion":18,..
 
 1. **Install (Per-User, Non-Elevated):**
    ```powershell
-   .\.academiq-local\release\academiq-v2.0.0-setup.exe
+   .\.academiq-local\release-builds\local-v2-first\academiq-v2.0.0-setup.exe
    ```
    - Installs strictly under `%LOCALAPPDATA%\AcademIQ`.
    - Registers under `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\AcademIQ`.
@@ -97,25 +93,20 @@ Expected JSON output: `{"app":"AcademIQ","version":"2.0.0","schemaVersion":18,..
 
 ---
 
-## 5. Verification Suite & Optional Hardware Power-Transition Drill
+## 5. Physical Power-Transition Evidence (TG02-E05)
 
-### Automated Windows x64 Target Verification Suite
+Use Administrator PowerShell in the primary clone. Close AcademIQ and arm a unique test toast. For a staged build, pass the path to its stage/AcademIQ.exe with -ExePath.
+
 ```powershell
-$env:ACADEMIQ_V16_CUSTODY_WORKER = 'C:\Users\Lenovo\Downloads\Github Projects\AcademIQ-\.academiq-local\p4-ane-0475\.academiq-local\p4-ane-0434\windows-attempt\v16_custody_worker.exe'
-node --test --test-concurrency=1 `
-  tests/portable/p9_backend_contract_stability.test.cjs `
-  tests/portable/p8_stage2_onnx_and_live_budget.test.cjs `
-  tests/portable/p9_target_gates_certification.test.cjs `
-  tests/portable/p9_windows_ordinary_e2e_and_recovery.test.cjs `
-  tests/portable/p9_windows_long_path_custody.test.cjs `
-  tests/portable/p9_fx14_tg02_native_notifications.test.cjs `
-  tests/portable/p10_notification_power_transition_recovery.test.cjs
-node tests/portable/run_ev0493_batches_a_and_b.cjs
+.\tools\verify_winrt_power_transition.ps1 -Action Arm -Transition Sleep -DelaySeconds 90
 ```
 
-### Optional Owner Hardware Sleep / Hibernate / Reboot Drill (`TG02-E05`)
-Automated CI/agent runners must never forcibly suspend or reboot the live workstation. To observe real Windows Action Center delivery across physical OS S3 sleep or reboot on your own hardware (with automatic 0-residue teardown):
+Put Windows to sleep before the displayed due time and wake it after that time. Keep AcademIQ closed. Inspect Notification Center for the toast whose title contains the printed attempt ID, then collect from Administrator PowerShell. Supply -ObservedInActionCenter only after seeing that exact toast.
+
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/verify_winrt_power_transition.ps1 -DelaySeconds 90
+.\tools\verify_winrt_power_transition.ps1 -Action Collect -AttemptId '<printed attempt ID>'
 ```
-Follow the two-phase prompt (`prepare` -> sleep/wake -> `verify` + cleanup).
+
+The engineering shell stays elevated and the bridge uses the ordinary desktop user's token. Arm and collection persist separately under .academiq-local/power-transition. Windows event evidence must show that the transition spanned the due time. An absent or unreadable event produces an unverified interval. The bridge probe covers OS delivery. Product reminder catch-up must also be observed through the installed app. Use -Action Cleanup with the same ID if collection is interrupted. A restart drill requires specific owner approval before running the Restart mode.
+
+See [EV-0501](../evidence/2026-12-20-EV-0501-owner-transfer-windows-lifecycle-and-release-reproducibility.md) for the current lifecycle and acceptance evidence. The earlier EV-0493 Batch A/B runner is historical.

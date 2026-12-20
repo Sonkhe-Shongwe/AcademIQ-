@@ -6,15 +6,9 @@
 
 ## 1. Reproducible Windows Per-User Release Build
 
-### Build Command (`R0`, Offline)
-Run from the repository root in Windows PowerShell:
+Follow the [pinned offline build](INSTALL_AND_VERIFY.md#1-reproducible-build-from-source-offline-r0). EV-0501 verified two byte-identical installers and full 157-file inventories from the adopted tracked bundle. The new installer SHA-256 is 6dad11697be12b3637c5e4897d9e9093c3549f4f78fe552ae59262fae32e2e53. The EV-0500 pins below remain historical. See [EV-0501](../evidence/2026-12-20-EV-0501-owner-transfer-windows-lifecycle-and-release-reproducibility.md).
 
-```powershell
-npm --prefix frontend run build
-node tools/build_windows_release.cjs
-```
-
-### Final Verified Release Artifact Digests (`EV-0500`, `2026-12-18T09:08:32.792Z`)
+### Historical Release Artifact Digests (`EV-0500`, `2026-12-18T09:08:32.792Z`)
 Outputs are written under Git-ignored `.academiq-local/release/`:
 
 | Artifact | Size (bytes) | SHA-256 | Role |
@@ -31,14 +25,16 @@ Outputs are written under Git-ignored `.academiq-local/release/`:
 
 ---
 
-## 2. Complete Dependency & Transitive Licence Inventory ([THIRD_PARTY_NOTICES.txt](../../THIRD_PARTY_NOTICES.txt))
+## 2. Dependency Lockfile and Notices Review ([THIRD_PARTY_NOTICES.txt](../../THIRD_PARTY_NOTICES.txt))
 
 ### Bundled Frontend Packages & Lockfile Breakdown ([frontend/package-lock.json](../../frontend/package-lock.json))
-All 59 transitive production packages and 117 build-time dev packages were audited against `frontend/package-lock.json` (`0` copyleft/GPL/AGPL dependencies, `0` telemetry/paid SDKs):
+The 59 production and 117 build-time dependency licence tags were counted against `frontend/package-lock.json` (`0` copyleft/GPL/AGPL dependencies, `0` telemetry/paid SDKs):
 
 - **Direct runtime dependencies (`12`):** `react` `19.3.1` (MIT), `react-dom` `19.3.1` (MIT), `@radix-ui/react-dialog` `1.3.5` (MIT), `@radix-ui/react-tabs` `1.2.5` (MIT), `@radix-ui/react-tooltip` `1.5.0` (MIT), `lucide-react` `0.511.0` (ISC), `date-fns` `4.4.0` (MIT), `d3-scale` `4.0.3` (ISC), `d3-shape` `3.2.1` (ISC), `clsx` `2.1.1` (MIT), `@fontsource-variable/manrope` `5.3.2` (OFL-1.1 / MIT), `@fontsource-variable/jetbrains-mono` `5.3.1` (OFL-1.1 / MIT).
 - **Transitive runtime total (`59` entries):** `45` `MIT`, `11` `ISC` (incl. `d3-scale`, `d3-shape`, `internmap`, `lucide-react`), `2` `OFL-1.1`, `1` `0BSD` (`tslib`).
 - **Build-time devDependencies (`117` entries, Vite/TypeScript only — not shipped as separate runtimes):** `108` `MIT`, `5` `ISC`, `2` `Apache-2.0` (`typescript`), `1` `BSD-3-Clause` (`source-map-js`), `1` `CC-BY-4.0` (`caniuse-lite`).
+
+The lockfile categories and bundled notice hash were verified. Full upstream redistributable attribution and native dependency provenance require completion before formal FX-31 review.
 
 ### Native, Packaging & AI Runtimes
 - **Node.js `v24.22.0` (`node:sqlite`, SQLite `v18` schema):** MIT / Public Domain (`sqlite3`).
@@ -66,4 +62,4 @@ See [INSTALL_AND_VERIFY.md](INSTALL_AND_VERIFY.md) for full user instructions. I
 | --- | --- | --- |
 | **Local & Portfolio Release Readiness** | **READY (`v2.0.0`)** | Approved by owner (`ADR-087`); extended `191`-file `R0` clean (`$0.00`); `52/52` WSL Node + `103/103` Chromium Playwright + `16/16` Windows x64 (`7` suites incl. Stage-2 ONNX & power recovery) + Batch A+B install/upgrade/uninstall/closed-app WinRT + launch self-test (`--version`, `serve --no-open` HTTP `200`). |
 | **Formal Governed Acceptance (`A5/A6`)** | **`9/11` packages (`81.8%`), `25/33` checks (`75.8%`)** | Internal read-only audit (`acceptance-auditor`) grants `BOUNDED_PASS` to `6/7` active checks (`P4-C02/FX-14`, `P9-C01..03/FX-28..30`, `P10-C01..02/FX-31..32`); `P8-C03/FX-27` nonapplicable under `ADR-080`. External `ADR-074` review & `A7` formal closure remain distinct from self-reported counts. |
-| **Public Internet Distribution Readiness** | **BLOCKED / HELD (`P10-C03 / A7`)** | 1. **Unsigned Installer (`R0` Policy):** Zero paid Authenticode certificate purchased (`$0.00` mandate); downloaded external copies trigger Windows SmartScreen warnings.<br>2. **Physical OS Power Transition (`TG02-E05`):** Automated CI tests simulate abrupt boundary/recovery cleanly, while real hardware S3 sleep/reboot WinRT observation awaits optional owner execution of [`tools/verify_winrt_power_transition.ps1`](../../tools/verify_winrt_power_transition.ps1).<br>3. **Explicit `A7` Distribution Approval & External `ADR-074` Sign-Off** (if required before publishing external binaries). |
+| **Public Internet Distribution Readiness** | **BLOCKED / HELD (`P10-C03 / A7`)** | 1. **Unsigned Installer (`R0` Policy):** Zero paid Authenticode certificate purchased (`$0.00` mandate); downloaded external copies trigger Windows SmartScreen warnings.<br>2. **Physical OS Power Transition (`TG02-E05`):** Controlled recovery and awake WinRT observations exist. Physical sleep and product catch-up evidence remain open under [`tools/verify_winrt_power_transition.ps1`](../../tools/verify_winrt_power_transition.ps1).<br>3. **Explicit `A7` Distribution Approval & External `ADR-074` Sign-Off** (if required before publishing external binaries). |

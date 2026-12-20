@@ -460,6 +460,26 @@ switch ($Action) {
     } catch {
       # Keep going so shortcut & HKCU keys are always removed
     }
+    # Query while the test identity is still registered. An unreadable queue is unknown.
+    $remSched = $null
+    $remHist = $null
+    for ($i = 0; $i -lt 20; $i++) {
+      try {
+        Load-WinRtToastTypes
+        $notifier = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($Aumid)
+        $remSched = @($notifier.GetScheduledToastNotifications()).Count
+        $remHist = (Read-HistoryListSafe -TargetAumid $Aumid).Count
+        if ($remSched -eq 0 -and $remHist -eq 0) { break }
+        if ($remHist -gt 0 -and ($i -eq 5 -or $i -eq 12)) {
+          [Windows.UI.Notifications.ToastNotificationManager]::History.Clear($Aumid)
+        }
+      } catch {
+        $remSched = $null
+        $remHist = $null
+      }
+      Start-Sleep -Milliseconds 150
+    }
+    $observationAvailable = ($null -ne $remSched -and $null -ne $remHist)
     if (Test-Path $lnk) {
       Remove-Item -Path $lnk -Force -ErrorAction SilentlyContinue
       try {
@@ -472,29 +492,10 @@ switch ($Action) {
       Remove-Item -Path $notifSettingsPath -Recurse -Force -ErrorAction SilentlyContinue
     }
 
-    $remSched = 0
-    $remHist = 0
-    for ($i = 0; $i -lt 20; $i++) {
-      try {
-        Load-WinRtToastTypes
-        $n2 = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($Aumid)
-        $remSched = @($n2.GetScheduledToastNotifications()).Count
-        $remHist = (Read-HistoryListSafe -TargetAumid $Aumid).Count
-        if ($remSched -eq 0 -and $remHist -eq 0) { break }
-        if ($remHist -gt 0 -and ($i -eq 5 -or $i -eq 12)) {
-          $hm = [Windows.UI.Notifications.ToastNotificationManager]::History
-          foreach ($hi in (Read-HistoryListSafe -TargetAumid $Aumid)) {
-            try { if ($hi.group) { $hm.Remove($hi.tag, $hi.group, $Aumid) } } catch {}
-          }
-          $hm.Clear($Aumid)
-        }
-      } catch { break }
-      Start-Sleep -Milliseconds 150
-    }
-
     @{
-      ok = (-not (Test-Path $lnk)) -and (-not (Test-Path $aumidRegPath)) -and (-not (Test-Path $notifSettingsPath)) -and ($remSched -eq 0) -and ($remHist -eq 0)
+      ok = $observationAvailable -and (-not (Test-Path $lnk)) -and (-not (Test-Path $aumidRegPath)) -and (-not (Test-Path $notifSettingsPath)) -and ($remSched -eq 0) -and ($remHist -eq 0)
       action = 'teardown'
+      observationAvailable = $observationAvailable
       aumid = $Aumid
       scheduledCleared = $schedCleared
       historyCleared = $histCleared

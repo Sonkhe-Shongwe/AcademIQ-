@@ -38,6 +38,7 @@ FunctionEnd
 Section "InstallOrUpgrade"
   SetOutPath "$INSTDIR"
   SetOverwrite on
+  SetDateSave off
   File /r "${STAGE_DIR}\*.*"
   IfErrors fail 0
 

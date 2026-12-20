@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (P0-P8 bounded closed ADR-083 [9/11 = 81.8%, 25/33 = 75.8%]; ADR-087/088 EV-0500 adopted v2.0.0 React 19 + TS production baseline integrated on main; 6/7 active P4/P9/P10 checks at internal BOUNDED_PASS [52/52 WSL Node, 103/103 Chromium Playwright, 7/7 Win x64 16/16 incl. Stage-2 ONNX + 405-char custody + FX-14/TG02 + power recovery, 191-file R0 clean .00, Batch A+B exit 0, THIRD_PARTY_NOTICES.txt bundled, academiq-v2.0.0-setup.exe 03ecf523...]; Local/Portfolio READY; Public distribution HELD under unsigned R0 policy & external ADR-074/A7)",
+      "title": "Working vertical slices (A6, owner-adopted v2.0.0 main baseline; P4/P9/P10 Windows product finalisation and independent review pending)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
@@ -85,7 +85,8 @@
         "EV-0492 (2026-12-16, WIN_IS_ADMIN=False): ordinary-user Windows x64 consolidated target acceptance cycle reusing pinned offline binaries (v16_custody_worker.exe 314b8b22... etc.). Wired optional custodyScope in document_worker_coordinator.cjs, optional_intelligence.cjs, and server.cjs + windows_ordinary_custody.cjs; verified post-edit 3/3 Windows NTFS private-ACL custody v18 E2E/recovery/CSRF/headless Edge (p9_windows_ordinary_e2e_and_recovery.test.cjs), 4/4 subtests 20-doc TG03 (1.0/1.0, 2 quarantined) + TG06 (10 AI docs F1=0.9302, 0 policy FPs, 0 leaks, Stage-2 ONNX reaped) + TG04 (5/5) + TG07 (state+CAS drill) + TG08 (107 files r0Clean=true, costUsd=0), 4/4 Windows Stage-2/watchdog tests, p9_performance_and_r0_audit.cjs (maxAggWsMb=119.92, allReaped=true), and 139/139 post-edit WSL Ubuntu-24.04 + Chromium 143.0.7499.4 checks across 17 suites (0 failed, 0 skipped). Authored narrow single-use authorization request (docs/implementation/P9_P10_TARGET_ACCEPTANCE_AUTHORIZATION_REQUEST.md) for Restricted Batch A (isolated per-user install/perf/upgrade/uninstall) and Restricted Batch B (temporary per-user shortcut + terminated-process WinRT scheduled notifications with guaranteed teardown); executed neither. Scorecard unchanged at 9/11 closed (81.8%) and 25/33 checks (75.8%). docs/evidence/2026-12-16-EV-0492-p9-ordinary-user-windows-target-certification-and-p10-auth-request.md",
         "ADR-084 / EV-0493 (2026-12-16, WIN_IS_ADMIN=False): executed owner-authorized single-use non-elevated per-user R0 Batches A & B (tests/portable/run_ev0493_batches_a_and_b.cjs, historicalP0Substituted=false). Packaged current v18 src/portable/ via offline MakeNSIS 3.13 + AcademIQLauncher.cs reusing pinned node.exe v24.22.0 (ba93f9a7...) and v16_custody_worker.exe (314b8b22...): Batch A verified v1.0.0 clean install, PRAGMA user_version=18, Edge DOM, installed perf (coldStart max 71.779 ms / 42.32 MiB RSS, worker 3/3 allReaped=true, maxTreeWsMb=58.49 < 250 MiB, maxAggWsMb=114.43 <= 350 MiB, minLiveFreeMb=1018.19 >= 500 MiB, 108 files r0Clean=true, costUsd=0), 1.0.0->1.0.1 in-place upgrade retention + NTFS v18 backup/restore/generation selection (noting pre-fix 263-char Win32 MAX_PATH restore boundary consistent with AQ-P0-TARGET-RESIDUALS), and clean uninstall preserving external userdata. Batch B (before uninstall) verified scoped Start Menu AUMID shortcut + HKCU AppUserModelId registration, honest ToastNotifier.Setting query (UNKNOWN, 0x80131501 -> outbox nativeResult=FAILED, zero fake delivery), WinRT AddToSchedule/cancel/revision/snooze/dequeue while terminated (0 processes), query-history (scheduledCount=0, historyCount=0), v18 startup reconcileCheck (integrity=ok), and mandatory teardown (shortcutExists=false, aumidKeyExists=false, 0 scheduled/history). Post-edit verified 3/3 Windows E2E, 4/4 target gates, 108-file R0 audit, and 139/139 WSL/Chromium. Scorecard stays 9/11 closed (81.8%) & 25/33 checks (75.8%) pending independent review; FX-14/TG02 remains open and final release readiness / P10 packaging closure are explicitly held until dedicated high-fidelity production UI/UX integration & visual verification (aesthetic refinement anchored to design/prototype-next/ A4.2 visual baseline) completes. docs/evidence/2026-12-16-EV-0493-adr084-consolidated-batches-a-b-installed-v18-and-notifications.md",
         "ADR-085 / EV-0494 (2026-12-16, WIN_IS_ADMIN=False): Under owner directive reserving all production UI/UX design, aesthetic refinement, and frontend modernization exclusively for Codex and continuing P9 technical obligations: (1) Resolved Windows extended-length path support (>260 chars Win32 MAX_PATH) in src/portable/core/win_long_path.cjs, sqlite_store.cjs, private_backup.cjs, storage_guards.cjs, windows_ordinary_custody.cjs (SxS longPathAware manifest beside verified unmodified v16_custody_worker.exe 314b8b22... outside historical .academiq-local/p4-ane-0475/), and NSIS templates — verified 2/2 p9_windows_long_path_custody.test.cjs (dbFile=258, promotedBlob=342, backupBlob=341, restoredBlob=369, restoredDb=291 chars reopened cleanly); (2) Resolved FX-14/TG02 WinRT notification delivery in src/portable/packaging/WinRtNotificationBridge.ps1 (SHChangeNotify, SHGetPropertyStoreFromParsingName AUMID readback, ShowInSettings=1, direct get_Setting(), show-immediate initialization, and 0-residue teardown) — verified 1/1 p9_fx14_tg02_native_notifications.test.cjs (Setting=Enabled, immediateHistoryCount=1, closedWaitScheduledCount=0, closedWaitHistoryCount=1 tg02-e02-closed while 0 processes running, TG02-E03..E06 cancel-fence/fallback/UNKNOWN recovery, clean teardown); (3) Preserved views.cjs, *_ui.cjs, server.cjs HTML/CSS, and src/native/ 100% untouched; froze & documented backend HTTP/CSRF/v18 contracts in docs/implementation/CODEX_FRONTEND_HANDOVER_CONTRACT_CURRENT.md and verified 1/1 Windows + 1/1 WSL p9_backend_contract_stability.test.cjs; (4) Re-verified 3/3 Windows NTFS E2E/Edge, 4/4 subtests (5/5 TAP) 20-doc TG03/TG06 + TG04/TG07/TG08, 4/4 Stage-2/watchdog, 109-file R0 audit (costUsd=0, maxAggWsMb=110.02 <=350, maxTreeWsMb=57.69 <250, minLiveFreeMb=953.04 >=500), and 140/140 WSL Ubuntu-24.04 + Chromium 143.0.7499.4 checks across 18 suites. Scorecard unchanged at 9/11 closed (81.8%) and 25/33 checks (75.8%); final P10 release readiness remains HELD until Codex completes UI/UX integration & visual verification. docs/evidence/2026-12-16-EV-0494-adr085-long-path-fx14-contracts-and-codex-handover.md",
-        "ADR-087 / EV-0499 (2026-12-17): owner formally approved experiment/antigravity-product-v2 visual direction, A-Eye-Book branding (#07123E, #2468FF, #F7FAFF), and readability-first Flagship Calendar as adopted production baseline; resolved CommandPalette radio collision, JS-disabled SSR stability (flagship 18/18 PASS), and Windows deep-path ENAMETOOLONG (2/2 up to 405-char restore blob / 327-char reopened v18 DB); consolidated docs/design/DESIGN_SYSTEM.md, docs/release/PRODUCTION_RELEASE_CHECKLIST.md, & README.md; verified 22/22 WSL Node (52/52), 8/8 Chromium Playwright, 6/6 Windows x64 suites (15/15), 118-file R0 audit (r0Clean=true, costUsd=0, maxAggWsMb=108.05), consolidated Batches A+B install/Edge/perf/upgrade/Setting=Enabled closed-app WinRT/uninstall, & reproducible academiq-v2.0.0-setup.exe (16abb68e...); experiment/antigravity-product-v2 fast-forward ready for main integration; formal acceptance unchanged at 9/11 closed (81.8%) and 25/33 checks (75.8%) pending independent review & A7 release approval. docs/evidence/2026-12-17-EV-0499-owner-visual-approval-p9-p10-release-readiness.md"
+        "ADR-087 / EV-0499 (2026-12-17): owner formally approved experiment/antigravity-product-v2 visual direction, A-Eye-Book branding (#07123E, #2468FF, #F7FAFF), and readability-first Flagship Calendar as adopted production baseline; resolved CommandPalette radio collision, JS-disabled SSR stability (flagship 18/18 PASS), and Windows deep-path ENAMETOOLONG (2/2 up to 405-char restore blob / 327-char reopened v18 DB); consolidated docs/design/DESIGN_SYSTEM.md, docs/release/PRODUCTION_RELEASE_CHECKLIST.md, & README.md; verified 22/22 WSL Node (52/52), 8/8 Chromium Playwright, 6/6 Windows x64 suites (15/15), 118-file R0 audit (r0Clean=true, costUsd=0, maxAggWsMb=108.05), consolidated Batches A+B install/Edge/perf/upgrade/Setting=Enabled closed-app WinRT/uninstall, & reproducible academiq-v2.0.0-setup.exe (16abb68e...); experiment/antigravity-product-v2 fast-forward ready for main integration; formal acceptance unchanged at 9/11 closed (81.8%) and 25/33 checks (75.8%) pending independent review & A7 release approval. docs/evidence/2026-12-17-EV-0499-owner-visual-approval-p9-p10-release-readiness.md",
+        "ADR-089 / EV-0501: Owner transfers A6 implementation and local verification to Codex on main at 6245605, retaining the adopted Antigravity v2.0.0 design and retiring the competing implementation. R0, privacy, previous consumed grants, formal acceptance separation, physical reboot approval and A7/public distribution hold remain. docs/evidence/2026-12-20-EV-0501-owner-transfer-windows-lifecycle-and-release-reproducibility.md"
       ],
       "authorizationRequired": false
     },
@@ -1896,7 +1897,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0500 (ADR-088, 2026-12-18): Remediated independent read-only acceptance-auditor findings. Post-edit Windows x64 (isOrdinaryWindowsUser=true): 191-file extended R0 audit clean (.00, 0 leaks/secrets, maxTreeWs 56.80 MiB, maxAggWs 109.36 MiB, allReaped=true); 7/7 suites 16/16 pass (incl. Stage-2 ONNX stage2Checked=true, 405-char long-path restore, WinRT closed-app historyCount=1, power recovery UNKNOWN/OVERDUE); Batch A+B exit 0 (v1.0.0->1.0.1 upgrade retention, Edge DOM, closed-app WinRT, clean uninstall preserving userdata); final academiq-v2.0.0-setup.exe (36,958,499 B, SHA-256 03ecf523a2741814fff3042f6bc3c4769a98ebf303d5d45298247fa0084090ea) + --version & serve --no-open HTTP 200; WSL baseline 52/52 Node + 103/103 Chromium Playwright retained. Formal counts stay 9/11 closed (81.8%) & 25/33 checks (75.8%) with 6/7 active P4/P9/P10 checks BOUNDED_PASS.",
+    "evidenceSummary": "Retained EV-0500 at its recorded source: 6/7 active internal BOUNDED_PASS, 52/52 WSL Node, 103/103 Chromium and 16/16 Windows. EV-0501 separate engineering evidence: matching offline builds (157 checksummed files), ordinary-user isolated install/launch, upgrade/restore/rollback/uninstall, real Stage-1 inference and worker reaping, and 11/11 power drill self-tests. Normal installed reminder integration, physical sleep/catch-up and independent adjudication remain open. Formal 9/11 packages, 25/33 checks and supplemental ANE 9/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 8 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076), nonapplicable P8-C03/FX-27 (revoked from EV-0487 back to unexecuted under ADR-080), plus P9-P10 checks (6 checks: P9-C01..C03 / FX-28..30 active after EV-0491 engineering verification pending independent review and installed/target obligations; P10-C01..C03 / FX-31..33); target TG03-E05 worker packaging/resource & production corpus accuracy certification deferred to P9/P10 under ADR-077; remaining target TG02/TG04/TG05/TG06/TG08 & ordinary-user Windows obligations deferred to P9/P10 under ADR-078..083.",
@@ -2058,16 +2059,16 @@
     },
     {
       "id": "AQ-P4-PROCESS-CHANNEL",
-      "severity": "low",
-      "summary": "Bounded P4 closed (ADR-050 + ADR-076, ANE 9/9). EV-0494/0500 verified ordinary-user WinRT closed-app Action Center delivery, startup recover(), and automated power-loss recovery (p10_notification_power_transition_recovery.test.cjs). Physical workstation sleep/reboot TG02-E05 awaits optional owner run (tools/verify_winrt_power_transition.ps1); formal external ADR-074 sign-off remains open.",
-      "blockingTarget": "P9/P10 release gates (deferred P4-C02/FX-14 and TG02 obligations)"
+      "severity": "high",
+      "summary": "EV-0501 isolates the remaining P4 product gap: ordinary-user WinRT works as a scoped verification route. The normal installed workspace has startup recovery and identity registration but no durable native scheduling binding. Physical sleep/catch-up remains unexecuted.",
+      "blockingTarget": "FX-14, TG02 and the installed reminder leg of FX-32"
     }
   ],
   "interruptedOperation": null,
   "branchOwnership": {
     "activeBranch": "main",
-    "ownerAgent": "antigravity",
-    "leaseAcquiredAt": "2026-12-18",
+    "ownerAgent": "codex",
+    "leaseAcquiredAt": "2026-12-20T09:41:17.9665521Z",
     "ownedPaths": [],
     "concurrentModificationGuard": true
   },
@@ -2075,27 +2076,27 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "6a97426b427179f60a428a6a0ed8595f3258cab4",
-      "treeHash": null,
+      "headSha": "6245605194d69e709800037eef10c80fa4114653",
+      "treeHash": "34047a8fd9c75dea34ed5790909bb4b5535753e0",
       "dirty": false,
-      "unpushedCommits": 2,
-      "remoteSyncState": "ahead",
+      "unpushedCommits": 0,
+      "remoteSyncState": "in_sync_live",
       "checkpointTag": null
     },
     "published": {
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "482dc65ddfeefda321980988186cfa6b7ebdbb69",
+      "remoteHeadSha": "6245605194d69e709800037eef10c80fa4114653",
       "publishedTag": null,
       "remotePublished": true,
-      "synchronized": false,
-      "remoteSyncSource": "cached_tracking_ref",
-      "remoteSyncState": "ahead"
+      "synchronized": true,
+      "remoteSyncSource": "live_remote_verified",
+      "remoteSyncState": "in_sync_live"
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "v2.0.0 production baseline integrated on local main (Local & Portfolio Release READY; Codex branches preserved at 482dc65). Optional/external next steps under owner control: (1) execute tools/verify_winrt_power_transition.ps1 on hardware for physical S3 sleep/reboot TG02-E05 observation; (2) complete external ChatGPT ADR-074 sign-off if required; (3) push main to origin when ready; (4) authorize Authenticode signing + A7 only if distributing publicly on the internet.",
+  "nextAuthorizedAction": "Complete the installed reminder binding using the existing durable outbox and ANE architecture. Confirm explicit delivery preferences, stable native identity, cancellation/revision fencing and honest fallback before a fresh installed ordinary-user FX-14/TG02 journey. Use the corrected power drill for physical sleep and case-specific catch-up evidence. Complete remaining FX-28..FX-33 independent evidence and dependency rights evidence per EV-0501. Public distribution remains held under R0/A7.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2728,6 +2729,10 @@
     {
       "path": "docs/evidence/2026-12-18-EV-0500-independent-audit-p9-p10-adjudication-and-main-integration.md",
       "role": "EV-0500 ADR-088 independent read-only audit remediation, final Windows/WSL verification, v2.0.0 installer (03ecf523...), release/portfolio pack, and main fast-forward integration."
+    },
+    {
+      "path": "docs/evidence/2026-12-20-EV-0501-owner-transfer-windows-lifecycle-and-release-reproducibility.md",
+      "role": "ADR-089 Codex ownership transfer, current installed lifecycle and reproducibility evidence, and unresolved product reminder binding."
     }
   ],
   "existingGovernance": {
@@ -2760,6 +2765,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "0cfb46b3322647e1e84db5709b85417eed5797d66f1626ee76747ede2ec9a7cd"
+    "canonicalSha256": "fcb303b725e0abdcddd9f01d4f8fa50715ccfd44ac9c6feb9d44342c9c8ca219"
   }
 }

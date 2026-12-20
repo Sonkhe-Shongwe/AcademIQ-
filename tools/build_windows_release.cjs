@@ -31,42 +31,73 @@ function resolveLocalCacheRoot() {
  return path.join(REPO_ROOT, '.academiq-local');
 }
 
-function copyTree(src, dst) {
- fs.mkdirSync(dst, { recursive: true });
- for (const ent of fs.readdirSync(src, { withFileTypes: true })) {
-  const s = path.join(src, ent.name);
-  const d = path.join(dst, ent.name);
-  if (ent.isDirectory()) copyTree(s, d);
-  else fs.copyFileSync(s, d);
+function copyTrackedPayload(stageDir) {
+ const paths = execFileSync('git', ['ls-files', '-z', '--', 'src/portable', 'assets/brand'], {
+  cwd: REPO_ROOT, encoding: 'utf8', windowsHide: true, timeout: 10000
+ }).split('\0').filter(Boolean).sort();
+ assert.ok(paths.length > 0, 'No tracked application payload found');
+ for (const relative of paths) {
+  const source = path.join(REPO_ROOT, relative);
+  assert.ok(fs.lstatSync(source).isFile(), 'Expected a regular release input: ' + relative);
+  const target = path.join(stageDir, 'app', relative);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.copyFileSync(source, target);
  }
+}
+
+function listFiles(directory, relative = '') {
+ const result = [];
+ for (const entry of fs.readdirSync(path.join(directory, relative), { withFileTypes: true })) {
+  const next = path.posix.join(relative, entry.name);
+  if (entry.isDirectory()) result.push(...listFiles(directory, next));
+  else result.push(next);
+ }
+ return result;
 }
 
 function buildRelease() {
  assert.equal(process.platform, 'win32', 'Windows release build requires Win32');
  const appVersion = process.env.ACADEMIQ_RELEASE_VERSION || '2.0.0';
+ assert.match(appVersion, /^\d+\.\d+\.\d+$/, 'Expected a numeric version, e.g. 2.0.0');
+ const buildId = process.env.ACADEMIQ_RELEASE_BUILD_ID;
+ if (buildId !== undefined) {
+  assert.match(buildId, /^[a-z0-9][a-z0-9-]{0,39}$/, 'Invalid release build ID');
+ }
  const cacheRoot = resolveLocalCacheRoot();
  const makensisExe = path.join(cacheRoot, 'p0-native', 'tools', 'nsis-3.13-retry-002', 'extracted', 'nsis-3.13', 'makensis.exe');
- const cscExe = 'C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe';
+ const sdkVersion = '10.0.404';
+ const sdkPattern = new RegExp('^' + sdkVersion.replaceAll('.', '\\.') + ' \\[(.+)\\]$');
+ const sdkLine = execFileSync('dotnet.exe', ['--list-sdks'], {
+  encoding: 'utf8', windowsHide: true, timeout: 10000
+ }).split(/\r?\n/).map(line => sdkPattern.exec(line)).find(Boolean);
+ assert.ok(sdkLine, 'Pinned .NET SDK ' + sdkVersion + ' is required to build the Windows launcher');
+ const cscDll = path.join(sdkLine[1], sdkVersion, 'Roslyn', 'bincore', 'csc.dll');
+ const framework = path.join(process.env.SystemRoot, 'Microsoft.NET', 'Framework64', 'v4.0.30319');
+ const references = ['mscorlib.dll', 'System.dll'].map(file => path.join(framework, file));
  const pinnedNodeExe = path.join(cacheRoot, 'p4-ane-0475', '.academiq-local', 'p4-ane-0434', 'windows-attempt', 'node.exe');
  const pinnedNodeSha = 'ba93f9a70bd86fce3ebbb39ec758501458453467aa92a34a0a3602d1e3fc2b9c';
  const pinnedCustodyExe = path.join(cacheRoot, 'p4-ane-0475', '.academiq-local', 'p4-ane-0434', 'windows-attempt', 'v16_custody_worker.exe');
 
  assert.ok(fs.existsSync(makensisExe), 'Offline makensis.exe missing: ' + makensisExe);
- assert.ok(fs.existsSync(cscExe), 'csc.exe missing: ' + cscExe);
+ assert.ok(fs.existsSync(cscDll), 'Roslyn compiler missing: ' + cscDll);
+ for (const reference of references) assert.ok(fs.existsSync(reference), 'Framework reference missing: ' + reference);
  assert.ok(fs.existsSync(pinnedNodeExe), 'Pinned node.exe missing: ' + pinnedNodeExe);
  assert.ok(fs.existsSync(pinnedCustodyExe), 'Pinned v16_custody_worker.exe missing: ' + pinnedCustodyExe);
  assert.equal(shaFile(pinnedNodeExe), pinnedNodeSha, 'Pinned node.exe SHA-256 mismatch');
  assert.equal(shaFile(pinnedCustodyExe), PINNED_CUSTODY_SHA256, 'Pinned custody worker SHA-256 mismatch');
 
- const releaseDir = path.join(REPO_ROOT, '.academiq-local', 'release');
+ const localRoot = path.join(REPO_ROOT, '.academiq-local');
+ const releaseParent = buildId ? path.join(localRoot, 'release-builds') : localRoot;
+ fs.mkdirSync(releaseParent, { recursive: true });
+ assert.equal(fs.realpathSync(releaseParent), releaseParent, 'Resolve the release output to the primary clone');
+ const releaseDir = path.join(releaseParent, buildId || 'release');
  const stageDir = path.join(releaseDir, 'stage');
- fs.rmSync(releaseDir, { recursive: true, force: true });
- fs.mkdirSync(stageDir, { recursive: true });
+ fs.mkdirSync(releaseDir);
+ fs.mkdirSync(stageDir);
  fs.mkdirSync(path.join(stageDir, 'runtime'), { recursive: true });
  fs.mkdirSync(path.join(stageDir, 'native'), { recursive: true });
 
- copyTree(path.join(REPO_ROOT, 'src', 'portable'), path.join(stageDir, 'app', 'src', 'portable'));
- copyTree(path.join(REPO_ROOT, 'assets', 'brand'), path.join(stageDir, 'app', 'assets', 'brand'));
+ copyTrackedPayload(stageDir);
  fs.mkdirSync(path.join(stageDir, 'app', 'docs', 'implementation'), { recursive: true });
  fs.copyFileSync(
   path.join(REPO_ROOT, 'docs', 'implementation', 'A5_REQUEST_SCHEMAS.json'),
@@ -83,12 +114,19 @@ function buildRelease() {
 
  const launcherCs = path.join(REPO_ROOT, 'src', 'portable', 'packaging', 'AcademIQLauncher.cs');
  const stagedExe = path.join(stageDir, 'AcademIQ.exe');
- const cscRes = spawnSync(cscExe, ['/nologo', '/target:exe', '/optimize+', `/win32icon:${brandIco}`, `/out:${stagedExe}`, launcherCs], {
+ const launcherManifest = stagedExe + '.manifest';
+ fs.writeFileSync(launcherManifest, LONG_PATH_AWARE_MANIFEST_XML, 'utf8');
+ const cscRes = spawnSync('dotnet.exe', [
+  'exec', cscDll, '/nologo', '/noconfig', '/nostdlib+', '/target:exe', '/optimize+', '/deterministic+',
+  '/pathmap:' + REPO_ROOT + '=/_/AcademIQ', '/out:' + stagedExe, '/win32icon:' + brandIco,
+  '/win32manifest:' + launcherManifest, ...references.map(file => '/reference:' + file), launcherCs
+ ], {
   encoding: 'utf8',
-  windowsHide: true
+  windowsHide: true,
+  timeout: 20000
  });
+ if (cscRes.error) throw cscRes.error;
  if (cscRes.status !== 0) throw Error('CSC_COMPILE_FAILED:' + cscRes.stderr + cscRes.stdout);
- fs.writeFileSync(path.join(stageDir, 'AcademIQ.exe.manifest'), LONG_PATH_AWARE_MANIFEST_XML, 'utf8');
 
  const bundleJsPath = path.join(stageDir, 'app', 'src', 'portable', 'workspace', 'bundle', 'academiq-v2.js');
  const bundleCssPath = path.join(stageDir, 'app', 'src', 'portable', 'workspace', 'bundle', 'academiq-v2.css');
@@ -113,6 +151,7 @@ function buildRelease() {
   bundleCssSha256: shaFile(bundleCssPath),
   brandIconSha256: shaFile(brandIco),
   noticesSha256: shaFile(stagedNotices),
+  frontendLockSha256: shaFile(path.join(REPO_ROOT, 'frontend', 'package-lock.json')),
   modelSha256: createHash('sha256').update(fs.readFileSync(modelPath, 'utf8').replace(/\r\n/g, '\n')).digest('hex')
  };
  fs.writeFileSync(path.join(stageDir, 'app-manifest.json'), JSON.stringify(appManifest, null, 2) + '\n', 'utf8');
@@ -132,8 +171,9 @@ function buildRelease() {
    '/DCREATE_SHORTCUTS=1',
    nsiScript
   ],
-  { encoding: 'utf8', windowsHide: true }
+  { encoding: 'utf8', windowsHide: true, timeout: 90000 }
  );
+ if (mkRes.error) throw mkRes.error;
  if (mkRes.status !== 0) throw Error('MAKENSIS_RELEASE_FAILED:' + mkRes.stderr + mkRes.stdout);
 
  const releaseManifest = {
@@ -147,21 +187,18 @@ function buildRelease() {
   installerBytes: fs.statSync(setupExe).size,
   installerSha256: shaFile(setupExe),
   launcherExeSha256: shaFile(stagedExe),
+  buildTools: {
+   dotnetSdk: sdkVersion,
+   cscSha256: shaFile(cscDll),
+   frameworkReferenceSha256: Object.fromEntries(references.map(file => [path.basename(file), shaFile(file)])),
+   makensisSha256: shaFile(makensisExe)
+  },
   components: appManifest
  };
  fs.writeFileSync(path.join(releaseDir, 'release-manifest.json'), JSON.stringify(releaseManifest, null, 2) + '\n', 'utf8');
 
- const sums = [
-  `${releaseManifest.installerSha256}  ${releaseManifest.installerFile}`,
-  `${releaseManifest.launcherExeSha256}  stage/AcademIQ.exe`,
-  `${appManifest.nodeSha256}  stage/runtime/node.exe`,
-  `${appManifest.custodyWorkerSha256}  stage/native/v16_custody_worker.exe`,
-  `${appManifest.bundleJsSha256}  stage/app/src/portable/workspace/bundle/academiq-v2.js`,
-  `${appManifest.bundleCssSha256}  stage/app/src/portable/workspace/bundle/academiq-v2.css`,
-  `${appManifest.brandIconSha256}  stage/academiq.ico`,
-  `${appManifest.noticesSha256}  stage/THIRD_PARTY_NOTICES.txt`,
-  `${appManifest.modelSha256}  stage/app/src/portable/core/models/academiq_org_embed_v1.json`
- ].join('\n') + '\n';
+ const inventory = [releaseManifest.installerFile, ...listFiles(releaseDir, 'stage')].sort();
+ const sums = inventory.map(relative => shaFile(path.join(releaseDir, relative)) + '  ' + relative).join('\n') + '\n';
  fs.writeFileSync(path.join(releaseDir, 'SHA256SUMS.txt'), sums, 'utf8');
 
  console.log(JSON.stringify(releaseManifest, null, 2));
