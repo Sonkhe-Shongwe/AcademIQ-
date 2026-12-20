@@ -41,6 +41,21 @@ function Get-DeliveryObservation($History, [string]$Tag, [string]$Group) {
   return 'MATCH_NOT_OBSERVED'
 }
 
+function Get-ModernStandbyIntervals($events) {
+  $entry = $null
+  foreach ($event in $events | Sort-Object RecordId) {
+    if ($event.Id -eq 506) { $entry = $event; continue }
+    if ($event.Id -ne 507 -or -not $entry) { continue }
+    if ($event.Time -gt $entry.Time -and $event.Residency -gt 0 -and $event.Residency -le $event.Duration) {
+      [pscustomobject]@{
+        Start=$entry.Time; End=$event.Time; Source='KERNEL_POWER_MODERN_STANDBY'
+        EntryRecordId=$entry.RecordId; RecordId=$event.RecordId; LowPowerResidencyUs=$event.Residency
+      }
+    }
+    $entry = $null
+  }
+}
+
 if ($Action -eq 'SelfTest') {
   $armed = [DateTimeOffset]'2030-01-01T00:00:00Z'
   $due = $armed.AddSeconds(90)
@@ -50,6 +65,10 @@ if ($Action -eq 'SelfTest') {
   $badSleep = @{ Start = $due.AddSeconds(1); End = $after }
   $toast = @{ tag = 'same-tag'; group = 'probe' }
   $unrelated = @{ tag = 'same-tag'; group = 'unrelated' }
+  $entry = [pscustomobject]@{ Id=506; RecordId=1; Time=$sleep.Start }
+  $exit = [pscustomobject]@{ Id=507; RecordId=2; Time=$sleep.End; Residency=500000; Duration=60000000 }
+  $noResidency = [pscustomobject]@{ Id=507; RecordId=3; Time=$sleep.End; Residency=0; Duration=60000000 }
+  $unpairedExit = [pscustomobject]@{ Id=507; RecordId=4; Time=$sleep.End; Residency=500000; Duration=60000000 }
   $cases = [ordered]@{
     SleepSpansDue = [bool](Find-PowerInterval Sleep $armed $due $after $boot $boot @($sleep))
     AwakeAtDue = -not (Find-PowerInterval Sleep $armed $due $after $boot $boot @($badSleep))
@@ -62,6 +81,9 @@ if ($Action -eq 'SelfTest') {
     DuplicateHistory = (Get-DeliveryObservation @{ ok = $true; history = @($toast, $toast) } 'same-tag' 'probe') -eq 'DUPLICATE_HISTORY'
     QueryFailureCannotCountAsMiss = (Get-DeliveryObservation @{ ok = $false } 'same-tag' 'probe') -eq 'HISTORY_UNAVAILABLE'
     RetainedScheduleCannotCountAsDelivery = (Get-DeliveryObservation @{ ok = $true; history = @($toast); scheduled = @($toast) } 'same-tag' 'probe') -eq 'STILL_SCHEDULED'
+    ModernStandbySpansDue = [bool](Find-PowerInterval Sleep $armed $due $after $boot $boot @(Get-ModernStandbyIntervals @($exit,$entry)))
+    ModernStandbyRequiresPositiveResidency = @(Get-ModernStandbyIntervals @($entry,$noResidency)).Count -eq 0
+    ModernStandbyDoesNotReuseEntry = @(Get-ModernStandbyIntervals @($entry,$noResidency,$unpairedExit)).Count -eq 0
   }
   $failed = @($cases.Keys | Where-Object { -not $cases[$_] })
   [ordered]@{ passed = $cases.Count - $failed.Count; total = $cases.Count; failed = $failed } | ConvertTo-Json -Compress
@@ -70,9 +92,11 @@ if ($Action -eq 'SelfTest') {
 }
 
 $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
-if ($Action -eq 'Arm' -and $AttemptId) { throw 'Arm creates its own attempt ID.' }
+if ($Action -eq 'Arm' -and $AttemptId -and -not $InstalledWorkflowReceipt) {
+  throw 'An explicit arm ID is reserved for an installed workflow receipt.'
+}
 if ($Action -ne 'Arm' -and -not $AttemptId) { throw 'Provide the attempt ID printed by Arm.' }
-if ($Action -eq 'Arm') { $AttemptId = [Guid]::NewGuid().ToString('N').Substring(0, 16) }
+if ($Action -eq 'Arm' -and -not $AttemptId) { $AttemptId = [Guid]::NewGuid().ToString('N').Substring(0, 16) }
 
 $directory = Join-Path $RepoRoot ".academiq-local\power-transition\$AttemptId"
 $preparedPath = Join-Path $directory 'prepared.json'
@@ -82,6 +106,7 @@ $aumid = "AcademIQ.PerUser.PowerDrill.$AttemptId"
 $tag = $AttemptId
 $group = 'aq-power-drill'
 $observeInstalled = $false
+$observedInstallDir = $null
 $bridgeHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $BridgePs1).Hash
 $scriptHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $PSCommandPath).Hash
 
@@ -162,14 +187,23 @@ $pending = $request.replyPath + '.pending'
 function Get-AcademIQProcesses {
   Get-CimInstance Win32_Process -Filter "Name LIKE 'AcademIQ%.exe' OR Name = 'node.exe' OR Name = 'v16_custody_worker.exe'" -OperationTimeoutSec 5 |
     Where-Object {
-      $_.Name -like 'AcademIQ*.exe' -or $_.Name -eq 'v16_custody_worker.exe' -or
-      $_.CommandLine -match 'installed_app_workload\.cjs|workspace_cli\.cjs' -or
-      ($_.ExecutablePath -and $_.ExecutablePath.StartsWith($RepoRoot + '\', [StringComparison]::OrdinalIgnoreCase))
+      if ($observedInstallDir) {
+        $_.ExecutablePath -and $_.ExecutablePath.StartsWith($observedInstallDir + '\', [StringComparison]::OrdinalIgnoreCase)
+      } else {
+        $_.Name -like 'AcademIQ*.exe' -or $_.Name -eq 'v16_custody_worker.exe' -or
+        $_.CommandLine -match 'installed_app_workload\.cjs|workspace_cli\.cjs' -or
+        ($_.ExecutablePath -and $_.ExecutablePath.StartsWith($RepoRoot + '\', [StringComparison]::OrdinalIgnoreCase))
+      }
     }
 }
 
 function Get-BootTime {
   return [DateTimeOffset]((Get-CimInstance Win32_OperatingSystem -OperationTimeoutSec 5).LastBootUpTime)
+}
+
+function Read-PowerEvents($filter) {
+  try { Get-WinEvent -FilterHashtable $filter -MaxEvents 32 -ErrorAction Stop }
+  catch { if ($_.FullyQualifiedErrorId -notlike 'NoMatchingEventsFound*') { throw } }
 }
 
 function Get-PowerIntervals($Mode, $Start, $End, $Boot) {
@@ -181,16 +215,10 @@ function Get-PowerIntervals($Mode, $Start, $End, $Boot) {
     $filter.ProviderName = 'Microsoft-Windows-Kernel-General'
     $filter.Id = 13
   }
-  try {
-    $events = @(Get-WinEvent -FilterHashtable $filter -MaxEvents 32)
-  } catch {
-    if ($_.FullyQualifiedErrorId -like 'NoMatchingEventsFound*') { return }
-    throw
-  }
-  foreach ($event in $events) {
+  foreach ($event in @(Read-PowerEvents $filter)) {
     if ($Mode -eq 'Restart') {
       if ([DateTimeOffset]$event.TimeCreated -lt $Boot) {
-        [pscustomobject]@{ Start = [DateTimeOffset]$event.TimeCreated; End = $Boot; RecordId = $event.RecordId }
+        [pscustomobject]@{ Start = [DateTimeOffset]$event.TimeCreated; End = $Boot; RecordId = $event.RecordId; Source='KERNEL_GENERAL' }
       }
     } else {
       $data = @{}
@@ -199,9 +227,22 @@ function Get-PowerIntervals($Mode, $Start, $End, $Boot) {
       $wakeAt = [DateTimeOffset]::MinValue
       if ([DateTimeOffset]::TryParse($data.SleepTime, [ref]$sleepAt) -and
           [DateTimeOffset]::TryParse($data.WakeTime, [ref]$wakeAt)) {
-        [pscustomobject]@{ Start = $sleepAt; End = $wakeAt; RecordId = $event.RecordId }
+        [pscustomobject]@{ Start = $sleepAt; End = $wakeAt; RecordId = $event.RecordId; Source='POWER_TROUBLESHOOTER' }
       }
     }
+  }
+  if ($Mode -eq 'Sleep') {
+    $filter.ProviderName = 'Microsoft-Windows-Kernel-Power'
+    $filter.Id = @(506,507)
+    $modern = @(foreach ($event in @(Read-PowerEvents $filter)) {
+      $data = @{}
+      foreach ($field in ([xml]$event.ToXml()).Event.EventData.Data) { $data[$field.Name] = $field.'#text' }
+      [long]$residency = 0; [long]$duration = 0
+      $null = [long]::TryParse($data.DripsResidencyInUs,[ref]$residency)
+      $null = [long]::TryParse($data.DurationInUs,[ref]$duration)
+      [pscustomobject]@{Id=$event.Id; RecordId=$event.RecordId; Time=[DateTimeOffset]$event.TimeCreated; Residency=$residency; Duration=$duration}
+    })
+    Get-ModernStandbyIntervals $modern
   }
 }
 
@@ -237,6 +278,7 @@ if ($Action -eq 'Arm') {
   if (-not $ExePath) { $ExePath = Join-Path $env:LOCALAPPDATA 'AcademIQ\AcademIQ.exe' }
   $exe = Get-Item -LiteralPath $ExePath
   if ($exe.PSIsContainer -or $exe.Name -ne 'AcademIQ.exe') { throw 'Provide the actual AcademIQ.exe path.' }
+  if ($observeInstalled) { $observedInstallDir = $exe.DirectoryName }
   if (@(Get-AcademIQProcesses).Count) { throw 'Close AcademIQ before arming the drill.' }
   [void](New-Item -ItemType Directory -Path $directory)
   $prepared = [ordered]@{
@@ -246,6 +288,7 @@ if ($Action -eq 'Arm') {
     bootTimeUtc = (Get-BootTime).ToUniversalTime().ToString('o')
     bridgeSha256 = $bridgeHash; drillSha256 = $scriptHash
     launcherSha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $exe.FullName).Hash
+    installedDirectory = $observedInstallDir
   }
   Write-Receipt $preparedPath $prepared
   if ($observeInstalled) {
@@ -316,6 +359,11 @@ try {
   if ($Action -eq 'Cleanup') { Clear-DrillIdentity; return }
   if ($prepared.drillSha256 -ne $scriptHash) { throw 'Drill changed. Collect with the version that armed this attempt.' }
   if (Test-Path -LiteralPath $observedPath) { throw 'Observation already recorded. Use Cleanup to reconcile remaining state.' }
+  if ($observeInstalled -and $prepared.installedDirectory) {
+    $launcher = Get-Item -LiteralPath (Join-Path $prepared.installedDirectory 'AcademIQ.exe')
+    if ((Get-FileHash -LiteralPath $launcher.FullName).Hash -ne $prepared.launcherSha256) { throw 'Installed launcher changed since arming.' }
+    $observedInstallDir = $launcher.DirectoryName
+  }
   $armed = Get-Content -Raw -LiteralPath $armedPath | ConvertFrom-Json
   $due = [DateTimeOffset]$armed.dueAtUtc
   $observedAt = [DateTimeOffset]::UtcNow
@@ -334,11 +382,18 @@ try {
       dueAtUtc = $due.ToUniversalTime().ToString('o'); observedAtUtc = $observedAt.ToString('o')
       ordinaryUserBridge = $true
       powerIntervalSpansDue = [bool]$interval; powerEventRecordId = $interval.RecordId
-      powerIntervalStartUtc = $(if ($interval) { $interval.Start.ToUniversalTime().ToString('o') })
-      powerIntervalEndUtc = $(if ($interval) { $interval.End.ToUniversalTime().ToString('o') })
-      nativeObservation = $observation; humanObservedInActionCenter = [bool]$ObservedInActionCenter
+      powerIntervalSource = $interval.Source
+      powerEntryRecordId = $interval.EntryRecordId; modernStandbyLowPowerResidencyUs = $interval.LowPowerResidencyUs
+      powerIntervalStartUtc = $null; powerIntervalEndUtc = $null
+      nativeObservation = $observation
+      humanObservedInActionCenter = $null
       runningAcademIQProcessCount = $running
     }
+    if ($interval) {
+      $receipt.powerIntervalStartUtc = $interval.Start.ToUniversalTime().ToString('o')
+      $receipt.powerIntervalEndUtc = $interval.End.ToUniversalTime().ToString('o')
+    }
+    if ($PSBoundParameters.ContainsKey('ObservedInActionCenter')) { $receipt.humanObservedInActionCenter = [bool]$ObservedInActionCenter }
     Write-Receipt $observedPath $receipt
     $receipt | ConvertTo-Json -Depth 4
   } finally { if (-not $observeInstalled) { Clear-DrillIdentity } }

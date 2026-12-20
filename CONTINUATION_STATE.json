@@ -1897,7 +1897,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0503 verifies ordinary-user installed ten-minute snooze, scheduled and delivered WinRT cleanup during uninstall, preserved userdata, pinned licence notices, a reproducible 159-file release inventory and installed resource use including successful extraction and worker reap. EV-0502 retains awake schedule, cancellation, restart and opt-out results. The combined offline, Windows denial, quiet-hours and physical sleep session and independent review remain. EV-0500 retains 6/7 internal bounded checks, formal 9/11 packages and 25/33 checks, supplemental ANE 9/9.",
+    "evidenceSummary": "EV-0504 reconciles the interrupted owner session, retains quiet-hours and ordinary-user lifecycle evidence, and verifies actual Windows app-level denial and automatic test-switch restoration. Closed-app offline delivery and a qualifying physical sleep interval remain for the resumable runner. EV-0503 retains installed snooze, cleanup, licences, reproducibility and resource evidence. Formal 9/11 packages and 25/33 checks, internal bounded 6/7, supplemental ANE 9/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 8 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076), nonapplicable P8-C03/FX-27 (revoked from EV-0487 back to unexecuted under ADR-080), plus P9-P10 checks (6 checks: P9-C01..C03 / FX-28..30 active after EV-0491 engineering verification pending independent review and installed/target obligations; P10-C01..C03 / FX-31..33); target TG03-E05 worker packaging/resource & production corpus accuracy certification deferred to P9/P10 under ADR-077; remaining target TG02/TG04/TG05/TG06/TG08 & ordinary-user Windows obligations deferred to P9/P10 under ADR-078..083.",
@@ -2060,7 +2060,7 @@
     {
       "id": "AQ-P4-PROCESS-CHANNEL",
       "severity": "high",
-      "summary": "EV-0502 and EV-0503 verify ordinary-user installed scheduling, cancellation, closed-app history, restart, opt-out, snooze and native uninstall cleanup. One combined Windows session remains for installed physical sleep and recovery, disconnected-network delivery, system denial and quiet hours.",
+      "summary": "EV-0504 recovered the quiet-hours observation and verified Windows app-level denial and scoped setting restoration. Resume the scoped attempt for closed-app disconnected-network delivery and physical sleep with wake recovery. Independent acceptance remains pending.",
       "blockingTarget": "Formal FX-14, TG02 and the remaining installed notification cases of FX-32"
     }
   ],
@@ -2068,7 +2068,7 @@
   "branchOwnership": {
     "activeBranch": "main",
     "ownerAgent": "codex",
-    "leaseAcquiredAt": "2026-12-20T14:30:07.6824828+00:00",
+    "leaseAcquiredAt": "2026-12-20T15:09:10.5429427+00:00",
     "ownedPaths": [],
     "concurrentModificationGuard": true
   },
@@ -2076,8 +2076,8 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "1e77a940cb4dfb85596e989a6950e3fc8346acb9",
-      "treeHash": "16e82fcfdb9fae834d3e9e73763dedb8659ce3be",
+      "headSha": "f8c046f66f93683bee624d0baa90729d2fab2a09",
+      "treeHash": "656e6c8f02169365734f60f9ab01201590b66700",
       "dirty": false,
       "unpushedCommits": 0,
       "remoteSyncState": "in_sync_live",
@@ -2087,7 +2087,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "1e77a940cb4dfb85596e989a6950e3fc8346acb9",
+      "remoteHeadSha": "f8c046f66f93683bee624d0baa90729d2fab2a09",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": true,
@@ -2096,7 +2096,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "From Administrator PowerShell in the primary clone, disconnect networking and run tools/verify_installed_reminders.ps1 -BuildId acceptance-v2-c -Mode Closure -Offline. Collect Windows notification refusal, Do not disturb, closed-app offline delivery, physical sleep and installed wake recovery in one session. Reconcile the receipt with EV-0503 and submit FX-14 and FX-28..FX-33 evidence to independent adjudication. Retain the A7 public distribution hold.",
+  "nextAuthorizedAction": "Resume the reconciled isolated Windows attempt from Administrator PowerShell with tools/verify_installed_reminders.ps1 -BuildId acceptance-v2-c -Mode Closure -Attempt nwf-01800029eb -Resume -Offline -Physical. Only network disconnection and physical sleep and wake are owner actions. The runner reuses quiet-hours, denial and lifecycle evidence, collects native observations automatically and retains partial results. Submit EV-0503 and EV-0504 with the new receipt for independent FX-14 and FX-28..FX-33 adjudication. Retain the A7 public distribution hold.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2741,6 +2741,10 @@
     {
       "path": "docs/evidence/2026-12-20-EV-0503-installed-snooze-licences-and-cleanup.md",
       "role": "Installed snooze, native uninstall, licence bundle, reproducibility and resource evidence for FX-14, FX-28..FX-33 and TG03-E05. One remaining owner Windows session and independent adjudication."
+    },
+    {
+      "path": "docs/evidence/2026-12-20-EV-0504-resumable-windows-acceptance.md",
+      "role": "Reconciled quiet-hours and ordinary-user lifecycle evidence, actual Windows per-app denial, restored scoped setting and resumable offline and physical observations."
     }
   ],
   "existingGovernance": {
@@ -2773,6 +2777,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "a847b3d40e8a517e30a80f007bd09350ee95379f6700d918f56944d30195a764"
+    "canonicalSha256": "0c155ed7156fe8aad10ca737b27b69c959831aba378e7a820b1e9158be8f295a"
   }
 }

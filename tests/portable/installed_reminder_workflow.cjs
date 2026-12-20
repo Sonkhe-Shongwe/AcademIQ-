@@ -3,6 +3,7 @@
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
 const fs = require('node:fs');
+const path = require('node:path');
 const { setTimeout: delay } = require('node:timers/promises');
 
 const [mode, origin, receiptPath] = process.argv.slice(2);
@@ -151,21 +152,31 @@ async function restart() {
  console.log(JSON.stringify({ recoveryObserved: true, missedInApp: true, optedOut: true }));
 }
 
-async function enable() {
+async function activate() {
  const before = await read();
  await submit(before.tickets.setNativeReminders, { enabled: 'yes' });
- const state = await read();
+ return await read();
+}
+
+async function enable() {
+ const state = await activate();
  assert.equal(state.data.nativeReminders.setting, 'Enabled');
  return state;
 }
 
 async function verifyDenied() {
- const state = await read();
+ const state = await activate();
  assert.equal(state.data.nativeReminders.enabled, true);
- await submit(state.tickets.createCustomReminder, { ...explicit(Date.now() + 120_000), customLabel: 'Windows denial control' });
+ assert.equal(state.data.nativeReminders.setting, 'DisabledForApplication');
+ const attempt = path.basename(path.dirname(receiptPath));
+ assert.match(attempt, /^run-[a-f0-9]{8}$/);
+ const label = 'Windows denial control ' + attempt;
+ if (!state.data.page.items.some(row => row.target.label === label)) {
+  await submit(state.tickets.createCustomReminder, { ...explicit(Date.now() + 120_000), customLabel: label });
+ }
  const after = await read();
- assert.match(after.data.nativeReminders.setting, /^Disabled/);
- const item = after.data.page.items.find(row => row.target.label === 'Windows denial control');
+ assert.equal(after.data.nativeReminders.setting, 'DisabledForApplication');
+ const item = after.data.page.items.find(row => row.target.label === label);
  assert.equal(item.nativeState, 'NOT_ATTEMPTED');
  assert.equal(item.deliveryObserved, false);
  await submit(item.cancelTicket, { confirmed: 'yes' });
@@ -174,31 +185,29 @@ async function verifyDenied() {
   deliveryObserved: false, cancelledBeforeReenable: true, tag: tag(item) }));
 }
 
-async function prepareQuiet() {
- const state = await enable();
- await submit(state.tickets.createCustomReminder, { ...explicit(Date.now() + 30_000), customLabel: 'Quiet hours control' });
- const item = await untilItem(row => row.target.label === 'Quiet hours control');
- assert.equal(item.nativeState, 'REGISTERED');
- console.log(JSON.stringify({ tag: tag(item), dueAtUtc: new Date(item.triggerUtcMs).toISOString() }));
-}
-
-async function preparePhysical() {
+async function prepareObservation(physical) {
  const scope = process.argv[5];
  assert.match(scope, /^[0-9a-f]{16}$/);
+ const attempt = physical ? path.basename(receiptPath, '.json') : path.basename(path.dirname(receiptPath));
+ assert.match(attempt, /^(?:physical-[a-f0-9]{16}|run-[a-f0-9]{8})$/);
+ const customLabel = (physical ? 'Physical sleep control ' : 'Closed offline control ') + attempt;
  const state = await enable();
- await submit(state.tickets.createCustomReminder, { ...explicit(Date.now() + 150_000), customLabel: 'Physical sleep control' });
- const planned = await untilItem(item => item.target.label === 'Physical sleep control');
+ if (!state.data.page.items.some(item => item.target.label === customLabel)) {
+  await submit(state.tickets.createCustomReminder, { ...explicit(Date.now() + (physical ? 70_000 : 20_000)), customLabel });
+ }
+ const planned = await untilItem(item => item.target.label === customLabel);
  assert.equal(planned.nativeState, 'REGISTERED');
  fs.writeFileSync(receiptPath, JSON.stringify({
+  label: customLabel,
   aumid: 'AcademIQ.PerUser.Workflow.' + scope, group: 'aq' + scope.slice(0, 14),
   closedTag: tag(planned), dueAtUtc: new Date(planned.triggerUtcMs).toISOString()
  }, null, 2), { flag: 'wx' });
 }
 
-async function recoverPhysical() {
+async function recoverObservation() {
  const expected = JSON.parse(fs.readFileSync(receiptPath, 'utf8'));
  const expectDelivery = process.argv[5] === 'observed';
- const item = await untilItem(row => row.target.label === 'Physical sleep control' &&
+ const item = await untilItem(row => row.target.label === expected.label &&
   row.timing !== 'UPCOMING' && row.deliveryObserved === expectDelivery);
  assert.equal(tag(item), expected.closedTag);
  const state = await read();
@@ -209,8 +218,8 @@ async function recoverPhysical() {
 }
 
 const stages = {
- exercise, resources: exerciseResources, restart, enable, denied: verifyDenied, quiet: prepareQuiet,
- physical: preparePhysical, 'physical-restart': recoverPhysical
+ exercise, resources: exerciseResources, restart, activate, denied: verifyDenied,
+ offline: () => prepareObservation(false), physical: () => prepareObservation(true), 'observation-restart': recoverObservation
 };
 (Object.hasOwn(stages, mode) ? stages[mode]() : Promise.reject(Error('Unknown installed workflow stage')))
  .catch(error => { console.error(error.message); process.exitCode = 1; });

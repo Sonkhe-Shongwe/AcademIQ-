@@ -2,7 +2,9 @@ param(
  [ValidatePattern('^[a-z][a-z0-9-]{2,23}$')][string]$Attempt = ('nwf-' + [Guid]::NewGuid().ToString('N').Substring(0, 10)),
  [ValidatePattern('^[a-z0-9][a-z0-9-]{0,39}$')][Parameter(Mandatory=$true)][string]$BuildId,
  [ValidateSet('Awake','Sleep','Closure','Release')][string]$Mode = 'Awake',
- [switch]$Offline
+ [switch]$Offline,
+ [switch]$Resume,
+ [switch]$Physical
 )
 $ErrorActionPreference = 'Stop'
 $root = (Get-Location).Path
@@ -12,7 +14,15 @@ if (-not (Test-Path -LiteralPath (Join-Path $root 'CONTINUATION_STATE.json'))) {
 function ConnectedPhysicalAdapters {
  return @(Get-NetAdapter -Physical -ErrorAction Stop | Where-Object Status -eq 'Up').Count
 }
-if ($Offline -and (ConnectedPhysicalAdapters) -ne 0) { throw 'Disconnect networking before this offline target run.' }
+function Test-Offline {
+ if ((ConnectedPhysicalAdapters) -ne 0) { return $false }
+ $online = @(Get-NetIPInterface -ConnectionState Connected -ErrorAction Stop | Select-Object -ExpandProperty InterfaceIndex)
+ return @(Get-NetRoute -ErrorAction Stop | Where-Object {
+   $_.DestinationPrefix -in @('0.0.0.0/0','::/0') -and $_.InterfaceIndex -in $online
+  }).Count -eq 0
+}
+if (($Resume -or $Physical) -and $Mode -ne 'Closure') { throw 'Resume and Physical are available in Closure mode' }
+if ($Offline -and $Mode -ne 'Closure' -and -not (Test-Offline)) { throw 'Disconnect networking before this offline target run.' }
 $work = Join-Path $root ".academiq-local\$Attempt"
 $release = Join-Path $root ".academiq-local\release-builds\$BuildId"
 $app = Join-Path $work 'app'
@@ -22,31 +32,43 @@ $bridge = Join-Path $app 'app\src\portable\packaging\WinRtNotificationBridge.ps1
 $temp = Join-Path $work 'tmp'
 $keyName = "AcademIQ-Native-Workflow-$Attempt"
 $key = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\$keyName"
-if ((Test-Path -LiteralPath $work) -or (Test-Path -LiteralPath $key)) { throw 'Fresh scoped namespace required' }
+if ($Resume) {
+ if (-not (Test-Path -LiteralPath $work -PathType Container)) { throw 'Resume requires an existing scoped workspace' }
+} elseif ((Test-Path -LiteralPath $work) -or (Test-Path -LiteralPath $key)) { throw 'Fresh scoped namespace required' }
 $sha = [Security.Cryptography.SHA256]::Create()
 $scopeData = '["' + $userData.ToUpperInvariant().Replace('\','\\') + '"]'
 $hash = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($scopeData))).Replace('-','').ToLowerInvariant()
 $aumid = 'AcademIQ.PerUser.Workflow.' + $hash.Substring(0,16)
 $group = 'aq' + $hash.Substring(0,14)
 $notificationName = 'AcademIQ Workflow Test ' + $hash.Substring(0,8)
-$null = New-Item -ItemType Directory -Path $work,$temp
-$result = [ordered]@{ stage='PREPARED'; administrator=$true; sourceParent=(git rev-parse HEAD); steps=[ordered]@{} }
+$null = New-Item -ItemType Directory -Force -Path $work,$temp
+$stateName = if ($Mode -eq 'Closure') { 'closure.json' } else { 'receipt.json' }
+$statePath = Join-Path $work $stateName
+$ownerSid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+$lock = [IO.File]::Open((Join-Path $work 'verification.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
+$log = if ($Mode -eq 'Closure') { Join-Path $work ('run-'+[Guid]::NewGuid().ToString('N').Substring(0,8)) } else { $work }
+$null = New-Item -ItemType Directory -Force -Path $log
+$result = [ordered]@{ stage='PREPARED'; administrator=$true; sourceParent=(git rev-parse HEAD); attempt=$Attempt; buildId=$BuildId; ownerSid=$ownerSid; steps=[ordered]@{} }
 function Save {
- $result | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $work 'receipt.json') -Encoding UTF8
+ $pending = Join-Path $log ($stateName+'.tmp')
+ [IO.File]::WriteAllText($pending, ($result | ConvertTo-Json -Depth 12), [Text.UTF8Encoding]::new($false))
+ if (Test-Path -LiteralPath $statePath) {
+  [IO.File]::Replace($pending,$statePath,(Join-Path $log ($stateName+'.previous')))
+ } else { [IO.File]::Move($pending,$statePath) }
 }
 function Check([bool]$passed, [string]$failure) { if (-not $passed) { throw $failure } }
 function Start-App($name,$target,$arguments) {
- $cmd = Join-Path $work "$name.cmd"
- $stdout = Join-Path $work "$name.out"
- $stderr = Join-Path $work "$name.err"
- $exitFile = Join-Path $work "$name.exit"
+ $cmd = Join-Path $log "$name.cmd"
+ $stdout = Join-Path $log "$name.out"
+ $stderr = Join-Path $log "$name.err"
+ $exitFile = Join-Path $log "$name.exit"
  [IO.File]::WriteAllLines($cmd,@('@echo off','setlocal',('set "TEMP='+$temp+'"'),('set "TMP='+$temp+'"'),('"'+$target+'" '+$arguments+' > "'+$stdout+'" 2> "'+$stderr+'"'),('> "'+$exitFile+'" echo %errorlevel%')),[Text.Encoding]::ASCII)
  $desktop.ShellExecute("$env:SystemRoot\System32\cmd.exe",('/d /c ""'+$cmd+'""'),$work,'open',0)
 }
 function Wait-App($name,[int]$seconds=30) {
  $until = [DateTimeOffset]::UtcNow.AddSeconds($seconds)
  while ([DateTimeOffset]::UtcNow -lt $until) {
-  $file = Join-Path $work "$name.exit"
+  $file = Join-Path $log "$name.exit"
   if (Test-Path -LiteralPath $file) {
    $value = Get-Content -Raw -LiteralPath $file
    if ($value) { Check ($value.Trim() -eq '0') "$name application exit $($value.Trim())"; return }
@@ -69,20 +91,20 @@ function Open-Workspace($name) {
  Start-App $name $exe ('serve --no-open --dataDir "'+$userData+'"')
  $until = [DateTimeOffset]::UtcNow.AddSeconds(18)
  while ([DateTimeOffset]::UtcNow -lt $until) {
-  $line = Get-Content -LiteralPath (Join-Path $work "$name.out") -ErrorAction SilentlyContinue |
+  $line = Get-Content -LiteralPath (Join-Path $log "$name.out") -ErrorAction SilentlyContinue |
     Where-Object { $_ -match '^ACADEMIQ_INSTALLED_URL=http://127\.0\.0\.1:\d+/\?overview=1$' } | Select-Object -First 1
   if ($line) { return $line.Substring('ACADEMIQ_INSTALLED_URL='.Length).Split('/')[0..2] -join '/' }
   Start-Sleep -Milliseconds 120
  }
  throw 'Installed workspace could not serve'
 }
-function Run-Driver($command,$origin,$extra='') {
+function Run-Driver($command,$origin,$extra='',$armedFile=(Join-Path $work 'armed.json')) {
  $script = Join-Path $root 'tests\portable\installed_reminder_workflow.cjs'
- $driver = Start-Process -FilePath (Get-Command node.exe).Source -ArgumentList ('"'+$script+'"'),$command,$origin,('"'+(Join-Path $work 'armed.json')+'"'),('"'+$extra+'"') -WindowStyle Hidden -RedirectStandardOutput (Join-Path $work "$command.out") -RedirectStandardError (Join-Path $work "$command.err") -PassThru
+ $driver = Start-Process -FilePath (Get-Command node.exe).Source -ArgumentList ('"'+$script+'"'),$command,$origin,('"'+$armedFile+'"'),('"'+$extra+'"') -WindowStyle Hidden -RedirectStandardOutput (Join-Path $log "$command.out") -RedirectStandardError (Join-Path $log "$command.err") -PassThru
  $null = $driver.Handle
  if (-not $driver.WaitForExit(85000)) { Stop-Process -Id $driver.Id; throw "$command driver timeout" }
  if ($driver.ExitCode -ne 0) {
-  $details = Get-Content -Raw -LiteralPath (Join-Path $work "$command.err") | Out-String
+  $details = Get-Content -Raw -LiteralPath (Join-Path $log "$command.err") | Out-String
   throw "$command driver failed: $($details.Trim())"
  }
 }
@@ -90,7 +112,7 @@ function Read-Bridge($name,$action) {
  $target = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
  Start-App $name $target ('-NoProfile -NonInteractive -File "'+$bridge+'" -Action '+$action+' -Aumid '+$aumid)
  Wait-App $name 16
- return (Get-Content -Raw -LiteralPath (Join-Path $work "$name.out") | ConvertFrom-Json)
+ return (Get-Content -Raw -LiteralPath (Join-Path $log "$name.out") | ConvertFrom-Json)
 }
 function At-Due([DateTimeOffset]$Due, [int]$Seconds = 5) {
  $until = $Due.AddSeconds($Seconds)
@@ -108,8 +130,235 @@ function Start-ResourceSample {
 function Read-ResourceSample {
  return Get-Content -LiteralPath (Join-Path $work 'resources.jsonl') | Where-Object { $_ } | ForEach-Object { $_ | ConvertFrom-Json }
 }
-try {
+function Read-Json($path) { Get-Content -Raw -LiteralPath $path | ConvertFrom-Json }
+function Read-Previous($manifest) {
+ if (Test-Path -LiteralPath $statePath) {
+  $previous = Read-Json $statePath
+  Check ($previous.buildId -ceq $BuildId -and $previous.attempt -ceq $Attempt -and $previous.ownerSid -ceq $ownerSid -and
+   $previous.installerSha256 -ceq $manifest.installerSha256) 'Resume identity or build does not match'
+  foreach ($entry in $previous.steps.PSObject.Properties) { $result.steps[$entry.Name] = $entry.Value }
+  $result.stage = $previous.stage
+  return
+ }
+ $legacy = Join-Path $work 'receipt.json'
+ $prior = Read-Json $legacy
+ Check ($prior.administrator -eq $true -and $prior.steps.payload.releaseInstallerSha256 -ceq $manifest.installerSha256 -and
+  $prior.steps.payload.installedLicenseSha256 -ceq $manifest.components.licenseBundleSha256 -and $prior.steps.installed.ordinaryUser -eq $true) 'Legacy receipt does not match this build'
+ $result.steps.reconciled = [ordered]@{ receiptSha256=(Get-FileHash -LiteralPath $legacy).Hash.ToLowerInvariant()
+  sourceParent=$prior.sourceParent; priorInstall=$prior.steps.installed; priorUninstall=$prior.steps.uninstall; failedStage=$prior.failedAt
+  priorDenial=$prior.steps.denial; offlineObservation='NOT_RECORDED' }
+ $quiet = $prior.steps.quietHours
+ if ($quiet.ownerConfirmedDoNotDisturb -eq $true -and $quiet.banner -ceq 'no-banner' -and $quiet.historyAvailable -eq $true -and
+  $quiet.historyMatches -eq 1 -and $quiet.residentProcessCount -eq 0) {
+  $scheduled = Read-Json (Join-Path $work 'quiet.out')
+  $history = Read-Json (Join-Path $work 'quiet-history.out')
+  $match = @($history.history | Where-Object { $_.tag -ceq $scheduled.tag -and $_.group -ceq $group })
+  Check ($history.ok -and $history.aumid -ceq $aumid -and $scheduled.tag -cmatch '^[a-f0-9]{16}$' -and $match.Count -eq 1) 'Legacy quiet-hours evidence does not match the scoped Windows history'
+  $result.steps.quietHours = $quiet
+ }
+}
+function Ensure-Installed($manifest) {
+ if (Test-Path -LiteralPath $key) {
+  Check ((Get-ItemProperty -LiteralPath $key).InstallLocation -ceq $app) 'Scoped install identity mismatch'
+  Check ((Test-Path -LiteralPath $exe -PathType Leaf) -and (Test-Path -LiteralPath $bridge -PathType Leaf)) 'Scoped install is incomplete'
+ } else {
+  Check (-not (Test-Path -LiteralPath $app)) 'Unregistered install directory requires reconciliation'
+  if (-not (Test-Path -LiteralPath $installer)) {
+   & $nsis "/DINSTALL_ROOT=$app" "/DSTAGE_DIR=$stage" "/DAPP_VERSION=2.0.0" "/DOUTPUT_EXE=$installer" "/DUNINSTALL_KEY=$keyName" '/DDISPLAY_NAME=AcademIQ (native workflow test)' "/DICON_PATH=$icon" "/DNOTIFICATION_AUMID=$aumid" $nsi > (Join-Path $log 'nsis.log')
+   Check ($LASTEXITCODE -eq 0) 'Isolated installer did not build'
+  } else {
+   $priorPayload = if ($result.steps.payload) { $result.steps.payload } elseif ($result.steps.installer) { $result.steps.installer } else { (Read-Json (Join-Path $work 'receipt.json')).steps.payload }
+   Check ((Get-FileHash -LiteralPath $installer).Hash -ieq $priorPayload.scopedInstallerSha256) 'Retained isolated installer hash mismatch'
+  }
+  $result.steps.installer = @{ scopedInstallerSha256=(Get-FileHash -LiteralPath $installer).Hash.ToLowerInvariant() }
+  Save
+  Start-App install $installer '/S'
+  Wait-App install
+  Check ((Get-ItemProperty -LiteralPath $key).InstallLocation -ceq $app) 'Unexpected install location'
+ }
+ $installedLicenseHash = (Get-FileHash -LiteralPath (Join-Path $app 'THIRD_PARTY_LICENSES.txt')).Hash.ToLowerInvariant()
+ Check ($installedLicenseHash -ceq $manifest.components.licenseBundleSha256) 'Installed licence bundle differs from the manifest'
+ $result.steps.payload = [ordered]@{ releaseInstallerSha256=$manifest.installerSha256; scopedInstallerSha256=(Get-FileHash -LiteralPath $installer).Hash.ToLowerInvariant(); installedLicenseSha256=$installedLicenseHash }
+ if (-not $result.steps.installed) {
+  if ($result.steps.reconciled.priorInstall -and (Test-Path -LiteralPath $userData)) {
+   $result.steps.installed = $result.steps.reconciled.priorInstall
+  } else {
+   Start-App seed $exe ('seed-and-verify-v18 --baseDir "'+$userData+'"')
+   Wait-App seed 40
+   $seed = Read-Json (Join-Path $log 'seed.out')
+   Check ($seed.ok -and $seed.edgeChecked) 'Ordinary-user fixture could not seed'
+   $result.steps.installed = [ordered]@{ordinaryUser=$true; edge=$true; schema=$seed.schemaUserVersion}
+  }
+ }
  Save
+}
+function Set-ScopedNotificationSwitch([bool]$enabled) {
+ Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
+ $identityKey = "HKCU:\Software\Classes\AppUserModelId\$aumid"
+ Check ((Get-ItemProperty -LiteralPath $identityKey).DisplayName -ceq $notificationName) 'Notification registration does not match the test app'
+ $condition = [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty,$notificationName)
+ # Windows Settings can append a numeric identifier to the app's AutomationId.
+ $switchId = '^' + [regex]::Escape($aumid) + '[0-9]*_ToggleSwitch$'
+ $desktop.ShellExecute('ms-settings:notifications','','','open',1)
+ $deadline = [DateTimeOffset]::UtcNow.AddSeconds(10)
+ do {
+  $matches = @(
+   foreach ($process in @(Get-Process SystemSettings -ErrorAction SilentlyContinue)) {
+    $pidCondition = [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ProcessIdProperty,$process.Id)
+    $windows = [Windows.Automation.AutomationElement]::RootElement.FindAll('Children',$pidCondition)
+    if ($windows.Count -eq 0 -and $process.MainWindowHandle) {
+     $windows = @([Windows.Automation.AutomationElement]::FromHandle($process.MainWindowHandle))
+    }
+    foreach ($window in $windows) {
+     $window.FindAll('Descendants',$condition) | Where-Object { $_.Current.AutomationId -cmatch $switchId }
+    }
+   }
+  )
+  if ($matches.Count -gt 1) { return $false }
+  if ($matches.Count -eq 1) {
+   $pattern = $null
+   if (-not $matches[0].TryGetCurrentPattern([Windows.Automation.TogglePattern]::Pattern,[ref]$pattern) -or
+    -not $matches[0].Current.IsEnabled -or $pattern.Current.ToggleState -eq 'Indeterminate') { return $false }
+   if (($pattern.Current.ToggleState -eq 'On') -ne $enabled) { $pattern.Toggle() }
+   return $true
+  }
+  Start-Sleep -Milliseconds 250
+ } while ([DateTimeOffset]::UtcNow -lt $deadline)
+ return $false
+}
+function Wait-NotificationSetting($expected,$name) {
+ for ($i=0; $i -lt 4; $i++) {
+  $state = Read-Bridge "$name-$i" check-setting
+  if ($state.ok -and $state.setting -ceq $expected) { return $true }
+  Start-Sleep -Milliseconds 300
+ }
+ return $false
+}
+function Restore-ScopedNotificationSwitch {
+ if (Wait-NotificationSetting Enabled restore-check) {
+  $result.steps.policyRestorePending = $false
+  Save
+  return
+ }
+ if ((Set-ScopedNotificationSwitch $true) -and (Wait-NotificationSetting Enabled restored)) {
+  $result.steps.policyRestorePending = $false
+  Save
+ }
+}
+function Invoke-DenialObservation {
+ $origin = Open-Workspace policy-app
+ Run-Driver activate $origin
+ $setting = Read-Bridge denial-setting check-setting
+ $automated = $false
+ try {
+  if ($setting.ok -and $setting.setting -ceq 'Enabled') {
+   $result.steps.policyRestorePending = $true
+   Save
+   $automated = Set-ScopedNotificationSwitch $false
+  }
+  if (-not (Wait-NotificationSetting DisabledForApplication disabled)) {
+   Write-Host "Windows has not blocked this app. If Settings automation is unavailable, turn off only '$notificationName' and resume."
+   return
+  }
+  Run-Driver denied $origin '' (Join-Path $log 'denied.json')
+  $denied = Read-Json (Join-Path $log 'denied.out')
+  $snapshot = Read-Bridge denied-queue query-history
+  Check ($snapshot.ok -and @($snapshot.scheduled | Where-Object { $_.tag -ceq $denied.tag -and $_.group -ceq $group }).Count -eq 0) 'Denied toast unexpectedly queued'
+  $result.steps.denial = $denied | Select-Object setting,inAppAvailable,nativeAttempted,deliveryObserved,cancelledBeforeReenable,
+   @{ Name='settingsAutomation'; Expression={ $automated } }
+  $result.steps.policyRestorePending = $true
+  Save
+ } finally {
+  if ($result.steps.policyRestorePending) { Restore-ScopedNotificationSwitch }
+  Stop-Workspace
+ }
+}
+function Wait-OfflineDue([DateTimeOffset]$due) {
+ $started = [DateTimeOffset]::UtcNow
+ $previous = $started
+ $maxGap = 0
+ $samples = 0
+ Check ($due -gt $started -and $due -lt $started.AddSeconds(60)) 'Offline wait did not start before the due time'
+ do {
+  Check (Test-Offline) 'A network adapter or default route became active during the offline check'
+  $now = [DateTimeOffset]::UtcNow
+  $maxGap = [Math]::Max($maxGap, ($now - $previous).TotalSeconds)
+  $previous = $now
+  $samples++
+  if ($now -lt $due.AddSeconds(5)) { Start-Sleep -Milliseconds 600 }
+ } while ($now -lt $due.AddSeconds(5))
+ Check ($maxGap -lt 5 -and $samples -ge 3) 'Offline sampling was interrupted'
+ return @{sampleCount=$samples; maximumSampleGapSeconds=$maxGap; firstSampleUtc=$started; lastSampleUtc=$now}
+}
+function Invoke-OfflineObservation {
+ $armFile = Join-Path $log 'offline.json'
+ $origin = Open-Workspace offline-app
+ Run-Driver offline $origin ($hash.Substring(0,16)) $armFile
+ Stop-Workspace
+ $arm = Read-Json $armFile
+ $pending = Read-Bridge offline-pending query-history
+ Check ($pending.ok -and @($pending.scheduled | Where-Object { $_.tag -ceq $arm.closedTag -and $_.group -ceq $group }).Count -eq 1) 'Offline reminder was not queued exactly once'
+ $network = Wait-OfflineDue ([DateTimeOffset]$arm.dueAtUtc)
+ Check (@(Processes).Count -eq 0) 'AcademIQ was resident during offline collection'
+ $history = Read-Bridge offline-history query-history
+ Check ((Test-Offline) -and $history.ok) 'Offline history readback was unavailable'
+ $delivery = @($history.history | Where-Object { $_.tag -ceq $arm.closedTag -and $_.group -ceq $group }).Count
+ $queued = @($history.scheduled | Where-Object { $_.tag -ceq $arm.closedTag -and $_.group -ceq $group }).Count
+ $result.steps.offlineClosed = @{ historyMatches=$delivery; scheduleMatches=$queued; residentProcessCount=0; network=$network; armFile=(Split-Path -Leaf $log)+'\offline.json' }
+ Save
+}
+function Invoke-PhysicalObservation {
+ $powerScript = Join-Path $root 'tools\verify_winrt_power_transition.ps1'
+ if (-not $result.steps.sleepArm) {
+  $result.steps.sleepArm = @{ attemptId=[Guid]::NewGuid().ToString('N').Substring(0,16); offlineAtStart=(Test-Offline) }
+  $result.stage = 'ARMING_PHYSICAL_SLEEP'
+  Save
+ }
+ $id = $result.steps.sleepArm.attemptId
+ Check ($id -cmatch '^[a-f0-9]{16}$') 'Invalid physical attempt identity'
+ $armFile = Join-Path $work "physical-$id.json"
+ $powerWork = Join-Path $root ".academiq-local\power-transition\$id"
+ $armPath = Join-Path $powerWork 'armed.json'
+ if (-not (Test-Path -LiteralPath $armPath)) {
+  if (-not (Test-Path -LiteralPath $armFile)) {
+   $origin = Open-Workspace physical-app
+   Run-Driver physical $origin ($hash.Substring(0,16)) $armFile
+  }
+  Stop-Workspace
+  $null = & $powerScript -Action Arm -AttemptId $id -Transition Sleep -ExePath $exe -InstalledWorkflowReceipt $armFile -InformationAction Ignore
+ }
+ $arm = Read-Json $armPath
+ $due = [DateTimeOffset]$arm.dueAtUtc
+ $result.stage = 'AWAITING_PHYSICAL_SLEEP'
+ Save
+ if ($due -gt [DateTimeOffset]::UtcNow) {
+  Write-Host "Put Windows to sleep now. Wake after $($due.ToLocalTime().ToString('HH:mm:ss')). Collection runs automatically."
+  $last = [DateTimeOffset]::UtcNow
+  while ($last -lt $due.AddSeconds(8)) {
+   Start-Sleep -Milliseconds 500
+   $now = [DateTimeOffset]::UtcNow
+   if (($now - $last).TotalSeconds -gt 4 -and $now -ge $due) { Start-Sleep -Seconds 5 }
+   $last = $now
+  }
+ }
+ $observedFile = Join-Path $powerWork 'observed.json'
+ $observed = if (Test-Path -LiteralPath $observedFile) { Read-Json $observedFile } else {
+  (& $powerScript -Action Collect -AttemptId $id) | ConvertFrom-Json
+ }
+ $result.steps.sleep = $observed
+ $result.steps.sleepNetwork = @{ offlineAtArm=$result.steps.sleepArm.offlineAtStart; offlineAfterWake=(Test-Offline); whileAsleep='UNOBSERVED' }
+ Save
+ if (-not $result.steps.wakeRecovery) {
+  if ($observed.nativeObservation -in @('MATCHED_ACTION_CENTER_HISTORY','MATCH_NOT_OBSERVED')) {
+   $origin = Open-Workspace wake-app
+   $history = if ($observed.nativeObservation -eq 'MATCHED_ACTION_CENTER_HISTORY') { 'observed' } else { 'not-observed' }
+   Run-Driver observation-restart $origin $history $armFile
+   $result.steps.wakeRecovery = Read-Json (Join-Path $log 'observation-restart.out')
+   Save
+  }
+ }
+}
+try {
  $shell = New-Object -ComObject Shell.Application
  $location=0; $rootLocation=0; $hwnd=0
  $desktop = $shell.Windows().FindWindowSW([ref]$location,[ref]$rootLocation,8,[ref]$hwnd,1).Document.Application
@@ -120,99 +369,68 @@ try {
  $installer = Join-Path $work 'AcademIQ-workflow-setup.exe'
  $stage = Join-Path $release 'stage'
  Check (Test-Path -LiteralPath (Join-Path $stage 'app\src\portable\packaging\native_reminder_delivery.cjs')) 'Release stage is missing native delivery'
- $manifest = Get-Content -Raw -LiteralPath (Join-Path $release 'release-manifest.json') | ConvertFrom-Json
+ $manifest = Read-Json (Join-Path $release 'release-manifest.json')
  $licenseHash = $manifest.components.licenseBundleSha256
  Check ($licenseHash -cmatch '^[0-9a-f]{64}$') 'Release manifest is missing the licence bundle'
- & $nsis "/DINSTALL_ROOT=$app" "/DSTAGE_DIR=$stage" "/DAPP_VERSION=2.0.0" "/DOUTPUT_EXE=$installer" "/DUNINSTALL_KEY=$keyName" '/DDISPLAY_NAME=AcademIQ (native workflow test)' "/DICON_PATH=$icon" "/DNOTIFICATION_AUMID=$aumid" $nsi > (Join-Path $work 'nsis.log')
- Check ($LASTEXITCODE -eq 0) 'Isolated installer did not build'
- Start-App install $installer '/S'
- Wait-App install
- Check ((Get-ItemProperty -LiteralPath $key).InstallLocation -eq $app) 'Unexpected install location'
- $installedLicenseHash = (Get-FileHash -LiteralPath (Join-Path $app 'THIRD_PARTY_LICENSES.txt')).Hash.ToLowerInvariant()
- Check ($installedLicenseHash -ceq $licenseHash) 'Installed licence bundle differs from the manifest'
- $result.steps.payload = [ordered]@{ releaseInstallerSha256=$manifest.installerSha256; scopedInstallerSha256=(Get-FileHash -LiteralPath $installer).Hash.ToLowerInvariant(); installedLicenseSha256=$installedLicenseHash }
- Start-App seed $exe ('seed-and-verify-v18 --baseDir "'+$userData+'"')
- Wait-App seed 40
- $seed = Get-Content -Raw -LiteralPath (Join-Path $work 'seed.out') | ConvertFrom-Json
- Check ($seed.ok -and $seed.edgeChecked) 'Ordinary-user fixture could not seed'
- $result.steps.installed = [ordered]@{ordinaryUser=$true; edge=$true; schema=$seed.schemaUserVersion}
- $origin = Open-Workspace start
+ $result.installerSha256 = $manifest.installerSha256
+ Check ((Get-FileHash -LiteralPath (Join-Path $release $manifest.installerFile)).Hash -ieq $manifest.installerSha256) 'Release installer hash mismatch'
+ if ($Resume) { Read-Previous $manifest }
+ if ($result.stage -eq 'COMPLETE' -and $result.steps.uninstall.installDirectoryRemoved -and
+  -not (Test-Path -LiteralPath $app) -and -not (Test-Path -LiteralPath $key)) { return }
+ $admitted = $true
+ Save
+ Ensure-Installed $manifest
  $result.stage = 'PRODUCT_WORKFLOW'
  Save
  if ($Mode -eq 'Closure') {
-  Run-Driver enable $origin
-  $result.stage = 'AWAITING_WINDOWS_POLICY'
-  Save
-  Write-Host "Open Settings > System > Notifications. Turn off only '$notificationName'."
-  $null = Read-Host 'Press Enter after the test app switch is off'
-  try {
-   Run-Driver denied $origin
-   $denied = Get-Content -Raw -LiteralPath (Join-Path $work 'denied.out') | ConvertFrom-Json
-   $snapshot = Read-Bridge denied-queue query-history
-   Check ($snapshot.ok -and @($snapshot.scheduled | Where-Object { $_.tag -ceq $denied.tag -and $_.group -ceq $group }).Count -eq 0) 'Denied toast unexpectedly queued'
-   $result.steps.denial = $denied | Select-Object setting,inAppAvailable,nativeAttempted,deliveryObserved,cancelledBeforeReenable
-  } catch { $result.steps.denial = @{ failure = $_.Exception.Message } }
-  Write-Host "Turn '$notificationName' back on. Leave other app-specific settings as they were."
-  $dndBefore = Read-Host 'Enter the current Do not disturb setting, on or off'
-  Check ($dndBefore -in @('on','off')) 'Expected the original Do not disturb setting'
-  if ($dndBefore -eq 'off') { Write-Host 'Turn Do not disturb on for the next observation.' }
-  $null = Read-Host 'Press Enter when Do not disturb is on and the test app is not a priority exception'
-  try {
-   Run-Driver quiet $origin
-   $quiet = Get-Content -Raw -LiteralPath (Join-Path $work 'quiet.out') | ConvertFrom-Json
+  Stop-Workspace
+  if ($result.steps.policyRestorePending) { Restore-ScopedNotificationSwitch }
+  $offlineNow = $Offline -and (Test-Offline)
+  if ($Offline -and -not $offlineNow) { Write-Host 'Networking is active. The offline check has been deferred.' }
+  if ($offlineNow -and -not $result.steps.offlineClosed) { Invoke-OfflineObservation }
+  if ($result.steps.offlineClosed -and $result.steps.offlineClosed.historyMatches -in @(0,1) -and $result.steps.offlineClosed.scheduleMatches -eq 0 -and
+   -not $result.steps.offlineRecovery -and -not $result.steps.sleepArm) {
+   Check ($result.steps.offlineClosed.armFile -cmatch '^run-[a-f0-9]{8}\\offline\.json$') 'Invalid offline receipt path'
+   $armPath = Join-Path $work $result.steps.offlineClosed.armFile
+   $origin = Open-Workspace offline-restart
+   $offlineHistory = if ($result.steps.offlineClosed.historyMatches -eq 1) { 'observed' } else { 'not-observed' }
+   Run-Driver observation-restart $origin $offlineHistory $armPath
+   $result.steps.offlineRecovery = Read-Json (Join-Path $log 'observation-restart.out')
+   $result.steps.offlineRecovery | Add-Member -NotePropertyName offlineAtReadback -NotePropertyValue (Test-Offline)
    Stop-Workspace
    Save
-   Write-Host "Watch for the Academic reminder banner across $($quiet.dueAtUtc). AcademIQ is closed."
-   At-Due ([DateTimeOffset]$quiet.dueAtUtc)
-   Check (@(Processes).Count -eq 0) 'AcademIQ was resident during the quiet-hours observation'
-   $banner = Read-Host 'Enter banner, no-banner, or unknown for what you saw'
-   Check ($banner -in @('banner','no-banner','unknown')) 'Expected a banner observation'
-   $history = Read-Bridge quiet-history query-history
-   $matching = @($history.history | Where-Object { $_.tag -ceq $quiet.tag -and $_.group -ceq $group })
-   $result.steps.quietHours = [ordered]@{ ownerConfirmedDoNotDisturb=$true; banner=$banner; historyAvailable=$history.ok; historyMatches=$matching.Count; residentProcessCount=0 }
-  } catch { $result.steps.quietHours = @{ failure = $_.Exception.Message } }
-  $restored = Read-Host "Dismiss the Academic reminder from '$notificationName' if present. Restore Do not disturb to $dndBefore, then enter restored"
-  Check ($restored -eq 'restored') 'Original Do not disturb setting restoration was not confirmed'
-  Save
- }
- if ($Mode -in @('Sleep','Closure')) {
-  if ($Offline) { Check ((ConnectedPhysicalAdapters) -eq 0) 'Networking was up before sleep arming' }
-  if ($Mode -eq 'Closure') {
-   Stop-Workspace
-   $origin = Open-Workspace before-sleep
   }
-  Run-Driver physical $origin ($hash.Substring(0,16))
-  Stop-Workspace
-  $powerScript = Join-Path $root 'tools\verify_winrt_power_transition.ps1'
-  $armed = & $powerScript -Action Arm -Transition Sleep -ExePath $exe -InstalledWorkflowReceipt (Join-Path $work 'armed.json')
-  $result.steps.sleepArm = $armed
-  $result.stage = 'AWAITING_PHYSICAL_SLEEP'
-  Save
-  $answer = Read-Host "Sleep before the due time and wake after it. Check Notification Center for the Academic reminder from '$notificationName'. Enter seen or absent"
-  Check ($answer -in @('seen','absent')) 'Expected the human observation seen or absent'
-  $observed = (& $powerScript -Action Collect -AttemptId $armed.attemptId -ObservedInActionCenter:($answer -eq 'seen')) | ConvertFrom-Json
-  $result.steps.sleep = $observed
-  if ($Offline) {
-   $result.steps.offlineEndpointsVerified = ((ConnectedPhysicalAdapters) -eq 0)
-   Check ($result.steps.offlineEndpointsVerified) 'Networking was up at collection'
-   $offlineAnswer = Read-Host 'Did networking remain disconnected throughout the drill? Enter yes or no'
-   $result.steps.offlineThroughoutOwnerObserved = ($offlineAnswer -eq 'yes')
+  if ($Physical -and (-not $Offline -or $offlineNow) -and $result.steps.sleep -and
+   (-not $result.steps.sleep.powerIntervalSpansDue -or $result.steps.sleep.runningAcademIQProcessCount -ne 0)) {
+   $result.steps.previousSleepAttempts = @($result.steps.previousSleepAttempts | Where-Object { $_ }) + @($result.steps.sleep)
+   foreach ($field in @('sleepArm','sleep','sleepNetwork','wakeRecovery')) { $result.steps.Remove($field) }
+   Save
   }
-  Save
-  $origin = Open-Workspace wake-app
-  $history = if ($observed.nativeObservation -eq 'MATCHED_ACTION_CENTER_HISTORY') { 'observed' } else { 'not-observed' }
-  Run-Driver physical-restart $origin $history
-  $result.steps.wakeRecovery = Get-Content -Raw -LiteralPath (Join-Path $work 'physical-restart.out') | ConvertFrom-Json
-  Check ($observed.powerIntervalSpansDue -eq $true) 'No qualifying power interval was recorded'
-  Check ($observed.runningAcademIQProcessCount -eq 0) 'AcademIQ was resident at wake collection'
-  if ($Offline) { Check ($result.steps.offlineThroughoutOwnerObserved) 'Continuous offline operation was not confirmed' }
-  if ($Mode -eq 'Closure') {
-   Check ($result.steps.denial.setting -like 'Disabled*') 'Windows app-level notification denial was not verified'
-   Check ($result.steps.quietHours.banner -eq 'no-banner' -and $result.steps.quietHours.historyAvailable -and $result.steps.quietHours.historyMatches -eq 1) 'Do not disturb behaviour was not verified'
+  $canArm = $Physical -and (-not $Offline -or $offlineNow)
+  if (($canArm -or $result.steps.sleepArm) -and (-not $result.steps.sleep -or -not $result.steps.wakeRecovery)) { Invoke-PhysicalObservation }
+  if (-not $result.steps.denial -and -not ($result.steps.sleepArm -and -not $result.steps.sleep)) {
+   Invoke-DenialObservation
   }
-  $result.stage = 'COMPLETE'
+  $remaining = @()
+  if (-not $result.steps.denial) { $remaining += 'WINDOWS_APP_DENIAL' }
+  if ($result.steps.policyRestorePending) { $remaining += 'SCOPED_NOTIFICATION_SETTING_RESTORE' }
+  if (-not $result.steps.quietHours) { $remaining += 'DO_NOT_DISTURB_OBSERVATION' }
+  if (-not $result.steps.offlineRecovery.observedByProduct -or $result.steps.offlineClosed.historyMatches -ne 1) {
+   $remaining += 'CLOSED_APP_OFFLINE_DELIVERY'
+  }
+  if (-not $result.steps.sleep.powerIntervalSpansDue -or $result.steps.sleep.runningAcademIQProcessCount -ne 0 -or -not $result.steps.wakeRecovery) {
+   $remaining += 'PHYSICAL_SLEEP_AND_RECOVERY'
+  }
+  $result.remaining = $remaining
+  $result.stage = if ($remaining.Count) { 'PAUSED' } else { 'COMPLETE' }
   return
  }
+ if ($Mode -eq 'Sleep') {
+  Invoke-PhysicalObservation
+  $result.stage = if ($result.steps.sleep.powerIntervalSpansDue -and $result.steps.wakeRecovery) { 'COMPLETE' } else { 'UNVERIFIED' }
+  return
+ }
+ $origin = Open-Workspace start
  if ($Mode -eq 'Release') {
   $sampler = Start-ResourceSample
   Start-Sleep -Milliseconds 800
@@ -275,8 +493,9 @@ try {
  $result.stage='STOP'
 } finally {
  try {
-  Stop-Workspace
-  if ((Test-Path -LiteralPath $key) -and (Test-Path -LiteralPath (Join-Path $app 'uninstall.exe'))) {
+  if ($admitted) { Stop-Workspace }
+  if ($admitted -and ($Mode -ne 'Closure' -or $result.stage -eq 'COMPLETE') -and
+    (Test-Path -LiteralPath $key) -and (Test-Path -LiteralPath (Join-Path $app 'uninstall.exe'))) {
    Check ((Get-ItemProperty -LiteralPath $key).InstallLocation -eq $app) 'Scoped uninstall identity mismatch'
    $registeredAtUninstall = Test-Path -LiteralPath "HKCU:\Software\Classes\AppUserModelId\$aumid"
    Start-App uninstall (Join-Path $app 'uninstall.exe') '/S'
@@ -294,8 +513,11 @@ try {
   $result.stage='STOP'
   $result.cleanupFailure=$_.Exception.Message
  }
- Save
- Write-Host "Windows verification: $($result.stage). Receipt: $(Join-Path $work 'receipt.json')"
+ try {
+  if ($admitted) { Save }
+ } finally { $lock.Dispose() }
+ Write-Host "Windows verification: $($result.stage). Receipt: $statePath"
+ if ($result.remaining) { Write-Host ('Pending: ' + ($result.remaining -join ', ')) }
  if ($result.stage -eq 'STOP') {
   throw ((@($result.failure, $result.cleanupFailure) | Where-Object { $_ }) -join ' / ')
  }
