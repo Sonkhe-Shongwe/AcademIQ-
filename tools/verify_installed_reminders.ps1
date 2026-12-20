@@ -4,7 +4,9 @@ param(
  [ValidateSet('Awake','Sleep','Closure','Release')][string]$Mode = 'Awake',
  [switch]$Offline,
  [switch]$Resume,
- [switch]$Physical
+ [switch]$Physical,
+ [switch]$VerifyLocalAI,
+ [switch]$VerifyAwake
 )
 $ErrorActionPreference = 'Stop'
 $root = (Get-Location).Path
@@ -21,7 +23,7 @@ function Test-Offline {
    $_.DestinationPrefix -in @('0.0.0.0/0','::/0') -and $_.InterfaceIndex -in $online
   }).Count -eq 0
 }
-if (($Resume -or $Physical) -and $Mode -ne 'Closure') { throw 'Resume and Physical are available in Closure mode' }
+if (($Resume -or $Physical -or $VerifyLocalAI -or $VerifyAwake) -and $Mode -ne 'Closure') { throw 'Resume options are available in Closure mode' }
 if ($Offline -and $Mode -ne 'Closure' -and -not (Test-Offline)) { throw 'Disconnect networking before this offline target run.' }
 $work = Join-Path $root ".academiq-local\$Attempt"
 $release = Join-Path $root ".academiq-local\release-builds\$BuildId"
@@ -136,6 +138,7 @@ function Read-Previous($manifest) {
   $previous = Read-Json $statePath
   Check ($previous.buildId -ceq $BuildId -and $previous.attempt -ceq $Attempt -and $previous.ownerSid -ceq $ownerSid -and
    $previous.installerSha256 -ceq $manifest.installerSha256) 'Resume identity or build does not match'
+  [IO.File]::Copy($statePath,(Join-Path $log 'resume-input.json'))
   foreach ($entry in $previous.steps.PSObject.Properties) { $result.steps[$entry.Name] = $entry.Value }
   $result.stage = $previous.stage
   return
@@ -307,6 +310,24 @@ function Invoke-OfflineObservation {
  $result.steps.offlineClosed = @{ historyMatches=$delivery; scheduleMatches=$queued; residentProcessCount=0; network=$network; armFile=(Split-Path -Leaf $log)+'\offline.json' }
  Save
 }
+function Invoke-AwakeObservation {
+ $armPath = Join-Path $log 'awake.json'
+ $origin = Open-Workspace awake-app
+ Run-Driver awake $origin ($hash.Substring(0,16)) $armPath
+ $arm = Read-Json $armPath
+ $launcher = @(Processes | Where-Object Name -eq 'AcademIQ.exe')
+ Check ($launcher.Count -eq 1) 'Ordinary installed launcher unavailable before the due time'
+ At-Due ([DateTimeOffset]$arm.dueAtUtc)
+ $stillRunning = @(Processes | Where-Object ProcessId -eq $launcher[0].ProcessId)
+ Check ($stillRunning.Count -eq 1) 'Installed launcher stopped during the due-time observation'
+ $history = Read-Bridge awake-history query-history
+ $matched = @($history.history | Where-Object { $_.tag -ceq $arm.closedTag -and $_.group -ceq $group })
+ $scheduled = @($history.scheduled | Where-Object { $_.tag -ceq $arm.closedTag -and $_.group -ceq $group })
+ Check ($history.ok -and $matched.Count -eq 1 -and $scheduled.Count -eq 0) 'Expected one scheduled notification to reach Windows history with the app running'
+ $result.steps.awakeDue = @{ historyMatches=1; scheduleMatches=0; sameLauncherAcrossDue=$true }
+ Stop-Workspace
+ Save
+}
 function Invoke-PhysicalObservation {
  $powerScript = Join-Path $root 'tools\verify_winrt_power_transition.ps1'
  if (-not $result.steps.sleepArm) {
@@ -325,7 +346,8 @@ function Invoke-PhysicalObservation {
    Run-Driver physical $origin ($hash.Substring(0,16)) $armFile
   }
   Stop-Workspace
-  $null = & $powerScript -Action Arm -AttemptId $id -Transition Sleep -ExePath $exe -InstalledWorkflowReceipt $armFile -InformationAction Ignore
+  # Stream redirection works in Windows PowerShell 5.1 without setting an action preference.
+  $null = & $powerScript -Action Arm -AttemptId $id -Transition Sleep -ExePath $exe -InstalledWorkflowReceipt $armFile 6>$null
  }
  $arm = Read-Json $armPath
  $due = [DateTimeOffset]$arm.dueAtUtc
@@ -408,6 +430,15 @@ try {
   }
   $canArm = $Physical -and (-not $Offline -or $offlineNow)
   if (($canArm -or $result.steps.sleepArm) -and (-not $result.steps.sleep -or -not $result.steps.wakeRecovery)) { Invoke-PhysicalObservation }
+  if ($VerifyLocalAI -and -not $result.steps.localAI) {
+   Stop-Workspace
+   $origin = Open-Workspace ai-workspace
+   Run-Driver local-ai $origin $manifest.components.modelSha256
+   $result.steps.localAI = Read-Json (Join-Path $log 'local-ai.out')
+   Stop-Workspace
+   Save
+  }
+  if ($VerifyAwake -and -not $result.steps.awakeDue) { Invoke-AwakeObservation }
   if (-not $result.steps.denial -and -not ($result.steps.sleepArm -and -not $result.steps.sleep)) {
    Invoke-DenialObservation
   }

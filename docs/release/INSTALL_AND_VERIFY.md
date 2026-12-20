@@ -95,15 +95,15 @@ Expected JSON output: `{"app":"AcademIQ","version":"2.0.0","schemaVersion":18,..
 
 ## 5. Combined Windows Acceptance (FX-14, TG02-E05 and FX-32)
 
-For the interrupted EV-0503 session, the runner already recovered the quiet-hours and install/uninstall evidence. It also verified app-level denial by changing only the isolated app's switch in Windows Settings and restoring it after WinRT readback. Save other work and disconnect Wi-Fi and Ethernet. From Administrator PowerShell at the primary clone root, resume the existing local attempt:
+The existing attempt already verified quiet hours, Windows app-level denial, the ordinary-user lifecycle, and closed-app delivery and restart recovery while disconnected. Only the physical transition remains. Save other work and resume the same attempt from Administrator PowerShell at the primary clone root:
 
 ```powershell
-.\tools\verify_installed_reminders.ps1 -BuildId acceptance-v2-c -Mode Closure -Attempt nwf-01800029eb -Resume -Offline -Physical
+.\tools\verify_installed_reminders.ps1 -BuildId acceptance-v2-c -Mode Closure -Attempt nwf-01800029eb -Resume -Physical
 ```
 
-The runner first checks offline delivery with AcademIQ closed. When it prints the sleep prompt, put Windows to sleep and wake it after the displayed local time. Collection, restart recovery and scoped uninstall run automatically. Reconnect after the runner prints the receipt path. There are no confirmation responses to enter.
+Leave networking in its usual state. When the runner prints the sleep instruction, choose **Start → Power → Sleep** and wake the computer after the displayed local time. Collection, restart recovery and scoped uninstall run automatically when the observations pass. There are no confirmation responses to enter.
 
-The original receipt stays intact. The runner records progress in `.academiq-local/nwf-01800029eb/closure.json` and skips completed checks when resumed. It samples physical adapter and default-route state during the awake offline check. Windows event logs and WinRT history provide separate evidence at wake. Network state while the host sleeps and human sightings are recorded as unobserved. A missing qualifying power event leaves the physical check open.
+The original receipt stays intact. The runner records progress in `.academiq-local/nwf-01800029eb/closure.json` and skips completed checks when resumed. Windows event logs and WinRT history provide separate evidence at wake. Network state while the host sleeps and human sightings are recorded as unobserved. A missing qualifying power event leaves the physical check open. [Closure matrix](../evidence/2026-12-20-EV-0505-v2-closure-matrix.md)
 
 ### Standalone Windows bridge probe
 

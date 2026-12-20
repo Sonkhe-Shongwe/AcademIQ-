@@ -6,7 +6,7 @@
 
 ## 1. Reproducible Windows Per-User Release Build
 
-Follow the [pinned offline build](INSTALL_AND_VERIFY.md#1-reproducible-build-from-source-offline-r0). EV-0501 verified two byte-identical installers and full 157-file inventories from the adopted tracked bundle. The new installer SHA-256 is 6dad11697be12b3637c5e4897d9e9093c3549f4f78fe552ae59262fae32e2e53. The EV-0500 pins below remain historical. See [EV-0501](../evidence/2026-12-20-EV-0501-owner-transfer-windows-lifecycle-and-release-reproducibility.md).
+Follow the [pinned offline build](INSTALL_AND_VERIFY.md#1-reproducible-build-from-source-offline-r0). EV-0503 produced two byte-identical licensed installers with 159-entry inventories. EV-0505 matched every inventory entry and confirmed the 147 tracked payload files match the current source. The retained installer SHA-256 is `2eb3d53dcf7559ec3f774171186b6859cd4ce30a11d7bf896756c5e5738956f7`. The EV-0500 pins below remain historical. See [EV-0505](../evidence/2026-12-20-EV-0505-v2-closure-matrix.md).
 
 ### Historical Release Artifact Digests (`EV-0500`, `2026-12-18T09:08:32.792Z`)
 Outputs are written under Git-ignored `.academiq-local/release/`:

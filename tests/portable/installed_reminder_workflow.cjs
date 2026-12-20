@@ -63,6 +63,55 @@ async function exerciseResources() {
  console.log(JSON.stringify({ extractionState: job.state, workerReaped: true, elapsedMs: job.limits.elapsedMs }));
 }
 
+async function exerciseLocalAI() {
+ const digest = process.argv[5];
+ assert.match(digest, /^[a-f0-9]{64}$/);
+ const module = (await read('/?overview=1')).searchIndex.modules[0];
+ assert.ok(module, 'Installed synthetic module missing');
+ const route = '/?area=organisation&module=' + encodeURIComponent(module.id);
+ const view = async () => (await read(route)).data.scopedModule;
+ let current = await view();
+ const revision = current.documents.revisions.find(item => item.startExtractionTicket);
+ assert.ok(revision, 'Installed synthetic document missing');
+ const requestFields = { operation: 'EXTRACT_FACTS', sourceRevisionId: revision.id };
+ const { provider } = current.organization;
+ assert.equal(provider.id, 'local-neural-embed-v1');
+ assert.equal(provider.modelDigest, digest);
+ assert.equal(provider.offlineOnly, true);
+ assert.equal(provider.externalNetworkAllowed, false);
+ assert.equal(provider.paidFallbackAllowed, false);
+ assert.equal(provider.candidateOnly, true);
+
+ if (current.organization.activeConsent) {
+  await submit(current.tickets.revokeAiConsent, { confirmed: 'yes' });
+  current = await view();
+ }
+ assert.ok(!current.organization.activeConsent);
+ const previousJobs = new Set(current.organization.aiJobs.map(job => job.id));
+ await assert.rejects(() => submit(current.tickets.requestOrganizationProposal, requestFields), /CONSENT_REQUIRED/);
+ current = await view();
+ assert.equal(current.organization.aiJobs.length, previousJobs.size);
+ await submit(current.tickets.grantAiConsent, { confirmed: 'yes' });
+ current = await view();
+ assert.ok(current.organization.activeConsent);
+ await submit(current.tickets.requestOrganizationProposal, requestFields);
+ current = await view();
+ const added = current.organization.aiJobs.filter(job => !previousJobs.has(job.id));
+ assert.equal(added.length, 1);
+ const [job] = added;
+ assert.equal(job.state, 'SUCCEEDED');
+ assert.equal(job.limits.modelDigest, digest);
+ assert.equal(job.limits.reaped, true);
+ assert.equal(job.limits.externalTransferOccurred, false);
+ assert.equal(job.limits.costUsd, 0);
+ const measuredPeak = job.limits.telemetry.workerPeakRssBytes;
+ assert.ok(measuredPeak > 0 && measuredPeak < 250 * 1024 * 1024);
+ const candidates = current.documents.candidates.filter(item => item.job_id === job.id);
+ assert.ok(candidates.length > 0 && candidates.every(item => item.review_state === 'PENDING'));
+ console.log(JSON.stringify({ provider: provider.id, modelDigest: digest, consentRequired: true, state: job.state,
+  candidateCount: candidates.length, allPendingReview: true, workerReaped: true, workerPeakRssBytes: measuredPeak, costUsd: 0 }));
+}
+
 async function exercise() {
  const initial = await read();
  assert.equal(initial.data.nativeReminders.enabled, false);
@@ -185,12 +234,15 @@ async function verifyDenied() {
   deliveryObserved: false, cancelledBeforeReenable: true, tag: tag(item) }));
 }
 
-async function prepareObservation(physical) {
+async function prepareObservation(kind) {
+ const physical = kind === 'physical';
  const scope = process.argv[5];
  assert.match(scope, /^[0-9a-f]{16}$/);
  const attempt = physical ? path.basename(receiptPath, '.json') : path.basename(path.dirname(receiptPath));
  assert.match(attempt, /^(?:physical-[a-f0-9]{16}|run-[a-f0-9]{8})$/);
- const customLabel = (physical ? 'Physical sleep control ' : 'Closed offline control ') + attempt;
+ const customLabel = {
+  physical: 'Physical sleep control ', offline: 'Closed offline control ', awake: 'Running app control '
+ }[kind] + attempt;
  const state = await enable();
  if (!state.data.page.items.some(item => item.target.label === customLabel)) {
   await submit(state.tickets.createCustomReminder, { ...explicit(Date.now() + (physical ? 70_000 : 20_000)), customLabel });
@@ -218,8 +270,9 @@ async function recoverObservation() {
 }
 
 const stages = {
- exercise, resources: exerciseResources, restart, activate, denied: verifyDenied,
- offline: () => prepareObservation(false), physical: () => prepareObservation(true), 'observation-restart': recoverObservation
+ exercise, resources: exerciseResources, 'local-ai': exerciseLocalAI, restart, activate, denied: verifyDenied,
+ offline: () => prepareObservation('offline'), physical: () => prepareObservation('physical'),
+ awake: () => prepareObservation('awake'), 'observation-restart': recoverObservation
 };
 (Object.hasOwn(stages, mode) ? stages[mode]() : Promise.reject(Error('Unknown installed workflow stage')))
  .catch(error => { console.error(error.message); process.exitCode = 1; });
