@@ -560,6 +560,7 @@ async function serveInteractive(args) {
   workspaceId,
   selectionRegistry: createSelectionRegistry(),
   handles: [],
+  localFileImport: true,
   custodyScope: runScope,
   createNativeReminders: worker => createNativeReminderDelivery({
    worker, preferences,

@@ -1,7 +1,7 @@
 param(
  [ValidatePattern('^[a-z][a-z0-9-]{2,23}$')][string]$Attempt = ('nwf-' + [Guid]::NewGuid().ToString('N').Substring(0, 10)),
  [ValidatePattern('^[a-z0-9][a-z0-9-]{0,39}$')][Parameter(Mandatory=$true)][string]$BuildId,
- [ValidateSet('Awake','Sleep','Closure','Release')][string]$Mode = 'Awake',
+ [ValidateSet('Awake','Sleep','Closure','Release','Document')][string]$Mode = 'Awake',
  [switch]$Offline,
  [switch]$Resume,
  [switch]$Physical,
@@ -184,7 +184,7 @@ function Ensure-Installed($manifest) {
  $installedLicenseHash = (Get-FileHash -LiteralPath (Join-Path $app 'THIRD_PARTY_LICENSES.txt')).Hash.ToLowerInvariant()
  Check ($installedLicenseHash -ceq $manifest.components.licenseBundleSha256) 'Installed licence bundle differs from the manifest'
  $result.steps.payload = [ordered]@{ releaseInstallerSha256=$manifest.installerSha256; scopedInstallerSha256=(Get-FileHash -LiteralPath $installer).Hash.ToLowerInvariant(); installedLicenseSha256=$installedLicenseHash }
- if (-not $result.steps.installed) {
+ if (-not $result.steps.installed -and $Mode -ne 'Document') {
   if ($result.steps.reconciled.priorInstall -and (Test-Path -LiteralPath $userData)) {
    $result.steps.installed = $result.steps.reconciled.priorInstall
   } else {
@@ -473,6 +473,13 @@ try {
   return
  }
  $origin = Open-Workspace start
+ if ($Mode -eq 'Document') {
+  Run-Driver local-document $origin
+  $result.steps.localDocument = Read-Json (Join-Path $log 'local-document.out')
+  $result.steps.installed = [ordered]@{ordinaryUser=$true; initialSetupThroughProduct=$true}
+  $result.stage = 'COMPLETE'
+  return
+ }
  if ($Mode -eq 'Release') {
   $sampler = Start-ResourceSample
   Start-Sleep -Milliseconds 800

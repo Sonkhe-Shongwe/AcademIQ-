@@ -120,6 +120,7 @@ function renderDocumentReview(a, q, ui, m, active) {
  const sources = a.workspaceRead('sources', m.id, '', 50);
  const docSources = sources.filter(s => s.kind === 'DOCUMENT' && !s.archived);
  const handles = ui.documents.listHandles();
+ const localFileImport = !!ui.documents.localFileImport;
  const revisionsBySource = new Map(sources.filter(s=>s.kind==='DOCUMENT').map(s=>[s.id,a.revisionsForSource(s.id,m.id,'',50)]));
 
  const sourceListHtml = ul(
@@ -146,21 +147,23 @@ function renderDocumentReview(a, q, ui, m, active) {
    : '';
 
  const importForm =
-  active && docSources.length && handles.length
+  active && docSources.length && (handles.length || localFileImport)
    ? form(
       'ImportDocument',
-      { moduleId: m.id },
+      { moduleId: m.id, ...(localFileImport ? { localFile: true } : {}) },
       '<label for="doc-import-source">Document source</label><select id="doc-import-source" name="sourceId">' +
        options(docSources.map(s => ({ id: s.id, label: s.title }))) +
        '</select>' +
-       '<label for="doc-import-handle">Staged document selection</label><select id="doc-import-handle" name="fileSelectionHandle">' +
-       options(handles.map(h => ({ id: h.handle, label: h.label }))) +
-       '</select>' +
+       (localFileImport
+        ? '<label for="doc-import-file">Local file (PDF, TXT or MD, up to 8 MiB)</label><input id="doc-import-file" type="file" name="document" accept=".pdf,.txt,.md" required>'
+        : '<label for="doc-import-handle">Staged document selection</label><select id="doc-import-handle" name="fileSelectionHandle">' +
+          options(handles.map(h => ({ id: h.handle, label: h.label }))) + '</select>') +
        input('effectiveDate', 'Effective date (optional)', '', 'date'),
-      'Import staged document'
+      localFileImport ? 'Import document' : 'Import staged document'
      )
    : active
-     ? '<p class="muted">Register/associate a DOCUMENT source and stage a file selection handle to import.</p>'
+     ? '<p class="muted">' + (localFileImport ? 'Register or associate a document source before importing a file.' :
+       'Register or associate a document source and stage a file to import.') + '</p>'
      : '';
 
  let body = section(
@@ -169,7 +172,8 @@ function renderDocumentReview(a, q, ui, m, active) {
    registerForm +
    associateForm +
    importForm +
-   '<small>Private staged selection handles only; filesystem paths are never exposed to the workspace.</small>'
+   '<small>' + (localFileImport ? 'Files are imported into this workspace on your device.' :
+    'Staged selections keep filesystem paths private.') + '</small>'
  );
 
  // Revisions + Extraction Jobs

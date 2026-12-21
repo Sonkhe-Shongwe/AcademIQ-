@@ -5,6 +5,7 @@ interface SignedFormProps {
   ticket: string | null | undefined;
   className?: string;
   id?: string;
+  encType?: 'multipart/form-data';
   children?: React.ReactNode;
   submitLabel?: string;
   submittingLabel?: string;
@@ -18,6 +19,7 @@ export function SignedForm({
   ticket,
   className = 'v2-form',
   id,
+  encType,
   children,
   submitLabel,
   submittingLabel,
@@ -46,7 +48,7 @@ export function SignedForm({
   };
 
   return (
-    <form method="post" action="/command" className={className} id={id} onSubmit={handleSubmit} aria-busy={submitting || undefined}>
+    <form method="post" action="/command" encType={encType} className={className} id={id} onSubmit={handleSubmit} aria-busy={submitting || undefined}>
       <input type="hidden" name="ticket" value={ticket} />
       {children}
       {submitLabel && (

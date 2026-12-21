@@ -78,6 +78,10 @@ function createSelectionRegistry() {
    const entry = items.get(handle);
    if (!entry) fail('PERMISSION_DENIED');
    return entry;
+  },
+  release(handle) {
+   assertSafeHandle(handle);
+   items.delete(handle);
   }
  });
 }

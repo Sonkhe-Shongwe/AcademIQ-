@@ -8,7 +8,7 @@ This guide documents how to reproducibly build, checksum-verify, install, upgrad
 
 ### Prerequisites
 - 64-bit Windows 10 or Windows 11 (ordinary user account; Administrator rights are **not** required to install or run the application)
-- Node.js `v24+` (only needed to rebuild from source; end users do **not** need Node.js installed)
+- Node.js `v24+` for building and verifying a retained release. The Windows installer includes its own runtime.
 - Local offline packaging cache in `.academiq-local/` (contains pinned `makensis.exe` 3.13, bundled `node.exe` v24.22.0, and `v16_custody_worker.exe`), plus .NET SDK 10.0.404 for its deterministic Roslyn compiler and the Windows .NET Framework 4.x reference assemblies
 
 ### Build from Administrator PowerShell
@@ -26,29 +26,13 @@ The build creates .academiq-local/release-builds/local-v2-first. Use a new ID fo
 
 ## 2. Checksum Verification
 
-For a new build, compare the installer hash with its own release manifest. Both EV-0501 builds produced **6dad11697be12b3637c5e4897d9e9093c3549f4f78fe552ae59262fae32e2e53** under identical local inputs. The table below preserves the earlier EV-0500 artifact pins. See [EV-0501](../evidence/2026-12-20-EV-0501-owner-transfer-windows-lifecycle-and-release-reproducibility.md).
+The retained local delivery is `.academiq-local/release-builds/v2-local-delivery-c/academiq-v2.0.0-setup.exe`. The matching same-host rebuild is `v2-local-delivery-d`. From Administrator PowerShell in the primary clone, verify the file inventories, checkout matches and installer bytes:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\.academiq-local\release-builds\local-v2-first\academiq-v2.0.0-setup.exe
+node tools/build_windows_release.cjs --verify v2-local-delivery-c v2-local-delivery-d
 ```
 
-| File | Size (bytes) | Expected SHA-256 |
-| --- | ---: | --- |
-| `academiq-v2.0.0-setup.exe` | `36,958,499` | `03ecf523a2741814fff3042f6bc3c4769a98ebf303d5d45298247fa0084090ea` |
-| `stage/AcademIQ.exe` | — | `b47e109c3eaaa3b20f45ce938c27a505c9ab7b686bb7de9f9d3f93518ad5fd4a` |
-| `stage/THIRD_PARTY_NOTICES.txt` | — | `6bae5b4391e37c1e056fc1ac0d80b4455a883f0db941cc97320f433a3e5260cd` |
-| `stage/runtime/node.exe` | — | `ba93f9a70bd86fce3ebbb39ec758501458453467aa92a34a0a3602d1e3fc2b9c` |
-| `stage/native/v16_custody_worker.exe` | `2,355,712` | `314b8b222f0ca1bd2a09ee3bdc8d2a1fce4dbd8f4ac760e077f1a98b3d224575` |
-| `stage/app/.../academiq-v2.js` | `~573.69 kB` | `0b8b4dc43d8b8fb372972a332aa39d84d8b9c285ad6b67cc2f4b1c04d38892e3` |
-| `stage/app/.../academiq-v2.css` | `~49.60 kB` | `bb69b4952caeac27cf9d9ce9030075295f06ef855c91df6bf32ec6a4ddfee74f` |
-| `stage/app/.../academiq_org_embed_v1.json` | — | `d08822e570304760fb7ce9eacc25efd70a914e9fab312d6b5e45869237d3b235` |
-| `stage/academiq.ico` | — | `0cec08585a5a1959638e5b78dcdfc2326fe50414206047773acb6f5c73aa91dc` |
-
-Also check CLI metadata cleanly without modifying any user data:
-```powershell
-.\.academiq-local\release-builds\local-v2-first\stage\AcademIQ.exe --version
-```
-Expected JSON output: `{"app":"AcademIQ","version":"2.0.0","schemaVersion":18,...}`.
+The 159-entry inventory and installer hash are recorded in the [EV-0507 review packet](../evidence/2026-12-21-EV-0507-local-delivery-and-independent-review.md). Earlier binaries remain recorded at their own hashes. [EV-0505](../evidence/2026-12-20-EV-0505-v2-closure-matrix.md)
 
 ---
 
@@ -56,7 +40,7 @@ Expected JSON output: `{"app":"AcademIQ","version":"2.0.0","schemaVersion":18,..
 
 1. **Install (Per-User, Non-Elevated):**
    ```powershell
-   .\.academiq-local\release-builds\local-v2-first\academiq-v2.0.0-setup.exe
+   .\.academiq-local\release-builds\v2-local-delivery-c\academiq-v2.0.0-setup.exe
    ```
    - Installs strictly under `%LOCALAPPDATA%\AcademIQ`.
    - Registers under `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\AcademIQ`.
@@ -65,7 +49,7 @@ Expected JSON output: `{"app":"AcademIQ","version":"2.0.0","schemaVersion":18,..
 
 2. **Launch:**
    - Open **AcademIQ** from the Start Menu or Desktop shortcut (or run `%LOCALAPPDATA%\AcademIQ\AcademIQ.exe`).
-   - On launch, `AcademIQ.exe` starts an offline loopback server on `127.0.0.1:0`, reconciles any crashed/sleep-interrupted `ISSUED` reminder dispatches (`UNKNOWN` fencing), registers the per-user WinRT notification AUMID (`AcademIQ.Desktop`), and opens `/?overview=1` in your default browser.
+   - The launcher opens the workspace in your default browser on a private loopback address. In Documents, register or associate a source for the module, then select a PDF, TXT or MD file up to 8 MiB. The app imports it into the local workspace. Windows notifications are available from the Reminders opt-in.
 
 3. **In-Place Upgrade:**
    - Run a newer `academiq-v<next>-setup.exe`. It updates binaries cleanly while leaving `%LOCALAPPDATA%\AcademIQ\userdata` (SQLite `v18` database, NTFS-ACL staged files, backups) intact.
@@ -81,44 +65,12 @@ Expected JSON output: `{"app":"AcademIQ","version":"2.0.0","schemaVersion":18,..
 
 ## 4. Unsigned Installer Limitations (`R0` Policy)
 
-> [!IMPORTANT]
-> Under AcademIQ's strict **R0 (`$0.00`) additional-cost mandate**, no commercial Authenticode code-signing certificate has been purchased.
-
-- **What this means:**
-  - `academiq-v2.0.0-setup.exe` and `AcademIQ.exe` are **ready for local Windows use, portfolio demonstration, and SHA-256-verified evaluation**.
-  - On external Windows machines (especially after downloading over HTTP/S or cloud drives with Mark-of-the-Web), **Microsoft Defender SmartScreen** will display an *"Windows protected your PC / Unknown publisher"* warning.
-- **Release Classification:**
-  - **Local & Portfolio Release Readiness:** **READY** (verified non-elevated NSIS install/upgrade/uninstall, SHA-256 manifest, `THIRD_PARTY_NOTICES.txt`, Edge UI & WinRT verification).
-  - **Public Internet Distribution Readiness:** **HELD (`P10-C03 / A7`)** until explicit public-release authorization and Authenticode code signing (plus optional Microsoft Store / EV reputation) are funded outside `R0`.
+The unsigned installer is available for local Windows use under the R0 policy. Public distribution remains held under `P10-C03 / A7`. [Release readiness and support](PRODUCTION_RELEASE_CHECKLIST.md#4-release-readiness-classification-r0-policy)
 
 ---
 
 ## 5. Combined Windows Acceptance (FX-14, TG02-E05 and FX-32)
 
-The existing attempt already verified quiet hours, Windows app-level denial, the ordinary-user lifecycle, and closed-app delivery and restart recovery while disconnected. The latest physical attempt registered a keyboard wake before the reminder was due. Use the arm-only path to leave the host idle while Windows handles the scheduled reminder. From Administrator PowerShell at the primary clone root, run:
+Retained evidence covers the ordinary-user lifecycle, Windows app-level denial, quiet hours, scheduled delivery with the app running and closed, offline delivery, and restart recovery. The last physical attempt observed the exact notification and recovered it on restart. The Windows power log recorded an early wake, so sleep spanning the due time remains unverified under TG02-E05.
 
-```powershell
-.\tools\verify_installed_reminders.ps1 -BuildId acceptance-v2-c -Mode Closure -Attempt nwf-01800029eb -Resume -Physical -ArmOnly
-```
-
-Leave networking in its usual state. When the command returns, choose **Start → Power → Sleep**. Once the screen goes dark, leave the keyboard and mouse untouched until after the printed local time. Wake the computer and run the same command again. It collects the existing reminder, checks recovery and handles scoped uninstall when the observations pass. Omitting `-ArmOnly` keeps the automatic collection workflow.
-
-The original receipt stays intact. The runner records progress in `.academiq-local/nwf-01800029eb/closure.json` and skips completed checks when resumed. Windows event logs and WinRT history provide separate evidence at wake. Network state during sleep and human sightings are unobserved by the automatic collector. A missing qualifying power event leaves the physical check open. [Closure matrix](../evidence/2026-12-20-EV-0505-v2-closure-matrix.md) · [Receipt reconciliation](../evidence/2026-12-21-EV-0506-physical-receipt-reconciliation.md)
-
-### Standalone Windows bridge probe
-
-Use Administrator PowerShell in the primary clone. Close AcademIQ and arm a unique test toast. For a staged build, pass the path to its stage/AcademIQ.exe with -ExePath.
-
-```powershell
-.\tools\verify_winrt_power_transition.ps1 -Action Arm -Transition Sleep -DelaySeconds 90
-```
-
-Put Windows to sleep before the displayed due time and wake it after that time. Keep AcademIQ closed. Inspect Notification Center for the toast whose title contains the printed attempt ID, then collect from Administrator PowerShell. Supply -ObservedInActionCenter only after seeing that exact toast.
-
-```powershell
-.\tools\verify_winrt_power_transition.ps1 -Action Collect -AttemptId '<printed attempt ID>'
-```
-
-The engineering shell stays elevated and the bridge uses the ordinary desktop user's token. Arm and collection persist separately under .academiq-local/power-transition. Windows event evidence must show that the transition spanned the due time. An absent or unreadable event produces an unverified interval. The bridge probe covers OS delivery. Product reminder catch-up must also be observed through the installed app. Use -Action Cleanup with the same ID if collection is interrupted. A restart drill requires specific owner approval before running the Restart mode.
-
-See [EV-0501](../evidence/2026-12-20-EV-0501-owner-transfer-windows-lifecycle-and-release-reproducibility.md) for the current lifecycle and acceptance evidence. The earlier EV-0493 Batch A/B runner is historical.
+The owner deferred further manual testing for this acceptance stage. The original receipts and isolated test state remain available for review. [Closure matrix](../evidence/2026-12-20-EV-0505-v2-closure-matrix.md) · [Receipt reconciliation](../evidence/2026-12-21-EV-0506-physical-receipt-reconciliation.md)

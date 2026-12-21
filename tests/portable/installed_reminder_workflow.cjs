@@ -112,6 +112,72 @@ async function exerciseLocalAI() {
   candidateCount: candidates.length, allPendingReview: true, workerReaped: true, workerPeakRssBytes: measuredPeak, costUsd: 0 }));
 }
 
+async function exerciseLocalDocument() {
+ const initial = await read('/');
+ assert.equal(initial.data.programmes.length, 0);
+ await submit(initial.tickets.createProgramme, { label: 'Synthetic Programme', institution: '', qualification: '' });
+ const programme = (await read('/')).data.programmes[0];
+ const programmeRoute = '/?programme=' + encodeURIComponent(programme.id);
+ const beforePeriod = await read(programmeRoute);
+ await submit(beforePeriod.tickets.createPeriod, { label: 'Synthetic Period', startDate: '', endDate: '', zone: 'UTC' });
+ const programmePage = await read(programmeRoute);
+ await submit(programmePage.tickets.registerModule, {
+  label: 'Synthetic Module', code: 'SYN101', creditsMilli: '', startDate: '', endDate: '',
+  homePeriodId: programmePage.data.activePeriods[0].id
+ });
+ const module = (await read('/')).searchIndex.modules[0];
+ const route = '/?area=documents&module=' + encodeURIComponent(module.id);
+ const view = async () => (await read(route)).data.scopedModule;
+ const empty = await view();
+ const title = 'Synthetic course source';
+ await submit(empty.tickets.registerSource, { title });
+ const registered = await view();
+ const available = registered.documents.availableSources.find(source => source.title === title);
+ assert.ok(available);
+ await submit(registered.tickets.associateSource, { sourceId: available.id });
+ const before = await view();
+ assert.equal(before.documents.localFileImport, true);
+ assert.equal(before.documents.handles.length, 0);
+ const source = before.documents.docSources[0];
+ const ticket = before.tickets.importDocument;
+ assert.ok(source && ticket, 'Library file picker could not submit');
+ const moduleHtml = await (await request(module.href)).text();
+ assert.match(moduleHtml, /<input\b[^>]*\bid="doc-import-file"[^>]*\btype="file"/);
+ assert.match(moduleHtml, /enctype="multipart\/form-data"/);
+ const form = (name, content) => {
+  const fields = new FormData();
+  fields.set('ticket', ticket);
+  fields.set('sourceId', source.id);
+  fields.set('document', new Blob([content]), name);
+  return fields;
+ };
+ const post = (fields, requestOrigin = origin) => request('/command', {
+  method: 'POST', redirect: 'manual', headers: { Origin: requestOrigin }, body: fields
+ });
+ const contents = '# Synthetic course revision\nAssignment 2 | Weight: 20% | Due: 2099-10-12\n';
+ assert.equal((await post(form('course.md', contents), 'http://127.0.0.1:65535')).status, 403);
+ const bad = await post(form('wrong.pdf', 'Plain text with a PDF extension'));
+ assert.equal(bad.status, 400);
+ assert.match(await bad.text(), /DOCUMENT_REJECTED/);
+ assert.equal((await view()).documents.revisions.length, before.documents.revisions.length);
+ // A quarantine receipt advances the workspace version. Refresh the signed form.
+ const current = await view();
+ const upload = form('course.md', contents);
+ upload.set('ticket', current.tickets.importDocument);
+ assert.equal((await post(upload)).status, 303);
+ const imported = await view();
+ const previous = new Set(before.documents.revisions.map(item => item.id));
+ const added = imported.documents.revisions.filter(item => !previous.has(item.id));
+ assert.equal(added.length, 1, 'Expected one new document revision from the file picker');
+ assert.equal(added[0].source_id, source.id);
+ await submit(added[0].startExtractionTicket);
+ const extracted = (await view()).documents.jobs.find(job => job.revision_id === added[0].id);
+ assert.ok(['SUCCEEDED', 'PARTIAL'].includes(extracted?.state), 'Installed worker did not complete the imported revision');
+ assert.equal(extracted.limits.reaped, true);
+ console.log(JSON.stringify({ localImport: true, foreignOriginDenied: true, malformedPdfRejected: true,
+  newRevisions: 1, extractionState: extracted.state, workerReaped: true }));
+}
+
 async function exercise() {
  const initial = await read();
  assert.equal(initial.data.nativeReminders.enabled, false);
@@ -270,7 +336,7 @@ async function recoverObservation() {
 }
 
 const stages = {
- exercise, resources: exerciseResources, 'local-ai': exerciseLocalAI, restart, activate, denied: verifyDenied,
+ exercise, resources: exerciseResources, 'local-ai': exerciseLocalAI, 'local-document': exerciseLocalDocument, restart, activate, denied: verifyDenied,
  offline: () => prepareObservation('offline'), physical: () => prepareObservation('physical'),
  awake: () => prepareObservation('awake'), 'observation-restart': recoverObservation
 };

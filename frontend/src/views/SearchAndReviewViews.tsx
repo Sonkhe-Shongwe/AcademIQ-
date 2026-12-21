@@ -330,6 +330,7 @@ export function ReviewPreviewView({ state }: { state: V2State }) {
 
 export function ErrorView({ state }: { state: V2State }) {
   const code = state.data?.errorCode ?? 'REQUEST_FAILED';
+  const message = code === 'DOCUMENT_REJECTED' ? 'Choose a valid PDF, text or Markdown file up to 8 MiB.' : code;
   return (
     <div style={{ display: 'grid', gap: 18, maxWidth: 640 }}>
       <header className="workspace-hero">
@@ -340,7 +341,7 @@ export function ErrorView({ state }: { state: V2State }) {
       <section className="panel" style={{ display: 'grid', gap: 14 }}>
         <div className="notice-banner" data-tone="danger">
           <AlertTriangle size={18} aria-hidden="true" />
-          <p role="alert" style={{ margin: 0, fontWeight: 700 }}>{code}</p>
+          <p role="alert" style={{ margin: 0, fontWeight: 700 }}>{message}</p>
         </div>
         <div>
           <a className="btn btn-secondary" href="/">Return to workspace</a>

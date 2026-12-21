@@ -222,7 +222,7 @@ export function ModuleDocumentsSection({
   query?: Record<string, string>;
 }) {
   const { module: m, active, documents, organization, tickets } = moduleData;
-  const { sources = [], availableSources = [], docSources = [], revisions = [], jobs = [], candidates = [], handles = [] } = documents;
+  const { sources = [], availableSources = [], docSources = [], revisions = [], jobs = [], candidates = [], handles = [], localFileImport = false } = documents;
 
   const find = query.find ?? '';
   const filter = query.review ?? 'all';
@@ -476,28 +476,37 @@ export function ModuleDocumentsSection({
         )}
 
         <div className="dashboard-grid">
-          {active && docSources.length > 0 && handles.length > 0 ? (
+          {tickets.importDocument ? (
             <div className="panel-subtle">
-              <h3 style={{ marginBottom: 10 }}>Import staged document</h3>
-              <SignedForm ticket={tickets.importDocument} submitLabel="Import staged document">
+              <h3 style={{ marginBottom: 10 }}>{localFileImport ? 'Import a local document' : 'Import staged document'}</h3>
+              <SignedForm ticket={tickets.importDocument} encType={localFileImport ? 'multipart/form-data' : undefined}
+                submitLabel={localFileImport ? 'Import document' : 'Import staged document'}>
                 <SelectField
                   label="Document source"
                   name="sourceId"
                   id="doc-import-source"
                   options={docSources.map((s: any) => ({ id: s.id, label: s.title }))}
                 />
-                <SelectField
-                  label="Staged document selection"
-                  name="fileSelectionHandle"
-                  id="doc-import-handle"
-                  options={handles.map((h: any) => ({ id: h.handle, label: h.label }))}
-                />
+                {localFileImport ? (
+                  <label className="field-label" htmlFor="doc-import-file">
+                    <span>Local file (PDF, TXT or MD, up to 8 MiB)</span>
+                    <input id="doc-import-file" type="file" name="document" accept=".pdf,.txt,.md" required />
+                  </label>
+                ) : (
+                  <SelectField
+                    label="Staged document selection"
+                    name="fileSelectionHandle"
+                    id="doc-import-handle"
+                    options={handles.map((h: any) => ({ id: h.handle, label: h.label }))}
+                  />
+                )}
                 <Field label="Effective date (optional)" name="effectiveDate" type="date" />
               </SignedForm>
             </div>
           ) : active ? (
             <div className="empty-state">
-              Register or associate a DOCUMENT source and stage a file selection handle to import.
+              {localFileImport ? 'Register or associate a document source before importing a file.' :
+                'Register or associate a document source and stage a file to import.'}
             </div>
           ) : null}
 
@@ -520,7 +529,8 @@ export function ModuleDocumentsSection({
           )}
         </div>
         <small className="muted" style={{ display: 'block', marginTop: 10 }}>
-          Private staged selection handles only; filesystem paths are never exposed to the workspace.
+          {localFileImport ? 'Files are imported into this workspace on your device.' :
+            'Staged selections keep filesystem paths private.'}
         </small>
       </section>
 

@@ -628,7 +628,7 @@ function buildModuleDetailData(a, q, ui, m, g, ticket) {
   selectedAssessment,
   tasks,
   selectedTask,
-  documents: { sources, availableSources, docSources, revisions, jobs, candidates, handles },
+  documents: { sources, availableSources, docSources, revisions, jobs, candidates, handles, localFileImport: !!ui.documents?.localFileImport },
   updates: { changeSets, reminderOps },
   curriculum: { outline: curriculumOutline, limitError: curriculumLimitError },
   organization: { provider, activeConsent, aiJobs, orgCandidates },
@@ -643,7 +643,8 @@ function buildModuleDetailData(a, q, ui, m, g, ticket) {
    createTask: active ? ticket('CreateTask', { moduleId: m.id }) : null,
    registerSource: active ? ticket('RegisterSource', { moduleId: m.id }) : null,
    associateSource: active && availableSources.length ? ticket('AssociateSource', { moduleId: m.id }) : null,
-   importDocument: active && docSources.length && handles.length ? ticket('ImportDocument', { moduleId: m.id }) : null,
+   importDocument: active && docSources.length && (handles.length || ui.documents?.localFileImport)
+    ? ticket('ImportDocument', { moduleId: m.id, ...(ui.documents.localFileImport ? { localFile: true } : {}) }) : null,
    previewChangeSet: active ? ticket('PreviewChangeSet', { moduleId: m.id }) : null,
    createCurriculumItem: active ? ticket('CreateCurriculumItem', { moduleId: m.id }) : null,
    linkCurriculumItems: active ? ticket('LinkCurriculumItems', { moduleId: m.id }) : null,

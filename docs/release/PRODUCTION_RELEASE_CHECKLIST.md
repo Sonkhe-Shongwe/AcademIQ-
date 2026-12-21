@@ -6,7 +6,7 @@
 
 ## 1. Reproducible Windows Per-User Release Build
 
-Follow the [pinned offline build](INSTALL_AND_VERIFY.md#1-reproducible-build-from-source-offline-r0). EV-0503 produced two byte-identical licensed installers with 159-entry inventories. EV-0505 matched every inventory entry and confirmed the 147 tracked payload files match the current source. The retained installer SHA-256 is `2eb3d53dcf7559ec3f774171186b6859cd4ce30a11d7bf896756c5e5738956f7`. The EV-0500 pins below remain historical. See [EV-0505](../evidence/2026-12-20-EV-0505-v2-closure-matrix.md).
+Current local Windows delivery uses the two matching EV-0507 builds. The verifier checks the installer bytes, exact staged file set, checkout content and SHA-256 inventory without running the installer. The EV-0500 pins below remain historical. [Build and verify](INSTALL_AND_VERIFY.md#2-checksum-verification) · [EV-0507 review packet](../evidence/2026-12-21-EV-0507-local-delivery-and-independent-review.md)
 
 ### Historical Release Artifact Digests (`EV-0500`, `2026-12-18T09:08:32.792Z`)
 Outputs are written under Git-ignored `.academiq-local/release/`:
@@ -61,5 +61,5 @@ See [INSTALL_AND_VERIFY.md](INSTALL_AND_VERIFY.md) for full user instructions. I
 | Readiness Tier | Status | Details & Remaining Gates |
 | --- | --- | --- |
 | **Local & Portfolio Release Readiness** | **READY (`v2.0.0`)** | Approved by owner (`ADR-087`); extended `191`-file `R0` clean (`$0.00`); `52/52` WSL Node + `103/103` Chromium Playwright + `16/16` Windows x64 (`7` suites incl. Stage-2 ONNX & power recovery) + Batch A+B install/upgrade/uninstall/closed-app WinRT + launch self-test (`--version`, `serve --no-open` HTTP `200`). |
-| **Formal Governed Acceptance (`A5/A6`)** | **`9/11` packages (`81.8%`), `25/33` checks (`75.8%`)** | The internal audit records `6/7` active bounded findings. `FX-27` remains nonapplicable under `ADR-080`. Independent `ADR-074` review remains open. Windows confirmed notification delivery and app restart recovery, and `TG02-E05` still requires a qualifying power interval. [Closure matrix](../evidence/2026-12-20-EV-0505-v2-closure-matrix.md) · [Receipt reconciliation](../evidence/2026-12-21-EV-0506-physical-receipt-reconciliation.md) |
+| **Formal Governed Acceptance (`A5/A6`)** | **`9/11` packages (`81.8%`), `25/33` checks (`75.8%`)** | The internal audit records `6/7` active bounded findings. `FX-27` remains nonapplicable under `ADR-080`. Independent `ADR-074` review remains open. Windows confirmed notification delivery and app restart recovery. The physical `TG02-E05` interval remains unverified, with further manual testing deferred at this stage. [EV-0507 review packet](../evidence/2026-12-21-EV-0507-local-delivery-and-independent-review.md) |
 | **Public Internet Distribution Readiness** | **HELD (`P10-C03 / A7`)** | The retained installer is unsigned under the R0 policy. Independent readiness sign-off and explicit owner `A7` authority remain necessary for distribution under the existing policy. |

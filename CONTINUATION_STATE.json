@@ -1897,7 +1897,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0506 reconciles the owner's notification sighting with exact Windows history and installed restart recovery. Windows recorded a keyboard wake before the due time with zero low-power residency. The physical interval remains unverified. EV-0505 retains the installed offline, running-app, AI and release evidence. Independent review is ready using both checkpoints. Formal 9/11 packages and 25/33 checks, internal bounded 6/7, supplemental ANE 9/9.",
+    "evidenceSummary": "EV-0507 completes the installed local file-selection route, pins the R0 v2.0.0 delivery and prepares independent review. EV-0505 and EV-0506 retain actual Windows notification and restart evidence. TG02-E05 remains unverified and the owner deferred manual testing for this stage. Formal 9/11 packages and 25/33 checks, internal bounded 6/7, supplemental ANE 9/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 8 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076), nonapplicable P8-C03/FX-27 (revoked from EV-0487 back to unexecuted under ADR-080), plus P9-P10 checks (6 checks: P9-C01..C03 / FX-28..30 active after EV-0491 engineering verification pending independent review and installed/target obligations; P10-C01..C03 / FX-31..33); target TG03-E05 worker packaging/resource & production corpus accuracy certification deferred to P9/P10 under ADR-077; remaining target TG02/TG04/TG05/TG06/TG08 & ordinary-user Windows obligations deferred to P9/P10 under ADR-078..083.",
@@ -2060,7 +2060,7 @@
     {
       "id": "AQ-P4-PROCESS-CHANNEL",
       "severity": "high",
-      "summary": "EV-0506 retains exact Windows history, an owner-reported sighting and installed restart recovery. The observed screen-off interval ended before the due time. Arm-only verification isolates the remaining qualifying physical sleep case. Independent acceptance remains pending.",
+      "summary": "EV-0506 retains exact Windows history, an owner-reported sighting and installed restart recovery. The observed screen-off interval ended before due time. TG02-E05 remains unverified under the owner-directed deferral of further manual testing. Independent acceptance remains pending.",
       "blockingTarget": "Formal FX-14, TG02 and the remaining installed notification cases of FX-32"
     }
   ],
@@ -2068,7 +2068,7 @@
   "branchOwnership": {
     "activeBranch": "main",
     "ownerAgent": "codex",
-    "leaseAcquiredAt": "2026-12-21T08:20:29.5751902+00:00",
+    "leaseAcquiredAt": "2026-12-21T13:44:54.2233956+00:00",
     "ownedPaths": [],
     "concurrentModificationGuard": true
   },
@@ -2076,8 +2076,8 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "20cf13579229a0ff3a1f5c9c23350454e9162f99",
-      "treeHash": "7bdff3adec245c95dfa8e7d9361d85e188e7cb81",
+      "headSha": "f192dafe94e3ea25934cfb7500dee1eb138783d9",
+      "treeHash": "342ee418e05ee76cf9e0107835fe5541a8a4cdd0",
       "dirty": false,
       "unpushedCommits": 0,
       "remoteSyncState": "in_sync_live",
@@ -2087,7 +2087,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "20cf13579229a0ff3a1f5c9c23350454e9162f99",
+      "remoteHeadSha": "f192dafe94e3ea25934cfb7500dee1eb138783d9",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": true,
@@ -2096,7 +2096,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "Use the EV-0505 closure matrix and EV-0506 receipt reconciliation for independent ADR-074 adjudication of FX-14 and FX-27..FX-33. For TG02-E05 only, resume the existing isolated attempt from Administrator PowerShell with tools/verify_installed_reminders.ps1 -BuildId acceptance-v2-c -Mode Closure -Attempt nwf-01800029eb -Resume -Physical -ArmOnly. Choose Sleep, wake after the displayed due time and run the same command to collect. Preserve earlier evidence and the A7 public distribution hold.",
+  "nextAuthorizedAction": "Deliver the verified local R0 Windows v2.0.0 installer and use EV-0507 with EV-0505 and EV-0506 for independent ADR-074 adjudication of all applicable remaining fixtures. Preserve completed notification and restart evidence. TG02-E05 remains unverified, with manual testing deferred at this stage. Keep the A7 public distribution hold.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2753,6 +2753,10 @@
     {
       "path": "docs/evidence/2026-12-21-EV-0506-physical-receipt-reconciliation.md",
       "role": "Owner-reported notification sighting, native delivery and recovery, exact early-wake diagnosis and power-only retry with independent acceptance and release holds."
+    },
+    {
+      "path": "docs/evidence/2026-12-21-EV-0507-local-delivery-and-independent-review.md",
+      "role": "Current local v2.0.0 delivery, installed private file import, independent review intake, and the owner-deferred physical limitation."
     }
   ],
   "existingGovernance": {
@@ -2785,6 +2789,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "9ad94df362f82e62ecde3bc0f3fd249dfa06f8596b85a5ee3024e64a32a65c8b"
+    "canonicalSha256": "10ec2d8aa4aa1e8cdf3beafbb14435f1d2f389973cec9060b84fb5802bf853fa"
   }
 }

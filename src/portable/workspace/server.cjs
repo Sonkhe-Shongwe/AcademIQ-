@@ -4,6 +4,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const {createHash,createHmac,randomBytes,randomUUID,timingSafeEqual}=require('node:crypto');
 const {openAcademicStore,openAssessmentStore,openPersonalTargetStore,openTaskManagementStore,openTaskDependencyStore,openWorkloadStore,openSessionReminderStore,openCurriculumStore,openAiWorkspaceStore}=require('../core/sqlite_store.cjs');
 const {platformActive}=require('../core/v16_platform_custody.cjs');
+const {MAX:MAX_DOCUMENT_BYTES}=require('../core/file_custody.cjs');
 const {createBoundary,createDispatcher}=require('../core/command_boundary.cjs');
 const {handlers,operations,p2Operations,p2TargetOperations,p2TaskOperations,p2DependencyOperations,p3PlanOperations}=require('../core/academic_records.cjs');
 const {render}=require('./views.cjs');
@@ -27,6 +28,7 @@ const digest=s=>createHash('sha256').update(s).digest('hex');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=(kind,id)=>'/?'+kind+'='+encodeURIComponent(id);
 const nullable=s=>s.trim()||null;
+const localDocumentMedia=new Map([['.pdf','application/pdf'],['.txt','text/plain'],['.md','text/markdown']]);
 function openWorkspaceInternal(file,{assessment=false,personalTargets=false,taskManagement=false,taskDependencies=false,calendar=false}={},session=null,documents=null,updates=null,curriculum=null,organization=null){
  const w=documents?.workspaceId??session?.workspaceId??'workspace',epoch=session?.controller.current()?.epoch;
  const native=organization?.nativeReminders, reminderManagement=!!(session||native);
@@ -39,23 +41,24 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
  const preview=assessment?createAssessmentPreview({boundary,store}):null;
  const sign=s=>createHmac('sha256',secret).update(s).digest('hex');
  const ticket=(action,context,version)=>{const s=Buffer.from(JSON.stringify({action,context,version,commandId:'ui-'+randomUUID()})).toString('base64url');return s+'.'+sign(s);};
- function verify(raw){const [s,h,...rest]=raw.split('.');if(rest.length||!s||!h||!/^[a-f0-9]{64}$/.test(h)||!timingSafeEqual(Buffer.from(h,'hex'),Buffer.from(sign(s),'hex')))throw Error('INVALID_FORM');return JSON.parse(Buffer.from(s,'base64url').toString('utf8'));}
+ function verify(raw){if(typeof raw!=='string')throw Error('INVALID_FORM');const [s,h,...rest]=raw.split('.');if(rest.length||!s||!h||!/^[a-f0-9]{64}$/.test(h)||!timingSafeEqual(Buffer.from(h,'hex'),Buffer.from(sign(s),'hex')))throw Error('INVALID_FORM');return JSON.parse(Buffer.from(s,'base64url').toString('utf8'));}
  const input=(name,label,value='',type='text',required=false)=>'<label>'+esc(label)+'<input name="'+name+'" type="'+type+'" value="'+esc(value)+'"'+(required?' required':'')+'></label>';
  const options=(rows,selected)=>rows.map(r=>'<option value="'+esc(r.id)+'"'+(r.id===selected?' selected':'')+'>'+esc(r.label)+'</option>').join('');
- const formFor=v=>(action,ctx,fields,button)=>'<form method="post" action="/command"><input type="hidden" name="ticket" value="'+esc(ticket(action,ctx,v))+'">'+fields+'<button type="submit">'+esc(button)+'</button></form>';
+ const formFor=v=>(action,ctx,fields,button)=>'<form method="post" action="/command"'+(action==='ImportDocument'&&ctx.localFile?' enctype="multipart/form-data"':'')+'><input type="hidden" name="ticket" value="'+esc(ticket(action,ctx,v))+'">'+fields+'<button type="submit">'+esc(button)+'</button></form>';
  function page(url){
   const customDelivery=session?.customDelivery&&url.searchParams.has('reminders')?session.customDelivery.status():null;
   const reminderOps=updates?updates.listReminderOperations():null;
   return store.transaction(w,tx=>{
   const a=tx.academic,v=tx.getVersion(w),q=url.searchParams;
-  const ui={esc,link,input,options,form:formFor(v),assessment,taskManagement,taskDependencies,calendar,customDelivery,nativeReminders:native&&q.has('reminders')?native.status():null,documents:documents?{listHandles:documents.listHandles}:null,updates:updates?{listReminderOperations:()=>reminderOps}:null,curriculum:!!curriculum,organization:organization?{provider:organization.service.provider}:null};
+  const ui={esc,link,input,options,form:formFor(v),assessment,taskManagement,taskDependencies,calendar,customDelivery,nativeReminders:native&&q.has('reminders')?native.status():null,documents:documents?{listHandles:documents.listHandles,localFileImport:!!documents.localSelection}:null,updates:updates?{listReminderOperations:()=>reminderOps}:null,curriculum:!!curriculum,organization:organization?{provider:organization.service.provider}:null};
   if(reminderManagement)ui.reminderForm=target=>reminderUI.configureForm(ui,target);
   const htmlBody=reminderManagement&&q.has('reminders')?reminderUI.renderManagement(a,q,ui,session?.now()??Date.now()):render(a,q,ui);
   const v2State=organization?buildV2Payload(a,q,ui,{ticket:(act,ctx)=>ticket(act,ctx,v)}):null;
   return html(htmlBody,q,v2State);
  });}
  function html(body,query,v2State=null){return renderShell(body,{query,overview:taskDependencies,tasks:taskManagement,calendar,reminders:!!session||!!organization,flagship:!!organization,v2State});}
- async function command(form){const t=verify(form.get('ticket')??''),c=t.context,snooze=!!native&&t.action==='SnoozeReminder',action=snooze?'ConfigureReminder':t.action,one=(k,optional=false)=>{const a=form.getAll(k);if(optional&&a.length===0)return '';if(a.length!==1)throw Error('INVALID_FORM');return a[0];},checked=k=>{const v=form.getAll(k);if(v.length>1||v.length===1&&v[0]!=='yes')throw Error('INVALID_FORM');return v.length===1;};let payload,where='/',previewRequest=false,planRequest=false,taskReview=null,createdTask=false;
+ async function command(form,multipart=false){const t=verify(form.get('ticket')??''),c=t.context,snooze=!!native&&t.action==='SnoozeReminder',action=snooze?'ConfigureReminder':t.action,one=(k,optional=false)=>{const a=form.getAll(k);if(optional&&a.length===0)return '';if(a.length!==1||typeof a[0]!=='string')throw Error('INVALID_FORM');return a[0];},checked=k=>{const v=form.getAll(k);if(v.length>1||v.length===1&&v[0]!=='yes')throw Error('INVALID_FORM');return v.length===1;};let payload,where='/',previewRequest=false,planRequest=false,taskReview=null,createdTask=false;
+ if(multipart!==(action==='ImportDocument'&&c.localFile===true)||multipart&&!documents?.localSelection)throw Error('INVALID_FORM');
  if(native){
   await native.wait();
   if(action==='SetNativeReminders'){
@@ -70,9 +73,26 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
  if(session?.customDelivery&&!session.customDelivery.canClose())throw Error('CUSTOM_EFFECT_UNSETTLED');
  if(documents&&documentReviewUI.isDocumentAction(action)){
   if(action==='ImportDocument'){
-   const sourceId=one('sourceId'),fileSelectionHandle=one('fileSelectionHandle'),effectiveDate=nullable(one('effectiveDate',true));
+   const sourceId=one('sourceId'),effectiveDate=nullable(one('effectiveDate',true));
    const expected=store.transaction(w,tx=>{if(tx.getVersion(w)!==t.version)throw Error('STALE_VERSION');return Object.fromEntries(tx.academic.revisionAffected(sourceId,c.moduleId).map(k=>[k,tx.getVersion(k)]));});
-   documents.importer.importDocument({commandId:t.commandId,sourceId,moduleId:c.moduleId,fileSelectionHandle,expectedContentDigest:null,effectiveDate,expectedVersions:expected});
+   const input={commandId:t.commandId,sourceId,moduleId:c.moduleId,effectiveDate,expectedVersions:expected};
+   if(multipart){
+    const files=form.getAll('document'), file=files[0];
+    const fields=new Set(['ticket','sourceId','effectiveDate','document']);
+    if([...form.keys()].some(key=>!fields.has(key))||form.getAll('ticket').length!==1||files.length!==1||!(file instanceof File))throw Error('INVALID_FORM');
+    if(file.size===0||file.size>MAX_DOCUMENT_BYTES)throw Error(file.size?'RESOURCE_LIMIT':'DOCUMENT_REJECTED');
+    const media=localDocumentMedia.get(path.extname(file.name).toLowerCase());
+    if(!media)throw Error('DOCUMENT_REJECTED');
+    const bytes=Buffer.from(await file.arrayBuffer());
+    const handle='local-'+t.commandId;
+    documents.localSelection.register(handle,bytes,media);
+    try{
+     const result=documents.importer.importDocument({...input,fileSelectionHandle:handle,expectedContentDigest:digest(bytes)});
+     if(result.status!=='IMPORTED')throw Error('DOCUMENT_REJECTED');
+    }finally{documents.localSelection.release(handle);}
+   }else{
+    documents.importer.importDocument({...input,fileSelectionHandle:one('fileSelectionHandle'),expectedContentDigest:null});
+   }
    return link('module',c.moduleId);
   }
   if(action==='StartExtraction'){
@@ -243,15 +263,44 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
  const result=dispatch.execute(raw,context);if(createdTask)where=taskUI.url(c.moduleId,result.recordIds[0]);if(action==='CreateProgramme')where=link('programme',result.recordIds[0]);if(action==='RegisterAssessment')where+='&assessment='+encodeURIComponent(result.recordIds[0]);return where;}
  const policy="default-src 'none'; style-src 'unsafe-inline'"+(organization?" 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; script-src '"+script.integrity+"'; script-src-attr 'none'":'')+"; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
  const send=(res,code,body)=>{res.writeHead(code,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':policy,'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'});res.end(body);};
- const error=(res,e)=>{const code=['STALE_VERSION','INVALID_INPUT','PERMISSION_DENIED','CONFLICT','NOT_FOUND','INVALID_FORM','RESOURCE_LIMIT','STALE_STORE_EPOCH','CUSTOM_EFFECT_UNSETTLED','CUSTOM_UNAVAILABLE','IDEMPOTENCY_MISMATCH','PROVIDER_DISABLED','CONSENT_REQUIRED','CONSENT_REVOKED','BUDGET_DENIED'].includes(e.code??e.message)?e.code??e.message:'REQUEST_FAILED';const v2Err=organization?JSON.stringify({nowMs:Date.now(),route:{view:'error',area:null,title:'Request not completed',breadcrumbs:[{label:'Workspace',href:'/'},{label:'Error',href:'/'}]},summary:null,provider:organization.service.provider,searchIndex:{modules:[],assessments:[],tasks:[],documents:[]},tickets:{},data:{errorCode:code}}):null;return send(res,session&&e.message==='STALE_STORE_EPOCH'?409:400,html('<h1>Request not completed</h1><p role="alert">'+esc(code)+'</p><a href="/">Return to workspace</a>',null,v2Err));};
+ const error=(res,e)=>{const code=['STALE_VERSION','INVALID_INPUT','PERMISSION_DENIED','CONFLICT','NOT_FOUND','INVALID_FORM','RESOURCE_LIMIT','STALE_STORE_EPOCH','CUSTOM_EFFECT_UNSETTLED','CUSTOM_UNAVAILABLE','IDEMPOTENCY_MISMATCH','PROVIDER_DISABLED','CONSENT_REQUIRED','CONSENT_REVOKED','BUDGET_DENIED','DOCUMENT_REJECTED'].includes(e.code??e.message)?e.code??e.message:'REQUEST_FAILED';const v2Err=organization?JSON.stringify({nowMs:Date.now(),route:{view:'error',area:null,title:'Request not completed',breadcrumbs:[{label:'Workspace',href:'/'},{label:'Error',href:'/'}]},summary:null,provider:organization.service.provider,searchIndex:{modules:[],assessments:[],tasks:[],documents:[]},tickets:{},data:{errorCode:code}}):null;return send(res,session&&e.message==='STALE_STORE_EPOCH'?409:400,html('<h1>Request not completed</h1><p role="alert">'+esc(code)+'</p><a href="/">Return to workspace</a>',null,v2Err));};
+ let importingLocalFile=false;
  const server=http.createServer(async(req,res)=>{try{if(!origin||req.headers.host!==new URL(origin).host||session&&(req.headers.origin&&req.headers.origin!==origin||req.headers['sec-fetch-site']==='cross-site')){send(res,403,'Forbidden');return;}const url=new URL(req.url,origin);if(url.origin!==origin)throw Error('INVALID_FORM');
   const asset=organization&&assets.get(url.pathname);
   if(asset&&req.method==='GET'&&!url.search&&req.headers['sec-fetch-site']!=='cross-site'&&(!req.headers.origin||req.headers.origin===origin)){
    res.writeHead(200,{'Content-Type':asset.type,'Cache-Control':'public, max-age=31536000, immutable','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin'});res.end(asset.body);return;
   }
-  if(req.method==='GET'&&url.pathname==='/'){send(res,200,page(url));return;}if(req.method!=='POST'||url.pathname!=='/command'||req.headers.origin!==origin||req.headers['content-type']!=='application/x-www-form-urlencoded'){send(res,403,'Forbidden');return;}let size=0,chunks=[];for await(const b of req){size+=b.length;if(size>16384){send(res,413,'Request too large');return;}chunks.push(b);}const form=new URLSearchParams(Buffer.concat(chunks).toString('utf8'));const where=await command(form);if(typeof where==='object'){send(res,200,where.review);return;}
-  if(native&&verify(form.get('ticket')).action!=='SetNativeReminders')await native.changed();
-  res.writeHead(303,{Location:where,'Cache-Control':'no-store'});res.end();}catch(e){error(res,e);}});
+  if(req.method==='GET'&&url.pathname==='/'){send(res,200,page(url));return;}
+  const contentType=req.headers['content-type']??'';
+  const multipart=!!documents?.localSelection&&/^multipart\/form-data;/i.test(contentType);
+  if(req.method!=='POST'||url.pathname!=='/command'||req.headers.origin!==origin||
+    req.headers['sec-fetch-site']==='cross-site'||(!multipart&&contentType!=='application/x-www-form-urlencoded')){
+   send(res,403,'Forbidden');return;
+  }
+  const limit=multipart?MAX_DOCUMENT_BYTES+16384:16384;
+  if(Number(req.headers['content-length'])>limit){send(res,413,'Request too large');return;}
+  if(multipart&&importingLocalFile){send(res,429,'A document import is already active');return;}
+  if(multipart)importingLocalFile=true;
+  try{
+   let size=0;
+   const chunks=[];
+   for await(const chunk of req){
+    size+=chunk.length;
+    if(size>limit){send(res,413,'Request too large');return;}
+    chunks.push(chunk);
+   }
+   const body=Buffer.concat(chunks,size);
+   let form;
+   if(multipart){
+    try{form=await new Response(body,{headers:{'content-type':contentType}}).formData();}
+    catch{throw Error('INVALID_FORM');}
+   }else form=new URLSearchParams(body.toString('utf8'));
+   const where=await command(form,multipart);
+   if(typeof where==='object'){send(res,200,where.review);return;}
+   if(native&&verify(form.get('ticket')).action!=='SetNativeReminders')await native.changed();
+   res.writeHead(303,{Location:where,'Cache-Control':'no-store'});res.end();
+  }finally{if(multipart)importingLocalFile=false;}
+ }catch(e){error(res,e);}});
  return {
   listen(){return new Promise((resolve,reject)=>{
    server.once('error',reject);
@@ -406,8 +455,8 @@ function openCurriculumWorkspace({dbFile,custodyRoot,workspaceId='workspace',sel
   return openWorkspaceInternal(null,{assessment:true,personalTargets:true,taskManagement:true,taskDependencies:true,calendar:true},null,{store,workspaceId,importer,coordinator,listHandles},{service:updateService,listReminderOperations:()=>worker.list('',100)},{service:curriculumService});
  }catch(e){store.close();throw e;}
 }
-function openOrganizationWorkspace({dbFile,custodyRoot,workspaceId='workspace',selectionRegistry,handles=[],workerOptions={},custodyScope,createNativeReminders}){
- if(typeof dbFile!=='string'||!dbFile||typeof custodyRoot!=='string'||!custodyRoot||!selectionRegistry||!Array.isArray(handles)||(custodyScope!==undefined&&typeof custodyScope!=='function'))throw Error('INVALID_PROFILE');
+function openOrganizationWorkspace({dbFile,custodyRoot,workspaceId='workspace',selectionRegistry,handles=[],workerOptions={},custodyScope,createNativeReminders,localFileImport=false}){
+ if(typeof dbFile!=='string'||!dbFile||typeof custodyRoot!=='string'||!custodyRoot||!selectionRegistry||!Array.isArray(handles)||(custodyScope!==undefined&&typeof custodyScope!=='function')||(localFileImport&&(typeof selectionRegistry.register!=='function'||typeof selectionRegistry.release!=='function')))throw Error('INVALID_PROFILE');
  const {openDocumentImporter}=require('../core/document_import.cjs');
  const {openBoundedExtractionCoordinator}=require('../core/document_worker_coordinator.cjs');
  const {openAcademicUpdateService}=require('../core/academic_updates.cjs');
@@ -433,7 +482,7 @@ function openOrganizationWorkspace({dbFile,custodyRoot,workspaceId='workspace',s
   const worker=store.reminderWorker(workspaceId);
   const nativeReminders=createNativeReminders?.(Object.fromEntries(Object.entries(worker).map(([name,fn])=>[name,(...args)=>runScope(()=>fn(...args))])));
   const listHandles=()=>handles.map(h=>Object.freeze({handle:String(h.handle),label:String(h.label)}));
-  return openWorkspaceInternal(null,{assessment:true,personalTargets:true,taskManagement:true,taskDependencies:true,calendar:true},null,{store,workspaceId,importer:importWrapped,coordinator,listHandles},{service:updateService,listReminderOperations:()=>runScope(()=>worker.list('',100))},{service:curriculumService},{service:orgService,nativeReminders});
+  return openWorkspaceInternal(null,{assessment:true,personalTargets:true,taskManagement:true,taskDependencies:true,calendar:true},null,{store,workspaceId,importer:importWrapped,coordinator,listHandles,localSelection:localFileImport?selectionRegistry:null},{service:updateService,listReminderOperations:()=>runScope(()=>worker.list('',100))},{service:curriculumService},{service:orgService,nativeReminders});
  }catch(e){store.close();throw e;}
 }
 module.exports={openWorkspace,openIntegratedWorkspace,openDocumentReviewWorkspace,openAcademicUpdateWorkspace,openCurriculumWorkspace,openOrganizationWorkspace,openSyntheticCustomWorkspace,openSyntheticWindowsWorkspace,openSyntheticReusableWorkspace,openSyntheticAneWorkspace,openSyntheticAnePresentationWorkspace,openBoundedAneDesktopWorkspace,openSyntheticAneBackgroundWorkspace,openBoundedAneTrayWorkspace,openSyntheticAneTypedWorkspace,openSyntheticPlatformAneWorkspace,openBoundedPlatformAneTrayWorkspace,openSyntheticPlatformAneBackgroundWorkspace};
