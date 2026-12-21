@@ -95,15 +95,15 @@ Expected JSON output: `{"app":"AcademIQ","version":"2.0.0","schemaVersion":18,..
 
 ## 5. Combined Windows Acceptance (FX-14, TG02-E05 and FX-32)
 
-The existing attempt already verified quiet hours, Windows app-level denial, the ordinary-user lifecycle, and closed-app delivery and restart recovery while disconnected. Only the physical transition remains. Save other work and resume the same attempt from Administrator PowerShell at the primary clone root:
+The existing attempt already verified quiet hours, Windows app-level denial, the ordinary-user lifecycle, and closed-app delivery and restart recovery while disconnected. The latest physical attempt registered a keyboard wake before the reminder was due. Use the arm-only path to leave the host idle while Windows handles the scheduled reminder. From Administrator PowerShell at the primary clone root, run:
 
 ```powershell
-.\tools\verify_installed_reminders.ps1 -BuildId acceptance-v2-c -Mode Closure -Attempt nwf-01800029eb -Resume -Physical
+.\tools\verify_installed_reminders.ps1 -BuildId acceptance-v2-c -Mode Closure -Attempt nwf-01800029eb -Resume -Physical -ArmOnly
 ```
 
-Leave networking in its usual state. When the runner prints the sleep instruction, choose **Start → Power → Sleep** and wake the computer after the displayed local time. Collection, restart recovery and scoped uninstall run automatically when the observations pass. There are no confirmation responses to enter.
+Leave networking in its usual state. When the command returns, choose **Start → Power → Sleep**. Once the screen goes dark, leave the keyboard and mouse untouched until after the printed local time. Wake the computer and run the same command again. It collects the existing reminder, checks recovery and handles scoped uninstall when the observations pass. Omitting `-ArmOnly` keeps the automatic collection workflow.
 
-The original receipt stays intact. The runner records progress in `.academiq-local/nwf-01800029eb/closure.json` and skips completed checks when resumed. Windows event logs and WinRT history provide separate evidence at wake. Network state while the host sleeps and human sightings are recorded as unobserved. A missing qualifying power event leaves the physical check open. [Closure matrix](../evidence/2026-12-20-EV-0505-v2-closure-matrix.md)
+The original receipt stays intact. The runner records progress in `.academiq-local/nwf-01800029eb/closure.json` and skips completed checks when resumed. Windows event logs and WinRT history provide separate evidence at wake. Network state during sleep and human sightings are unobserved by the automatic collector. A missing qualifying power event leaves the physical check open. [Closure matrix](../evidence/2026-12-20-EV-0505-v2-closure-matrix.md) · [Receipt reconciliation](../evidence/2026-12-21-EV-0506-physical-receipt-reconciliation.md)
 
 ### Standalone Windows bridge probe
 

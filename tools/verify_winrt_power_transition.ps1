@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-  [ValidateSet('Arm', 'Collect', 'Cleanup', 'SelfTest')]
+  [ValidateSet('Arm', 'Collect', 'Reconcile', 'Cleanup', 'SelfTest')]
   [string]$Action = 'SelfTest',
   [ValidatePattern('^[a-f0-9]{16}$')]
   [string]$AttemptId,
@@ -26,9 +26,42 @@ function Find-PowerInterval($Mode, $ArmedAt, $DueAt, $CollectedAt, $OriginalBoot
   foreach ($interval in $Intervals) {
     if ($interval.Start -lt $ArmedAt -or $interval.Start -ge $DueAt -or
         $interval.End -le $DueAt -or $interval.End -gt $CollectedAt) { continue }
+    if ($interval.Source -eq 'KERNEL_POWER_MODERN_STANDBY' -and
+        ($interval.LowPowerResidencyUs -le 0 -or $interval.LowPowerResidencyUs -gt $interval.DurationUs)) { continue }
     if ($Mode -eq 'Sleep' -and $OriginalBoot -eq $CurrentBoot) { return $interval }
     if ($Mode -eq 'Restart' -and $CurrentBoot -gt $OriginalBoot -and $interval.End -eq $CurrentBoot) { return $interval }
   }
+}
+
+function Get-PowerWindowDiagnostic($ArmedAt, $DueAt, $CollectedAt, $Intervals, $Match) {
+  $reason = 'NO_COMPLETE_INTERVAL'
+  $record = $Match
+  if ($Match) {
+    $reason = 'SPANS_DUE'
+  } else {
+    $record = $Intervals | Where-Object { $_.Start -ge $ArmedAt -and $_.End -le $CollectedAt } |
+      Sort-Object @{ Expression = { [Math]::Abs(($_.End - $DueAt).TotalSeconds) } } | Select-Object -First 1
+    if ($record) {
+      if ($record.End -le $DueAt) { $reason = 'ENDED_BEFORE_DUE' }
+      elseif ($record.Start -ge $DueAt) { $reason = 'STARTED_AFTER_DUE' }
+      elseif ($record.Source -eq 'KERNEL_POWER_MODERN_STANDBY' -and
+        ($record.LowPowerResidencyUs -le 0 -or $record.LowPowerResidencyUs -gt $record.DurationUs)) {
+        $reason = 'UNVERIFIED_LOW_POWER_RESIDENCY'
+      } else { $reason = 'TRANSITION_NOT_VERIFIED' }
+    }
+  }
+  $result = [ordered]@{ reason=$reason }
+  if ($record) {
+    $result.source = $record.Source
+    $result.startUtc = $record.Start.ToUniversalTime().ToString('o')
+    $result.endUtc = $record.End.ToUniversalTime().ToString('o')
+    $result.entryRecordId = $record.EntryRecordId
+    $result.exitRecordId = $record.RecordId
+    $result.exitReasonCode = $record.ExitReasonCode
+    $result.lowPowerResidencyUs = $record.LowPowerResidencyUs
+    $result.durationUs = $record.DurationUs
+  }
+  return $result
 }
 
 function Get-DeliveryObservation($History, [string]$Tag, [string]$Group) {
@@ -46,10 +79,11 @@ function Get-ModernStandbyIntervals($events) {
   foreach ($event in $events | Sort-Object RecordId) {
     if ($event.Id -eq 506) { $entry = $event; continue }
     if ($event.Id -ne 507 -or -not $entry) { continue }
-    if ($event.Time -gt $entry.Time -and $event.Residency -gt 0 -and $event.Residency -le $event.Duration) {
+    if ($event.Time -gt $entry.Time) {
       [pscustomobject]@{
         Start=$entry.Time; End=$event.Time; Source='KERNEL_POWER_MODERN_STANDBY'
         EntryRecordId=$entry.RecordId; RecordId=$event.RecordId; LowPowerResidencyUs=$event.Residency
+        DurationUs=$event.Duration; ExitReasonCode=$event.ExitReasonCode
       }
     }
     $entry = $null
@@ -69,6 +103,9 @@ if ($Action -eq 'SelfTest') {
   $exit = [pscustomobject]@{ Id=507; RecordId=2; Time=$sleep.End; Residency=500000; Duration=60000000 }
   $noResidency = [pscustomobject]@{ Id=507; RecordId=3; Time=$sleep.End; Residency=0; Duration=60000000 }
   $unpairedExit = [pscustomobject]@{ Id=507; RecordId=4; Time=$sleep.End; Residency=500000; Duration=60000000 }
+  $earlyExit = [pscustomobject]@{ Id=507; RecordId=5; Time=$due.AddSeconds(-20); Residency=0; Duration=10000000; ExitReasonCode=31 }
+  $short = @(Get-ModernStandbyIntervals @($entry,$earlyExit))
+  $screenOff = @(Get-ModernStandbyIntervals @($entry,$noResidency))
   $cases = [ordered]@{
     SleepSpansDue = [bool](Find-PowerInterval Sleep $armed $due $after $boot $boot @($sleep))
     AwakeAtDue = -not (Find-PowerInterval Sleep $armed $due $after $boot $boot @($badSleep))
@@ -82,8 +119,11 @@ if ($Action -eq 'SelfTest') {
     QueryFailureCannotCountAsMiss = (Get-DeliveryObservation @{ ok = $false } 'same-tag' 'probe') -eq 'HISTORY_UNAVAILABLE'
     RetainedScheduleCannotCountAsDelivery = (Get-DeliveryObservation @{ ok = $true; history = @($toast); scheduled = @($toast) } 'same-tag' 'probe') -eq 'STILL_SCHEDULED'
     ModernStandbySpansDue = [bool](Find-PowerInterval Sleep $armed $due $after $boot $boot @(Get-ModernStandbyIntervals @($exit,$entry)))
-    ModernStandbyRequiresPositiveResidency = @(Get-ModernStandbyIntervals @($entry,$noResidency)).Count -eq 0
-    ModernStandbyDoesNotReuseEntry = @(Get-ModernStandbyIntervals @($entry,$noResidency,$unpairedExit)).Count -eq 0
+    ModernStandbyRequiresPositiveResidency = -not (Find-PowerInterval Sleep $armed $due $after $boot $boot $screenOff)
+    ModernStandbyDoesNotReuseEntry = @(Get-ModernStandbyIntervals @($entry,$noResidency,$unpairedExit)).Count -eq 1
+    ScreenOffExplainedWithoutCredit = (Get-PowerWindowDiagnostic $armed $due $after $screenOff $null).reason -eq 'UNVERIFIED_LOW_POWER_RESIDENCY'
+    EarlyWakeExplainedWithoutCredit = (Get-PowerWindowDiagnostic $armed $due $after $short $null).reason -eq 'ENDED_BEFORE_DUE'
+    MissingPowerEvidenceIsExplicit = (Get-PowerWindowDiagnostic $armed $due $after @() $null).reason -eq 'NO_COMPLETE_INTERVAL'
   }
   $failed = @($cases.Keys | Where-Object { -not $cases[$_] })
   [ordered]@{ passed = $cases.Count - $failed.Count; total = $cases.Count; failed = $failed } | ConvertTo-Json -Compress
@@ -240,7 +280,7 @@ function Get-PowerIntervals($Mode, $Start, $End, $Boot) {
       [long]$residency = 0; [long]$duration = 0
       $null = [long]::TryParse($data.DripsResidencyInUs,[ref]$residency)
       $null = [long]::TryParse($data.DurationInUs,[ref]$duration)
-      [pscustomobject]@{Id=$event.Id; RecordId=$event.RecordId; Time=[DateTimeOffset]$event.TimeCreated; Residency=$residency; Duration=$duration}
+      [pscustomobject]@{Id=$event.Id; RecordId=$event.RecordId; Time=[DateTimeOffset]$event.TimeCreated; Residency=$residency; Duration=$duration; ExitReasonCode=$data.Reason}
     })
     Get-ModernStandbyIntervals $modern
   }
@@ -357,6 +397,33 @@ try {
   }
   if ($prepared.bridgeSha256 -ne $bridgeHash) { throw 'Bridge changed. Restore the pinned bridge before touching the drill identity.' }
   if ($Action -eq 'Cleanup') { Clear-DrillIdentity; return }
+  if ($Action -eq 'Reconcile') {
+    $armed = Get-Content -Raw -LiteralPath $armedPath | ConvertFrom-Json
+    $observed = Get-Content -Raw -LiteralPath $observedPath | ConvertFrom-Json
+    $start = [DateTimeOffset]$armed.armedAtUtc
+    $due = [DateTimeOffset]$armed.dueAtUtc
+    $collected = [DateTimeOffset]$observed.observedAtUtc
+    if ($observed.attemptId -cne $AttemptId -or $observed.transition -cne $prepared.transition -or
+      [DateTimeOffset]$observed.dueAtUtc -ne $due -or $start -ge $due -or $collected -le $due) {
+      throw 'Recorded arm and collection identities or times disagree.'
+    }
+    $boot = [DateTimeOffset]$prepared.bootTimeUtc
+    if ($prepared.transition -eq 'Restart' -and $observed.powerIntervalEndUtc) {
+      $boot = [DateTimeOffset]$observed.powerIntervalEndUtc
+    }
+    $intervals = @(Get-PowerIntervals $prepared.transition $start $collected $boot)
+    $match = $null
+    if ($observed.powerEventRecordId) {
+      $match = $intervals | Where-Object RecordId -eq $observed.powerEventRecordId | Select-Object -First 1
+    }
+    # The original observation owns the result. This readback explains its event window.
+    [ordered]@{
+      attemptId=$AttemptId; originalObservedSha256=(Get-FileHash -Algorithm SHA256 -LiteralPath $observedPath).Hash.ToLowerInvariant()
+      recordedPowerIntervalSpansDue=$observed.powerIntervalSpansDue; nativeObservation=$observed.nativeObservation
+      powerWindow=(Get-PowerWindowDiagnostic $start $due $collected $intervals $match)
+    } | ConvertTo-Json -Depth 5
+    return
+  }
   if ($prepared.drillSha256 -ne $scriptHash) { throw 'Drill changed. Collect with the version that armed this attempt.' }
   if (Test-Path -LiteralPath $observedPath) { throw 'Observation already recorded. Use Cleanup to reconcile remaining state.' }
   if ($observeInstalled -and $prepared.installedDirectory) {
@@ -383,6 +450,7 @@ try {
       ordinaryUserBridge = $true
       powerIntervalSpansDue = [bool]$interval; powerEventRecordId = $interval.RecordId
       powerIntervalSource = $interval.Source
+      powerWindow = Get-PowerWindowDiagnostic $start $due $observedAt $intervals $interval
       powerEntryRecordId = $interval.EntryRecordId; modernStandbyLowPowerResidencyUs = $interval.LowPowerResidencyUs
       powerIntervalStartUtc = $null; powerIntervalEndUtc = $null
       nativeObservation = $observation

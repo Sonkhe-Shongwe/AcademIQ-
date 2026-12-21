@@ -5,6 +5,7 @@ param(
  [switch]$Offline,
  [switch]$Resume,
  [switch]$Physical,
+ [switch]$ArmOnly,
  [switch]$VerifyLocalAI,
  [switch]$VerifyAwake
 )
@@ -24,6 +25,7 @@ function Test-Offline {
   }).Count -eq 0
 }
 if (($Resume -or $Physical -or $VerifyLocalAI -or $VerifyAwake) -and $Mode -ne 'Closure') { throw 'Resume options are available in Closure mode' }
+if ($ArmOnly -and -not $Physical) { throw 'ArmOnly requires Physical in Closure mode' }
 if ($Offline -and $Mode -ne 'Closure' -and -not (Test-Offline)) { throw 'Disconnect networking before this offline target run.' }
 $work = Join-Path $root ".academiq-local\$Attempt"
 $release = Join-Path $root ".academiq-local\release-builds\$BuildId"
@@ -209,8 +211,10 @@ function Set-ScopedNotificationSwitch([bool]$enabled) {
    foreach ($process in @(Get-Process SystemSettings -ErrorAction SilentlyContinue)) {
     $pidCondition = [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ProcessIdProperty,$process.Id)
     $windows = [Windows.Automation.AutomationElement]::RootElement.FindAll('Children',$pidCondition)
-    if ($windows.Count -eq 0 -and $process.MainWindowHandle) {
-     $windows = @([Windows.Automation.AutomationElement]::FromHandle($process.MainWindowHandle))
+    $handle = $process.MainWindowHandle
+    if ($windows.Count -eq 0 -and $handle -and $handle -ne [IntPtr]::Zero) {
+     try { $windows = @([Windows.Automation.AutomationElement]::FromHandle($handle)) }
+     catch [Windows.Automation.ElementNotAvailableException] { continue }
     }
     foreach ($window in $windows) {
      $window.FindAll('Descendants',$condition) | Where-Object { $_.Current.AutomationId -cmatch $switchId }
@@ -354,20 +358,25 @@ function Invoke-PhysicalObservation {
  $result.stage = 'AWAITING_PHYSICAL_SLEEP'
  Save
  if ($due -gt [DateTimeOffset]::UtcNow) {
-  Write-Host "Put Windows to sleep now. Wake after $($due.ToLocalTime().ToString('HH:mm:ss')). Collection runs automatically."
-  $last = [DateTimeOffset]::UtcNow
-  while ($last -lt $due.AddSeconds(8)) {
-   Start-Sleep -Milliseconds 500
-   $now = [DateTimeOffset]::UtcNow
-   if (($now - $last).TotalSeconds -gt 4 -and $now -ge $due) { Start-Sleep -Seconds 5 }
-   $last = $now
+  $localDue = $due.ToLocalTime().ToString('HH:mm:ss')
+  if ($ArmOnly) {
+   Write-Host "Windows queued the reminder. Choose Sleep now, wake after $localDue, then run the same command to collect."
+   return
   }
+  Write-Host "Choose Sleep now, then leave the keyboard and mouse untouched until after $localDue. Collection runs automatically."
+  $collectAt = $due.AddSeconds(8)
+  $waitMs = [Math]::Ceiling(($collectAt - [DateTimeOffset]::UtcNow).TotalMilliseconds)
+  if ($waitMs -gt 0) { Start-Sleep -Milliseconds $waitMs }
+  if ([DateTimeOffset]::UtcNow -gt $collectAt.AddSeconds(4)) { Start-Sleep -Seconds 5 }
  }
  $observedFile = Join-Path $powerWork 'observed.json'
  $observed = if (Test-Path -LiteralPath $observedFile) { Read-Json $observedFile } else {
   (& $powerScript -Action Collect -AttemptId $id) | ConvertFrom-Json
  }
  $result.steps.sleep = $observed
+ if (-not $observed.powerIntervalSpansDue -and $observed.powerWindow.reason) {
+  Write-Host "Physical sleep is unverified. Windows power result: $($observed.powerWindow.reason)."
+ }
  $result.steps.sleepNetwork = @{ offlineAtArm=$result.steps.sleepArm.offlineAtStart; offlineAfterWake=(Test-Offline); whileAsleep='UNOBSERVED' }
  Save
  if (-not $result.steps.wakeRecovery) {
@@ -376,6 +385,7 @@ function Invoke-PhysicalObservation {
    $history = if ($observed.nativeObservation -eq 'MATCHED_ACTION_CENTER_HISTORY') { 'observed' } else { 'not-observed' }
    Run-Driver observation-restart $origin $history $armFile
    $result.steps.wakeRecovery = Read-Json (Join-Path $log 'observation-restart.out')
+   Stop-Workspace
    Save
   }
  }
@@ -430,6 +440,7 @@ try {
   }
   $canArm = $Physical -and (-not $Offline -or $offlineNow)
   if (($canArm -or $result.steps.sleepArm) -and (-not $result.steps.sleep -or -not $result.steps.wakeRecovery)) { Invoke-PhysicalObservation }
+  if ($ArmOnly -and $result.steps.sleepArm -and -not $result.steps.sleep) { return }
   if ($VerifyLocalAI -and -not $result.steps.localAI) {
    Stop-Workspace
    $origin = Open-Workspace ai-workspace

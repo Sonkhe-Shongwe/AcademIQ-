@@ -1897,7 +1897,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0505 recovers ordinary-user closed-app offline delivery and restart, corrects and tests Windows PowerShell 5.1 arming, verifies a scheduled toast while the installed app is running and verifies the shipped consent-gated neural worker. The retained local installer and notices match the current payload. The closure matrix is ready for independent review. Physical sleep remains unobserved. Formal 9/11 packages and 25/33 checks, internal bounded 6/7, supplemental ANE 9/9.",
+    "evidenceSummary": "EV-0506 reconciles the owner's notification sighting with exact Windows history and installed restart recovery. Windows recorded a keyboard wake before the due time with zero low-power residency. The physical interval remains unverified. EV-0505 retains the installed offline, running-app, AI and release evidence. Independent review is ready using both checkpoints. Formal 9/11 packages and 25/33 checks, internal bounded 6/7, supplemental ANE 9/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 8 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076), nonapplicable P8-C03/FX-27 (revoked from EV-0487 back to unexecuted under ADR-080), plus P9-P10 checks (6 checks: P9-C01..C03 / FX-28..30 active after EV-0491 engineering verification pending independent review and installed/target obligations; P10-C01..C03 / FX-31..33); target TG03-E05 worker packaging/resource & production corpus accuracy certification deferred to P9/P10 under ADR-077; remaining target TG02/TG04/TG05/TG06/TG08 & ordinary-user Windows obligations deferred to P9/P10 under ADR-078..083.",
@@ -2060,7 +2060,7 @@
     {
       "id": "AQ-P4-PROCESS-CHANNEL",
       "severity": "high",
-      "summary": "EV-0505 recovered closed-app disconnected-network delivery, restart and exact Windows history. PowerShell 5.1 arming was corrected and verified in an awake control. The remaining actual case is physical sleep spanning a reminder due time. Independent acceptance remains pending.",
+      "summary": "EV-0506 retains exact Windows history, an owner-reported sighting and installed restart recovery. The observed screen-off interval ended before the due time. Arm-only verification isolates the remaining qualifying physical sleep case. Independent acceptance remains pending.",
       "blockingTarget": "Formal FX-14, TG02 and the remaining installed notification cases of FX-32"
     }
   ],
@@ -2068,7 +2068,7 @@
   "branchOwnership": {
     "activeBranch": "main",
     "ownerAgent": "codex",
-    "leaseAcquiredAt": "2026-12-20T19:28:59.2865578+00:00",
+    "leaseAcquiredAt": "2026-12-21T08:20:29.5751902+00:00",
     "ownedPaths": [],
     "concurrentModificationGuard": true
   },
@@ -2076,8 +2076,8 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "d8f3d697ffa12dab61900b83545df35800304817",
-      "treeHash": "94db3d55f7d5bb8959133c86347daa04f62efed1",
+      "headSha": "20cf13579229a0ff3a1f5c9c23350454e9162f99",
+      "treeHash": "7bdff3adec245c95dfa8e7d9361d85e188e7cb81",
       "dirty": false,
       "unpushedCommits": 0,
       "remoteSyncState": "in_sync_live",
@@ -2087,7 +2087,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "d8f3d697ffa12dab61900b83545df35800304817",
+      "remoteHeadSha": "20cf13579229a0ff3a1f5c9c23350454e9162f99",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": true,
@@ -2096,7 +2096,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "Submit the EV-0505 closure matrix and linked evidence for independent ADR-074 adjudication of FX-14 and FX-27..FX-33. Resume the existing isolated Windows attempt from Administrator PowerShell with tools/verify_installed_reminders.ps1 -BuildId acceptance-v2-c -Mode Closure -Attempt nwf-01800029eb -Resume -Physical for physical sleep and wake only. The completed offline and denial checks are retained. Keep the A7 public distribution hold.",
+  "nextAuthorizedAction": "Use the EV-0505 closure matrix and EV-0506 receipt reconciliation for independent ADR-074 adjudication of FX-14 and FX-27..FX-33. For TG02-E05 only, resume the existing isolated attempt from Administrator PowerShell with tools/verify_installed_reminders.ps1 -BuildId acceptance-v2-c -Mode Closure -Attempt nwf-01800029eb -Resume -Physical -ArmOnly. Choose Sleep, wake after the displayed due time and run the same command to collect. Preserve earlier evidence and the A7 public distribution hold.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2749,6 +2749,10 @@
     {
       "path": "docs/evidence/2026-12-20-EV-0505-v2-closure-matrix.md",
       "role": "Current v2.0.0 closure matrix, installed Windows offline and awake delivery, PowerShell 5.1 correction, shipped neural worker, retained installer integrity and remaining independent or physical obligations."
+    },
+    {
+      "path": "docs/evidence/2026-12-21-EV-0506-physical-receipt-reconciliation.md",
+      "role": "Owner-reported notification sighting, native delivery and recovery, exact early-wake diagnosis and power-only retry with independent acceptance and release holds."
     }
   ],
   "existingGovernance": {
@@ -2781,6 +2785,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "5b89f19eaec35844a2d204629491d0f5a5dc06cc2ab15f65559d46b759c13026"
+    "canonicalSha256": "9ad94df362f82e62ecde3bc0f3fd249dfa06f8596b85a5ee3024e64a32a65c8b"
   }
 }

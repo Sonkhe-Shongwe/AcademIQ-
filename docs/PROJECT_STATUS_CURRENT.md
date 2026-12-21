@@ -12,6 +12,8 @@ EV-0504 recovered quiet-hours evidence and verified Windows app-level denial wit
 
 EV-0505 recovered successful closed-app offline delivery and restart, corrected the Windows PowerShell 5.1 arm failure, and verified actual installed neural inference and notification delivery with the app running. The closure matrix maps FX-14 and FX-27 through FX-33 to evidence, independent review and remaining authority. Physical sleep remains the open target observation. [EV-0505](evidence/2026-12-20-EV-0505-v2-closure-matrix.md)
 
+EV-0506 reconciled the owner's notification sighting with exact Windows history and product restart recovery. Windows logged a keyboard wake before due time, so TG02-E05 still needs a qualifying interval. The power-only workflow preserves prior evidence and lets independent review proceed in parallel. [EV-0506](evidence/2026-12-21-EV-0506-physical-receipt-reconciliation.md)
+
 ## Product development dashboard (primary)
 
 P0–P8 bounded accepted (`P4` under `ADR-050` + `ADR-076`, `P5` under `ADR-077`, `P6` under `ADR-078`, `P7` under `ADR-079`, `P8` under `ADR-083`; deferred `FX-14/TG02`, `TG03-E05` & production corpus certification, target `TG04`/`TG05`/`TG06`/`TG08`, and ordinary-user Windows acceptance obligations preserved for mandatory `P9`/`P10` gates; `EX-01` & `EX-02` retained unevaluated). **P9 & P10 INTEGRATED (`ADR-088 / EV-0500`: `6/7` active `P4-C02`, `P9-C01..C03`, `P10-C01..C02` checks at internal `BOUNDED_PASS`; `P10-C03/A7` held for unsigned R0 public distribution & external `ADR-074` formal sign-off).** [Fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue) | [P8 AI Feasibility & Roadmap](implementation/P8_LOCAL_AI_FEASIBILITY_AND_ROADMAP_CURRENT.md).
