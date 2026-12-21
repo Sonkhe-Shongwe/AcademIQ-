@@ -2,6 +2,8 @@
 
 Parent `f192dafe94e3ea25934cfb7500dee1eb138783d9`. The owner deferred manual testing for this stage. This packet carries forward the [EV-0505 closure matrix](2026-12-20-EV-0505-v2-closure-matrix.md) and [EV-0506 physical receipt reconciliation](2026-12-21-EV-0506-physical-receipt-reconciliation.md).
 
+[EV-0508](2026-12-21-EV-0508-installed-chrome-verification.md) closes the browser-rendered document workflow gap on this same installer.
+
 ## Product and delivery
 
 The installed Documents view now offers a local file picker for PDF, plain text and Markdown. Previously, the installed launcher supplied an empty staged-selection list, so the import form appeared only in preseeded test workspaces. The installed path now passes the selected bytes into the existing private importer through a signed, same-origin, bounded request. File names are used only to select a supported format. The existing importer checks format and academic scope and retains its quarantine, custody and revision behavior. The existing staged-selection route remains available to its callers.

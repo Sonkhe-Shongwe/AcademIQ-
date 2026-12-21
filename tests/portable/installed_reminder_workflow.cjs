@@ -112,7 +112,7 @@ async function exerciseLocalAI() {
   candidateCount: candidates.length, allPendingReview: true, workerReaped: true, workerPeakRssBytes: measuredPeak, costUsd: 0 }));
 }
 
-async function exerciseLocalDocument() {
+async function prepareLocalDocument() {
  const initial = await read('/');
  assert.equal(initial.data.programmes.length, 0);
  await submit(initial.tickets.createProgramme, { label: 'Synthetic Programme', institution: '', qualification: '' });
@@ -135,6 +135,11 @@ async function exerciseLocalDocument() {
  const available = registered.documents.availableSources.find(source => source.title === title);
  assert.ok(available);
  await submit(registered.tickets.associateSource, { sourceId: available.id });
+ return { view, module, route, sourceId: available.id };
+}
+
+async function exerciseLocalDocument() {
+ const { view, module } = await prepareLocalDocument();
  const before = await view();
  assert.equal(before.documents.localFileImport, true);
  assert.equal(before.documents.handles.length, 0);
@@ -176,6 +181,13 @@ async function exerciseLocalDocument() {
  assert.equal(extracted.limits.reaped, true);
  console.log(JSON.stringify({ localImport: true, foreignOriginDenied: true, malformedPdfRejected: true,
   newRevisions: 1, extractionState: extracted.state, workerReaped: true }));
+}
+
+async function exerciseDocumentBrowser() {
+ const { verifyDocumentBrowser } = require('./installed_document_browser.cjs');
+ const { route, sourceId } = await prepareLocalDocument();
+ const result = await verifyDocumentBrowser(origin, route, sourceId, path.join(path.dirname(receiptPath), 'document-browser'));
+ console.log(JSON.stringify(result));
 }
 
 async function exercise() {
@@ -337,7 +349,7 @@ async function recoverObservation() {
 
 const stages = {
  exercise, resources: exerciseResources, 'local-ai': exerciseLocalAI, 'local-document': exerciseLocalDocument, restart, activate, denied: verifyDenied,
- offline: () => prepareObservation('offline'), physical: () => prepareObservation('physical'),
+ 'document-browser': exerciseDocumentBrowser, offline: () => prepareObservation('offline'), physical: () => prepareObservation('physical'),
  awake: () => prepareObservation('awake'), 'observation-restart': recoverObservation
 };
 (Object.hasOwn(stages, mode) ? stages[mode]() : Promise.reject(Error('Unknown installed workflow stage')))

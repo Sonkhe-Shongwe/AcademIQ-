@@ -6,7 +6,7 @@
 
 ## 1. Reproducible Windows Per-User Release Build
 
-Current local Windows delivery uses the two matching EV-0507 builds. The verifier checks the installer bytes, exact staged file set, checkout content and SHA-256 inventory without running the installer. The EV-0500 pins below remain historical. [Build and verify](INSTALL_AND_VERIFY.md#2-checksum-verification) · [EV-0507 review packet](../evidence/2026-12-21-EV-0507-local-delivery-and-independent-review.md)
+Current local Windows delivery uses the two matching EV-0507 builds. The verifier checks installer bytes, the staged file set, checkout content and SHA-256 inventory. EV-0508 verifies the rendered document journey in ordinary-user Windows Chrome on this delivery. The EV-0500 pins below remain historical. [Build and verify](INSTALL_AND_VERIFY.md#2-checksum-verification) · [Review packet](../evidence/2026-12-21-EV-0507-local-delivery-and-independent-review.md) · [Chrome evidence](../evidence/2026-12-21-EV-0508-installed-chrome-verification.md)
 
 ### Historical Release Artifact Digests (`EV-0500`, `2026-12-18T09:08:32.792Z`)
 Outputs are written under Git-ignored `.academiq-local/release/`:
