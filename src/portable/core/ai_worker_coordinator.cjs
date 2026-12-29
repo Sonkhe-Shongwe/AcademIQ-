@@ -48,7 +48,7 @@ function validateAiCandidates(candidates, docPages, custodyRoot) {
   if (!Number.isSafeInteger(cand.pageIndex) || cand.pageIndex < 0) return { ok: false, failureCode: 'FORGED_ANCHOR' };
   const gtPage = docPages.find(p => p.pageIndex === cand.pageIndex);
   if (!gtPage) return { ok: false, failureCode: 'FORGED_ANCHOR' };
-  if (gtPage.printedLabel !== null && cand.printedLabel !== null && cand.printedLabel !== gtPage.printedLabel) {
+  if ((cand.printedLabel ?? null) !== (gtPage.printedLabel ?? null)) {
    return { ok: false, failureCode: 'FORGED_ANCHOR' };
   }
   const snippet = typeof cand.locator.excerpt === 'string' ? cand.locator.excerpt : '';

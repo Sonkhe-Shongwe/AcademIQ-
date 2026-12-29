@@ -6,6 +6,7 @@ const { createHash, randomUUID } = require('node:crypto');
 const { fileIO, MAX } = require('./file_custody.cjs');
 const { CommandError } = require('./command_boundary.cjs');
 const { extractPagesFromBytes, ADAPTER_VERSION } = require('./document_extraction.cjs');
+const { PDF_READER_ARGS, PDF_READER_VERSION, parsePdfTextResult } = require('./pdf_text.cjs');
 
 const fail = code => { throw new CommandError(code); };
 const sha256 = v => createHash('sha256').update(v).digest('hex');
@@ -59,14 +60,14 @@ function safeParseWorkerJson(raw) {
  return parsed;
 }
 
-function validateWorkerOutput(out, { jobToken, moduleId, sourceId, revisionId, inputDigest, bytes, mediaType, custodyRoot }) {
+function validateWorkerOutput(out, { jobToken, moduleId, sourceId, revisionId, inputDigest, bytes, mediaType, custodyRoot, document }) {
  if (!out || typeof out !== 'object' || Array.isArray(out)) return false;
  if (out.jobToken !== jobToken || out.moduleId !== moduleId || out.sourceId !== sourceId || out.revisionId !== revisionId) return false;
  if (out.inputDigest !== inputDigest || !['SUCCEEDED', 'PARTIAL'].includes(out.jobState)) return false;
  if (!Array.isArray(out.candidates) || out.candidates.length > 500) return false;
  if (containsPrivatePath(out, custodyRoot)) return false;
 
- const gt = extractPagesFromBytes(bytes, mediaType);
+ const gt = document ?? extractPagesFromBytes(bytes, mediaType);
  if (Number.isInteger(out.pageCount) && out.pageCount !== gt.pages.length) return false;
 
  for (const cand of out.candidates) {
@@ -82,6 +83,8 @@ function validateWorkerOutput(out, { jobToken, moduleId, sourceId, revisionId, i
   if (cand.section !== null && (typeof cand.section !== 'string' || !cand.section.trim() || cand.section.length > 160)) return false;
 
   if (cand.evidenceState === 'UNSUPPORTED') {
+   if (document && (!document.unsupportedReason || cand.pageIndex !== null ||
+       cand.field !== 'document.text_layer' || cand.value.reason !== document.unsupportedReason)) return false;
    if (cand.pageIndex !== null && (!Number.isSafeInteger(cand.pageIndex) || cand.pageIndex < 0)) {
     return false;
    }
@@ -91,6 +94,7 @@ function validateWorkerOutput(out, { jobToken, moduleId, sourceId, revisionId, i
   if (!Number.isSafeInteger(cand.pageIndex) || cand.pageIndex < 0) return false;
   const gtPage = gt.pages.find(p => p.pageIndex === cand.pageIndex);
   if (!gtPage) return false;
+  if (document && cand.printedLabel !== gtPage.printedLabel) return false;
   if (gtPage.printedLabel !== null && cand.printedLabel !== null && cand.printedLabel !== gtPage.printedLabel) return false;
   const snippet = typeof cand.locator.excerpt === 'string'
    ? cand.locator.excerpt
@@ -145,7 +149,7 @@ function openBoundedExtractionCoordinator(store, custodyRoot, workspaceId, optio
 
  const activeJobs = new Map();
 
- function runBoundedWorkerProcess(jobId, payloadObj) {
+ function runBoundedWorkerProcess(jobId, payloadObj, workerArgs = [workerScriptPath]) {
   return new Promise(resolve => {
    const startedAt = Date.now();
    let settled = false;
@@ -153,7 +157,7 @@ function openBoundedExtractionCoordinator(store, custodyRoot, workspaceId, optio
    let stdoutBytes = 0;
    const stdoutChunks = [];
 
-   const child = spawn(process.execPath, [workerScriptPath], {
+   const child = spawn(process.execPath, workerArgs, {
     stdio: ['pipe', 'pipe', 'pipe'],
     env: {},
     windowsHide: true
@@ -253,7 +257,7 @@ function openBoundedExtractionCoordinator(store, custodyRoot, workspaceId, optio
    const beginRes = tx.academic.beginExtractionJob(beginCmd, {
     inputDigest: info.rev.sha256,
     limits: { maxBytes: MAX, timeoutMs, maxStdoutBytes },
-    adapterVersion: ADAPTER_VERSION + '-worker',
+    adapterVersion: info.rev.media_type === 'application/pdf' ? 'portable-deterministic-pdf-v1' : ADAPTER_VERSION + '-worker',
     attempt
    });
    tx.writeReceipt(beginCmdId, {
@@ -291,16 +295,30 @@ function openBoundedExtractionCoordinator(store, custodyRoot, workspaceId, optio
   }
 
   const jobToken = randomUUID();
-  const workerRun = await runBoundedWorkerProcess(meta.jobId, {
+  const encoded = { expectedSha256: actualDigest, bytesBase64: bytes.toString('base64') };
+  let pdfRun;
+  let document;
+  let pdfFailure = null;
+  if (meta.rev.media_type === 'application/pdf') {
+   pdfRun = await runBoundedWorkerProcess(meta.jobId, encoded, PDF_READER_ARGS);
+   if (!pdfRun.terminalReason && pdfRun.exitCode === 0 && pdfRun.reaped) {
+    try { document = parsePdfTextResult(pdfRun.stdoutText, actualDigest); }
+    catch { pdfFailure = 'PDF_READER_OUTPUT'; }
+   } else if (!pdfRun.terminalReason) pdfFailure = 'PDF_READER_FAILED';
+  }
+  const extractionRun = pdfRun && !document ? null : await runBoundedWorkerProcess(meta.jobId, {
    jobToken,
    moduleId: input.moduleId,
    sourceId: meta.rev.source_id,
    revisionId: meta.rev.id,
    mediaType: meta.rev.media_type,
-   expectedSha256: actualDigest,
    priorFacts: meta.priorFacts,
-   bytesBase64: bytes.toString('base64')
+   ...encoded,
+   document
   });
+  const workerRun = extractionRun ?? pdfRun;
+  const elapsedMs = (extractionRun?.elapsedMs ?? 0) + (pdfRun?.elapsedMs ?? 0);
+  const reaped = workerRun.reaped && (pdfRun?.reaped ?? true);
 
   let finalState = 'FAILED';
   let failureCode = null;
@@ -315,6 +333,8 @@ function openBoundedExtractionCoordinator(store, custodyRoot, workspaceId, optio
   } else if (workerRun.terminalReason === 'WORKER_OUTPUT_LIMIT') {
    finalState = 'FAILED';
    failureCode = 'WORKER_OUTPUT_LIMIT';
+  } else if (pdfFailure) {
+   failureCode = pdfFailure;
   } else if (workerRun.exitCode !== 0) {
    finalState = 'FAILED';
    failureCode = 'WORKER_NONZERO_EXIT';
@@ -329,7 +349,8 @@ function openBoundedExtractionCoordinator(store, custodyRoot, workspaceId, optio
      inputDigest: actualDigest,
      bytes,
      mediaType: meta.rev.media_type,
-     custodyRoot
+     custodyRoot,
+     document
     });
     if (valid) {
      finalState = parsed.jobState;
@@ -360,7 +381,7 @@ function openBoundedExtractionCoordinator(store, custodyRoot, workspaceId, optio
      moduleId: input.moduleId,
      manualFallbackRequired: true,
      failureCode: 'CANCELLED_BY_USER',
-     reaped: workerRun.reaped,
+     reaped,
      pid: workerRun.pid,
      candidateIds: Object.freeze([]),
      candidates: Object.freeze([])
@@ -376,8 +397,13 @@ function openBoundedExtractionCoordinator(store, custodyRoot, workspaceId, optio
     {
      state: finalState,
      failureCode,
-     reaped: workerRun.reaped,
-     limits: { elapsedMs: workerRun.elapsedMs }
+     reaped,
+     limits: { elapsedMs, ...(pdfRun ? {
+      pdfReader: PDF_READER_VERSION,
+      pdfReadMs: pdfRun.elapsedMs,
+      pdfReaderReaped: pdfRun.reaped,
+      pdfReaderPeakRssBytes: document?.peakRssBytes ?? null
+     } : {}) }
     },
     validatedCandidates
    );

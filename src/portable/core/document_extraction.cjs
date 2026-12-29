@@ -5,6 +5,7 @@ const { createHash } = require('node:crypto');
 const { readSourceDueTime } = require('./typed_time.cjs');
 const { fileIO, MAX } = require('./file_custody.cjs');
 const { CommandError } = require('./command_boundary.cjs');
+const { usesPdfPageTree } = require('./pdf_text.cjs');
 
 const fail = code => { throw new CommandError(code); };
 const sha256 = v => createHash('sha256').update(v).digest('hex');
@@ -29,6 +30,11 @@ const MONTHS = Object.freeze({
 function extractPagesFromBytes(bytes, mediaType) {
  if (!Buffer.isBuffer(bytes)) fail('INVALID_INPUT');
  if (mediaType === 'application/pdf') {
+  if (usesPdfPageTree(bytes, mediaType)) {
+   return Object.freeze({ imageOnly: true, pages: Object.freeze([]), unsupportedReason: 'PDF_READER_REQUIRED' });
+  }
+  // Compatibility for old, unstructured extraction inputs. A structured
+  // PDF is always read through the bounded page-tree reader.
   const raw = bytes.toString('latin1');
   const textMatches = [...raw.matchAll(/\(((?:[^()\\]|\\.|\([^()\\]*\))*)\)\s*Tj/g)].map(m => m[1]);
   const hasImage = /\/Subtype\s*\/Image\b/.test(raw);
@@ -97,7 +103,7 @@ function parseWeightToken(rawToken, entityKey, anchor) {
    ...anchor
   };
  }
- const pct = /^(\d{1,3}(?:\.\d{1,2})?)\s*%$/.exec(tok);
+ const pct = /^(\d{1,3}(?:\.\d{1,2})?)\s*(?:%|percent)$/i.exec(tok);
  if (pct) {
   const bp = Math.round(Number(pct[1]) * 100);
   if (bp >= 0 && bp <= 10000) {
@@ -182,22 +188,34 @@ function normalizedComparableValue(field, val) {
 
 /** Deterministically extract source-anchored candidate facts without fabricating or overwriting confirmed data. */
 function extractSupportedDocument(bytes, mediaType, { priorFacts = [] } = {}) {
- const doc = extractPagesFromBytes(bytes, mediaType);
+ return extractFromDocument(extractPagesFromBytes(bytes, mediaType), { priorFacts });
+}
+
+function unsupportedTextCandidate(doc) {
+ const reason = doc.unsupportedReason ?? 'IMAGE_ONLY_PDF';
+ const title = {
+  PDF_NO_EXTRACTABLE_TEXT: 'No readable text found in this PDF. Use a text-based copy or enter the facts manually.',
+  PDF_PASSWORD_REQUIRED: 'This PDF requires a password. Use an unlocked copy or enter the facts manually.',
+  PDF_UNREADABLE: 'This PDF could not be read. Use another copy or enter the facts manually.',
+  PDF_RESOURCE_LIMIT: 'This PDF exceeds extraction limits. Use a shorter extract or enter the facts manually.'
+ }[reason];
+ return Object.freeze({
+  field: 'document.text_layer',
+  entityKey: 'document',
+  value: { entityKey: 'document', kind: 'UNSUPPORTED', reason, ...(title ? { title } : {}) },
+  evidenceState: 'UNSUPPORTED',
+  pageIndex: doc.unsupportedReason ? null : 0,
+  printedLabel: null,
+  section: null,
+  locator: { kind: 'document', reason }
+ });
+}
+
+function extractFromDocument(doc, { priorFacts = [] } = {}) {
  if (doc.imageOnly) {
   return Object.freeze({
    jobState: 'PARTIAL',
-   candidates: Object.freeze([
-    Object.freeze({
-     field: 'document.text_layer',
-     entityKey: 'document',
-     value: { entityKey: 'document', kind: 'UNSUPPORTED', reason: 'IMAGE_ONLY_PDF' },
-     evidenceState: 'UNSUPPORTED',
-     pageIndex: 0,
-     printedLabel: null,
-     section: null,
-     locator: { kind: 'document', reason: 'IMAGE_ONLY_PDF' }
-    })
-   ])
+   candidates: Object.freeze([unsupportedTextCandidate(doc)])
   });
  }
 
@@ -282,18 +300,19 @@ function extractSupportedDocument(bytes, mediaType, { priorFacts = [] } = {}) {
     continue;
    }
 
-   // Narrative due statement: e.g. "Assignment 2 is due on 18 May 2099."
-   const narrDue = /^([A-Za-z0-9][A-Za-z0-9 _-]{1,64}?)\s+(?:is\s+)?due(?:\s+on)?\s+(.+?)\.?$/i.exec(trimmed);
+   // Keep the assessment title separate from an inline weight statement.
+   const narrDue = /^([A-Za-z0-9][A-Za-z0-9 _-]{1,64}?)\s+(?:counts?\s+for\s+(\d{1,3}(?:\.\d{1,2})?\s*(?:%|percent))\s+and\s+)?(?:is\s+)?due(?:\s+on)?\s+(.+?)\.?$/i.exec(trimmed);
    if (narrDue) {
     const entityKey = narrDue[1].trim();
-    rawCandidates.push(
-     parseDueToken(narrDue[2], entityKey, {
-      pageIndex: page.pageIndex,
-      printedLabel: page.printedLabel,
-      section,
-      locator: { kind: 'narrative', line: lineIdx, raw: trimmed }
-     })
-    );
+    if (/\bcounts?\s+for\b|\band$/i.test(entityKey)) continue;
+    const anchor = {
+     pageIndex: page.pageIndex,
+     printedLabel: page.printedLabel,
+     section,
+     locator: { kind: 'narrative', line: lineIdx, raw: trimmed }
+    };
+    if (narrDue[2]) rawCandidates.push(parseWeightToken(narrDue[2], entityKey, anchor));
+    rawCandidates.push(parseDueToken(narrDue[3], entityKey, anchor));
    }
   }
  }
@@ -514,5 +533,8 @@ module.exports = {
  ADAPTER_VERSION,
  extractPagesFromBytes,
  extractSupportedDocument,
+ extractFromDocument,
+ assessmentColumns,
+ unsupportedTextCandidate,
  openExtractionService
 };

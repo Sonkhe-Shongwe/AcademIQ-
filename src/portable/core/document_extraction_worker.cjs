@@ -2,7 +2,7 @@
 // P5-M04 (FX-18) isolated bounded child document worker.
 // Zero database handles, zero custodyRoot paths, zero network access: operates strictly on stdin bytes.
 const { createHash } = require('node:crypto');
-const { extractPagesFromBytes, extractSupportedDocument } = require('./document_extraction.cjs');
+const { extractPagesFromBytes, extractFromDocument } = require('./document_extraction.cjs');
 
 const MAX_STDIN_BYTES = 16 * 1024 * 1024;
 const sha256 = v => createHash('sha256').update(v).digest('hex');
@@ -30,8 +30,8 @@ async function main() {
   process.exitCode = 3;
   return;
  }
- const pages = extractPagesFromBytes(bytes, req.mediaType);
- const extracted = extractSupportedDocument(bytes, req.mediaType, {
+ const doc = req.document ?? extractPagesFromBytes(bytes, req.mediaType);
+ const extracted = extractFromDocument(doc, {
   priorFacts: Array.isArray(req.priorFacts) ? req.priorFacts : []
  });
  const out = {
@@ -40,7 +40,7 @@ async function main() {
   sourceId: req.sourceId,
   revisionId: req.revisionId,
   inputDigest: actualDigest,
-  pageCount: pages.pages.length,
+  pageCount: doc.pages.length,
   jobState: extracted.jobState,
   candidates: extracted.candidates
  };

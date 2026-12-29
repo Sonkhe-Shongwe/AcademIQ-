@@ -5,7 +5,8 @@ const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { CommandError } = require('./command_boundary.cjs');
 const { fileIO, MAX } = require('./file_custody.cjs');
-const { extractPagesFromBytes } = require('./document_extraction.cjs');
+const { extractPagesFromBytes, unsupportedTextCandidate } = require('./document_extraction.cjs');
+const { PDF_READER_VERSION, readPdfText } = require('./pdf_text.cjs');
 const { containsPrivatePath } = require('./document_worker_coordinator.cjs');
 const { RESOURCE_BUDGET, evaluateHeadroomBudget } = require('./ai_consent.cjs');
 const { MODEL_ID, MODEL_VERSION, MODEL_LICENSE, EXPECTED_WEIGHTS_SHA256, PREDICTED_PEAK_BYTES } = require('./local_neural_adapter.cjs');
@@ -57,23 +58,15 @@ function normalizeVersions(expectedVersions) {
 
 /** Deterministic offline rule-based curriculum/topic/objective extractor over extracted pages. */
 function extractRuleCurriculumCandidates(bytes, mediaType) {
- const doc = extractPagesFromBytes(bytes, mediaType);
+ return extractRuleCurriculumFromDocument(extractPagesFromBytes(bytes, mediaType));
+}
+
+function extractRuleCurriculumFromDocument(doc) {
  if (doc.imageOnly) {
   return Object.freeze({
    state: 'PARTIAL',
    doc,
-   candidates: Object.freeze([
-    Object.freeze({
-     field: 'document.text_layer',
-     entityKey: 'document',
-     value: { entityKey: 'document', kind: 'UNSUPPORTED', reason: 'IMAGE_ONLY_PDF' },
-     evidenceState: 'UNSUPPORTED',
-     pageIndex: 0,
-     printedLabel: null,
-     section: null,
-     locator: { kind: 'document', reason: 'IMAGE_ONLY_PDF' }
-    })
-   ])
+   candidates: Object.freeze([unsupportedTextCandidate(doc)])
   });
  }
 
@@ -84,7 +77,7 @@ function extractRuleCurriculumCandidates(bytes, mediaType) {
    const trimmed = page.lines[lineIdx].trim();
    if (!trimmed) continue;
 
-   const topicMatch = /^#{1,3}\s+(?:Topic|Unit|Chapter)\s*[:\-]\s*(.+)$/i.exec(trimmed);
+   const topicMatch = /^(?:#{1,3}\s+)?(?:Topic|Unit|Chapter)\s*[:\-]\s*(.+)$/i.exec(trimmed);
    if (topicMatch) {
     const title = topicMatch[1].trim();
     currentSection = title;
@@ -103,7 +96,7 @@ function extractRuleCurriculumCandidates(bytes, mediaType) {
     continue;
    }
 
-   const objMatch = /^(?:[-*]|\d+\.)\s*(?:Objective|Outcome|LO\d*)\s*[:\-]\s*(.+)$/i.exec(trimmed);
+   const objMatch = /^(?:(?:[-*]|\d+\.)\s*)?(?:Objective|Outcome|LO\d*)\s*[:\-]\s*(.+)$/i.exec(trimmed);
    if (objMatch) {
     const title = objMatch[1].trim();
     found.push(
@@ -319,12 +312,26 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
 
   const bytes = readVerifiedBlob(pre.target.rev);
   if (bytes.length > RESOURCE_BUDGET.maxInputBytes) fail('RESOURCE_LIMIT');
-  const doc = extractPagesFromBytes(bytes, pre.target.rev.media_type);
+  const usePdfReader = pre.target.rev.media_type === 'application/pdf';
+  let pdfReadFailure = null;
+  const doc = usePdfReader
+   ? await readPdfText(bytes).catch(() => { pdfReadFailure = 'PDF_READER_FAILED'; return null; })
+   : extractPagesFromBytes(bytes, pre.target.rev.media_type);
+  if (usePdfReader && runner.hasActiveJob()) fail('RESOURCE_LIMIT');
 
   const jobCommandId = input.commandId + '-begin';
   const began = runTx(tx => {
+   const completed = tx.readReceipt(input.commandId);
+   if (completed) {
+    if (completed.digest !== reqDigest) fail('IDEMPOTENCY_MISMATCH');
+    return { replay: completed.result };
+   }
    const priorBegin = tx.readReceipt(jobCommandId);
    if (priorBegin) return priorBegin.result;
+   if (usePdfReader) {
+    if (tx.academic.readAiConsent(input.consentReceiptId)?.state !== 'GRANTED') fail('CONSENT_REVOKED');
+    if (versions.some(([key, version]) => tx.getVersion(key) !== version)) fail('STALE_VERSION');
+   }
    const beginCmd = {
     workspaceId,
     commandId: jobCommandId,
@@ -341,15 +348,19 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
      modelDigest: provider.modelDigest,
      consentReceiptId: pre.consent.id,
      externalTransferOccurred: false,
-     paidFallbackOccurred: false
+     paidFallbackOccurred: false,
+     ...(usePdfReader ? { pdfReader: PDF_READER_VERSION } : {})
     }
    });
    tx.writeReceipt(jobCommandId, { operation: 'StartExtraction', digest: sha256(jobCommandId), result: res });
    return res;
   });
+  if (began.replay) return began.replay;
 
   let runOutcome;
-  if (testFaultProbe) {
+  if (usePdfReader && (pdfReadFailure || doc.unsupportedReason)) {
+   runOutcome = { ok: false, failureCode: pdfReadFailure ?? doc.unsupportedReason, reaped: true };
+  } else if (testFaultProbe) {
    let probeOut;
    let failureCode = 'PROVIDER_UNAVAILABLE';
    let candidates = null;
@@ -591,64 +602,83 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   if (pre.replay) return pre.replay;
 
   const bytes = readVerifiedBlob(pre.target.rev);
-  const extracted = extractRuleCurriculumCandidates(bytes, pre.target.rev.media_type);
-  if (containsPrivatePath(extracted.candidates, custodyRoot)) fail('CONFLICT');
-
-  const beginCmdId = input.commandId + '-begin';
-  const beginRes = runTx(tx => {
-   const prior = tx.readReceipt(beginCmdId);
-   if (prior) return prior.result;
-   const cmd = {
-    workspaceId,
-    commandId: beginCmdId,
-    operation: 'StartExtraction',
-    expectedVersions: Object.fromEntries(versions),
-    payload: { moduleId: input.moduleId, sourceRevisionId: revId }
-   };
-   const res = tx.academic.beginExtractionJob(cmd, {
-    inputDigest: sha256(canonical({ revId, sha: pre.target.rev.sha256, adapter: RULE_ADAPTER_VERSION })),
-    adapterVersion: RULE_ADAPTER_VERSION,
-    attempt: 1,
-    limits: { providerMode: 'OFFLINE_RULE_ONLY', externalTransferOccurred: false, paidFallbackOccurred: false, costUsd: 0 }
-   });
-   tx.writeReceipt(beginCmdId, { operation: 'StartExtraction', digest: sha256(beginCmdId), result: res });
-   return res;
-  });
-
-  return runTx(tx => {
-   const prior = tx.readReceipt(input.commandId);
-   if (prior) {
-    if (prior.digest !== reqDigest) fail('IDEMPOTENCY_MISMATCH');
-    return prior.result;
-   }
-   const wv = tx.getVersion(workspaceId);
-   const finCmd = {
-    workspaceId,
-    commandId: input.commandId,
-    operation: 'RunRuleOrganization',
-    expectedVersions: { ...Object.fromEntries(versions), [workspaceId]: wv },
-    payload: { moduleId: input.moduleId, sourceRevisionId: revId, operation: input.operation }
-   };
-   const res = tx.academic.finalizeExtractionJob(
-    finCmd,
-    beginRes.jobId,
-    {
-     state: extracted.state,
-     limits: { providerMode: 'OFFLINE_RULE_ONLY', externalTransferOccurred: false, paidFallbackOccurred: false, costUsd: 0 }
-    },
-    extracted.candidates
+  if (pre.target.rev.media_type === 'application/pdf') {
+   return readPdfText(bytes).then(
+    doc => finish(extractRuleCurriculumFromDocument(doc)),
+    () => fail('PDF_READER_FAILED')
    );
-   const out = Object.freeze({
-    ...res,
-    mode: 'OFFLINE_RULE_ONLY',
-    externalTransferOccurred: false,
-    paidFallbackOccurred: false,
-    confirmedMutationsApplied: 0,
-    costUsd: 0
+  }
+  return finish(extractRuleCurriculumCandidates(bytes, pre.target.rev.media_type));
+
+  function finish(extracted) {
+   if (containsPrivatePath(extracted.candidates, custodyRoot)) fail('CONFLICT');
+
+   const beginCmdId = input.commandId + '-begin';
+   const beginRes = runTx(tx => {
+    const prior = tx.readReceipt(beginCmdId);
+    if (prior) return prior.result;
+    if (versions.some(([key, version]) => tx.getVersion(key) !== version)) fail('STALE_VERSION');
+    const cmd = {
+     workspaceId,
+     commandId: beginCmdId,
+     operation: 'StartExtraction',
+     expectedVersions: Object.fromEntries(versions),
+     payload: { moduleId: input.moduleId, sourceRevisionId: revId }
+    };
+    const res = tx.academic.beginExtractionJob(cmd, {
+     inputDigest: sha256(canonical({ revId, sha: pre.target.rev.sha256, adapter: RULE_ADAPTER_VERSION })),
+     adapterVersion: RULE_ADAPTER_VERSION,
+     attempt: 1,
+    limits: { providerMode: 'OFFLINE_RULE_ONLY', externalTransferOccurred: false, paidFallbackOccurred: false, costUsd: 0 }
+    });
+    tx.writeReceipt(beginCmdId, { operation: 'StartExtraction', digest: sha256(beginCmdId), result: res });
+    return res;
    });
-   tx.writeReceipt(input.commandId, { operation: 'RunRuleOrganization', digest: reqDigest, result: out });
-   return out;
-  });
+
+   return runTx(tx => {
+    const prior = tx.readReceipt(input.commandId);
+    if (prior) {
+     if (prior.digest !== reqDigest) fail('IDEMPOTENCY_MISMATCH');
+     return prior.result;
+    }
+    const wv = tx.getVersion(workspaceId);
+    const finCmd = {
+     workspaceId,
+     commandId: input.commandId,
+     operation: 'RunRuleOrganization',
+     expectedVersions: { ...Object.fromEntries(versions), [workspaceId]: wv },
+     payload: { moduleId: input.moduleId, sourceRevisionId: revId, operation: input.operation }
+    };
+    const res = tx.academic.finalizeExtractionJob(
+     finCmd,
+     beginRes.jobId,
+     {
+      state: extracted.state,
+      reaped: pre.target.rev.media_type === 'application/pdf',
+      limits: {
+       providerMode: 'OFFLINE_RULE_ONLY',
+       externalTransferOccurred: false,
+       paidFallbackOccurred: false,
+       costUsd: 0,
+       ...(pre.target.rev.media_type === 'application/pdf' ? {
+        pdfReader: PDF_READER_VERSION, pdfReaderPeakRssBytes: extracted.doc.peakRssBytes
+       } : {})
+      }
+     },
+     extracted.candidates
+    );
+    const out = Object.freeze({
+     ...res,
+     mode: 'OFFLINE_RULE_ONLY',
+     externalTransferOccurred: false,
+     paidFallbackOccurred: false,
+     confirmedMutationsApplied: 0,
+     costUsd: 0
+    });
+    tx.writeReceipt(input.commandId, { operation: 'RunRuleOrganization', digest: reqDigest, result: out });
+    return out;
+   });
+  }
  }
 
  return Object.freeze({

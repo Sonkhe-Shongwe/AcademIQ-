@@ -122,10 +122,7 @@ async function main() {
    '| Lab Exercise 1 | TBA | 2027-03-15 16:00 |\n',
   'utf8'
  );
- const scanPdfBytes = Buffer.from(
-  '%PDF-1.4\n1 0 obj\n<< /Type /XObject /Subtype /Image /Width 100 /Height 100 >>\nendobj\n%%EOF\n',
-  'latin1'
- );
+ const scanPdfBytes = require('./fixtures/structured_pdf_corpus.cjs').rasterOnly();
  registry.register('handle-syllabus-v1', doc1Bytes, 'text/markdown');
  registry.register('handle-scan-v2', scanPdfBytes, 'application/pdf');
  const handles = [

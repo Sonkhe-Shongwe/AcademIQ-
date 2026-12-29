@@ -5,6 +5,10 @@ THIRD_PARTY_LICENSES.txt accompanies this installer and contains the upstream
 licence texts for the locked frontend production graph, native support graph,
 Node.js, Rust, NSIS, and the retained Preact client.
 
+PDF text extraction includes the text-reader files from pdfjs-serverless 2.1.2
+(MIT) and its embedded PDF.js 6.5.438 (Apache-2.0). The exact upstream licence
+texts and source pins are in src/portable/core/vendor/pdfjs-serverless/.
+
 AcademIQ is an offline-first academic operating environment operating strictly
 under the R0 ($0.00) zero-cost / zero-paid-external-API policy. All bundled and
 referenced third-party components below are open-source and do not require any

@@ -199,7 +199,7 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
   }
   if(action==='RunRuleOrganization'){
    const operation=one('operation'),sourceRevisionId=nullable(one('sourceRevisionId',true));
-   organization.service.runRuleBasedOrganization({commandId:t.commandId,moduleId:c.moduleId,sourceRevisionId,operation,expectedVersions:modExpected});
+   await organization.service.runRuleBasedOrganization({commandId:t.commandId,moduleId:c.moduleId,sourceRevisionId,operation,expectedVersions:modExpected});
    return link('module',c.moduleId);
   }
   if(action==='RequestOrganizationProposal'){

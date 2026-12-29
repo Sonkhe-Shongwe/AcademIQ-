@@ -257,6 +257,126 @@ async function exerciseDocumentDeadlines() {
   deterministicWorkerReaped: true, localAiWorkerReaped: true, costUsd: 0 }));
 }
 
+async function exerciseDocumentPdf() {
+ const corpus = require('./fixtures/structured_pdf_corpus.cjs');
+ const { view, module, sourceId } = await prepareLocalDocument();
+ let current = await view();
+ await submit(current.tickets.registerAssessment, {
+  assessmentTitle: 'Confirmed baseline assessment', assessmentKind: 'assignment',
+  weightBp: '1500', officialDate: '2099-04-01', officialLocalTime: '', officialZone: '', submissionDetails: ''
+ });
+ const [assessment] = (await read('/')).searchIndex.assessments;
+ assert.ok(assessment);
+ const baseline = (await read(assessment.href)).data.assessments;
+ assert.equal(baseline.length, 1);
+ assert.equal(baseline[0].officialTime.date, '2099-04-01');
+ async function upload(bytes, expectedStatus = 303) {
+  const before = await view();
+  const fields = new FormData();
+  fields.set('ticket', before.tickets.importDocument);
+  fields.set('sourceId', sourceId);
+  fields.set('document', new Blob([bytes]), 'synthetic-assessments.pdf');
+  const response = await request('/command', { method: 'POST', redirect: 'manual', headers: { Origin: origin }, body: fields });
+  assert.equal(response.status, expectedStatus);
+  const after = await view();
+  const prior = new Set(before.documents.revisions.map(revision => revision.id));
+  const added = after.documents.revisions.filter(revision => !prior.has(revision.id));
+  if (expectedStatus !== 303) {
+   assert.match(await response.text(), /DOCUMENT_REJECTED/);
+   assert.equal(added.length, 0);
+   return null;
+  }
+  assert.equal(added.length, 1);
+  assert.equal(added[0].source_id, sourceId);
+  return added[0];
+ }
+ async function extract(revision, state) {
+  await submit(revision.startExtractionTicket);
+  const documents = (await view()).documents;
+  const job = documents.jobs.find(item => item.revision_id === revision.id);
+  assert.equal(job.state, state);
+  assert.equal(job.adapter_version, 'portable-deterministic-pdf-v1');
+  assert.equal(job.limits.pdfReader, 'pdfjs-serverless@2.1.2');
+  assert.equal(job.limits.pdfReaderReaped, true);
+  assert.equal(job.limits.reaped, true);
+  assert.ok(job.limits.pdfReaderPeakRssBytes > 0);
+  const candidates = documents.candidates.filter(item => item.job_id === job.id);
+  assert.ok(candidates.every(item => item.revision_id === revision.id && item.source_id === sourceId && item.anchor_id));
+  return { candidates, job };
+ }
+ const original = await upload(corpus.structuredSchedule());
+ const first = await extract(original, 'SUCCEEDED');
+ assert.equal(first.candidates.length, 5);
+ const priorCapstone = first.candidates.find(item => item.value.entityKey === 'Capstone 2');
+ assert.equal(priorCapstone.page_index, 1);
+ assert.equal(priorCapstone.printed_label, '7');
+ await submit(priorCapstone.reviewTicket, { decision: 'CONFIRM_FOR_REVIEW', rationale: 'Synthetic review' });
+ const revised = await upload(corpus.structuredSchedule(true));
+ const second = await extract(revised, 'SUCCEEDED');
+ const changedCapstone = second.candidates.find(item => item.value.entityKey === 'Capstone 2');
+ assert.equal(changedCapstone.evidence_state, 'CONFLICTING');
+ assert.equal(changedCapstone.value.priorRevisionId, original.id);
+ assert.equal(changedCapstone.page_index, 1);
+ assert.equal(changedCapstone.printed_label, '8');
+ await upload(Buffer.from('%PDF-1.5\nTruncated file'), 400);
+ const scan = await extract(await upload(corpus.rasterOnly()), 'PARTIAL');
+ assert.equal(scan.candidates.length, 1);
+ assert.equal(scan.candidates[0].value.reason, 'PDF_NO_EXTRACTABLE_TEXT');
+ assert.match(scan.candidates[0].value.title, /No readable text/);
+ assert.equal(scan.candidates[0].page_index, null);
+
+ const organization = async () => (await read('/?area=organisation&module=' + encodeURIComponent(module.id))).data.scopedModule;
+ const curriculumPdf = corpus.pdf([{ commands: corpus.textAt(72, 730, 'Unit: Finite automata') +
+  corpus.textAt(72, 704, 'Objective: Trace transition tables') }], { labels: '0 << /S /r /St 9 >>' });
+ const ruleRevision = await upload(curriculumPdf);
+ current = await organization();
+ assert.ok(!current.organization.activeConsent);
+ await submit(current.tickets.runRuleOrganization, { operation: 'MAP_CURRICULUM', sourceRevisionId: ruleRevision.id });
+ current = await organization();
+ const ruleJob = current.documents.jobs.find(item => item.revision_id === ruleRevision.id);
+ assert.equal(ruleJob.state, 'SUCCEEDED');
+ assert.equal(ruleJob.limits.providerMode, 'OFFLINE_RULE_ONLY');
+ assert.equal(ruleJob.limits.pdfReader, 'pdfjs-serverless@2.1.2');
+ assert.equal(ruleJob.limits.reaped, true);
+ const rules = current.documents.candidates.filter(item => item.job_id === ruleJob.id);
+ assert.equal(rules.length, 2);
+ assert.ok(rules.every(item => item.page_index === 0 && item.printed_label === 'ix' && item.anchor_id));
+
+ const neuralRevision = await upload(corpus.neuralSchedule());
+ current = await organization();
+ const proposal = { operation: 'PROPOSE_ORGANIZATION', sourceRevisionId: neuralRevision.id };
+ await assert.rejects(() => submit(current.tickets.requestOrganizationProposal, proposal), /CONSENT_REQUIRED/);
+ await submit(current.tickets.grantAiConsent, { confirmed: 'yes' });
+ current = await organization();
+ const requests = await Promise.allSettled([
+  submit(current.tickets.requestOrganizationProposal, proposal),
+  submit(current.tickets.requestOrganizationProposal, proposal)
+ ]);
+ assert.ok(requests.some(result => result.status === 'fulfilled'));
+ for (const result of requests) if (result.status === 'rejected') {
+  assert.match(result.reason.message, /RESOURCE_LIMIT|STALE_VERSION|CONFLICT/);
+ }
+ current = await organization();
+ const aiJobs = current.organization.aiJobs.filter(item => item.revision_id === neuralRevision.id);
+ assert.equal(aiJobs.length, 1);
+ const [aiJob] = aiJobs;
+ assert.equal(aiJob.state, 'SUCCEEDED');
+ assert.equal(aiJob.limits.pdfReader, 'pdfjs-serverless@2.1.2');
+ assert.equal(aiJob.limits.reaped, true);
+ assert.equal(aiJob.limits.costUsd, 0);
+ assert.equal(aiJob.limits.externalTransferOccurred, false);
+ const ai = current.documents.candidates.filter(item => item.job_id === aiJob.id);
+ assert.equal(ai.length, 4);
+ assert.ok(ai.every(item => item.source_id === sourceId && item.anchor_id && item.review_state === 'PENDING' &&
+  item.printed_label === (item.page_index === 0 ? 'vi' : '17')));
+ assert.ok(!JSON.stringify(ai).includes('invent a grade'));
+ assert.deepEqual((await read(assessment.href)).data.assessments, baseline);
+ console.log(JSON.stringify({ originalCandidates: 5, revisionConflict: true, scanUnsupported: true,
+  malformedQuarantined: true, ruleWithoutConsent: 2, confirmedAssessmentUnchanged: true, aiCandidates: 4, duplicateProposalFenced: true,
+  pdfReadersReaped: 3, pdfReaderPeakRssBytes: Math.max(...[first, second, scan].map(x => x.job.limits.pdfReaderPeakRssBytes)),
+  pdfReadMs: [first, second, scan].map(x => x.job.limits.pdfReadMs), costUsd: 0 }));
+}
+
 async function exercise() {
  const initial = await read();
  assert.equal(initial.data.nativeReminders.enabled, false);
@@ -416,7 +536,7 @@ async function recoverObservation() {
 
 const stages = {
  exercise, resources: exerciseResources, 'local-ai': exerciseLocalAI, 'local-document': exerciseLocalDocument, restart, activate, denied: verifyDenied,
- 'document-browser': exerciseDocumentBrowser, 'document-deadlines': exerciseDocumentDeadlines,
+ 'document-browser': exerciseDocumentBrowser, 'document-deadlines': exerciseDocumentDeadlines, 'document-pdf': exerciseDocumentPdf,
  offline: () => prepareObservation('offline'), physical: () => prepareObservation('physical'),
  awake: () => prepareObservation('awake'), 'observation-restart': recoverObservation
 };

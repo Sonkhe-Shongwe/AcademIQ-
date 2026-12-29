@@ -109,11 +109,7 @@ async function seedAndVerifyV18(args) {
  const workspaceId = 'WINST';
  const dbFile = path.join(custody.activeDir, 'snapshot.sqlite');
  const docCustody = path.join(custody.dataDir, 'custody');
- const pdfSample = Buffer.from(
-  '%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\n2 0 obj << /Length 96 >> stream\n' +
-  '(PAGE 0 (Printed: 1)) Tj\n(Assignment 1 | Weight: 25% | Due: 2099-09-14 17:00 UTC) Tj\nendstream\nendobj\n%%EOF\n',
-  'utf8'
- );
+ const pdfSample = fs.readFileSync(path.join(__dirname, 'fixtures', 'synthetic-assessment.pdf'));
  const pdfSha = sha(pdfSample);
  let store = null;
  const { runScope, proxy } = makeScopedProxy(custody, () => store);

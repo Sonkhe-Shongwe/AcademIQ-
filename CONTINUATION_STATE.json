@@ -1897,7 +1897,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0510 fixes assessment tables and invalid or unresolved deadlines in deterministic extraction and local AI. Ordinary-user Windows source workspace 4/4, 20-document corpus retained scores, confirmed assessment preserved. EV-0508/0509 browser evidence and notification/restart receipts retained. TG02-E05 deferred. Formal 9/11 packages, 25/33 checks, internal bounded 6/7, supplemental ANE 9/9.",
+    "evidenceSummary": "EV-0511 verifies structured PDF gold, source/label anchors, recovery and consented local AI in 4/4 ordinary-user Windows checks. The affected 20-document corpus retained prior scores. Installed predecessor, notification and restart evidence remains at its pins. TG02-E05 deferred. Formal 9/11 packages, 25/33 checks, internal bounded 6/7, supplemental ANE 9/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 8 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076), nonapplicable P8-C03/FX-27 (revoked from EV-0487 back to unexecuted under ADR-080), plus P9-P10 checks (6 checks: P9-C01..C03 / FX-28..30 active after EV-0491 engineering verification pending independent review and installed/target obligations; P10-C01..C03 / FX-31..33); target TG03-E05 worker packaging/resource & production corpus accuracy certification deferred to P9/P10 under ADR-077; remaining target TG02/TG04/TG05/TG06/TG08 & ordinary-user Windows obligations deferred to P9/P10 under ADR-078..083.",
@@ -2068,7 +2068,7 @@
   "branchOwnership": {
     "activeBranch": "main",
     "ownerAgent": "codex",
-    "leaseAcquiredAt": "2026-12-29T17:40:44.7289468+00:00",
+    "leaseAcquiredAt": "2026-12-29T20:20:18.7662963+00:00",
     "ownedPaths": [],
     "concurrentModificationGuard": true
   },
@@ -2076,8 +2076,8 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "3075d9b8bd017856c94939d2fe6f1d5f8084932d",
-      "treeHash": "04e25cce963268fc9b32e66c06d8bf861b252a6c",
+      "headSha": "920fec15883e274c26f1779b0f2f5e1b23b69893",
+      "treeHash": "176fee3a0653f42b3ab066ee43e01f0aa21b689e",
       "dirty": false,
       "unpushedCommits": 0,
       "remoteSyncState": "in_sync_live",
@@ -2087,7 +2087,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "3075d9b8bd017856c94939d2fe6f1d5f8084932d",
+      "remoteHeadSha": "920fec15883e274c26f1779b0f2f5e1b23b69893",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": true,
@@ -2096,7 +2096,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "Complete remaining applicable product requirements with affected-scope automation before final packaging or portfolio preparation. Use the consolidated EV-0507 intake with EV-0508 to EV-0510 for independent ADR-074 adjudication of applicable cases and bounded corpus sufficiency. Reuse Windows and browser evidence. TG02-E05 is deferred and A7 public distribution remains held.",
+  "nextAuthorizedAction": "Use the EV-0507 intake with EV-0510 and EV-0511 for ADR-074 review of TG03/TG06 corpus sufficiency and the applicable FX-28 through FX-30 claims. Continue technically achievable product verification under R0 and reuse matching evidence. Final packaging and portfolio preparation are suspended. TG02-E05 is deferred and A7 public distribution remains held.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2769,6 +2769,10 @@
     {
       "path": "docs/evidence/2026-12-29-EV-0510-document-deadline-and-corpus-verification.md",
       "role": "Ordinary-user Windows source-workspace document deadlines, candidate review and actual confirmed-assessment preservation, with affected TG03/TG06 corpus and resource results."
+    },
+    {
+      "path": "docs/evidence/2026-12-29-EV-0511-structured-pdf-and-corpus-verification.md",
+      "role": "Structured binary PDF, exact anchors, fallback, corpus regression, local model consent and source-target resource evidence for TG03/TG06."
     }
   ],
   "existingGovernance": {
@@ -2801,6 +2805,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "b6f765e69e001de129d94f16e961fb0d97d5e26735471c639dfd29a8f4a3219b"
+    "canonicalSha256": "99fc7fc5f534e1845f8c6f62a2e583c865a59a0791b31c1259b40e9e4de9ce2f"
   }
 }

@@ -9,6 +9,7 @@
 credentials*
 secrets/
 *.pdf
+!/src/portable/packaging/fixtures/synthetic-assessment.pdf
 *.epub
 *.mobi
 *.azw*

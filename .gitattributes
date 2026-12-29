@@ -1,3 +1,4 @@
 * text=auto eol=lf
 # Keep indentation from bundled upstream licence texts.
 THIRD_PARTY_LICENSES.txt whitespace=-space-before-tab
+src/portable/packaging/fixtures/synthetic-assessment.pdf binary
