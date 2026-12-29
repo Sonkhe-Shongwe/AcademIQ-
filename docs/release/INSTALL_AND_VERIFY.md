@@ -26,13 +26,13 @@ The build creates .academiq-local/release-builds/local-v2-first. Use a new ID fo
 
 ## 2. Checksum Verification
 
-The retained local delivery is `.academiq-local/release-builds/v2-local-delivery-c/academiq-v2.0.0-setup.exe`. The matching same-host rebuild is `v2-local-delivery-d`. From Administrator PowerShell in the primary clone, verify the file inventories, checkout matches and installer bytes:
+The retained local delivery is `.academiq-local/release-builds/v2-local-delivery-c/academiq-v2.0.0-setup.exe`. The matching same-host rebuild is `v2-local-delivery-d`. From Administrator PowerShell in the primary clone, verify both retained installers and their file inventories against the pinned EV-0507 source:
 
 ```powershell
-node tools/build_windows_release.cjs --verify v2-local-delivery-c v2-local-delivery-d
+node tools/build_windows_release.cjs --verify-at cd267a4f45a23ebf8025a3b402ba07fea1016d8d v2-local-delivery-c v2-local-delivery-d
 ```
 
-The 159-entry inventory and installer hash are recorded in the [EV-0507 review packet](../evidence/2026-12-21-EV-0507-local-delivery-and-independent-review.md). Earlier binaries remain recorded at their own hashes. [EV-0505](../evidence/2026-12-20-EV-0505-v2-closure-matrix.md)
+The command reads Git objects and the retained files in place. It reports the full source commit, matched source files and installer SHA-256. The existing `--verify` mode compares against the current checkout. The 159-entry inventory and installer hash are recorded in EV-0507, and the pinned verification is recorded in EV-0513. [EV-0507 review packet](../evidence/2026-12-21-EV-0507-local-delivery-and-independent-review.md) · [EV-0513 read-only verification](../evidence/2026-12-29-EV-0513-pinned-retained-release-verification.md)
 
 ---
 

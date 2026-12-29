@@ -13,8 +13,11 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 const LOCAL_ROOT = path.join(REPO_ROOT, '.academiq-local');
 const PINNED_NODE_SHA256 = 'ba93f9a70bd86fce3ebbb39ec758501458453467aa92a34a0a3602d1e3fc2b9c';
 const REQUEST_SCHEMA = 'docs/implementation/A5_REQUEST_SCHEMAS.json';
-const shaFile = p => createHash('sha256').update(fs.readFileSync(p)).digest('hex');
-const shaModel = p => createHash('sha256').update(fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n')).digest('hex');
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+const shaFile = p => sha256(fs.readFileSync(p));
+const shaModel = p => sha256(fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n'));
+const RELEASE_ASSETS = ['THIRD_PARTY_NOTICES.txt', 'THIRD_PARTY_LICENSES.txt', 'academiq.ico', 'academiq-icon-256.png'];
+const releaseAssetSource = relative => relative.startsWith('THIRD_PARTY_') ? relative : 'assets/brand/' + relative;
 
 function releaseDirectory(buildId) {
  if (buildId === undefined) return path.join(LOCAL_ROOT, 'release');
@@ -50,6 +53,55 @@ function trackedPayloadFiles() {
  return paths;
 }
 
+function pinnedReleaseInputs(revision) {
+ assert.match(revision, /^[a-f0-9]{40}$/, 'Provide the full lowercase source commit SHA');
+ const git = (args, options = {}) => execFileSync('git', ['--no-replace-objects', ...args], {
+  cwd: REPO_ROOT, windowsHide: true, timeout: 15000, maxBuffer: 64 * 1024 * 1024, ...options
+ });
+ assert.equal(git(['rev-parse', '--verify', revision + '^{commit}'], { encoding: 'utf8' }).trim(), revision,
+  'The source SHA must name a commit');
+ const payload = git(['ls-tree', '-r', '-z', '--full-tree', revision, '--', 'src/portable', 'assets/brand'], {
+  encoding: 'utf8'
+ }).split('\0').filter(Boolean).map(record => {
+  const entry = /^100(?:644|755) blob [a-f0-9]{40}\t([^\r\n]+)$/.exec(record);
+  assert.ok(entry, 'Expected a regular file in the pinned application tree');
+  return entry[1];
+ }).sort();
+ assert.ok(payload.length > 0, 'No application payload at the pinned source commit');
+
+ const nodePinPath = 'tools/build_windows_release.cjs';
+ const custodyPinPath = 'src/portable/core/windows_ordinary_custody.cjs';
+ const modelPinPath = 'src/portable/core/local_neural_adapter.cjs';
+ const paths = [...new Set([...payload, REQUEST_SCHEMA, ...RELEASE_ASSETS.map(releaseAssetSource),
+  'frontend/package-lock.json', nodePinPath, custodyPinPath, modelPinPath])];
+ const data = git(['cat-file', '--batch'], { input: paths.map(file => revision + ':' + file + '\n').join('') });
+ const blobs = new Map();
+ let offset = 0;
+ for (const file of paths) {
+  const lineEnd = data.indexOf(10, offset);
+  assert.ok(lineEnd >= offset, 'Missing pinned blob header: ' + file);
+  const header = /^[a-f0-9]{40} blob (\d+)$/.exec(data.toString('ascii', offset, lineEnd));
+  assert.ok(header, 'Missing pinned release input: ' + file);
+  const length = Number(header[1]);
+  const end = lineEnd + 1 + length;
+  assert.ok(Number.isSafeInteger(length) && end < data.length && data[end] === 10, 'Invalid pinned blob length: ' + file);
+  blobs.set(file, data.subarray(lineEnd + 1, end));
+  offset = end + 1;
+ }
+ assert.equal(offset, data.length, 'Unexpected pinned blob output');
+ const pin = (file, name) => {
+  const found = new RegExp('^const ' + name + " = '([a-f0-9]{64})';$", 'm').exec(blobs.get(file).toString('utf8'));
+  assert.ok(found, 'Missing release pin in the source commit: ' + name);
+  return found[1];
+ };
+ return {
+  revision, payload, digest: file => sha256(blobs.get(file)),
+  nodePin: pin(nodePinPath, 'PINNED_NODE_SHA256'),
+  custodyPin: pin(custodyPinPath, 'PINNED_CUSTODY_SHA256'),
+  modelPin: pin(modelPinPath, 'EXPECTED_WEIGHTS_SHA256')
+ };
+}
+
 function copyTrackedPayload(stageDir) {
  for (const relative of trackedPayloadFiles()) {
   const source = path.join(REPO_ROOT, relative);
@@ -77,7 +129,7 @@ function inventoryText(releaseDir, inventory) {
  return inventory.map(relative => shaFile(path.join(releaseDir, relative)) + '  ' + relative).join('\n') + '\n';
 }
 
-function verifyRelease(buildId, trackedFiles) {
+function verifyRelease(buildId, inputs) {
  const releaseDir = releaseDirectory(buildId);
  const stage = path.join(releaseDir, 'stage');
  for (const directory of [releaseDir, stage]) {
@@ -98,7 +150,7 @@ function verifyRelease(buildId, trackedFiles) {
  assert.equal(fs.statSync(installer).size, manifest.installerBytes, 'Installer size differs from the manifest');
  assert.equal(shaFile(installer), manifest.installerSha256, 'Installer SHA-256 differs from the manifest');
 
- const shippedSources = [...trackedFiles, REQUEST_SCHEMA];
+ const shippedSources = [...inputs.payload, REQUEST_SCHEMA];
  const stagedFiles = [
   ...shippedSources.map(relative => 'stage/app/' + relative),
   'stage/AcademIQ.exe', 'stage/AcademIQ.exe.manifest', 'stage/runtime/node.exe',
@@ -112,11 +164,10 @@ function verifyRelease(buildId, trackedFiles) {
  assert.equal(fs.readFileSync(sums, 'utf8'), inventoryText(releaseDir, inventory), 'SHA-256 inventory differs from the release files');
 
  for (const relative of shippedSources) {
-  assert.equal(shaFile(path.join(REPO_ROOT, relative)), shaFile(file('stage/app/' + relative)), 'Staged payload differs from the checkout: ' + relative);
+  assert.equal(inputs.digest(relative), shaFile(file('stage/app/' + relative)), 'Staged payload differs from the source inputs: ' + relative);
  }
- for (const relative of ['THIRD_PARTY_NOTICES.txt', 'THIRD_PARTY_LICENSES.txt', 'academiq.ico', 'academiq-icon-256.png']) {
-  const source = relative.startsWith('THIRD_PARTY_') ? relative : 'assets/brand/' + relative;
-  assert.equal(shaFile(path.join(REPO_ROOT, source)), shaFile(file('stage/' + relative)), 'Staged release asset differs from the checkout: ' + relative);
+ for (const relative of RELEASE_ASSETS) {
+  assert.equal(inputs.digest(releaseAssetSource(relative)), shaFile(file('stage/' + relative)), 'Staged release asset differs from the source inputs: ' + relative);
  }
  const stageManifest = JSON.parse(fs.readFileSync(file('stage/app-manifest.json'), 'utf8'));
  assert.deepEqual(manifest.components, stageManifest, 'Manifest component records differ');
@@ -132,17 +183,18 @@ function verifyRelease(buildId, trackedFiles) {
   brandIconSha256: shaFile(file('stage/academiq.ico')),
   noticesSha256: shaFile(file('stage/THIRD_PARTY_NOTICES.txt')),
   licenseBundleSha256: shaFile(file('stage/THIRD_PARTY_LICENSES.txt')),
-  frontendLockSha256: shaFile(path.join(REPO_ROOT, 'frontend', 'package-lock.json')),
+  frontendLockSha256: inputs.digest('frontend/package-lock.json'),
   modelSha256: shaModel(file('stage/app/src/portable/core/models/academiq_org_embed_v1.json'))
  };
  for (const [name, sha256] of Object.entries(components)) assert.equal(stageManifest[name], sha256, 'Component SHA-256 mismatch: ' + name);
- assert.equal(components.nodeSha256, PINNED_NODE_SHA256, 'Node runtime pin mismatch');
- assert.equal(components.custodyWorkerSha256, PINNED_CUSTODY_SHA256, 'Custody worker pin mismatch');
- assert.equal(components.modelSha256, EXPECTED_WEIGHTS_SHA256, 'Stage-1 model pin mismatch');
+ assert.equal(components.nodeSha256, inputs.nodePin, 'Node runtime pin mismatch');
+ assert.equal(components.custodyWorkerSha256, inputs.custodyPin, 'Custody worker pin mismatch');
+ assert.equal(components.modelSha256, inputs.modelPin, 'Stage-1 model pin mismatch');
  return {
   buildId: buildId || null, appVersion: manifest.appVersion, installerFile: manifest.installerFile,
   installerBytes: manifest.installerBytes, installerSha256: manifest.installerSha256,
-  inventorySha256: shaFile(sums), inventoryEntries: inventory.length, matchedCheckoutFiles: shippedSources.length
+  inventorySha256: shaFile(sums), inventoryEntries: inventory.length,
+  ...(inputs.revision ? { sourceRevision: inputs.revision, matchedPinnedFiles: shippedSources.length } : { matchedCheckoutFiles: shippedSources.length })
  };
 }
 
@@ -302,16 +354,23 @@ function buildRelease() {
  console.log(JSON.stringify(releaseManifest, null, 2));
 }
 
-const [action, buildId, peerId, ...extra] = process.argv.slice(2);
+const [action, ...args] = process.argv.slice(2);
 if (action === undefined) {
  buildRelease();
 } else {
- assert.ok(action === '--verify' && extra.length === 0, 'Use --verify [build-id] [peer-id], or omit arguments to build');
+ assert.ok(action === '--verify' || action === '--verify-at',
+  'Use --verify [build-id] [peer-id] or --verify-at <commit> [build-id] [peer-id]');
+ const atRevision = action === '--verify-at';
+ assert.ok(args.length <= (atRevision ? 3 : 2) && (!atRevision || args.length >= 1), 'Invalid release verification arguments');
+ const [buildId, peerId] = atRevision ? args.slice(1) : args;
  assert.ok(peerId === undefined || peerId !== buildId, 'Compare two distinct build IDs');
- const paths = trackedPayloadFiles();
- const verified = verifyRelease(buildId, paths);
+ const inputs = atRevision ? pinnedReleaseInputs(args[0]) : {
+  payload: trackedPayloadFiles(), digest: relative => shaFile(path.join(REPO_ROOT, relative)),
+  nodePin: PINNED_NODE_SHA256, custodyPin: PINNED_CUSTODY_SHA256, modelPin: EXPECTED_WEIGHTS_SHA256
+ };
+ const verified = verifyRelease(buildId, inputs);
  if (peerId !== undefined) {
-  const peer = verifyRelease(peerId, paths);
+  const peer = verifyRelease(peerId, inputs);
   assert.equal(peer.installerSha256, verified.installerSha256, 'Installer bytes differ across builds');
   assert.equal(peer.inventorySha256, verified.inventorySha256, 'File inventories differ across builds');
   verified.matchingBuildId = peerId;

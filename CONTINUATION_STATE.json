@@ -1897,7 +1897,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0512 fixes calendar keyboard activation, modal focus and accessible status. Ordinary-user Windows Chrome validates 5/5 including task to accepted plan to completion. EV-0511 PDF/corpus and earlier installed evidence retain their pins. Formal 9/11 packages, 25/33 checks, internal bounded 6/7 and supplemental ANE 9/9. TG02-E05 deferred.",
+    "evidenceSummary": "EV-0513 verifies both retained EV-0507 installers against 148 immutable shipped source files and a 159-entry inventory. EV-0511 PDF/corpus and EV-0512 keyboard evidence retain their pins. Formal 9/11 packages, 25/33 checks, internal bounded 6/7 and supplemental ANE 9/9. TG02-E05 deferred.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 8 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076), nonapplicable P8-C03/FX-27 (revoked from EV-0487 back to unexecuted under ADR-080), plus P9-P10 checks (6 checks: P9-C01..C03 / FX-28..30 active after EV-0491 engineering verification pending independent review and installed/target obligations; P10-C01..C03 / FX-31..33); target TG03-E05 worker packaging/resource & production corpus accuracy certification deferred to P9/P10 under ADR-077; remaining target TG02/TG04/TG05/TG06/TG08 & ordinary-user Windows obligations deferred to P9/P10 under ADR-078..083.",
@@ -2066,7 +2066,7 @@
     {
       "id": "AQ-ADR-074",
       "severity": "high",
-      "summary": "No current independent ADR-074 disposition was available for the outstanding applicable fixtures. EV-0500 remains a conditional audit and EV-0507 through EV-0512 supply engineering evidence.",
+      "summary": "No qualifying ADR-074 decision or reachable successor reviewer was identified. EV-0500 remains a conditional audit. The EV-0507 intake holds the applicable evidence through EV-0513.",
       "blockingTarget": "Formal acceptance credit for affected outstanding packages, fixtures and gate claims"
     }
   ],
@@ -2074,7 +2074,7 @@
   "branchOwnership": {
     "activeBranch": "main",
     "ownerAgent": "codex",
-    "leaseAcquiredAt": "2026-12-29T20:45:15.8425880+00:00",
+    "leaseAcquiredAt": "2026-12-29T20:58:52.0930792+00:00",
     "ownedPaths": [],
     "concurrentModificationGuard": true
   },
@@ -2082,8 +2082,8 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "06a72e82f7681146f79503899d6bc8263cd5e4a0",
-      "treeHash": "84629ce8396ef355fdecd53c6d15818d128129d5",
+      "headSha": "6aee30dc9d441b27363422e17b2e4c96fc8aefa3",
+      "treeHash": "c8bf665379a1ac877503c25f77e7a720b6213d83",
       "dirty": false,
       "unpushedCommits": 0,
       "remoteSyncState": "in_sync_live",
@@ -2093,7 +2093,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "06a72e82f7681146f79503899d6bc8263cd5e4a0",
+      "remoteHeadSha": "6aee30dc9d441b27363422e17b2e4c96fc8aefa3",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": true,
@@ -2102,7 +2102,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "Prioritize independent ADR-074 adjudication of applicable original fixtures using the consolidated EV-0507 packet and EV-0511/0512 evidence. Record only verified independent dispositions and continue genuine automated product work under R0. Reuse existing receipts. Final packaging and portfolio preparation stay suspended, TG02-E05 stays deferred and A7 distribution remains held.",
+  "nextAuthorizedAction": "Use the consolidated EV-0507 intake and EV-0511 through EV-0513 evidence with the designated independent ADR-074 reviewer. A reachable review route or an independently issued disposition is needed. Record only verified dispositions. Continue genuine automated product work at R0 and reuse matching receipts. Final packaging and portfolio preparation stay suspended, TG02-E05 stays deferred and A7 distribution remains held.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2783,6 +2783,10 @@
     {
       "path": "docs/evidence/2026-12-29-EV-0512-calendar-keyboard-journey.md",
       "role": "Ordinary-user Windows Chrome evidence for accessible calendar cards, modal focus and the keyboard task to accepted plan to completion journey, with ADR-074 intake disposition."
+    },
+    {
+      "path": "docs/evidence/2026-12-29-EV-0513-pinned-retained-release-verification.md",
+      "role": "Read-only FX-31 verification of both retained EV-0507 installers against pinned Git source, with scope rejection cases."
     }
   ],
   "existingGovernance": {
@@ -2815,6 +2819,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "9ea0b7e4e9018d8b7096eefd176679273e74b000b0a1287af6a2f9d4840d1ef8"
+    "canonicalSha256": "6146d08d311cb3f759912d6b067e432afeece0064d701a39ee97b88959bc138c"
   }
 }
