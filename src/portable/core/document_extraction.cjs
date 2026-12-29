@@ -2,7 +2,7 @@
 // P5-M02 (FX-17) trusted deterministic extraction, anchor traceability, conflict/ambiguity detection, and candidate review service.
 const path = require('node:path');
 const { createHash } = require('node:crypto');
-const { fromLocal } = require('./typed_time.cjs');
+const { readSourceDueTime } = require('./typed_time.cjs');
 const { fileIO, MAX } = require('./file_custody.cjs');
 const { CommandError } = require('./command_boundary.cjs');
 
@@ -130,55 +130,22 @@ function parseDueToken(rawToken, entityKey, anchor) {
    ...anchor
   };
  }
+ const sourceDate = (date, time = '', zone = '', original = tok) => {
+  const { value, state } = readSourceDueTime(date, time, zone, original);
+  return { field: 'assessment.due_date', entityKey, value: { entityKey, ...value }, evidenceState: state, ...anchor };
+ };
  // Zoned instant: YYYY-MM-DD HH:MM ZoneOrOffset
- const zoned = /^(\d{4}-\d{2}-\d{2})[T\s]((?:[01]\d|2[0-3]):[0-5]\d)\s+([A-Za-z][A-Za-z0-9_+\-/]*|[+-]\d{2}:\d{2}|Z)$/.exec(tok);
- if (zoned) {
-  const tv = fromLocal(zoned[1], zoned[2], zoned[3], tok);
-  return {
-   field: 'assessment.due_date',
-   entityKey,
-   value: { entityKey, ...tv },
-   evidenceState: tv.kind === 'INSTANT' ? 'VALID' : 'AMBIGUOUS',
-   ...anchor
-  };
- }
- // Date + local time without zone -> explicit LOCAL_UNRESOLVED AMBIGUOUS
- const unzoned = /^(\d{4}-\d{2}-\d{2})[T\s]((?:[01]\d|2[0-3]):[0-5]\d)$/.exec(tok);
- if (unzoned) {
-  const tv = fromLocal(unzoned[1], unzoned[2], '', tok);
-  return {
-   field: 'assessment.due_date',
-   entityKey,
-   value: { entityKey, ...tv },
-   evidenceState: 'AMBIGUOUS',
-   ...anchor
-  };
- }
+ const timed = /^(\d{4}-\d{2}-\d{2})[T\s](\d{2}:\d{2})(?:\s+([A-Za-z][A-Za-z0-9_+\-/]*|[+-]\d{2}:\d{2}))?$/.exec(tok);
+ if (timed) return sourceDate(timed[1], timed[2], timed[3]);
  // Date only: YYYY-MM-DD
  const isoDate = /^(\d{4}-\d{2}-\d{2})$/.exec(tok);
- if (isoDate) {
-  const tv = fromLocal(isoDate[1], '', '', tok);
-  return {
-   field: 'assessment.due_date',
-   entityKey,
-   value: { entityKey, ...tv },
-   evidenceState: 'VALID',
-   ...anchor
-  };
- }
+ if (isoDate) return sourceDate(isoDate[1]);
  // Narrative date: e.g. "18 May 2099"
  const narr = /\b(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})\b/.exec(tok);
  if (narr && Object.hasOwn(MONTHS, narr[2].toLowerCase())) {
   const day = narr[1].padStart(2, '0');
   const iso = `${narr[3]}-${MONTHS[narr[2].toLowerCase()]}-${day}`;
-  const tv = fromLocal(iso, '', '', narr[0]);
-  return {
-   field: 'assessment.due_date',
-   entityKey,
-   value: { entityKey, ...tv },
-   evidenceState: 'VALID',
-   ...anchor
-  };
+  return sourceDate(iso, '', '', narr[0]);
  }
  // Ambiguous/relative text
  return {
@@ -188,6 +155,20 @@ function parseDueToken(rawToken, entityKey, anchor) {
   evidenceState: 'AMBIGUOUS',
   ...anchor
  };
+}
+
+function tableCells(line) {
+ if (!line.startsWith('|') || !line.endsWith('|')) return null;
+ return line.slice(1, -1).split(/(?<!\\)\|/).map(cell => cell.trim());
+}
+
+function assessmentColumns(cells) {
+ const columns = [
+  cells.findIndex(cell => /^assessment$/i.test(cell)),
+  cells.findIndex(cell => /^weight(?:ing)?(?:\s*\(%\))?$/i.test(cell)),
+  cells.findIndex(cell => /^(?:due(?: date)?|deadline)$/i.test(cell))
+ ];
+ return columns.includes(-1) ? null : columns;
 }
 
 function normalizedComparableValue(field, val) {
@@ -224,8 +205,11 @@ function extractSupportedDocument(bytes, mediaType, { priorFacts = [] } = {}) {
  let section = null;
 
  for (const page of doc.pages) {
+  let columns = [0, 1, 2]; // Existing headerless assessment rows.
   for (let lineIdx = 0; lineIdx < page.lines.length; lineIdx++) {
    const trimmed = page.lines[lineIdx].trim();
+   const cells = tableCells(trimmed);
+   if (!cells) columns = [0, 1, 2];
    if (!trimmed) continue;
 
    const secMatch = /^#{1,3}\s+(.+)$/.exec(trimmed);
@@ -235,22 +219,30 @@ function extractSupportedDocument(bytes, mediaType, { priorFacts = [] } = {}) {
    }
 
    // Markdown table row: | Assessment | Weight | Due |
-   if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
-    const cells = trimmed.slice(1, -1).split('|').map(c => c.trim());
-    if (cells.length >= 3 && !/^[-:\s]+$/.test(cells[0]) && !/^assessment$/i.test(cells[0])) {
-     const entityKey = cells[0];
+   if (cells) {
+    if (cells.every(cell => /^:?-{3,}:?$/.test(cell))) continue;
+    const header = assessmentColumns(cells);
+    const next = tableCells(page.lines[lineIdx + 1]?.trim() ?? '');
+    if (header || next?.every(cell => /^:?-{3,}:?$/.test(cell))) {
+     columns = header;
+     continue;
+    }
+    if (columns && cells.length > Math.max(...columns)) {
+     const [entity, weight, due] = columns.map(index => cells[index]);
+     if (!entity || /^assessment$/i.test(entity)) continue;
+     const entityKey = entity.replaceAll('\\|', '|');
      rawCandidates.push(
-      parseWeightToken(cells[1], entityKey, {
+      parseWeightToken(weight, entityKey, {
        pageIndex: page.pageIndex,
        printedLabel: page.printedLabel,
        section,
-       locator: { kind: 'table_row', row: lineIdx, column: 'weight', raw: cells[1] }
+       locator: { kind: 'table_row', row: lineIdx, column: 'weight', raw: weight || trimmed }
       }),
-      parseDueToken(cells[2], entityKey, {
+      parseDueToken(due, entityKey, {
        pageIndex: page.pageIndex,
        printedLabel: page.printedLabel,
        section,
-       locator: { kind: 'table_row', row: lineIdx, column: 'due', raw: cells[2] }
+       locator: { kind: 'table_row', row: lineIdx, column: 'due', raw: due || trimmed }
       })
      );
     }

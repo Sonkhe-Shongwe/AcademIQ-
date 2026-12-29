@@ -106,8 +106,6 @@ async function certifyTg03AndTg06(manifestPath = MANIFEST_PATH) {
  const tg03Metrics = evaluateExtractionCorpus({
   manifest: evalBody,
   actualCandidatesByDoc,
-  confirmedCountsBefore: { modules: 1, assessments: 1, tasks: 0 },
-  confirmedCountsAfter: { modules: 1, assessments: 1, tasks: 0 },
   wallTimeMs: detWallMs
  });
 

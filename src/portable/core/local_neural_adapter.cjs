@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
-const { fromLocal } = require('./typed_time.cjs');
+const { readSourceDueTime } = require('./typed_time.cjs');
 
 const MODEL_ID = 'local-neural-embed-v1';
 const MODEL_VERSION = '1.1.0';
@@ -165,20 +165,20 @@ function parseProseDue(line) {
   const tok = ambRe.exec(line)[0];
   return { state: 'AMBIGUOUS', value: { kind: 'UNKNOWN', original: tok } };
  }
- const isoTime = /(\d{4}-\d{2}-\d{2})\s+(?:at\s+)?(\d{2}:\d{2})\s+(UTC|[A-Za-z_]+\/[A-Za-z_]+|[+-]\d{2}:\d{2})/i.exec(line);
+ const isoTime = /\b(\d{4}-\d{2}-\d{2})(?:T|\s+(?:at\s+)?)(\d{2}:\d{2})(?:\s+(UTC|GMT|Z|[A-Za-z_]+(?:\/[A-Za-z0-9_+-]+)+|[+-]\d{2}:\d{2})(?![\w/+:-]))?(?![\d:])/i.exec(line);
  if (isoTime) {
-  return { state: 'VALID', value: fromLocal(isoTime[1], isoTime[2], isoTime[3], isoTime[0]) };
+  return readSourceDueTime(isoTime[1], isoTime[2], isoTime[3], isoTime[0]);
  }
  const isoDate = /\b(\d{4}-\d{2}-\d{2})\b/.exec(line);
  if (isoDate) {
-  return { state: 'VALID', value: fromLocal(isoDate[1], '', '', isoDate[1]) };
+  return readSourceDueTime(isoDate[1], '', '', isoDate[1]);
  }
  const natDate = /\b(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})\b/.exec(line);
  if (natDate) {
   const mo = MONTHS[natDate[2].toLowerCase()];
   if (mo) {
    const d = natDate[3] + '-' + mo + '-' + natDate[1].padStart(2, '0');
-   return { state: 'VALID', value: fromLocal(d, '', '', natDate[0]) };
+   return readSourceDueTime(d, '', '', natDate[0]);
   }
  }
  return null;

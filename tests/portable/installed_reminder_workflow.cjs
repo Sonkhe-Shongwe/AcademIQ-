@@ -190,6 +190,73 @@ async function exerciseDocumentBrowser() {
  console.log(JSON.stringify(result));
 }
 
+async function exerciseDocumentDeadlines() {
+ const { view, module, sourceId } = await prepareLocalDocument();
+ let current = await view();
+ await submit(current.tickets.registerAssessment, {
+  assessmentTitle: 'Confirmed baseline assessment', assessmentKind: 'assignment',
+  weightBp: '1500', officialDate: '2026-04-01', officialLocalTime: '', officialZone: '', submissionDetails: ''
+ });
+ const assessment = (await read('/')).searchIndex.assessments.find(item => item.moduleId === module.id);
+ assert.ok(assessment);
+ const readAssessment = async () => (await read(assessment.href)).data.assessments;
+ const beforeAssessment = await readAssessment();
+ assert.equal(beforeAssessment.length, 1);
+ assert.equal(beforeAssessment[0].officialTime.date, '2026-04-01');
+ const upload = new FormData();
+ current = await view();
+ upload.set('ticket', current.tickets.importDocument);
+ upload.set('sourceId', sourceId);
+ upload.set('document', new Blob([fs.readFileSync(receiptPath)]), 'synthetic-deadlines.md');
+ const response = await request('/command', { method: 'POST', redirect: 'manual', headers: { Origin: origin }, body: upload });
+ assert.equal(response.status, 303);
+ current = await view();
+ const [revision] = current.documents.revisions;
+ assert.equal(revision.source_id, sourceId);
+ await submit(revision.startExtractionTicket);
+ current = await view();
+ const [job] = current.documents.jobs;
+ assert.equal(job.revision_id, revision.id);
+ assert.equal(job.state, 'SUCCEEDED', 'Bounded extraction did not settle');
+ assert.equal(job.limits.reaped, true);
+ const extracted = current.documents.candidates.filter(candidate => candidate.job_id === job.id);
+ assert.equal(extracted.length, 8);
+ assert.ok(extracted.every(candidate => candidate.revision_id === revision.id && candidate.anchor_id && candidate.review_state === 'PENDING'));
+ const invalid = extracted.find(candidate => candidate.value.entityKey === 'Assignment C' && candidate.field === 'assessment.due_date');
+ assert.equal(invalid.evidence_state, 'AMBIGUOUS');
+ assert.equal(invalid.value.original, '2026-02-30');
+ await assert.rejects(() => submit(invalid.reviewTicket, { decision: 'CONFIRM_FOR_REVIEW', rationale: 'Synthetic invalid date' }), /CONFLICT/);
+ await submit(invalid.reviewTicket, { decision: 'KEEP_UNKNOWN', rationale: 'Synthetic invalid date' });
+ current = await view();
+ assert.equal(current.documents.candidates.find(candidate => candidate.id === invalid.id).review_state, 'KEPT_UNKNOWN');
+
+ const organization = async () => (await read('/?area=organisation&module=' + encodeURIComponent(module.id))).data.scopedModule;
+ const initial = await organization();
+ await submit(initial.tickets.grantAiConsent, { confirmed: 'yes' });
+ current = await organization();
+ await submit(current.tickets.requestOrganizationProposal, { operation: 'EXTRACT_FACTS', sourceRevisionId: revision.id });
+ current = await organization();
+ const aiJob = current.organization.aiJobs.find(candidate => candidate.revision_id === revision.id);
+ assert.equal(aiJob.state, 'SUCCEEDED');
+ assert.equal(aiJob.limits.reaped, true);
+ assert.equal(aiJob.limits.externalTransferOccurred, false);
+ assert.equal(aiJob.limits.costUsd, 0);
+ const aiDue = current.documents.candidates.filter(candidate => candidate.job_id === aiJob.id && candidate.field === 'assessment.due_date');
+ const needsZone = aiDue.find(candidate => candidate.value.entityKey === 'Assignment Four');
+ const hasZone = aiDue.find(candidate => candidate.value.entityKey === 'Assignment Five');
+ assert.equal(needsZone.evidence_state, 'AMBIGUOUS');
+ assert.equal(needsZone.value.reason, 'UNKNOWN_ZONE');
+ assert.equal(hasZone.evidence_state, 'VALID');
+ assert.equal(hasZone.value.kind, 'INSTANT');
+ assert.ok(aiDue.every(candidate => candidate.review_state === 'PENDING' && candidate.revision_id === revision.id && candidate.anchor_id));
+ const afterAssessment = await readAssessment();
+ assert.deepEqual(afterAssessment, beforeAssessment);
+ assert.equal((await read('/')).searchIndex.assessments.length, 1);
+ console.log(JSON.stringify({ documentCandidates: extracted.length, invalidConfirmationRefused: true,
+  keptUnknown: true, confirmedAssessmentUnchanged: true, aiDueCandidates: aiDue.length,
+  deterministicWorkerReaped: true, localAiWorkerReaped: true, costUsd: 0 }));
+}
+
 async function exercise() {
  const initial = await read();
  assert.equal(initial.data.nativeReminders.enabled, false);
@@ -349,7 +416,8 @@ async function recoverObservation() {
 
 const stages = {
  exercise, resources: exerciseResources, 'local-ai': exerciseLocalAI, 'local-document': exerciseLocalDocument, restart, activate, denied: verifyDenied,
- 'document-browser': exerciseDocumentBrowser, offline: () => prepareObservation('offline'), physical: () => prepareObservation('physical'),
+ 'document-browser': exerciseDocumentBrowser, 'document-deadlines': exerciseDocumentDeadlines,
+ offline: () => prepareObservation('offline'), physical: () => prepareObservation('physical'),
  awake: () => prepareObservation('awake'), 'observation-restart': recoverObservation
 };
 (Object.hasOwn(stages, mode) ? stages[mode]() : Promise.reject(Error('Unknown installed workflow stage')))

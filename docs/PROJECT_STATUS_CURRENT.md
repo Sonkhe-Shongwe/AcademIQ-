@@ -14,7 +14,7 @@ EV-0505 recovered successful closed-app offline delivery and restart, corrected 
 
 EV-0508 verifies the rendered local document workflow in ordinary-user Windows Chrome on the EV-0507 installer. Earlier notification and restart recovery evidence is retained. A qualifying physical sleep interval remains unverified under TG02-E05, and the owner deferred further manual testing for this stage. [EV-0508](evidence/2026-12-21-EV-0508-installed-chrome-verification.md) · [EV-0507](evidence/2026-12-21-EV-0507-local-delivery-and-independent-review.md) · [EV-0506](evidence/2026-12-21-EV-0506-physical-receipt-reconciliation.md)
 
-EV-0509 corrects collapsed navigation names, mobile drawer focus and dark hover contrast. The ordinary-user Windows Chrome regression improved from 1/4 to 4/4. The current product bundle includes the fixes. Final packaging and portfolio preparation follow applicable product completion, and the retained EV-0507 installer remains the earlier verified artifact. [EV-0509](evidence/2026-12-29-EV-0509-automation-first-and-workspace-accessibility.md)
+EV-0509 corrects collapsed navigation names, mobile drawer focus and dark hover contrast. EV-0510 fixes assessment table extraction and unresolved deadline handling in both document workers. Three new worker regressions went from 0/3 to 3/3, and the ordinary-user Windows workspace review passed with the confirmed assessment intact. Final packaging and portfolio preparation are suspended. [EV-0509](evidence/2026-12-29-EV-0509-automation-first-and-workspace-accessibility.md) · [EV-0510](evidence/2026-12-29-EV-0510-document-deadline-and-corpus-verification.md)
 
 ## Product development dashboard (primary)
 

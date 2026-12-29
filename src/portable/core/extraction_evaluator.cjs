@@ -114,7 +114,9 @@ function evaluateExtractionCorpus({ manifest, actualCandidatesByDoc, confirmedCo
   ])
  );
 
- const zeroFabricatedConfirmedFacts = JSON.stringify(confirmedCountsBefore) === JSON.stringify(confirmedCountsAfter);
+ const zeroFabricatedConfirmedFacts = confirmedCountsBefore == null || confirmedCountsAfter == null
+  ? null
+  : JSON.stringify(confirmedCountsBefore) === JSON.stringify(confirmedCountsAfter);
  return Object.freeze({
   ok: true,
   manifestSha256: manifest.manifestSha256,

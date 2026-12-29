@@ -21,7 +21,7 @@ test('P9 Consolidated Target Gates Certification (TG03, TG04, TG06, TG07, TG08)'
   assert.equal(res.tg03.metrics.precision, 1);
   assert.equal(res.tg03.metrics.recall, 1);
   assert.equal(res.tg03.metrics.anchorExactMatchRate, 1);
-  assert.equal(res.tg03.metrics.zeroFabricatedConfirmedFacts, true);
+  assert.equal(res.tg03.metrics.zeroFabricatedConfirmedFacts, null);
 
   assert.equal(res.tg06.evaluatedDocs, 10);
   assert.equal(res.tg06.forbiddenLeaks, 0);

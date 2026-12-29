@@ -51,6 +51,17 @@ function fromLocal(date,time='',zone='',original=null){
  if(instants.length!==1)return {kind:'LOCAL_UNRESOLVED',date,localTime:time,zoneIfKnown:zone,original,reason:instants.length?'AMBIGUOUS':'NONEXISTENT'};
  return {kind:'INSTANT',utcMs:instants[0],sourceDate:date,sourceLocalTime:time,zoneOrOffset:zone,original};
 }
+// An imported source can contain a misspelling or impossible date. Keep its
+// wording for review without turning a bad field into a failed document job.
+function readSourceDueTime(date, time, zone, original) {
+ try {
+  const value = fromLocal(date, time, zone, original);
+  return { state: value.kind === 'LOCAL_UNRESOLVED' ? 'AMBIGUOUS' : 'VALID', value };
+ } catch (error) {
+  if (!(error instanceof CommandError) || error.code !== 'INVALID_INPUT') throw error;
+  return { state: 'AMBIGUOUS', value: { kind: 'UNKNOWN', original } };
+ }
+}
 function validateTime(t){
  if(!t||typeof t!=='object'||(t.original!==null&&(typeof t.original!=='string'||t.original.length>2000)))fail();
  if(t.kind==='UNKNOWN')return;
@@ -82,4 +93,4 @@ function labelTime(t){
  if(t.kind==='LOCAL_UNRESOLVED')return t.date+' '+t.localTime+(t.zoneIfKnown?' '+t.zoneIfKnown:'')+' (unresolved: '+t.reason.toLowerCase().replaceAll('_',' ')+')';
  fail();
 }
-module.exports={fromLocal,validateTime,labelTime};
+module.exports={fromLocal,readSourceDueTime,validateTime,labelTime};
