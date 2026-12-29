@@ -1897,7 +1897,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0511 verifies structured PDF gold, source/label anchors, recovery and consented local AI in 4/4 ordinary-user Windows checks. The affected 20-document corpus retained prior scores. Installed predecessor, notification and restart evidence remains at its pins. TG02-E05 deferred. Formal 9/11 packages, 25/33 checks, internal bounded 6/7, supplemental ANE 9/9.",
+    "evidenceSummary": "EV-0512 fixes calendar keyboard activation, modal focus and accessible status. Ordinary-user Windows Chrome validates 5/5 including task to accepted plan to completion. EV-0511 PDF/corpus and earlier installed evidence retain their pins. Formal 9/11 packages, 25/33 checks, internal bounded 6/7 and supplemental ANE 9/9. TG02-E05 deferred.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 8 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076), nonapplicable P8-C03/FX-27 (revoked from EV-0487 back to unexecuted under ADR-080), plus P9-P10 checks (6 checks: P9-C01..C03 / FX-28..30 active after EV-0491 engineering verification pending independent review and installed/target obligations; P10-C01..C03 / FX-31..33); target TG03-E05 worker packaging/resource & production corpus accuracy certification deferred to P9/P10 under ADR-077; remaining target TG02/TG04/TG05/TG06/TG08 & ordinary-user Windows obligations deferred to P9/P10 under ADR-078..083.",
@@ -2062,13 +2062,19 @@
       "severity": "high",
       "summary": "EV-0506 retains exact Windows history, an owner-reported sighting and installed restart recovery. The observed screen-off interval ended before due time. TG02-E05 remains unverified under the owner-directed deferral of further manual testing. Independent acceptance remains pending.",
       "blockingTarget": "Formal FX-14, TG02 and the remaining installed notification cases of FX-32"
+    },
+    {
+      "id": "AQ-ADR-074",
+      "severity": "high",
+      "summary": "No current independent ADR-074 disposition was available for the outstanding applicable fixtures. EV-0500 remains a conditional audit and EV-0507 through EV-0512 supply engineering evidence.",
+      "blockingTarget": "Formal acceptance credit for affected outstanding packages, fixtures and gate claims"
     }
   ],
   "interruptedOperation": null,
   "branchOwnership": {
     "activeBranch": "main",
     "ownerAgent": "codex",
-    "leaseAcquiredAt": "2026-12-29T20:20:18.7662963+00:00",
+    "leaseAcquiredAt": "2026-12-29T20:45:15.8425880+00:00",
     "ownedPaths": [],
     "concurrentModificationGuard": true
   },
@@ -2076,8 +2082,8 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "920fec15883e274c26f1779b0f2f5e1b23b69893",
-      "treeHash": "176fee3a0653f42b3ab066ee43e01f0aa21b689e",
+      "headSha": "06a72e82f7681146f79503899d6bc8263cd5e4a0",
+      "treeHash": "84629ce8396ef355fdecd53c6d15818d128129d5",
       "dirty": false,
       "unpushedCommits": 0,
       "remoteSyncState": "in_sync_live",
@@ -2087,7 +2093,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "920fec15883e274c26f1779b0f2f5e1b23b69893",
+      "remoteHeadSha": "06a72e82f7681146f79503899d6bc8263cd5e4a0",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": true,
@@ -2096,7 +2102,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "Use the EV-0507 intake with EV-0510 and EV-0511 for ADR-074 review of TG03/TG06 corpus sufficiency and the applicable FX-28 through FX-30 claims. Continue technically achievable product verification under R0 and reuse matching evidence. Final packaging and portfolio preparation are suspended. TG02-E05 is deferred and A7 public distribution remains held.",
+  "nextAuthorizedAction": "Prioritize independent ADR-074 adjudication of applicable original fixtures using the consolidated EV-0507 packet and EV-0511/0512 evidence. Record only verified independent dispositions and continue genuine automated product work under R0. Reuse existing receipts. Final packaging and portfolio preparation stay suspended, TG02-E05 stays deferred and A7 distribution remains held.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2773,6 +2779,10 @@
     {
       "path": "docs/evidence/2026-12-29-EV-0511-structured-pdf-and-corpus-verification.md",
       "role": "Structured binary PDF, exact anchors, fallback, corpus regression, local model consent and source-target resource evidence for TG03/TG06."
+    },
+    {
+      "path": "docs/evidence/2026-12-29-EV-0512-calendar-keyboard-journey.md",
+      "role": "Ordinary-user Windows Chrome evidence for accessible calendar cards, modal focus and the keyboard task to accepted plan to completion journey, with ADR-074 intake disposition."
     }
   ],
   "existingGovernance": {
@@ -2805,6 +2815,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "99fc7fc5f534e1845f8c6f62a2e583c865a59a0791b31c1259b40e9e4de9ce2f"
+    "canonicalSha256": "9ea0b7e4e9018d8b7096eefd176679273e74b000b0a1287af6a2f9d4840d1ef8"
   }
 }

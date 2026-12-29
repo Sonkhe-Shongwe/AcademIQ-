@@ -22,6 +22,7 @@ import {
   CATEGORY_META,
   CATEGORY_ORDER,
   COMMITMENT_CATEGORY_OPTIONS,
+  LIFECYCLE_META,
   detectSlotConflicts,
   fmtClock24,
   hmToMins,
@@ -155,8 +156,9 @@ export function CalendarView({ state }: { state: V2State }) {
   }, [drawerOpen]);
 
   const closeDrawer = () => {
+    dialogRef.current?.close();
     setInspector(null);
-    requestAnimationFrame(() => openerRef.current?.focus());
+    openerRef.current?.focus();
   };
 
   const openCreateDrawer = (start = '', end = '', triggerEl?: HTMLElement | null) => {
@@ -230,8 +232,9 @@ export function CalendarView({ state }: { state: V2State }) {
   // Keyboard shortcuts
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || drawerOpen) return;
+      const target = e.target instanceof HTMLElement ? e.target : null;
+      if (e.defaultPrevented || e.isComposing || drawerOpen || document.querySelector('dialog:modal')) return;
+      if (target?.matches('input, select, textarea') || target?.isContentEditable) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key;
       if (k === 'Escape') {
@@ -745,6 +748,8 @@ export function CalendarView({ state }: { state: V2State }) {
                             type="button"
                             className="period-session-chip"
                             data-category={cat}
+                            aria-haspopup="dialog"
+                            aria-label={[s.title, formatClockMinutes(minsFromIso(s.startLocal), timeFormat), LIFECYCLE_META[s.lifecycleStatus as LifecycleStatusId]?.label ?? s.state].join(', ')}
                             style={{ borderColor: 'var(--cat-border)', background: 'var(--cat-bg)', color: 'var(--cat-ink)' }}
                             onClick={(e) => openSessionDrawer(s.id, e.currentTarget)}
                           >
@@ -1017,6 +1022,14 @@ export function CalendarView({ state }: { state: V2State }) {
                           const endLabel = formatClockMinutes(sl.endMin, timeFormat);
                           const catMeta = CATEGORY_META[sl.category as EventCategoryId] ?? CATEGORY_META.STUDY;
                           const CatIcon = catMeta.icon;
+                          const lifecycleLabel = LIFECYCLE_META[sl.lifecycleStatus as LifecycleStatusId]?.label;
+                          const statusIcons = (
+                            <>
+                              {sl.locked && sl.itemKind === 'session' && <Lock size={11} aria-hidden="true" />}
+                              {sl.state === 'COMPLETED' && <CheckCircle2 size={11} aria-hidden="true" />}
+                              {sl.state === 'MISSED' && <AlertTriangle size={11} aria-hidden="true" />}
+                            </>
+                          );
                           const isDraggingThis = drag?.activated && drag.session.id === sl.id;
                           const isSelected =
                             (inspector?.kind === 'session' && inspector.sessionId === sl.id) ||
@@ -1048,6 +1061,8 @@ export function CalendarView({ state }: { state: V2State }) {
                               data-category={sl.category}
                               data-state={sl.state}
                               data-selected={isSelected ? 'true' : undefined}
+                              aria-haspopup="dialog"
+                              aria-label={[sl.title, d, startLabel + ' to ' + endLabel, lifecycleLabel, sl.moduleCode].filter(Boolean).join(', ')}
                               style={style}
                               onPointerDown={(e) => {
                                 if (e.button !== 0 || !sl.editable) return;
@@ -1067,7 +1082,9 @@ export function CalendarView({ state }: { state: V2State }) {
                                 });
                               }}
                               onClick={(e) => {
-                                if (sl.editable) return;
+                                // Editable pointer clicks are handled by the drag gesture.
+                                // Native keyboard and assistive-technology clicks have detail 0.
+                                if (sl.editable && e.detail !== 0) return;
                                 triggerInspectItem(sl, e.currentTarget);
                               }}
                             >
@@ -1078,9 +1095,7 @@ export function CalendarView({ state }: { state: V2State }) {
                                     <span>{catMeta.shortLabel}</span>
                                   </span>
                                   <span className="event-card-status-icons">
-                                    {sl.locked && sl.itemKind === 'session' && <Lock size={11} aria-hidden="true" />}
-                                    {sl.state === 'COMPLETED' && <CheckCircle2 size={11} aria-hidden="true" />}
-                                    {sl.state === 'MISSED' && <AlertTriangle size={11} aria-hidden="true" />}
+                                    {statusIcons}
                                   </span>
                                 </div>
                               )}
@@ -1088,6 +1103,7 @@ export function CalendarView({ state }: { state: V2State }) {
                               <div className="event-card-title">
                                 {isShortCard && <CatIcon size={12} style={{ color: 'var(--cat-accent)', flex: 'none' }} aria-hidden="true" />}
                                 <span>{sl.title}</span>
+                                {isShortCard && statusIcons}
                               </div>
 
                               <div className="event-card-time">
@@ -1221,6 +1237,7 @@ export function CalendarView({ state }: { state: V2State }) {
           id="calendar-placement"
           tabIndex={-1}
           aria-hidden="true"
+          inert
           style={{
             position: 'fixed',
             width: 1,
@@ -1241,7 +1258,10 @@ export function CalendarView({ state }: { state: V2State }) {
         id="session-dialog"
         className="session-drawer"
         aria-labelledby="session-dialog-title"
-        onClose={closeDrawer}
+        onCancel={(event) => {
+          event.preventDefault();
+          closeDrawer();
+        }}
       >
         <div className="dialog-header">
           <h2 id="session-dialog-title">

@@ -10,7 +10,174 @@ const { openAiWorkspaceStore } = require('../../src/portable/core/sqlite_store.c
 const { createSelectionRegistry } = require('../../src/portable/core/document_import.cjs');
 const { openOrganizationWorkspace } = require('../../src/portable/workspace/server.cjs');
 
-async function verify(chrome, directory) {
+async function verifyCalendar({ url, send, key, evaluate, waitFor, click, check }) {
+ const date = '2099-02-02';
+ const day = '/?calendar=1&view=day&date=' + date;
+ const week = '/?calendar=1&view=week&date=' + date;
+ async function calendarState() {
+  const response = await fetch(url + day);
+  assert.equal(response.status, 200);
+  const template = /<template id="academiq-v2-state">([^]*?)<\/template>/.exec(await response.text());
+  assert.ok(template, 'Calendar payload missing');
+  return JSON.parse(template[1].replace(/&(amp|lt|gt);/g, (_, entity) => ({ amp: '&', lt: '<', gt: '>' })[entity]));
+ }
+ async function submit(ticket, fields) {
+  assert.ok(ticket);
+  const response = await fetch(url + '/command', {
+   method: 'POST', redirect: 'manual',
+   headers: { Origin: url, 'Content-Type': 'application/x-www-form-urlencoded' },
+   body: new URLSearchParams({ ticket, ...fields })
+  });
+  if (response.status !== 303) throw Error('Calendar fixture setup failed with ' + response.status);
+ }
+ const fieldRange = (start, end) => ({ start: date + 'T' + start, end: date + 'T' + end });
+ await submit((await calendarState()).tickets.addAvailabilityOnce, { ...fieldRange('08:00', '12:00'), active: 'yes' });
+ await submit((await calendarState()).tickets.placeSession, { ...fieldRange('09:00', '09:30'), taskId: '' });
+ const [original] = (await calendarState()).data.sessions;
+ assert.equal(original.editable, true);
+ const planned = '.timetable-event[data-state="PLANNED"]';
+ const completed = '.timetable-event[data-state="COMPLETED"]';
+ const modal = '#session-dialog:modal';
+ async function openCalendar(route) {
+  await send('Page.navigate', { url: url + route });
+  await waitFor("location.href === " + JSON.stringify(url + route) + " && !!document.querySelector('.chrome-actions') && !!document.querySelector('.timetable-event')");
+ }
+ async function tabTo(selector, budget = 160, label) {
+  const target = "document.activeElement.matches(" + JSON.stringify(selector) + ")" +
+   (label ? " && document.activeElement.textContent.trim() === " + JSON.stringify(label) : "");
+  for (let tabs = 0; tabs <= budget; tabs++) {
+   if (await evaluate(target)) return tabs;
+   await key('Tab', 9);
+  }
+  throw Error('Could not reach ' + selector + ' by pressing Tab');
+ }
+ async function viaSkipLink() {
+  await key('Tab', 9);
+  assert.equal(await evaluate("document.activeElement.getAttribute('href')"), '#main');
+  await key('Enter', 13);
+  await waitFor("document.activeElement.id === 'main'");
+ }
+ const opened = "!!document.querySelector(" + JSON.stringify(modal) + ")";
+ const restored = "!document.querySelector('dialog:modal') && document.activeElement.matches(" + JSON.stringify(planned) + ")";
+
+ await check('Day view editable session opens by keyboard and restores focus on Escape', async () => {
+  await openCalendar(day);
+  await viaSkipLink();
+  const tabs = await tabTo(planned);
+  await key('Enter', 13);
+  await waitFor(opened, 'Editable day session Enter');
+  assert.equal(await evaluate("document.activeElement.closest('#session-dialog')?.id"), 'session-dialog');
+  await key('Escape', 27);
+  await waitFor(restored, 'Escape restores the editable day card');
+  return { tabs };
+ });
+ await check('Pointer inspection and a cancelled drag preserve the planned session', async () => {
+  await openCalendar(day);
+  await click(planned);
+  await waitFor(opened, 'Pointer opens the editable session');
+  await key('Escape', 27);
+  await waitFor(restored, 'Escape restores the pointer opener');
+  const point = await evaluate(`(() => {
+   const rect = document.querySelector('${planned}').getBoundingClientRect();
+   return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
+  })()`);
+  await send('Input.dispatchMouseEvent', { type: 'mousePressed', button: 'left', buttons: 1, clickCount: 1, ...point });
+  const drop = { x: point.x, y: point.y + 40 };
+  await send('Input.dispatchMouseEvent', { type: 'mouseMoved', button: 'left', buttons: 1, ...drop });
+  await waitFor("!!document.querySelector('.timetable-event.is-dragging')");
+  await send('Input.dispatchMouseEvent', { type: 'mouseReleased', button: 'left', clickCount: 1, ...drop });
+  await waitFor("!!document.querySelector('.pending-move-bar') && !" + opened, 'Drag opens the reschedule review');
+  await tabTo('.pending-move-bar button', 60, 'Cancel');
+  await key('Enter', 13);
+  await waitFor("!document.querySelector('.pending-move-bar')");
+  const [session] = (await calendarState()).data.sessions;
+  assert.equal(session.id, original.id);
+  assert.equal(session.state, 'PLANNED');
+  assert.equal(session.startLocal, original.startLocal);
+  assert.equal(session.history.length, 0);
+ });
+ await check('Calendar shortcuts respect the active preferences dialog', async () => {
+  await openCalendar(day);
+  await click('.clock-pill');
+  await waitFor("!!document.querySelector('.command-dialog:modal')");
+  await tabTo('.command-dialog:modal button[aria-label="Close"]', 30);
+  await key('n', 78);
+  assert.equal(await evaluate(opened), false, 'The calendar opened a second modal behind preferences');
+  await key('Escape', 27);
+  await waitFor("!document.querySelector('dialog:modal')");
+ });
+ await check('Week card opens with Space, accepts keyboard completion and retains status on the day view', async () => {
+  await openCalendar(week);
+  await viaSkipLink();
+  const tabs = await tabTo(planned);
+  const ax = await send('Accessibility.getFullAXTree');
+  assert.ok(ax.nodes.some(node => node.role?.value === 'button' && /Independent session.*Planned/.test(node.name?.value ?? '')),
+   'Planned card has no accessible status');
+  await key(' ', 32);
+  await waitFor(opened, 'Editable week session Space');
+  await tabTo(modal + ' button[type="submit"]', 48, 'Complete session');
+  await key('Enter', 13);
+  await waitFor("!!document.querySelector(" + JSON.stringify(completed) + ")", 'Completion appears in the week grid');
+  await openCalendar(day);
+  const [latest] = (await calendarState()).data.sessions;
+  assert.equal(latest.id, original.id);
+  assert.equal(latest.state, 'COMPLETED');
+  assert.equal(latest.history.length, 1);
+  assert.equal(await evaluate("document.querySelector(" + JSON.stringify(completed) + ").getAttribute('aria-label')?.includes('Completed')"), true);
+  return { tabs, retained: true };
+ });
+ await check('Keyboard creates a task, reviews and accepts its plan, and completes the generated session', async () => {
+  await send('Page.navigate', { url: url + '/?work=1' });
+  await waitFor("!!document.querySelector('.chrome-actions') && !!document.querySelector('main input[name=taskTitle]')");
+  await viaSkipLink();
+  await tabTo('main button', 60, '30m');
+  await key('Enter', 13);
+  await waitFor("document.querySelector('main input[name=taskMinutes]').value === '30'");
+  await tabTo('input[name=taskTitle]');
+  await send('Input.insertText', { text: 'Synthetic keyboard task' });
+  await tabTo('main button[type="submit"]', 60, 'Create task');
+  assert.equal(await evaluate("document.activeElement.form.checkValidity()"), true);
+  await key('Enter', 13);
+  await waitFor("!!document.querySelector('.chrome-actions') && JSON.parse(document.querySelector('#academiq-v2-state').content.textContent).searchIndex.tasks.some(t=>t.title==='Synthetic keyboard task')",
+   'Keyboard-created task is recorded');
+
+  await openCalendar(day);
+  assert.equal(await evaluate("!!document.querySelector('#calendar-placement[inert] form')"), true);
+  await viaSkipLink();
+  await tabTo('.calendar-toolbar button', 50, 'Intelligence');
+  await key('Enter', 13);
+  await waitFor("!!document.querySelector('.calendar-dock')");
+  await tabTo('.calendar-dock [role=tab][aria-label="Smart Plan Generator"]');
+  await key('Enter', 13);
+  await tabTo('.calendar-dock button[type="submit"]', 36, 'Preview schedule plan');
+  await key('Enter', 13);
+  await waitFor("!!document.querySelector('.chrome-actions') && document.querySelector('main h1')?.textContent.includes('Review proposed schedule')");
+  assert.equal((await calendarState()).data.sessions.length, 1, 'Preview changed confirmed sessions');
+  await viaSkipLink();
+  await tabTo('main button[type="submit"]', 60, 'Accept proposal');
+  await key('Enter', 13);
+  await waitFor("!!document.querySelector('.chrome-actions') && !!document.querySelector(" + JSON.stringify(planned) + ")", 'Accepted proposal placed the planned session');
+  const accepted = (await calendarState()).data.sessions;
+  const generated = accepted.find(item => item.title === 'Synthetic keyboard task');
+  assert.ok(generated?.planId);
+  assert.equal(accepted.find(item => item.id === original.id)?.state, 'COMPLETED');
+  await viaSkipLink();
+  await tabTo(planned);
+  await key('Enter', 13);
+  await waitFor(opened, 'Generated session opens by keyboard');
+  await tabTo(modal + ' input[name=actualMinutes]', 48);
+  await send('Input.insertText', { text: '30' });
+  await tabTo(modal + ' button[type="submit"]', 48, 'Complete session');
+  await key('Enter', 13);
+  await waitFor("document.querySelectorAll(" + JSON.stringify(completed) + ").length === 2");
+  const completedPlan = (await calendarState()).data.sessions.find(item => item.id === generated.id);
+  assert.equal(completedPlan.state, 'COMPLETED');
+  assert.equal(completedPlan.history.length, 1);
+  return { createdTask: true, previewPreservedConfirmedSession: true, acceptedPlan: true, completedGeneratedSession: true };
+ });
+}
+
+async function verify(chrome, directory, mode) {
  assert.equal(isOrdinaryWindowsUser(), true, 'Expected an ordinary Windows browser token');
  fs.mkdirSync(directory);
  const custody = openOrdinaryWindowsCustody(directory);
@@ -48,13 +215,16 @@ async function verify(chrome, directory) {
    const state = await evaluate(`({
     focused: document.activeElement?.outerHTML.split('>').shift(),
     dialogOpen: !!document.querySelector('dialog:modal'),
-    viewport: innerWidth
+   viewport: innerWidth,
+   route: location.pathname + location.search,
+   heading: document.querySelector('main h1')?.textContent
    })`);
    throw Error(description + ' timed out: ' + JSON.stringify(state));
   }
   async function key(name, code, modifiers = 0) {
-   const event = { key: name, code: name, windowsVirtualKeyCode: code, modifiers };
+   const event = { key: name, code: name === ' ' ? 'Space' : name.length === 1 ? 'Key' + name.toUpperCase() : name, windowsVirtualKeyCode: code, modifiers };
    if (name === 'Enter') Object.assign(event, { text: '\r', unmodifiedText: '\r' });
+   if (name === ' ') Object.assign(event, { text: ' ', unmodifiedText: ' ' });
    await send('Input.dispatchKeyEvent', { type: 'keyDown', ...event });
    await send('Input.dispatchKeyEvent', { type: 'keyUp', ...event });
   }
@@ -74,6 +244,12 @@ async function verify(chrome, directory) {
    catch (error) { failures.push(name); console.error(JSON.stringify({ check: name, passed: false, error: error.message })); }
   }
   await width(1280);
+  if (mode === 'calendar') {
+   await verifyCalendar({ url, send, key, evaluate, waitFor, click, check });
+   console.log(JSON.stringify({ browser: product, ordinaryUser: true, scenario: mode, failures }));
+   assert.equal(failures.length, 0, failures.join(', '));
+   return;
+  }
   await send('Page.navigate', { url: url + '/' });
   await waitFor("!!document.querySelector('.rail-collapse-btn')");
   await check('Keyboard skip link reaches the page landmark', async () => {
@@ -158,7 +334,7 @@ async function verify(chrome, directory) {
  }
 }
 
-verify(process.argv[2], path.resolve(process.argv[3])).catch(error => {
+verify(process.argv[2], path.resolve(process.argv[3]), process.argv[4]).catch(error => {
  console.error(error.message);
  process.exitCode = 1;
 });
