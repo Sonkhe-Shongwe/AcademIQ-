@@ -28,3 +28,5 @@ Review the original fixture identities and the cited evidence at their recorded 
 | FX-33 / P10-C03 | Issue the independent readiness decision using the [release and support checklist](../release/PRODUCTION_RELEASE_CHECKLIST.md). Local use and public distribution have separate dispositions. Public distribution remains held under A7. |
 
 Formal counts remain **9/11 packages (81.8%)** and **25/33 original checks (75.8%)**. The earlier **6/7** internal bounded findings and **ANE 9/9** retain their original scopes. Local verification and review preparation do not award formal credit.
+
+For FX-29, [EV-0509](2026-12-29-EV-0509-automation-first-and-workspace-accessibility.md) adds exact browser regression evidence for the source bundle after EV-0508. The retained installer represents the earlier verified revision.

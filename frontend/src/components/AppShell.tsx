@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import {
   Bell,
   BookOpen,
@@ -41,7 +41,8 @@ interface AppShellProps {
 export function AppShell({ state, children }: AppShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [railCollapsed, setRailCollapsed] = useState<boolean>(() => readRailCollapsed());
-  const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDialogElement>(null);
+  const closeNavigationRef = useRef<HTMLButtonElement>(null);
 
   const workspaceZone = state.summary?.workspace?.zone ?? 'UTC';
   const { timeFormat, activeZone } = useTimePreferences(workspaceZone);
@@ -59,18 +60,23 @@ export function AppShell({ state, children }: AppShellProps) {
     });
   };
 
-  useEffect(() => {
-    if (!mobileOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        setMobileOpen(false);
-        requestAnimationFrame(() => mobileToggleRef.current?.focus());
-      }
+  const closeMobileNavigation = useCallback(() => {
+    drawerRef.current?.close();
+    setMobileOpen(false);
+  }, []);
+
+  useLayoutEffect(() => {
+    const drawer = drawerRef.current;
+    if (!mobileOpen || !drawer) return;
+    if (!drawer.open) drawer.showModal();
+    closeNavigationRef.current?.focus();
+    const mobileViewport = window.matchMedia('(max-width: 960px)');
+    const onViewportChange = () => {
+      if (!mobileViewport.matches) closeMobileNavigation();
     };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [mobileOpen]);
+    mobileViewport.addEventListener('change', onViewportChange);
+    return () => mobileViewport.removeEventListener('change', onViewportChange);
+  }, [mobileOpen, closeMobileNavigation]);
   const { route, summary, searchIndex } = state;
   const counts = summary?.counts;
   const isCalendarView = route.view === 'calendar';
@@ -139,107 +145,125 @@ export function AppShell({ state, children }: AppShellProps) {
 
   const flatNav = navGroups.flatMap((g) => g.items.map((i) => ({ label: i.label, href: i.href })));
 
+  const rail = (
+    <>
+      <div className="rail-head">
+        <a className="wordmark" href="/?overview=1" aria-label="AcademIQ">
+          <span className="brand-mark" aria-hidden="true">
+            <BrandMark size={30} />
+          </span>
+          <strong>
+            Academ<span>IQ</span>
+          </strong>
+        </a>
+        {mobileOpen ? (
+          <button
+            ref={closeNavigationRef}
+            type="button"
+            className="icon-button"
+            aria-label="Close navigation"
+            onClick={closeMobileNavigation}
+            style={{ background: 'var(--rail-hover)', borderColor: 'var(--rail-border)', color: '#fff' }}
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+        ) : (
+          <Tooltip content={railCollapsed ? 'Expand sidebar' : 'Collapse sidebar'} side="right">
+            <button
+              type="button"
+              className="rail-collapse-btn"
+              aria-label={railCollapsed ? 'Expand navigation sidebar' : 'Collapse navigation sidebar'}
+              aria-pressed={railCollapsed}
+              onClick={toggleRail}
+            >
+              {railCollapsed ? <PanelLeftOpen size={15} aria-hidden="true" /> : <PanelLeftClose size={15} aria-hidden="true" />}
+            </button>
+          </Tooltip>
+        )}
+      </div>
+
+      <nav className="primary-nav" aria-label="Main navigation">
+        {navGroups.map((group) => (
+          <div key={group.label}>
+            <div className="rail-group-label">{group.label}</div>
+            {group.items.map((item) => {
+              const active = isCurrent(item.key);
+              const ariaCurrent =
+                !active
+                  ? undefined
+                  : item.key === 'programmes' && ['programme', 'period', 'module'].includes(route.view)
+                    ? 'location'
+                    : 'page';
+              const navLink = (
+                <a
+                  key={item.key}
+                  href={item.href}
+                  aria-current={ariaCurrent}
+                  aria-label={railCollapsed && !mobileOpen ? item.label : undefined}
+                  onClick={mobileOpen ? closeMobileNavigation : undefined}
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                  {item.badge !== undefined && item.badge !== 0 && (
+                    <span className={`nav-badge${item.alert ? ' is-alert' : ''}`}>{item.badge}</span>
+                  )}
+                </a>
+              );
+              return railCollapsed && !mobileOpen ? (
+                <Tooltip key={item.key} content={item.label} side="right">
+                  {navLink}
+                </Tooltip>
+              ) : (
+                navLink
+              );
+            })}
+          </div>
+        ))}
+      </nav>
+
+      <div className="rail-footer">
+        <div className="rail-status">
+          <span className="status-dot" aria-hidden="true" />
+          <span>Local workspace · Offline</span>
+        </div>
+        <div className="rail-meta">
+          <span>Cost $0.00 (R0)</span>
+          <span>v18 custody</span>
+        </div>
+      </div>
+    </>
+  );
   return (
     <TooltipProvider>
       <div className={`workspace-shell${railCollapsed ? ' is-rail-collapsed' : ''}`}>
-        {mobileOpen && (
-          <div
-            className="mobile-nav-backdrop"
-            aria-hidden="true"
-            onClick={() => setMobileOpen(false)}
-          />
+        {mobileOpen ? (
+          <dialog
+            id="mobile-navigation"
+            className="workspace-rail is-mobile-open"
+            aria-label="Workspace navigation"
+            ref={drawerRef}
+            onCancel={(event) => {
+              event.preventDefault();
+              closeMobileNavigation();
+            }}
+            onClick={(event) => {
+              const drawer = event.currentTarget;
+              if (event.target !== drawer) return;
+              const { left, right, top, bottom } = drawer.getBoundingClientRect();
+              if (event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom) {
+                closeMobileNavigation();
+              }
+            }}
+          >
+            {rail}
+          </dialog>
+        ) : (
+          <header className="workspace-rail">{rail}</header>
         )}
-
-        <header className={`workspace-rail${mobileOpen ? ' is-mobile-open' : ''}`}>
-          <div className="rail-head">
-            <a className="wordmark" href="/?overview=1">
-              <span className="brand-mark" aria-hidden="true">
-                <BrandMark size={30} />
-              </span>
-              <strong>
-                Academ<span>IQ</span>
-              </strong>
-            </a>
-            {mobileOpen ? (
-              <button
-                type="button"
-                className="icon-button"
-                aria-label="Close navigation"
-                onClick={() => setMobileOpen(false)}
-                style={{ background: 'var(--rail-hover)', borderColor: 'var(--rail-border)', color: '#fff' }}
-              >
-                <X size={18} aria-hidden="true" />
-              </button>
-            ) : (
-              <Tooltip content={railCollapsed ? 'Expand sidebar' : 'Collapse sidebar'} side="right">
-                <button
-                  type="button"
-                  className="rail-collapse-btn"
-                  aria-label={railCollapsed ? 'Expand navigation sidebar' : 'Collapse navigation sidebar'}
-                  aria-pressed={railCollapsed}
-                  onClick={toggleRail}
-                >
-                  {railCollapsed ? <PanelLeftOpen size={15} aria-hidden="true" /> : <PanelLeftClose size={15} aria-hidden="true" />}
-                </button>
-              </Tooltip>
-            )}
-          </div>
-
-        <nav className="primary-nav" aria-label="Main navigation">
-          {navGroups.map((group) => (
-            <div key={group.label}>
-              <div className="rail-group-label">{group.label}</div>
-              {group.items.map((item) => {
-                const active = isCurrent(item.key);
-                const ariaCurrent =
-                  !active
-                    ? undefined
-                    : item.key === 'programmes' && ['programme', 'period', 'module'].includes(route.view)
-                      ? 'location'
-                      : 'page';
-                const navLink = (
-                  <a
-                    key={item.key}
-                    href={item.href}
-                    aria-current={ariaCurrent}
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {item.icon}
-                    <span>{item.label}</span>
-                    {item.badge !== undefined && item.badge !== 0 && (
-                      <span className={`nav-badge${item.alert ? ' is-alert' : ''}`}>{item.badge}</span>
-                    )}
-                  </a>
-                );
-                return railCollapsed && !mobileOpen ? (
-                  <Tooltip key={item.key} content={item.label} side="right">
-                    {navLink}
-                  </Tooltip>
-                ) : (
-                  navLink
-                );
-              })}
-            </div>
-          ))}
-        </nav>
-
-        <div className="rail-footer">
-          <div className="rail-status">
-            <span className="status-dot" aria-hidden="true" />
-            <span>Local workspace · Offline</span>
-          </div>
-          <div className="rail-meta">
-            <span>Cost $0.00 (R0)</span>
-            <span>v18 custody</span>
-          </div>
-        </div>
-      </header>
-
       <div className="workspace-main">
         <div className="workspace-topbar">
           <div className="topbar-left">
             <button
-              ref={mobileToggleRef}
               type="button"
               className="icon-button mobile-nav-btn"
               aria-label="Open navigation"

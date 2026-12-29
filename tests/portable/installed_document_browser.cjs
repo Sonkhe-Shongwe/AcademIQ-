@@ -173,4 +173,4 @@ async function verifyDocumentBrowser(origin, route, sourceId, directory) {
  }
 }
 
-module.exports = { verifyDocumentBrowser };
+module.exports = { openBrowser, verifyDocumentBrowser };

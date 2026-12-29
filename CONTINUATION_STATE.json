@@ -1897,7 +1897,7 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0508 verifies ordinary-user Windows Chrome file selection, keyboard submission, malformed PDF feedback, extraction and preserved data on the retained EV-0507 v2.0.0 installer. EV-0505 and EV-0506 retain Windows notification and restart evidence. TG02-E05 remains unverified with manual testing deferred. Formal 9/11 packages and 25/33 checks, internal bounded 6/7, supplemental ANE 9/9.",
+    "evidenceSummary": "EV-0509 corrects workspace navigation names, mobile focus and dark hover contrast (ordinary-user Windows Chrome 1/4 to 4/4). EV-0507/0508 retain prior installer evidence; EV-0505/0506 retain notification and restart evidence. Physical TG02-E05 deferred. Formal 9/11 packages, 25/33 checks, internal bounded 6/7, supplemental ANE 9/9.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
       "Remaining 8 original delivery checks: deferred P4-C02/FX-14 (installed/terminated-process native notifications & TG02 deferred to P9/P10 under ADR-076), nonapplicable P8-C03/FX-27 (revoked from EV-0487 back to unexecuted under ADR-080), plus P9-P10 checks (6 checks: P9-C01..C03 / FX-28..30 active after EV-0491 engineering verification pending independent review and installed/target obligations; P10-C01..C03 / FX-31..33); target TG03-E05 worker packaging/resource & production corpus accuracy certification deferred to P9/P10 under ADR-077; remaining target TG02/TG04/TG05/TG06/TG08 & ordinary-user Windows obligations deferred to P9/P10 under ADR-078..083.",
@@ -2068,7 +2068,7 @@
   "branchOwnership": {
     "activeBranch": "main",
     "ownerAgent": "codex",
-    "leaseAcquiredAt": "2026-12-21T18:35:17.6007970+00:00",
+    "leaseAcquiredAt": "2026-12-29T17:24:29.5203118+00:00",
     "ownedPaths": [],
     "concurrentModificationGuard": true
   },
@@ -2076,8 +2076,8 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "cd267a4f45a23ebf8025a3b402ba07fea1016d8d",
-      "treeHash": "b470808b98ad23f43fbbf9548b805bf39b08e8aa",
+      "headSha": "b9445e6a09981d040a26a29ee3a3d9dace2d74c7",
+      "treeHash": "6d4aeccf070c9674f6b922dd65373d817a2b8dd5",
       "dirty": false,
       "unpushedCommits": 0,
       "remoteSyncState": "in_sync_live",
@@ -2087,7 +2087,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "cd267a4f45a23ebf8025a3b402ba07fea1016d8d",
+      "remoteHeadSha": "b9445e6a09981d040a26a29ee3a3d9dace2d74c7",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": true,
@@ -2096,7 +2096,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "Deliver the retained verified local R0 Windows v2.0.0 installer. Use the EV-0507 review packet and EV-0508 browser evidence for independent ADR-074 adjudication of the applicable remaining fixtures. Preserve completed notification and restart evidence. TG02-E05 remains unverified and manual testing is deferred at this stage. Keep the A7 public distribution hold.",
+  "nextAuthorizedAction": "Complete remaining applicable product requirements under the permanent automation-first policy before final packaging or portfolio preparation. Reuse matching evidence and submit the EV-0507 intake with EV-0508/0509 to independent ADR-074 adjudication when an independent reviewer is available. TG02-E05 remains deferred. Keep the A7 public distribution hold.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2761,6 +2761,10 @@
     {
       "path": "docs/evidence/2026-12-21-EV-0508-installed-chrome-verification.md",
       "role": "Ordinary-user Windows Chrome file selection, keyboard workflow, malformed input feedback, extraction and uninstall on the verified EV-0507 installer."
+    },
+    {
+      "path": "docs/evidence/2026-12-29-EV-0509-automation-first-and-workspace-accessibility.md",
+      "role": "Permanent automation-first policy and ordinary-user Windows Chrome regression for the corrected workspace navigation and action contrast."
     }
   ],
   "existingGovernance": {
@@ -2793,6 +2797,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "5987fa879cde7ae28b8ddb211acafbff864ce61482f26792e70ebfd215646f77"
+    "canonicalSha256": "e927a25134454608de18031c3e9357887ecd325aaabb3d7f9afe52867978c700"
   }
 }
