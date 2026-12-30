@@ -23,6 +23,7 @@ function snapshot(file,w,academic){const schema=academic===18?aiConsentMigration
  const ws=db.prepare('SELECT id FROM workspace LIMIT 2').all();if(ws.length!==1||ws[0].id!==w)fail('BACKUP_SCOPE');
  if(academic===16||academic===17||academic===18)validateSessionReminderLineage(db,w,16);
  if(academic===18&&db.prepare('SELECT 1 FROM ai_consent_receipt WHERE workspace_id<>? LIMIT 1').get(w))fail('BACKUP_SCOPE');
+ if(academic&&db.prepare("SELECT 1 FROM source_revision r JOIN document_blob b ON b.id=r.blob_id AND b.workspace_id=r.workspace_id WHERE b.state='QUARANTINED' LIMIT 1").get())fail('BACKUP_REGISTERED_BLOB');
  const rows=db.prepare('SELECT * FROM custody_operation ORDER BY id LIMIT 1001').all();if(rows.length>1000)fail('BACKUP_LIMIT');const registered=academic?db.prepare('SELECT id,workspace_id,sha256,byte_length,storage_key,state FROM document_blob ORDER BY id LIMIT 1001').all():[];
  if(registered.length>1000)fail('BACKUP_LIMIT');
  return {version:v,rows,registered};
@@ -47,19 +48,26 @@ function inventory(dir,w,source,copy=true,academic=false){
  function add(name,b){if(seen.has(name))return;total+=b.length;if(total>TOTAL)fail('BACKUP_LIMIT');seen.add(name);if(source&&copy)writeNew(path.join(dir,name),b);entries.push({name,sha256:hash(b),byteLength:b.length});}
  function get(name,folder,original,max){return read(source?path.join(source,folder,original):path.join(dir,name),max);}
  const expected={manifests:[],stages:[],blobs:new Set()};
+ const custodyDigests=new Set();
  for(const r of rows){if(!['PREPARED','RECONCILED'].includes(r.state)||r.attempt!==(r.state==='PREPARED'?0:1))fail('UNRESOLVED_CUSTODY');
   const mn='m-'+r.id+'.json',mf=r.id+'.json',b=get(mn,'manifests',mf,1024),m=manifest(b,r,w);expected.manifests.push(mf);add(mn,b);
+  custodyDigests.add(m.sha256);
   const staged=r.state==='PREPARED',original=staged?r.id+'.stage':m.sha256+'.blob',name=staged?'s-'+original:'b-'+original;
   if(staged)expected.stages.push(original);else expected.blobs.add(original);
   if(!seen.has(name)){const file=get(name,staged?'stages':'blobs',original,MAX);if(file.length!==m.byteLength||hash(file)!==m.sha256)fail('BACKUP_FILE_INTEGRITY');add(name,file);}
   else {const prior=entries.find(x=>x.name===name);if(prior.byteLength!==m.byteLength||prior.sha256!==m.sha256)fail('BACKUP_FILE_INTEGRITY');}
  }
- // A physically present blob is not enough: each registered P1 blob must be
- // AVAILABLE and match a verified reconciled custody object in this snapshot.
+ // A rejected import retains an unreferenced metadata row and no content.
+ // Accepted blobs must still match reconciled custody objects in the snapshot.
  const available=new Map(entries.filter(e=>e.name.startsWith('b-')).map(e=>[e.sha256,e]));
  for(const x of registered){
+  if(x.workspace_id!==w||!digest(x.sha256))fail('BACKUP_REGISTERED_BLOB');
+  if(x.state==='QUARANTINED'){
+   if(x.storage_key!=='quarantine-'+x.sha256||custodyDigests.has(x.sha256))fail('BACKUP_REGISTERED_BLOB');
+   continue;
+  }
   const e=available.get(x.sha256);
-  if(x.workspace_id!==w||x.state!=='AVAILABLE'||!digest(x.sha256)||x.storage_key!==x.sha256||!e||e.name!=='b-'+x.storage_key+'.blob'||e.byteLength!==x.byte_length)fail('BACKUP_REGISTERED_BLOB');
+  if(x.state!=='AVAILABLE'||x.storage_key!==x.sha256||!e||e.name!=='b-'+x.storage_key+'.blob'||e.byteLength!==x.byte_length)fail('BACKUP_REGISTERED_BLOB');
  }
  if(source){exact(names(path.join(source,'manifests')),expected.manifests);exact(names(path.join(source,'stages')),expected.stages);exact(names(path.join(source,'blobs')),expected.blobs);}
  entries.sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0);

@@ -89,7 +89,7 @@ export function ModuleOrganizationSection({ moduleData }: { moduleData: any }) {
             <SignedForm
               ticket={tickets.requestOrganizationProposal}
               submitLabel="Run local AI organization"
-              submittingLabel="Running isolated local CPU worker (< 250 MiB cap)…"
+              submittingLabel="Running isolated local CPU worker…"
             >
               <SelectField
                 label="Local AI operation (candidate-only isolated worker)"
@@ -143,7 +143,8 @@ export function ModuleOrganizationSection({ moduleData }: { moduleData: any }) {
           <ul className="clean-list">
             {aiJobs.map((j: any) => {
               const tel = j.limits?.telemetry;
-              const rssMb = tel?.workerPeakRssBytes ? (tel.workerPeakRssBytes / 1048576).toFixed(1) : null;
+              const rssBytes = tel?.peakObservedWorkerRssBytes || tel?.workerPeakRssBytes;
+              const rssMb = rssBytes ? rssBytes / 1_000_000 : null;
               const latMs = tel?.inferenceMs !== undefined ? `${tel.inferenceMs} ms infer` : '';
               return (
                 <li key={j.id} className="panel-subtle" style={{ display: 'grid', gap: 8 }}>
@@ -151,13 +152,13 @@ export function ModuleOrganizationSection({ moduleData }: { moduleData: any }) {
                     <span>
                       Worker job <span className="mono">{j.id}</span> · Adapter: {j.adapter_version} · State: <strong>{j.state}</strong>
                       {j.limits?.reaped ? ' · OS PID reaped' : ''}
-                      {rssMb ? ` · ${rssMb} MB RSS` : ''}
+                      {rssMb !== null ? ` · ${rssMb.toFixed(1)} MB RSS` : ''}
                       {latMs ? ` · ${latMs}` : ''}
                       {' · Cost $0.00'}
                     </span>
                     <StatusBadge state={j.state} />
                   </div>
-                  {rssMb && <MemoryBudgetGauge usedMb={Number(rssMb)} />}
+                  {rssMb !== null && <MemoryBudgetGauge usedMb={rssMb} />}
                 </li>
               );
             })}
@@ -217,7 +218,7 @@ export function LocalAiStudioView({ state }: { state: V2State }) {
             Primary local model: {provider.id}@{provider.version} ({provider.license}) · R0 cost ($0.00) · Zero remote transfer
           </strong>
           <div style={{ marginTop: 4 }}>
-            Genuine CPU-only isolated worker with OS PID reaping and &lt; 250 MiB peak RSS target. Distinct from deterministic rules (<code>offline-rule-org-v1</code>) and manual entry. Confirmed facts are never auto-mutated.
+            The isolated CPU worker exits after each job. Its memory target is below 250 MB. Review suggestions before applying them to academic records.
           </div>
           <small className="muted" style={{ display: 'block', marginTop: 4 }}>
             Exploratory natural-language / conversational AI commands (EX-02) are not enabled.
@@ -317,7 +318,7 @@ export function LocalAiStudioView({ state }: { state: V2State }) {
                   <SignedForm
                     ticket={m.consented ? m.runAiTicket : m.runRuleTicket}
                     submitLabel={m.consented ? 'Run local AI organization' : 'Run offline rule-based organization'}
-                    submittingLabel={m.consented ? 'Running isolated local CPU worker (< 250 MiB cap)…' : 'Applying offline rule engine…'}
+                    submittingLabel={m.consented ? 'Running isolated local CPU worker…' : 'Applying offline rule engine…'}
                     submitVariant="secondary"
                     submitSize="sm"
                   >
@@ -333,14 +334,15 @@ export function LocalAiStudioView({ state }: { state: V2State }) {
 
       <div className="dashboard-grid">
         <section className="panel">
-          <h2 style={{ marginBottom: 12 }}>Worker telemetry &amp; memory ceiling</h2>
+          <h2 style={{ marginBottom: 12 }}>Worker telemetry</h2>
           {recentJobs.length === 0 ? (
             <div className="empty-state">No isolated local AI worker runs recorded yet.</div>
           ) : (
             <ul className="clean-list">
               {recentJobs.slice(0, 10).map((j: any) => {
                 const tel = j.limits?.telemetry;
-                const rssMb = tel?.workerPeakRssBytes ? Number((tel.workerPeakRssBytes / 1048576).toFixed(1)) : null;
+                const rssBytes = tel?.peakObservedWorkerRssBytes || tel?.workerPeakRssBytes;
+                const rssMb = rssBytes ? rssBytes / 1_000_000 : null;
                 return (
                   <li key={j.id} className="panel-subtle" style={{ display: 'grid', gap: 8 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>

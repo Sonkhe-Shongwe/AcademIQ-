@@ -29,7 +29,12 @@ async function submit(ticket, fields = {}) {
  if (response.status !== 303) {
   const html = await response.text();
   const state = /<template id="academiq-v2-state">([^]*?)<\/template>/.exec(html);
-  const error = state?.[1] ? JSON.parse(decoder(state[1])).data?.errorCode : null;
+  const errorData = state?.[1] ? JSON.parse(decoder(state[1])).data : null;
+  const error = errorData?.errorCode;
+  if (error === 'WORKER_BUSY') {
+   assert.equal(errorData.message, 'AcademIQ is already processing a document. Try again when it finishes.');
+   assert.match(html, /role="alert">AcademIQ is already processing a document/);
+  }
   const { action } = JSON.parse(Buffer.from(ticket.split('.')[0], 'base64url'));
   throw Error(action + ' failed: ' + response.status + ' ' + (error || 'UNKNOWN'));
  }
@@ -342,6 +347,16 @@ async function exerciseDocumentPdf() {
  assert.equal(rules.length, 2);
  assert.ok(rules.every(item => item.page_index === 0 && item.printed_label === 'ix' && item.anchor_id));
 
+ const extractionTicket = current.documents.revisions.find(item => item.id === ruleRevision.id).startExtractionTicket;
+ const concurrent = await Promise.allSettled([
+  submit(current.tickets.runRuleOrganization, { operation: 'MAP_CURRICULUM', sourceRevisionId: ruleRevision.id }),
+  submit(extractionTicket)
+ ]);
+ assert.equal(concurrent.filter(result => result.status === 'fulfilled').length, 1);
+ assert.match(concurrent.find(result => result.status === 'rejected').reason.message, /409 WORKER_BUSY/);
+ current = await organization();
+ assert.equal(current.documents.jobs.filter(item => item.revision_id === ruleRevision.id).length, 2);
+
  const neuralRevision = await upload(corpus.neuralSchedule());
  current = await organization();
  const proposal = { operation: 'PROPOSE_ORGANIZATION', sourceRevisionId: neuralRevision.id };
@@ -354,7 +369,7 @@ async function exerciseDocumentPdf() {
  ]);
  assert.ok(requests.some(result => result.status === 'fulfilled'));
  for (const result of requests) if (result.status === 'rejected') {
-  assert.match(result.reason.message, /RESOURCE_LIMIT|STALE_VERSION|CONFLICT/);
+  assert.match(result.reason.message, /WORKER_BUSY|RESOURCE_LIMIT|STALE_VERSION|CONFLICT/);
  }
  current = await organization();
  const aiJobs = current.organization.aiJobs.filter(item => item.revision_id === neuralRevision.id);
@@ -371,8 +386,42 @@ async function exerciseDocumentPdf() {
   item.printed_label === (item.page_index === 0 ? 'vi' : '17')));
  assert.ok(!JSON.stringify(ai).includes('invent a grade'));
  assert.deepEqual((await read(assessment.href)).data.assessments, baseline);
+ let browserTelemetry = null;
+ if (process.env.ACADEMIQ_VERIFY_BROWSER === '1') {
+  const { openBrowser } = require('./installed_document_browser.cjs');
+  const chrome = path.join(process.env.ProgramFiles, 'Google', 'Chrome', 'Application', 'chrome.exe');
+  const directory = path.join(receiptPath, 'ai-telemetry-browser');
+  fs.mkdirSync(directory);
+  const requests = [];
+  const browser = openBrowser(chrome, directory, ({ method, params }) => {
+   if (method === 'Network.requestWillBeSent') requests.push(params.request.url);
+  });
+  try {
+   const { product } = await browser.send('Browser.getVersion');
+   const { targetId } = await browser.send('Target.createTarget', { url: 'about:blank' });
+   const { sessionId } = await browser.send('Target.attachToTarget', { targetId, flatten: true });
+   await browser.send('Network.enable', {}, sessionId);
+   await browser.send('Page.navigate', { url: origin + '/?area=organisation' }, sessionId);
+   const bytes = aiJob.limits.telemetry.peakObservedWorkerRssBytes;
+   const measurement = (bytes / 1_000_000).toFixed(1) + ' MB';
+   const expression = 'document.querySelector("main")?.innerText.includes(' + JSON.stringify(measurement) +
+    ') && document.querySelector("main")?.innerText.includes("Observed worker RSS vs 250 MB target")';
+   let rendered = false;
+   for (let attempt = 0; attempt < 30 && !rendered; attempt++) {
+    const { result } = await browser.send('Runtime.evaluate', { expression, returnByValue: true }, sessionId);
+    rendered = result?.value === true;
+    if (!rendered) await delay(150);
+   }
+   assert.equal(rendered, true, 'The Local AI view did not show the measured decimal MB and target');
+   assert.ok(requests.length > 0 && requests.every(url => url.startsWith(origin + '/') || url.startsWith('data:')));
+   browserTelemetry = { product, recordedWorkerBytes: bytes, displayed: measurement, noExternalPageRequests: true };
+  } finally {
+   await browser.close();
+  }
+ }
  console.log(JSON.stringify({ originalCandidates: 5, revisionConflict: true, scanUnsupported: true,
   malformedQuarantined: true, ruleWithoutConsent: 2, confirmedAssessmentUnchanged: true, aiCandidates: 4, duplicateProposalFenced: true,
+  concurrentSpecialistFenced: true, browserTelemetry,
   pdfReadersReaped: 3, pdfReaderPeakRssBytes: Math.max(...[first, second, scan].map(x => x.job.limits.pdfReaderPeakRssBytes)),
   pdfReadMs: [first, second, scan].map(x => x.job.limits.pdfReadMs), costUsd: 0 }));
 }

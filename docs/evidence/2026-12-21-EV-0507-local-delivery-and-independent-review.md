@@ -38,3 +38,5 @@ For FX-29, [EV-0509](2026-12-29-EV-0509-automation-first-and-workspace-accessibi
 [EV-0512](2026-12-29-EV-0512-calendar-keyboard-journey.md) supplies the exact browser evidence for AC-07. The prior conditional audit and existing receipts remain available for independent review. Formal results still require an ADR-074 adjudicator.
 
 [EV-0513](2026-12-29-EV-0513-pinned-retained-release-verification.md) provides a read-only FX-31 check against the original source commit. Use the pinned [verification command](../release/INSTALL_AND_VERIFY.md#2-checksum-verification) for the retained delivery. The final installer for current source remains on hold.
+
+[EV-0514](2026-12-30-EV-0514-recovery-and-worker-budget-verification.md) adds ordinary-user Windows evidence for the shared worker gate, rejection-history recovery and the decimal-byte resource audit for FX-28 through FX-30.

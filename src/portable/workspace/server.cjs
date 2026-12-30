@@ -29,6 +29,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const link=(kind,id)=>'/?'+kind+'='+encodeURIComponent(id);
 const nullable=s=>s.trim()||null;
 const localDocumentMedia=new Map([['.pdf','application/pdf'],['.txt','text/plain'],['.md','text/markdown']]);
+const workerActions=new Set(['StartExtraction','RunRuleOrganization','RequestOrganizationProposal']);
 function openWorkspaceInternal(file,{assessment=false,personalTargets=false,taskManagement=false,taskDependencies=false,calendar=false}={},session=null,documents=null,updates=null,curriculum=null,organization=null){
  const w=documents?.workspaceId??session?.workspaceId??'workspace',epoch=session?.controller.current()?.epoch;
  const native=organization?.nativeReminders, reminderManagement=!!(session||native);
@@ -57,7 +58,16 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
   return html(htmlBody,q,v2State);
  });}
  function html(body,query,v2State=null){return renderShell(body,{query,overview:taskDependencies,tasks:taskManagement,calendar,reminders:!!session||!!organization,flagship:!!organization,v2State});}
- async function command(form,multipart=false){const t=verify(form.get('ticket')??''),c=t.context,snooze=!!native&&t.action==='SnoozeReminder',action=snooze?'ConfigureReminder':t.action,one=(k,optional=false)=>{const a=form.getAll(k);if(optional&&a.length===0)return '';if(a.length!==1||typeof a[0]!=='string')throw Error('INVALID_FORM');return a[0];},checked=k=>{const v=form.getAll(k);if(v.length>1||v.length===1&&v[0]!=='yes')throw Error('INVALID_FORM');return v.length===1;};let payload,where='/',previewRequest=false,planRequest=false,taskReview=null,createdTask=false;
+ let workerActive=false;
+ async function command(form,multipart=false){
+  const ticket=verify(form.get('ticket')??'');
+  if(!workerActions.has(ticket.action))return dispatchCommand(form,multipart,ticket);
+  if(workerActive)throw Error('WORKER_BUSY');
+  workerActive=true;
+  try{return await dispatchCommand(form,multipart,ticket);}
+  finally{workerActive=false;}
+ }
+ async function dispatchCommand(form,multipart,t){const c=t.context,snooze=!!native&&t.action==='SnoozeReminder',action=snooze?'ConfigureReminder':t.action,one=(k,optional=false)=>{const a=form.getAll(k);if(optional&&a.length===0)return '';if(a.length!==1||typeof a[0]!=='string')throw Error('INVALID_FORM');return a[0];},checked=k=>{const v=form.getAll(k);if(v.length>1||v.length===1&&v[0]!=='yes')throw Error('INVALID_FORM');return v.length===1;};let payload,where='/',previewRequest=false,planRequest=false,taskReview=null,createdTask=false;
  if(multipart!==(action==='ImportDocument'&&c.localFile===true)||multipart&&!documents?.localSelection)throw Error('INVALID_FORM');
  if(native){
   await native.wait();
@@ -263,7 +273,7 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
  const result=dispatch.execute(raw,context);if(createdTask)where=taskUI.url(c.moduleId,result.recordIds[0]);if(action==='CreateProgramme')where=link('programme',result.recordIds[0]);if(action==='RegisterAssessment')where+='&assessment='+encodeURIComponent(result.recordIds[0]);return where;}
  const policy="default-src 'none'; style-src 'unsafe-inline'"+(organization?" 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; script-src '"+script.integrity+"'; script-src-attr 'none'":'')+"; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
  const send=(res,code,body)=>{res.writeHead(code,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':policy,'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'});res.end(body);};
- const error=(res,e)=>{const code=['STALE_VERSION','INVALID_INPUT','PERMISSION_DENIED','CONFLICT','NOT_FOUND','INVALID_FORM','RESOURCE_LIMIT','STALE_STORE_EPOCH','CUSTOM_EFFECT_UNSETTLED','CUSTOM_UNAVAILABLE','IDEMPOTENCY_MISMATCH','PROVIDER_DISABLED','CONSENT_REQUIRED','CONSENT_REVOKED','BUDGET_DENIED','DOCUMENT_REJECTED'].includes(e.code??e.message)?e.code??e.message:'REQUEST_FAILED';const v2Err=organization?JSON.stringify({nowMs:Date.now(),route:{view:'error',area:null,title:'Request not completed',breadcrumbs:[{label:'Workspace',href:'/'},{label:'Error',href:'/'}]},summary:null,provider:organization.service.provider,searchIndex:{modules:[],assessments:[],tasks:[],documents:[]},tickets:{},data:{errorCode:code}}):null;return send(res,session&&e.message==='STALE_STORE_EPOCH'?409:400,html('<h1>Request not completed</h1><p role="alert">'+esc(code)+'</p><a href="/">Return to workspace</a>',null,v2Err));};
+ const error=(res,e)=>{const code=['STALE_VERSION','INVALID_INPUT','PERMISSION_DENIED','CONFLICT','NOT_FOUND','INVALID_FORM','RESOURCE_LIMIT','STALE_STORE_EPOCH','CUSTOM_EFFECT_UNSETTLED','CUSTOM_UNAVAILABLE','IDEMPOTENCY_MISMATCH','PROVIDER_DISABLED','CONSENT_REQUIRED','CONSENT_REVOKED','BUDGET_DENIED','DOCUMENT_REJECTED','WORKER_BUSY'].includes(e.code??e.message)?e.code??e.message:'REQUEST_FAILED';const message=code==='WORKER_BUSY'?'AcademIQ is already processing a document. Try again when it finishes.':code;const v2Err=organization?JSON.stringify({nowMs:Date.now(),route:{view:'error',area:null,title:'Request not completed',breadcrumbs:[{label:'Workspace',href:'/'},{label:'Error',href:'/'}]},summary:null,provider:organization.service.provider,searchIndex:{modules:[],assessments:[],tasks:[],documents:[]},tickets:{},data:{errorCode:code,message}}):null;return send(res,code==='WORKER_BUSY'||session&&e.message==='STALE_STORE_EPOCH'?409:400,html('<h1>Request not completed</h1><p role="alert">'+esc(message)+'</p><a href="/">Return to workspace</a>',null,v2Err));};
  let importingLocalFile=false;
  const server=http.createServer(async(req,res)=>{try{if(!origin||req.headers.host!==new URL(origin).host||session&&(req.headers.origin&&req.headers.origin!==origin||req.headers['sec-fetch-site']==='cross-site')){send(res,403,'Forbidden');return;}const url=new URL(req.url,origin);if(url.origin!==origin)throw Error('INVALID_FORM');
   const asset=organization&&assets.get(url.pathname);

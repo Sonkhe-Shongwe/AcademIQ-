@@ -43,7 +43,7 @@ process.stdin.on('end', () => {
    telemetry: {
     coldStartMs: Number(coldStartMs.toFixed(3)),
     inferenceMs: Number((Number(t1 - t0) / 1e6).toFixed(3)),
-    workerPeakRssBytes: mem.rss,
+    workerPeakRssBytes: Math.max(mem.rss, process.resourceUsage().maxRSS * 1024),
     workerHeapUsedBytes: mem.heapUsed,
     cpuUserMs: Number((cpuDelta.user / 1000).toFixed(3)),
     cpuSystemMs: Number((cpuDelta.system / 1000).toFixed(3))

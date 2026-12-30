@@ -8,9 +8,9 @@ const DIGEST_RE = /^[a-f0-9]{64}$/;
 const MAX_VERSION = 2147483647;
 
 const RESOURCE_BUDGET = Object.freeze({
- targetIncrementalBytes: 250 * 1024 * 1024,
- maxIncrementalBytes: 500 * 1024 * 1024,
- minSystemReserveBytes: 500 * 1024 * 1024,
+ targetIncrementalBytes: 250_000_000,
+ maxIncrementalBytes: 500_000_000,
+ minSystemReserveBytes: 500_000_000,
  maxConcurrency: 1,
  maxInputBytes: 256 * 1024,
  defaultTimeoutMs: 5000

@@ -330,7 +330,7 @@ export function ReviewPreviewView({ state }: { state: V2State }) {
 
 export function ErrorView({ state }: { state: V2State }) {
   const code = state.data?.errorCode ?? 'REQUEST_FAILED';
-  const message = code === 'DOCUMENT_REJECTED' ? 'Choose a valid PDF, text or Markdown file up to 8 MiB.' : code;
+  const message = code === 'DOCUMENT_REJECTED' ? 'Choose a valid PDF, text or Markdown file up to 8 MiB.' : state.data?.message ?? code;
   return (
     <div style={{ display: 'grid', gap: 18, maxWidth: 640 }}>
       <header className="workspace-hero">

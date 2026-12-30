@@ -141,16 +141,16 @@ export function CapacityBar({
 }
 
 export function MemoryBudgetGauge({ usedMb, budgetMb = 250 }: { usedMb: number; budgetMb?: number }) {
-  const pct = Math.min(100, Math.round((usedMb / budgetMb) * 100));
+  const pct = Math.round((usedMb / budgetMb) * 100);
   const color = pct > 85 ? 'var(--danger)' : pct > 60 ? 'var(--warning)' : 'var(--ai-accent)';
   return (
     <div style={{ display: 'grid', gap: 4 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem' }}>
-        <span className="muted">Peak worker RSS vs {budgetMb} MiB budget</span>
-        <strong className="mono">{usedMb.toFixed(1)} MiB ({pct}%)</strong>
+        <span className="muted">Observed worker RSS vs {budgetMb} MB target</span>
+        <strong className="mono">{usedMb.toFixed(1)} MB ({pct}%)</strong>
       </div>
       <div style={{ height: 8, borderRadius: 999, background: 'var(--surface-raised)', overflow: 'hidden' }}>
-        <div style={{ width: `${pct}%`, height: '100%', background: color, borderRadius: 999 }} />
+        <div style={{ width: `${Math.min(100, pct)}%`, height: '100%', background: color, borderRadius: 999 }} />
       </div>
     </div>
   );

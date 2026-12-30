@@ -109,7 +109,8 @@ function renderOrganization(a, q, ui, m, active) {
       let lim = {};
       try { lim = JSON.parse(j.limits_json); } catch {}
       const tel = lim.telemetry;
-      const rssMb = tel?.workerPeakRssBytes ? (tel.workerPeakRssBytes / (1024 * 1024)).toFixed(1) + ' MB RSS' : 'N/A';
+      const rssBytes = tel?.peakObservedWorkerRssBytes || tel?.workerPeakRssBytes;
+      const rssMb = rssBytes ? (rssBytes / 1_000_000).toFixed(1) + ' MB RSS' : 'N/A';
       const latMs = tel?.inferenceMs !== undefined ? String(tel.inferenceMs) + ' ms infer' : '';
       return (
        'Worker job ' +

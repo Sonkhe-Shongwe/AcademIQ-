@@ -13,9 +13,35 @@ const { createSelectionRegistry, openDocumentImporter } = require('../../src/por
 const { openCurriculumService } = require('../../src/portable/core/curriculum_records.cjs');
 const { openOptionalIntelligenceService } = require('../../src/portable/core/optional_intelligence.cjs');
 const { runP8Benchmark } = require('../../src/portable/core/ai_benchmark.cjs');
+const { createAiWorkerRunner } = require('../../src/portable/core/ai_worker_coordinator.cjs');
+const { RESOURCE_BUDGET } = require('../../src/portable/core/ai_consent.cjs');
 const { MODEL_ID, EXPECTED_WEIGHTS_SHA256 } = require('../../src/portable/core/local_neural_adapter.cjs');
 
 const sha = s => createHash('sha256').update(s).digest('hex');
+
+test('local AI refuses a worker peak over budget when live process samples are unavailable', async () => {
+ assert.equal(RESOURCE_BUDGET.targetIncrementalBytes, 250_000_000);
+ assert.equal(RESOURCE_BUDGET.maxIncrementalBytes, 500_000_000);
+ assert.equal(RESOURCE_BUDGET.minSystemReserveBytes, 500_000_000);
+ const runner = createAiWorkerRunner({ sampleWorkerMemoryBytes: () => null });
+ const job = {
+  jobId: 'fx30-worker-peak', operation: 'PROPOSE_ORGANIZATION',
+  pages: [{ pageIndex: 0, printedLabel: null, lines: ['Objective: apply energy conservation'] }],
+  predictedPeakBytes: 1_000_000
+ };
+ const allowed = await runner.runJob(job);
+ assert.equal(allowed.ok, true);
+ assert.equal(allowed.reaped, true);
+ assert.equal(allowed.telemetry.liveWorkerSamples, 0);
+ assert.ok(allowed.telemetry.workerPeakRssBytes > job.predictedPeakBytes);
+
+ const refused = await runner.runJob({ ...job, maxIncrementalBytes: job.predictedPeakBytes });
+ assert.equal(refused.failureCode, 'RESOURCE_LIMIT_EXCEEDED');
+ assert.equal(refused.telemetry.limitViolationReason, 'INCREMENTAL_MEMORY_LIMIT');
+ assert.equal(refused.telemetry.liveLimitExceeded, false);
+ assert.equal(refused.reaped, true);
+ assert.deepEqual(refused.candidates, []);
+});
 
 async function withAiWorkspace(fn) {
  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'aq-p8-ai-'));

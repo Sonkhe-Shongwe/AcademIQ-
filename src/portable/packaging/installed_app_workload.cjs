@@ -264,18 +264,16 @@ async function perfProfile() {
  const audit = await runP9Audit();
  assert.equal(audit.r0Audit.r0Clean, true);
  assert.equal(audit.r0Audit.costUsd, 0);
- assert.equal(audit.workerRuns.allReaped, true);
- assert.ok(audit.coldStart.maxRssMb <= 350, `Cold RSS ${audit.coldStart.maxRssMb} > 350`);
- assert.ok(audit.workerRuns.maxTreeWsMb < 250, `Worker tree WS ${audit.workerRuns.maxTreeWsMb} >= 250`);
- assert.ok(audit.workerRuns.maxAggWsMb <= 350, `Aggregate WS ${audit.workerRuns.maxAggWsMb} > 350`);
- assert.ok(audit.workerRuns.minLiveFreeMb >= 500, `Min live free RAM ${audit.workerRuns.minLiveFreeMb} < 500`);
+ const failedChecks = Object.keys(audit.resourceChecks).filter(name => !audit.resourceChecks[name]);
  console.log(JSON.stringify({
-  ok: true,
+  ok: failedChecks.length === 0,
   mode: 'perf-profile',
   appVersion: process.env.ACADEMIQ_APP_VERSION || null,
   installDir: process.env.ACADEMIQ_INSTALL_DIR || null,
+  failedChecks,
   audit
  }));
+ assert.deepEqual(failedChecks, []);
 }
 
 function verifyUpgradeAndBackup(args) {

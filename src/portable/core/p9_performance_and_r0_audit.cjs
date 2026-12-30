@@ -8,6 +8,7 @@ const { createHash } = require('node:crypto');
 const { extractPagesFromBytes } = require('./document_extraction.cjs');
 const { extractRuleCurriculumCandidates } = require('./optional_intelligence.cjs');
 const { runLocalNeuralInference, PREDICTED_PEAK_BYTES } = require('./local_neural_adapter.cjs');
+const { RESOURCE_BUDGET } = require('./ai_consent.cjs');
 const { createAiWorkerRunner } = require('./ai_worker_coordinator.cjs');
 
 const PORTABLE_SRC = path.resolve(__dirname, '..');
@@ -17,6 +18,8 @@ const EXTERNAL_NET_RE = /(?:https?\.(?:request|get)\s*\(|urllib\.request|require
 const SECRET_RE = /(?:sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z\-_]{30,}|ghp_[A-Za-z0-9]{30,})/;
 const PDFJS_SOURCE = 'src/portable/core/vendor/pdfjs-serverless/index.mjs';
 const PDFJS_SOURCE_SHA256 = 'f942755f2e67a2113f7fe64162e9f0b570fe92599a3f0e0a395141c0f329c5af';
+const MAX_APPLICATION_BYTES = 350_000_000;
+const mib = bytes => Number((bytes / 1048576).toFixed(2));
 
 function listFiles(dir, extRe = /\.(?:cjs|js|py|mjs)$/) {
  const out = [];
@@ -75,8 +78,8 @@ function runStaticR0AndEgressAudit() {
 }
 
 async function runP9Audit() {
- const sysTotalMb = Number((os.totalmem() / 1048576).toFixed(2));
- const sysFreeStartMb = Number((os.freemem() / 1048576).toFixed(2));
+ const systemTotalBytes = os.totalmem();
+ const systemFreeStartBytes = os.freemem();
  const sampleDoc = Buffer.from(
   '--- PAGE 0 (Printed: 2) ---\n' +
   'Module Unit 2 covers Kernel Concurrency Primitives.\n' +
@@ -86,6 +89,7 @@ async function runP9Audit() {
   'utf8'
  );
  const parsed = extractPagesFromBytes(sampleDoc, 'text/markdown');
+ const request = { operation: 'PROPOSE_ORGANIZATION', pages: parsed.pages };
 
  // 1. Cold start samples (5 fresh Node spawns initializing neural adapter & running 1 inference)
  const coldSamples = [];
@@ -96,36 +100,41 @@ async function runP9Audit() {
    process.execPath,
    [
     '-e',
-    'const a=require(process.argv[1]); a.loadVerifiedModel(); console.log(JSON.stringify({rss:process.memoryUsage().rss}));',
-    adapterPath
+    `const adapter = require(process.argv[1]);
+     const result = adapter.runLocalNeuralInference(JSON.parse(process.argv[2]));
+     console.log(JSON.stringify({ peakRssBytes: process.resourceUsage().maxRSS * 1024, candidateCount: result.candidates.length }));`,
+    adapterPath, JSON.stringify(request)
    ],
-   { encoding: 'utf8', windowsHide: true }
+   { encoding: 'utf8', windowsHide: true, timeout: 5000 }
   );
   const ms = Number((Number(process.hrtime.bigint() - t0) / 1e6).toFixed(3));
   if (res.status !== 0) throw new Error('COLD_SAMPLE_FAILED: ' + res.stderr);
-  const { rss } = JSON.parse(res.stdout.trim());
-  coldSamples.push({ sample: i + 1, coldStartMs: ms, rssMb: Number((rss / 1048576).toFixed(2)) });
+  const { peakRssBytes, candidateCount } = JSON.parse(res.stdout.trim());
+  if (!(peakRssBytes > 0) || !(candidateCount > 0)) throw Error('COLD_INFERENCE_UNVERIFIED');
+  coldSamples.push({ sample: i + 1, coldStartMs: ms, peakRssBytes, candidateCount, rssMb: mib(peakRssBytes) });
  }
 
  // 2. Warm in-process inference & rule fallback latency (5 samples)
  const warmSamples = [];
+ extractRuleCurriculumCandidates(sampleDoc, 'text/markdown');
+ runLocalNeuralInference(request);
  for (let i = 0; i < 5; i++) {
   const t0 = process.hrtime.bigint();
   extractRuleCurriculumCandidates(sampleDoc, 'text/markdown');
   const ruleMs = Number((Number(process.hrtime.bigint() - t0) / 1e6).toFixed(3));
   const t1 = process.hrtime.bigint();
-  runLocalNeuralInference({ operation: 'PROPOSE_ORGANIZATION', pages: parsed.pages });
+  runLocalNeuralInference(request);
   const neuralMs = Number((Number(process.hrtime.bigint() - t1) / 1e6).toFixed(3));
   warmSamples.push({ sample: i + 1, ruleMs, neuralMs });
  }
 
  // 3. Idle parent observation (1.5 s)
- const idleBeforeMb = Number((process.memoryUsage().rss / 1048576).toFixed(2));
+ const idleRssBeforeBytes = process.memoryUsage().rss;
  await new Promise(r => setTimeout(r, 1500));
- const idleAfterMb = Number((process.memoryUsage().rss / 1048576).toFixed(2));
+ const idleRssAfterBytes = process.memoryUsage().rss;
 
  // 4. Isolated worker run with live OS tree monitor (Win32 20ms ctypes or Linux /proc)
- const runner = createAiWorkerRunner({ liveTreeSampler: process.platform === 'win32', monitorIntervalMs: 20 });
+ const runner = createAiWorkerRunner({ liveTreeSampler: true, requireLiveWorkerSample: true, monitorIntervalMs: 20 });
  const workerSamples = [];
  for (let i = 0; i < 3; i++) {
   const res = await runner.runJob({
@@ -135,54 +144,89 @@ async function runP9Audit() {
    predictedPeakBytes: PREDICTED_PEAK_BYTES
   });
   if (!res.ok) throw new Error('P9_WORKER_FAILED:' + res.failureCode);
+  const { workerPeakRssBytes, liveWorkerSamples, peakObservedWorkerRssBytes, peakObservedWorkerPrivateBytes,
+   peakObservedAggregateRssBytes, minObservedSystemFreeBytes, postReapSystemFreeBytes, inferenceMs } = res.telemetry;
+  const hasLiveWorkerSample = liveWorkerSamples > 0;
   workerSamples.push({
    sample: i + 1,
    reaped: res.reaped,
-   treePeakWsMb: Number(((res.telemetry.peakObservedWorkerRssBytes || res.telemetry.workerPeakRssBytes || 0) / 1048576).toFixed(2)),
-   treePrivateMb: Number(((res.telemetry.peakObservedWorkerPrivateBytes || 0) / 1048576).toFixed(2)),
-   aggWsMb: Number(((res.telemetry.peakObservedAggregateRssBytes || 0) / 1048576).toFixed(2)),
-   minLiveFreeMb: Number(((res.telemetry.minObservedSystemFreeBytes || 0) / 1048576).toFixed(2)),
-   postReapFreeMb: Number(((res.telemetry.postReapSystemFreeBytes || 0) / 1048576).toFixed(2)),
-   inferenceMs: res.telemetry.inferenceMs
+   liveWorkerSamples,
+   workerPeakRssBytes,
+   observedWorkerBytes: peakObservedWorkerRssBytes,
+   observedWorkerPrivateBytes: hasLiveWorkerSample && peakObservedWorkerPrivateBytes > 0 ? peakObservedWorkerPrivateBytes : null,
+   observedAggregateWorkingSetBytes: peakObservedAggregateRssBytes,
+   minAvailableBytes: minObservedSystemFreeBytes,
+   postReapAvailableBytes: postReapSystemFreeBytes,
+   treePeakWsMb: mib(peakObservedWorkerRssBytes),
+   treePrivateMb: hasLiveWorkerSample && peakObservedWorkerPrivateBytes > 0 ? mib(peakObservedWorkerPrivateBytes) : null,
+   aggWsMb: mib(peakObservedAggregateRssBytes),
+   minLiveFreeMb: mib(minObservedSystemFreeBytes),
+   postReapFreeMb: mib(postReapSystemFreeBytes),
+   inferenceMs
   });
  }
 
  const r0Audit = runStaticR0AndEgressAudit();
  if (!r0Audit.r0Clean) throw new Error('R0_AUDIT_FAILED: ' + JSON.stringify(r0Audit));
+ const maxColdRssBytes = Math.max(...coldSamples.map(x => x.peakRssBytes));
+ const maxObservedWorkerBytes = Math.max(...workerSamples.map(x => x.observedWorkerBytes));
+ const maxObservedAggregateBytes = Math.max(...workerSamples.map(x => x.observedAggregateWorkingSetBytes));
+ const minAvailableBytes = Math.min(...workerSamples.map(x => x.minAvailableBytes));
+ const allReaped = workerSamples.every(x => x.reaped);
+ const resourceChecks = {
+  coldRssWithinLimit: maxColdRssBytes <= MAX_APPLICATION_BYTES,
+  workerWithinTarget: maxObservedWorkerBytes < RESOURCE_BUDGET.targetIncrementalBytes,
+  aggregateWithinLimit: maxObservedAggregateBytes <= MAX_APPLICATION_BYTES,
+  reserveMaintained: minAvailableBytes >= RESOURCE_BUDGET.minSystemReserveBytes,
+  allReaped,
+  allWorkersLiveSampled: workerSamples.every(x => x.liveWorkerSamples > 0)
+ };
+ const systemFreeEndBytes = os.freemem();
 
  return {
   platform: process.platform,
   arch: process.arch,
   nodeVersion: process.version,
-  systemTotalMb: sysTotalMb,
-  systemFreeStartMb: sysFreeStartMb,
-  systemFreeEndMb: Number((os.freemem() / 1048576).toFixed(2)),
+  memoryUnits: { canonical: 'bytes', legacyMbFields: 'MiB' },
+  systemTotalBytes, systemFreeStartBytes, systemFreeEndBytes,
+  systemTotalMb: mib(systemTotalBytes),
+  systemFreeStartMb: mib(systemFreeStartBytes),
+  systemFreeEndMb: mib(systemFreeEndBytes),
   coldStart: {
    samples: coldSamples,
    maxMs: Math.max(...coldSamples.map(x => x.coldStartMs)),
-   maxRssMb: Math.max(...coldSamples.map(x => x.rssMb))
+   maxRssBytes: maxColdRssBytes,
+   maxRssMb: mib(maxColdRssBytes)
   },
   warmOperations: {
    samples: warmSamples,
    maxRuleMs: Math.max(...warmSamples.map(x => x.ruleMs)),
    maxNeuralMs: Math.max(...warmSamples.map(x => x.neuralMs))
   },
-  idle: { durationMs: 1500, rssBeforeMb: idleBeforeMb, rssAfterMb: idleAfterMb },
+  idle: { durationMs: 1500, rssBeforeBytes: idleRssBeforeBytes, rssAfterBytes: idleRssAfterBytes,
+   rssBeforeMb: mib(idleRssBeforeBytes), rssAfterMb: mib(idleRssAfterBytes) },
   workerRuns: {
+   aggregateScope: 'benchmark parent and inference worker tree working set, with post-exit worker peak bound',
    samples: workerSamples,
-   maxTreeWsMb: Math.max(...workerSamples.map(x => x.treePeakWsMb)),
-   maxTreePrivateMb: Math.max(...workerSamples.map(x => x.treePrivateMb)),
-   maxAggWsMb: Math.max(...workerSamples.map(x => x.aggWsMb)),
-   minLiveFreeMb: Math.min(...workerSamples.map(x => x.minLiveFreeMb)),
-   allReaped: workerSamples.every(x => x.reaped)
+   maxObservedWorkerBytes, maxObservedAggregateBytes, minAvailableBytes, allReaped,
+   maxTreeWsMb: mib(maxObservedWorkerBytes),
+   maxTreePrivateMb: workerSamples.every(x => x.treePrivateMb !== null) ? Math.max(...workerSamples.map(x => x.treePrivateMb)) : null,
+   maxAggWsMb: mib(maxObservedAggregateBytes),
+   minLiveFreeMb: mib(minAvailableBytes)
   },
+  resourceLimitsBytes: { coldAndAggregate: MAX_APPLICATION_BYTES, workerTargetExclusive: RESOURCE_BUDGET.targetIncrementalBytes,
+   minimumAvailable: RESOURCE_BUDGET.minSystemReserveBytes },
+  resourceChecks,
   r0Audit
  };
 }
 
 if (require.main === module) {
  runP9Audit()
-  .then(res => process.stdout.write(JSON.stringify(res, null, 2) + '\n'))
+  .then(res => {
+   process.stdout.write(JSON.stringify(res, null, 2) + '\n');
+   if (!Object.values(res.resourceChecks).every(Boolean)) process.exitCode = 1;
+  })
   .catch(err => {
    process.stderr.write((err?.stack || String(err)) + '\n');
    process.exit(1);

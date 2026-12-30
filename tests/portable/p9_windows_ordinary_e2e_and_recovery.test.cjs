@@ -343,7 +343,7 @@ test('Windows ordinary-user Test 1 (FX-28 candidate): native NTFS ACL custody + 
  }
 });
 
-test('Windows ordinary-user Test 2 (FX-29 / TG05): native NTFS custody v18 backup -> restore staging -> generation selection & tamper refusals', () => {
+test('Windows ordinary-user Test 2 (FX-29 / TG05): backup and restore preserve rejected document history without content', () => {
  assert.equal(process.platform, 'win32');
  assert.equal(isOrdinaryWindowsUser(), true);
 
@@ -380,13 +380,22 @@ test('Windows ordinary-user Test 2 (FX-29 / TG05): native NTFS custody v18 backu
 
   const reg = createSelectionRegistry();
   const docBytes = Buffer.from('--- PAGE 0 (Printed: 1) ---\nModule Unit 1 covers Safety Invariants.\n', 'utf8');
+  const rejectedBytes = Buffer.from('Synthetic input without a PDF header', 'utf8');
   reg.register('r-doc', docBytes, 'text/markdown');
+  reg.register('r-malformed', rejectedBytes, 'application/pdf');
   const imp = runScope(() => openDocumentImporter(proxy(), custodyRoot, w, reg));
   runScope(() => imp.importDocument({
    commandId: 'ri', sourceId: src, moduleId: mod, fileSelectionHandle: 'r-doc',
    expectedContentDigest: null, effectiveDate: '2099-02-01',
    expectedVersions: step(tx => Object.fromEntries(tx.academic.revisionAffected(src, mod).map(k => [k, tx.getVersion(k)])))
   }));
+  const rejected = runScope(() => imp.importDocument({
+   commandId: 'rq', sourceId: src, moduleId: mod, fileSelectionHandle: 'r-malformed',
+   expectedContentDigest: null, effectiveDate: '2099-02-01',
+   expectedVersions: step(tx => Object.fromEntries(tx.academic.revisionAffected(src, mod).map(k => [k, tx.getVersion(k)])))
+  }));
+  assert.equal(rejected.status, 'QUARANTINED');
+  assert.equal(rejected.revisionId, null);
   const cur = openCurriculumService(proxy(), w);
   cur.createItem({ commandId: 'ro1', moduleId: mod, kind: 'OBJECTIVE', title: 'Windows Custody Objective O1', origin: 'MANUAL', evidenceId: null, expectedVersions: cur.moduleScopeVersions(mod) });
   const org = openOptionalIntelligenceService(proxy(), custodyRoot, w, { custodyScope: runScope });
@@ -395,8 +404,11 @@ test('Windows ordinary-user Test 2 (FX-29 / TG05): native NTFS custody v18 backu
   const bProof = runScope(() => createAiWorkspaceBackup(proxy(), custodyRoot, backRoot, w, 'WinV18Clean'));
   assert.equal(bProof.state, 'VERIFIED');
   assert.equal(bProof.schemaVersion, aiConsentMigrations.length);
-  const vProof = runScope(() => validateAiWorkspaceBackup(path.join(backRoot, 'backup-WinV18Clean'), w));
+  const bundle = path.join(backRoot, 'backup-WinV18Clean');
+  const vProof = runScope(() => validateAiWorkspaceBackup(bundle, w));
   assert.equal(vProof.manifestSha256, bProof.manifestSha256);
+  assert.equal(bProof.files, 2); // Accepted document's manifest and blob only.
+  assert.equal(runScope(() => platformCall('exists', [path.join(bundle, 'b-' + rejected.sha256 + '.blob')])), false);
 
   const gProof = runScope(() => stageAiWorkspaceRestore(path.join(backRoot, 'backup-WinV18Clean'), restRoot, w, 'GenWin1'));
   assert.equal(gProof.manifestSha256, bProof.manifestSha256);
@@ -418,21 +430,25 @@ test('Windows ordinary-user Test 2 (FX-29 / TG05): native NTFS custody v18 backu
     const rCur = openCurriculumService(rs, w);
     assert.equal(rCur.outline(mod).distinctObjectiveCount, 1);
     assert.equal(rs.transaction(w, tx => tx.academic.readAiConsent(grant.consentId).state), 'GRANTED');
+    const inventory = rs.transaction(w, tx => tx.academic.blobInventory());
+    assert.equal(inventory.blobs.find(blob => blob.id === rejected.blobId)?.state, 'QUARANTINED');
+    assert.equal(inventory.revisions.length, 1);
+    assert.equal(inventory.revisions[0].blob_id, inventory.blobs.find(blob => blob.sha256 === sha(docBytes))?.id);
+    assert.equal(rs.transaction(w, tx => tx.readReceipt('rq').result.blobId), rejected.blobId);
    } finally {
     rs.close();
    }
   });
 
-  // Tamper / corruption refusals on outside unencrypted copy (standard FS dir inside tmp)
-  const tamperRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'aq-win-tamper-'));
-  try {
-   const badComplete = path.join(tamperRoot, 'backup-BadComplete');
-   fs.cpSync(path.join(backRoot, 'backup-WinV18Clean'), badComplete, { recursive: true });
-   fs.unlinkSync(path.join(badComplete, 'complete.json'));
-   assert.throws(() => validateAiWorkspaceBackup(badComplete, w));
-  } finally {
-   fs.rmSync(tamperRoot, { recursive: true, force: true });
-  }
+  runScope(() => {
+   const badComplete = path.join(backRoot, 'backup-BadComplete');
+   platformCall('mkdir', [badComplete]);
+   assert.throws(() => validateAiWorkspaceBackup(badComplete, w), /INCOMPLETE_BACKUP/);
+
+   const unexpectedBlob = path.join(custodyRoot, w, 'blobs', rejected.sha256 + '.blob');
+   platformCall('writeNew', [unexpectedBlob, rejectedBytes]);
+   assert.throws(() => createAiWorkspaceBackup(proxy(), custodyRoot, backRoot, w, 'UnexpectedDocument'), /BACKUP_INVENTORY/);
+  });
   passedBody = true;
  } finally {
   try { if (s) runScope(() => s.close()); } catch {}
