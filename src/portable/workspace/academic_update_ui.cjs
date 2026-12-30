@@ -79,6 +79,16 @@ function renderAcademicUpdates(a, q, ui, m, active) {
   ? openSets
      .map(cs => {
       const pws = cs.impact.protectedWorkSummary ?? { personalTargets: 0, completedTasks: 0, lockedSessions: 0 };
+      const workImpact = cs.impact.workloadImpact;
+      const workloadHtml = workImpact ? '<section aria-label="Workload impact"><h4>Workload if the proposed deadlines apply</h4>' +
+       '<p role="status">' + esc(workImpact.status === 'SHORTFALL' ? workImpact.shortfallMinutes + ' minutes of linked work could not be scheduled.'
+        : workImpact.status === 'FEASIBLE' ? 'The planner found time for the linked work.'
+        : workImpact.status === 'NO_LINKED_WORK' ? 'No open work is linked to the proposed deadlines.'
+        : 'Feasibility could not be determined from this preview.') + ' This preview keeps existing sessions in place.</p>' +
+       ul(workImpact.tasks.map(task => esc(task.title + ' · ' + task.requiredMinutes + ' minutes remaining' +
+        (task.unscheduledMinutes === null ? '' : ' · ' + task.unscheduledMinutes + ' minutes unscheduled')))) +
+       ul(workImpact.sessions.map(session => esc(session.taskTitle + ' · ' + new Date(session.interval.startUtcMs).toISOString() +
+        (session.locked ? ' · Locked' : '') + (session.afterProposedDue ? ' · Ends after proposed deadline' : '')))) + '</section>' : '';
       const remCount = (cs.impact.reminderImpact ?? []).length;
       const summaryLine =
        'Personal targets preserved: ' +
@@ -172,6 +182,7 @@ function renderAcademicUpdates(a, q, ui, m, active) {
        '</h3><p role="status" class="status">' +
        esc(summaryLine) +
        '</p>' +
+       workloadHtml +
        itemsHtml +
        confirmForm +
        rejectForm +

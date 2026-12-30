@@ -175,8 +175,21 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
    return link('module',c.moduleId);
   }
   if(action==='PreviewCurriculumRevision'){
-   const title=one('title'),origin=one('origin'),evidenceId=nullable(one('evidenceId',true)),rationale=one('rationale',true);
    const expected=staleCheck(curriculum.service.itemScopeVersions(c.itemId));
+   const rationale=one('rationale',true);
+   if(c.sourceTopic===true){
+    const candidateId=one('candidateId');
+    const topic=store.transaction(w,tx=>{
+     const item=tx.academic.curriculumItem(c.itemId);
+     if(!item||item.module_id!==c.moduleId||item.kind!=='TOPIC'||item.archived)throw Error('PERMISSION_DENIED');
+     const candidate=tx.academic.candidatesWithAnchors(c.moduleId,'',80).find(row=>row.id===candidateId);
+     return curriculumUI.sourceTopic(candidate);
+    });
+    if(!topic)throw Error('CONFLICT');
+    curriculum.service.previewRevision({commandId:t.commandId,itemId:c.itemId,title:topic.title,origin:'SOURCE',evidenceId:topic.evidenceId,rationale,expectedVersions:expected});
+    return link('module',c.moduleId)+'#module-curriculum';
+   }
+   const title=one('title'),origin=one('origin'),evidenceId=nullable(one('evidenceId',true));
    curriculum.service.previewRevision({itemId:c.itemId,title,origin,evidenceId,rationale,expectedVersions:expected});
    return link('module',c.moduleId);
   }
@@ -185,6 +198,11 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
    const expected=staleCheck(curriculum.service.previewScopeVersions(c.previewId));
    curriculum.service.confirmRevision({commandId:t.commandId,previewId:c.previewId,previewDigest:c.previewDigest,expectedVersions:expected});
    return link('module',c.moduleId);
+  }
+  if(action==='RejectCurriculumRevision'&&updates){
+   const expected=staleCheck(curriculum.service.previewScopeVersions(c.previewId));
+   updates.service.rejectChangeSet({commandId:t.commandId,changeSetId:c.previewId,expectedVersions:expected});
+   return link('module',c.moduleId)+'#module-curriculum';
   }
   if(action==='ArchiveCurriculumItem'||action==='RestoreCurriculumItem'){
    if(!checked('confirmed'))throw Error('INVALID_FORM');

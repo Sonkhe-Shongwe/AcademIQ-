@@ -3,6 +3,8 @@
 // atomic confirmed revisions & additions preserving personal targets/locked/completed work, replay/stale safety, and superseding corrections.
 const { createHash } = require('node:crypto');
 const { CommandError } = require('./command_boundary.cjs');
+const { buildCoreContext } = require('./planning_context.cjs');
+const { allocate } = require('./planning_allocator.cjs');
 
 const fail = code => { throw new CommandError(code); };
 const ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/;
@@ -67,7 +69,7 @@ function normalizeVersions(expectedVersions) {
 }
 
 /** Build academicUpdatesPort wired into academicPort inside an active transaction. */
-function academicUpdatesPort({ db, w, guard, nextId, modules, lifecycle, assessments, record, getVersion, reminderLifecycle = null }) {
+function academicUpdatesPort({ db, w, guard, nextId, modules, lifecycle, assessments, record, getVersion, reminderLifecycle = null, readPlanningSnapshot }) {
  function hasTable(name) {
   return !!db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name=?").get(name);
  }
@@ -276,6 +278,55 @@ function academicUpdatesPort({ db, w, guard, nextId, modules, lifecycle, assessm
   return Object.freeze({ ids: [...ids], reminders });
  }
 
+ function workloadImpact(items) {
+  const decisionsMade = items.some(item => item.decision !== 'UNRESOLVED');
+  const changes = items.filter(item => item.assessmentId && item.field === 'assessment.due_date' && item.changed &&
+   (!decisionsMade || item.decision === 'ACCEPT'));
+  if (!changes.length) return null;
+  const unresolved = { status: 'UNKNOWN', reason: 'PLANNING_UNAVAILABLE', tasks: [], sessions: [], taskCount: 0, sessionCount: 0 };
+  if (!readPlanningSnapshot) return unresolved;
+  try {
+   const snapshot = readPlanningSnapshot();
+   const proposed = new Map(changes.map(item => [item.assessmentId, extractDueTime(item.proposedValue)]));
+   const linked = snapshot.tasks.filter(task => task.eligible && proposed.has(task.assessmentId));
+   const linkedById = new Map(linked.map(task => [task.id, task]));
+   const titles = db.prepare('SELECT title FROM task WHERE workspace_id=? AND id=?');
+   const tasks = linked.slice(0, 30).map(task => ({ id: task.id, title: titles.get(w, task.id).title,
+    requiredMinutes: task.remainingMinutes, unscheduledMinutes: null }));
+   const scheduled = snapshot.sessions.filter(session => session.state === 'PLANNED' && linkedById.has(session.taskId));
+   const sessions = scheduled.slice(0, 30).map(session => {
+    const due = proposed.get(linkedById.get(session.taskId).assessmentId);
+    return { id: session.id, taskTitle: titles.get(w, session.taskId).title, locked: session.locked, interval: session.interval,
+     afterProposedDue: due.kind === 'INSTANT' ? session.interval.endUtcMs > due.utcMs : null };
+   });
+   const impact = { tasks, sessions, taskCount: linked.length, sessionCount: scheduled.length };
+   if (!linked.length) return { ...impact, status: 'NO_LINKED_WORK', reason: null };
+   const during = [...proposed.values()];
+   if (during.some(due => due.kind !== 'INSTANT')) return { ...impact, status: 'UNKNOWN', reason: 'DEADLINE_TIME_UNRESOLVED' };
+   const start = Math.ceil(Date.now() / 60000) * 60000;
+   const end = Math.max(...during.map(due => due.utcMs));
+   if (end - start > 366 * 86400000 || end <= start) return { ...impact, status: 'UNKNOWN', reason: 'OUTSIDE_PLANNING_HORIZON' };
+   const deadlines = snapshot.deadlines.map(deadline => proposed.has(deadline.assessmentId)
+    ? { ...deadline, official: proposed.get(deadline.assessmentId) } : deadline);
+   const context = buildCoreContext({ ...snapshot, deadlines }, { horizonStartUtcMs: start, horizonEndUtcMs: end,
+    zone: snapshot.zone, reason: 'ACADEMIC_CHANGE', missedSessionId: null });
+   const plan = allocate(context, { maxSteps: 40_000 });
+   if (!plan.candidate || plan.validation?.status !== 'VALID' || plan.status === 'UNKNOWN') {
+    return { ...impact, status: 'UNKNOWN', reason: 'PLANNING_UNRESOLVED' };
+   }
+   const shortfalls = new Map(plan.candidate.unscheduled.map(item => [item.taskId, item]));
+   if (linked.some(task => shortfalls.get(task.id)?.reason === 'UNRESOLVED_CUTOFF')) {
+    return { ...impact, status: 'UNKNOWN', reason: 'DEADLINE_TIME_UNRESOLVED' };
+   }
+   const shortfallMinutes = linked.reduce((total, task) => total + (shortfalls.get(task.id)?.remainingMinutes ?? 0), 0);
+   return { ...impact, status: shortfallMinutes ? 'SHORTFALL' : 'FEASIBLE', reason: null, shortfallMinutes,
+    tasks: tasks.map(task => ({ ...task, unscheduledMinutes: shortfalls.get(task.id)?.remainingMinutes ?? 0 })) };
+  } catch (error) {
+   if ((error.code ?? error.message) !== 'RESOURCE_LIMIT') throw error;
+   return { ...unresolved, reason: 'PLANNING_LIMIT' };
+  }
+ }
+
  function createChangeSetRecord({ operation, moduleId, items, baseIds, expectedVersions, supersedesChangeSetId = null, rationale = null, reminderImpact = [] }) {
   if (db.prepare('SELECT count(*) AS n FROM change_set WHERE workspace_id=?').get(w).n >= 1000) fail('RESOURCE_LIMIT');
   const uniqueIds = [...new Set(baseIds)];
@@ -293,6 +344,7 @@ function academicUpdatesPort({ db, w, guard, nextId, modules, lifecycle, assessm
     items.map(i => i.assessmentId).filter(Boolean)
    ),
    reminderImpact,
+   workloadImpact: workloadImpact(items),
    items
   };
   db.prepare("INSERT INTO change_set VALUES(?,?,?,?,?,'READY_FOR_REVIEW',1,?)").run(
@@ -314,6 +366,7 @@ function academicUpdatesPort({ db, w, guard, nextId, modules, lifecycle, assessm
    expectedVersions: Object.freeze({ ...baseVersions, [k]: inserted.version }),
    protectedWorkSummary: impact.protectedWorkSummary,
    reminderImpact: impact.reminderImpact,
+   workloadImpact: impact.workloadImpact,
    items: impact.items
   });
  }
@@ -373,6 +426,7 @@ function academicUpdatesPort({ db, w, guard, nextId, modules, lifecycle, assessm
   if (p.decision === 'ACCEPT' && targetItem.conflictState !== 'CLEAR') fail('CONFLICT');
 
   targetItem.decision = p.decision;
+  if (Object.hasOwn(impact, 'workloadImpact')) impact.workloadImpact = workloadImpact(impact.items);
   if (db.prepare("UPDATE change_set SET impact_json=?,version=version+1 WHERE workspace_id=? AND id=? AND version=? AND state='READY_FOR_REVIEW'").run(canonical(impact), w, r.id, r.version).changes !== 1) {
    fail('STALE_VERSION');
   }
@@ -397,7 +451,7 @@ function academicUpdatesPort({ db, w, guard, nextId, modules, lifecycle, assessm
   activeModule(r.module_id);
   if (r.state !== 'READY_FOR_REVIEW') fail('CONFLICT');
   const impact = JSON.parse(r.impact_json);
-  if (!['PreviewChangeSet', 'PreviewCorrection'].includes(impact.operation)) fail('PERMISSION_DENIED');
+  if (!['PreviewChangeSet', 'PreviewCorrection', 'PreviewCurriculumRevision'].includes(impact.operation)) fail('PERMISSION_DENIED');
   if (r.version >= 2147483647 || cmd.expectedVersions[r.id] !== r.version || cmd.expectedVersions[w] !== getVersion(w)) {
    fail('STALE_VERSION');
   }

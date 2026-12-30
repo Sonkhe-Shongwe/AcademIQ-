@@ -65,7 +65,6 @@ function academicPort(db,w,guard,record,assessmentEnabled=false,personalTargets=
   if(kind==='preview'){const cs=db.prepare('SELECT * FROM change_set WHERE workspace_id=? AND id=?').get(w,target);if(!cs)fail('PERMISSION_DENIED');const imp=JSON.parse(cs.impact_json);const it=curriculum.item(imp.itemId);if(!it)fail('PERMISSION_DENIED');return curriculum.baseVersions([...modScope(it.module_id),it.id,cs.id]);}
   fail('INVALID_INPUT');
  };
- const academicUpdates=assessmentEnabled?academicUpdatesPort({db,w,guard,nextId,modules,lifecycle,assessments,record,getVersion,reminderLifecycle}):null;
  const planning=planningEnabled?planningInputPort({db,w,guard,nextId,record,lifecycle,assessments}):null;
  const sessionRetirement=sessionRetirementEnabled?sessionRetirementPort({db,w,guard}):null;
  const sessionProject=sessionRetirement?sessionReminderProjection({db,w,guard,work,lifecycle,retirement:sessionRetirement}):null;
@@ -74,6 +73,7 @@ function academicPort(db,w,guard,record,assessmentEnabled=false,personalTargets=
  const reminderFallback=sessionRetirementEnabled&&reminderCommands?reminderFallbackRead({db,w,guard,project:reminderCommands.project}):null;
  const moduleArchive=reminderEnabled?moduleReminderArchivePort({db,w,guard,work,lifecycle:reminderLifecycle,getVersion}):null;
  const workload=workloadEnabled?planningWorkloadPort({db,w,guard,work,planning,lifecycle,sessionRetirement}):null;
+ const academicUpdates=assessmentEnabled?academicUpdatesPort({db,w,guard,nextId,modules,lifecycle,assessments,record,getVersion,reminderLifecycle,readPlanningSnapshot:workload?.read}):null;
  const proposals=workload?proposalPort({db,w,guard,nextId,record,readSnapshot:workload.read,sessionRetirement}):null;
  const sessionEvents=workload?sessionEventPort({db,w,guard,record,sessionRetirement,sessionReminders:sessionRetirement?reminderLifecycle:null}):null;
  const manualSessions=workload?manualSessionPort({db,w,guard,nextId,record,readSnapshot:workload.read,sessionRetirement,sessionReminders:sessionRetirement?reminderLifecycle:null,moduleActive:k=>!!modules.module(k)&&lifecycle.activity(k).active}):null;

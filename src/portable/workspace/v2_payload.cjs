@@ -6,6 +6,7 @@ const { buildSessionDelta } = require('../core/planning_session_delta.cjs');
 const { parseCommitmentLabel, classifySession, classifyDeadline } = require('../core/event_classification.cjs');
 const { capacity } = require('./calendar_capacity.cjs');
 const { view: calendarView, url: calendarUrl, local: calendarLocal, taskLabels } = require('./calendar_ui.cjs');
+const { sourceTopic } = require('./curriculum_ui.cjs');
 
 function describeCalendarRule(r) {
  if (!r) return '';
@@ -586,18 +587,24 @@ function buildModuleDetailData(a, q, ui, m, g, ticket) {
  if (ui.curriculum) {
   try {
    const o = a.curriculumOutline(m.id);
+   const sourceTopics = candidates.map(sourceTopic).filter(Boolean).map(topic => ({ ...topic,
+    sourceTitle: sources.find(source => source.id === topic.sourceId)?.title || 'Document' }));
    curriculumOutline = {
     ...o,
+    sourceTopics,
     items: o.items.map(it => ({
      ...it,
      recordCoverageTicket: active && !it.archived ? ticket('RecordCoverage', { moduleId: m.id, itemId: it.id, revisionNo: it.currentRevision.revision_no }) : null,
      previewRevisionTicket: active && !it.archived ? ticket('PreviewCurriculumRevision', { moduleId: m.id, itemId: it.id }) : null,
+     previewSourceTopicTicket: active && !it.archived && it.kind === 'TOPIC' && sourceTopics.length
+      ? ticket('PreviewCurriculumRevision', { moduleId: m.id, itemId: it.id, sourceTopic: true }) : null,
      archiveTicket: active && !it.archived ? ticket('ArchiveCurriculumItem', { moduleId: m.id, itemId: it.id }) : null,
      restoreTicket: active && it.archived ? ticket('RestoreCurriculumItem', { moduleId: m.id, itemId: it.id }) : null
     })),
     pendingPreviews: o.pendingPreviews.map(cs => ({
      ...cs,
-     confirmTicket: active ? ticket('ConfirmCurriculumRevision', { moduleId: m.id, previewId: cs.id, previewDigest: cs.previewDigest }) : null
+     confirmTicket: active ? ticket('ConfirmCurriculumRevision', { moduleId: m.id, previewId: cs.id, previewDigest: cs.previewDigest }) : null,
+     dismissTicket: active && ui.updates ? ticket('RejectCurriculumRevision', { moduleId: m.id, previewId: cs.id }) : null
     })),
     evidenceLinks: a.curriculumEvidenceLinks(m.id)
    };

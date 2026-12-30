@@ -20,6 +20,13 @@ function weightLabel(bp: number | null): string {
   return bp === null ? 'Unknown' : `${(bp / 100).toFixed(2).replace(/\.?0+$/, '')}%`;
 }
 
+function TaskAssessmentField({ assessments }: { assessments: any[] }) {
+  const options = assessments.filter(assessment => !assessment.archived && assessment.status !== 'WITHDRAWN')
+    .map(assessment => ({ id: assessment.id, label: assessment.revision.title }));
+  if (options.length === 0) return null;
+  return <SelectField label="Linked assessment (optional)" name="taskAssessment" options={[{ id: '', label: 'None' }, ...options]} />;
+}
+
 export function AssessmentDetailView({
   assessment: ax,
   module: m,
@@ -514,7 +521,6 @@ export function ModuleWorkspaceView({ state }: { state: V2State }) {
             </summary>
             <div style={{ marginTop: 12 }}>
               <SignedForm ticket={tickets.createTask} submitLabel="Create task">
-                <input type="hidden" name="taskAssessment" value="" />
                 <div className="form-grid">
                   <Field label="Task title" name="taskTitle" required />
                   <Field label="Remaining minutes" name="taskMinutes" type="number" defaultValue={30} required />
@@ -524,6 +530,7 @@ export function ModuleWorkspaceView({ state }: { state: V2State }) {
                     defaultValue="NORMAL"
                     options={['LOW', 'NORMAL', 'HIGH', 'URGENT'].map((p) => ({ id: p, label: p }))}
                   />
+                  <TaskAssessmentField assessments={assessments} />
                 </div>
                 <div className="form-grid">
                   <Field label="Task target date (optional)" name="taskDate" type="date" />
@@ -767,7 +774,6 @@ export function ScopedAreaView({ state }: { state: V2State }) {
             <section className="panel">
               <h2 style={{ marginBottom: 12 }}>Create task</h2>
               <SignedForm ticket={tickets.createTask} submitLabel="Create task">
-                <input type="hidden" name="taskAssessment" value="" />
                 <div className="form-grid">
                   <Field label="Task title" name="taskTitle" required />
                   <Field label="Remaining minutes" name="taskMinutes" type="number" defaultValue={30} required />
@@ -777,6 +783,7 @@ export function ScopedAreaView({ state }: { state: V2State }) {
                     defaultValue="NORMAL"
                     options={['LOW', 'NORMAL', 'HIGH', 'URGENT'].map((p) => ({ id: p, label: p }))}
                   />
+                  <TaskAssessmentField assessments={assessments} />
                 </div>
                 <div className="form-grid">
                   <Field label="Task target date (optional)" name="taskDate" type="date" />

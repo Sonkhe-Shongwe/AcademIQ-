@@ -928,8 +928,8 @@
         "FX-29",
         "FX-30"
       ],
-      "status": "unaccepted",
-      "evidence": null,
+      "status": "accepted",
+      "evidence": "docs/evidence/2026-12-30-EV-0516-linked-topic-and-deadline-impact.md",
       "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
     },
     {

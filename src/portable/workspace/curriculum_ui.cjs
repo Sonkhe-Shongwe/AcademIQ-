@@ -8,9 +8,19 @@ const CURRICULUM_ACTIONS = Object.freeze([
  'RecordCoverage',
  'PreviewCurriculumRevision',
  'ConfirmCurriculumRevision',
+ 'RejectCurriculumRevision',
  'ArchiveCurriculumItem',
  'RestoreCurriculumItem'
 ]);
+
+function sourceTopic(candidate) {
+ if (candidate?.field !== 'curriculum.topic' || candidate.origin !== 'SOURCE' || candidate.evidence_state !== 'VALID' ||
+     !candidate.evidence_id || !candidate.anchor_id || !['PENDING', 'CONFIRMED_FOR_REVIEW'].includes(candidate.review_state)) return null;
+ const value = JSON.parse(candidate.value_json);
+ const title = value?.kind === 'TOPIC' && typeof value.title === 'string' ? value.title.trim() : '';
+ return title && title.length <= 160 ? { id: candidate.id, title, evidenceId: candidate.evidence_id, revisionId: candidate.revision_id,
+  sourceId: candidate.source_id, printedLabel: candidate.printed_label, pageIndex: candidate.page_index } : null;
+}
 
 const ITEM_KINDS = Object.freeze([
  { id: 'OBJECTIVE', label: 'Objective' },
@@ -71,6 +81,9 @@ function renderCurriculum(a, q, ui, m, active) {
     (ev.printed_label ?? 'None')
   }))
  ];
+ const topicOpts = [{ id: '', label: 'Choose a topic suggestion' }, ...a.candidatesWithAnchors(m.id, '', 80).map(sourceTopic).filter(Boolean)
+  .map(topic => ({ id: topic.id, label: topic.title + ' · ' + (a.source(topic.sourceId)?.title || 'Document') +
+   ' · page ' + (topic.printedLabel || String(topic.pageIndex + 1)) }))];
 
  const scopeText = o.scopeKnown
   ? 'Scope known · Denominator: ' + o.denominator + ' distinct active objective(s)'
@@ -194,6 +207,9 @@ function renderCurriculum(a, q, ui, m, active) {
           'Confirm revision'
          )
        : '';
+      const dismissForm = active && ui.updates
+       ? form('RejectCurriculumRevision', { moduleId: m.id, previewId: cs.id }, '', 'Dismiss revision') : '';
+      const proposedEvidence = evidenceOpts.find(option => option.id === imp.after.evidenceId);
       return (
        '<article><h4>Pending revision preview: ' +
        esc(imp.before.title) +
@@ -206,7 +222,9 @@ function renderCurriculum(a, q, ui, m, active) {
        ' · Rationale: ' +
        esc(imp.rationale || 'None') +
        '</p>' +
+       (proposedEvidence ? '<p>Proposed evidence · ' + esc(proposedEvidence.label) + '</p>' : '') +
        confirmForm +
+       dismissForm +
        '</article>'
       );
      })
@@ -259,6 +277,11 @@ function renderCurriculum(a, q, ui, m, active) {
            'Preview revision'
           )
         : '';
+
+      const topicForm = active && !it.archived && it.kind === 'TOPIC' && topicOpts.length > 1
+       ? form('PreviewCurriculumRevision', { moduleId: m.id, itemId: it.id, sourceTopic: true },
+          '<label>Topic suggestion <select name="candidateId" required>' + options(topicOpts, '') + '</select></label>',
+          'Compare topic with source') : '';
 
       const lifeForm = active
        ? it.archived
@@ -318,6 +341,7 @@ function renderCurriculum(a, q, ui, m, active) {
        '</dd></dl>' +
        covForm +
        revForm +
+       topicForm +
        lifeForm +
        '<details><summary>Revisions and coverage history (' +
        it.revisionHistory.length +
@@ -340,5 +364,6 @@ function renderCurriculum(a, q, ui, m, active) {
 
 module.exports = {
  isCurriculumAction,
+ sourceTopic,
  renderCurriculum
 };

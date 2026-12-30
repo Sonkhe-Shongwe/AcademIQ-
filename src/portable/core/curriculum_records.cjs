@@ -734,15 +734,16 @@ function openCurriculumService(store, workspaceId) {
      })
    );
   },
-  previewRevision({ itemId, title, origin = 'MANUAL', evidenceId = null, rationale = '', expectedVersions }) {
-   return store.transaction(workspaceId, tx =>
-    tx.academic.previewCurriculumRevision({
+  previewRevision({ commandId, itemId, title, origin = 'MANUAL', evidenceId = null, rationale = '', expectedVersions }) {
+   const payload = { itemId, title, origin, evidenceId, rationale };
+   const preview = tx => tx.academic.previewCurriculumRevision({
      workspaceId,
      operation: 'PreviewCurriculumRevision',
      expectedVersions,
-     payload: { itemId, title, origin, evidenceId, rationale }
-    })
-   );
+     payload
+   });
+   return commandId === undefined ? store.transaction(workspaceId, preview)
+    : runIdempotent('PreviewCurriculumRevision', commandId, { ...payload, expectedVersions }, preview);
   },
   confirmRevision({ commandId, previewId, previewDigest: digest, expectedVersions }) {
    return runIdempotent(

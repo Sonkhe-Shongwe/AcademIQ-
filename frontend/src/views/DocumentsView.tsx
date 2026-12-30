@@ -31,6 +31,35 @@ function excerptFromLocator(loc: any): string | null {
   return loc.excerpt || loc.raw || loc.reason || null;
 }
 
+function WorkloadImpact({ impact }: { impact: any }) {
+  const message = impact.status === 'SHORTFALL' ? `${impact.shortfallMinutes} minutes of linked work could not be scheduled.`
+    : impact.status === 'FEASIBLE' ? 'The planner found time for the linked work.'
+    : impact.status === 'NO_LINKED_WORK' ? 'No open work is linked to the proposed deadlines.'
+    : impact.reason === 'DEADLINE_TIME_UNRESOLVED' ? 'Feasibility is unresolved until the relevant dates have exact times.'
+    : impact.reason === 'OUTSIDE_PLANNING_HORIZON' ? 'The proposed deadline is outside the planning horizon.'
+    : 'Feasibility could not be determined from this preview.';
+  return (
+    <section className="panel" aria-label="Workload impact">
+      <h4>Workload if the proposed deadlines apply</h4>
+      <p role="status">{message} This preview keeps existing sessions in place.</p>
+      {impact.tasks.length > 0 && <ul className="clean-list" aria-label="Linked open tasks">
+        {impact.tasks.map((task: any) => <li key={task.id}>
+          {task.title} · {task.requiredMinutes} minutes remaining
+          {task.unscheduledMinutes !== null && ` · ${task.unscheduledMinutes} minutes unscheduled`}
+        </li>)}
+      </ul>}
+      {impact.sessions.length > 0 && <ul className="clean-list" aria-label="Existing linked sessions">
+        {impact.sessions.map((session: any) => <li key={session.id}>
+          {session.taskTitle} · {new Date(session.interval.startUtcMs).toISOString().slice(0, 16).replace('T', ' ')} UTC
+          {session.locked && ' · Locked'}{session.afterProposedDue && ' · Ends after proposed deadline'}
+        </li>)}
+      </ul>}
+      {(impact.taskCount > impact.tasks.length || impact.sessionCount > impact.sessions.length) &&
+        <small>Showing {impact.tasks.length} of {impact.taskCount} tasks and {impact.sessions.length} of {impact.sessionCount} sessions.</small>}
+    </section>
+  );
+}
+
 export function ModuleUpdatesSection({
   moduleData
 }: {
@@ -94,6 +123,7 @@ export function ModuleUpdatesSection({
                   <p role="status" className="notice-banner" style={{ margin: 0 }}>
                     Personal targets preserved: {pws.personalTargets} · Completed tasks preserved: {pws.completedTasks} · Locked study sessions preserved: {pws.lockedSessions} · Linked reminders to reconcile: {remCount}
                   </p>
+                  {cs.impact.workloadImpact && <WorkloadImpact impact={cs.impact.workloadImpact} />}
 
                   {cs.impact.items.map((item: any) => {
                     const isClear = item.conflictState === 'CLEAR';

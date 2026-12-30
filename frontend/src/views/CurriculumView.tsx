@@ -129,6 +129,10 @@ export function ModuleCurriculumSection({ moduleData }: { moduleData: any }) {
       label: `${ev.source_title} · rev ${ev.revision_id} · page ${ev.page_index ?? 'None'} · label ${ev.printed_label ?? 'None'}`
     }))
   ];
+  const topicOpts = [{ id: '', label: 'Choose a topic suggestion' }, ...(o.sourceTopics ?? []).map((topic: any) => ({
+    id: topic.id,
+    label: `${topic.title} · ${topic.sourceTitle} · ${topic.printedLabel ? `page ${topic.printedLabel}` : `page ${topic.pageIndex + 1}`}`
+  }))];
 
   const scopeText = o.scopeKnown
     ? `Scope known · Denominator: ${o.denominator} distinct active objective(s)`
@@ -267,17 +271,25 @@ export function ModuleCurriculumSection({ moduleData }: { moduleData: any }) {
       {o.pendingPreviews.length > 0 && (
         <div style={{ display: 'grid', gap: 10 }}>
           <h3>Pending curriculum revision previews</h3>
-          {o.pendingPreviews.map((cs: any) => (
-            <div key={cs.id} className="panel-subtle" style={{ display: 'grid', gap: 8 }}>
+          {o.pendingPreviews.map((cs: any) => {
+            const previous = evidenceOpts.find(option => option.id === cs.impact.before.evidence_id);
+            const proposed = evidenceOpts.find(option => option.id === cs.impact.after.evidenceId);
+            return <div key={cs.id} className="panel-subtle" style={{ display: 'grid', gap: 8 }}>
               <strong>{cs.impact.before.title} → {cs.impact.after.title}</strong>
-              <small className="muted">Target revision {cs.impact.after.revisionNo} · Rationale: {cs.impact.rationale || 'None'}</small>
+              {previous && <small>Current evidence · {previous.label}</small>}
+              {proposed && <small>Proposed evidence · {proposed.label}</small>}
+              <small className="muted">Target revision {cs.impact.after.revisionNo}{cs.impact.rationale ? ` · ${cs.impact.rationale}` : ''}</small>
+              {cs.impact.kind === 'TOPIC' && <p className="muted">This revision keeps the topic’s links and scheduled work.</p>}
               {active && (
-                <SignedForm ticket={cs.confirmTicket} submitLabel="Confirm revision" submitSize="sm">
-                  <CheckField label="Confirm curriculum revision" name="confirmed" required />
-                </SignedForm>
+                <div className="toolbar">
+                  <SignedForm ticket={cs.confirmTicket} submitLabel="Confirm revision" submitSize="sm">
+                    <CheckField label="Confirm curriculum revision" name="confirmed" required />
+                  </SignedForm>
+                  {cs.dismissTicket && <SignedForm ticket={cs.dismissTicket} submitLabel="Dismiss revision" submitVariant="secondary" submitSize="sm" />}
+                </div>
               )}
-            </div>
-          ))}
+            </div>;
+          })}
         </div>
       )}
 
@@ -314,6 +326,11 @@ export function ModuleCurriculumSection({ moduleData }: { moduleData: any }) {
                       />
                       <Field label="Revision rationale" name="rationale" />
                     </div>
+                  </SignedForm>
+                )}
+                {it.previewSourceTopicTicket && (
+                  <SignedForm ticket={it.previewSourceTopicTicket} submitLabel="Compare topic with source" submitVariant="secondary" submitSize="sm">
+                    <SelectField label="Topic suggestion" name="candidateId" options={topicOpts} required />
                   </SignedForm>
                 )}
                 {active && (it.archived ? (

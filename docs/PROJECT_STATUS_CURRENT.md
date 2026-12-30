@@ -18,6 +18,8 @@ EV-0511 verifies bounded structured PDF extraction. EV-0512 corrects the day and
 
 The independent ADR-074 reviewer accepted FX-29, seven AC families, four provisional foundation checks, and TG05 and TG07 after ordinary-user Windows startup, interrupted migration and backup restore verification. TG02-E05 stays deferred. Final packaging, portfolio preparation and public distribution remain suspended. [EV-0515 adjudication](evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md)
 
+EV-0516 independently accepts AC-11, increasing the adopted AC total to 8/12 (66.7%). Ordinary-user Windows verified linked later-topic comparisons and a deadline preview that shows existing study work and a capacity shortfall before confirmation. FX-28 remains open on AC-02, AC-07, AC-08 and AC-10. [EV-0516 adjudication](evidence/2026-12-30-EV-0516-linked-topic-and-deadline-impact.md)
+
 ## Product development dashboard (primary)
 
 P0–P8 bounded accepted (`P4` under `ADR-050` + `ADR-076`, `P5` under `ADR-077`, `P6` under `ADR-078`, `P7` under `ADR-079`, `P8` under `ADR-083`; deferred `FX-14/TG02`, `TG03-E05` & production corpus certification, target `TG04`/`TG05`/`TG06`/`TG08`, and ordinary-user Windows acceptance obligations preserved for mandatory `P9`/`P10` gates; `EX-01` & `EX-02` retained unevaluated). **P9 & P10 INTEGRATED (`ADR-088 / EV-0500`: `6/7` active `P4-C02`, `P9-C01..C03`, `P10-C01..C02` checks at internal `BOUNDED_PASS`; `P10-C03/A7` held for unsigned R0 public distribution & external `ADR-074` formal sign-off).** [Fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue) | [P8 AI Feasibility & Roadmap](implementation/P8_LOCAL_AI_FEASIBILITY_AND_ROADMAP_CURRENT.md).
@@ -170,4 +172,4 @@ Full prior P4 chronology and detailed evidence pointers preserved in the [exact 
 
 [Exact pre-maintenance version](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/0537e286458f093d7de20e765217101e69fbc96f/docs/PROJECT_STATUS_CURRENT.md) preserves the complete milestone evidence chronology removed from this current snapshot. Counts and acceptance unchanged.
 
-ADR-088 / EV-0500 retains its historical bounded `6/7` engineering result. The current independent decisions, open product requirements and release holds are recorded in EV-0515. [Independent adjudication](evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md) · [Release checklist](release/PRODUCTION_RELEASE_CHECKLIST.md)
+ADR-088 / EV-0500 retains its historical bounded `6/7` engineering result. EV-0515 and EV-0516 record the current independent decisions, open product requirements and release holds. [Recovery adjudication](evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md) · [AC-11 decision](evidence/2026-12-30-EV-0516-linked-topic-and-deadline-impact.md) · [Release checklist](release/PRODUCTION_RELEASE_CHECKLIST.md)

@@ -426,6 +426,174 @@ async function exerciseDocumentPdf() {
   pdfReadMs: [first, second, scan].map(x => x.job.limits.pdfReadMs), costUsd: 0 }));
 }
 
+async function exerciseLaterTopic() {
+ const { view, module, sourceId } = await prepareLocalDocument();
+ const organization = async () => (await read('/?area=organisation&module=' + encodeURIComponent(module.id))).data.scopedModule;
+ async function suggest(title) {
+  const before = await view();
+  const prior = new Set(before.documents.revisions.map(revision => revision.id));
+  const form = new FormData();
+  form.set('ticket', before.tickets.importDocument);
+  form.set('sourceId', sourceId);
+  form.set('document', new Blob([`# Topic: ${title}\nObjective: Compare source evidence\n`]), 'course-guide.md');
+  const response = await request('/command', { method: 'POST', redirect: 'manual', headers: { Origin: origin }, body: form });
+  assert.equal(response.status, 303);
+  const state = await organization();
+  const revision = state.documents.revisions.find(item => !prior.has(item.id));
+  assert.ok(revision);
+  await submit(state.tickets.runRuleOrganization, { operation: 'MAP_CURRICULUM', sourceRevisionId: revision.id });
+  const candidate = (await view()).documents.candidates.find(item => item.revision_id === revision.id && item.field === 'curriculum.topic');
+  assert.equal(candidate.value.title, title);
+  return { revision, candidate };
+ }
+ const first = await suggest('Principles of source evidence');
+ let state = await view();
+ await submit(state.tickets.createCurriculumItem, { kind: 'TOPIC', title: first.candidate.value.title, origin: 'SOURCE', evidenceId: first.candidate.evidence_id });
+ state = await view();
+ await submit(state.tickets.registerAssessment, { assessmentTitle: 'Assignment 7', assessmentKind: 'assignment',
+  weightBp: '2000', officialDate: '2099-05-10', officialLocalTime: '10:00', officialZone: 'UTC', submissionDetails: '' });
+ const [assessment] = (await read('/')).searchIndex.assessments;
+ const officialBefore = (await read(assessment.href)).data.assessments;
+ const second = await suggest('Methods for evaluating source evidence');
+ assert.equal(second.revision.previous_id, first.revision.id);
+ const outline = async () => (await view()).curriculum.outline;
+ const prior = await outline();
+ const [topic] = prior.items;
+ assert.equal(topic.currentRevision.evidence_id, first.candidate.evidence_id);
+ assert.ok(prior.sourceTopics.some(item => item.id === second.candidate.id && item.revisionId === second.revision.id));
+ await assert.rejects(() => submit(topic.previewSourceTopicTicket, { candidateId: 'outside-topic' }), /CONFLICT/);
+ await submit(topic.previewSourceTopicTicket, { candidateId: second.candidate.id });
+ await submit(topic.previewSourceTopicTicket, { candidateId: second.candidate.id });
+ let changed = await outline();
+ assert.equal(changed.pendingPreviews.length, 1);
+ assert.deepEqual(changed.items[0].currentRevision, topic.currentRevision);
+ const [preview] = changed.pendingPreviews;
+ assert.equal(preview.impact.before.evidence_id, first.candidate.evidence_id);
+ assert.equal(preview.impact.after.evidenceId, second.candidate.evidence_id);
+ assert.equal(preview.impact.after.title, second.candidate.value.title);
+ const markup = await (await request(module.href)).text();
+ assert.ok(markup.includes('Compare topic with source') && markup.includes('Proposed evidence'));
+ let keyboardDismissal = null;
+ if (process.env.ACADEMIQ_VERIFY_BROWSER === '1') {
+  const { openBrowser } = require('./installed_document_browser.cjs');
+  const chrome = path.join(process.env.ProgramFiles, 'Google', 'Chrome', 'Application', 'chrome.exe');
+  const directory = path.join(receiptPath, 'topic-browser');
+  fs.mkdirSync(directory);
+  const browser = openBrowser(chrome, directory, () => {});
+  try {
+   const { product } = await browser.send('Browser.getVersion');
+   const { targetId } = await browser.send('Target.createTarget', { url: 'about:blank' });
+   const { sessionId } = await browser.send('Target.attachToTarget', { targetId, flatten: true });
+   const send = (method, params) => browser.send(method, params, sessionId);
+   async function evaluate(expression) {
+    const { result, exceptionDetails } = await send('Runtime.evaluate', { expression, returnByValue: true });
+    assert.ok(!exceptionDetails);
+    return result?.value;
+   }
+   async function waitFor(expression, stage) {
+    for (let i = 0; i < 30; i++) {
+     if (await evaluate(expression)) return;
+     await delay(150);
+    }
+    const state = await evaluate(`({ heading:document.querySelector('main h1')?.textContent,
+     focus:document.activeElement?.tagName, hasChrome:!!document.querySelector('.chrome-actions'),
+     dismissButtons:Array.from(document.querySelectorAll('main button')).filter(button=>button.textContent.trim()==='Dismiss revision').length })`);
+    throw Error(stage + ': ' + JSON.stringify(state));
+   }
+   async function key(name, code) {
+    const event = { key: name, code: name, windowsVirtualKeyCode: code };
+    if (name === 'Enter') Object.assign(event, { text: '\r', unmodifiedText: '\r' });
+    for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, ...event });
+   }
+   await send('Page.navigate', { url: origin + module.href });
+   const dismiss = 'Array.from(document.querySelectorAll("main button")).some(button => button.textContent.trim() === "Dismiss revision")';
+   await waitFor('!!document.querySelector(".chrome-actions") && ' + dismiss, 'Open topic comparison');
+   assert.equal(await evaluate('document.querySelector("main").innerText.includes("Proposed evidence")'), true);
+   let tabs = 0;
+   while (tabs < 160 && !await evaluate('document.activeElement?.matches("button") && document.activeElement.textContent.trim() === "Dismiss revision"')) {
+    await key('Tab', 9);
+    tabs++;
+   }
+   assert.ok(tabs < 160);
+   await key('Enter', 13);
+   await waitFor('!!document.querySelector(".chrome-actions") && !document.querySelector("main").innerText.includes("Proposed evidence")',
+    'Dismiss topic comparison by keyboard');
+   keyboardDismissal = { product, tabs };
+  } finally { await browser.close(); }
+ } else await submit(preview.dismissTicket);
+ changed = await outline();
+ assert.equal(changed.pendingPreviews.length, 0);
+ assert.deepEqual(changed.items[0].currentRevision, topic.currentRevision);
+ await submit(changed.items[0].previewSourceTopicTicket, { candidateId: second.candidate.id });
+ const [accepted] = (await outline()).pendingPreviews;
+ await assert.rejects(() => submit(accepted.confirmTicket), /INVALID_FORM/);
+ await submit(accepted.confirmTicket, { confirmed: 'yes' });
+ await assert.rejects(() => submit(accepted.confirmTicket, { confirmed: 'yes' }), /STALE_VERSION|CONFLICT/);
+ const result = await outline();
+ assert.equal(result.items.length, 1);
+ assert.equal(result.items[0].id, topic.id);
+ assert.equal(result.items[0].revisionHistory.length, 2);
+ assert.equal(result.items[0].revisionHistory[0].evidence_id, first.candidate.evidence_id);
+ assert.equal(result.items[0].currentRevision.evidence_id, second.candidate.evidence_id);
+ assert.deepEqual((await read(assessment.href)).data.assessments, officialBefore);
+ const day = new Date(Date.now() + 2 * 86400000).toISOString().slice(0, 10);
+ const calendarRoute = '/?calendar=1&view=day&date=' + day;
+ const title = 'Prepare the assignment evidence';
+ state = await view();
+ const taskForm = await (await request('/?area=tasks&module=' + encodeURIComponent(module.id))).text();
+ assert.ok(taskForm.includes('Linked assessment (optional)'));
+ await submit(state.tickets.createTask, { taskTitle: title, taskMinutes: '90', taskPriority: 'NORMAL', taskAssessment: assessment.id,
+  taskDate: '', taskTime: '', taskZone: '', splittable: 'yes' });
+ const task = (await read('/')).searchIndex.tasks.find(item => item.title === title);
+ assert.ok(task);
+ let calendar = await read(calendarRoute);
+ await submit(calendar.tickets.addAvailabilityOnce, { start: day + 'T09:00', end: day + 'T09:30', active: 'yes' });
+ calendar = await read(calendarRoute);
+ await submit(calendar.tickets.placeSession, { start: day + 'T09:00', end: day + 'T09:15', taskId: task.id });
+ const sessionProjection = async () => (await read(calendarRoute)).data.sessions.map(({ id, startLocal, endLocal, state }) => ({ id, startLocal, endLocal, state }));
+ const confirmedSessions = await sessionProjection();
+ assert.equal(confirmedSessions.length, 1);
+ state = await view();
+ const deposit = new FormData();
+ deposit.set('ticket', state.tickets.importDocument);
+ deposit.set('sourceId', sourceId);
+ deposit.set('document', new Blob([`# Assessment update\nAssignment 7 | Due: ${day} 10:00 UTC\n`]), 'deadline-change.md');
+ assert.equal((await request('/command', { method: 'POST', redirect: 'manual', headers: { Origin: origin }, body: deposit })).status, 303);
+ state = await view();
+ const revision = state.documents.revisions.find(item => item.previous_id === second.revision.id);
+ assert.ok(revision?.startExtractionTicket);
+ await submit(revision.startExtractionTicket);
+ state = await view();
+ const deadline = state.documents.candidates.find(item => item.revision_id === revision.id && item.field === 'assessment.due_date');
+ assert.equal(deadline?.value.kind, 'INSTANT');
+ await submit(state.tickets.previewChangeSet, { candidateIds: deadline.id });
+ state = await view();
+ let change = state.updates.changeSets.find(item => item.state === 'READY_FOR_REVIEW');
+ const capacity = change.impact.workloadImpact;
+ assert.equal(capacity.status, 'SHORTFALL');
+ assert.equal(capacity.shortfallMinutes, 60);
+ assert.deepEqual(capacity.tasks, [{ id: task.id, title, requiredMinutes: 90, unscheduledMinutes: 60 }]);
+ assert.equal(capacity.sessions[0].id, confirmedSessions[0].id);
+ assert.equal(capacity.sessions[0].afterProposedDue, false);
+ const reviewedHtml = await (await request(module.href)).text();
+ assert.ok(reviewedHtml.includes('60 minutes of linked work could not be scheduled.'));
+ assert.deepEqual((await read(assessment.href)).data.assessments, officialBefore);
+ assert.deepEqual(await sessionProjection(), confirmedSessions);
+ await submit(change.itemDecisions[change.impact.items[0].itemId], { decision: 'ACCEPT' });
+ state = await view();
+ change = state.updates.changeSets.find(item => item.state === 'READY_FOR_REVIEW');
+ assert.equal(change.impact.workloadImpact.shortfallMinutes, 60);
+ assert.deepEqual((await read(assessment.href)).data.assessments, officialBefore);
+ await submit(change.confirmTicket);
+ const [updated] = (await read(assessment.href)).data.assessments;
+ assert.equal(updated.officialTime.utcMs, Date.parse(day + 'T10:00:00Z'));
+ assert.deepEqual(await sessionProjection(), confirmedSessions);
+ console.log(JSON.stringify({ linkedLaterDocument: true, stableTopicIdentity: true, dismissedWithoutMutation: true, keyboardDismissal,
+  officialAssessmentUnchangedDuringPreview: true, deadlineChangedOnlyAfterConfirmation: true, retainedExistingSession: true,
+  linkedTaskMinutes: 90, availableSlotMinutes: 30, previewShortfallMinutes: 60,
+  duplicateApplicationRefused: true, sourceAnchorsRetained: 2, optInRequired: false, costUsd: 0 }));
+}
+
 async function exercise() {
  const initial = await read();
  assert.equal(initial.data.nativeReminders.enabled, false);
@@ -585,9 +753,9 @@ async function recoverObservation() {
 
 const stages = {
  exercise, resources: exerciseResources, 'local-ai': exerciseLocalAI, 'local-document': exerciseLocalDocument, restart, activate, denied: verifyDenied,
- 'document-browser': exerciseDocumentBrowser, 'document-deadlines': exerciseDocumentDeadlines, 'document-pdf': exerciseDocumentPdf,
+ 'document-browser': exerciseDocumentBrowser, 'document-deadlines': exerciseDocumentDeadlines, 'document-pdf': exerciseDocumentPdf, 'later-topic': exerciseLaterTopic,
  offline: () => prepareObservation('offline'), physical: () => prepareObservation('physical'),
  awake: () => prepareObservation('awake'), 'observation-restart': recoverObservation
 };
 (Object.hasOwn(stages, mode) ? stages[mode]() : Promise.reject(Error('Unknown installed workflow stage')))
- .catch(error => { console.error(error.message); process.exitCode = 1; });
+ .catch(error => { console.error(mode === 'later-topic' ? error.stack : error.message); process.exitCode = 1; });

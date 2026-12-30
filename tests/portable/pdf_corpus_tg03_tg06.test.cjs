@@ -94,8 +94,10 @@ test('TG06 real Stage-1 PDF gold and deterministic comparison reject instruction
   reaped: result.reaped, telemetry: result.telemetry }));
 });
 
-if (process.argv[2] === '--workspace') {
- test('Ordinary-user PDF workspace preserves records across import, extraction, revision, rule fallback and Stage-1', async () => {
+if (['--workspace', '--later-topic'].includes(process.argv[2])) {
+ const laterTopic = process.argv[2] === '--later-topic';
+ test(laterTopic ? 'Ordinary-user later-topic comparison preserves sources until explicit review'
+  : 'Ordinary-user PDF workspace preserves records across import, extraction, revision, rule fallback and Stage-1', async () => {
   const { isOrdinaryWindowsUser, openOrdinaryWindowsCustody } = require('../../src/portable/core/windows_ordinary_custody.cjs');
   const { platformCall } = require('../../src/portable/core/v16_platform_custody.cjs');
   const { createSelectionRegistry } = require('../../src/portable/core/document_import.cjs');
@@ -115,7 +117,7 @@ if (process.argv[2] === '--workspace') {
    });
    const origin = await app.listen();
    const { stdout } = await promisify(execFile)(process.execPath, [
-    path.join(__dirname, 'installed_reminder_workflow.cjs'), 'document-pdf', origin, directory
+    path.join(__dirname, 'installed_reminder_workflow.cjs'), laterTopic ? 'later-topic' : 'document-pdf', origin, directory
    ], { timeout: 32_000, windowsHide: true });
    console.log(JSON.stringify({ ordinaryUser: true, ...JSON.parse(stdout) }));
   } finally {
