@@ -93,14 +93,19 @@ function renderAssessments(a,q,ui,m,active){
  body+=section('Submission status history',history('status','assessmentEvents','seq',r=>esc(r.state)+' · '+esc(new Date(r.recorded_at_ms).toISOString())+review(r.change_id)));
  return body+listPanel;
 }
-function renderReview(result,c,ui){
- const {esc,link,form}=ui,i=result.impact,r=i.before.revision,old=JSON.parse(r.official_time_json),withdraw=i.operation==='PreviewWithdrawal';
- const date=labelTime;
+function reviewChanges(i){
+ const r=i.before.revision,old=JSON.parse(r.official_time_json),d=i.details;
  const weight=n=>n===null?'Unknown':String(n/100)+'%';
- const line=(label,b,a)=>'<dt>'+esc(label)+'</dt><dd>Before: '+esc(b??'Unknown')+' · After: '+esc(a??'Unknown')+'</dd>';
- const d=i.details;
- const changes=withdraw?line('Submission status',i.before.status.state,'WITHDRAWN'):line('Title',r.title,d.title)+line('Type',r.kind,d.kind)+line('Weight',weight(r.weight_bp),weight(d.weightBp))+line('Official due',date(old),date(d.officialTime))+line('Submission details',r.submission_details,d.submissionDetails)+line('Origin',r.origin,d.origin);
+ const fields=i.operation==='PreviewWithdrawal'?[['Submission status',i.before.status.state,'WITHDRAWN']]:[
+  ['Title',r.title,d.title],['Type',r.kind,d.kind],['Weight',weight(r.weight_bp),weight(d.weightBp)],
+  ['Official due',labelTime(old),labelTime(d.officialTime)],['Submission details',r.submission_details,d.submissionDetails],['Origin',r.origin,d.origin]
+ ];
+ return fields.map(([label,before,after])=>({label,before:before??'Unknown',after:after??'Unknown'}));
+}
+function renderReview(result,c,ui){
+ const {esc,link,form}=ui,i=result.impact,withdraw=i.operation==='PreviewWithdrawal';
+ const changes=reviewChanges(i).map(({label,before,after})=>'<dt>'+esc(label)+'</dt><dd>Before: '+esc(before)+' · After: '+esc(after)+'</dd>').join('');
  const reminders=ui.reminderManagement?'<section><h2>Reminder impact</h2><p>'+esc((i.reminders??[]).length)+' active linked reminder(s) will be '+(withdraw?'disabled if confirmed. History remains.':'reviewed against the corrected target if confirmed.')+' Native cancellation or delivery is not confirmed by this review.</p></section>':(withdraw?'<p>History remains. Assessment-linked reminder delivery is not available in this milestone.</p>':'');
  return '<h1>'+ (withdraw?'Review withdrawal':'Review official correction')+'</h1><p role="status">Preview only. No assessment facts or status have changed.</p><dl>'+changes+'</dl><p>Reason: '+esc(i.rationale||'No reason supplied')+'</p>'+reminders+form(withdraw?'ConfirmWithdrawal':'ConfirmOfficialCorrection',{...c,previewId:result.previewId,previewDigest:result.previewDigest,expectedVersions:result.expectedVersions},'<label><input type="checkbox" name="confirmed" value="yes" required> Confirm reviewed change</label>',withdraw?'Confirm withdrawal':'Confirm official correction')+'<p><a href="'+esc(link('module',c.moduleId)+'&assessment='+encodeURIComponent(c.assessmentId))+'">Return without applying</a></p><small>Review confirmation is tied to this session and the exact preview versions. After a restart, create a fresh review.</small>';
 }
-module.exports={isAssessment,command,renderAssessments,renderReview};
+module.exports={isAssessment,command,renderAssessments,renderReview,reviewChanges};

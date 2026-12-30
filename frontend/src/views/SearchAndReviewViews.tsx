@@ -319,7 +319,16 @@ export function ReviewPreviewView({ state }: { state: V2State }) {
         <a className="btn btn-secondary btn-sm" href={review.cancelHref}>Return without applying</a>
       </header>
       <section className="panel" style={{ display: 'grid', gap: 12 }}>
+        <dl className="clean-list">
+          {review.changes.map(({ label, before, after }: { label: string; before: string; after: string }) => (
+            <div className="row-card" key={label}>
+              <dt><strong>{label}</strong></dt>
+              <dd style={{ margin: 0 }}>Before: {before} · After: {after}</dd>
+            </div>
+          ))}
+        </dl>
         <p className="muted">Reason: {i.rationale || 'No reason supplied'}</p>
+        <p className="muted">If AcademIQ restarts or the assessment changes, return to the assessment and create a fresh review.</p>
         <SignedForm ticket={review.confirmTicket} submitLabel={withdraw ? 'Confirm withdrawal' : 'Confirm official correction'}>
           <CheckField label="Confirm reviewed change" name="confirmed" required />
         </SignedForm>
@@ -330,7 +339,13 @@ export function ReviewPreviewView({ state }: { state: V2State }) {
 
 export function ErrorView({ state }: { state: V2State }) {
   const code = state.data?.errorCode ?? 'REQUEST_FAILED';
-  const message = code === 'DOCUMENT_REJECTED' ? 'Choose a valid PDF, text or Markdown file up to 8 MiB.' : state.data?.message ?? code;
+  const recoveryMessages: Record<string, string> = {
+    DOCUMENT_REJECTED: 'Choose a valid PDF, text or Markdown file up to 8 MiB.',
+    STALE_VERSION: 'This record changed after you opened it. Reopen it from the workspace and review the latest values.',
+    INVALID_FORM: 'Check the form fields and try again from the workspace.',
+    INVALID_INPUT: 'Check the values you entered and try again from the workspace.',
+  };
+  const message = recoveryMessages[code] ?? state.data?.message ?? code;
   return (
     <div style={{ display: 'grid', gap: 18, maxWidth: 640 }}>
       <header className="workspace-hero">

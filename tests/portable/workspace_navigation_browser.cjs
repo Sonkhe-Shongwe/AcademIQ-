@@ -177,6 +177,94 @@ async function verifyCalendar({ url, send, key, evaluate, waitFor, click, check 
  });
 }
 
+async function verifyAcademicSetup({ url, send, key, evaluate, waitFor, check }) {
+ const programme = 'Keyboard Science';
+ const period = 'Keyboard Semester';
+ const module = 'Keyboard Methods';
+ const assessment = 'Keyboard Assessment';
+ const corrected = 'Keyboard Assessment Revised';
+ const heading = (title) => 'document.querySelector("main h1")?.textContent.trim() === ' + JSON.stringify(title);
+ const visible = (text) => 'document.querySelector("main")?.innerText.includes(' + JSON.stringify(text) + ')';
+ const ready = (expression, stage) => waitFor('!!document.querySelector(".chrome-actions") && (' + expression + ')', stage);
+ async function focus(selector, label) {
+  const match = 'document.activeElement.matches(' + JSON.stringify(selector) + ')' +
+   (label ? ' && document.activeElement.textContent.trim() === ' + JSON.stringify(label) : '');
+  for (let tabs = 0; tabs < 160; tabs++) {
+   if (await evaluate(match)) return;
+   await key('Tab', 9);
+  }
+  throw Error('Keyboard focus did not reach ' + (label ?? selector));
+ }
+ async function activate(selector, label) {
+  await focus(selector, label);
+  await key('Enter', 13);
+ }
+ async function type(selector, value) {
+  await focus(selector);
+  await key('a', 65, 2);
+  await send('Input.insertText', { text: value });
+ }
+ async function openModuleFromWorkspace() {
+  await activate('main a.card-link[href*="programme="]');
+  await ready(heading(programme), 'Programme link after returning to workspace');
+  await activate('main a[href*="module="]');
+  await ready(heading(module), 'Module link');
+ }
+ await check('Keyboard-only setup, error recovery and explicit official correction', async () => {
+  await send('Page.navigate', { url: url + '/' });
+  await ready(heading('Programmes') + ' && ' + visible('No programmes yet'), 'Fresh workspace');
+  await type('#new-programme input[name="label"]', programme);
+  await activate('#new-programme button', 'Create programme');
+  await ready(heading(programme), 'New programme');
+  await type('main form:has(input[name="zone"]) input[name="label"]', period);
+  await activate('main button[type="submit"]', 'Create period');
+  await ready(visible(period), 'New period');
+  await type('main form:has(select[name="homePeriodId"]) input[name="label"]', module);
+  await activate('main button[type="submit"]', 'Register module');
+  await ready(visible(module), 'New module');
+  await activate('main a[href*="module="]');
+  await ready(heading(module) + ' && ' + visible('Scope unknown'), 'Manual module with unknown scope');
+
+  async function register(weight) {
+   await activate('main summary', 'Register assessment');
+   await type('main input[name="assessmentTitle"]', assessment);
+   if (weight) await type('main input[name="weightBp"]', weight);
+   await activate('main button[type="submit"]', 'Register assessment');
+  }
+  await register('10001');
+  await waitFor(heading('Request not completed') + ' && ' + visible('Check the form fields'), 'Rejected impossible assessment weight');
+  const error = await evaluate('document.querySelector("main [role=alert]").innerText');
+  assert.match(error, /Check the (values|form fields)/);
+  await activate('main a', 'Return to workspace');
+  await ready(heading('Programmes'), 'Keyboard recovery to workspace');
+  await openModuleFromWorkspace();
+  await register(null);
+  await ready(heading(assessment) + ' && ' + visible('Assessment facts'), 'Manual assessment');
+  const facts = await evaluate('Array.from(document.querySelectorAll("main dl dt"), dt => [dt.textContent,dt.nextElementSibling?.textContent])');
+  assert.ok(facts.some(([label,value]) => label === 'Official due' && /^Unknown/i.test(value)));
+  assert.ok(facts.some(([label,value]) => label === 'Weight' && value === 'Unknown'));
+  assert.ok(facts.some(([label,value]) => label === 'Origin' && value === 'MANUAL'));
+
+  async function preview() {
+   await type('main form:has(input[name="rationale"]) input[name="assessmentTitle"]', corrected);
+   await activate('main button[type="submit"]', 'Review official correction');
+   await ready(heading('Review official correction') + ' && ' + visible('After: ' + corrected), 'Before and after preview');
+   assert.ok(await evaluate(visible('Before: ' + assessment)));
+  }
+  await preview();
+  await activate('main a', 'Return without applying');
+  await ready(heading(assessment) + ' && ' + visible('Assessment facts'), 'Cancelled correction preserved the prior assessment');
+  await preview();
+  await focus('main input[name="confirmed"]');
+  await key(' ', 32);
+  await activate('main button[type="submit"]', 'Confirm official correction');
+  await ready(heading(corrected) + ' && ' + visible('Official revision history'), 'Confirmed assessment retained revision history');
+  assert.ok(await evaluate(visible('Rev 1 · ' + assessment) + ' && ' + visible('Rev 2 · ' + corrected)));
+  return { programmeCreated: true, periodCreated: true, moduleCreated: true, unknownsAndManualOriginVisible: true,
+   invalidWeightRefused: true, recoveredByKeyboard: true, correctionCancelled: true, revisionHistoryRetained: true };
+ });
+}
+
 async function verify(chrome, directory, mode) {
  assert.equal(isOrdinaryWindowsUser(), true, 'Expected an ordinary Windows browser token');
  fs.mkdirSync(directory);
@@ -244,8 +332,9 @@ async function verify(chrome, directory, mode) {
    catch (error) { failures.push(name); console.error(JSON.stringify({ check: name, passed: false, error: error.message })); }
   }
   await width(1280);
-  if (mode === 'calendar') {
-   await verifyCalendar({ url, send, key, evaluate, waitFor, click, check });
+  if (mode === 'calendar' || mode === 'academic-setup') {
+   const journey = mode === 'calendar' ? verifyCalendar : verifyAcademicSetup;
+   await journey({ url, send, key, evaluate, waitFor, click, check });
    console.log(JSON.stringify({ browser: product, ordinaryUser: true, scenario: mode, failures }));
    assert.equal(failures.length, 0, failures.join(', '));
    return;
