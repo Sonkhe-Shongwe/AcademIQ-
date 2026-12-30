@@ -1,7 +1,7 @@
 "use strict";
 // Installed AcademIQ v18 workload runner executed via installed AcademIQ.exe -> bundled runtime\node.exe.
 const assert = require('node:assert/strict');
-const { createHash } = require('node:crypto');
+const { createHash, randomUUID } = require('node:crypto');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -9,13 +9,18 @@ const { spawn, spawnSync } = require('node:child_process');
 const { DatabaseSync } = require('node:sqlite');
 const { openOrdinaryWindowsCustody, isOrdinaryWindowsUser } = require('../core/windows_ordinary_custody.cjs');
 const { platformActive, platformCall } = require('../core/v16_platform_custody.cjs');
-const { openAiWorkspaceStore } = require('../core/sqlite_store.cjs');
+const { openAiWorkspaceStore, openCurriculumStore } = require('../core/sqlite_store.cjs');
+const { assertPrivateDatabase } = require('../core/storage_guards.cjs');
+const { toWinSqlitePath } = require('../core/win_long_path.cjs');
 const { fromLocal } = require('../core/typed_time.cjs');
 const { createSelectionRegistry, openDocumentImporter } = require('../core/document_import.cjs');
 const { openOptionalIntelligenceService } = require('../core/optional_intelligence.cjs');
 const { openCurriculumService } = require('../core/curriculum_records.cjs');
-const { createAiWorkspaceBackup, validateAiWorkspaceBackup } = require('../core/private_backup.cjs');
+const { createAiWorkspaceBackup, createCurriculumBackup, validateAiWorkspaceBackup } = require('../core/private_backup.cjs');
+const { stageAiWorkspaceUpgrade } = require('../core/assessment_upgrade.cjs');
 const { stageAiWorkspaceRestore, selectAiWorkspaceGeneration, validateAiWorkspaceGeneration } = require('../core/restore_staging.cjs');
+const { fenceAiWorkspaceRestore } = require('../core/academic_activation.cjs');
+const { openCustody } = require('../core/file_custody.cjs');
 const { openOrganizationWorkspace } = require('../workspace/server.cjs');
 const { runP9Audit } = require('../core/p9_performance_and_r0_audit.cjs');
 const { openDesktopPreferences, makeWindowsReminderBridge, createNativeReminderDelivery } = require('./native_reminder_delivery.cjs');
@@ -483,8 +488,136 @@ function batchBReconcile(args) {
  }
 }
 
+function installedWorkspace(custody, preferences) {
+ const dbFile = path.join(custody.activeDir, 'snapshot.sqlite');
+ const custodyRoot = path.join(custody.dataDir, 'custody');
+ const upgradeRoot = path.join(custody.dataDir, 'desktop-upgrades');
+ const exists = file => platformCall('exists', [file]);
+ const mkdir = dir => platformCall('mkdir', [dir]);
+ function identity(file) {
+  assertPrivateDatabase(file);
+  const db = new DatabaseSync(toWinSqlitePath(file), { readOnly: true });
+  try {
+   return { id: db.prepare('SELECT id FROM workspace LIMIT 1').get()?.id, version: db.prepare('PRAGMA user_version').get().user_version };
+  } finally { db.close(); }
+ }
+ function selectedWorkspace(selection) {
+  const { operationId, workspaceId, targetDigest } = selection;
+  if (!/^[a-f0-9-]{36}$/.test(operationId) || !/^[a-f0-9]{64}$/.test(targetDigest)) throw Error('WORKSPACE_UPGRADE_SELECTION');
+  const dir = path.join(upgradeRoot, operationId, 'target', 'upgrade-' + operationId);
+  const ready = JSON.parse(platformCall('read', [path.join(dir, 'complete.json'), 2048]).toString('utf8'));
+  if (ready.operationId !== operationId || ready.workspaceId !== workspaceId || ready.targetDigest !== targetDigest || ready.targetVersion !== 18) {
+   throw Error('WORKSPACE_UPGRADE_SELECTION');
+  }
+  const working = path.join(dir, 'working');
+  const file = path.join(working, 'snapshot.sqlite');
+  const current = identity(file);
+  if (current.id !== workspaceId || current.version !== 18) throw Error('WORKSPACE_UPGRADE_SELECTION');
+  return { dbFile: file, custodyRoot: path.join(working, 'custody'), workspaceId };
+ }
+
+ const restored = preferences.readRestore();
+ if (restored) {
+  const { generation, bindingSha256 } = restored;
+  if (!/^[a-f0-9-]{36}$/.test(generation)) throw Error('WORKSPACE_RESTORE_SELECTION');
+  const dir = path.join(custody.dataDir, 'desktop-restores', 'generation-' + generation);
+  const bound = platformCall('read', [path.join(dir, 'active.json'), 128 * 1024]);
+  if (sha(bound) !== bindingSha256) throw Error('WORKSPACE_RESTORE_SELECTION');
+  const binding = JSON.parse(bound.toString('utf8'));
+  const file = path.join(dir, 'snapshot.sqlite');
+  const current = identity(file);
+  if (binding.generation !== generation || current.id !== binding.workspaceId || current.version !== 18) throw Error('WORKSPACE_RESTORE_SELECTION');
+  return { dbFile: file, custodyRoot: path.join(dir, 'custody'), workspaceId: current.id, restoreWater: binding.highWater };
+ }
+ const selected = preferences.readUpgrade();
+ if (selected) return selectedWorkspace(selected);
+ if (!exists(custodyRoot)) mkdir(custodyRoot);
+ const current = exists(dbFile) ? identity(dbFile) : null;
+ const workspaceId = current?.id || 'WMAIN';
+ if (current?.version === 17 && current.id) {
+  const operationId = randomUUID();
+  const dir = path.join(upgradeRoot, operationId);
+  const source = path.join(dir, 'source');
+  const target = path.join(dir, 'target');
+  if (!exists(upgradeRoot)) mkdir(upgradeRoot);
+  for (const folder of [dir, source, target]) mkdir(folder);
+  const store = openCurriculumStore(dbFile);
+  let backup;
+  try { backup = createCurriculumBackup(store, custodyRoot, source, workspaceId, operationId); }
+  finally { store.close(); }
+  const receipt = stageAiWorkspaceUpgrade({
+   bundle: path.join(source, 'backup-' + operationId), root: target, workspaceId, operationId,
+   priorVersion: 17, priorDigest: backup.manifestSha256
+  });
+  const ready = selectedWorkspace(receipt);
+  // The same exclusive lease serializes startup and this single durable selector write.
+  // The prior store stays in place. An interrupted, unselected copy never becomes active.
+  preferences.commitUpgrade(receipt);
+  return ready;
+ }
+ if (!current?.id) {
+  const store = openAiWorkspaceStore(dbFile);
+  try {
+   let zone = 'UTC';
+   try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch {}
+   try { store.initialize(workspaceId, 'AcademIQ Workspace', zone); }
+   catch { store.initialize(workspaceId, 'AcademIQ Workspace', 'UTC'); }
+  }
+  finally { store.close(); }
+ }
+ return { dbFile, custodyRoot, workspaceId };
+}
+
+function desktopBackupOrRestore(restoring, custody, preferences, active, backupId) {
+ const backups = path.join(custody.dataDir, 'desktop-backups');
+ function ensureRoot(dir) {
+  if (platformCall('exists', [dir])) return;
+  platformCall('mkdir', [dir]);
+  platformCall('syncDirectory', [custody.dataDir]);
+ }
+ function backup(id) {
+  const store = openAiWorkspaceStore(active.dbFile);
+  try {
+   openCustody(store, active.custodyRoot, active.workspaceId);
+   return createAiWorkspaceBackup(store, active.custodyRoot, backups, active.workspaceId, id);
+  }
+  finally { store.close(); }
+ }
+ if (!restoring) {
+  ensureRoot(backups);
+  const proof = backup(backupId);
+  return { backupId, state: proof.state, manifestSha256: proof.manifestSha256 };
+ }
+ const { enabled, clear_pending: clearPending } = preferences.read();
+ if (enabled || clearPending) throw Error('WORKSPACE_RESTORE_NOTIFICATIONS_ACTIVE');
+ const root = path.join(custody.dataDir, 'desktop-restores');
+ ensureRoot(root);
+ const generation = randomUUID();
+ const dir = path.join(root, 'generation-' + generation);
+ const proof = stageAiWorkspaceRestore(path.join(backups, 'backup-' + backupId), root, active.workspaceId, generation);
+ const file = path.join(dir, 'snapshot.sqlite');
+ const highWater = fenceAiWorkspaceRestore({ previousFile: active.dbFile, candidateFile: file, workspaceId: active.workspaceId,
+  operationId: generation, previousWater: active.restoreWater ?? [] });
+ // Validate the reconciled working store without changing the sealed input backup.
+ openAiWorkspaceStore(file).close();
+ const previousBackupId = 'before-' + generation;
+ const previous = backup(previousBackupId);
+ const binding = Buffer.from(JSON.stringify({ generation, workspaceId: active.workspaceId, manifestSha256: proof.manifestSha256,
+  previousBackupId, previousManifestSha256: previous.manifestSha256, highWater }));
+ platformCall('writeNew', [path.join(dir, 'active.json'), binding]);
+ platformCall('syncDirectory', [dir]);
+ preferences.commitRestore({ generation, bindingSha256: sha(binding) });
+ return { backupId, state: 'RESTORED', manifestSha256: proof.manifestSha256, previousBackupId };
+}
+
 async function serveInteractive(args) {
  assert.equal(isOrdinaryWindowsUser(), true, 'Interactive desktop app must run as an ordinary Windows user');
+ const recovery = args.mode === 'backup-workspace' || args.mode === 'restore-workspace';
+ const restoring = args.mode === 'restore-workspace';
+ const backupId = recovery ? args['backup-id'] ?? (restoring ? '' : randomUUID()) : null;
+ if (recovery && (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(backupId) || (restoring && args.confirm !== 'restore'))) {
+  throw Error('WORKSPACE_BACKUP_CONFIRMATION');
+ }
  const dataDir = args.dataDir
   ? path.resolve(args.dataDir)
   : path.join(process.env.LOCALAPPDATA || os.tmpdir(), 'AcademIQ', 'userdata');
@@ -505,49 +638,16 @@ async function serveInteractive(args) {
   ? openOrdinaryWindowsCustody(dataDir, { existingFixtureDir })
   : openOrdinaryWindowsCustody(dataDir);
  const runScope = fn => (platformActive() ? fn() : custody.run(fn));
- const dbFile = path.join(custody.activeDir, 'snapshot.sqlite');
- const docCustody = path.join(custody.dataDir, 'custody');
- runScope(() => {
-  if (!platformCall('exists', [docCustody])) platformCall('mkdir', [docCustody]);
- });
-
- let workspaceId = 'WMAIN';
- if (fs.existsSync(dbFile)) {
-  const existingId = runScope(() => {
-   const raw = new DatabaseSync(dbFile, { readOnly: true });
-   try {
-    const row = raw.prepare('SELECT id FROM workspace LIMIT 1').get();
-    return row ? row.id : null;
-   } finally {
-    raw.close();
-   }
-  });
-  if (existingId) workspaceId = existingId;
-  else {
-   const s = runScope(() => openAiWorkspaceStore(dbFile));
-   try {
-    let zone = 'UTC';
-    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch {}
-    try { runScope(() => s.initialize(workspaceId, 'AcademIQ Workspace', zone)); } catch {
-     runScope(() => s.initialize(workspaceId, 'AcademIQ Workspace', 'UTC'));
-    }
-   } finally {
-    runScope(() => s.close());
-   }
-  }
- } else {
-  const s = runScope(() => openAiWorkspaceStore(dbFile));
+ if (recovery) {
   try {
-   let zone = 'UTC';
-   try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch {}
-   try { runScope(() => s.initialize(workspaceId, 'AcademIQ Workspace', zone)); } catch {
-    runScope(() => s.initialize(workspaceId, 'AcademIQ Workspace', 'UTC'));
-   }
+   const result = runScope(() => desktopBackupOrRestore(restoring, custody, preferences, installedWorkspace(custody, preferences), backupId));
+   console.log(JSON.stringify(result));
   } finally {
-   runScope(() => s.close());
+   try { custody.close(false); } finally { preferences.close(); }
   }
+  return;
  }
-
+ const { dbFile, custodyRoot: docCustody, workspaceId } = runScope(() => installedWorkspace(custody, preferences));
  const ws = openOrganizationWorkspace({
   dbFile,
   custodyRoot: docCustody,
@@ -587,7 +687,7 @@ async function serveInteractive(args) {
 
 (async () => {
  const args = parseArgs(process.argv);
- if (args.mode === '' || args.mode === 'serve') await serveInteractive(args);
+ if (['', 'serve', 'backup-workspace', 'restore-workspace'].includes(args.mode)) await serveInteractive(args);
  else if (args.mode === 'seed-and-verify-v18') await seedAndVerifyV18(args);
  else if (args.mode === 'perf-profile') await perfProfile();
  else if (args.mode === 'verify-upgrade-and-backup') verifyUpgradeAndBackup(args);

@@ -17,10 +17,20 @@ function openDesktopPreferences(dataDir) {
   db.exec('PRAGMA busy_timeout=0; PRAGMA locking_mode=EXCLUSIVE; BEGIN IMMEDIATE; CREATE TABLE IF NOT EXISTS native_reminders (id INTEGER PRIMARY KEY CHECK(id=1), enabled INTEGER NOT NULL CHECK(enabled IN (0,1)), clear_pending INTEGER NOT NULL CHECK(clear_pending IN (0,1))); INSERT OR IGNORE INTO native_reminders VALUES(1,0,0); COMMIT;');
   const read = db.prepare('SELECT enabled,clear_pending FROM native_reminders WHERE id=1');
   const write = db.prepare('UPDATE native_reminders SET enabled=?,clear_pending=? WHERE id=1');
+  db.exec('CREATE TABLE IF NOT EXISTS desktop_schema_upgrade (id INTEGER PRIMARY KEY CHECK(id=1), operation_id TEXT NOT NULL, workspace_id TEXT NOT NULL, target_digest TEXT NOT NULL CHECK(length(target_digest)=64)) STRICT');
+  const selected = db.prepare('SELECT operation_id AS operationId, workspace_id AS workspaceId, target_digest AS targetDigest FROM desktop_schema_upgrade WHERE id=1');
+  const select = db.prepare('INSERT INTO desktop_schema_upgrade VALUES(1,?,?,?)');
+  db.exec('CREATE TABLE IF NOT EXISTS desktop_workspace_restore (id INTEGER PRIMARY KEY CHECK(id=1), generation TEXT NOT NULL, binding_sha256 TEXT NOT NULL CHECK(length(binding_sha256)=64)) STRICT');
+  const restored = db.prepare('SELECT generation, binding_sha256 AS bindingSha256 FROM desktop_workspace_restore WHERE id=1');
+  const restore = db.prepare('INSERT INTO desktop_workspace_restore VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET generation=excluded.generation,binding_sha256=excluded.binding_sha256');
   return {
    read: () => read.get(),
    enable: value => write.run(Number(value), Number(!value)),
    cleared: () => write.run(0, 0),
+   readUpgrade: () => selected.get() || null,
+   commitUpgrade: ({ operationId, workspaceId, targetDigest }) => select.run(operationId, workspaceId, targetDigest),
+   readRestore: () => restored.get() || null,
+   commitRestore: ({ generation, bindingSha256 }) => restore.run(generation, bindingSha256),
    close: () => db.close()
   };
  } catch (error) {

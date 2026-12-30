@@ -2,9 +2,12 @@
 // P9 Windows x64 Ordinary-User Long-Path (> 260 char Win32 MAX_PATH) NTFS Custody + v18 Recovery Verification.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const { spawn, spawnSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
+const { once } = require('node:events');
 const fs = require('node:fs');
 const path = require('node:path');
+const { DatabaseSync } = require('node:sqlite');
 const {
  WIN32_EXTENDED_PREFIX,
  toWinSqlitePath,
@@ -16,9 +19,10 @@ const {
  openOrdinaryWindowsCustody
 } = require('../../src/portable/core/windows_ordinary_custody.cjs');
 const { platformActive, platformCall } = require('../../src/portable/core/v16_platform_custody.cjs');
-const { openAiWorkspaceStore } = require('../../src/portable/core/sqlite_store.cjs');
+const { openAiWorkspaceStore, openCurriculumStore } = require('../../src/portable/core/sqlite_store.cjs');
 const { assertPrivateDatabase } = require('../../src/portable/core/storage_guards.cjs');
 const { createSelectionRegistry, openDocumentImporter } = require('../../src/portable/core/document_import.cjs');
+const { openOptionalIntelligenceService } = require('../../src/portable/core/optional_intelligence.cjs');
 const { createAiWorkspaceBackup, validateAiWorkspaceBackup } = require('../../src/portable/core/private_backup.cjs');
 const {
  stageAiWorkspaceRestore,
@@ -29,6 +33,252 @@ const {
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 const sha = b => createHash('sha256').update(b).digest('hex');
+const workload = path.join(REPO_ROOT, 'src/portable/packaging/installed_app_workload.cjs');
+
+async function readStartedProgramme(dataDir, label, timeout = 12000) {
+ const child = spawn(process.execPath, [workload, 'serve', '--dataDir', dataDir, '--no-open'], { windowsHide: true });
+ const closed = once(child, 'close');
+ let stdout = '';
+ let stderr = '';
+ let timer;
+ child.stderr.on('data', chunk => { stderr += chunk; });
+ try {
+  const origin = await Promise.race([
+   new Promise(resolve => child.stdout.on('data', chunk => {
+    stdout += chunk;
+    const match = /^ACADEMIQ_INSTALLED_URL=(http:\/\/127\.0\.0\.1:\d+)\/\?overview=1\r?$/m.exec(stdout);
+    if (match) resolve(match[1]);
+   })),
+   closed.then(([code]) => { throw Error(`Workspace exited during startup (${code}): ${stderr}`); }),
+   new Promise((_, reject) => { timer = setTimeout(() => reject(Error('Workspace startup timed out')), timeout); })
+  ]);
+  const response = await fetch(origin + '/', { signal: AbortSignal.timeout(4000) });
+  assert.equal(response.status, 200);
+  assert.ok((await response.text()).includes(label));
+ } finally {
+  clearTimeout(timer);
+  if (child.exitCode === null && child.signalCode === null) child.kill();
+  await closed;
+ }
+}
+
+test('ordinary Windows desktop startup reopens a private workspace beyond MAX_PATH', async () => {
+ assert.equal(isOrdinaryWindowsUser(), true);
+ const localRoot = path.resolve(process.env.ACADEMIQ_QA_ROOT || path.join(REPO_ROOT, '.academiq-local'));
+ const root = fs.mkdtempSync(path.join(localRoot, 'aq-long-restart-'));
+ const dataDir = path.join(root, 'workspace-' + 'a'.repeat(45), 'profile-' + 'b'.repeat(55), 'userdata-' + 'c'.repeat(62));
+ fs.mkdirSync(dataDir, { recursive: true });
+ const custody = openOrdinaryWindowsCustody(dataDir);
+ const dbFile = path.join(custody.activeDir, 'snapshot.sqlite');
+ const workspaceId = 'WLONGSTARTUP';
+ const label = 'Retained long-path programme';
+ try {
+  assert.ok(dbFile.length > 260);
+  custody.run(() => {
+   const store = openAiWorkspaceStore(dbFile);
+   try {
+    store.initialize(workspaceId, 'Long-path restart fixture', 'UTC');
+    store.transaction(workspaceId, tx => {
+     const id = tx.academic.apply({ workspaceId, commandId: 'restart-seed', operation: 'CreateProgramme',
+      expectedVersions: { [workspaceId]: tx.getVersion(workspaceId) }, payload: { label, institution: null, qualification: null } });
+     tx.writeReceipt('restart-seed', { operation: 'CreateProgramme', digest: sha('restart-seed'), result: { id } });
+    });
+   } finally { store.close(); }
+  });
+ } finally { custody.close(false); }
+
+ await readStartedProgramme(dataDir, label);
+ console.log(JSON.stringify({ ordinaryUser: true, dbPathCharacters: dbFile.length, originalProgrammeReadable: true }));
+});
+
+const workspaceId = 'WLEGACY';
+const label = 'Recovered curriculum workspace';
+const content = Buffer.from('# Course guide\nObjective: Evaluate evidence sources\n');
+const qaRoot = () => path.resolve(process.env.ACADEMIQ_QA_ROOT || path.join(REPO_ROOT, '.academiq-local'));
+
+function seedDesktopWorkspace(dataDir, version) {
+ const custody = openOrdinaryWindowsCustody(dataDir);
+ const priorDb = path.join(custody.activeDir, 'snapshot.sqlite');
+ const priorCustody = path.join(custody.dataDir, 'custody');
+ try {
+  return custody.run(() => {
+   platformCall('mkdir', [priorCustody]);
+   const store = (version === 17 ? openCurriculumStore : openAiWorkspaceStore)(priorDb);
+   const step = fn => store.transaction(workspaceId, fn);
+   function apply(tx, operation, payload, ids) {
+    const commandId = 'legacy-' + operation;
+    const expectedVersions = Object.fromEntries([workspaceId, ...ids].map(id => [id, tx.getVersion(id)]));
+    const id = tx.academic.apply({ workspaceId, commandId, operation, expectedVersions, payload });
+    tx.writeReceipt(commandId, { operation, digest: sha(commandId), result: { id } });
+    return id;
+   }
+   try {
+    store.initialize(workspaceId, 'Legacy v17 workspace', 'UTC');
+    const programme = step(tx => apply(tx, 'CreateProgramme', { label, institution: null, qualification: null }, []));
+    const period = step(tx => apply(tx, 'CreatePeriod', { programmeId: programme, label: 'Term 1', startDate: null, endDate: null, zone: 'UTC' }, [programme]));
+    const moduleId = step(tx => apply(tx, 'RegisterModule', { programmeId: programme, label: 'Evidence Systems',
+     code: 'EVD17', creditsMilli: null, startDate: null, endDate: null, scopeKnown: true, homePeriodId: period, additionalPeriodIds: [] }, [programme, period]));
+    const sourceId = step(tx => apply(tx, 'RegisterSource', { title: 'Course guide', kind: 'DOCUMENT', issuer: null }, []));
+    step(tx => apply(tx, 'AssociateSource', { sourceId, moduleId }, [sourceId, moduleId]));
+    const selection = createSelectionRegistry();
+    selection.register('legacy-doc', content, 'text/markdown');
+    const imported = openDocumentImporter(store, priorCustody, workspaceId, selection).importDocument({
+     commandId: 'legacy-import', sourceId, moduleId, fileSelectionHandle: 'legacy-doc', expectedContentDigest: sha(content), effectiveDate: null,
+     expectedVersions: step(tx => Object.fromEntries(tx.academic.revisionAffected(sourceId, moduleId).map(id => [id, tx.getVersion(id)])))
+    });
+    assert.equal(imported.status, 'IMPORTED');
+    const ruleId = step(tx => {
+     const operation = 'ConfigureReminder';
+     const payload = { ruleId: null, target: { kind: 'CUSTOM', label: 'Legacy reminder' }, enabled: true,
+      policy: { kind: 'EXPLICIT_TRIGGER', triggerUtcMs: Date.parse('2099-05-01T13:00:00Z'), zone: 'UTC' } };
+     const expectedVersions = Object.fromEntries(tx.academic.reminderAffected({ workspaceId, operation, payload }).map(id => [id, tx.getVersion(id)]));
+     const id = tx.academic.reminderApply({ workspaceId, commandId: 'legacy-reminder', operation, expectedVersions, payload });
+     tx.writeReceipt('legacy-reminder', { operation, digest: sha('legacy-reminder'), result: { id } });
+     return id;
+    });
+    const worker = store.reminderWorker(workspaceId);
+    const [pending] = worker.list('', 10);
+    if (version === 17) assert.equal(worker.issue(pending.id, Date.now()).state, 'ISSUED');
+    else openOptionalIntelligenceService(store, priorCustody, workspaceId).grantConsent({ commandId: 'before-restore-consent', moduleId,
+     expectedVersions: step(tx => Object.fromEntries([workspaceId, moduleId, programme, period].map(id => [id, tx.getVersion(id)]))) });
+    return { custody, priorDb, programme, moduleId, sourceId, revisionId: imported.revisionId, ruleId, reminderId: pending.id };
+   } finally { store.close(); }
+  });
+ } finally { custody.close(false); }
+}
+
+function readDatabase(file, read) {
+ const database = new DatabaseSync(toWinSqlitePath(file), { readOnly: true });
+ try { return read(database); } finally { database.close(); }
+}
+
+function interruptedSelection(dataDir, method, args, cut, exitCode) {
+ const seam = `
+ const [cut, workload, dataDir, method, payload] = process.argv.slice(1);
+ const path = require('node:path');
+ const delivery = require(path.join(path.dirname(workload), 'native_reminder_delivery.cjs'));
+ const open = delivery.openDesktopPreferences;
+ delivery.openDesktopPreferences = dir => {
+  const preferences = open(dir);
+  return { ...preferences, [method](receipt) {
+   if (cut === 'before') process.exit(71);
+   preferences[method](receipt);
+   process.exit(72);
+  } };
+ };
+ process.argv = [process.execPath, workload, ...JSON.parse(payload), '--dataDir', dataDir, '--no-open'];
+ require(workload);`;
+ const result = spawnSync(process.execPath, ['--no-warnings', '-e', seam, cut, workload, dataDir, method, JSON.stringify(args)], {
+  windowsHide: true, timeout: 22000, encoding: 'utf8'
+ });
+ assert.equal(result.error, undefined);
+ assert.equal(result.status, exitCode, result.stderr);
+}
+
+test('ordinary Windows desktop v17 upgrade selects complete data across interruption', async () => {
+ assert.equal(isOrdinaryWindowsUser(), true);
+ const dataDir = fs.mkdtempSync(path.join(qaRoot(), 'aq-v17-'));
+ const retained = seedDesktopWorkspace(dataDir, 17);
+ const { custody, priorDb } = retained;
+ const preferences = path.join(dataDir, 'desktop-preferences.sqlite');
+ const selected = () => readDatabase(preferences, db => db.prepare('SELECT * FROM desktop_schema_upgrade').get());
+ const priorVersion = () => readDatabase(priorDb, db => db.prepare('PRAGMA user_version').get().user_version);
+ for (const [cut, exitCode] of [['before', 71], ['after', 72]]) {
+  interruptedSelection(dataDir, 'commitUpgrade', ['serve'], cut, exitCode);
+  assert.equal(priorVersion(), 17);
+  if (cut === 'before') assert.equal(selected(), undefined);
+ }
+ const chosen = selected();
+ assert.equal(chosen.workspace_id, workspaceId);
+ const working = path.join(custody.dataDir, 'desktop-upgrades', chosen.operation_id, 'target', 'upgrade-' + chosen.operation_id, 'working');
+ const candidate = path.join(working, 'snapshot.sqlite');
+ await readStartedProgramme(dataDir, label);
+ assert.deepEqual(selected(), chosen);
+ assert.equal(priorVersion(), 17);
+ readDatabase(candidate, db => {
+  assert.equal(db.prepare('PRAGMA user_version').get().user_version, 18);
+  assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check, 'ok');
+  assert.equal(db.prepare('SELECT count(*) AS n FROM ai_consent_receipt').get().n, 0);
+  const revision = db.prepare('SELECT id, module_id, source_id FROM source_revision WHERE id=?').get(retained.revisionId);
+  assert.deepEqual({ ...revision }, { id: retained.revisionId, module_id: retained.moduleId, source_id: retained.sourceId });
+  const [reminder] = db.prepare('SELECT id,generation,state FROM reminder_operation').all();
+  assert.deepEqual({ ...reminder }, { id: retained.reminderId, generation: 1, state: 'UNKNOWN' });
+  assert.equal(db.prepare('SELECT count(*) AS n FROM reminder_operation').get().n, 1);
+ });
+ const blob = path.join(working, 'custody', workspaceId, 'blobs', sha(content) + '.blob');
+ assert.deepEqual(fs.readFileSync(blob), content);
+ console.log(JSON.stringify({ ordinaryUser: true, interruptedBeforeAndAfterSelection: true, priorVersion: 17,
+  currentVersion: 18, revisionIdsAndBlobPreserved: true, sameIssuedGenerationRecoveredAsUnknown: true, duplicateOperations: 0 }));
+});
+
+test('ordinary Windows desktop restores a private backup across selector interruption', async () => {
+ assert.equal(isOrdinaryWindowsUser(), true);
+ const dataDir = fs.mkdtempSync(path.join(qaRoot(), 'aq-restore-'));
+ const retained = seedDesktopWorkspace(dataDir, 18);
+ const { custody, priorDb, ruleId } = retained;
+ const backupArgs = ['--no-warnings', workload, 'backup-workspace', '--backup-id', 'before-changes', '--dataDir', dataDir];
+ const archived = spawnSync(process.execPath, backupArgs, { windowsHide: true, timeout: 15000, encoding: 'utf8' });
+ assert.equal(archived.status, 0, archived.stderr);
+ assert.equal(JSON.parse(archived.stdout).state, 'VERIFIED');
+
+ const current = openOrdinaryWindowsCustody(dataDir, { existingFixtureDir: custody.fixtureDir });
+ try {
+  current.run(() => {
+   const store = openAiWorkspaceStore(priorDb);
+   try {
+    store.transaction(workspaceId, tx => {
+     const title = 'Programme created after backup';
+     const added = tx.academic.apply({ workspaceId, commandId: 'after-backup', operation: 'CreateProgramme',
+      expectedVersions: { [workspaceId]: tx.getVersion(workspaceId) }, payload: { label: title, institution: null, qualification: null } });
+     tx.writeReceipt('after-backup', { operation: 'CreateProgramme', digest: sha(title), result: { id: added } });
+    });
+    store.transaction(workspaceId, tx => {
+     const operation = 'ConfigureReminder';
+     const payload = { ruleId, target: { kind: 'CUSTOM', label: 'Legacy reminder' }, enabled: true,
+      policy: { kind: 'EXPLICIT_TRIGGER', triggerUtcMs: Date.parse('2099-06-01T13:00:00Z'), zone: 'UTC' } };
+     const expectedVersions = Object.fromEntries(tx.academic.reminderAffected({ workspaceId, operation, payload }).map(id => [id, tx.getVersion(id)]));
+     const id = tx.academic.reminderApply({ workspaceId, commandId: 'after-reminder', operation, expectedVersions, payload });
+     tx.writeReceipt('after-reminder', { operation, digest: sha('after-reminder'), result: { id } });
+    });
+   } finally { store.close(); }
+  });
+ } finally { current.close(false); }
+ const preferences = path.join(dataDir, 'desktop-preferences.sqlite');
+ const selected = () => readDatabase(preferences, db => db.prepare('SELECT * FROM desktop_workspace_restore').get());
+ const unconfirmed = spawnSync(process.execPath, ['--no-warnings', workload, 'restore-workspace', '--backup-id', 'before-changes', '--dataDir', dataDir],
+  { windowsHide: true, timeout: 8000, encoding: 'utf8' });
+ assert.equal(unconfirmed.status, 1, unconfirmed.stderr);
+ assert.match(unconfirmed.stderr, /WORKSPACE_BACKUP_CONFIRMATION/);
+ assert.equal(selected(), undefined);
+ const args = ['restore-workspace', '--backup-id', 'before-changes', '--confirm', 'restore'];
+ interruptedSelection(dataDir, 'commitRestore', args, 'before', 71);
+ assert.equal(selected(), undefined);
+ await readStartedProgramme(dataDir, 'Programme created after backup');
+ interruptedSelection(dataDir, 'commitRestore', args, 'after', 72);
+ const chosen = selected();
+ const working = path.join(custody.dataDir, 'desktop-restores', 'generation-' + chosen.generation);
+ await readStartedProgramme(dataDir, label);
+ assert.deepEqual(selected(), chosen);
+ assert.equal(readDatabase(priorDb, db => db.prepare('SELECT count(*) AS n FROM programme').get().n), 2);
+ readDatabase(path.join(working, 'snapshot.sqlite'), db => {
+  assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check, 'ok');
+  assert.equal(db.prepare('SELECT count(*) AS n FROM programme').get().n, 1);
+  assert.equal(db.prepare('SELECT id FROM source_revision').get().id, retained.revisionId);
+  assert.equal(db.prepare('SELECT state FROM ai_consent_receipt').get().state, 'REVOKED');
+  const latest = db.prepare('SELECT generation,desired_state FROM reminder_intent WHERE rule_id=? ORDER BY generation DESC LIMIT 1').get(ruleId);
+  assert.deepEqual({ ...latest }, { generation: 3, desired_state: 'CANCELLED' });
+  assert.equal(db.prepare("SELECT count(*) AS n FROM reminder_operation WHERE state IN ('PENDING','ISSUED','UNKNOWN')").get().n, 0);
+ });
+ assert.deepEqual(fs.readFileSync(path.join(working, 'custody', workspaceId, 'blobs', sha(content) + '.blob')), content);
+ assert.equal(readDatabase(preferences, db => db.prepare('SELECT enabled FROM native_reminders').get().enabled), 0);
+ const priorBackup = path.join(custody.dataDir, 'desktop-backups', 'backup-before-' + chosen.generation);
+ const verifier = openOrdinaryWindowsCustody(dataDir, { existingFixtureDir: custody.fixtureDir });
+ try { assert.equal(verifier.run(() => validateAiWorkspaceBackup(priorBackup, workspaceId)).state, 'VERIFIED'); }
+ finally { verifier.close(false); }
+ console.log(JSON.stringify({ ordinaryUser: true, verifiedBackup: true, normalStartupSelectedOldThenRestored: true,
+  confirmationRequired: true, oldDataRetained: true, restoredBlobAndRevisionPreserved: true, priorGeneration: 2,
+  restoredFenceGeneration: 3, nativeNotificationsDisabled: true, restoredAiConsentRevoked: true, previousBackupVerified: true }));
+});
 
 test('Windows ordinary-user long-path (> 260 chars): full v18 NTFS custody, blob promotion, backup, restore, selection & reopen', () => {
  assert.equal(process.platform, 'win32');

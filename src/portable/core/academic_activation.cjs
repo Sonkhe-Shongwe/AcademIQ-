@@ -4,8 +4,10 @@ const {platformActive,platformCall,isV16Custody}=require('./v16_platform_custody
 // native scheduler, worker process integration or power-loss claim.
 const fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto'),{DatabaseSync}=require('node:sqlite');
-const {openAcademicStore,academicMigrations,openAssessmentStore,assessmentMigrations,openPersonalTargetStore,personalTargetMigrations,openTaskManagementStore,taskManagementMigrations,openTaskDependencyStore,taskDependencyMigrations,openPlanningStore,planningMigrations,openWorkloadStore,workloadMigrations,openSessionReminderStore,sessionReminderMigrations}=require('./sqlite_store.cjs');
+const {openAcademicStore,academicMigrations,openAssessmentStore,assessmentMigrations,openPersonalTargetStore,personalTargetMigrations,openTaskManagementStore,taskManagementMigrations,openTaskDependencyStore,taskDependencyMigrations,openPlanningStore,planningMigrations,openWorkloadStore,workloadMigrations,openSessionReminderStore,sessionReminderMigrations,aiConsentMigrations}=require('./sqlite_store.cjs');
 const {assertPrivateDatabase,assertSchema}=require('./storage_guards.cjs');
+const {toWinSqlitePath}=require('./win_long_path.cjs');
+const {validateSessionReminderLineage}=require('./reminder_lineage.cjs');
 const {openCustody,fileIO:{privateDir,syncDir,writeNew,read}}=require('./file_custody.cjs');
 const {createAcademicBackup,validateAcademicBackup,createAssessmentBackup,validateAssessmentBackup,createPersonalTargetBackup,validatePersonalTargetBackup,createTaskManagementBackup,validateTaskManagementBackup,createTaskDependencyBackup,validateTaskDependencyBackup,createPlanningBackup,validatePlanningBackup,createWorkloadBackup,validateWorkloadBackup,createSessionReminderBackup,validateSessionReminderBackup,backupIO:{academicInventory,assessmentInventory,personalTargetInventory,taskManagementInventory,taskDependencyInventory,planningInventory,workloadInventory,sessionReminderInventory,root,names}}=require('./private_backup.cjs');
 const {validateAcademicGeneration,validateAssessmentGeneration,validatePersonalTargetGeneration,validateTaskManagementGeneration,validateTaskDependencyGeneration,validatePlanningGeneration,validateWorkloadGeneration,validateSessionReminderGeneration}=require('./restore_staging.cjs');
@@ -29,12 +31,12 @@ function canonicalWater(map){return [...map.entries()].sort((a,b)=>a[0]<b[0]?-1:
 function water(rows){if(!Array.isArray(rows)||rows.length>MAX_RULES)fail('ACTIVATION_RULE_LIMIT');const m=new Map();for(const row of rows){if(!Array.isArray(row)||row.length!==2||!/^occ-[a-f0-9]{64}$/.test(row[0])||!Number.isInteger(row[1])||row[1]<1||row[1]>LIMIT||m.has(row[0]))fail('ACTIVATION_WATER');m.set(...row);}if(!same(rows,canonicalWater(m)))fail('ACTIVATION_WATER');return m;}
 function merge(m,rows){for(const [k,n] of water(rows))m.set(k,Math.max(m.get(k)||0,n));if(m.size>MAX_RULES)fail('ACTIVATION_RULE_LIMIT');return m;}
 function readWater(db,w){const rows=db.prepare('SELECT occurrence_id,MAX(generation) AS generation FROM reminder_intent WHERE workspace_id=? GROUP BY occurrence_id ORDER BY occurrence_id LIMIT 1001').all(w).map(r=>[r.occurrence_id,r.generation]);water(rows);return rows;}
-function databaseWater(file,w){if(platformActive())assertPrivateDatabase(file);const db=new DatabaseSync(file,{readOnly:true});try{return readWater(db,w);}finally{db.close();}}
+function databaseWater(file,w){if(platformActive())assertPrivateDatabase(file);const db=new DatabaseSync(toWinSqlitePath(file),{readOnly:true});try{return readWater(db,w);}finally{db.close();}}
 // Conservative v16 activation gate: do not discard an uncertain external effect.
 // A trusted adapter's final receipts are inputs, never inferred from a timeout.
 // Pending unissued schedules are harmless and will be superseded by suppression.
 function assertRestoreSafe(file,w){
- if(platformActive())assertPrivateDatabase(file);const db=new DatabaseSync(file,{readOnly:true});try{
+ if(platformActive())assertPrivateDatabase(file);const db=new DatabaseSync(toWinSqlitePath(file),{readOnly:true});try{
   if(db.prepare(`SELECT 1 FROM reminder_operation s LEFT JOIN reminder_operation c
    ON c.workspace_id=s.workspace_id AND c.occurrence_id=s.occurrence_id AND c.generation=s.generation AND c.kind='CANCEL'
    WHERE s.workspace_id=? AND s.kind='SCHEDULE' AND COALESCE((
@@ -47,7 +49,7 @@ function assertRestoreSafe(file,w){
 // Capacity is checked on the verified sealed target before making a copy.
 // Absent historical identities remain in the journal high-water map.
 function assertRestoreCapacity(file,w,high){
- if(platformActive())assertPrivateDatabase(file);const db=new DatabaseSync(file,{readOnly:true});try{
+ if(platformActive())assertPrivateDatabase(file);const db=new DatabaseSync(toWinSqlitePath(file),{readOnly:true});try{
   const rows=readWater(db,w),combined=merge(new Map(high),rows);
   for(const [k] of rows)if(combined.get(k)>=LIMIT)fail('ACTIVATION_GENERATION_LIMIT');
   if(db.prepare('SELECT 1 FROM reminder_rule WHERE workspace_id=? AND version>=? LIMIT 1').get(w,LIMIT))fail('ACTIVATION_REMINDER');
@@ -87,9 +89,11 @@ function reconcile(file,w,op,high,assessment=false){
  // Internal trusted transaction on a fresh, non-active candidate. Preserve
  // prior history and fence desired generations above every observed old epoch.
  // All native_ref values are NULL by immutable v7 schema; no native calls.
- assertPrivateDatabase(file);const db=new DatabaseSync(file);let begun=false;
+ const sessionProfile=assessment===16||assessment===18;
+ const schema=assessment===18?aiConsentMigrations:sessionReminderMigrations;
+ assertPrivateDatabase(file);const db=new DatabaseSync(toWinSqlitePath(file));let begun=false;
  try{db.exec('PRAGMA foreign_keys=ON; PRAGMA synchronous=FULL; BEGIN IMMEDIATE');begun=true;
-  const rules=assessment===16?db.prepare("SELECT r.*,CASE r.target_kind WHEN 'TASK' THEN t.version WHEN 'ASSESSMENT' THEN a.version WHEN 'SESSION' THEN s.version WHEN 'CUSTOM' THEN 1 END AS task_version FROM reminder_rule r LEFT JOIN task t ON t.id=r.task_id AND t.workspace_id=r.workspace_id LEFT JOIN assessment a ON a.id=r.assessment_id AND a.workspace_id=r.workspace_id LEFT JOIN study_session s ON s.id=r.session_id AND s.workspace_id=r.workspace_id WHERE r.workspace_id=? ORDER BY r.id LIMIT 1001").all(w):db.prepare('SELECT r.*,t.version AS task_version FROM reminder_rule r JOIN task t ON t.id=r.task_id AND t.workspace_id=r.workspace_id WHERE r.workspace_id=? ORDER BY r.id LIMIT 1001').all(w);
+  const rules=sessionProfile?db.prepare("SELECT r.*,CASE r.target_kind WHEN 'TASK' THEN t.version WHEN 'ASSESSMENT' THEN a.version WHEN 'SESSION' THEN s.version WHEN 'CUSTOM' THEN 1 END AS task_version FROM reminder_rule r LEFT JOIN task t ON t.id=r.task_id AND t.workspace_id=r.workspace_id LEFT JOIN assessment a ON a.id=r.assessment_id AND a.workspace_id=r.workspace_id LEFT JOIN study_session s ON s.id=r.session_id AND s.workspace_id=r.workspace_id WHERE r.workspace_id=? ORDER BY r.id LIMIT 1001").all(w):db.prepare('SELECT r.*,t.version AS task_version FROM reminder_rule r JOIN task t ON t.id=r.task_id AND t.workspace_id=r.workspace_id WHERE r.workspace_id=? ORDER BY r.id LIMIT 1001').all(w);
   if(rules.length>MAX_RULES)fail('ACTIVATION_RULE_LIMIT');
   const prior=readWater(db,w);merge(high,prior);
   const latest=db.prepare('SELECT * FROM reminder_intent WHERE workspace_id=? AND rule_id=? ORDER BY generation DESC LIMIT 1');
@@ -97,20 +101,20 @@ function reconcile(file,w,op,high,assessment=false){
   // The only gap exception runs on a freshly verified, unpublished private
   // copy inside this BEGIN IMMEDIATE. No ordinary writer can see it. Restore
   // the exact generation trigger immediately after each exceptional insert.
-  const gap=assessment===16&&prior.some(([k,n])=>high.get(k)>n);
+  const gap=sessionProfile&&prior.some(([k,n])=>high.get(k)>n);
   let generationGuard=null;
-  if(gap){assertSchema(db,sessionReminderMigrations,16);generationGuard=db.prepare("SELECT sql FROM sqlite_schema WHERE type='trigger' AND name='reminder_intent_generation'").get()?.sql;if(!generationGuard)fail('ACTIVATION_SCHEMA');}
+  if(gap){assertSchema(db,schema,assessment);generationGuard=db.prepare("SELECT sql FROM sqlite_schema WHERE type='trigger' AND name='reminder_intent_generation'").get()?.sql;if(!generationGuard)fail('ACTIVATION_SCHEMA');}
   for(const r of rules){
    const k=occurrence(w,r.id),p=latest.get(w,r.id),n=high.get(k);
-   if(!p||p.occurrence_id!==k||!n||n>=LIMIT||r.version>=LIMIT||assessment===16&&(n<p.generation||!Number.isInteger(r.task_version)||r.task_version<1||r.task_version>LIMIT))fail('ACTIVATION_REMINDER');
+   if(!p||p.occurrence_id!==k||!n||n>=LIMIT||r.version>=LIMIT||sessionProfile&&(n<p.generation||!Number.isInteger(r.task_version)||r.task_version<1||r.task_version>LIMIT))fail('ACTIVATION_REMINDER');
    if(db.prepare('UPDATE reminder_rule SET enabled=0,version=version+1 WHERE workspace_id=? AND id=? AND version=?').run(w,r.id,r.version).changes!==1)fail('ACTIVATION_REMINDER');
-   const jump=assessment===16&&n>p.generation;
+   const jump=sessionProfile&&n>p.generation;
    if(jump){if(!generationGuard)fail('ACTIVATION_SCHEMA');db.exec('DROP TRIGGER reminder_intent_generation');}
    db.prepare("INSERT INTO reminder_intent VALUES(?,?,?,?,'CANCELLED',NULL,?,NULL)").run(k,n+1,w,r.id,r.task_version);
    if(jump){db.exec(generationGuard);generationJumps.push({occurrenceId:k,from:p.generation,fencedThrough:n,to:n+1});}
    high.set(k,n+1);changed.push(r.id);
   }
-  if(gap)assertSchema(db,sessionReminderMigrations,16);
+  if(gap)assertSchema(db,schema,assessment);
   const ws=db.prepare('SELECT version FROM workspace WHERE id=?').get(w);if(!ws||ws.version>=LIMIT)fail('ACTIVATION_VERSION');
   let invalidated=0;
   if(assessment){
@@ -118,15 +122,30 @@ function reconcile(file,w,op,high,assessment=false){
    if(reviews.length>1000||reviews.some(r=>r.version>=LIMIT))fail('ACTIVATION_REVIEW_LIMIT');
    for(const r of reviews){if(db.prepare("UPDATE change_set SET state='STALE',version=version+1 WHERE workspace_id=? AND id=? AND version=?").run(w,r.id,r.version).changes!==1)fail('ACTIVATION_REVIEW');invalidated++;}
   }
-  const invalidatedPlans=[14,16].includes(assessment)?invalidateProposedPlans(db,w):0;
-  const commandId='restore-'+hash(json([w,op])),event='RestoreStoreReview',payload={operationId:op,disabledRules:changed.length,...(assessment?{invalidatedReviews:invalidated}:{}),...([14,16].includes(assessment)?{invalidatedPlans}:{}),...(generationJumps.length?{generationJumps}:{})};
+  const hasPlanning=assessment===14||sessionProfile;
+  const invalidatedPlans=hasPlanning?invalidateProposedPlans(db,w):0;
+  let revokedConsents=0;
+  if(assessment===18)revokedConsents=db.prepare("UPDATE ai_consent_receipt SET state='REVOKED',revoked_at_ms=MAX(granted_at_ms,?),version=version+1 WHERE workspace_id=? AND state='GRANTED'").run(Date.now(),w).changes;
+  const commandId='restore-'+hash(json([w,op])),event='RestoreStoreReview',payload={operationId:op,disabledRules:changed.length,...(assessment?{invalidatedReviews:invalidated}:{}),...(hasPlanning?{invalidatedPlans}:{}),...(assessment===18?{revokedConsents}:{}),...(generationJumps.length?{generationJumps}:{})};
   db.prepare('UPDATE workspace SET version=version+1 WHERE id=?').run(w);
   const result={commandId,recordIds:[w],resultVersions:{[w]:ws.version+1},warnings:[],pendingExternalOperations:[]};
   db.prepare('INSERT INTO operation_receipt VALUES(?,?,?,?,?,?)').run(w,commandId,event,hash(json(payload)),JSON.stringify(result),Date.now());
   db.prepare('INSERT INTO domain_event SELECT ?,COALESCE(MAX(seq),0)+1,?,?,?,?,?,? FROM domain_event WHERE workspace_id=?').run(w,commandId,event,w,ws.version+1,Date.now(),JSON.stringify(payload),w);
+  if(assessment===18)validateSessionReminderLineage(db,w,16);
   if(db.prepare('PRAGMA integrity_check').get().integrity_check!=='ok'||db.prepare('PRAGMA foreign_key_check').all().length)fail('DATABASE_INTEGRITY');
   db.exec('COMMIT');begun=false;
  }catch(e){if(begun)db.exec('ROLLBACK');throw e;}finally{db.close();}
+}
+// The installed launcher holds its desktop lease while preparing the verified private copy.
+function fenceAiWorkspaceRestore({previousFile, candidateFile, workspaceId, operationId, previousWater}){
+ if(!platformActive()||previousFile===candidateFile||!id(workspaceId)||!id(operationId))fail('ACTIVATION_SCOPE');
+ const high=water(previousWater);
+ assertRestoreSafe(previousFile,workspaceId);
+ merge(high,databaseWater(previousFile,workspaceId));
+ assertRestoreSafe(candidateFile,workspaceId);
+ assertRestoreCapacity(candidateFile,workspaceId,high);
+ reconcile(candidateFile,workspaceId,operationId,high,18);
+ return canonicalWater(high);
 }
 function openControllerInternal({root:base,generations:gens,workspaceId:w,boundary,enabledOperations,syntheticCustomOnly=false},assessment){
  if(platformActive()&&(assessment!==16||syntheticCustomOnly!==true))fail('V16_PLATFORM_PROFILE');
@@ -238,4 +257,4 @@ const openWorkloadController=q=>openControllerInternal(q,14);
 const openSessionReminderController=q=>openControllerInternal(q,16);
 // Explicit trusted synthetic entry point; driver must be admitted independently.
 function openPlatformSessionReminderController(config,custody){if(!isV16Custody(custody)||config?.syntheticCustomOnly!==true)fail('V16_PLATFORM_PROFILE');return custody.wrap(()=>openControllerInternal(config,16));}
-module.exports={openPlatformSessionReminderController,openSessionReminderController,openWorkloadController,openPlanningController,openTaskDependencyController,openController,openAssessmentController,openPersonalTargetController,openTaskManagementController};
+module.exports={fenceAiWorkspaceRestore,openPlatformSessionReminderController,openSessionReminderController,openWorkloadController,openPlanningController,openTaskDependencyController,openController,openAssessmentController,openPersonalTargetController,openTaskManagementController};

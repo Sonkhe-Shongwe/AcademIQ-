@@ -24,6 +24,14 @@ VENDOR_BLOBS = {
 }
 NSIS_COPYING = "388357c1215ff403c5ebde3a5ecd273e68f8b79a579996775245d1ee65442aba"
 PREFIXES = ("license", "licence", "notice", "copying", "copyright", "ofl")
+PDF_VENDOR = ROOT / "src/portable/core/vendor/pdfjs-serverless"
+PDF_ARCHIVE_INTEGRITY = "fvJQpnCxdzqN/t8jKUuogQOMMd7v3c3uAbDU/Lz1u6wkoP7lJWj2bEwNL4SccF8JSPG543UcXVuLBa4iLy1AlA=="
+PDF_INPUTS = {
+    "index.mjs": ("package/dist/index.mjs", "f942755f2e67a2113f7fe64162e9f0b570fe92599a3f0e0a395141c0f329c5af"),
+    "pdfjs-rolldown-runtime.mjs": ("package/dist/pdfjs-rolldown-runtime.mjs", "8e71375d1edbaa32cd99f02e42e912893fe128fa59612354e80d0e526637b5e4"),
+    "LICENSE.MIT": ("package/LICENSE", "4a57080b8ecdb3a53ec678828121849ce5df877a99b1ad8d50e165d8a2aded1b"),
+    "LICENSE.PDFJS": ("package/dist/licenses/LICENSE_PDFJS", "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"),
+}
 
 
 def require(test, message):
@@ -51,6 +59,20 @@ def vendor(name):
     blob = hashlib.sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
     require(blob == VENDOR_BLOBS[name], f"Changed upstream licence blob: {name}")
     return raw
+
+
+def verify_pdf_vendor(archive_path=None):
+    local = {name: (PDF_VENDOR / name).read_bytes() for name in PDF_INPUTS}
+    for name, (_, expected) in PDF_INPUTS.items():
+        require(digest(local[name]) == expected, f"Changed PDF reader distribution input: {name}")
+    if archive_path is not None:
+        raw = archive_path.read_bytes()
+        pin = base64.b64decode(PDF_ARCHIVE_INTEGRITY, validate=True)
+        require(hashlib.sha512(raw).digest() == pin, "PDF reader archive integrity mismatch")
+        with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as archive:
+            for name, (source, _) in PDF_INPUTS.items():
+                extracted = archive.extractfile(source)
+                require(extracted is not None and extracted.read() == local[name], f"PDF reader archive contents differ: {name}")
 
 
 def frontend_notices(lock):
@@ -141,11 +163,14 @@ def build():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="verify the tracked bundle without rewriting it")
+    parser.add_argument("--pdf-archive", type=Path, help="compare vendored PDF files against this retained exact npm archive")
     args = parser.parse_args()
     output = ROOT / "THIRD_PARTY_LICENSES.txt"
+    verify_pdf_vendor(args.pdf_archive)
     rendered = build()
     if args.check:
         require(output.read_bytes() == rendered, "Tracked licence bundle differs from pinned inputs")
     else:
         output.write_bytes(rendered)
-    print(json.dumps({"npm": 59, "cargo": 20, "bytes": len(rendered), "sha256": digest(rendered)}))
+    print(json.dumps({"npm": 59, "cargo": 20, "pdfVendoredInputs": len(PDF_INPUTS),
+                      "pdfArchiveCompared": args.pdf_archive is not None, "bytes": len(rendered), "sha256": digest(rendered)}))

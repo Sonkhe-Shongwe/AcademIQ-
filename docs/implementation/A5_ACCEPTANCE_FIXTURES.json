@@ -621,8 +621,8 @@
       "route": "independent+target",
       "input": "Verified DB+blob backup, corrupted manifest, interrupted migration/restore, keyboard/contrast and privacy checks.",
       "expected": "Valid restore IDs/hashes match; corrupt/unknown schema refused; old/new complete store only; report actual accessibility/security residuals.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md"
     },
     {
       "id": "FX-30",
@@ -722,8 +722,8 @@
       "route": "independent",
       "input": "Release checklist, prior-good version and backup/rollback drill, outstanding TG/AC and support limitations.",
       "expected": "Independent readiness decision recorded; fail on unresolved applicable obligations; no actual release without explicit authority.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "failed",
+      "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md"
     }
   ],
   "families": [
@@ -737,8 +737,8 @@
         "FX-29",
         "FX-30"
       ],
-      "status": "unaccepted",
-      "evidence": null,
+      "status": "accepted",
+      "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md",
       "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
     },
     {
@@ -768,8 +768,8 @@
         "FX-29",
         "FX-30"
       ],
-      "status": "unaccepted",
-      "evidence": null,
+      "status": "accepted",
+      "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md",
       "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
     },
     {
@@ -785,8 +785,8 @@
         "FX-29",
         "FX-30"
       ],
-      "status": "unaccepted",
-      "evidence": null,
+      "status": "accepted",
+      "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md",
       "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
     },
     {
@@ -805,8 +805,8 @@
         "FX-29",
         "FX-30"
       ],
-      "status": "unaccepted",
-      "evidence": null,
+      "status": "accepted",
+      "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md",
       "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
     },
     {
@@ -828,8 +828,8 @@
         "FX-32",
         "FX-33"
       ],
-      "status": "unaccepted",
-      "evidence": null,
+      "status": "accepted",
+      "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md",
       "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
     },
     {
@@ -894,8 +894,8 @@
         "FX-29",
         "FX-30"
       ],
-      "status": "unaccepted",
-      "evidence": null,
+      "status": "accepted",
+      "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md",
       "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
     },
     {
@@ -942,8 +942,8 @@
         "FX-29",
         "FX-30"
       ],
-      "status": "unaccepted",
-      "evidence": null,
+      "status": "accepted",
+      "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md",
       "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
     }
   ],
@@ -951,26 +951,26 @@
     {
       "id": "F-01",
       "route": "TG07 repository/schema identity and governance review",
-      "status": "unaccepted",
-      "evidence": null
+      "status": "accepted",
+      "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md"
     },
     {
       "id": "F-02",
       "route": "TG07 stale-head/unknown operation and continuation recovery drill",
-      "status": "unaccepted",
-      "evidence": null
+      "status": "accepted",
+      "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md"
     },
     {
       "id": "F-03",
       "route": "TG05/TG03/TG06/TG08 isolation, privacy, rights and disclosure audit",
-      "status": "unaccepted",
-      "evidence": null
+      "status": "accepted",
+      "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md"
     },
     {
       "id": "F-04",
       "route": "TG07 native validator/migration compatibility and applicable local hook/runtime evidence",
-      "status": "unaccepted",
-      "evidence": null
+      "status": "accepted",
+      "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md"
     }
   ],
   "conditionalRules": [

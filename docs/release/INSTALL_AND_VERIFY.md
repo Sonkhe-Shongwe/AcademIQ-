@@ -63,6 +63,17 @@ The command reads Git objects and the retained files in place. It reports the fu
 
 ---
 
+## Local workspace backup and restore
+
+Use a build that includes EV-0515. Exit AcademIQ before running either command from its application directory. Before restoring, turn off Windows notifications in AcademIQ and let it finish clearing its schedules.
+
+```powershell
+.\AcademIQ.exe backup-workspace --backup-id before-term
+.\AcademIQ.exe restore-workspace --backup-id before-term --confirm restore
+```
+
+The backup stays in AcademIQ's private local workspace. A successful restore reports `previousBackupId`, which can be used with the same restore command to recover the prior workspace. Open AcademIQ normally to use the selected backup. Review restored reminder rules and local AI consent before enabling them again. If reminder delivery is still unsettled, AcademIQ keeps the current workspace selected.
+
 ## 4. Unsigned Installer Limitations (`R0` Policy)
 
 The unsigned installer is available for local Windows use under the R0 policy. Public distribution remains held under `P10-C03 / A7`. [Release readiness and support](PRODUCTION_RELEASE_CHECKLIST.md#4-release-readiness-classification-r0-policy)

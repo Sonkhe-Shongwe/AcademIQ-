@@ -16,7 +16,7 @@ EV-0508 verifies the rendered local document workflow in ordinary-user Windows C
 
 EV-0511 verifies bounded structured PDF extraction. EV-0512 corrects the day and week calendar keyboard path and verifies keyboard task creation, plan review, acceptance and completion in ordinary-user Windows Chrome. The review packet includes both findings. Final packaging and portfolio preparation are suspended. [EV-0511](evidence/2026-12-29-EV-0511-structured-pdf-and-corpus-verification.md) · [EV-0512](evidence/2026-12-29-EV-0512-calendar-keyboard-journey.md)
 
-EV-0514 verifies that Windows backups preserve rejection history, that signed workspace commands share one worker admission, and that the benchmark meets its byte-denominated limits with live samples and worker reap. Formal counts are unchanged pending ADR-074 decisions. TG02-E05 stays deferred and public distribution remains on hold. [EV-0514 fixture dispositions](evidence/2026-12-30-EV-0514-recovery-and-worker-budget-verification.md#original-fixture-disposition)
+The independent ADR-074 reviewer accepted FX-29, seven AC families, four provisional foundation checks, and TG05 and TG07 after ordinary-user Windows startup, interrupted migration and backup restore verification. TG02-E05 stays deferred. Final packaging, portfolio preparation and public distribution remain suspended. [EV-0515 adjudication](evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md)
 
 ## Product development dashboard (primary)
 
@@ -33,10 +33,10 @@ P0–P8 bounded accepted (`P4` under `ADR-050` + `ADR-076`, `P5` under `ADR-077`
 | P6 | Academic updates and revisions | 5/5 (100%) | 5/5 (100%) | 3/3 | Bounded accepted **ADR-078** ([EV-0484](evidence/2026-12-15-EV-0484-adr077-p5-bounded-closure-and-p6-m01-m03.md), [EV-0485](evidence/2026-12-16-EV-0485-p6-m04-m05-fx21-reconciliation-and-integrated-updates.md)); remaining `TG02`/`TG04`/ordinary-user Windows obligations deferred to `P9`/`P10`. |
 | P7 | Curriculum coverage | 4/4 (100%) | 4/4 (100%) | 3/3 | Bounded accepted **ADR-079** ([EV-0486](evidence/2026-12-16-EV-0486-adr078-p6-bounded-closure-and-p7-curriculum.md)); remaining `TG05` & ordinary-user Windows obligations deferred to `P9`/`P10`; `EX-01` unevaluated. |
 | P8 | Optional AI organization | 3/3 (100%) | 3/3 (100%) | 2/3 | Bounded accepted **ADR-083** ([EV-0488..0491](evidence/2026-12-16-EV-0491-adr083-p8-bounded-closure-and-p9-integrated-quality-recovery.md)): `FX-25/P8-C01` & **`FX-26/P8-C02` passed** (Stage-1 `1.1.0` primary + MiniLM INT8 ONNX optional secondary); `FX-27/P8-C03` retained `unexecuted`; `EX-02` unevaluated; production corpus/packaging/full `TG06`/`TG08`/ordinary-user Windows deferred to `P9`/`P10`. |
-| P9 | Integrated quality and recovery | 4/4 (100%) | 4/4 (bounded internal; `FX-28..30` `BOUNDED_PASS`) | 0/3 formal (await external ADR-074) | Engineering & internal audit verified (**EV-0500 / ADR-088**: `22/22` WSL Node `52/52`, `8/8` Chromium Playwright `103/103`, `7/7` Windows x64 `16/16` incl. Stage-2 ONNX + `405`-char long-path + `FX-14/TG02` + power recovery, `191`-file extended `R0` clean `$0.00`, `AQ-P9-PLAN-INSPECTION` root-cause closed). Formal counts retain external sign-off separation. |
+| P9 | Integrated quality and recovery | 4/4 (100%) | 4/4 (bounded internal) | 1/3 formal | FX-29 passed under ADR-074. FX-28 and FX-30 remain open at the scopes recorded in [EV-0515](evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md). |
 | P10 | Packaging and release readiness | 4/4 (100%) | 4/4 (bounded internal; `P10-C01..02` `BOUNDED_PASS`; `P10-C03` `OPEN`) | 0/3 formal (`P10-C03` held R0/A7) | **Local & portfolio READY** (**EV-0500 / ADR-088**: Batch A+B `v18` clean install/Edge/perf/upgrade/`Setting=Enabled` closed-app WinRT/uninstall preserving `userdata`, `THIRD_PARTY_NOTICES.txt` bundled + lockfile audit, final `academiq-v2.0.0-setup.exe` [`36,958,499` B, `03ecf523...`] + `serve --no-open` self-test, [PORTFOLIO_OVERVIEW.md](release/PORTFOLIO_OVERVIEW.md) & [INSTALL_AND_VERIFY.md](release/INSTALL_AND_VERIFY.md)). **Public internet distribution HELD** (unsigned R0 policy, physical sleep/catch-up under TG02-E05 pending, `A7` release grant). |
 
-Packages formally closed: 9/11 (81.8%). Original delivery checks earned: 25/33 (75.8%). FX-27 is nonapplicable under ADR-080 and stays unexecuted in the original denominator. EX-01 and EX-02 remain exploratory. FX-14 and FX-28 through FX-33 await independent adjudication at their verified scopes. TG02-E05 is deferred, production corpus sufficiency remains open, and current installer checks await the end of the packaging hold. [Current fixture dispositions](evidence/2026-12-30-EV-0514-recovery-and-worker-budget-verification.md#original-fixture-disposition)
+Packages formally closed: 9/11 (81.8%). Original delivery checks earned: 26/33 (78.8%). FX-27 is nonapplicable under ADR-080 and stays unexecuted in the original denominator. EX-01 and EX-02 remain exploratory. FX-14, FX-28, FX-30 through FX-32 remain open, and FX-33 received an independent not-ready decision. TG02-E05 is deferred, production corpus sufficiency remains open, and current installer checks await the end of the packaging hold. [Current fixture dispositions](evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md#remaining-disposition)
 
 Supplemental notification engine: [ANE scorecard](implementation/P4_ANE_ACCOUNTABILITY_CURRENT.md) 9/9 (100.0%) verified at bounded synthetic ordinary-user scope via [EV-0479](evidence/2026-12-15-EV-0479-ane-ev0477-complete-and-ane09-awarded.md); this is not formal P4 acceptance.
 
@@ -138,12 +138,12 @@ Counts apply at their exact pins; never sum overlapping suites. P2-C01/FX-07 EV-
 | --- | ---: |
 | Accepted planning milestones | 5/8 (62.5%) |
 | P-series packages started (including active P9) | 10/11 (90.9%) |
-| Full delivery checks | 25/33 (75.8%) |
-| Product AC-01–AC-12 | 0/12 |
-| Foundation F-01–F-04 | 0/4 |
-| Technical gates TG01–TG08 | 0/8 |
+| Full delivery checks | 26/33 (78.8%) |
+| Product AC-01–AC-12 | 7/12 |
+| Foundation F-01–F-04 | 4/4 provisional |
+| Technical gates TG01–TG08 | 2/8 |
 
-37 full technical experiment groups incomplete. [Adopted delivery matrix](implementation/A5_DELIVERY_MATRIX.json), [acceptance fixtures](implementation/A5_ACCEPTANCE_FIXTURES.json) and [acceptance criteria](ACCEPTANCE_CRITERIA.md) retain original identities, conditional P8 disposition and exploratory exclusions. No denominator or gate change.
+TG05 and TG07 passed. The [adopted delivery matrix](implementation/A5_DELIVERY_MATRIX.json), [acceptance fixtures](implementation/A5_ACCEPTANCE_FIXTURES.json) and [acceptance criteria](ACCEPTANCE_CRITERIA.md) retain the original identities, denominators, conditional P8 disposition and exploratory exclusions.
 
 ## Historical source-coverage indicator (not earned acceptance)
 
@@ -170,4 +170,4 @@ Full prior P4 chronology and detailed evidence pointers preserved in the [exact 
 
 [Exact pre-maintenance version](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/0537e286458f093d7de20e765217101e69fbc96f/docs/PROJECT_STATUS_CURRENT.md) preserves the complete milestone evidence chronology removed from this current snapshot. Counts and acceptance unchanged.
 
-Formal governed acceptance remains **`9/11` packages (`81.8%`)** and **`25/33` original checks (`75.8%`)** without unearned self-awarded credit. Under **ADR-088 / EV-0500**, `P9` (`4/4`) and `P10` (`4/4`) are post-edit verified (`6/7` active checks `BOUNDED_PASS`, **Local & Portfolio Release READY** on `main`; Codex branches preserved at `482dc65`); external `ADR-074` formal sign-off and public unsigned-installer `A7` distribution remain held. [Release checklist](release/PRODUCTION_RELEASE_CHECKLIST.md) · [Current handover](continuation/ANTIGRAVITY_HANDOVER_CURRENT.md)
+ADR-088 / EV-0500 retains its historical bounded `6/7` engineering result. The current independent decisions, open product requirements and release holds are recorded in EV-0515. [Independent adjudication](evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md) · [Release checklist](release/PRODUCTION_RELEASE_CHECKLIST.md)

@@ -398,7 +398,7 @@
     {
       "id": "TG05",
       "name": "Storage, isolation and recovery",
-      "status": "open",
+      "status": "passed",
       "route": "isolated temporary synthetic SQLite/filesystem prototype; target adapter follow-up",
       "ac": [
         "AC-01",
@@ -423,36 +423,36 @@
         {
           "id": "TG05-E01",
           "description": "Enforce composite keys, nullable guards, versions, immutable revisions and idempotency",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md"
         },
         {
           "id": "TG05-E02",
           "description": "Inject rollback/interruption before and after DB commit and file promotion",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md"
         },
         {
           "id": "TG05-E03",
           "description": "Verify private staged blob import, duplicate key and orphan quarantine",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md"
         },
         {
           "id": "TG05-E04",
           "description": "Backup and restore complete DB+blob manifest; malformed archive, missing file and newer schema refused",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md"
         },
         {
           "id": "TG05-E05",
           "description": "Interrupt migration/restore switch; choose verified old/new store and reconcile reminder generations",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md"
         }
       ],
       "fallback": "Revise schema/adapter and recovery protocol; no production persistence claim until tested.",
-      "decision": null
+      "decision": "Independent ADR-074 pass at original scope. docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md"
     },
     {
       "id": "TG06",
@@ -510,7 +510,7 @@
     {
       "id": "TG07",
       "name": "Engineering-OS compatibility and recovery",
-      "status": "open",
+      "status": "passed",
       "route": "connector checks now; authorized local validator/hook evidence if integration requires it",
       "ac": [],
       "depends": [],
@@ -529,30 +529,30 @@
         {
           "id": "TG07-E01",
           "description": "Validate exact native schema, canonical digest and preserved references at pinned revision",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md"
         },
         {
           "id": "TG07-E02",
           "description": "Verify single live authority and expected-parent checkpoint readback; inspect interrupted operation and holds",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md"
         },
         {
           "id": "TG07-E03",
           "description": "Design isolated stale-HEAD/unknown-result recovery drill without mutating main",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md"
         },
         {
           "id": "TG07-E04",
           "description": "Reconcile owner-local custody and actual hook/runtime behavior only where necessary for selected delivery route",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md"
         }
       ],
       "fallback": "Propose connector-native governance compatibility as required and external runtime as optional for this route; preserve hooks/config; explicit owner disposition before treating TG07 as resolved.",
-      "decision": null
+      "decision": "Independent ADR-074 pass at original scope. docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md"
     },
     {
       "id": "TG08",
