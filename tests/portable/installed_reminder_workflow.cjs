@@ -166,6 +166,52 @@ async function verifyWorkerLifecycle() {
   return added[0];
  }
  const successful = await upload(corpus.structuredSchedule(), 'verified-layout.pdf');
+ if (mode === 'document-review-effort') {
+  const comparison = await upload(corpus.neuralSchedule(), 'paired-review.pdf');
+  const projection = candidate => [candidate.value.entityKey, candidate.field, candidate.evidence_state,
+   candidate.value.weightBp ?? candidate.value.date ?? null, candidate.page_index, candidate.printed_label];
+  const sortRows = rows => rows.map(row => JSON.stringify(row)).sort();
+  const { scheduleGold: layoutGold, neuralGold: aiGold } = JSON.parse(process.argv[5]);
+  const compareGold = aiGold.slice(0, 2);
+  async function automaticReview(job, gold, fields = null) {
+   const timer = performance.now();
+   const docs = async () => (await view()).documents;
+   let current = (await docs()).candidates.filter(candidate => candidate.job_id === job.id);
+   assert.deepEqual(sortRows(current.map(projection)), sortRows(gold));
+   assert.ok(current.every(candidate => candidate.revision_id === job.revision_id && candidate.anchor_id));
+   if (fields) current = current.filter(candidate => fields.some(([entity,field]) => entity === candidate.value.entityKey && field === candidate.field));
+   const actions = [];
+   for (const entry of current) {
+    const candidate = (await docs()).candidates.find(item => item.id === entry.id);
+    const decision = candidate.evidence_state === 'VALID' ? 'CONFIRM_FOR_REVIEW' : 'KEEP_UNKNOWN';
+    await submit(candidate.reviewTicket, { decision, rationale: 'Frozen synthetic review oracle' });
+    actions.push([entry.id, decision === 'KEEP_UNKNOWN' ? 'KEPT_UNKNOWN' : 'CONFIRMED_FOR_REVIEW']);
+   }
+   const after = await docs();
+   for (const [id,expected] of actions) assert.equal(after.candidates.find(candidate => candidate.id === id).review_state, expected);
+   return { elapsedMs: Math.round(performance.now() - timer), actions: actions.length,
+    unresolvedActions: actions.filter(([,state]) => state === 'KEPT_UNKNOWN').length, exactAnchors: gold.length };
+  }
+  const revision = async id => (await view()).documents.revisions.find(item => item.id === id);
+  await submit((await revision(successful.id)).startExtractionTicket);
+  const layoutJob = (await view()).documents.jobs.find(item => item.revision_id === successful.id);
+  const layout = await automaticReview(layoutJob, layoutGold);
+  await submit((await revision(comparison.id)).startExtractionTicket);
+  const baselineJob = (await view()).documents.jobs.find(item => item.revision_id === comparison.id);
+  const deterministic = await automaticReview(baselineJob, compareGold);
+  let consent = await organization();
+  await submit(consent.tickets.grantAiConsent, { confirmed: 'yes' });
+  consent = await organization();
+  await submit(consent.tickets.requestOrganizationProposal, { operation: 'PROPOSE_ORGANIZATION', sourceRevisionId: comparison.id });
+  const aiJob = (await organization()).organization.aiJobs.find(item => item.revision_id === comparison.id);
+  assert.equal(aiJob.limits.costUsd, 0);
+  assert.equal(aiJob.limits.externalTransferOccurred, false);
+  const localAi = await automaticReview(aiJob, aiGold, compareGold);
+  assert.deepEqual((await view()).assessments, before);
+  console.log(JSON.stringify({ layout, deterministic, localAi, addedAnchoredAiFacts: aiGold.length - compareGold.length,
+   pairedAssessmentFacts: compareGold.length, unchangedConfirmedFacts: true, metric: 'automated signed review elapsed time', costUsd: 0 }));
+  return;
+ }
  if (mode === 'pdf-timeout') {
   await submit(successful.startExtractionTicket);
   const job = (await view()).documents.jobs.find(item => item.revision_id === successful.id);
@@ -833,13 +879,13 @@ async function verifyInstalledInteractive() {
   const send = (method, params) => browser.send(method, params, sessionId);
   await send('Network.enable', {});
   const navigationMs = [];
-  for (const route of ['/', '/?calendar=1', '/?area=tasks']) {
+  for (const [route, readySelector] of [['/', 'main h1'], ['/?calendar=1', 'main .timetable-day-col'], ['/?area=tasks', 'main h1']]) {
    const started = performance.now();
    await send('Page.navigate', { url: origin + route });
    let ready = false;
    for (let attempt = 0; attempt < 60 && !ready; attempt++) {
     const { result } = await send('Runtime.evaluate', {
-     expression: 'location.href === ' + JSON.stringify(origin + route) + ' && !!document.querySelector(".chrome-actions button") && !!document.querySelector("main h1")',
+     expression: 'location.href === ' + JSON.stringify(origin + route) + ' && !!document.querySelector(".chrome-actions button") && !!document.querySelector(' + JSON.stringify(readySelector) + ')',
      returnByValue: true
     });
     ready = result.value === true;
@@ -856,6 +902,20 @@ async function verifyInstalledInteractive() {
  } finally {
   await browser.close();
  }
+}
+
+async function verifyInstalledProgrammes() {
+ const programmes = (await read('/')).data.programmes.map(({ id, label }) => ({ id, label }));
+ console.log(JSON.stringify({ programmes }));
+}
+
+async function addRecoveryMarker() {
+ const prior = await read('/');
+ const label = 'Synthetic post-backup programme';
+ await submit(prior.tickets.createProgramme, { label, institution: '', qualification: '' });
+ const programme = (await read('/')).data.programmes.find(item => item.label === label);
+ assert.ok(programme?.id);
+ console.log(JSON.stringify({ id: programme.id }));
 }
 
 async function prepareInstalledIdentity() {
@@ -924,7 +984,9 @@ async function recoverObservation() {
 const stages = {
  exercise, resources: exerciseResources, 'local-ai': exerciseLocalAI, 'local-document': exerciseLocalDocument, restart, activate, denied: verifyDenied,
  'worker-cancel': verifyWorkerLifecycle, 'pdf-timeout': verifyWorkerLifecycle, 'installed-workers': verifyWorkerLifecycle,
- 'installed-interactive': verifyInstalledInteractive, 'installed-identity': prepareInstalledIdentity,
+ 'document-review-effort': verifyWorkerLifecycle,
+ 'installed-interactive': verifyInstalledInteractive, 'installed-programmes': verifyInstalledProgrammes, 'installed-identity': prepareInstalledIdentity,
+ 'installed-recovery-marker': addRecoveryMarker,
  'document-browser': exerciseDocumentBrowser, 'document-deadlines': exerciseDocumentDeadlines, 'document-pdf': exerciseDocumentPdf, 'later-topic': exerciseLaterTopic,
  offline: () => prepareObservation('offline'), physical: () => prepareObservation('physical'),
  awake: () => prepareObservation('awake'), 'observation-restart': recoverObservation

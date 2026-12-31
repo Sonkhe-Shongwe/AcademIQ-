@@ -168,7 +168,7 @@
     {
       "id": "TG01",
       "name": "Desktop shell and installation",
-      "status": "open",
+      "status": "passed",
       "route": "authorized Windows target; isolated packaged candidate",
       "ac": [
         "AC-07",
@@ -190,30 +190,30 @@
         {
           "id": "TG01-E01",
           "description": "Inventory existing compiler/runtime and verified exact dependencies without installing",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         },
         {
           "id": "TG01-E02",
           "description": "Package and launch minimal isolated shell; offline launch/exit and accessibility journey",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         },
         {
           "id": "TG01-E03",
           "description": "Clean install/upgrade/remove in controlled target; check existing data and native app identity",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         },
         {
           "id": "TG01-E04",
           "description": "Profile idle, repeated interactions and worker overlap under constrained normal-session memory",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         }
       ],
       "fallback": "Compare native .NET alternative against identical evidence; no shell lock-in before pass.",
-      "decision": null
+      "decision": "Independent ADR-074 desktop shell and isolated installed workload pass. docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
     },
     {
       "id": "TG02",
@@ -306,41 +306,41 @@
         {
           "id": "TG03-E01",
           "description": "Freeze permitted held-out gold corpus before tuning; narrative, table, multi-layout and revised facts",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         },
         {
           "id": "TG03-E02",
           "description": "Compare deterministic text/table extraction to existing A2 results on separate corpus",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         },
         {
           "id": "TG03-E03",
           "description": "Stress large, image-only, malformed, ambiguous and adversarial content; bounded timeout/cancel",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         },
         {
           "id": "TG03-E04",
           "description": "Validate source revision, page index vs printed label and module authorization; failed import preserves prior facts",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         },
         {
           "id": "TG03-E05",
           "description": "Target worker packaging, process cleanup and resource admission",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         }
       ],
       "fallback": "Retain supported text/table and manual review; unsupported scans explicit; OCR or model only after separate evidence, never substitute fabricated facts.",
-      "decision": null
+      "decision": "Independent ADR-074 experiment cases passed. Full gate awaits owner-reviewed permitted production-corpus certification and disposition of the manual review-time metric. docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
     },
     {
       "id": "TG04",
       "name": "Scheduling and independent validation",
-      "status": "open",
+      "status": "passed",
       "route": "synthetic portable runner plus target benchmark",
       "ac": [
         "AC-03",
@@ -364,26 +364,26 @@
         {
           "id": "TG04-E01",
           "description": "Independent validator for half-open intervals, availability, deadline precision, dependencies and cycles",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         },
         {
           "id": "TG04-E02",
           "description": "Feasible and impossible workloads across 1/5/10 modules, split/contiguous work, buffers and locks",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         },
         {
           "id": "TG04-E03",
           "description": "Compare deterministic baseline with bounded optional solver; identical fixture/input and objective",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         },
         {
           "id": "TG04-E04",
           "description": "Stale/cancel/repeat apply, missed sessions and changed availability preserve protected facts",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         },
         {
           "id": "TG04-E05",
@@ -393,7 +393,7 @@
         }
       ],
       "fallback": "Use deterministic validated baseline if optimizer cost/resource fails; unresolved workload visible; no relaxation of hard constraints.",
-      "decision": null
+      "decision": "Independent ADR-074 pass. Owner adopted EV-0266 baseline-only Windows comparison. All five experiment cases passed. docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
     },
     {
       "id": "TG05",
@@ -482,30 +482,30 @@
         {
           "id": "TG06-E01",
           "description": "Document manual/rule path with provider absent or unavailable",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         },
         {
           "id": "TG06-E02",
           "description": "If admitted, pin exact model/runtime digest and licence; assess measured headroom before load",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         },
         {
           "id": "TG06-E03",
           "description": "Compare held-out extraction/proposal results to baseline; reject forged/missing evidence",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         },
         {
           "id": "TG06-E04",
           "description": "Cancellation, refusal, timeout and prompt-injection fixtures; no unauthorized transfer",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         }
       ],
       "fallback": "Recommend provider disabled initially on constrained device unless evidence justifies it. Document optional deferral; gate remains open until disposition accepted.",
-      "decision": null
+      "decision": "Independent ADR-074 experiment cases passed. Full gate awaits production-corpus certification, review-time disposition and TG03. docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
     },
     {
       "id": "TG07",
@@ -557,7 +557,7 @@
     {
       "id": "TG08",
       "name": "Dependency licensing, rights and R0",
-      "status": "open",
+      "status": "passed",
       "route": "documentary version/rights inventory and package audit before commitment; release audit later",
       "ac": [
         "AC-06",
@@ -579,30 +579,30 @@
         {
           "id": "TG08-E01",
           "description": "Pin direct and transitive versions, lockfile hashes, package origins and reproducible toolchain",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         },
         {
           "id": "TG08-E02",
           "description": "Review exact licence texts, notices, redistribution conditions and model/runtime rights",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         },
         {
           "id": "TG08-E03",
           "description": "Verify synthetic fixture rights, product name/branding and installer/distribution conditions",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         },
         {
           "id": "TG08-E04",
           "description": "Review offline core and optional service quota/cost limits; deny unknown or paid paths",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         }
       ],
       "fallback": "Replace unclear or incompatible dependencies; defer optional model/provider; no distribution while required rights unresolved.",
-      "decision": null
+      "decision": "Independent ADR-074 pass for exact staged and installed inventory, matching installer bytes, licences and R0. docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
     }
   ],
   "evidenceReceiptFields": [

@@ -656,8 +656,8 @@
       "route": "installed",
       "input": "REF-WIN-8 ordinary/idle profiles with cold/warm samples, worker peak/cancel, cost ledger and offline fallback.",
       "expected": "Report actual units/process scope, sample counts, failures and R0; compare owner-adopted thresholds; no unmeasured pass.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
     },
     {
       "id": "FX-31",
@@ -678,8 +678,8 @@
       "route": "documentary+installed",
       "input": "Exact lockfiles, hashes, dependency licences/notices, model/runtime rights if used, branding and installer build provenance.",
       "expected": "No unresolved applicable licence/rights issues; reproducibility/integrity evidence pinned; distribution not authorized.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
     },
     {
       "id": "FX-32",
@@ -700,8 +700,8 @@
       "route": "installed",
       "input": "Authorized clean install/upgrade/uninstall with synthetic existing store, native reminder identity and recovery.",
       "expected": "User data retained according to policy; migration and rollback verified; native identity/registration actual observations.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
     },
     {
       "id": "FX-33",
@@ -874,8 +874,8 @@
         "FX-32",
         "FX-33"
       ],
-      "status": "unaccepted",
-      "evidence": null,
+      "status": "accepted",
+      "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md",
       "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
     },
     {

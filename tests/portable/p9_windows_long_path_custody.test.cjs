@@ -1,6 +1,6 @@
 "use strict";
 // P9 Windows x64 Ordinary-User Long-Path (> 260 char Win32 MAX_PATH) NTFS Custody + v18 Recovery Verification.
-const fixtureMode = ['--prepare-installed-v17', '--read-installed-v18'].includes(process.argv[2]);
+const fixtureMode = ['--prepare-installed-v17', '--prepare-installed-v18', '--read-installed-v18'].includes(process.argv[2]);
 const test = fixtureMode ? () => {} : require('node:test').test;
 const assert = require('node:assert/strict');
 const { spawn, spawnSync } = require('node:child_process');
@@ -157,10 +157,11 @@ if (fixtureMode) {
  assert.equal(isOrdinaryWindowsUser(), true);
  const dataDir = path.resolve(process.argv[3]);
  assert.ok(dataDir.startsWith(path.join(REPO_ROOT, '.academiq-local') + path.sep));
- if (process.argv[2] === '--prepare-installed-v17') {
-  assert.equal(fs.existsSync(dataDir), false, 'Fresh synthetic v17 directory required');
+ if (process.argv[2].startsWith('--prepare-')) {
+  assert.equal(fs.existsSync(dataDir), false, 'Fresh synthetic data directory required');
   fs.mkdirSync(dataDir);
-  const { priorDb, programme, moduleId, sourceId, revisionId, reminderId } = seedDesktopWorkspace(dataDir, 17);
+  const version = process.argv[2].endsWith('v17') ? 17 : 18;
+  const { priorDb, programme, moduleId, sourceId, revisionId, reminderId } = seedDesktopWorkspace(dataDir, version);
   console.log(JSON.stringify({ priorDb, programme, moduleId, sourceId, revisionId, reminderId, ordinaryUser: true }));
  } else {
   const prior = JSON.parse(fs.readFileSync(path.resolve(process.argv[4]), 'utf8'));

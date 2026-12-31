@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-18 (**ADR-088 / EV-0500**). The owner formally approved the AcademIQ visual direction, **A-Eye-Book** branding (`#07123E`, `#2468FF`, `#F7FAFF`), readability-first Flagship Calendar layout, and interaction experience (`ADR-087`) and authorized fast-forward integration into `main` while maintaining `R0` (`$0.00`, unsigned installer). Independent read-only audit (`acceptance-auditor`) pre-merge remediations are complete and post-edit verified (`7/7` Windows x64 suites `16/16` incl. Stage-2 ONNX + power recovery, `191`-file extended `R0` audit `costUsd=0`, Batch A+B `v18` install/Edge/upgrade/uninstall/closed-app WinRT, `52/52` WSL Node & `103/103` Chromium Playwright, final `academiq-v2.0.0-setup.exe` `03ecf523...`). **Local & portfolio release is READY** (`PORTFOLIO_OVERVIEW.md` + `INSTALL_AND_VERIFY.md` + bundled `THIRD_PARTY_NOTICES.txt`); **public internet distribution remains HELD (`P10-C03 / A7` unsigned R0 policy)**. Formal governed scorecard counts remain **`9/11` closed packages (81.8%)** and **`25/33` original checks (75.8%)** alongside **`6/7` active `P4/P9/P10` checks at internal `BOUNDED_PASS`** (`P8-C03` nonapplicable under `ADR-080`). [EV-0500 adjudication & release](evidence/2026-12-18-EV-0500-independent-audit-p9-p10-adjudication-and-main-integration.md) · [Portfolio overview](release/PORTFOLIO_OVERVIEW.md) · [Install & verify](release/INSTALL_AND_VERIFY.md) · [Release checklist](release/PRODUCTION_RELEASE_CHECKLIST.md) · [Adopted design system](design/DESIGN_SYSTEM.md)
+Updated 2026-12-31 (**EV-0519**). The bounded Windows installer, performance and lifecycle evidence earned independent FX-30, FX-31, FX-32 and AC-08 acceptance. TG01, TG04 and TG08 passed. Final packaging, portfolio preparation and public distribution remain suspended. The owner-approved v2.0.0 design and EV-0500 verification retain their recorded historical scope. [Current adjudication](evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md) · [EV-0500 historical evidence](evidence/2026-12-18-EV-0500-independent-audit-p9-p10-adjudication-and-main-integration.md) · [Adopted design system](design/DESIGN_SYSTEM.md)
 
 The owner transferred engineering to Codex at the adopted v2.0.0 baseline. EV-0501 verifies matching offline installers and an isolated ordinary-user Windows install, launch, upgrade, restore, rollback and uninstall. The normal installed reminder path still needs a production scheduling connection and physical sleep/catch-up evidence. EV-0500's 6/7 internal bounded results retain their recorded scope. See the [current verification and residuals](evidence/2026-12-20-EV-0501-owner-transfer-windows-lifecycle-and-release-reproducibility.md).
 
@@ -39,10 +39,10 @@ P0–P8 bounded accepted (`P4` under `ADR-050` + `ADR-076`, `P5` under `ADR-077`
 | P6 | Academic updates and revisions | 5/5 (100%) | 5/5 (100%) | 3/3 | Bounded accepted **ADR-078** ([EV-0484](evidence/2026-12-15-EV-0484-adr077-p5-bounded-closure-and-p6-m01-m03.md), [EV-0485](evidence/2026-12-16-EV-0485-p6-m04-m05-fx21-reconciliation-and-integrated-updates.md)); remaining `TG02`/`TG04`/ordinary-user Windows obligations deferred to `P9`/`P10`. |
 | P7 | Curriculum coverage | 4/4 (100%) | 4/4 (100%) | 3/3 | Bounded accepted **ADR-079** ([EV-0486](evidence/2026-12-16-EV-0486-adr078-p6-bounded-closure-and-p7-curriculum.md)); remaining `TG05` & ordinary-user Windows obligations deferred to `P9`/`P10`; `EX-01` unevaluated. |
 | P8 | Optional AI organization | 3/3 (100%) | 3/3 (100%) | 2/3 | Bounded accepted **ADR-083** ([EV-0488..0491](evidence/2026-12-16-EV-0491-adr083-p8-bounded-closure-and-p9-integrated-quality-recovery.md)): `FX-25/P8-C01` & **`FX-26/P8-C02` passed** (Stage-1 `1.1.0` primary + MiniLM INT8 ONNX optional secondary); `FX-27/P8-C03` retained `unexecuted`; `EX-02` unevaluated; production corpus/packaging/full `TG06`/`TG08`/ordinary-user Windows deferred to `P9`/`P10`. |
-| P9 | Integrated quality and recovery | 4/4 (100%) | 4/4 (bounded internal) | 1/3 formal | FX-29 passed under ADR-074. FX-28 and FX-30 remain open at the scopes recorded in [EV-0515](evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md). |
-| P10 | Packaging and release readiness | 4/4 (100%) | 4/4 (bounded internal; `P10-C01..02` `BOUNDED_PASS`; `P10-C03` `OPEN`) | 0/3 formal (`P10-C03` held R0/A7) | **Local & portfolio READY** (**EV-0500 / ADR-088**: Batch A+B `v18` clean install/Edge/perf/upgrade/`Setting=Enabled` closed-app WinRT/uninstall preserving `userdata`, `THIRD_PARTY_NOTICES.txt` bundled + lockfile audit, final `academiq-v2.0.0-setup.exe` [`36,958,499` B, `03ecf523...`] + `serve --no-open` self-test, [PORTFOLIO_OVERVIEW.md](release/PORTFOLIO_OVERVIEW.md) & [INSTALL_AND_VERIFY.md](release/INSTALL_AND_VERIFY.md)). **Public internet distribution HELD** (unsigned R0 policy, physical sleep/catch-up under TG02-E05 pending, `A7` release grant). |
+| P9 | Integrated quality and recovery | 4/4 (100%) | 4/4 (bounded internal) | 2/3 formal | FX-29 and FX-30 passed. FX-28 awaits AC-10. [EV-0519](evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md) |
+| P10 | Packaging and release readiness | 4/4 (100%) | 4/4 (bounded internal) | 2/3 formal | FX-31 and FX-32 passed. FX-33 remains independently not ready. Final packaging and A7 public distribution are suspended. [EV-0519](evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md) |
 
-Packages formally closed: 9/11 (81.8%). Original delivery checks earned: 26/33 (78.8%). FX-27 is nonapplicable under ADR-080 and stays unexecuted in the original denominator. EX-01 and EX-02 remain exploratory. FX-14, FX-28, FX-30 through FX-32 remain open, and FX-33 received an independent not-ready decision. TG02-E05 is deferred, production corpus sufficiency remains open, and current installer checks await the end of the packaging hold. [Current fixture dispositions](evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md#remaining-disposition)
+Packages formally closed: 9/11 (81.8%). Original delivery: 29/33 (87.9%) and 29/32 applicable (90.6%). FX-27 remains nonapplicable within the original denominator. FX-14 and FX-28 remain open. FX-33 retains its independent not-ready decision. TG02-E05 physical observation and TG03/TG06 production-corpus certification and review-time disposition remain open. [Current dispositions](evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md#independent-tg03-and-tg06-decisions)
 
 Supplemental notification engine: [ANE scorecard](implementation/P4_ANE_ACCOUNTABILITY_CURRENT.md) 9/9 (100.0%) verified at bounded synthetic ordinary-user scope via [EV-0479](evidence/2026-12-15-EV-0479-ane-ev0477-complete-and-ane09-awarded.md); this is not formal P4 acceptance.
 
@@ -137,19 +137,20 @@ Counts apply at their exact pins; never sum overlapping suites. P2-C01/FX-07 EV-
 | A3 | Provisionally accepted logical architecture for design |
 | A4 | Accepted current design; A4.1 historical comparison verified; A4.2 accepted |
 | A5 | Owner-adopted blueprint, accepted 1/1; runtime debt retained |
-| A6 | In progress; bounded P0–P8 accepted (`ADR-083`); `P9` & `P10` integrated on `main` (`EV-0500` / `ADR-088` local & portfolio **READY**, `6/7` active checks `BOUNDED_PASS`) |
+| A6 | In progress. Bounded P0–P8 accepted and P9/P10 each at 2/3 formal delivery checks. |
 | A7 | Not started; separate authorization |
 
 | Metric | Current |
 | --- | ---: |
 | Accepted planning milestones | 5/8 (62.5%) |
-| P-series packages started (including active P9) | 10/11 (90.9%) |
-| Full delivery checks | 26/33 (78.8%) |
-| Product AC-01–AC-12 | 7/12 |
+| P-series packages started | 11/11 (100%) |
+| Full delivery checks | 29/33 (87.9%) |
+| Applicable delivery checks | 29/32 (90.6%) |
+| Product AC-01–AC-12 | 11/12 (91.7%) |
 | Foundation F-01–F-04 | 4/4 provisional |
-| Technical gates TG01–TG08 | 2/8 |
+| Technical gates TG01–TG08 | 5/8 |
 
-TG05 and TG07 passed. The [adopted delivery matrix](implementation/A5_DELIVERY_MATRIX.json), [acceptance fixtures](implementation/A5_ACCEPTANCE_FIXTURES.json) and [acceptance criteria](ACCEPTANCE_CRITERIA.md) retain the original identities, denominators, conditional P8 disposition and exploratory exclusions.
+TG01, TG04, TG05, TG07 and TG08 passed. The [adopted delivery matrix](implementation/A5_DELIVERY_MATRIX.json), [acceptance fixtures](implementation/A5_ACCEPTANCE_FIXTURES.json) and [acceptance criteria](ACCEPTANCE_CRITERIA.md) retain the original identities, denominators, conditional P8 disposition and exploratory exclusions.
 
 ## Historical source-coverage indicator (not earned acceptance)
 

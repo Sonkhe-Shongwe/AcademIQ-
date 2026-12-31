@@ -557,8 +557,8 @@
         {
           "id": "P9-C03",
           "description": "Target-device cold/warm runtime, resource and performance observations, R0 audit; unresolved obligations visible",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         }
       ],
       "status": "in_progress"
@@ -584,14 +584,14 @@
         {
           "id": "P10-C01",
           "description": "Pinned dependencies, licence/rights/branding review, reproducible installer and integrity evidence",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         },
         {
           "id": "P10-C02",
           "description": "Clean install/uninstall/upgrade and user-data preservation; native reminder identity and deferred FX-14/TG02 closed-app delivery tested per ADR-076",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         },
         {
           "id": "P10-C03",
@@ -600,7 +600,7 @@
           "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md"
         }
       ],
-      "status": "not_started"
+      "status": "in_progress"
     }
   ],
   "adoption": {

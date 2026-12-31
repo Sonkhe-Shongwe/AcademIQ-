@@ -124,7 +124,7 @@
       "docs/implementation/CODEX_FRONTEND_HANDOVER_CONTRACT_CURRENT.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "EV-0518 independent ADR-074: TG04-E05 passed; full TG04 awaits E03. EV-0517 retains 10/12 adopted AC, 4/4 provisional foundation, 2/8 technical gates, 26/33 original delivery checks (78.8%), 9/11 packages (81.8%). FX-29 passed, FX-33 is not ready, FX-27 is nonapplicable in the original denominator. Supplemental ANE 9/9 and historical internal bounded 6/7 retain their scopes."
+    "summary": "EV-0519 independent ADR-074: 29/33 original delivery (87.9%), 29/32 applicable (90.6%), 11/12 mandatory criteria (91.7%), 5/8 technical gates, 4/4 provisional foundation and 9/11 packages (81.8%). FX-30/31/32, AC-08 and TG01/04/08 passed. TG03/TG06 experiment cases passed; full gates await production corpus and review-time disposition. FX-27 stays nonapplicable and FX-33 remains not ready."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -1897,13 +1897,12 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0518 ordinary-user Windows passed 3/3 signed planner boundary checks for DST gap/fold and work-limit recovery with the prior session intact. Independent TG04-E05 pass combines this with retained cancellation and time-budget evidence. EV-0517 retains independent AC-02 and AC-07 awards, EV-0516 retains AC-11, and EV-0515 retains FX-29, TG05 and TG07.",
+    "evidenceSummary": "EV-0519 retained ordinary-user Windows installer, reproducibility, migration/recovery, identity, cleanup and resource receipts at bff684d3da185957920343641ee8f541086979d6. Independent FX-30/31/32, AC-08 and TG01/04/08 passes. All nine TG03/TG06 experiment cases passed. Saved review observations measure signed workflow time and action counts.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
-      "FX-14/TG02-E05 deferred; FX-27 remains nonapplicable under ADR-080 with the original denominator. FX-28, FX-30, FX-31 and FX-32 remain open. FX-33 received an independent not-ready decision.",
-      "TG01, TG02, TG03, TG06 and TG08 retain their reviewed residuals. TG04 awaits E03 optional solver comparison or explicit baseline-only disposition; E05 passed. TG05 and TG07 passed.",
-      "AC-08 current installed resources and AC-10 deferred physical observation remain open. AC-02 passed at adopted functional scope; full TG03 human review time, production-corpus certification and installed worker proof remain open.",
-      "Current-source final packaging, portfolio preparation and public distribution held. Prior installer rights, reproducibility, lifecycle and native identity evidence retain original pins."
+      "FX-14, AC-10 and TG02-E05 deferred. FX-28 awaits AC-10. FX-33 remains independently not ready. FX-27 stays nonapplicable within the original denominator.",
+      "TG03 and TG06 await owner-reviewed production-corpus certification and a review-time disposition. Scripted signed timings and decision counts are verified; elapsed human correction remains unmeasured. TG06 also depends on TG03.",
+      "The owner-authorized EV-0519 bounded installer batch is complete and its authorization consumed. Final packaging, portfolio preparation and public distribution remain held."
     ],
     "approvedVerificationCommands": [
       "python docs/continuation/validate_state.py",
@@ -1950,7 +1949,10 @@
       "P7-C03",
       "P8-C01",
       "P8-C02",
-      "P9-C02"
+      "P9-C02",
+      "P9-C03",
+      "P10-C01",
+      "P10-C02"
     ],
     "sourceRevision": {
       "headSha": null,
@@ -2048,7 +2050,7 @@
   "blockers": [
     {
       "id": "AQ-TG",
-      "summary": "TG05 and TG07 passed under independent ADR-074. TG01, TG02, TG03, TG04, TG06 and TG08 remain open at the scopes recorded in EV-0515.",
+      "summary": "TG01, TG04, TG05, TG07 and TG08 passed under ADR-074. TG02 physical observation is deferred. TG03 and TG06 experiment cases passed; both full gates await owner-reviewed production-corpus certification and review-time disposition under ADR-077/083.",
       "severity": "high",
       "blockingTarget": "Applicable native, dependency, integration and acceptance commitments"
     },
@@ -2077,8 +2079,8 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "7d69daa09e0adf0ef23a14ae4777fb0305879416",
-      "treeHash": "961670a45e45d56018b37cd3b480c8b9427695be",
+      "headSha": "70f5c61164a2c357cee9849420f2d1461395b7fc",
+      "treeHash": "fa672d31d03e7a8c116cb0178094a8fa8a2c0304",
       "dirty": false,
       "unpushedCommits": 0,
       "remoteSyncState": "in_sync_live",
@@ -2088,7 +2090,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "7d69daa09e0adf0ef23a14ae4777fb0305879416",
+      "remoteHeadSha": "70f5c61164a2c357cee9849420f2d1461395b7fc",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": true,
@@ -2097,7 +2099,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "Retain TG04-E05 and preserve exact evidence. TG04-E03 awaits an explicit baseline-only disposition or authorization for a bounded test-only comparison. FX-28 awaits AC-08 current installed resources and AC-10 deferred physical delivery. Advance any independently admissible source evidence at R0. Current installer FX-30 through FX-33, TG02-E05, final packaging, portfolio preparation and public distribution retain their existing conditions and holds.",
+  "nextAuthorizedAction": "Retain EV-0519 installed and corpus evidence without replaying the consumed bounded Windows batch. TG03/TG06 await owner certification of the permitted production corpus and approval of the scripted review proxy or observed human review time. Keep FX-14/AC-10/TG02-E05 physical testing deferred, and final packaging, portfolio preparation and public distribution suspended.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2802,6 +2804,10 @@
     {
       "path": "docs/evidence/2026-12-31-EV-0518-planner-boundary-recovery.md",
       "role": "Independent ADR-074 TG04-E05 award for planner clock changes and bounded recovery, with retained cancellation evidence."
+    },
+    {
+      "path": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md",
+      "role": "Consumed owner verification grant, accepted baseline-only planner comparison, independent FX-30/31/32, AC-08, TG01/04/08 and TG03/TG06 case adjudication."
     }
   ],
   "existingGovernance": {
@@ -2834,6 +2840,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "eb2fa0da65cb75fb5e3c04c635b08e2d867c81cc82ee55be2eaad3cecb9663d1"
+    "canonicalSha256": "889efcd8e599eea3c81f932468d961dddd643a446a9bc95489ec5a4f7578cc80"
   }
 }

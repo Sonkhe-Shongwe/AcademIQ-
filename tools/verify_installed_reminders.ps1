@@ -25,7 +25,8 @@ function Test-Offline {
    $_.DestinationPrefix -in @('0.0.0.0/0','::/0') -and $_.InterfaceIndex -in $online
   }).Count -eq 0
 }
-if (($Resume -or $Physical -or $VerifyLocalAI -or $VerifyAwake) -and $Mode -ne 'Closure') { throw 'Resume options are available in Closure mode' }
+if (($Physical -or $VerifyLocalAI -or $VerifyAwake) -and $Mode -ne 'Closure') { throw 'Physical and reminder options are available in Closure mode' }
+if ($Resume -and $Mode -notin @('Closure','Acceptance')) { throw 'Resume requires Closure or Acceptance mode' }
 if ($ArmOnly -and -not $Physical) { throw 'ArmOnly requires Physical in Closure mode' }
 if (($Mode -eq 'Acceptance') -ne [bool]$PriorBuildId -or ($Mode -eq 'Acceptance' -and $Offline)) {
  throw 'Acceptance mode requires a retained prior build and uses its own scoped workflows'
@@ -54,7 +55,7 @@ $stateName = if ($Mode -eq 'Closure') { 'closure.json' } else { 'receipt.json' }
 $statePath = Join-Path $work $stateName
 $ownerSid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
 $lock = [IO.File]::Open((Join-Path $work 'verification.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
-$log = if ($Mode -eq 'Closure') { Join-Path $work ('run-'+[Guid]::NewGuid().ToString('N').Substring(0,8)) } else { $work }
+$log = if ($Mode -eq 'Closure' -or $Resume) { Join-Path $work ('run-'+[Guid]::NewGuid().ToString('N').Substring(0,8)) } else { $work }
 $null = New-Item -ItemType Directory -Force -Path $log
 $result = [ordered]@{ stage='PREPARED'; administrator=$true; sourceParent=(git rev-parse HEAD); attempt=$Attempt; buildId=$BuildId; ownerSid=$ownerSid; steps=[ordered]@{} }
 function Save {
@@ -98,8 +99,8 @@ function Stop-Workspace {
  while (@(Processes).Count -and [DateTimeOffset]::UtcNow -lt $until) { Start-Sleep -Milliseconds 180 }
  Check (@(Processes).Count -eq 0) 'Scoped workspace processes remain'
 }
-function Open-Workspace($name) {
- Start-App $name $exe ('serve --no-open --dataDir "'+$userData+'"')
+function Open-Workspace($name,$dataDir=$userData) {
+ Start-App $name $exe ('serve --no-open --dataDir "'+$dataDir+'"')
  $until = [DateTimeOffset]::UtcNow.AddSeconds(18)
  while ([DateTimeOffset]::UtcNow -lt $until) {
   $line = Get-Content -LiteralPath (Join-Path $log "$name.out") -ErrorAction SilentlyContinue |
@@ -150,12 +151,12 @@ function Build-ScopedInstaller($payload,$output,$version,$name) {
 function Read-InstalledStage($name,$command,$origin,$seconds=45) {
  $script = Join-Path $root 'tests\portable\installed_reminder_workflow.cjs'
  $node = Join-Path $app 'runtime\node.exe'
- Start-App $name $node ('--no-warnings "'+$script+'" '+$command+' '+$origin+' "'+(Join-Path $work "$name-data")+'"')
+ Start-App $name $node ('--no-warnings "'+$script+'" '+$command+' '+$origin+' "'+(Join-Path $log "$name-data")+'"')
  Wait-App $name $seconds
  return (Read-Json (Join-Path $log "$name.out"))
 }
-function Read-InstalledDesktop($name,$arguments) {
- Start-App $name $exe ($arguments+' --dataDir "'+$userData+'"')
+function Read-InstalledDesktop($name,$arguments,$dataDir=$userData) {
+ Start-App $name $exe ($arguments+' --dataDir "'+$dataDir+'"')
  Wait-App $name 22
  return (Read-Json (Join-Path $log "$name.out"))
 }
@@ -173,24 +174,34 @@ function Invoke-BoundedAcceptance($manifest) {
  $priorManifest = Read-Json (Join-Path $priorRoot 'release-manifest.json')
  $priorInstaller = Join-Path $work 'AcademIQ-prior-scope.exe'
  $legacyFixture = Join-Path $root 'tests\portable\p9_windows_long_path_custody.test.cjs'
-
- Record-Stage 'SCOPED_INSTALL'
- Check ((Get-FileHash -LiteralPath (Join-Path $priorRoot $priorManifest.installerFile)).Hash -ieq $priorManifest.installerSha256) 'Retained prior installer hash mismatch'
- Build-ScopedInstaller $priorStage $priorInstaller $priorManifest.appVersion 'nsis-prior'
- Build-ScopedInstaller $stage $installer $manifest.appVersion 'nsis-current'
- $result.steps.installer = [ordered]@{ priorScopedSha256=(Get-FileHash -LiteralPath $priorInstaller).Hash.ToLowerInvariant()
-  scopedInstallerSha256=(Get-FileHash -LiteralPath $installer).Hash.ToLowerInvariant() }
- Save
- Start-App prior-install $priorInstaller '/S'
- Wait-App prior-install
- Check ((Get-ItemProperty -LiteralPath $key).InstallLocation -ceq $app) 'Prior scoped registration differs'
- $priorJs = 'app\src\portable\workspace\bundle\academiq-v2.js'
- Check ((Get-FileHash -LiteralPath (Join-Path $app $priorJs)).Hash -ieq $priorManifest.components.bundleJsSha256) 'Prior installed JavaScript differs'
  $node = Join-Path $app 'runtime\node.exe'
- Start-App seed-v17 $node ('--no-warnings "'+$legacyFixture+'" --prepare-installed-v17 "'+$userData+'"')
- Wait-App seed-v17
- Check ((Read-Json (Join-Path $log 'seed-v17.out')).ordinaryUser) 'Prior userdata fixture did not run under an ordinary token'
+ $seedProof = Join-Path $work 'seed-v17.out'
 
+ if ($Resume) {
+  Check ($result.stage -eq 'STOP' -and $result.steps.payload -and $result.steps.uninstall.installDirectoryRemoved -and
+   (-not (Test-Path -LiteralPath $app)) -and (-not (Test-Path -LiteralPath $key))) 'Resume requires the cleaned-up scoped installer and retained userdata'
+  Check ($result.steps.payload.releaseInstallerSha256 -ceq $manifest.installerSha256 -and
+   (Get-FileHash -LiteralPath $installer).Hash -ieq $result.steps.payload.scopedInstallerSha256 -and
+   (Read-Json $seedProof).ordinaryUser -and (Test-Path -LiteralPath $userData)) 'Retained acceptance inputs differ'
+  $result.steps.resumed = [ordered]@{ retainedScope=$true; newBuild=$false; previousInstallAndUpgradeEvidenceRetained=$true }
+  $result.steps.Remove('uninstall')
+ } else {
+  Record-Stage 'SCOPED_INSTALL'
+  Check ((Get-FileHash -LiteralPath (Join-Path $priorRoot $priorManifest.installerFile)).Hash -ieq $priorManifest.installerSha256) 'Retained prior installer hash mismatch'
+  Build-ScopedInstaller $priorStage $priorInstaller $priorManifest.appVersion 'nsis-prior'
+  Build-ScopedInstaller $stage $installer $manifest.appVersion 'nsis-current'
+  $result.steps.installer = [ordered]@{ priorScopedSha256=(Get-FileHash -LiteralPath $priorInstaller).Hash.ToLowerInvariant()
+   scopedInstallerSha256=(Get-FileHash -LiteralPath $installer).Hash.ToLowerInvariant() }
+  Save
+  Start-App prior-install $priorInstaller '/S'
+  Wait-App prior-install
+  Check ((Get-ItemProperty -LiteralPath $key).InstallLocation -ceq $app) 'Prior scoped registration differs'
+  $priorJs = 'app\src\portable\workspace\bundle\academiq-v2.js'
+  Check ((Get-FileHash -LiteralPath (Join-Path $app $priorJs)).Hash -ieq $priorManifest.components.bundleJsSha256) 'Prior installed JavaScript differs'
+  Start-App seed-v17 $node ('--no-warnings "'+$legacyFixture+'" --prepare-installed-v17 "'+$userData+'"')
+  Wait-App seed-v17
+  Check ((Read-Json $seedProof).ordinaryUser) 'Prior userdata fixture did not run under an ordinary token'
+ }
  Record-Stage 'SCOPED_UPGRADE'
  Start-App upgrade $installer '/S'
  Wait-App upgrade
@@ -207,13 +218,14 @@ function Invoke-BoundedAcceptance($manifest) {
   installedLicenseSha256=$manifest.components.licenseBundleSha256; installedFilesMatched=$entries.Count; priorPayloadDifferent=($priorManifest.components.bundleJsSha256 -ne $manifest.components.bundleJsSha256) }
  Save
 
+ if (-not ($Resume -and $result.steps.installed -and $result.steps.resources -and $result.steps.workers)) {
  Record-Stage 'CURRENT_LAUNCH'
  $cold = Read-Interactive 'current-cold'
  Stop-Workspace
- Start-App verify-v18 $node ('--no-warnings "'+$legacyFixture+'" --read-installed-v18 "'+$userData+'" "'+(Join-Path $log 'seed-v17.out')+'"')
+ Start-App verify-v18 $node ('--no-warnings "'+$legacyFixture+'" --read-installed-v18 "'+$userData+'" "'+$seedProof+'"')
  Wait-App verify-v18
  $result.steps.installed = Read-Json (Join-Path $log 'verify-v18.out')
- $result.steps.cold = $cold | Select-Object -Property launcherToListenUpperMs,launcherToRenderedUpperMs,observed
+ $result.steps.cold = [ordered]@{ launcherToListenUpperMs=$cold.launcherToListenUpperMs; launcherToRenderedUpperMs=$cold.launcherToRenderedUpperMs; observed=$cold.observed }
  $result.steps.backup = Read-InstalledDesktop 'backup' 'backup-workspace --backup-id before-workers'
  Check ($result.steps.backup.state -eq 'VERIFIED') 'Private backup was not verified'
  Save
@@ -221,7 +233,7 @@ function Invoke-BoundedAcceptance($manifest) {
  Record-Stage 'CURRENT_WORKERS'
  try {
   $warm = Read-Interactive 'current-warm'
-  $result.steps.warm = $warm | Select-Object -Property launcherToListenUpperMs,launcherToRenderedUpperMs,observed
+  $result.steps.warm = [ordered]@{ launcherToListenUpperMs=$warm.launcherToListenUpperMs; launcherToRenderedUpperMs=$warm.launcherToRenderedUpperMs; observed=$warm.observed }
   $sampler = Start-ResourceSample
   Start-Sleep -Milliseconds 850
   $idle = @(Read-ResourceSample | Where-Object kind -eq 'sample')
@@ -242,23 +254,38 @@ function Invoke-BoundedAcceptance($manifest) {
  }
  Save
 
- Record-Stage 'SHIPPED_RECOVERY'
- $restored = Read-InstalledDesktop 'restore-prior' 'restore-workspace --backup-id before-workers --confirm restore'
- Check ($restored.state -eq 'RESTORED' -and $restored.previousBackupId -match '^before-[a-f0-9-]{36}$') 'Backup activation missing recovery receipt'
- $restoredRead = Read-Interactive 'restore-readback'
- Check (@($restoredRead.observed.programmes).Count -eq 1) 'Private backup did not select the prior workspace'
- Check ($restoredRead.observed.programmes[0].id -ceq $cold.observed.programmes[0].id) 'Private backup changed programme identity'
- Stop-Workspace
- $rollback = Read-InstalledDesktop 'restore-rollback' ('restore-workspace --backup-id '+$restored.previousBackupId+' --confirm restore')
- Check ($rollback.state -eq 'RESTORED') 'Pre-restore backup did not activate'
- $origin = Open-Workspace 'rollback-readback'
- $data = Invoke-WebRequest -UseBasicParsing ($origin+'/') -TimeoutSec 8
- Check ($data.StatusCode -eq 200 -and $data.Content.Contains('Recovered curriculum workspace')) 'Recovered current store could not reopen'
- if ($result.steps.workers) { Check ($data.Content.Contains('Windows verification programme')) 'Restore-back did not recover the new programme' }
- $result.steps.recovery = [ordered]@{ selectedPrior=$true; retainedProgrammeId=$true; previousBackupActivated=$true; currentRecordsVerified=[bool]$result.steps.workers }
- Save
+ }
+ if (-not $result.steps.recovery) {
+  Record-Stage 'SHIPPED_RECOVERY'
+  $recoveryData = Join-Path $work 'r'
+  Start-App 'seed-recovery' $node ('--no-warnings "'+$legacyFixture+'" --prepare-installed-v18 "'+$recoveryData+'"')
+  Wait-App 'seed-recovery'
+  $recoverySeed = Read-Json (Join-Path $log 'seed-recovery.out')
+  Check $recoverySeed.ordinaryUser 'Recovery fixture did not run under an ordinary token'
+  $backup = Read-InstalledDesktop 'recovery-backup' 'backup-workspace --backup-id prior' $recoveryData
+  Check ($backup.state -eq 'VERIFIED') 'Recovery fixture backup was not verified'
+  $markerOrigin = Open-Workspace 'mark-current' $recoveryData
+  $marker = Read-InstalledStage 'marker' installed-recovery-marker $markerOrigin
+  Stop-Workspace
+  $restored = Read-InstalledDesktop 'restore-prior' 'restore-workspace --backup-id prior --confirm restore' $recoveryData
+  Check ($restored.state -eq 'RESTORED' -and $restored.previousBackupId -match '^before-[a-f0-9-]{36}$') 'Backup activation missing recovery receipt'
+  $restoredOrigin = Open-Workspace 'restore-readback' $recoveryData
+  $restoredRead = Read-InstalledStage 'restored-programmes' installed-programmes $restoredOrigin
+  Check (@($restoredRead.programmes).Count -eq 1 -and $restoredRead.programmes[0].id -ceq $recoverySeed.programme) 'Private backup did not restore the original records'
+  Stop-Workspace
+  $rollback = Read-InstalledDesktop 'restore-rollback' ('restore-workspace --backup-id '+$restored.previousBackupId+' --confirm restore') $recoveryData
+  Check ($rollback.state -eq 'RESTORED') 'Pre-restore backup did not activate'
+  $rollbackOrigin = Open-Workspace 'rollback-readback' $recoveryData
+  $data = Read-InstalledStage 'rollback-programmes' installed-programmes $rollbackOrigin
+  $ids = @($data.programmes | Select-Object -ExpandProperty id)
+  Check ($ids -contains $recoverySeed.programme -and $ids -contains $marker.id) 'Restore-back did not recover both original identities'
+  Stop-Workspace
+  $result.steps.recovery = [ordered]@{ ordinaryUser=$true; selectedPrior=$true; retainedProgrammeId=$true; previousBackupActivated=$true; currentRecordsVerified=$true }
+  Save
+ }
 
  Record-Stage 'NATIVE_IDENTITY'
+ $origin = Open-Workspace 'native-start'
  $native = Read-InstalledStage 'identity' installed-identity $origin 45
  Stop-Workspace
  $readback = Read-Bridge 'identity-readback' query-history

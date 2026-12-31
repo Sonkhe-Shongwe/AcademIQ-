@@ -98,7 +98,8 @@ const workspaceScenarios = {
  '--workspace': ['document-pdf', 'Ordinary-user PDF workspace preserves records across import, extraction, revision, rule fallback and Stage-1'],
  '--later-topic': ['later-topic', 'Ordinary-user later-topic comparison preserves sources until explicit review'],
  '--worker-cancel': ['worker-cancel', 'Ordinary-user worker cancellation settles the exact PDF and inference children'],
- '--pdf-timeout': ['pdf-timeout', 'Ordinary-user genuine PDF reader timeout reaps the child and preserves facts']
+ '--pdf-timeout': ['pdf-timeout', 'Ordinary-user genuine PDF reader timeout reaps the child and preserves facts'],
+ '--document-review-effort': ['document-review-effort', 'Ordinary-user frozen PDF review measures effort against rules and local AI']
 };
 if (Object.hasOwn(workspaceScenarios, process.argv[2])) {
  const [scenario, testName] = workspaceScenarios[process.argv[2]];
@@ -123,7 +124,8 @@ if (Object.hasOwn(workspaceScenarios, process.argv[2])) {
    });
    const origin = await app.listen();
    const { stdout } = await promisify(execFile)(process.execPath, [
-    path.join(__dirname, 'installed_reminder_workflow.cjs'), scenario, origin, directory
+    path.join(__dirname, 'installed_reminder_workflow.cjs'), scenario, origin, directory,
+    ...(scenario === 'document-review-effort' ? [JSON.stringify({ scheduleGold, neuralGold })] : [])
    ], { timeout: 32_000, windowsHide: true });
    console.log(JSON.stringify({ ordinaryUser: true, ...JSON.parse(stdout) }));
   } finally {
