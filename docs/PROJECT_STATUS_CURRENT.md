@@ -22,6 +22,8 @@ EV-0516 independently accepts AC-11 after ordinary-user Windows verified linked 
 
 EV-0517 independently accepts AC-07 after ordinary-user Windows verified keyboard-only setup, correction and recovery alongside the retained task-to-completion journey. The reviewer also accepted AC-02 using retained corpus and source-review evidence, bringing the adopted AC total to 10/12 (83.3%). FX-28 remains open on AC-08 current installed resources and AC-10 deferred physical delivery. [EV-0517 adjudication](evidence/2026-12-30-EV-0517-keyboard-setup-correction-and-recovery.md)
 
+EV-0518 independently accepts TG04-E05 after ordinary-user Windows verified both DST transitions and the planning work-limit recovery. TG04 remains open on the E03 solver comparison or baseline-only disposition. [EV-0518 adjudication](evidence/2026-12-31-EV-0518-planner-boundary-recovery.md)
+
 ## Product development dashboard (primary)
 
 P0–P8 bounded accepted (`P4` under `ADR-050` + `ADR-076`, `P5` under `ADR-077`, `P6` under `ADR-078`, `P7` under `ADR-079`, `P8` under `ADR-083`; deferred `FX-14/TG02`, `TG03-E05` & production corpus certification, target `TG04`/`TG05`/`TG06`/`TG08`, and ordinary-user Windows acceptance obligations preserved for mandatory `P9`/`P10` gates; `EX-01` & `EX-02` retained unevaluated). **P9 & P10 INTEGRATED (`ADR-088 / EV-0500`: `6/7` active `P4-C02`, `P9-C01..C03`, `P10-C01..C02` checks at internal `BOUNDED_PASS`; `P10-C03/A7` held for unsigned R0 public distribution & external `ADR-074` formal sign-off).** [Fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue) | [P8 AI Feasibility & Roadmap](implementation/P8_LOCAL_AI_FEASIBILITY_AND_ROADMAP_CURRENT.md).

@@ -10,6 +10,23 @@ const { openAiWorkspaceStore } = require('../../src/portable/core/sqlite_store.c
 const { createSelectionRegistry } = require('../../src/portable/core/document_import.cjs');
 const { openOrganizationWorkspace } = require('../../src/portable/workspace/server.cjs');
 
+function workspaceState(markup) {
+ const template = /<template id="academiq-v2-state">([^]*?)<\/template>/.exec(markup);
+ assert.ok(template, 'Workspace payload missing');
+ return JSON.parse(template[1].replace(/&(amp|lt|gt);/g, (_, entity) => ({ amp: '&', lt: '<', gt: '>' })[entity]));
+}
+
+async function submitSigned(url, ticket, fields, status = 303) {
+ assert.ok(ticket);
+ const response = await fetch(url + '/command', {
+  method: 'POST', redirect: 'manual',
+  headers: { Origin: url, 'Content-Type': 'application/x-www-form-urlencoded' },
+  body: new URLSearchParams({ ticket, ...fields })
+ });
+ assert.equal(response.status, status, 'Unexpected signed command response');
+ return response;
+}
+
 async function verifyCalendar({ url, send, key, evaluate, waitFor, click, check }) {
  const date = '2099-02-02';
  const day = '/?calendar=1&view=day&date=' + date;
@@ -17,18 +34,10 @@ async function verifyCalendar({ url, send, key, evaluate, waitFor, click, check 
  async function calendarState() {
   const response = await fetch(url + day);
   assert.equal(response.status, 200);
-  const template = /<template id="academiq-v2-state">([^]*?)<\/template>/.exec(await response.text());
-  assert.ok(template, 'Calendar payload missing');
-  return JSON.parse(template[1].replace(/&(amp|lt|gt);/g, (_, entity) => ({ amp: '&', lt: '<', gt: '>' })[entity]));
+  return workspaceState(await response.text());
  }
  async function submit(ticket, fields) {
-  assert.ok(ticket);
-  const response = await fetch(url + '/command', {
-   method: 'POST', redirect: 'manual',
-   headers: { Origin: url, 'Content-Type': 'application/x-www-form-urlencoded' },
-   body: new URLSearchParams({ ticket, ...fields })
-  });
-  if (response.status !== 303) throw Error('Calendar fixture setup failed with ' + response.status);
+  await submitSigned(url, ticket, fields);
  }
  const fieldRange = (start, end) => ({ start: date + 'T' + start, end: date + 'T' + end });
  await submit((await calendarState()).tickets.addAvailabilityOnce, { ...fieldRange('08:00', '12:00'), active: 'yes' });
@@ -177,6 +186,73 @@ async function verifyCalendar({ url, send, key, evaluate, waitFor, click, check 
  });
 }
 
+async function verifyPlannerBoundaries({ url, check }) {
+ const calendar = (date, until) => '/?calendar=1&view=' + (until ? 'period' : 'day') + '&date=' + date + (until ? '&until=' + until : '');
+ async function state(route) {
+  const response = await fetch(url + route);
+  assert.equal(response.status, 200);
+  return workspaceState(await response.text());
+ }
+ async function addWeekly(route, startLocal, endLocal, fromDate, untilDate, weekdays = '7') {
+  await submitSigned(url, (await state(route)).tickets.addAvailabilityWeekly,
+   { weekdays, startLocal, endLocal, fromDate, untilDate, excludedDates: '', active: 'yes' });
+ }
+ async function preview(route) {
+  const response = await submitSigned(url, (await state(route)).tickets.previewPlan, { reason: 'INITIAL' }, 200);
+  const markup = await response.text();
+  return { markup, review: workspaceState(markup).data.review };
+ }
+ const sessions = async route => (await state(route)).data.sessions.map(({ id, startLocal, endLocal, state }) => ({ id, startLocal, endLocal, state }));
+ async function expectUnknown(route, reason, text) {
+  const { markup, review } = await preview(route);
+  assert.equal(review.result.solverStatus, 'UNKNOWN');
+  assert.equal(review.result.reason, reason);
+  assert.equal(review.result.candidate, null);
+  assert.equal(review.result.proposalId, null);
+  assert.equal(review.acceptTicket, null);
+  assert.equal(review.rejectTicket, null);
+  assert.equal(review.cancelHref, route);
+  assert.match(review.failureMessage, text);
+  assert.match(markup, text);
+ }
+ const anchor = '2027-06-04';
+ const day = calendar(anchor);
+ await submitSigned(url, (await state(day)).tickets.addAvailabilityOnce,
+  { start: anchor + 'T08:00', end: anchor + 'T09:30', active: 'yes' });
+ await submitSigned(url, (await state(day)).tickets.placeSession,
+  { taskId: '', start: anchor + 'T08:30', end: anchor + 'T09:00' });
+ const prior = await sessions(day);
+ assert.equal(prior.length, 1);
+ await check('DST spring gap leaves planning unknown', async () => {
+  const date = '2027-03-14';
+  const route = calendar(date);
+  await addWeekly(route, '02:30', '04:00', date, date);
+  await expectUnknown(route, 'UNRESOLVED_RECURRENCE', /Review recurring availability and commitments for clock changes/);
+  return { namedZone: 'America/New_York', unknownWithNoAccept: true };
+ });
+ await check('DST fall fold leaves planning unknown', async () => {
+  const date = '2027-11-07';
+  const route = calendar(date);
+  await addWeekly(route, '01:30', '03:00', date, date);
+  await expectUnknown(route, 'UNRESOLVED_RECURRENCE', /Review recurring availability and commitments for clock changes/);
+  return { namedZone: 'America/New_York', unknownWithNoAccept: true };
+ });
+ await check('Planning work limit preserves confirmed sessions and recovers in a shorter range', async () => {
+  const range = calendar('2027-06-01', '2027-07-01');
+  for (const [start,end] of [['10:00','11:00'],['12:00','13:00'],['14:00','15:00']]) {
+   await addWeekly(range, start, end, '2027-06-01', '2027-06-30', '1,2,3,4,5,6,7');
+  }
+  await expectUnknown(range, 'RESOURCE_LIMIT', /Choose a shorter range and preview it again/);
+  assert.deepEqual(await sessions(day), prior);
+  const { review } = await preview(day);
+  assert.equal(review.result.solverStatus, 'FEASIBLE');
+  assert.ok(review.acceptTicket);
+  assert.ok(review.result.candidate.sessions.some(session => session.id === prior[0].id));
+  assert.deepEqual(await sessions(day), prior);
+  return { workLimitUnknown: true, confirmedSessionPreserved: true, shorterRangeFeasible: true };
+ });
+}
+
 async function verifyAcademicSetup({ url, send, key, evaluate, waitFor, check }) {
  const programme = 'Keyboard Science';
  const period = 'Keyboard Semester';
@@ -278,13 +354,23 @@ async function verify(chrome, directory, mode) {
   custody.run(() => {
    platformCall('mkdir', [custodyRoot]);
    const store = openAiWorkspaceStore(dbFile);
-   try { store.initialize(workspaceId, 'Synthetic browser workspace', 'UTC'); }
+   try { store.initialize(workspaceId, 'Synthetic browser workspace', mode === 'planner-boundaries' ? 'America/New_York' : 'UTC'); }
    finally { store.close(); }
   });
   app = openOrganizationWorkspace({ dbFile, custodyRoot, workspaceId,
    selectionRegistry: createSelectionRegistry(), custodyScope: fn => custody.run(fn) });
   const url = await app.listen();
   assert.match(url, /^http:\/\/127\.0\.0\.1:\d+$/);
+  if (mode === 'planner-boundaries') {
+   const failures = [];
+   await verifyPlannerBoundaries({ url, check: async (name, run) => {
+    try { console.log(JSON.stringify({ check: name, passed: true, ...(await run()) })); }
+    catch (error) { failures.push(name); console.error(JSON.stringify({ check: name, passed: false, error: error.message })); }
+   } });
+   console.log(JSON.stringify({ ordinaryUser: true, scenario: mode, failures }));
+   assert.equal(failures.length, 0, failures.join(', '));
+   return;
+  }
   browser = openBrowser(chrome, directory, () => {});
   const { product } = await browser.send('Browser.getVersion');
   const { targetId } = await browser.send('Target.createTarget', { url: 'about:blank' });

@@ -388,8 +388,8 @@
         {
           "id": "TG04-E05",
           "description": "Timeout, cancellation and DST gap/fold; report best independently valid candidate or unknown",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0518-planner-boundary-recovery.md"
         }
       ],
       "fallback": "Use deterministic validated baseline if optimizer cost/resource fails; unresolved workload visible; no relaxation of hard constraints.",

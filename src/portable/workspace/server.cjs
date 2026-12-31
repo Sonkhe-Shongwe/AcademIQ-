@@ -286,7 +286,22 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
   else throw Error('INVALID_FORM');
   const cmd={workspaceId:w,operation:action,payload};return Object.fromEntries(registry[action].affected(tx,cmd).map(k=>[k,tx.getVersion(k)]));
  });if(taskReview){const v2State=organization?store.transaction(w,tx=>{const v=tx.getVersion(w),ui={organization:{provider:organization.service.provider}};return buildV2Payload(tx.academic,new URLSearchParams(),ui,{ticket:(act,ctx)=>ticket(act,ctx,v),review:{kind:'task',title:taskReview.op==='SplitTask'?'Review task split':'Review task archive',op:taskReview.op,review:taskReview.review,context:taskReview.context,confirmTicket:ticket(taskReview.op,{...taskReview.context,reviewedImpactDigest:taskReview.review.digest,...(taskReview.op==='SplitTask'?{parts:taskReview.review.parts}:{})},expected[w]),cancelHref:taskUI.url(taskReview.context.moduleId,taskReview.context.taskId)}});}):null;return {review:html(taskUI.renderReview(taskReview.review,taskReview.op,taskReview.context,{esc,form:formFor(expected[w])}),null,v2State)};}const raw=JSON.stringify({contractVersion:1,workspaceId:w,commandId:t.commandId,operation:action,expectedVersions:expected,payload}),context={workspaceId:w,enabledOperations};
- if(planRequest){const result=planPreview.execute(raw,context);if(action==='RejectPlan')return where;return {review:store.transaction(w,tx=>{if(tx.getVersion(w)!==expected[w])throw Error('STALE_VERSION');const s=tx.academic.planningSnapshot();const labels=calendarUI.taskLabels(tx.academic,s);const v2State=organization?buildV2Payload(tx.academic,new URLSearchParams(),{organization:{provider:organization.service.provider}},{ticket:(act,ctx)=>ticket(act,ctx,expected[w]),review:{kind:'plan',title:'Review proposed plan',result,context:c,labels:Object.fromEntries(labels),baseline:s.sessions,acceptTicket:result.candidate?ticket('AcceptPlan',{view:c.view,proposalId:result.proposalId,inputDigest:result.inputDigest,expectedWorkspaceVersion:result.expectedWorkspaceVersion},expected[w]):null,rejectTicket:ticket('RejectPlan',{view:c.view,proposalId:result.proposalId},expected[w]),cancelHref:calendarUI.url(c.view)}}):null;return html(calendarUI.renderReview(result,c,{esc,form:formFor(expected[w])},labels,s.sessions),null,v2State);})};}
+ if(planRequest){
+  const result=planPreview.execute(raw,context);
+  if(action==='RejectPlan')return where;
+  return {review:store.transaction(w,tx=>{
+   if(tx.getVersion(w)!==expected[w])throw Error('STALE_VERSION');
+   const s=tx.academic.planningSnapshot(),labels=calendarUI.taskLabels(tx.academic,s);
+   const proposal={view:c.view,proposalId:result.proposalId};
+   const review={kind:'plan',title:'Review proposed plan',result,context:c,labels:Object.fromEntries(labels),baseline:s.sessions,
+    failureMessage:result.candidate?null:calendarUI.planFailureMessage(result.reason),
+    acceptTicket:result.candidate?ticket('AcceptPlan',{...proposal,inputDigest:result.inputDigest,expectedWorkspaceVersion:result.expectedWorkspaceVersion},expected[w]):null,
+    rejectTicket:result.candidate?ticket('RejectPlan',proposal,expected[w]):null,cancelHref:calendarUI.url(c.view)};
+   const v2State=organization?buildV2Payload(tx.academic,new URLSearchParams(),{organization:{provider:organization.service.provider}},
+    {ticket:(act,ctx)=>ticket(act,ctx,expected[w]),review}):null;
+   return html(calendarUI.renderReview(result,c,{esc,form:formFor(expected[w])},labels,s.sessions),null,v2State);
+  })};
+ }
  if(previewRequest){
   const result=preview.execute(raw,context),withdraw=result.impact.operation==='PreviewWithdrawal';
   const v2State=organization?store.transaction(w,tx=>{

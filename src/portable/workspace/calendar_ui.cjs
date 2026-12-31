@@ -183,12 +183,20 @@ function acceptPayload(c,form){
  if(!c?.view||!id(c.proposalId)||!(/^[a-f0-9]{64}$/.test(c.inputDigest))||!Number.isInteger(c.expectedWorkspaceVersion)||[...form.keys()].some(k=>k!=='ticket')||form.getAll('ticket').length!==1)fail();
  return {proposalId:c.proposalId,inputDigest:c.inputDigest,expectedWorkspaceVersion:c.expectedWorkspaceVersion};
 }
+const planFailureMessages=Object.freeze({
+ UNRESOLVED_RECURRENCE:'A recurring local time could not be resolved. Review recurring availability and commitments for clock changes, or exclude the affected date.',
+ RESOURCE_LIMIT:'The selected range exceeded the planning work limit. Choose a shorter range and preview it again.',
+ CANCELLED:'Planning stopped before a schedule could be verified. Return to the calendar to try again.'
+});
+function planFailureMessage(reason){
+ return planFailureMessages[reason]??'AcademIQ could not verify a schedule for the selected range. Review the calendar inputs and try again.';
+}
 function renderReview(r,c,ui,labels,baseline=[]){
  const {esc,form}=ui,back='<p><a href="'+esc(url(c.view))+'">Return to confirmed calendar</a></p>';
  let body='<h1>Review proposed plan</h1><p role="status">Solver status: '+esc(r.solverStatus)+'</p><p>Confirmed sessions remain unchanged until you accept.</p>';
  if(r.preferences)body+='<section><h2>Reviewed scheduling preferences</h2><p>Buffer: '+esc(r.preferences.bufferMinutes)+' minutes. Applies to newly generated work; protected records remain unchanged.</p><p>Preferred windows (soft, not availability):</p><ul>'+r.preferences.preferredWindows.map(i=>'<li>'+esc(localInterval(i,c.view.zone))+'</li>').join('')+'</ul>'+(r.preferences.preferredWindows.length?'':'<p>No preferred windows specified.</p>')+'</section>';
  else body+='<p>No explicit scheduling preferences.</p>';
- if(!r.candidate)return body+'<p>Unable to produce an acceptable proposal: '+esc(r.reason??'UNKNOWN')+'</p>'+back;
+ if(!r.candidate)return body+'<p>'+esc(planFailureMessage(r.reason))+'</p>'+back;
  const scope=r.candidate.sessions.filter(x=>overlap(x.interval,c.view)),unscheduled=r.candidate.unscheduled,old=baseline.filter(x=>overlap(x.interval,c.view)),ctx={view:c.view,proposalId:r.proposalId,inputDigest:r.inputDigest,expectedWorkspaceVersion:r.expectedWorkspaceVersion};
  const name=k=>k===null?'Independent session':labels.get(k)??k;
  if(scope.length+unscheduled.length+old.length>MAX_DISPLAY)return body+'<p>Proposal exceeds the review display limit. Narrow the calendar range before accepting.</p>'+form('RejectPlan',ctx,'','Reject proposal')+back;
@@ -203,4 +211,4 @@ function renderReview(r,c,ui,labels,baseline=[]){
  }
  return body+form('AcceptPlan',ctx,'','Accept proposal')+form('RejectPlan',ctx,'','Reject proposal')+back;
 }
-module.exports={isCalendar:op=>ops.has(op),renderCalendar,renderReview,command,acceptPayload,view,url,local,taskLabels,renderCapacity};
+module.exports={isCalendar:op=>ops.has(op),renderCalendar,renderReview,command,acceptPayload,view,url,local,taskLabels,renderCapacity,planFailureMessage};

@@ -126,7 +126,7 @@ export function ReviewPreviewView({ state }: { state: V2State }) {
           <section className="panel" style={{ display: 'grid', gap: 12 }}>
             <div className="notice-banner" data-tone="warning">
               <AlertTriangle size={18} aria-hidden="true" />
-              <span>Unable to produce an acceptable proposal: <strong>{r.reason ?? 'UNKNOWN'}</strong></span>
+              <span>{review.failureMessage}</span>
             </div>
             <div>
               <a className="btn btn-secondary" href={review.cancelHref}>Return to calendar</a>
