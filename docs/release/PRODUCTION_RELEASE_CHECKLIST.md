@@ -1,12 +1,12 @@
 # AcademIQ v2.0.0 | Production Release Readiness, Licensing & Support Runbook
 
-**Status:** Owner-approved **v2.0.0** production baseline (**ADR-087 / ADR-088 / EV-0500**, schema `v18`, `R0` `$0.00` offline). **Ready for local & portfolio release** on `main`; **held for public internet distribution** under `R0` unsigned-installer policy and explicit `A7` external distribution approval.
+**Status** — The owner-approved v2.0.0 baseline remains at schema v18 and R0. Current local readiness awaits independent FX-33 reassessment after physical notification acceptance. Final packaging, portfolio preparation and public distribution remain suspended. [Current adjudication](../evidence/2026-12-31-EV-0520-corpus-gates-and-reminder-adjudication.md)
 
 ---
 
 ## 1. Reproducible Windows Per-User Release Build
 
-Current local Windows delivery uses the two matching EV-0507 builds. The verifier checks installer bytes, the staged file set, checkout content and SHA-256 inventory. EV-0508 verifies the rendered document journey in ordinary-user Windows Chrome on this delivery. The EV-0500 pins below remain historical. [Build and verify](INSTALL_AND_VERIFY.md#2-checksum-verification) · [Review packet](../evidence/2026-12-21-EV-0507-local-delivery-and-independent-review.md) · [Chrome evidence](../evidence/2026-12-21-EV-0508-installed-chrome-verification.md)
+EV-0519 verifies the exact bounded Windows candidate at `bff684d3da185957920343641ee8f541086979d6`, including installer bytes, licence inventory, upgrade, native identity, uninstall and backup activation and rollback. The two matching EV-0507 builds remain the retained earlier delivery, with the EV-0508 rendered document journey. The EV-0500 pins below remain historical. [Current installed evidence](../evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md) · [Build and verify](INSTALL_AND_VERIFY.md#2-checksum-verification)
 
 ### Historical Release Artifact Digests (`EV-0500`, `2026-12-18T09:08:32.792Z`)
 Outputs are written under Git-ignored `.academiq-local/release/`:
@@ -60,6 +60,6 @@ See [INSTALL_AND_VERIFY.md](INSTALL_AND_VERIFY.md) for full user instructions. I
 
 | Readiness Tier | Status | Details & Remaining Gates |
 | --- | --- | --- |
-| **Local & Portfolio Release Readiness** | **READY (`v2.0.0`)** | Approved by owner (`ADR-087`); extended `191`-file `R0` clean (`$0.00`); `52/52` WSL Node + `103/103` Chromium Playwright + `16/16` Windows x64 (`7` suites incl. Stage-2 ONNX & power recovery) + Batch A+B install/upgrade/uninstall/closed-app WinRT + launch self-test (`--version`, `serve --no-open` HTTP `200`). |
-| **Formal Governed Acceptance (`A5/A6`)** | **`9/11` packages (`81.8%`), `25/33` checks (`75.8%`)** | The internal audit records `6/7` active bounded findings. `FX-27` remains nonapplicable under `ADR-080`. Independent `ADR-074` review remains open. Windows confirmed notification delivery and app restart recovery. The physical `TG02-E05` interval remains unverified, with further manual testing deferred at this stage. [EV-0507 review packet](../evidence/2026-12-21-EV-0507-local-delivery-and-independent-review.md) |
+| **Local release readiness** | **Independent decision pending** | FX-31 and FX-32 passed on the exact bounded Windows candidate. FX-33 retains its not-ready decision until applicable obligations close and the reviewer reassesses readiness, prior-good recovery and support. |
+| **Formal governed acceptance (A5/A6)** | **9/11 packages, 29/33 original checks** | 29/32 applicable checks, 11/12 mandatory criteria and 7/8 technical gates passed. TG02-E05 awaits a qualifying physical interval. FX-27 remains nonapplicable within the original denominator. [EV-0520](../evidence/2026-12-31-EV-0520-corpus-gates-and-reminder-adjudication.md) |
 | **Public Internet Distribution Readiness** | **HELD (`P10-C03 / A7`)** | The retained installer is unsigned under the R0 policy. Independent readiness sign-off and explicit owner `A7` authority remain necessary for distribution under the existing policy. |

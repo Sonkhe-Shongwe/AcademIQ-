@@ -635,6 +635,7 @@ Immutable dated receipts describe scope and observations **at their recorded rev
 | EV-0517 | [Keyboard setup, correction and recovery](2026-12-30-EV-0517-keyboard-setup-correction-and-recovery.md) | Ordinary-user Chrome verification and independent AC-07 and AC-02 acceptance using current and retained evidence. |
 | EV-0518 | [Planner boundary recovery](2026-12-31-EV-0518-planner-boundary-recovery.md) | Ordinary-user Windows signed preview verifies DST gap/fold handling and recovery after the planning work limit. |
 | EV-0519 | [Bounded Windows acceptance and corpus adjudication](2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md) | Independent FX-30/31/32, AC-08 and TG01/04/08 passes. TG03/TG06 cases passed with production certification and review-time disposition still open. |
+| EV-0520 | [Corpus gates and reminder adjudication](2026-12-31-EV-0520-corpus-gates-and-reminder-adjudication.md) | Independent TG03 and TG06 closure after owner certification and review-time proxy adoption. Five TG02 cases passed using retained evidence. |
 
 A4: EV-0025 preserves the failed narrow-calendar case; EV-0026 records owner-reported corrected verification. EV-0027 records adoption. A5: B1–B4 structural checks 70/70 (9+22+17+22); EV-0031–0036 record 194/194 isolated feasibility assertions, distinct from EV-0037's 51/51 production source assertions. Native validator, installed target, integrated AC/F/TG and package acceptance are separate. EV-0038 changes documentation only.
 

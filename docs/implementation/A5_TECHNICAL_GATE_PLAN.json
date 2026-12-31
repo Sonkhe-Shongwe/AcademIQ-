@@ -243,26 +243,26 @@
         {
           "id": "TG02-E01",
           "description": "Schedule and cancel by stable identity; observe ordinary due trigger with app running",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0520-corpus-gates-and-reminder-adjudication.md"
         },
         {
           "id": "TG02-E02",
           "description": "Repeat with app fully closed and offline; verify actual observation",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0520-corpus-gates-and-reminder-adjudication.md"
         },
         {
           "id": "TG02-E03",
           "description": "Revision, completion, withdrawal, snooze and cancel before due; no obsolete duplicates in defined controlled cases",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0520-corpus-gates-and-reminder-adjudication.md"
         },
         {
           "id": "TG02-E04",
           "description": "Permission denied, quiet hours and absent native query; explicit unknown/fallback",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0520-corpus-gates-and-reminder-adjudication.md"
         },
         {
           "id": "TG02-E05",
@@ -273,17 +273,17 @@
         {
           "id": "TG02-E06",
           "description": "Inject lost native response and retry/reconcile; generation change during pending operation",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0520-corpus-gates-and-reminder-adjudication.md"
         }
       ],
       "fallback": "Evaluate alternate native adapter/shell; in-app fallback remains truthful but does not satisfy closed-app obligations; owner scope decision if mandatory route impossible.",
-      "decision": null
+      "decision": "Independent ADR-074 pass for E01–E04 and E06. E05 physical sleep observation still requires fresh applicable authorization and a verified due-spanning interval. docs/evidence/2026-12-31-EV-0520-corpus-gates-and-reminder-adjudication.md"
     },
     {
       "id": "TG03",
       "name": "Document ingestion and extraction",
-      "status": "open",
+      "status": "passed",
       "route": "isolated synthetic corpus runner; target packaging/resource follow-up",
       "ac": [
         "AC-02",
@@ -335,7 +335,7 @@
         }
       ],
       "fallback": "Retain supported text/table and manual review; unsupported scans explicit; OCR or model only after separate evidence, never substitute fabricated facts.",
-      "decision": "Independent ADR-074 experiment cases passed. Full gate awaits owner-reviewed permitted production-corpus certification and disposition of the manual review-time metric. docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
+      "decision": "Independent ADR-074 pass. The owner certified the permitted EV-0519 production corpus at recorded scope and adopted verified scripted timing and action counts as the review-time proxy. Human review speed remains unmeasured. docs/evidence/2026-12-31-EV-0520-corpus-gates-and-reminder-adjudication.md"
     },
     {
       "id": "TG04",
@@ -457,7 +457,7 @@
     {
       "id": "TG06",
       "name": "Optional AI provider",
-      "status": "open",
+      "status": "passed",
       "route": "portable synthetic benchmark only if exact runtime/model, rights and admission approved",
       "ac": [
         "AC-02",
@@ -505,7 +505,7 @@
         }
       ],
       "fallback": "Recommend provider disabled initially on constrained device unless evidence justifies it. Document optional deferral; gate remains open until disposition accepted.",
-      "decision": "Independent ADR-074 experiment cases passed. Full gate awaits production-corpus certification, review-time disposition and TG03. docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
+      "decision": "Independent ADR-074 pass. The owner certified the permitted EV-0519 production corpus at recorded scope and adopted verified scripted timing and action counts as the review-time proxy. Human review speed remains unmeasured. The TG03 dependency passed. docs/evidence/2026-12-31-EV-0520-corpus-gates-and-reminder-adjudication.md"
     },
     {
       "id": "TG07",
