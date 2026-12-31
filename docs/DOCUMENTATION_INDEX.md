@@ -1,6 +1,6 @@
 # AcademIQ | Documentation index
 
-Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live state](../CONTINUATION_STATE.json) at verified HEAD. This index is navigation, not independent authority. Current scope and next action: consult live state and scorecard; P0–P3 bounded closure retained; P4 active; ADR-050 ANE primary, native route parked; ANE 8/9 (88.9%); ANE-09 full ordinary-user application/custody acceptance remains open. P4 M03–M05 and FX-14/15 remain open; formal P4 2/5 milestones and 1/3 checks, overall 13/33 checks and 4/11 packages. Windows target routes parked; ADR-073 consumed by EV-0472, no executable handoff. Live state governs; Antigravity leads local reconciliation under ADR-074. Dated research and evidence are historical.
+Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live state](../CONTINUATION_STATE.json) at verified HEAD. This index is navigation, not independent authority. [Current scorecard](PROJECT_STATUS_CURRENT.md) records EV-0521 bounded local product acceptance. [Product refinement](design/PRODUCT_REFINEMENT_CURRENT.md) records owner-directed backend-first functional and subsequent frontend work; the live state governs execution. Codex leads local engineering; dated research, earlier handoffs and evidence are historical unless explicitly admitted.
 
 ## Current authority, product and delivery
 
@@ -19,7 +19,7 @@ Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live
 - **Closed P1:** [Windows target plan](implementation/P1_TARGET_VERIFICATION_PLAN.md), [native academic adapter](../src/native/p1_target/README.md), [completed WSL verification handoff](implementation/P1_WSL_VERIFICATION_HANDOFF.md).
 - **Closed P2:** [closure](evidence/2026-12-12-EV-0223-p2-bounded-closure.md), [portable M05 handoff](implementation/P2_M05_VERIFICATION_HANDOFF.md), [consumed Windows target handoff](implementation/P2_NATIVE_VERIFICATION_HANDOFF.md), [native FX-09 source](../src/native/p2_target/README.md).
 - **Closed P3:** [closure](evidence/2026-12-12-EV-0266-p3-bounded-closure.md), [consumed integrated handoff](implementation/P3_M05_VERIFICATION_HANDOFF.md), [consumed Windows benchmark](implementation/P3_TG04_TARGET_BENCHMARK_PLAN.md).
-- **Active P4:** [implementation and residuals](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md), [ANE architecture](implementation/P4_ANE_ARCHITECTURE_CURRENT.md), [ANE accountability](implementation/P4_ANE_ACCOUNTABILITY_CURRENT.md), [current parked full-target handoff](implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md), [EV-0395](evidence/2026-12-13-EV-0395-ane-automatic-tray-verified.md), [EV-0446](evidence/2026-12-14-EV-0446-ane-process-channel-stop-reconciled.md), [EV-0449](evidence/2026-12-14-EV-0449-ane-journey-stage-isolation.md), [consumed desktop handoff](implementation/P4_ANE_STARTUP_RECOVERY_HANDOFF.md), [parked SDK handoff](implementation/P4_SDK_DEVELOPMENT_HANDOFF.md), [portable entry points](../src/portable/README.md).
+- **Closed P4 (historical evidence):** [implementation and residuals](implementation/P4_REMINDER_IMPLEMENTATION_CURRENT.md), [ANE architecture](implementation/P4_ANE_ARCHITECTURE_CURRENT.md), [ANE accountability](implementation/P4_ANE_ACCOUNTABILITY_CURRENT.md), [historical parked full-target handoff](implementation/P4_ANE_FULL_TARGET_BUILD_CURRENT.md), [EV-0395](evidence/2026-12-13-EV-0395-ane-automatic-tray-verified.md), [EV-0446](evidence/2026-12-14-EV-0446-ane-process-channel-stop-reconciled.md), [EV-0449](evidence/2026-12-14-EV-0449-ane-journey-stage-isolation.md), [consumed desktop handoff](implementation/P4_ANE_STARTUP_RECOVERY_HANDOFF.md), [parked SDK handoff](implementation/P4_SDK_DEVELOPMENT_HANDOFF.md), [portable entry points](../src/portable/README.md).
 - [Historical P0 native adapter design](implementation/P0_NATIVE_ADAPTER_PROPOSAL.md), [historical feasibility probe](implementation/P0_NATIVE_PROBE_PLAN.md)
 
 ## Adopted A5 blueprint and implementation contracts
@@ -33,6 +33,7 @@ Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live
 
 - [Architecture](ARCHITECTURE.md), [domain model](architecture/DOMAIN_MODEL.md), [application contracts](architecture/APPLICATION_CONTRACTS.md)
 - [Consistency and recovery](architecture/CONSISTENCY_AND_RECOVERY.md), [threat model](architecture/THREAT_MODEL.md), [validation matrix](architecture/VALIDATION_MATRIX.md)
+- [Final product refinement](design/PRODUCT_REFINEMENT_CURRENT.md), backend-first functional intelligence, proposed enhancement acceptance, frontend findings and automated verification plan.
 - [Design brief](design/DESIGN_BRIEF.md), [design system](design/DESIGN_SYSTEM.md), [UI/UX specification](design/A4_UI_UX_SPECIFICATION.md)
 - [Adopted A4 preview](../design/prototype-next/README.md); [original prototype](../design/prototype/README.md) historical comparison only. Neither is production software.
 
@@ -56,6 +57,6 @@ Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live
 - [Native schema](continuation/state.schema.json), [validator](continuation/validate_state.py), [migration mapping](continuation/MIGRATION_2026-12-09.md), [historical predecessor](evidence/history/2026-12-09-pre-eos-continuation.json)
 - [Operation template](continuation/OPERATION_TEMPLATE.md), [handover template](continuation/HANDOVER_TEMPLATE.md)
 - Compatibility entry points: [session handoff](SESSION_HANDOFF_CURRENT.md), [tab migration](TAB_MIGRATION_HANDOFF_CURRENT.md), [work journal](ACTIVE_WORK_JOURNAL.md). These redirect to live state; no second live manifest.
-- [Antigravity lead entry](../GEMINI.md) and [current takeover handover](continuation/ANTIGRAVITY_HANDOVER_CURRENT.md); no expanded authority or required product runtime.
+- [Historical Antigravity compatibility entry](../GEMINI.md) and [current takeover handover](continuation/ANTIGRAVITY_HANDOVER_CURRENT.md); no expanded authority or required product runtime.
 
 The prior chronological index is preserved at [pre-audit revision](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/d58f0cae4d9cbe62360088577426def7a6b4aaf7/docs/DOCUMENTATION_INDEX.md). Keep future evidence links in the evidence register rather than duplicating them across current documents.
