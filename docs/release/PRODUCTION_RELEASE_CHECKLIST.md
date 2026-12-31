@@ -1,6 +1,6 @@
 # AcademIQ v2.0.0 | Production Release Readiness, Licensing & Support Runbook
 
-**Status** — The owner-approved v2.0.0 baseline remains at schema v18 and R0. Current local readiness awaits independent FX-33 reassessment after physical notification acceptance. Final packaging, portfolio preparation and public distribution remain suspended. [Current adjudication](../evidence/2026-12-31-EV-0520-corpus-gates-and-reminder-adjudication.md)
+**Status** — The exact EV-0519 Windows candidate is independently ready for bounded local v2.0.0 use at schema v18 and R0. All applicable product requirements passed. Final packaging, portfolio preparation, signing and A7 public distribution remain suspended. [EV-0521](../evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md)
 
 ---
 
@@ -34,7 +34,7 @@ The 59 production and 117 build-time dependency licence tags were counted agains
 - **Transitive runtime total (`59` entries):** `45` `MIT`, `11` `ISC` (incl. `d3-scale`, `d3-shape`, `internmap`, `lucide-react`), `2` `OFL-1.1`, `1` `0BSD` (`tslib`).
 - **Build-time devDependencies (`117` entries, Vite/TypeScript only — not shipped as separate runtimes):** `108` `MIT`, `5` `ISC`, `2` `Apache-2.0` (`typescript`), `1` `BSD-3-Clause` (`source-map-js`), `1` `CC-BY-4.0` (`caniuse-lite`).
 
-The installer includes [the upstream licence bundle](../../THIRD_PARTY_LICENSES.txt) with the pinned npm production archive notices, the custody worker's reviewed Windows Cargo graph notices, and the Node.js, Rust runtime, NSIS and retained Preact texts. The offline generator verifies the input hashes and checks the tracked output with `python -B tools/generate_release_licenses.py --check`. The release manifest and installed verification record the bundle's SHA-256. See the generator for its exact ignored input locations. Formal FX-31 review and any public distribution authorization still apply.
+The installer includes [the upstream licence bundle](../../THIRD_PARTY_LICENSES.txt) with the pinned npm production archive notices, the custody worker's reviewed Windows Cargo graph notices, and the Node.js, Rust runtime, NSIS and retained Preact texts. The offline generator verifies the input hashes and checks the tracked output with `python -B tools/generate_release_licenses.py --check`. The release manifest and installed verification record the bundle's SHA-256. See the generator for its exact ignored input locations. FX-31 independently passed on the exact EV-0519 candidate. Public distribution requires separate authority.
 
 ### Native, Packaging & AI Runtimes
 - **Node.js `v24.22.0` (`node:sqlite`, SQLite `v18` schema):** MIT / Public Domain (`sqlite3`).
@@ -60,6 +60,6 @@ See [INSTALL_AND_VERIFY.md](INSTALL_AND_VERIFY.md) for full user instructions. I
 
 | Readiness Tier | Status | Details & Remaining Gates |
 | --- | --- | --- |
-| **Local release readiness** | **Independent decision pending** | FX-31 and FX-32 passed on the exact bounded Windows candidate. FX-33 retains its not-ready decision until applicable obligations close and the reviewer reassesses readiness, prior-good recovery and support. |
-| **Formal governed acceptance (A5/A6)** | **9/11 packages, 29/33 original checks** | 29/32 applicable checks, 11/12 mandatory criteria and 7/8 technical gates passed. TG02-E05 awaits a qualifying physical interval. FX-27 remains nonapplicable within the original denominator. [EV-0520](../evidence/2026-12-31-EV-0520-corpus-gates-and-reminder-adjudication.md) |
-| **Public Internet Distribution Readiness** | **HELD (`P10-C03 / A7`)** | The retained installer is unsigned under the R0 policy. Independent readiness sign-off and explicit owner `A7` authority remain necessary for distribution under the existing policy. |
+| **Local release readiness** | **Ready for bounded local use** | FX-31 and FX-32 passed on the exact EV-0519 candidate. FX-33 independently passed after verification of applicable checks, supported recovery and release limitations. [EV-0521](../evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md) |
+| **Formal product acceptance** | **11/11 packages, 32/33 original checks** | 32/32 applicable checks, 12/12 mandatory criteria and 8/8 technical gates passed. FX-27 remains nonapplicable within the original denominator. TG02-E05 verified missed-trigger recovery across same-session S4. [EV-0521](../evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md) |
+| **Public Internet Distribution Readiness** | **Held under A7** | The verified candidate is unsigned under the R0 policy. Public distribution requires separate owner authorization and compliance with the existing distribution and signing policy. |

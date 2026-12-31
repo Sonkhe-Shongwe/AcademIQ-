@@ -76,12 +76,12 @@ The backup stays in AcademIQ's private local workspace. A successful restore rep
 
 ## 4. Unsigned Installer Limitations (`R0` Policy)
 
-The unsigned installer is available for local Windows use under the R0 policy. Public distribution remains held under `P10-C03 / A7`. [Release readiness and support](PRODUCTION_RELEASE_CHECKLIST.md#4-release-readiness-classification-r0-policy)
+The independently verified unsigned candidate is ready for bounded local Windows use under the R0 policy. A7 public distribution and final packaging remain suspended. [Release readiness and support](PRODUCTION_RELEASE_CHECKLIST.md#4-release-readiness-classification-r0-policy)
 
 ---
 
-## 5. Remaining Windows Acceptance (FX-14 and TG02-E05)
+## 5. Completed Windows Reminder Acceptance
 
-Retained evidence covers the ordinary-user lifecycle, Windows app-level denial, quiet hours, scheduled delivery with the app running and closed, offline delivery, and restart recovery. The last physical attempt observed the exact notification and recovered it on restart. The Windows power log recorded an early wake, so sleep spanning the due time remains unverified under TG02-E05.
+Retained ordinary-user evidence covers native scheduling, cancellation, editing, snooze, Windows app-level denial, quiet hours, app-closed offline delivery and restart recovery. The final bounded physical observation used the retained scoped installation. Windows entered S4 hibernation before the exact due time and woke after it. The reminder was absent from the Windows queue and history. AcademIQ surfaced it as needing attention and recorded no delivery. The scoped test cleanup preserved user data.
 
-FX-32 passed on the current candidate. The reviewer admitted the retained scoped installation for one fresh, separately authorized power-only observation, subject to local identity, receipt and queue preflight. The runner can reuse verified notification cases and automate arming, collection, restart recovery and cleanup. The physical step is to select Sleep once after arming and wake after the displayed due time. The target uses S0 Modern Standby, and the paired same-boot power record must span that time and show positive low-power residency. [Current adjudication](../evidence/2026-12-31-EV-0520-corpus-gates-and-reminder-adjudication.md)
+The independent reviewer accepted TG02 and FX-14 and found the EV-0519 candidate ready for bounded local use under FX-33. The one-time physical grant is consumed. [EV-0521](../evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md)

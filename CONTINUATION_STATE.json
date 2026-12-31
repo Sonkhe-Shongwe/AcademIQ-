@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (A6, owner-adopted v2.0.0 main baseline; P4/P9/P10 Windows product finalisation and independent review pending)",
+      "title": "Working vertical slices (A6, v2.0.0 applicable product acceptance complete)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
@@ -124,7 +124,7 @@
       "docs/implementation/CODEX_FRONTEND_HANDOVER_CONTRACT_CURRENT.md"
     ],
     "acceptanceCriteriaRef": "docs/ACCEPTANCE_CRITERIA.md",
-    "summary": "EV-0520 independent ADR-074: 29/33 original delivery (87.9%), 29/32 applicable (90.6%), 11/12 mandatory criteria (91.7%), 7/8 technical gates, 4/4 provisional foundation and 9/11 packages (81.8%). TG03 and TG06 passed after owner corpus certification and scripted review-time proxy adoption. TG02 is open only on E05. FX-27 remains nonapplicable and FX-33 remains not ready."
+    "summary": "EV-0521 independent ADR-074: 32/33 original delivery (97.0%), 32/32 applicable, 12/12 mandatory criteria, 8/8 technical gates, 4/4 provisional foundation and 11/11 packages. FX-27 remains nonapplicable. FX-33 passed at bounded local scope. A7 and public distribution remain held."
   },
   "architectureAndDecisions": {
     "architectureRef": "docs/ARCHITECTURE.md",
@@ -1897,11 +1897,11 @@
     "status": "pending",
     "checksPassed": 0,
     "checksFailed": 0,
-    "evidenceSummary": "EV-0520 independently passed TG03, TG06 and TG02-E01/E02/E03/E04/E06 using saved evidence only. The owner certified the permitted EV-0519 production corpus and adopted scripted timing and decision counts. Human review speed remains unmeasured. Read-only preflight matched the retained installed fixture and identified S0 Modern Standby. No physical experiment was run.",
+    "evidenceSummary": "EV-0521 independently passed TG02-E05, TG02, AC-10, FX-14, FX-28 and FX-33 after a single verified due-spanning same-session S4 interval. The reminder was absent from Windows history and queue after wake, and the application truthfully surfaced the missed reminder. Scoped cleanup preserved user data. EV-0519 supplies exact current installer evidence. EV-0520 retains prior delivery and corpus adjudication.",
     "unexecutedChecks": [
       "ADVF immediate operational validation complete EV-0167 (owner-observed). Generalized new-revision runner/impact selection, escaped-session containment, hard host deadline and host/self-test streaming caps not established. Not prerequisites for resuming bounded product development; use affected-scope verification, fail closed on changed pins. Connector-equivalent state validation only.",
-      "TG02-E05, FX-14 and AC-10 await a separately authorized power-only observation on the retained installed scope. FX-28 awaits AC-10. FX-33 remains independently not ready pending applicable closure and a fresh local readiness decision.",
-      "The owner-authorized EV-0519 bounded installer batch is complete and its authority consumed. Final packaging, portfolio preparation and public distribution remain held."
+      "FX-27 is nonapplicable under ADR-080 and remains in the original denominator. The physical result covers S4 missed-trigger recovery. It earned no S0 or hibernation delivery evidence.",
+      "The EV-0519 bounded installer and EV-0521 single-use physical grants are consumed. Final packaging, portfolio preparation and A7 public distribution remain suspended."
     ],
     "approvedVerificationCommands": [
       "python docs/continuation/validate_state.py",
@@ -1936,6 +1936,7 @@
       "P3-C02",
       "P3-C03",
       "P4-C01",
+      "P4-C02",
       "P4-C03",
       "P5-C01",
       "P5-C02",
@@ -1948,10 +1949,12 @@
       "P7-C03",
       "P8-C01",
       "P8-C02",
+      "P9-C01",
       "P9-C02",
       "P9-C03",
       "P10-C01",
-      "P10-C02"
+      "P10-C02",
+      "P10-C03"
     ],
     "sourceRevision": {
       "headSha": null,
@@ -2043,27 +2046,15 @@
       "id": "AQ-R0-UNSIGNED-INSTALLER",
       "severity": "medium",
       "summary": "Under R0 (.00) zero-cost mandate, academiq-v2.0.0-setup.exe and AcademIQ.exe are intentionally unsigned (no commercial Authenticode certificate), triggering SmartScreen warnings on external downloads.",
-      "mitigation": "Local & portfolio evaluation uses SHA-256 verification (INSTALL_AND_VERIFY.md); public internet distribution remains held under P10-C03 / A7 until Authenticode signing is explicitly authorized."
+      "mitigation": "Bounded local use uses SHA-256 verification (INSTALL_AND_VERIFY.md). Public internet distribution remains held under A7 and the existing signing policy. Final packaging and portfolio preparation remain suspended."
     }
   ],
   "blockers": [
     {
-      "id": "AQ-TG",
-      "summary": "TG01 and TG03 through TG08 passed under ADR-074. TG02 has five of six cases passed and awaits one confirmed physical sleep interval spanning the due time, same-tag recovery and scoped cleanup.",
-      "severity": "high",
-      "blockingTarget": "Applicable native, dependency, integration and acceptance commitments"
-    },
-    {
       "id": "AQ-A7-HOLD",
-      "summary": "A7 integrated acceptance and release require separate authority; native commitments remain held",
+      "summary": "A7, final packaging, portfolio preparation, signing and public distribution remain held under their separate authority.",
       "severity": "high",
-      "blockingTarget": "A7 and restricted platform work"
-    },
-    {
-      "id": "AQ-P4-PROCESS-CHANNEL",
-      "severity": "high",
-      "summary": "EV-0506 retains same-tag native history, owner sighting and installed restart recovery. All retained physical observations lack a due-spanning power interval. EV-0520 admits the retained exact fixture for one separately authorized power-only observation after fresh identity, ordinary-user and queue preflight.",
-      "blockingTarget": "Formal FX-14, AC-10 and TG02-E05"
+      "blockingTarget": "A7 and release activity"
     }
   ],
   "interruptedOperation": null,
@@ -2078,8 +2069,8 @@
     "local": {
       "initialized": true,
       "branch": "main",
-      "headSha": "29c1a893f6aa4cda78a5ac97ccd09c5c5d8712ff",
-      "treeHash": "fd6d873024a96d9931341a6158f5d615a8118401",
+      "headSha": "036b3303bd260b1430e4a64e3473c3d19cce439a",
+      "treeHash": "ed03b0cb2f43efa291724958d6c767237fc3515b",
       "dirty": false,
       "unpushedCommits": 0,
       "remoteSyncState": "in_sync_live",
@@ -2089,7 +2080,7 @@
       "remoteName": "origin",
       "remoteUrl": "https://github.com/Sonkhe-Shongwe/AcademIQ-.git",
       "visibility": "public",
-      "remoteHeadSha": "29c1a893f6aa4cda78a5ac97ccd09c5c5d8712ff",
+      "remoteHeadSha": "036b3303bd260b1430e4a64e3473c3d19cce439a",
       "publishedTag": null,
       "remotePublished": true,
       "synchronized": true,
@@ -2098,7 +2089,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "Retain the EV-0520 acceptance awards. Await a fresh narrow grant and a ready operator for one physical S0 sleep/wake observation using the retained exact installed fixture. Verify the due-spanning interval and same-tag outcome, reconcile wake recovery and scoped cleanup, and obtain independent TG02-E05/FX-14/AC-10/FX-28 adjudication before reassessing FX-33. Preserve the consumed EV-0519 installer grant and keep final packaging, portfolio preparation and public distribution suspended.",
+  "nextAuthorizedAction": "Retain EV-0521 as the bounded v2.0.0 product acceptance checkpoint. All applicable A6 product checks are accepted and no further acceptance test is queued. Preserve the consumed EV-0519 and EV-0521 grants. Await separate applicable authority for final packaging, portfolio preparation, signing or A7 release activity.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2811,6 +2802,10 @@
     {
       "path": "docs/evidence/2026-12-31-EV-0520-corpus-gates-and-reminder-adjudication.md",
       "role": "Owner corpus certification and review-time proxy adoption. Independent TG03, TG06 and five TG02 case passes, with the remaining physical observation scoped to the retained installation."
+    },
+    {
+      "path": "docs/evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md",
+      "role": "Consumed bounded physical grant, verified S4 missed-reminder recovery and clean teardown, plus independent TG02, AC-10, FX-14, FX-28 and FX-33 awards and P9/P10 product closure."
     }
   ],
   "existingGovernance": {
@@ -2843,6 +2838,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "0c43fb90a8feccc924738b3f6b3ff0b1887aa134745bea6aed67eaae0a8ba654"
+    "canonicalSha256": "979b80b367d697d4a29ce10d4c40012ac760cc5b106f846d63534668e199296b"
   }
 }

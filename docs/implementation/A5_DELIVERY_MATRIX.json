@@ -311,13 +311,8 @@
         {
           "id": "P4-C02",
           "description": "Installed native closed-app/offline/denied/sleep/resume/retry observations and truthful delivery state",
-          "status": "unexecuted",
-          "disposition": "deferred_to_p9_p10_under_ADR-076",
-          "deferredTo": [
-            "P9",
-            "P10"
-          ],
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md"
         },
         {
           "id": "P4-C03",
@@ -545,8 +540,8 @@
         {
           "id": "P9-C01",
           "description": "Independent end-to-end fixtures and mandatory acceptance families, distinct from package tests (including deferred FX-14 closed-app/terminated-process and TG02 obligations per ADR-076)",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md"
         },
         {
           "id": "P9-C02",
@@ -561,7 +556,7 @@
           "evidence": "docs/evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md"
         }
       ],
-      "status": "in_progress"
+      "status": "accepted"
     },
     {
       "id": "P10",
@@ -596,11 +591,11 @@
         {
           "id": "P10-C03",
           "description": "Documented release checklist, rollback and support, independent approval; no actual distribution without grant",
-          "status": "failed",
-          "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md"
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md"
         }
       ],
-      "status": "in_progress"
+      "status": "accepted"
     }
   ],
   "adoption": {

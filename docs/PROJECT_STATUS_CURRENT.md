@@ -1,8 +1,8 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2026-12-31 (**EV-0520**). TG03 and TG06 passed after owner certification of the permitted corpus and adoption of the scripted review-time proxy. Five of six TG02 cases passed. The physical sleep interval is the sole remaining target observation. Final packaging, portfolio preparation and public distribution remain suspended. [Current adjudication](evidence/2026-12-31-EV-0520-corpus-gates-and-reminder-adjudication.md) · [Bounded Windows acceptance](evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md) · [Adopted design system](design/DESIGN_SYSTEM.md)
+Updated 2026-12-31 (**EV-0521**). AcademIQ v2.0.0 has **100% applicable product acceptance** and is ready for bounded local use. The independent reviewer accepted the remaining reminder, integrated quality and local readiness checks. Final packaging, portfolio preparation and public distribution remain suspended. [EV-0521](evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md) | [Exact Windows candidate](evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md)
 
-The owner transferred engineering to Codex at the adopted v2.0.0 baseline. EV-0501 verifies matching offline installers and an isolated ordinary-user Windows install, launch, upgrade, restore, rollback and uninstall. The normal installed reminder path still needs a production scheduling connection and physical sleep/catch-up evidence. EV-0500's 6/7 internal bounded results retain their recorded scope. See the [current verification and residuals](evidence/2026-12-20-EV-0501-owner-transfer-windows-lifecycle-and-release-reproducibility.md).
+The owner transferred engineering to Codex at the adopted v2.0.0 baseline. EV-0501 verifies matching offline installers and an isolated ordinary-user Windows install, launch, upgrade, restore, rollback and uninstall. EV-0500's 6/7 internal bounded results retain their recorded scope. See the [original transfer and lifecycle verification](evidence/2026-12-20-EV-0501-owner-transfer-windows-lifecycle-and-release-reproducibility.md).
 
 EV-0502 verifies installed Windows native scheduling, generation replacement, cancellation, closed-app history, restart and opt-out. Physical sleep, offline delivery, system denial/quiet hours and independent closure remain open. [EV-0502](evidence/2026-12-20-EV-0502-installed-windows-reminder-workflow.md)
 
@@ -26,7 +26,7 @@ EV-0518 independently accepts TG04-E05 after ordinary-user Windows verified both
 
 ## Product development dashboard (primary)
 
-P0–P8 bounded accepted (`P4` under `ADR-050` + `ADR-076`, `P5` under `ADR-077`, `P6` under `ADR-078`, `P7` under `ADR-079`, `P8` under `ADR-083`; deferred `FX-14/TG02`, `TG03-E05` & production corpus certification, target `TG04`/`TG05`/`TG06`/`TG08`, and ordinary-user Windows acceptance obligations preserved for mandatory `P9`/`P10` gates; `EX-01` & `EX-02` retained unevaluated). **P9 & P10 INTEGRATED (`ADR-088 / EV-0500`: `6/7` active `P4-C02`, `P9-C01..C03`, `P10-C01..C02` checks at internal `BOUNDED_PASS`; `P10-C03/A7` held for unsigned R0 public distribution & external `ADR-074` formal sign-off).** [Fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue) | [P8 AI Feasibility & Roadmap](implementation/P8_LOCAL_AI_FEASIBILITY_AND_ROADMAP_CURRENT.md).
+All eleven P-series packages are accepted at their recorded scope. P4, P9 and P10 closed their remaining product checks through ADR-074 review. EX-01 and EX-02 remain unevaluated exploratory capabilities. [EV-0521](evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md) | [Fixed milestones](DEVELOPMENT_ROADMAP.md#fixed-development-milestone-catalogue)
 
 | Package | Deliverable | Implemented milestones | Verified milestones | Formal checks | Closure |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -34,24 +34,24 @@ P0–P8 bounded accepted (`P4` under `ADR-050` + `ADR-076`, `P5` under `ADR-077`
 | P1 | Academic workspace | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P2 | Tasks, assessments and overview | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic delivery |
 | P3 | Calendar and replanning | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted; bounded portable + elevated Windows synthetic benchmark EV-0266 |
-| P4 | Reminder intent and native delivery | 5/5 (100%) | 5/5 (100%) | 2/3 | Bounded accepted ADR-050/ADR-076 (`FX-13` EV-0298, `FX-15` EV-0480, `ANE 9/9` EV-0479); `FX-14/P4-C02` & `TG02` explicitly `unexecuted` and deferred to `P9`/`P10`. |
-| P5 | Documents and evidence review | 5/5 (100%) | 5/5 (100%) | 3/3 | Bounded accepted **ADR-077** ([EV-0481](evidence/2026-12-15-EV-0481-p5-m01-document-import-and-fx16-closure.md), [EV-0482](evidence/2026-12-15-EV-0482-p5-m02-m03-extraction-and-fx17-corpus.md), [EV-0483](evidence/2026-12-15-EV-0483-p5-m04-m05-worker-fx18-and-integrated-review.md)); target worker packaging/`TG03-E05` & production corpus certification explicitly deferred to `P9`/`P10`. |
-| P6 | Academic updates and revisions | 5/5 (100%) | 5/5 (100%) | 3/3 | Bounded accepted **ADR-078** ([EV-0484](evidence/2026-12-15-EV-0484-adr077-p5-bounded-closure-and-p6-m01-m03.md), [EV-0485](evidence/2026-12-16-EV-0485-p6-m04-m05-fx21-reconciliation-and-integrated-updates.md)); remaining `TG02`/`TG04`/ordinary-user Windows obligations deferred to `P9`/`P10`. |
-| P7 | Curriculum coverage | 4/4 (100%) | 4/4 (100%) | 3/3 | Bounded accepted **ADR-079** ([EV-0486](evidence/2026-12-16-EV-0486-adr078-p6-bounded-closure-and-p7-curriculum.md)); remaining `TG05` & ordinary-user Windows obligations deferred to `P9`/`P10`; `EX-01` unevaluated. |
-| P8 | Optional AI organization | 3/3 (100%) | 3/3 (100%) | 2/3 | Bounded accepted **ADR-083** ([EV-0488..0491](evidence/2026-12-16-EV-0491-adr083-p8-bounded-closure-and-p9-integrated-quality-recovery.md)): `FX-25/P8-C01` & **`FX-26/P8-C02` passed** (Stage-1 `1.1.0` primary + MiniLM INT8 ONNX optional secondary); `FX-27/P8-C03` retained `unexecuted`; `EX-02` unevaluated; production corpus/packaging/full `TG06`/`TG08`/ordinary-user Windows deferred to `P9`/`P10`. |
-| P9 | Integrated quality and recovery | 4/4 (100%) | 4/4 (bounded internal) | 2/3 formal | FX-29 and FX-30 passed. FX-28 awaits AC-10. [EV-0519](evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md) |
-| P10 | Packaging and release readiness | 4/4 (100%) | 4/4 (bounded internal) | 2/3 formal | FX-31 and FX-32 passed. FX-33 remains independently not ready. Final packaging and A7 public distribution are suspended. [EV-0519](evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md) |
+| P4 | Reminder intent and native delivery | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted. FX-14 and TG02 passed with retained installed Windows delivery and verified S4 missed-trigger recovery. [EV-0521](evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md) |
+| P5 | Documents and evidence review | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted. ADR-077 bounded closure. Production corpus and installed extraction completed under TG03 (EV-0519 and EV-0520). |
+| P6 | Academic updates and revisions | 5/5 (100%) | 5/5 (100%) | 3/3 | Accepted. ADR-078 bounded closure. Later Windows reminder and planning gates passed (EV-0519 and EV-0521). |
+| P7 | Curriculum coverage | 4/4 (100%) | 4/4 (100%) | 3/3 | Accepted. ADR-079 bounded closure. TG05 passed (EV-0515). EX-01 remains unevaluated. |
+| P8 | Optional AI organization | 3/3 (100%) | 3/3 (100%) | 2/3 | Accepted. ADR-083 bounded closure. Local neural and optional ONNX routes retained. TG06 and TG08 passed (EV-0519 and EV-0520). FX-27 remains nonapplicable and EX-02 unevaluated. |
+| P9 | Integrated quality and recovery | 4/4 (100%) | 4/4 (bounded) | 3/3 | Accepted. FX-28, FX-29 and FX-30 passed with all applicable gates and mandatory criteria. [EV-0521](evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md) |
+| P10 | Packaging and release readiness | 4/4 (100%) | 4/4 (bounded) | 3/3 | Accepted for bounded local readiness. FX-31, FX-32 and FX-33 passed. Final packaging and A7 distribution remain suspended. [EV-0521](evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md) |
 
-Packages formally closed are 9/11 (81.8%). Delivery stands at 29/33 original checks (87.9%) and 29/32 applicable checks (90.6%). FX-27 remains nonapplicable within the original denominator. FX-14 and AC-10 await the TG02-E05 physical observation. FX-28 awaits AC-10. FX-33 retains its independent not-ready decision pending full applicable closure and a fresh local readiness decision. [Current dispositions](evidence/2026-12-31-EV-0520-corpus-gates-and-reminder-adjudication.md)
+Packages formally closed are **11/11 (100%)**. Delivery stands at **32/33 original checks (97.0%)** and **32/32 applicable checks (100%)**. FX-27 remains nonapplicable within the original denominator. [EV-0521](evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md)
 
 Supplemental notification engine: [ANE scorecard](implementation/P4_ANE_ACCOUNTABILITY_CURRENT.md) 9/9 (100.0%) verified at bounded synthetic ordinary-user scope via [EV-0479](evidence/2026-12-15-EV-0479-ane-ev0477-complete-and-ane09-awarded.md); this is not formal P4 acceptance.
 
-## Active P9 & Completed P8 milestone evidence (ADR-083)
+## P8–P10 milestone evidence
 
 | Milestone | Status | Decisive evidence / remaining work |
 | --- | --- | --- |
 | P9-M01..M04 | Engineering-verified & internal `BOUNDED_PASS` (`EV-0491`–`EV-0500`) | [EV-0500](evidence/2026-12-18-EV-0500-independent-audit-p9-p10-adjudication-and-main-integration.md) + [EV-0499](evidence/2026-12-17-EV-0499-owner-visual-approval-p9-p10-release-readiness.md): Under **ADR-088** on `main`, verified `16/16` Windows x64 across `7` suites (NTFS ACL `v18` E2E/Edge, `FX-29`, `405`-char long-path restore, `FX-14/TG02` closed-app `historyCount=1`, power recovery `UNKNOWN/OVERDUE`, `TG03..08` with `stage2Checked=true`, Stage-2/blind watchdog), `191`-file extended `R0` audit (`costUsd=0`, `maxAggWsMb=109.36`), `52/52` WSL Node & `103/103` Chromium Playwright, and `AQ-P9-PLAN-INSPECTION` root-cause closure. External `ADR-074` review stays distinct. |
-| P10-M01..M04 | Local/Portfolio **READY** (`EV-0500`; Public Dist `OPEN` R0/A7) | [EV-0500](evidence/2026-12-18-EV-0500-independent-audit-p9-p10-adjudication-and-main-integration.md), [PORTFOLIO_OVERVIEW.md](release/PORTFOLIO_OVERVIEW.md), [INSTALL_AND_VERIFY.md](release/INSTALL_AND_VERIFY.md), & [release checklist](release/PRODUCTION_RELEASE_CHECKLIST.md): Complete transitive lockfile + `Cargo.toml` notices ([THIRD_PARTY_NOTICES.txt](../THIRD_PARTY_NOTICES.txt)), final `academiq-v2.0.0-setup.exe` (`36,958,499` B, SHA-256 `03ecf523...`), `--version` & `serve --no-open` HTTP `200`, startup `recover()` + AUMID registration, Batch A+B `v18` install/upgrade/WinRT/uninstall (`userdataPreserved=true`). Held for public distribution only by unsigned R0 policy, optional hardware `verify_winrt_power_transition.ps1` drill, and `A7`. |
+| P10-M01..M04 | Verified, historical EV-0500 build | [EV-0500](evidence/2026-12-18-EV-0500-independent-audit-p9-p10-adjudication-and-main-integration.md), [PORTFOLIO_OVERVIEW.md](release/PORTFOLIO_OVERVIEW.md), [INSTALL_AND_VERIFY.md](release/INSTALL_AND_VERIFY.md), & [release checklist](release/PRODUCTION_RELEASE_CHECKLIST.md): Complete transitive lockfile + `Cargo.toml` notices ([THIRD_PARTY_NOTICES.txt](../THIRD_PARTY_NOTICES.txt)), final `academiq-v2.0.0-setup.exe` (`36,958,499` B, SHA-256 `03ecf523...`), `--version` & `serve --no-open` HTTP `200`, startup `recover()` + AUMID registration, Batch A+B `v18` install/upgrade/WinRT/uninstall (`userdataPreserved=true`). Current bounded local readiness is recorded in [EV-0521](evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md). |
 | P8-M01 | Verified, bounded portable (`FX-25 / P8-C01` passed) | [EV-0488..0491](evidence/2026-12-16-EV-0491-adr083-p8-bounded-closure-and-p9-integrated-quality-recovery.md): [optional_intelligence.cjs](../src/portable/core/optional_intelligence.cjs) offline deterministic fallback + fault isolation + fail-closed consent & `confirmedMutationsApplied: 0`. |
 | P8-M02 | Verified, bounded portable (`FX-26 / P8-C02` passed under `ADR-083`; `FX-27` retained `unexecuted`) | [EV-0490..0491](evidence/2026-12-16-EV-0491-adr083-p8-bounded-closure-and-p9-integrated-quality-recovery.md) & [feasibility roadmap](implementation/P8_LOCAL_AI_FEASIBILITY_AND_ROADMAP_CURRENT.md): Primary **Stage-1 `local-neural-embed-v1` (`1.1.0`, MIT)** + optional Stage-2 ONNX verified across **40 held-out/blind docs** (`F1=1.0 / 1.0 / 0.9383`, **`0` distractor FPs & `0` leaks**, `52.63–57.21 MB` tree WS, `27.65–27.81 MB` private commit, `100%` reaped, live watchdog verified). |
 | P8-M03 | Verified, bounded portable (`Chromium 143.0.7499.4`; `ADR-083` closed) | [EV-0490..0491](evidence/2026-12-16-EV-0491-adr083-p8-bounded-closure-and-p9-integrated-quality-recovery.md): `13/13` [p8_organization_browser.py](../tests/portable/p8_organization_browser.py) + `4/4` Windows + `139/139` WSL checks (`0` failed, `0` skipped); opt-in consent, isolated worker telemetry, policy & XML `<system>` injection blocking, revocation, manual `O2` fallback, cold restart, `EX-02` untouched. |
@@ -137,20 +137,20 @@ Counts apply at their exact pins; never sum overlapping suites. P2-C01/FX-07 EV-
 | A3 | Provisionally accepted logical architecture for design |
 | A4 | Accepted current design; A4.1 historical comparison verified; A4.2 accepted |
 | A5 | Owner-adopted blueprint, accepted 1/1; runtime debt retained |
-| A6 | In progress. Bounded P0–P8 accepted and P9/P10 each at 2/3 formal delivery checks. |
+| A6 | Product acceptance complete. Phase routing remains at A6 pending separate A7 authority. |
 | A7 | Not started; separate authorization |
 
 | Metric | Current |
 | --- | ---: |
 | Accepted planning milestones | 5/8 (62.5%) |
-| P-series packages started | 11/11 (100%) |
-| Full delivery checks | 29/33 (87.9%) |
-| Applicable delivery checks | 29/32 (90.6%) |
-| Product AC-01–AC-12 | 11/12 (91.7%) |
+| P-series packages accepted | 11/11 (100%) |
+| Full delivery checks | 32/33 (97.0%) |
+| Applicable delivery checks | 32/32 (100%) |
+| Product AC-01–AC-12 | 12/12 (100%) |
 | Foundation F-01–F-04 | 4/4 provisional |
-| Technical gates TG01–TG08 | 7/8 |
+| Technical gates TG01–TG08 | 8/8 (100%) |
 
-TG02 remains open on E05. The adopted delivery matrix, acceptance fixtures and criteria retain the original identities, denominators, conditional P8 disposition and exploratory exclusions. [Delivery matrix](implementation/A5_DELIVERY_MATRIX.json) · [Acceptance fixtures](implementation/A5_ACCEPTANCE_FIXTURES.json) · [Acceptance criteria](ACCEPTANCE_CRITERIA.md)
+The adopted matrices retain the original check identities and denominators, the conditional P8 disposition and the exploratory exclusions. [Delivery matrix](implementation/A5_DELIVERY_MATRIX.json) | [Acceptance fixtures](implementation/A5_ACCEPTANCE_FIXTURES.json) | [Acceptance criteria](ACCEPTANCE_CRITERIA.md)
 
 ## Historical source-coverage indicator (not earned acceptance)
 
@@ -168,7 +168,7 @@ The [evidence register](evidence/README.md) owns chronology. [Exact pre-audit sc
 
 ADR-024 permits phased portable A6 with applicable prerequisites; ADR-025/026 bounded P0 and ADR-031/032 bounded P1/P2 target purposes fulfilled; ADR-027/028/029/030 consumed. No production-native commitment, installer replay, installation, global change, paid service, CI activation, live/private data transfer, deployment, release, scope/denominator change or A7. R0. All applicable TG/AC/F and broader ordinary-user, accessibility and rights obligations retained. [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) governs authority.
 
-Owner visually approved the v2.0.0 baseline under **ADR-087** and authorized its integration under **ADR-088**. The local delivery, installed evidence and Chrome follow-up are ready for independent adjudication of the original fixtures and associated rights obligations. TG02-E05 remains unverified and manual testing is deferred for this stage. Public distribution stays held under A7. [EV-0507 review packet](evidence/2026-12-21-EV-0507-local-delivery-and-independent-review.md) · [Release checklist](release/PRODUCTION_RELEASE_CHECKLIST.md) · [Live state](../CONTINUATION_STATE.json)
+ADR-087 records the owner-approved v2.0.0 visual baseline. ADR-088 authorized its integration. [EV-0521](evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md) records the final applicable awards. The EV-0519 installer and EV-0521 physical verification grants are consumed. Final packaging, portfolio preparation, signing and A7 release activity require separate applicable authority. [Release checklist](release/PRODUCTION_RELEASE_CHECKLIST.md) | [Live state](../CONTINUATION_STATE.json)
 
 
 Detailed P2 chronology and superseded actions remain in the [pre-maintenance scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/ad96fff5adfb5a4e83207cb5cc52b8cfbc1a5eb6/docs/PROJECT_STATUS_CURRENT.md) and [evidence register](evidence/README.md).

@@ -218,7 +218,7 @@
     {
       "id": "TG02",
       "name": "Native scheduled reminders",
-      "status": "open",
+      "status": "passed",
       "route": "authorized installed Windows target; actual platform observations",
       "ac": [
         "AC-09",
@@ -267,8 +267,8 @@
         {
           "id": "TG02-E05",
           "description": "Sleep/resume and missed-trigger catch-up; reboot only on explicit applicable approval",
-          "status": "unexecuted",
-          "evidence": null
+          "status": "passed",
+          "evidence": "docs/evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md"
         },
         {
           "id": "TG02-E06",
@@ -278,7 +278,7 @@
         }
       ],
       "fallback": "Evaluate alternate native adapter/shell; in-app fallback remains truthful but does not satisfy closed-app obligations; owner scope decision if mandatory route impossible.",
-      "decision": "Independent ADR-074 pass for E01–E04 and E06. E05 physical sleep observation still requires fresh applicable authorization and a verified due-spanning interval. docs/evidence/2026-12-31-EV-0520-corpus-gates-and-reminder-adjudication.md"
+      "decision": "Independent ADR-074 pass after E05 verified same-session S4 across the exact due time, honest missed-trigger recovery and scoped cleanup. E01 through E04 and E06 retain their prior passes and actual awake, closed-app and offline delivery scope. docs/evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md"
     },
     {
       "id": "TG03",

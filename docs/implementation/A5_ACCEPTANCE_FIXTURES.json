@@ -278,13 +278,8 @@
       "route": "installed",
       "input": "Authorized harmless scheduled Windows notification cases: closed-app, offline, denied, sleep/resume, retry; reboot only if separately approved.",
       "expected": "Capture actual observed results by case; registered != delivered; denial/unknown honest; no assumed delivery; reviewed targets required.",
-      "status": "unexecuted",
-      "disposition": "deferred_to_p9_p10_under_ADR-076",
-      "deferredTo": [
-        "P9",
-        "P10"
-      ],
-      "evidence": null
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md"
     },
     {
       "id": "FX-15",
@@ -586,8 +581,8 @@
       "route": "independent+target",
       "input": "Independent reviewer uses AC-01..12 fixtures and exact product revision; includes manual setup, document revision, replan and reminder recovery.",
       "expected": "Every adopted family independently adjudicated; no double counting or inherited preview credit; unresolved family remains unaccepted.",
-      "status": "unexecuted",
-      "evidence": null
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md"
     },
     {
       "id": "FX-29",
@@ -722,8 +717,8 @@
       "route": "independent",
       "input": "Release checklist, prior-good version and backup/rollback drill, outstanding TG/AC and support limitations.",
       "expected": "Independent readiness decision recorded; fail on unresolved applicable obligations; no actual release without explicit authority.",
-      "status": "failed",
-      "evidence": "docs/evidence/2026-12-30-EV-0515-independent-adjudication-and-desktop-recovery.md"
+      "status": "passed",
+      "evidence": "docs/evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md"
     }
   ],
   "families": [
@@ -911,8 +906,8 @@
         "FX-32",
         "FX-33"
       ],
-      "status": "unaccepted",
-      "evidence": null,
+      "status": "accepted",
+      "evidence": "docs/evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md",
       "rule": "Trace is candidate coverage only. Independent reviewer must confirm all adopted family requirements on exact product revision; package pass alone insufficient."
     },
     {
