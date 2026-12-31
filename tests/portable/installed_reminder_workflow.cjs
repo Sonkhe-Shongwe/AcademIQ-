@@ -117,11 +117,12 @@ async function exerciseLocalAI() {
   candidateCount: candidates.length, allPendingReview: true, workerReaped: true, workerPeakRssBytes: measuredPeak, costUsd: 0 }));
 }
 
-async function prepareLocalDocument() {
+async function prepareLocalDocument({ existing = false } = {}) {
  const initial = await read('/');
- assert.equal(initial.data.programmes.length, 0);
- await submit(initial.tickets.createProgramme, { label: 'Synthetic Programme', institution: '', qualification: '' });
- const programme = (await read('/')).data.programmes[0];
+ if (!existing) assert.equal(initial.data.programmes.length, 0);
+ const label = existing ? 'Windows verification programme' : 'Synthetic Programme';
+ await submit(initial.tickets.createProgramme, { label, institution: '', qualification: '' });
+ const programme = (await read('/')).data.programmes.find(item => item.label === label);
  const programmeRoute = '/?programme=' + encodeURIComponent(programme.id);
  const beforePeriod = await read(programmeRoute);
  await submit(beforePeriod.tickets.createPeriod, { label: 'Synthetic Period', startDate: '', endDate: '', zone: 'UTC' });
@@ -130,7 +131,7 @@ async function prepareLocalDocument() {
   label: 'Synthetic Module', code: 'SYN101', creditsMilli: '', startDate: '', endDate: '',
   homePeriodId: programmePage.data.activePeriods[0].id
  });
- const module = (await read('/')).searchIndex.modules[0];
+ const module = (await read(programmeRoute)).data.modules.find(item => item.code === 'SYN101');
  const route = '/?area=documents&module=' + encodeURIComponent(module.id);
  const view = async () => (await read(route)).data.scopedModule;
  const empty = await view();
@@ -141,6 +142,127 @@ async function prepareLocalDocument() {
  assert.ok(available);
  await submit(registered.tickets.associateSource, { sourceId: available.id });
  return { view, module, route, sourceId: available.id };
+}
+
+async function verifyWorkerLifecycle() {
+ const corpus = require('./fixtures/structured_pdf_corpus.cjs');
+ const installed = mode === 'installed-workers';
+ const { view, module, sourceId } = await prepareLocalDocument({ existing: installed });
+ const aiRoute = '/?area=organisation&module=' + encodeURIComponent(module.id);
+ const organization = async () => (await read(aiRoute)).data.scopedModule;
+ const before = (await view()).assessments;
+ async function upload(bytes, name) {
+  const state = await view();
+  const deposit = new FormData();
+  deposit.set('ticket', state.tickets.importDocument);
+  deposit.set('sourceId', sourceId);
+  deposit.set('document', new Blob([bytes]), name);
+  const response = await request('/command', { method: 'POST', redirect: 'manual', headers: { Origin: origin }, body: deposit });
+  assert.equal(response.status, 303);
+  const after = await view();
+  const prior = new Set(state.documents.revisions.map(revision => revision.id));
+  const added = after.documents.revisions.filter(revision => !prior.has(revision.id));
+  assert.equal(added.length, 1);
+  return added[0];
+ }
+ const successful = await upload(corpus.structuredSchedule(), 'verified-layout.pdf');
+ if (mode === 'pdf-timeout') {
+  await submit(successful.startExtractionTicket);
+  const job = (await view()).documents.jobs.find(item => item.revision_id === successful.id);
+  assert.equal(job.state, 'TIMED_OUT');
+  assert.equal(job.limits.failureCode, 'WORKER_TIMEOUT');
+  assert.equal(job.limits.pdfReaderReaped, true);
+  assert.equal(job.limits.reaped, true);
+  assert.equal((await view()).documents.candidates.length, 0);
+  assert.deepEqual((await view()).assessments, before);
+  console.log(JSON.stringify({ pdfTimeout: true, reaped: true, candidateCount: 0, preservedFacts: true }));
+  return;
+ }
+ const pdf = await upload(corpus.pdf(Array.from({ length: 32 }, (_, index) => ({
+  commands: corpus.textAt(72, 715, 'Topic: Synthetic page ' + (index + 1))
+ }))), 'cancel-pdf.pdf');
+ const markdown = await upload(Buffer.from('# Synthetic methods\nTopic: Analysing evidence\nObjective: Compare samples\n'), 'cancel-inference.md');
+ let state = await organization();
+ assert.equal(state.organization.provider.offlineOnly, true);
+ assert.equal(state.organization.provider.externalNetworkAllowed, false);
+ assert.equal(state.organization.provider.paidFallbackAllowed, false);
+ await submit(state.tickets.grantAiConsent, { confirmed: 'yes' });
+ async function cancel(revision, kind) {
+  const current = await organization();
+  const known = new Set(current.documents.jobs.map(job => job.id));
+  const source = current.documents.revisions.find(item => item.id === revision.id);
+  const started = kind === 'deterministic'
+   ? submit(source.startExtractionTicket)
+   : submit(current.tickets.requestOrganizationProposal, { operation: 'PROPOSE_ORGANIZATION', sourceRevisionId: revision.id });
+  const settled = started.then(() => null, error => error);
+  const readJobs = async () => {
+   const updated = await organization();
+   return kind === 'deterministic' ? updated.documents.jobs : updated.organization.aiJobs;
+  };
+  let active;
+  for (let attempt = 0; attempt < 30; attempt++) {
+   active = (await readJobs()).find(job => !known.has(job.id) && job.revision_id === revision.id);
+   if (active) break;
+   await delay(8);
+  }
+  try {
+   assert.equal(active?.state, 'RUNNING', kind + ' job finished before cancellation');
+   assert.ok(active.cancelTicket, 'Missing signed cancellation for ' + kind);
+   await submit(active.cancelTicket);
+  } finally {
+   const error = await settled;
+   if (error) throw error;
+  }
+  const terminal = (await readJobs()).find(job => job.id === active.id);
+  assert.equal(terminal.state, 'CANCELLED');
+  assert.equal(terminal.limits.failureCode, 'CANCELLED_BY_USER');
+  assert.equal(terminal.limits.reaped, true);
+  assert.equal(terminal.cancelTicket, null);
+  assert.equal((await view()).documents.candidates.some(item => item.job_id === terminal.id), false);
+  if (kind === 'deterministic') assert.equal(terminal.limits.pdfReaderReaped, true);
+  if (kind === 'ai-pdf') assert.equal(terminal.limits.telemetry, undefined);
+  if (kind === 'ai-inference') assert.ok(terminal.limits.telemetry?.workerPid > 0 && terminal.limits.telemetry.reaped);
+ }
+ await cancel(pdf, 'deterministic');
+ await cancel(pdf, 'ai-pdf');
+ await cancel(markdown, 'ai-inference');
+ const evidence = { deterministicPdfCancelledAndReaped: true, aiPdfCancelledAndReaped: true, aiInferenceCancelledAndReaped: true };
+ if (installed) {
+  await submit((await view()).documents.revisions.find(item => item.id === successful.id).startExtractionTicket);
+  const extraction = (await view()).documents.jobs.find(job => job.revision_id === successful.id);
+  assert.equal(extraction.state, 'SUCCEEDED');
+  assert.equal(extraction.limits.pdfReaderReaped, true);
+  assert.equal(extraction.limits.reaped, true);
+  assert.equal((await view()).documents.candidates.filter(item => item.job_id === extraction.id).length, 5);
+  const inference = await upload(corpus.neuralSchedule(), 'verified-inference.pdf');
+  state = await organization();
+  const doingInference = submit(state.tickets.requestOrganizationProposal, { operation: 'PROPOSE_ORGANIZATION', sourceRevisionId: inference.id });
+  const inferenceSettled = doingInference.then(() => null, error => error);
+  try {
+   for (const route of ['/', '/?calendar=1', aiRoute, '/?reminders=1']) await read(route);
+  } finally {
+   const error = await inferenceSettled;
+   if (error) throw error;
+  }
+  state = await organization();
+  const ai = state.organization.aiJobs.find(job => job.revision_id === inference.id);
+  assert.equal(ai.state, 'SUCCEEDED');
+  assert.equal(ai.limits.reaped, true);
+  assert.equal(ai.limits.externalTransferOccurred, false);
+  assert.equal(ai.limits.costUsd, 0);
+  const candidates = state.documents.candidates.filter(item => item.job_id === ai.id);
+  assert.equal(candidates.length, 4);
+  assert.ok(candidates.every(item => item.review_state === 'PENDING' && item.anchor_id));
+  const telemetry = ai.limits.telemetry;
+  assert.ok(telemetry.peakObservedWorkerRssBytes > 0 && telemetry.peakObservedWorkerRssBytes <= 250_000_000);
+  Object.assign(evidence, {
+   pdfReadMs: extraction.limits.pdfReadMs, pdfReaderPeakRssBytes: extraction.limits.pdfReaderPeakRssBytes,
+   readPagesDuringInference: 4, localAiCandidates: candidates.length, workerPeakRssBytes: telemetry.peakObservedWorkerRssBytes,
+   modelDigest: ai.limits.modelDigest, externalTransferOccurred: ai.limits.externalTransferOccurred, costUsd: ai.limits.costUsd
+  });
+ }
+ assert.deepEqual((await view()).assessments, before);
+ console.log(JSON.stringify({ ...evidence, preservedFacts: true }));
 }
 
 async function exerciseLocalDocument() {
@@ -695,6 +817,54 @@ async function enable() {
  return state;
 }
 
+async function verifyInstalledInteractive() {
+ const { openBrowser } = require('./installed_document_browser.cjs');
+ const chrome = path.join(process.env.ProgramFiles, 'Google', 'Chrome', 'Application', 'chrome.exe');
+ const events = [];
+ const begin = performance.now();
+ fs.mkdirSync(receiptPath);
+ const browser = openBrowser(chrome, receiptPath, ({ method, params }) => {
+  if (method === 'Network.requestWillBeSent') events.push(params.request.url);
+ });
+ try {
+  const { product } = await browser.send('Browser.getVersion');
+  const { targetId } = await browser.send('Target.createTarget', { url: 'about:blank' });
+  const { sessionId } = await browser.send('Target.attachToTarget', { targetId, flatten: true });
+  const send = (method, params) => browser.send(method, params, sessionId);
+  await send('Network.enable', {});
+  const navigationMs = [];
+  for (const route of ['/', '/?calendar=1', '/?area=tasks']) {
+   const started = performance.now();
+   await send('Page.navigate', { url: origin + route });
+   let ready = false;
+   for (let attempt = 0; attempt < 60 && !ready; attempt++) {
+    const { result } = await send('Runtime.evaluate', {
+     expression: 'location.href === ' + JSON.stringify(origin + route) + ' && !!document.querySelector(".chrome-actions button") && !!document.querySelector("main h1")',
+     returnByValue: true
+    });
+    ready = result.value === true;
+    if (!ready) await delay(50);
+   }
+   assert.ok(ready, 'Shipped UI did not become interactive at ' + route);
+   navigationMs.push(Math.round(performance.now() - started));
+  }
+  assert.ok(events.length > 0 && events.every(url => url.startsWith(origin + '/') || url.startsWith('data:')));
+  const programmes = (await read('/')).data.programmes.map(({ id, label }) => ({ id, label }));
+  assert.ok(programmes.some(item => item.label === 'Recovered curriculum workspace'));
+  console.log(JSON.stringify({ browser: product, navigationMs, interactiveBrowserMs: Math.round(performance.now() - begin),
+   onlyLoopbackPageRequests: true, programmes }));
+ } finally {
+  await browser.close();
+ }
+}
+
+async function prepareInstalledIdentity() {
+ const state = await enable();
+ await submit(state.tickets.createCustomReminder, { ...explicit(Date.now() + 600_000), customLabel: 'Scoped acceptance cleanup' });
+ const item = await untilItem(row => row.target.label === 'Scoped acceptance cleanup' && row.nativeState === 'REGISTERED');
+ console.log(JSON.stringify({ tag: tag(item), triggerUtcMs: item.triggerUtcMs, setting: state.data.nativeReminders.setting }));
+}
+
 async function verifyDenied() {
  const state = await activate();
  assert.equal(state.data.nativeReminders.enabled, true);
@@ -753,9 +923,11 @@ async function recoverObservation() {
 
 const stages = {
  exercise, resources: exerciseResources, 'local-ai': exerciseLocalAI, 'local-document': exerciseLocalDocument, restart, activate, denied: verifyDenied,
+ 'worker-cancel': verifyWorkerLifecycle, 'pdf-timeout': verifyWorkerLifecycle, 'installed-workers': verifyWorkerLifecycle,
+ 'installed-interactive': verifyInstalledInteractive, 'installed-identity': prepareInstalledIdentity,
  'document-browser': exerciseDocumentBrowser, 'document-deadlines': exerciseDocumentDeadlines, 'document-pdf': exerciseDocumentPdf, 'later-topic': exerciseLaterTopic,
  offline: () => prepareObservation('offline'), physical: () => prepareObservation('physical'),
  awake: () => prepareObservation('awake'), 'observation-restart': recoverObservation
 };
 (Object.hasOwn(stages, mode) ? stages[mode]() : Promise.reject(Error('Unknown installed workflow stage')))
- .catch(error => { console.error(mode === 'later-topic' ? error.stack : error.message); process.exitCode = 1; });
+ .catch(error => { console.error(['later-topic', 'worker-cancel', 'pdf-timeout', 'installed-workers'].includes(mode) ? error.stack : error.message); process.exitCode = 1; });

@@ -122,7 +122,9 @@ function renderOrganization(a, q, ui, m, active) {
        '</strong>' +
        (lim.reaped ? ' · OS PID reaped' : '') +
        (tel ? ' · ' + esc(rssMb) + (latMs ? ' · ' + esc(latMs) : '') : '') +
-       ' · Cost $0.00'
+       ' · Cost $0.00' +
+       (j.state === 'RUNNING' && j.adapter_version === provider.id + '@' + provider.version
+        ? form('CancelProposal', { moduleId: m.id, jobId: j.id }, '', 'Cancel local AI run') : '')
       );
      })
     )

@@ -94,10 +94,15 @@ test('TG06 real Stage-1 PDF gold and deterministic comparison reject instruction
   reaped: result.reaped, telemetry: result.telemetry }));
 });
 
-if (['--workspace', '--later-topic'].includes(process.argv[2])) {
- const laterTopic = process.argv[2] === '--later-topic';
- test(laterTopic ? 'Ordinary-user later-topic comparison preserves sources until explicit review'
-  : 'Ordinary-user PDF workspace preserves records across import, extraction, revision, rule fallback and Stage-1', async () => {
+const workspaceScenarios = {
+ '--workspace': ['document-pdf', 'Ordinary-user PDF workspace preserves records across import, extraction, revision, rule fallback and Stage-1'],
+ '--later-topic': ['later-topic', 'Ordinary-user later-topic comparison preserves sources until explicit review'],
+ '--worker-cancel': ['worker-cancel', 'Ordinary-user worker cancellation settles the exact PDF and inference children'],
+ '--pdf-timeout': ['pdf-timeout', 'Ordinary-user genuine PDF reader timeout reaps the child and preserves facts']
+};
+if (Object.hasOwn(workspaceScenarios, process.argv[2])) {
+ const [scenario, testName] = workspaceScenarios[process.argv[2]];
+ test(testName, async () => {
   const { isOrdinaryWindowsUser, openOrdinaryWindowsCustody } = require('../../src/portable/core/windows_ordinary_custody.cjs');
   const { platformCall } = require('../../src/portable/core/v16_platform_custody.cjs');
   const { createSelectionRegistry } = require('../../src/portable/core/document_import.cjs');
@@ -113,11 +118,12 @@ if (['--workspace', '--later-topic'].includes(process.argv[2])) {
    custody.run(() => platformCall('mkdir', [custodyRoot]));
    app = openOrganizationWorkspace({
     dbFile, custodyRoot, workspaceId: 'WPDF', custodyScope: fn => custody.run(fn),
-    selectionRegistry: createSelectionRegistry(), localFileImport: true
+    selectionRegistry: createSelectionRegistry(), localFileImport: true,
+    ...(scenario === 'pdf-timeout' ? { workerOptions: { timeoutMs: 25 } } : {})
    });
    const origin = await app.listen();
    const { stdout } = await promisify(execFile)(process.execPath, [
-    path.join(__dirname, 'installed_reminder_workflow.cjs'), laterTopic ? 'later-topic' : 'document-pdf', origin, directory
+    path.join(__dirname, 'installed_reminder_workflow.cjs'), scenario, origin, directory
    ], { timeout: 32_000, windowsHide: true });
    console.log(JSON.stringify({ ordinaryUser: true, ...JSON.parse(stdout) }));
   } finally {

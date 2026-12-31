@@ -159,6 +159,7 @@ export function ModuleOrganizationSection({ moduleData }: { moduleData: any }) {
                     <StatusBadge state={j.state} />
                   </div>
                   {rssMb !== null && <MemoryBudgetGauge usedMb={rssMb} />}
+                  {j.cancelTicket && <SignedForm ticket={j.cancelTicket} submitLabel="Cancel local AI run" submitVariant="secondary" submitSize="sm" />}
                 </li>
               );
             })}

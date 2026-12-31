@@ -1,7 +1,12 @@
 "use strict";
 // P5-M05 integrated portable source review UI rendering and form handling; no filesystem path exposure.
 
-const DOC_ACTIONS = Object.freeze(['ImportDocument', 'StartExtraction', 'ReviewCandidate', 'ReopenCandidate']);
+const { ADAPTER_VERSION } = require('../core/document_extraction.cjs');
+const DOC_ACTIONS = Object.freeze(['ImportDocument', 'StartExtraction', 'CancelExtraction', 'ReviewCandidate', 'ReopenCandidate']);
+
+function canCancelExtraction(job) {
+ return job?.state === 'RUNNING' && ['portable-deterministic-pdf-v1', ADAPTER_VERSION + '-worker'].includes(job.adapter_version);
+}
 
 function isDocumentAction(action) {
  return DOC_ACTIONS.includes(action);
@@ -222,7 +227,8 @@ function renderDocumentReview(a, q, ui, m, active) {
     ' · Revision ' +
     esc(j.revision_id) +
     (meta.failureCode ? ' · Code: ' + esc(meta.failureCode) : '') +
-    (meta.manualFallbackRequired ? ' · Manual fallback required' : '')
+    (meta.manualFallbackRequired ? ' · Manual fallback required' : '') +
+    (active && canCancelExtraction(j) ? form('CancelExtraction', { moduleId: m.id, jobId: j.id }, '', 'Cancel extraction') : '')
    );
   })
  );
@@ -309,6 +315,7 @@ function renderDocumentReview(a, q, ui, m, active) {
 }
 
 module.exports = {
+ canCancelExtraction,
  isDocumentAction,
  renderDocumentReview
 };

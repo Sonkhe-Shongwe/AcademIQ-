@@ -1,6 +1,7 @@
 "use strict";
 // P9 Windows x64 Ordinary-User Long-Path (> 260 char Win32 MAX_PATH) NTFS Custody + v18 Recovery Verification.
-const { test } = require('node:test');
+const fixtureMode = ['--prepare-installed-v17', '--read-installed-v18'].includes(process.argv[2]);
+const test = fixtureMode ? () => {} : require('node:test').test;
 const assert = require('node:assert/strict');
 const { spawn, spawnSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
@@ -150,6 +151,40 @@ function seedDesktopWorkspace(dataDir, version) {
 function readDatabase(file, read) {
  const database = new DatabaseSync(toWinSqlitePath(file), { readOnly: true });
  try { return read(database); } finally { database.close(); }
+}
+
+if (fixtureMode) {
+ assert.equal(isOrdinaryWindowsUser(), true);
+ const dataDir = path.resolve(process.argv[3]);
+ assert.ok(dataDir.startsWith(path.join(REPO_ROOT, '.academiq-local') + path.sep));
+ if (process.argv[2] === '--prepare-installed-v17') {
+  assert.equal(fs.existsSync(dataDir), false, 'Fresh synthetic v17 directory required');
+  fs.mkdirSync(dataDir);
+  const { priorDb, programme, moduleId, sourceId, revisionId, reminderId } = seedDesktopWorkspace(dataDir, 17);
+  console.log(JSON.stringify({ priorDb, programme, moduleId, sourceId, revisionId, reminderId, ordinaryUser: true }));
+ } else {
+  const prior = JSON.parse(fs.readFileSync(path.resolve(process.argv[4]), 'utf8'));
+  assert.ok(prior.priorDb.startsWith(dataDir + path.sep));
+  const selected = readDatabase(path.join(dataDir, 'desktop-preferences.sqlite'),
+   db => db.prepare('SELECT operation_id,workspace_id FROM desktop_schema_upgrade').get());
+  assert.equal(selected.workspace_id, workspaceId);
+  assert.match(selected.operation_id, /^[a-f0-9-]{36}$/);
+  const fixtureRoot = path.dirname(path.dirname(prior.priorDb));
+  const working = path.join(fixtureRoot, 'fixture-data', 'desktop-upgrades', selected.operation_id, 'target', 'upgrade-' + selected.operation_id, 'working');
+  const activeDb = path.join(working, 'snapshot.sqlite');
+  assert.equal(readDatabase(prior.priorDb, db => db.prepare('PRAGMA user_version').get().user_version), 17);
+  readDatabase(activeDb, db => {
+   assert.equal(db.prepare('PRAGMA user_version').get().user_version, 18);
+   assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check, 'ok');
+   const row = db.prepare('SELECT id,module_id,source_id FROM source_revision WHERE id=?').get(prior.revisionId);
+   assert.deepEqual({ ...row }, { id: prior.revisionId, module_id: prior.moduleId, source_id: prior.sourceId });
+   const operations = db.prepare('SELECT id,generation,state FROM reminder_operation').all();
+   assert.deepEqual(operations.map(row => ({ ...row })), [{ id: prior.reminderId, generation: 1, state: 'UNKNOWN' }]);
+  });
+  assert.deepEqual(fs.readFileSync(path.join(working, 'custody', workspaceId, 'blobs', sha(content) + '.blob')), content);
+  console.log(JSON.stringify({ ordinaryUser: true, priorVersion: 17, currentVersion: 18, originalStoreRetained: true,
+   revisionAndBlobPreserved: true, sameIssuedGenerationRecoveredAsUnknown: true, duplicateOperations: 0 }));
+ }
 }
 
 function interruptedSelection(dataDir, method, args, cut, exitCode) {

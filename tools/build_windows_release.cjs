@@ -25,6 +25,26 @@ function releaseDirectory(buildId) {
  return path.join(LOCAL_ROOT, 'release-builds', buildId);
 }
 
+function cachedMakensis() {
+ return path.join(resolveLocalCacheRoot(), 'p0-native', 'tools', 'nsis-3.13-retry-002', 'extracted', 'nsis-3.13', 'makensis.exe');
+}
+
+function emitInstaller(makensisExe, stageDir, appVersion, setupExe, brandIco) {
+ const result = spawnSync(makensisExe, [
+  '/DINSTALL_ROOT=$LOCALAPPDATA\\AcademIQ',
+  `/DSTAGE_DIR=${stageDir}`,
+  `/DAPP_VERSION=${appVersion}`,
+  `/DOUTPUT_EXE=${setupExe}`,
+  `/DICON_PATH=${brandIco}`,
+  '/DUNINSTALL_KEY=AcademIQ',
+  '/DDISPLAY_NAME=AcademIQ',
+  '/DCREATE_SHORTCUTS=1',
+  path.join(REPO_ROOT, 'src', 'portable', 'packaging', 'academiq_v18_peruser.nsi')
+ ], { encoding: 'utf8', windowsHide: true, timeout: 90000 });
+ if (result.error) throw result.error;
+ if (result.status !== 0) throw Error('MAKENSIS_RELEASE_FAILED:' + result.stderr + result.stdout);
+}
+
 function resolveLocalCacheRoot() {
  const candidates = [];
  if (process.env.ACADEMIQ_LOCAL_CACHE_ROOT) candidates.push(path.resolve(process.env.ACADEMIQ_LOCAL_CACHE_ROOT));
@@ -205,7 +225,7 @@ function buildRelease() {
  const buildId = process.env.ACADEMIQ_RELEASE_BUILD_ID;
  const releaseDir = releaseDirectory(buildId);
  const cacheRoot = resolveLocalCacheRoot();
- const makensisExe = path.join(cacheRoot, 'p0-native', 'tools', 'nsis-3.13-retry-002', 'extracted', 'nsis-3.13', 'makensis.exe');
+ const makensisExe = cachedMakensis();
  const sdkVersion = '10.0.404';
  const sdkPattern = new RegExp('^' + sdkVersion.replaceAll('.', '\\.') + ' \\[(.+)\\]$');
  const sdkLine = execFileSync('dotnet.exe', ['--list-sdks'], {
@@ -308,24 +328,7 @@ function buildRelease() {
  fs.writeFileSync(path.join(stageDir, 'app-manifest.json'), JSON.stringify(appManifest, null, 2) + '\n', 'utf8');
 
  const setupExe = path.join(releaseDir, `academiq-v${appVersion}-setup.exe`);
- const nsiScript = path.join(REPO_ROOT, 'src', 'portable', 'packaging', 'academiq_v18_peruser.nsi');
- const mkRes = spawnSync(
-  makensisExe,
-  [
-   '/DINSTALL_ROOT=$LOCALAPPDATA\\AcademIQ',
-   `/DSTAGE_DIR=${stageDir}`,
-   `/DAPP_VERSION=${appVersion}`,
-   `/DOUTPUT_EXE=${setupExe}`,
-   `/DICON_PATH=${brandIco}`,
-   '/DUNINSTALL_KEY=AcademIQ',
-   '/DDISPLAY_NAME=AcademIQ',
-   '/DCREATE_SHORTCUTS=1',
-   nsiScript
-  ],
-  { encoding: 'utf8', windowsHide: true, timeout: 90000 }
- );
- if (mkRes.error) throw mkRes.error;
- if (mkRes.status !== 0) throw Error('MAKENSIS_RELEASE_FAILED:' + mkRes.stderr + mkRes.stdout);
+ emitInstaller(makensisExe, stageDir, appVersion, setupExe, brandIco);
 
  const releaseManifest = {
   builtAtUtc: new Date().toISOString(),
@@ -357,6 +360,25 @@ function buildRelease() {
 const [action, ...args] = process.argv.slice(2);
 if (action === undefined) {
  buildRelease();
+} else if (action === '--reproduce-at') {
+ assert.equal(args.length, 2, 'Use --reproduce-at <commit> <build-id>');
+ const [revision, buildId] = args;
+ const inputs = pinnedReleaseInputs(revision);
+ const verified = verifyRelease(buildId, inputs);
+ const releaseDir = releaseDirectory(buildId);
+ const manifest = JSON.parse(fs.readFileSync(path.join(releaseDir, 'release-manifest.json'), 'utf8'));
+ const nsis = cachedMakensis();
+ assert.equal(shaFile(nsis), manifest.buildTools.makensisSha256, 'Repeat compiler differs');
+ assert.equal(shaFile(path.join(REPO_ROOT, 'src/portable/packaging/academiq_v18_peruser.nsi')),
+  inputs.digest('src/portable/packaging/academiq_v18_peruser.nsi'), 'Repeat installer template differs');
+ const repeat = path.join(releaseDir, 'reproduction');
+ fs.mkdirSync(repeat);
+ const output = path.join(repeat, verified.installerFile);
+ const stage = path.join(releaseDir, 'stage');
+ emitInstaller(nsis, stage, verified.appVersion, output, path.join(stage, 'academiq.ico'));
+ const repeatSha256 = shaFile(output);
+ assert.equal(repeatSha256, verified.installerSha256, 'Repeat installer bytes differ');
+ console.log(JSON.stringify({ ...verified, repeatSha256, sameStagedInputs: true }, null, 2));
 } else {
  assert.ok(action === '--verify' || action === '--verify-at',
   'Use --verify [build-id] [peer-id] or --verify-at <commit> [build-id] [peer-id]');

@@ -1,7 +1,8 @@
 param(
  [ValidatePattern('^[a-z][a-z0-9-]{2,23}$')][string]$Attempt = ('nwf-' + [Guid]::NewGuid().ToString('N').Substring(0, 10)),
  [ValidatePattern('^[a-z0-9][a-z0-9-]{0,39}$')][Parameter(Mandatory=$true)][string]$BuildId,
- [ValidateSet('Awake','Sleep','Closure','Release','Document','Browser')][string]$Mode = 'Awake',
+ [ValidateSet('Awake','Sleep','Closure','Release','Document','Browser','Acceptance')][string]$Mode = 'Awake',
+ [ValidatePattern('^[a-z0-9][a-z0-9-]{0,39}$')][string]$PriorBuildId,
  [switch]$Offline,
  [switch]$Resume,
  [switch]$Physical,
@@ -26,6 +27,9 @@ function Test-Offline {
 }
 if (($Resume -or $Physical -or $VerifyLocalAI -or $VerifyAwake) -and $Mode -ne 'Closure') { throw 'Resume options are available in Closure mode' }
 if ($ArmOnly -and -not $Physical) { throw 'ArmOnly requires Physical in Closure mode' }
+if (($Mode -eq 'Acceptance') -ne [bool]$PriorBuildId -or ($Mode -eq 'Acceptance' -and $Offline)) {
+ throw 'Acceptance mode requires a retained prior build and uses its own scoped workflows'
+}
 if ($Offline -and $Mode -ne 'Closure' -and -not (Test-Offline)) { throw 'Disconnect networking before this offline target run.' }
 $work = Join-Path $root ".academiq-local\$Attempt"
 $release = Join-Path $root ".academiq-local\release-builds\$BuildId"
@@ -66,7 +70,10 @@ function Start-App($name,$target,$arguments) {
  $stdout = Join-Path $log "$name.out"
  $stderr = Join-Path $log "$name.err"
  $exitFile = Join-Path $log "$name.exit"
- [IO.File]::WriteAllLines($cmd,@('@echo off','setlocal',('set "TEMP='+$temp+'"'),('set "TMP='+$temp+'"'),('"'+$target+'" '+$arguments+' > "'+$stdout+'" 2> "'+$stderr+'"'),('> "'+$exitFile+'" echo %errorlevel%')),[Text.Encoding]::ASCII)
+ $custodyWorker = Join-Path $app 'native\v16_custody_worker.exe'
+ [IO.File]::WriteAllLines($cmd,@('@echo off','setlocal',('set "TEMP='+$temp+'"'),('set "TMP='+$temp+'"'),
+  ('set "ACADEMIQ_V16_CUSTODY_WORKER='+$custodyWorker+'"'),('"'+$target+'" '+$arguments+' > "'+$stdout+'" 2> "'+$stderr+'"'),
+  ('> "'+$exitFile+'" echo %errorlevel%')),[Text.Encoding]::ASCII)
  $desktop.ShellExecute("$env:SystemRoot\System32\cmd.exe",('/d /c ""'+$cmd+'""'),$work,'open',0)
 }
 function Wait-App($name,[int]$seconds=30) {
@@ -135,6 +142,138 @@ function Read-ResourceSample {
  return Get-Content -LiteralPath (Join-Path $work 'resources.jsonl') | Where-Object { $_ } | ForEach-Object { $_ | ConvertFrom-Json }
 }
 function Read-Json($path) { Get-Content -Raw -LiteralPath $path | ConvertFrom-Json }
+function Build-ScopedInstaller($payload,$output,$version,$name) {
+ Check (-not (Test-Path -LiteralPath $output)) 'Scoped installer output already exists'
+ & $nsis "/DINSTALL_ROOT=$app" "/DSTAGE_DIR=$payload" "/DAPP_VERSION=$version" "/DOUTPUT_EXE=$output" "/DUNINSTALL_KEY=$keyName" '/DDISPLAY_NAME=AcademIQ (native workflow test)' "/DICON_PATH=$icon" "/DNOTIFICATION_AUMID=$aumid" $nsi > (Join-Path $log "$name.log")
+ Check ($LASTEXITCODE -eq 0) 'Isolated installer did not build'
+}
+function Read-InstalledStage($name,$command,$origin,$seconds=45) {
+ $script = Join-Path $root 'tests\portable\installed_reminder_workflow.cjs'
+ $node = Join-Path $app 'runtime\node.exe'
+ Start-App $name $node ('--no-warnings "'+$script+'" '+$command+' '+$origin+' "'+(Join-Path $work "$name-data")+'"')
+ Wait-App $name $seconds
+ return (Read-Json (Join-Path $log "$name.out"))
+}
+function Read-InstalledDesktop($name,$arguments) {
+ Start-App $name $exe ($arguments+' --dataDir "'+$userData+'"')
+ Wait-App $name 22
+ return (Read-Json (Join-Path $log "$name.out"))
+}
+function Read-Interactive($name) {
+ $timer = [Diagnostics.Stopwatch]::StartNew()
+ $url = Open-Workspace $name
+ $first = $timer.ElapsedMilliseconds
+ $proof = Read-InstalledStage "$name-rendered" installed-interactive $url
+ return [ordered]@{ origin=$url; launcherToListenUpperMs=$first; launcherToRenderedUpperMs=$timer.ElapsedMilliseconds; observed=$proof }
+}
+function Invoke-BoundedAcceptance($manifest) {
+ function Record-Stage($stageName) { $result.stage=$stageName; Save }
+ $priorRoot = Join-Path $root ".academiq-local\release-builds\$PriorBuildId"
+ $priorStage = Join-Path $priorRoot 'stage'
+ $priorManifest = Read-Json (Join-Path $priorRoot 'release-manifest.json')
+ $priorInstaller = Join-Path $work 'AcademIQ-prior-scope.exe'
+ $legacyFixture = Join-Path $root 'tests\portable\p9_windows_long_path_custody.test.cjs'
+
+ Record-Stage 'SCOPED_INSTALL'
+ Check ((Get-FileHash -LiteralPath (Join-Path $priorRoot $priorManifest.installerFile)).Hash -ieq $priorManifest.installerSha256) 'Retained prior installer hash mismatch'
+ Build-ScopedInstaller $priorStage $priorInstaller $priorManifest.appVersion 'nsis-prior'
+ Build-ScopedInstaller $stage $installer $manifest.appVersion 'nsis-current'
+ $result.steps.installer = [ordered]@{ priorScopedSha256=(Get-FileHash -LiteralPath $priorInstaller).Hash.ToLowerInvariant()
+  scopedInstallerSha256=(Get-FileHash -LiteralPath $installer).Hash.ToLowerInvariant() }
+ Save
+ Start-App prior-install $priorInstaller '/S'
+ Wait-App prior-install
+ Check ((Get-ItemProperty -LiteralPath $key).InstallLocation -ceq $app) 'Prior scoped registration differs'
+ $priorJs = 'app\src\portable\workspace\bundle\academiq-v2.js'
+ Check ((Get-FileHash -LiteralPath (Join-Path $app $priorJs)).Hash -ieq $priorManifest.components.bundleJsSha256) 'Prior installed JavaScript differs'
+ $node = Join-Path $app 'runtime\node.exe'
+ Start-App seed-v17 $node ('--no-warnings "'+$legacyFixture+'" --prepare-installed-v17 "'+$userData+'"')
+ Wait-App seed-v17
+ Check ((Read-Json (Join-Path $log 'seed-v17.out')).ordinaryUser) 'Prior userdata fixture did not run under an ordinary token'
+
+ Record-Stage 'SCOPED_UPGRADE'
+ Start-App upgrade $installer '/S'
+ Wait-App upgrade
+ $keyState = Get-ItemProperty -LiteralPath $key
+ Check ($keyState.InstallLocation -ceq $app -and $keyState.DisplayVersion -ceq $manifest.appVersion) 'Current scoped registration differs'
+ $entries = @(Get-Content -LiteralPath (Join-Path $release 'SHA256SUMS.txt') | Where-Object { $_ -match '^[a-f0-9]{64}  stage/' })
+ $installedFiles = @(Get-ChildItem -LiteralPath $app -Recurse -File)
+ Check ($installedFiles.Count -eq ($entries.Count + 1) -and (Test-Path -LiteralPath (Join-Path $app 'uninstall.exe'))) 'Installed inventory entry count differs'
+ foreach ($entry in $entries) {
+  $expectedHash,$relative = $entry -split '  stage/',2
+  Check ((Get-FileHash -LiteralPath (Join-Path $app $relative)).Hash -ieq $expectedHash) 'Installed file differs from the verified stage'
+ }
+ $result.steps.payload = [ordered]@{ releaseInstallerSha256=$manifest.installerSha256; scopedInstallerSha256=$result.steps.installer.scopedInstallerSha256
+  installedLicenseSha256=$manifest.components.licenseBundleSha256; installedFilesMatched=$entries.Count; priorPayloadDifferent=($priorManifest.components.bundleJsSha256 -ne $manifest.components.bundleJsSha256) }
+ Save
+
+ Record-Stage 'CURRENT_LAUNCH'
+ $cold = Read-Interactive 'current-cold'
+ Stop-Workspace
+ Start-App verify-v18 $node ('--no-warnings "'+$legacyFixture+'" --read-installed-v18 "'+$userData+'" "'+(Join-Path $log 'seed-v17.out')+'"')
+ Wait-App verify-v18
+ $result.steps.installed = Read-Json (Join-Path $log 'verify-v18.out')
+ $result.steps.cold = $cold | Select-Object -Property launcherToListenUpperMs,launcherToRenderedUpperMs,observed
+ $result.steps.backup = Read-InstalledDesktop 'backup' 'backup-workspace --backup-id before-workers'
+ Check ($result.steps.backup.state -eq 'VERIFIED') 'Private backup was not verified'
+ Save
+
+ Record-Stage 'CURRENT_WORKERS'
+ try {
+  $warm = Read-Interactive 'current-warm'
+  $result.steps.warm = $warm | Select-Object -Property launcherToListenUpperMs,launcherToRenderedUpperMs,observed
+  $sampler = Start-ResourceSample
+  Start-Sleep -Milliseconds 850
+  $idle = @(Read-ResourceSample | Where-Object kind -eq 'sample')
+  Check ($idle.Count -ge 3) 'Installed idle sample incomplete'
+  $result.steps.workers = Read-InstalledStage 'workers' installed-workers $warm.origin 60
+  Stop-Workspace
+  Check ($sampler.WaitForExit(5000) -and $sampler.ExitCode -eq 0) 'Installed process-tree sampler did not settle'
+  $samples = Read-ResourceSample | Where-Object kind -eq 'summary' | Select-Object -Last 1
+  Check ($null -ne $samples -and $samples.samples -gt $idle.Count) 'Installed workload sample incomplete'
+  $idlePeak = ($idle | Measure-Object -Property treePrivateBytes -Maximum).Maximum
+  $idleFloor = ($idle | Measure-Object -Property treePrivateBytes -Minimum).Minimum
+  $result.steps.resources = [ordered]@{idleSamples=$idle.Count; idlePeakPrivateBytes=$idlePeak; idleFloorPrivateBytes=$idleFloor; workload=$samples}
+  Check ($idlePeak -le 350000000 -and $samples.minAvailPhysBytes -ge 500000000) 'Installed resource limits exceeded'
+  Check (($samples.peakTreePrivateBytes - $idleFloor) -lt 500000000) 'Installed specialist private memory delta exceeded 500 MB'
+ } catch {
+  $result.workerFailure = $_.Exception.Message
+  Stop-Workspace
+ }
+ Save
+
+ Record-Stage 'SHIPPED_RECOVERY'
+ $restored = Read-InstalledDesktop 'restore-prior' 'restore-workspace --backup-id before-workers --confirm restore'
+ Check ($restored.state -eq 'RESTORED' -and $restored.previousBackupId -match '^before-[a-f0-9-]{36}$') 'Backup activation missing recovery receipt'
+ $restoredRead = Read-Interactive 'restore-readback'
+ Check (@($restoredRead.observed.programmes).Count -eq 1) 'Private backup did not select the prior workspace'
+ Check ($restoredRead.observed.programmes[0].id -ceq $cold.observed.programmes[0].id) 'Private backup changed programme identity'
+ Stop-Workspace
+ $rollback = Read-InstalledDesktop 'restore-rollback' ('restore-workspace --backup-id '+$restored.previousBackupId+' --confirm restore')
+ Check ($rollback.state -eq 'RESTORED') 'Pre-restore backup did not activate'
+ $origin = Open-Workspace 'rollback-readback'
+ $data = Invoke-WebRequest -UseBasicParsing ($origin+'/') -TimeoutSec 8
+ Check ($data.StatusCode -eq 200 -and $data.Content.Contains('Recovered curriculum workspace')) 'Recovered current store could not reopen'
+ if ($result.steps.workers) { Check ($data.Content.Contains('Windows verification programme')) 'Restore-back did not recover the new programme' }
+ $result.steps.recovery = [ordered]@{ selectedPrior=$true; retainedProgrammeId=$true; previousBackupActivated=$true; currentRecordsVerified=[bool]$result.steps.workers }
+ Save
+
+ Record-Stage 'NATIVE_IDENTITY'
+ $native = Read-InstalledStage 'identity' installed-identity $origin 45
+ Stop-Workspace
+ $readback = Read-Bridge 'identity-readback' query-history
+ $shortcut = Join-Path ([Environment]::GetFolderPath('Programs')) ("AcademIQ PerUser $aumid.lnk")
+ $shellShortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
+ $nativeKey = "HKCU:\Software\Classes\AppUserModelId\$aumid"
+ Check ($readback.ok -and $readback.aumid -ceq $aumid -and $readback.setting -eq 'Enabled') 'Scoped Windows identity readback unavailable'
+ Check ((Test-Path -LiteralPath $shortcut) -and $shellShortcut.TargetPath -ieq $exe -and (Get-ItemProperty -LiteralPath $nativeKey).DisplayName -ceq $notificationName) 'Scoped native shortcut or registration differs'
+ Check (@($readback.scheduled | Where-Object { $_.tag -ceq $native.tag -and $_.group -ceq $group }).Count -eq 1) 'Expected one pending generation for cleanup'
+ $result.steps.nativeIdentity = [ordered]@{ installedShortcutMatches=$true; registryMatches=$true; winRtReadback=$true; pendingExact=1 }
+ $result.steps.preferencesBeforeUninstall = (Get-FileHash -LiteralPath (Join-Path $userData 'desktop-preferences.sqlite')).Hash
+ Save
+ if ($result.workerFailure) { throw $result.workerFailure }
+ $result.stage = 'COMPLETE'
+}
 function Read-Previous($manifest) {
  if (Test-Path -LiteralPath $statePath) {
   $previous = Read-Json $statePath
@@ -169,8 +308,7 @@ function Ensure-Installed($manifest) {
  } else {
   Check (-not (Test-Path -LiteralPath $app)) 'Unregistered install directory requires reconciliation'
   if (-not (Test-Path -LiteralPath $installer)) {
-   & $nsis "/DINSTALL_ROOT=$app" "/DSTAGE_DIR=$stage" "/DAPP_VERSION=2.0.0" "/DOUTPUT_EXE=$installer" "/DUNINSTALL_KEY=$keyName" '/DDISPLAY_NAME=AcademIQ (native workflow test)' "/DICON_PATH=$icon" "/DNOTIFICATION_AUMID=$aumid" $nsi > (Join-Path $log 'nsis.log')
-   Check ($LASTEXITCODE -eq 0) 'Isolated installer did not build'
+   Build-ScopedInstaller $stage $installer $manifest.appVersion 'nsis'
   } else {
    $priorPayload = if ($result.steps.payload) { $result.steps.payload } elseif ($result.steps.installer) { $result.steps.installer } else { (Read-Json (Join-Path $work 'receipt.json')).steps.payload }
    Check ((Get-FileHash -LiteralPath $installer).Hash -ieq $priorPayload.scopedInstallerSha256) 'Retained isolated installer hash mismatch'
@@ -411,6 +549,10 @@ try {
   -not (Test-Path -LiteralPath $app) -and -not (Test-Path -LiteralPath $key)) { return }
  $admitted = $true
  Save
+ if ($Mode -eq 'Acceptance') {
+  Invoke-BoundedAcceptance $manifest
+  return
+ }
  Ensure-Installed $manifest
  $result.stage = 'PRODUCT_WORKFLOW'
  Save
@@ -567,6 +709,13 @@ try {
    Check (-not (Test-Path -LiteralPath "HKCU:\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\$aumid")) 'Scoped uninstall left notification settings'
    Check (Test-Path -LiteralPath $userData) 'Scoped uninstall removed user data'
    $result.steps.uninstall = [ordered]@{ registryRemoved=$true; installDirectoryRemoved=$true; registeredAtUninstall=$registeredAtUninstall; scopedNativeCleanupVerified=$registeredAtUninstall; userDataPreserved=$true }
+   if ($Mode -eq 'Acceptance' -and $result.steps.nativeIdentity) {
+    $shortcut = Join-Path ([Environment]::GetFolderPath('Programs')) ("AcademIQ PerUser $aumid.lnk")
+    Check (-not (Test-Path -LiteralPath $shortcut)) 'Scoped uninstall left the native shortcut'
+    Check ((Get-FileHash -LiteralPath (Join-Path $userData 'desktop-preferences.sqlite')).Hash -ceq $result.steps.preferencesBeforeUninstall) 'Uninstall changed private user preferences'
+    $result.steps.uninstall.shortcutRemoved = $true
+    $result.steps.uninstall.userPreferencesUnchanged = $true
+   }
   }
  } catch {
   $result.stage='STOP'

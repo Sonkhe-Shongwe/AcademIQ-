@@ -3,6 +3,7 @@
 // grounded candidate-only output) alongside mandatory offline manual and deterministic rule-based fallback.
 const path = require('node:path');
 const { createHash } = require('node:crypto');
+const { setTimeout: delay } = require('node:timers/promises');
 const { CommandError } = require('./command_boundary.cjs');
 const { fileIO, MAX } = require('./file_custody.cjs');
 const { extractPagesFromBytes, unsupportedTextCandidate } = require('./document_extraction.cjs');
@@ -155,6 +156,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
  if (options.custodyScope !== undefined && typeof options.custodyScope !== 'function') fail('INVALID_INPUT');
  const custodyScope = options.custodyScope ?? (fn => fn());
  const runTx = fn => custodyScope(() => store.transaction(workspaceId, fn));
+ const activeProposals = new Map();
  const runner = createAiWorkerRunner({
   workerCommand: options.workerCommand,
   workerScript: options.workerScript,
@@ -296,7 +298,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   });
   if (pre.replay) return pre.replay;
 
-  if (runner.hasActiveJob()) fail('RESOURCE_LIMIT');
+  if (activeProposals.size) fail('RESOURCE_LIMIT');
 
   // Preflight memory budget check before writing RUNNING job or launching child worker
   if (!testFaultProbe) {
@@ -313,11 +315,6 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   const bytes = readVerifiedBlob(pre.target.rev);
   if (bytes.length > RESOURCE_BUDGET.maxInputBytes) fail('RESOURCE_LIMIT');
   const usePdfReader = pre.target.rev.media_type === 'application/pdf';
-  let pdfReadFailure = null;
-  const doc = usePdfReader
-   ? await readPdfText(bytes).catch(() => { pdfReadFailure = 'PDF_READER_FAILED'; return null; })
-   : extractPagesFromBytes(bytes, pre.target.rev.media_type);
-  if (usePdfReader && runner.hasActiveJob()) fail('RESOURCE_LIMIT');
 
   const jobCommandId = input.commandId + '-begin';
   const began = runTx(tx => {
@@ -357,9 +354,32 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   });
   if (began.replay) return began.replay;
 
+  const controller = new AbortController();
+  const { promise: settled, resolve } = Promise.withResolvers();
+  activeProposals.set(began.jobId, { controller, settled });
+  try {
+   return await runProposal(input, pre, versions, reqDigest, began, bytes, usePdfReader, controller.signal);
+  } finally {
+   activeProposals.delete(began.jobId);
+   resolve();
+  }
+ }
+
+ async function runProposal(input, pre, versions, reqDigest, began, bytes, usePdfReader, signal) {
+  let doc;
+  let pdfFailure;
+  if (usePdfReader) {
+   try { doc = await readPdfText(bytes, { signal }); }
+   catch (error) { pdfFailure = error; }
+  } else doc = extractPagesFromBytes(bytes, pre.target.rev.media_type);
+
   let runOutcome;
-  if (usePdfReader && (pdfReadFailure || doc.unsupportedReason)) {
-   runOutcome = { ok: false, failureCode: pdfReadFailure ?? doc.unsupportedReason, reaped: true };
+  if (signal.aborted) {
+   runOutcome = { ok: false, terminalReason: 'CANCELLED', failureCode: 'CANCELLED_BY_USER', reaped: pdfFailure?.reaped ?? !!doc };
+  } else if (usePdfReader && (pdfFailure || doc.unsupportedReason)) {
+   runOutcome = { ok: false, failureCode: pdfFailure ? 'PDF_READER_FAILED' : doc.unsupportedReason, reaped: pdfFailure?.reaped ?? !!doc };
+  } else if (runTx(tx => tx.academic.readAiConsent(input.consentReceiptId)?.state) !== 'GRANTED') {
+   runOutcome = { ok: false, failureCode: 'CONSENT_REVOKED', reaped: true };
   } else if (testFaultProbe) {
    let probeOut;
    let failureCode = 'PROVIDER_UNAVAILABLE';
@@ -386,7 +406,8 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
     pages: doc.pages,
     predictedPeakBytes: provider.predictedPeakBytes,
     reserveBytes: options.reserveBytes ?? RESOURCE_BUDGET.minSystemReserveBytes,
-    maxIncrementalBytes: options.maxIncrementalBytes ?? RESOURCE_BUDGET.maxIncrementalBytes
+    maxIncrementalBytes: options.maxIncrementalBytes ?? RESOURCE_BUDGET.maxIncrementalBytes,
+    signal
    });
    if (runOutcome.ok) {
     const check = validateAiCandidates(runOutcome.candidates, doc.pages, custodyRoot);
@@ -410,24 +431,10 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
     expectedVersions: { ...Object.fromEntries(versions), [workspaceId]: wv },
     payload: { moduleId: input.moduleId, operation: input.operation }
    };
-   const jobRow = tx.academic.jobById(began.jobId);
-   if (jobRow && jobRow.state === 'CANCELLED') {
-    const cancelled = Object.freeze({
-     ok: false,
-     jobId: began.jobId,
-     state: 'CANCELLED',
-     failureCode: 'CANCELLED_BY_USER',
-     manualFallbackRequired: true,
-     fallbackRequired: true,
-     candidateCount: 0,
-     confirmedMutationsApplied: 0,
-     externalTransferOccurred: false,
-     paidFallbackOccurred: false,
-     costUsd: 0,
-     telemetry: runOutcome.telemetry ?? null
-    });
-    tx.writeReceipt(input.commandId, { operation: 'RequestOrganizationProposal', digest: reqDigest, result: cancelled });
-    return cancelled;
+   if (signal.aborted) {
+    runOutcome = { ...runOutcome, ok: false, terminalReason: 'CANCELLED', failureCode: 'CANCELLED_BY_USER' };
+   } else if (tx.academic.readAiConsent(input.consentReceiptId)?.state !== 'GRANTED') {
+    runOutcome = { ...runOutcome, ok: false, failureCode: 'CONSENT_REVOKED' };
    }
 
    if (!runOutcome.ok) {
@@ -445,6 +452,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
        providerMode: 'LOCAL_AI_FALLBACK',
        manualFallbackRequired: true,
        reaped: !!runOutcome.reaped,
+       ...(runOutcome.telemetry ? { telemetry: runOutcome.telemetry } : {}),
        externalTransferOccurred: false,
        paidFallbackOccurred: false,
        costUsd: 0
@@ -509,11 +517,27 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   });
  }
 
- function cancelProposal({ commandId, jobId, expectedVersions }) {
-  if (!ID_RE.test(String(commandId ?? '')) || !ID_RE.test(String(jobId ?? ''))) fail('INVALID_INPUT');
+ async function cancelProposal({ commandId, moduleId, jobId, expectedVersions }) {
+  if (![commandId, moduleId, jobId].every(value => ID_RE.test(String(value ?? '')))) fail('INVALID_INPUT');
   const versions = normalizeVersions(expectedVersions);
-  const reqDigest = sha256(canonical({ op: 'CancelProposal', workspaceId, commandId, jobId, expectedVersions: Object.fromEntries(versions) }));
-  runner.cancelActive();
+  const reqDigest = sha256(canonical({ op: 'CancelProposal', workspaceId, commandId, moduleId, jobId, expectedVersions: Object.fromEntries(versions) }));
+  const replay = runTx(tx => {
+   const prior = tx.readReceipt(commandId);
+   if (prior) {
+    if (prior.digest !== reqDigest) fail('IDEMPOTENCY_MISMATCH');
+    return prior.result;
+   }
+   const row = tx.academic.jobById(jobId);
+   if (!row || row.module_id !== moduleId || row.adapter_version !== provider.id + '@' + provider.version) fail('PERMISSION_DENIED');
+   if (!versions.some(([key]) => key === workspaceId) || versions.some(([key, version]) => tx.getVersion(key) !== version)) fail('STALE_VERSION');
+   if (row.state !== 'RUNNING') fail('CONFLICT');
+   return null;
+  });
+  if (replay) return replay;
+  const active = activeProposals.get(jobId);
+  if (!active) fail('CONFLICT');
+  active.controller.abort();
+  if (!await Promise.race([active.settled.then(() => true), delay(4500, false, { ref: false })])) fail('WORKER_BUSY');
   return runTx(tx => {
    const prior = tx.readReceipt(commandId);
    if (prior) {
@@ -521,18 +545,11 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
     return prior.result;
    }
    const row = tx.academic.jobById(jobId);
-   if (!row) fail('PERMISSION_DENIED');
-   if (versions.some(([k, v]) => tx.getVersion(k) !== v)) fail('STALE_VERSION');
-   const cancelCmd = {
-    workspaceId,
-    commandId,
-    operation: 'CancelProposal',
-    expectedVersions: Object.fromEntries(versions),
-    payload: { jobId }
-   };
-   const res = tx.academic.cancelExtractionJob(cancelCmd, jobId, { reaped: true });
-   tx.writeReceipt(commandId, { operation: 'CancelProposal', digest: reqDigest, result: res });
-   return res;
+   if (row?.state !== 'CANCELLED') fail('CONFLICT');
+   const { reaped, failureCode } = JSON.parse(row.limits_json);
+   const result = Object.freeze({ jobId, moduleId, state: row.state, reaped: reaped === true, failureCode });
+   tx.writeReceipt(commandId, { operation: 'CancelProposal', digest: reqDigest, result });
+   return result;
   });
  }
 

@@ -40,17 +40,23 @@ function parsePdfTextResult(raw, expectedSha256) {
  return { pages: result.pages, imageOnly: characters === 0, unsupportedReason: reason, peakRssBytes: result.peakRssBytes };
 }
 
-function readPdfText(bytes) {
+function readPdfText(bytes, { signal } = {}) {
  const expectedSha256 = createHash('sha256').update(bytes).digest('hex');
  return new Promise((resolve, reject) => {
+  let outcome;
   const reader = execFile(process.execPath, PDF_READER_ARGS, {
-   env: {}, timeout: 5000, killSignal: 'SIGKILL', maxBuffer: 1024 * 1024, windowsHide: true
+   env: {}, timeout: 5000, signal, killSignal: 'SIGKILL', maxBuffer: 1024 * 1024, windowsHide: true
   }, (error, stdout) => {
-   if (error) {
-    reject(Error('PDF_READER_FAILED'));
+   outcome = { error, stdout };
+  });
+  reader.once('close', () => {
+   if (outcome?.error || !outcome) {
+    const failure = Error(signal?.aborted ? 'CANCELLED_BY_USER' : 'PDF_READER_FAILED');
+    failure.reaped = reader.pid !== undefined && (reader.exitCode !== null || reader.signalCode !== null);
+    reject(failure);
     return;
    }
-   try { resolve(parsePdfTextResult(stdout, expectedSha256)); }
+   try { resolve(parsePdfTextResult(outcome.stdout, expectedSha256)); }
    catch (resultError) { reject(resultError); }
   });
   reader.stdin.on('error', () => {});

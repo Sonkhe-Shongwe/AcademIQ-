@@ -7,6 +7,7 @@ const { parseCommitmentLabel, classifySession, classifyDeadline } = require('../
 const { capacity } = require('./calendar_capacity.cjs');
 const { view: calendarView, url: calendarUrl, local: calendarLocal, taskLabels } = require('./calendar_ui.cjs');
 const { sourceTopic } = require('./curriculum_ui.cjs');
+const { canCancelExtraction } = require('./document_review_ui.cjs');
 
 function describeCalendarRule(r) {
  if (!r) return '';
@@ -557,7 +558,8 @@ function buildModuleDetailData(a, q, ui, m, g, ticket) {
    revisions.push({ ...r, sourceTitle: s.title, startExtractionTicket: active ? ticket('StartExtraction', { moduleId: m.id, sourceRevisionId: r.id }) : null });
   }
  }
- const jobs = a.listExtractionJobs(m.id, '', 50).map(j => ({ ...j, limits: safeJsonParse(j.limits_json, {}) }));
+ const jobs = a.listExtractionJobs(m.id, '', 50).map(j => ({ ...j, limits: safeJsonParse(j.limits_json, {}),
+  cancelTicket: active && canCancelExtraction(j) ? ticket('CancelExtraction', { moduleId: m.id, jobId: j.id }) : null }));
  const candidates = a.candidatesWithAnchors(m.id, '', 80).map(c => ({
   ...c,
   value: safeJsonParse(c.value_json, {}),
@@ -617,7 +619,9 @@ function buildModuleDetailData(a, q, ui, m, g, ticket) {
  // Local AI
  const provider = ui.organization.provider;
  const activeConsent = a.activeAiConsent ? a.activeAiConsent(m.id, provider.id, provider.modelDigest) : null;
- const aiJobs = jobs.filter(j => j.adapter_version.startsWith(provider.id));
+ const aiJobs = jobs.filter(j => j.adapter_version.startsWith(provider.id)).map(j => ({ ...j,
+  cancelTicket: j.state === 'RUNNING' && j.adapter_version === provider.id + '@' + provider.version
+   ? ticket('CancelProposal', { moduleId: m.id, jobId: j.id }) : null }));
  const orgCandidates = candidates.filter(c => c.field.startsWith('curriculum.') || c.field.startsWith('assessment.') || c.field === 'organization.checklist' || c.field === 'document.text_layer');
 
  let moduleImpact = null;

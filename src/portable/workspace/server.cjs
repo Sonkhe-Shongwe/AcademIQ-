@@ -110,6 +110,17 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
    await documents.coordinator.startExtraction({commandId:t.commandId,moduleId:c.moduleId,sourceRevisionId:c.sourceRevisionId,expectedVersions:expected});
    return link('module',c.moduleId);
   }
+  if(action==='CancelExtraction'){
+   const expected=store.transaction(w,tx=>{
+    if(tx.getVersion(w)!==t.version)throw Error('STALE_VERSION');
+    const job=tx.academic.jobById(c.jobId);
+    if(!job||job.module_id!==c.moduleId)throw Error('PERMISSION_DENIED');
+    if(!documentReviewUI.canCancelExtraction(job))throw Error('CONFLICT');
+    return {[w]:t.version};
+   });
+   await documents.coordinator.cancelJob({commandId:t.commandId,jobId:c.jobId,expectedVersions:expected});
+   return '/?area=documents&module='+encodeURIComponent(c.moduleId);
+  }
   if(action==='ReviewCandidate'){
    const decision=one('decision'),rationale=one('rationale',true);
    const expected=store.transaction(w,tx=>{if(tx.getVersion(w)!==t.version)throw Error('STALE_VERSION');return Object.fromEntries(tx.academic.candidateAffected(c.candidateId).map(k=>[k,tx.getVersion(k)]));});
@@ -237,8 +248,8 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
    return link('module',c.moduleId);
   }
   if(action==='CancelProposal'){
-   organization.service.cancelProposal({commandId:t.commandId,jobId:c.jobId,expectedVersions:modExpected});
-   return link('module',c.moduleId);
+   await organization.service.cancelProposal({commandId:t.commandId,moduleId:c.moduleId,jobId:c.jobId,expectedVersions:modExpected});
+   return '/?area=organisation&module='+encodeURIComponent(c.moduleId);
   }
   throw Error('INVALID_FORM');
  }

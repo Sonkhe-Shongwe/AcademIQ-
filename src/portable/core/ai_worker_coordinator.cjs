@@ -80,7 +80,8 @@ function createAiWorkerRunner({
   pages,
   predictedPeakBytes,
   reserveBytes = RESOURCE_BUDGET.minSystemReserveBytes,
-  maxIncrementalBytes = RESOURCE_BUDGET.maxIncrementalBytes
+  maxIncrementalBytes = RESOURCE_BUDGET.maxIncrementalBytes,
+  signal
  }) {
   if (activeJob) {
    return Promise.resolve({ ok: false, terminalReason: 'CONCURRENCY_LIMIT', failureCode: 'RESOURCE_LIMIT', candidates: [] });
@@ -138,16 +139,9 @@ function createAiWorkerRunner({
     try { child.kill('SIGKILL'); } catch {}
    }
 
-   const handle = {
-    child,
-    cancel: () => {
-     if (!finished && !terminalReason) {
-      terminalReason = 'CANCELLED';
-      try { child.kill('SIGTERM'); } catch {}
-     }
-    }
-   };
-   activeJob = handle;
+   const cancel = () => killChild('CANCELLED');
+   activeJob = child;
+   signal?.addEventListener('abort', cancel, { once: true });
 
    const inspectSample = ({ workerRssBytes, workerPrivateBytes, aggregateBytes, freeBytes }) => {
     if (finished) return;
@@ -224,6 +218,7 @@ function createAiWorkerRunner({
    child.stdin.on('error', () => {}); // A closed input pipe is settled with the child's exit and output.
 
    child.once('close', async code => {
+    signal?.removeEventListener('abort', cancel);
     clearTimeout(timer);
     clearTimeout(sampleTimer);
     clearInterval(pollTimer);
@@ -345,6 +340,7 @@ function createAiWorkerRunner({
     }
    });
 
+   if (signal?.aborted) cancel();
    if (requireLiveWorkerSample) {
     sampleTimer = setTimeout(() => killChild('MONITOR_UNAVAILABLE'), 1500);
    } else issueInput();
@@ -353,14 +349,7 @@ function createAiWorkerRunner({
 
  return Object.freeze({
   runJob,
-  hasActiveJob: () => activeJob !== null,
-  cancelActive() {
-   if (activeJob) {
-    activeJob.cancel();
-    return true;
-   }
-   return false;
-  }
+  hasActiveJob: () => activeJob !== null
  });
 }
 

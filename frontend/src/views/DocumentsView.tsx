@@ -411,7 +411,9 @@ export function ModuleDocumentsSection({
                       ) : (
                         <ul className="clean-list">
                           {current.revisions.map((r: any) => {
-                            const lastJob = current.jobs.filter((j: any) => j.revision_id === r.id).at(-1);
+                            const revisionJobs = current.jobs.filter((j: any) => j.revision_id === r.id);
+                            const running = revisionJobs.find((j: any) => j.cancelTicket);
+                            const lastJob = running ?? revisionJobs.at(-1);
                             return (
                               <li key={r.id} className="row-card">
                                 <div>
@@ -420,7 +422,9 @@ export function ModuleDocumentsSection({
                                     Rev {r.id} · {lastJob ? `Last run: ${lastJob.state}` : 'No extraction run shown'}
                                   </small>
                                 </div>
-                                {active && (
+                                {running ? (
+                                  <SignedForm ticket={running.cancelTicket} submitLabel="Cancel extraction" submitVariant="secondary" submitSize="sm" />
+                                ) : active && (
                                   <SignedForm
                                     ticket={r.startExtractionTicket}
                                     submitLabel="Run bounded extraction"
