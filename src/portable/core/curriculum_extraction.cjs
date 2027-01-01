@@ -1,10 +1,12 @@
 'use strict';
 
+const { READING_LABEL } = require('./curriculum_alignment.cjs');
+
 const CURRICULUM_VERSION = 'structured-curriculum-v1';
 const MAX_CURRICULUM_PAGES = 1200;
 const MAX_CURRICULUM_CANDIDATES = 2000;
 const MAX_EVIDENCE_LINE = 420;
-const KINDS = new Set(['CHAPTER', 'UNIT', 'TOPIC', 'OBJECTIVE', 'CONCEPT']);
+const KINDS = new Set(['CHAPTER', 'UNIT', 'TOPIC', 'OBJECTIVE', 'CONCEPT', 'PRESCRIPTION']);
 const FIELD = kind => 'curriculum.' + kind.toLowerCase();
 
 const ACT = /^(?:analyse|analyze|apply|assess|build|calculate|classify|compare|construct|create|define|demonstrate|derive|describe|design|determine|differentiate|discuss|distinguish|draw|evaluate|explain|formulate|identify|illustrate|implement|interpret|list|measure|model|name|outline|predict|prove|recognize|recognise|relate|represent|select|solve|summari[sz]e|trace|understand|recognise|know|use|validate|verify|write)\b/i;
@@ -21,6 +23,7 @@ function columnKind(cell) {
  if (/^(?:chapter|chapter title)$/i.test(label)) return 'CHAPTER';
  if (/^(?:unit|unit title|module unit)$/i.test(label)) return 'UNIT';
  if (/^(?:topic|topics|section|topic or section)$/i.test(label)) return 'TOPIC';
+ if (/^(?:prescribed|required|assigned) (?:chapters?|reading)$/i.test(label)) return 'PRESCRIPTION';
  if (OUTCOME_HEADING.test(label) || /^(?:learning )?(?:objective|outcome)$/i.test(label)) return 'OBJECTIVE';
  if (CONCEPT_HEADING.test(label) || /^(?:concept|concepts|term|terms)$/i.test(label)) return 'CONCEPT';
  return null;
@@ -147,7 +150,7 @@ function createCurriculumExtractor() {
      if (!kind || !cell || /^(?:-|\u2014|TBA|n\/a)$/i.test(cell)) continue;
      const locator = { ...location, columnIndex: index };
      if (kind === 'CONCEPT') concepts(cell, line, locator);
-     else if (kind === 'OBJECTIVE') emit(kind, cell, line, locator);
+     else if (kind === 'OBJECTIVE' || kind === 'PRESCRIPTION') emit(kind, cell, line, locator);
      else setHeading(kind, cell, line, locator, false);
     }
     return;
@@ -156,6 +159,7 @@ function createCurriculumExtractor() {
   table = null;
   const markdown = /^#{1,6}\s+(.+?)\s*#*$/.exec(line);
   const body = markdown?.[1] ?? line;
+  if (READING_LABEL.test(body)) { emit('PRESCRIPTION', body, line, location); mode = null; return; }
   if (OUTCOME_HEADING.test(body)) { mode = 'OBJECTIVE'; return; }
   if (CONCEPT_HEADING.test(body)) { mode = 'CONCEPT'; return; }
   if (NON_CURRICULUM.test(body)) { mode = null; return; }

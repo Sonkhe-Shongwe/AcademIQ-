@@ -1,6 +1,6 @@
 # AcademIQ | Current status and scorecard
 
-Updated 2027-01-01 following EV-0523. This scorecard distinguishes the independently accepted v2.0.0 baseline from ongoing product refinement. It does not award new acceptance or alter the original denominator.
+Updated 2027-01-01 following EV-0524. This scorecard distinguishes the independently accepted v2.0.0 baseline from ongoing product refinement. It does not award new acceptance or alter the original denominator.
 
 ## Active product refinement
 
@@ -10,7 +10,8 @@ Updated 2027-01-01 following EV-0523. This scorecard distinguishes the independe
 | --- | --- |
 | BF-01: scoped multi-document analysis | Bounded engineering verification, 12 targeted backend checks and ordinary-user Chrome journey. [EV-0522](design/PRODUCT_REFINEMENT_CURRENT.md#bf-01-checkpoint-ev-0522) |
 | BF-02: grounded curriculum extraction | Bounded engineering verification, 20 targeted checks and a synthetic 420-page textbook with 1,694 reviewable suggestions. [EV-0523](design/PRODUCT_REFINEMENT_CURRENT.md#bf-02-checkpoint-ev-0523) |
-| BF-03: cross-source mapping | Next: match prescribed chapter identifiers and objectives to syllabus or Tutorial Letter 101 evidence, with both anchors and explicit ambiguity. |
+| BF-03: cross-source mapping | Bounded engineering verification of chapter and objective matching, dual anchors, abstention and signed review. [EV-0524](design/PRODUCT_REFINEMENT_CURRENT.md#bf-03-checkpoint-ev-0524) |
+| BF-04: intelligent module setup | Next. Construct a reviewable hierarchy from grounded and reviewed evidence, then confirm it atomically. |
 | BF-04 through BF-11 | Remaining objectives in the canonical sequence; no new acceptance awarded here. |
 | Independent enhancement acceptance | Pending; EV-0521 credit is not inherited by the new features. |
 
@@ -69,7 +70,7 @@ The adopted matrices retain the original check identities and denominators, cond
 
 ## Constraints and decisive next work
 
-Continue BF-03 under the existing portable A6 authority and recorded backend-first sequence. Preserve the confirmed-record boundary, source provenance, privacy and R0. Automate targeted verification and reuse matching evidence; owner participation only where indispensable. No new project, installer replay, production-native commitment, paid service, CI activation, private-data transfer, deployment, release or A7 authorization. Preserve existing grants and their consumed status. Visual redesign follows functional verification; the owner reviews the working app before final packaging or portfolio preparation. Signing and public distribution remain suspended.
+Continue BF-04 under the existing portable A6 authority and recorded backend-first sequence. Preserve the confirmed-record boundary, source provenance, privacy and R0. Automate targeted verification and reuse matching evidence; owner participation only where indispensable. No new project, installer replay, production-native commitment, paid service, CI activation, private-data transfer, deployment, release or A7 authorization. Preserve existing grants and their consumed status. Visual redesign follows functional verification; the owner reviews the working app before final packaging or portfolio preparation. Signing and public distribution remain suspended.
 
 [Phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_CURRENT.md) | [Product-first directive](PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md) | [Release checklist](release/PRODUCTION_RELEASE_CHECKLIST.md)
 

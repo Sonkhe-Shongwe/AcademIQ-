@@ -8,7 +8,8 @@ const { CommandError } = require('./command_boundary.cjs');
 const { fileIO, MAX } = require('./file_custody.cjs');
 const { extractPagesFromBytes, unsupportedTextCandidate } = require('./document_extraction.cjs');
 const { PDF_READER_VERSION, readPdfText, readStructuredCurriculum, CURRICULUM_WORKER_MEMORY_BYTES } = require('./pdf_text.cjs');
-const { CURRICULUM_VERSION } = require('./curriculum_extraction.cjs');
+const { CURRICULUM_VERSION, MAX_CURRICULUM_CANDIDATES } = require('./curriculum_extraction.cjs');
+const { ALIGNMENT_VERSION, MAX_ALIGNMENT_EVIDENCE, alignCurriculum } = require('./curriculum_alignment.cjs');
 const { containsPrivatePath } = require('./document_worker_coordinator.cjs');
 const { RESOURCE_BUDGET, evaluateHeadroomBudget } = require('./ai_consent.cjs');
 const { MODEL_ID, MODEL_VERSION, MODEL_LICENSE, EXPECTED_WEIGHTS_SHA256, PREDICTED_PEAK_BYTES } = require('./local_neural_adapter.cjs');
@@ -454,10 +455,58 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   batch.state = stopped === 'CANCELLED_BY_USER' ? 'CANCELLED'
    : batch.sources.every(source => source.state === 'SUCCEEDED') ? 'SUCCEEDED'
    : batch.sources.some(source => source.state === 'SUCCEEDED' || source.state === 'PARTIAL') ? 'PARTIAL' : 'FAILED';
-  const result = batchProgress(batch);
   return runTx(tx => {
+   const result = batchProgress(batch);
+   if (!stopped && batch.sources.length > 1 && operation === 'MAP_CURRICULUM' &&
+       batch.sources.some(source => source.role === 'COURSE_OUTLINE') &&
+       batch.sources.some(source => ['TEXTBOOK', 'STUDY_GUIDE', 'SUPPLEMENTARY'].includes(source.role))) {
+    result.alignment = buildAlignment(tx, batch);
+   }
    tx.writeReceipt(commandId, { operation: 'RequestOrganizationBatch', digest: reqDigest, result });
    return result;
+  });
+ }
+
+ function buildAlignment(tx, batch) {
+  const inputs = [];
+  let remaining = MAX_ALIGNMENT_EVIDENCE;
+  for (const source of batch.sources) {
+   if (!['COURSE_OUTLINE', 'TEXTBOOK', 'STUDY_GUIDE', 'SUPPLEMENTARY'].includes(source.role)) continue;
+   const title = tx.academic.source(source.sourceId)?.title ?? '';
+   const rows = source.jobId && source.candidateCount
+    ? tx.academic.alignmentCandidates(batch.moduleId, source.jobId, Math.min(remaining + 1, MAX_CURRICULUM_CANDIDATES)) : [];
+   if (rows.length > remaining) return { version: ALIGNMENT_VERSION, state: 'EVIDENCE_LIMIT', rows: [] };
+   remaining -= rows.length;
+   const candidates = rows.map(row => {
+    const { title, kind } = JSON.parse(row.value_json);
+    return { id: row.id, kind, title, pageIndex: row.page_index, locator: JSON.parse(row.locator_json) };
+   });
+   inputs.push({ ...source, title, candidates });
+  }
+  return alignCurriculum(inputs);
+ }
+
+ function reviewOrganizationAlignment({ commandId, moduleId, batchId, index, revision, action, materialId, expectedVersions }) {
+  if (![moduleId, batchId].every(value => typeof value === 'string' && ID_RE.test(value)) ||
+      !Number.isSafeInteger(index) || index < 0 || !Number.isSafeInteger(revision) || revision < 0 ||
+      !['SELECT', 'EXCLUDE'].includes(action) || (action === 'SELECT' && !ID_RE.test(materialId ?? '')) ||
+      (action === 'EXCLUDE' && materialId !== null)) fail('INVALID_INPUT');
+  const versions = normalizeVersions(expectedVersions);
+  return runIdempotent('ReviewOrganizationAlignment', commandId, { moduleId, batchId, index, revision, action, materialId, expectedVersions }, tx => {
+   if (!versions.some(([key]) => key === workspaceId) || versions.some(([key, version]) => tx.getVersion(key) !== version)) fail('STALE_VERSION');
+   if (!tx.academic.moduleActivity(moduleId).active) fail('PERMISSION_DENIED');
+   const batch = tx.readReceipt(batchId)?.result;
+   const row = batch?.alignment?.rows[index];
+   if (batch?.batchId !== batchId || batch.moduleId !== moduleId || !row) fail('PERMISSION_DENIED');
+   if ((tx.alignmentReview(batchId, index)?.revision ?? 0) !== revision) fail('STALE_VERSION');
+   if (action === 'SELECT') {
+    const permitted = row.materialIds.includes(materialId);
+    if (!permitted || [row.authorityId, materialId].some(id => {
+     const evidence = tx.academic.alignmentEvidence(moduleId, id);
+     return !evidence || evidence.review_state === 'REJECTED';
+    })) fail('PERMISSION_DENIED');
+   }
+   return { batchId, index, revision: revision + 1, action, materialId, confirmedMutationsApplied: 0 };
   });
  }
 
@@ -928,6 +977,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   requestOrganizationProposal,
   startOrganizationBatch,
   organizationBatchResult,
+  reviewOrganizationAlignment,
   cancelOrganizationBatch,
   cancelProposal,
   runRuleBasedOrganization

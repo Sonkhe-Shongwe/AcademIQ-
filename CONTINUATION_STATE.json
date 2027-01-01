@@ -2090,7 +2090,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "Continue portable A6 with BF-03 cross-source semantic mapping using BF-01 scoped batches and BF-02 structured candidates (EV-0522 and EV-0523). Start with explicitly prescribed chapter identifiers, both source anchors and abstention for ambiguous matches. Retain EV-0521, independent enhancement adjudication and all release holds.",
+  "nextAuthorizedAction": "Continue portable A6 with BF-04 intelligent module setup using the scoped batch and reviewed dual-anchor mapping (EV-0524). Build a reviewable hierarchy and confirm it atomically through the existing curriculum and receipt boundaries. Preserve prior coverage and completed work, EV-0521, independent enhancement adjudication and release holds.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2839,6 +2839,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "e3d5ee96fd1d7123002b42cd27bf1d2ec7999f36af56d200f1e08ff6bf23fa6d"
+    "canonicalSha256": "66f6ac49d2d7b65eda7faa7fe5c7ea8331099c2bc78d9d4a34f51357c8e83434"
   }
 }

@@ -10,7 +10,7 @@ Repository: Sonkhe-Shongwe/AcademIQ-; authoritative branch: main.
 ## Current development route
 
 - [Current scorecard](docs/PROJECT_STATUS_CURRENT.md): EV-0521 accepted v2.0.0 for bounded local Windows use, 32/32 applicable checks. Treat this as the historical accepted candidate, not acceptance of subsequent changes.
-- [Active refinement roadmap](docs/design/PRODUCT_REFINEMENT_CURRENT.md): BF-01 and BF-02 have bounded engineering verification; independent enhancement acceptance is pending. BF-03 cross-source mapping is next, followed by the remaining backend objectives and automated verification.
+- [Active refinement roadmap](docs/design/PRODUCT_REFINEMENT_CURRENT.md): BF-01 through BF-03 have bounded engineering verification. Independent enhancement acceptance is pending. BF-04 curriculum setup is next.
 - [Current engineering handover](docs/continuation/ANTIGRAVITY_HANDOVER_CURRENT.md): Codex leads the existing primary clone on main. Reconcile local state with the remote before editing. No parallel project or routine manual tests.
 - [Documentation index](docs/DOCUMENTATION_INDEX.md): canonical navigation; [evidence register](docs/evidence/README.md): historical records and scope. The [fixed milestone catalogue](docs/DEVELOPMENT_ROADMAP.md) retains original acceptance requirements.
 

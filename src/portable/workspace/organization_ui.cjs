@@ -9,7 +9,8 @@ const ORG_ACTIONS = Object.freeze([
  'RequestOrganizationProposal',
  'CancelProposal',
  'StartOrganizationBatch',
- 'CancelOrganizationBatch'
+ 'CancelOrganizationBatch',
+ 'ReviewOrganizationAlignment'
 ]);
 
 const RULE_OPS = Object.freeze([
@@ -45,6 +46,87 @@ function batchCandidatePage(a, q, batch) {
   rows: rows.slice(0, 50), total: source.candidateCount, nextHref,
   firstHref: after ? batchCandidateUrl(batch, jobId) : null
  };
+}
+
+function alignmentHref(moduleId, batchId, page = 0) {
+ return '/?' + new URLSearchParams({ area: 'organisation', module: moduleId, organizationBatch: batchId,
+  alignment: String(page) });
+}
+
+const ALIGNMENT_LABELS = Object.freeze({
+ PRESCRIBED_CHAPTER: 'Prescribed chapter', OPTIONAL_CHAPTER: 'Optional chapter',
+ OBJECTIVE_EQUIVALENT: 'Equivalent objective', SUPPLEMENTARY_OBJECTIVE: 'Supplementary objective',
+ UNMATCHED: 'No match found', AMBIGUOUS: 'Ambiguous match', EDITION_CONFLICT: 'Edition or revision conflict', SCOPE_CONFLICT: 'Conflicting reading requirements',
+ EXPLICIT_CHAPTER_ID: 'Explicit chapter number', NORMALIZED_OBJECTIVE: 'Equivalent normalized wording',
+ OBJECTIVE_TOKEN_OVERLAP: 'Close wording for review', CHAPTER_ID_COLLISION: 'The chapter number occurs in several books',
+ CHAPTER_NOT_FOUND: 'No selected textbook contains the specified chapter', OBJECTIVE_NOT_ALIGNED: 'No grounded objective equivalent',
+ COMPETING_REVISIONS_OR_EDITIONS: 'More than one edition or revision is in scope',
+ CONTRADICTORY_READING_SCOPE: 'The same chapter is marked prescribed and optional',
+ UNRESOLVED_READING_REFERENCE: 'The reading reference could not be resolved'
+});
+
+function alignmentPage(tx, query, batch) {
+ if (!query.has('alignment') || !batch?.alignment) return null;
+ const pageSize = 8;
+ const asked = query.get('alignment');
+ const page = /^\d{1,2}$/.test(asked) ? Number(asked) : 0;
+ const start = page * pageSize;
+ const { rows, totals, omittedRows, state, unlinkedChapterIds = [] } = batch.alignment;
+ const evidenceFor = id => {
+  const row = tx.academic.alignmentEvidence(batch.moduleId, id);
+  if (!row) return null;
+  return {
+   id, revisionId: row.revision_id, anchorId: row.anchor_id, evidenceId: row.evidence_id,
+   sourceTitle: tx.academic.source(row.source_id)?.title ?? 'Document',
+   pageIndex: row.page_index, printedLabel: row.printed_label, rejected: row.review_state === 'REJECTED',
+   label: JSON.parse(row.value_json).title, excerpt: JSON.parse(row.locator_json).excerpt
+  };
+ };
+ return {
+  state, totals, omittedRows, page,
+  previousHref: page > 0 ? alignmentHref(batch.moduleId, batch.batchId, page - 1) : null,
+  nextHref: start + pageSize < Math.max(rows.length, unlinkedChapterIds.length) ? alignmentHref(batch.moduleId, batch.batchId, page + 1) : null,
+  unlinked: unlinkedChapterIds.slice(start, start + pageSize).map(evidenceFor).filter(Boolean),
+  rows: rows.slice(start, start + pageSize).map((row, offset) => {
+   const index = start + offset;
+   return { ...row, index, label: ALIGNMENT_LABELS[row.kind], reason: ALIGNMENT_LABELS[row.basis],
+    authority: evidenceFor(row.authorityId), materials: row.materialIds.map(evidenceFor).filter(Boolean),
+    decision: tx.alignmentReview(batch.batchId, index) };
+  })
+ };
+}
+
+function renderAlignment(ui, moduleId, batch, page, active) {
+ if (!page) return '';
+ const { esc, form, options } = ui;
+ const evidence = item => item ? '<p><strong>' + esc(item.sourceTitle) + '</strong> / ' + esc(item.label) +
+  (item.printedLabel !== null ? ' / printed page ' + esc(item.printedLabel) : '') +
+  ' / page index ' + esc(item.pageIndex) +
+  '<small> / Revision ' + esc(item.revisionId) + ' / Anchor ' + esc(item.anchorId) + '</small></p>' +
+  (item.excerpt ? '<blockquote>' + esc(item.excerpt) + '</blockquote>' : '') : '';
+ const rows = page.rows.map(row => {
+  const context = { moduleId, batchId: batch.batchId, index: row.index, revision: row.decision?.revision ?? 0, page: page.page };
+  const selectable = row.authority && !row.authority.rejected ? row.materials.filter(item => !item.rejected) : [];
+  const decision = row.decision ? '<p>Review choice: ' + (row.decision.action === 'EXCLUDE' ? 'Excluded' :
+   esc(row.materials.find(item => item.id === row.decision.materialId)?.label ?? 'Selected evidence')) + '</p>' : '';
+  const select = selectable.length ? '<label>Source evidence to use<select name="materialId">' +
+   options(selectable.map(item => ({ id: item.id, label: item.sourceTitle + ' / ' + item.label })), row.decision?.materialId) + '</select></label>' : '';
+  return '<li><h4>' + esc(row.label) + '</h4><p>' + esc(row.reason) + '</p>' + evidence(row.authority) +
+   row.materials.map(evidence).join('') + decision +
+   (row.materialCount > row.materials.length ? '<p>Showing ' + row.materials.length + ' of ' + row.materialCount + ' alternatives.</p>' : '') +
+   (active && select ? form('ReviewOrganizationAlignment', { ...context, action: 'SELECT' }, select, 'Use selected evidence') : '') +
+   (active ? form('ReviewOrganizationAlignment', { ...context, action: 'EXCLUDE' }, '', 'Exclude this mapping') : '') + '</li>';
+ });
+ return '<section aria-label="Cross-source alignment"><h3>Cross-source alignment</h3>' +
+  (page.totals ? '<p>' + page.totals.prescribed + ' prescribed chapter links / ' + page.totals.equivalents + ' objective matches / ' +
+    page.totals.additionalCandidates + ' textbook chapters without a link</p>' : '') +
+  (page.state === 'EVIDENCE_LIMIT' ? '<p>The selected sources exceed the comparison limit.</p>' :
+   page.state === 'MISSING_SOURCE_ROLES' ? '<p>Select a course outline and learning material for comparison.</p>' :
+   page.state === 'PARTIAL' ? '<p>Some evidence or proposed links could not be compared in this batch.</p>' : '') +
+  (rows.length ? '<ul>' + rows.join('') + '</ul>' : '<p>No mapping records on this page.</p>') +
+  (page.unlinked.length ? '<h4>Textbook chapters without a link</h4>' + page.unlinked.map(evidence).join('') : '') +
+  (page.previousHref ? '<a href="' + esc(page.previousHref) + '">Previous mappings</a> ' : '') +
+  (page.nextHref ? '<a href="' + esc(page.nextHref) + '">Next mappings</a>' : '') + '</section>';
 }
 
 function renderOrganization(a, q, ui, m, active) {
@@ -243,6 +325,8 @@ function renderOrganization(a, q, ui, m, active) {
    controls +
    batchForm +
    batchSummary +
+   (batch?.alignment ? '<p><a href="' + esc(alignmentHref(m.id, batch.batchId)) + '">Review cross-source alignment</a></p>' : '') +
+   renderAlignment(ui, m.id, batch, ui.organization.alignmentPage, active) +
    activity +
    '<h3>Organization and fallback candidates (review required)</h3>' +
    (candidatePage ? '<p>Showing ' + candidatePage.rows.length + ' suggestions on this page of ' + candidatePage.total + '.</p>' : '') +
@@ -255,5 +339,7 @@ function renderOrganization(a, q, ui, m, active) {
 module.exports = {
  isOrganizationAction,
  batchCandidatePage,
+ alignmentPage,
+ alignmentHref,
  renderOrganization
 };

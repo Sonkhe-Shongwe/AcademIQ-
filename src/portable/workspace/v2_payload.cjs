@@ -625,6 +625,19 @@ function buildModuleDetailData(a, q, ui, m, g, ticket) {
   cancelTicket: j.state === 'RUNNING' && j.adapter_version === provider.id + '@' + provider.version
    ? ticket('CancelProposal', { moduleId: m.id, jobId: j.id }) : null }));
  const page = batchCandidatePage(a, q, batch);
+ const alignment = ui.organization.alignmentPage;
+ const alignmentWithTickets = alignment ? {
+  ...alignment, rows: alignment.rows.map(row => {
+   const context = { moduleId: m.id, batchId: batch.batchId, index: row.index,
+    revision: row.decision?.revision ?? 0, page: alignment.page };
+   return {
+    ...row,
+    selectTicket: active && row.authority && !row.authority.rejected && row.materials.some(item => !item.rejected)
+     ? ticket('ReviewOrganizationAlignment', { ...context, action: 'SELECT' }) : null,
+    excludeTicket: active ? ticket('ReviewOrganizationAlignment', { ...context, action: 'EXCLUDE' }) : null
+   };
+  })
+ } : null;
  const selectedCandidates = page ? page.rows.map(c => ({
   ...c, value: safeJsonParse(c.value_json, {}), locator: safeJsonParse(c.locator_json, {})
  })) : candidates;
@@ -648,7 +661,7 @@ function buildModuleDetailData(a, q, ui, m, g, ticket) {
   documents: { sources, availableSources, docSources, revisions, jobs, candidates, handles, localFileImport: !!ui.documents?.localFileImport },
   updates: { changeSets, reminderOps },
   curriculum: { outline: curriculumOutline, limitError: curriculumLimitError },
-  organization: { provider, activeConsent, aiJobs, orgCandidates, batch,
+  organization: { provider, activeConsent, aiJobs, orgCandidates, batch, alignment: alignmentWithTickets,
    candidatePage: page ? { total: page.total, nextHref: page.nextHref, firstHref: page.firstHref } : null,
    cancelBatchTicket: batch?.state === 'RUNNING' ? ticket('CancelOrganizationBatch', { moduleId: m.id, batchId: batch.batchId }) : null },
   moduleImpact,

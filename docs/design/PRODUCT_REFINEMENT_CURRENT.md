@@ -1,6 +1,6 @@
 # AcademIQ | Final product refinement
 
-**Status:** Active owner-directed backend-first refinement in portable A6. BF-01 and BF-02 have bounded engineering verification under EV-0522 and EV-0523. Independent enhancement acceptance is pending. BF-03 is next.
+**Status:** Active owner-directed backend-first refinement in portable A6. BF-01 through BF-03 have bounded engineering verification under EV-0522 through EV-0524. Independent enhancement acceptance is pending. BF-04 is next.
 **Reviewed source:** [7609cc2](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/7609cc297238a364e73773b77b33123a031e4a79/README.md), 2026-12-31.
 **Accepted baseline:** [EV-0521](../evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md), 32/32 applicable checks, 32/33 original (FX-27 nonapplicable), 12/12 mandatory criteria, 8/8 gates and 11/11 packages. Bounded local Windows use accepted. Final packaging, portfolio preparation, signing and public distribution remain suspended. The owner wants to inspect the working frontend before finalization.
 
@@ -10,9 +10,9 @@ The owner directs backend and substantive functional intelligence first, then au
 
 ## Current continuation
 
-Read the BF-01 and BF-02 checkpoints below before implementing BF-03. Reuse the signed batch and grounded structured candidates rather than introduce parallel ingestion. Cross-source alignment, deduplication, confirmed curriculum construction and downstream planning still require the remaining ordered work. Keep the original v2.0.0 acceptance and all release holds separate.
+BF-04 builds on the signed batch, structured candidates and reviewed cross-source mappings. Deduplication, atomic curriculum construction and downstream planning remain ordered work. Keep the original v2.0.0 acceptance and all release holds separate.
 
-The current supported document envelope is the 8 MiB import ceiling and recorded course-worker bounds (1,200 pages, 35 seconds, 200 MB RSS, 2,000 persisted suggestions per revision). Broader realistic textbook sizes and layouts, scan-only ingestion or offline OCR feasibility, and production-corpus accuracy remain limitations to assess within the applicable roadmap and R0 authority. No silent truncation, fabricated evidence or automatic confirmed changes; no claim that OCR or generalized semantic mapping currently works.
+The current supported document envelope is the 8 MiB import ceiling and recorded course-worker bounds (1,200 pages, 35 seconds, 200 MB RSS, 2,000 persisted suggestions per revision). Broader realistic textbook sizes and layouts, scan-only ingestion or offline OCR feasibility, and production-corpus accuracy remain limitations to assess within the applicable roadmap and R0 authority. The supported reader uses bounded rules for structured, text-bearing inputs. The review retains limitations and evidence, and confirmation remains an explicit product action.
 
 ## Backend review: actual behavior versus intended workflow
 
@@ -47,7 +47,7 @@ Implement in dependency order with coherent tested increments; do not create sep
 
 ## Stage 2: Automated acceptance of functional enhancement
 
-Use a separate BF-01..BF-11 refinement matrix within this record, not a changed historical denominator. At initial handoff all were proposed/open. BF-01 and BF-02 now have bounded engineering verification; independent enhancement acceptance remains pending and none earns credit from EV-0521. Translate each objective to positives, negatives, failure recovery and measurable expected outcomes in the existing test harness. Freeze a permitted synthetic/public-safe held-out corpus with ground truth before threshold evaluation; include realistic tutorial-letter-style and generic course-outline pairs and textbook-style chapters, not private owner documents. Existing adopted requirements and acceptance tests remain binding; record exact criterion definitions, measured numerator/denominator and source/build pins. These are proposed enhancement criteria for reconciliation and independent adjudication, not waived or retroactively changed original criteria.
+Use a separate BF-01..BF-11 refinement matrix within this record, not a changed historical denominator. At initial handoff all were proposed/open. BF-01 through BF-03 now have bounded engineering verification; independent enhancement acceptance remains pending and none earns credit from EV-0521. Translate each objective to positives, negatives, failure recovery and measurable expected outcomes in the existing test harness. Freeze a permitted synthetic/public-safe held-out corpus with ground truth before threshold evaluation; include realistic tutorial-letter-style and generic course-outline pairs and textbook-style chapters, not private owner documents. Existing adopted requirements and acceptance tests remain binding; record exact criterion definitions, measured numerator/denominator and source/build pins. These are proposed enhancement criteria for reconciliation and independent adjudication, not waived or retroactively changed original criteria.
 
 | Acceptance area | Minimum evidence expected |
 | --- | --- |
@@ -90,6 +90,20 @@ Course analysis now uses an isolated, offline structured reader for PDF, TXT and
 Twenty distinct targeted Node checks passed across the affected suites using Administrator PowerShell and the private Ubuntu 24.04 companion. The affected contract check passed after live polling was restricted to the active batch's loopback status endpoint. The ordinary-user Windows journey used Node 24.22.0 and passed after correcting a server-rendered summary error. TypeScript and Vite passed. The bundle SHA-256 is `1b1e1218b75246b7e51b806ab54832433737d1e8509c396cee943c95e7a5d3f3`. The containing commit pins the exact implementation and test sources. Private local receipts retain the earlier failures and final outcomes. [Layout and limits](../../tests/portable/bf02_curriculum_extraction.test.cjs) | [Persistence and textbook](../../tests/portable/p8_local_ai_worker_fx26.test.cjs) | [Browser journey](../../tests/portable/workspace_navigation_browser.cjs)
 
 **Scope.** The course reader accepts files up to the existing 8 MiB private import ceiling and applies bounds of 1,200 pages, 35 seconds per worker, 200 MB worker RSS, and 2,000 persisted suggestions per revision. Page, text and output limits produce explicit partial or unsupported results. Scan-only PDFs need a text layer. Input limits on the original short local-AI operations retain their recorded scope. Evidence uses synthetic material. Independent enhancement acceptance and broader textbook accuracy remain pending. BF-03 covers cross-source semantic alignment.
+
+## BF-03 checkpoint (EV-0524)
+
+The existing signed batch now compares course-outline evidence against textbook and supplementary candidates. Explicit chapter references, including bounded ranges and Roman numerals, can resolve a named textbook and edition. Normalized objective wording uses conservative action and terminology rules for aliases and many-to-many matches. Ambiguous alternatives, conflicting reading scope, competing editions and unmatched evidence stay visible. Unlinked chapters carry no conclusion about relevance. The review shows both source anchors and supports signed selection or exclusion of evidence. Review decisions are versioned and survive restart.
+
+| BF-03 engineering criterion | Observed |
+| --- | --- |
+| Chapter and objective alignment | Twelve expected mapping rows matched the controlled reference cases, including chapter ranges, optional versus prescribed scope, competing editions, repeated objective equivalents, relevant supplementary material and abstention. The worker-derived case preserved the physical and printed locations for both documents. |
+| Scope and durability | The service refused a candidate outside the selected mapping, rejected stale review actions, returned an idempotent result on replay and preserved the review after database reopen. Zero new confirmed curriculum records were created. |
+| Ordinary-user Windows integration | The signed route analyzed two revisions, including the 420-page synthetic textbook. Chrome displayed Chapter 14 and an equivalent objective with four exact source anchors and saved a review choice. The first run correctly denied worker admission under memory pressure. The successful run finished extraction before opening Chrome and kept the existing reserve. |
+
+Eighteen targeted Node checks passed in the existing Ubuntu 24.04 companion, including two new BF-03 cases, affected BF-01/BF-02 cases and the signed workspace contract. TypeScript and Vite passed. The bundle SHA-256 is `49e3b85f5716633d62dbe57084a4cfc03dfe7d8af3a2c8d493d435ca3403fe3a`. The containing commit pins the sources and tests. Native engineering used Administrator PowerShell and the rendered Windows review used an ordinary-user token. [Automated backend checks](../../tests/portable/p8_local_ai_worker_fx26.test.cjs) | [Browser journey](../../tests/portable/workspace_navigation_browser.cjs)
+
+Alignment is offline and uses explicit and normalized word evidence. It compares at most 6,000 eligible candidates, retains up to 72 review rows and reports omitted rows or alternatives. Broad semantic equivalence and production-corpus accuracy remain unverified. BF-04 starts with the reviewable curriculum hierarchy and explicit atomic confirmation.
 
 ## Prior whole-product review scope and findings
 

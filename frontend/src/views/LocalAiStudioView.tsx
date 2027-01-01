@@ -29,6 +29,7 @@ const DOCUMENT_ROLES = [
 interface OrganizationBatch {
   batchId: string;
   state: string;
+  alignment?: { state: string };
   sources: {
     revisionId: string;
     state: string;
@@ -48,9 +49,95 @@ interface OrganizationBatch {
   }[];
 }
 
+interface AlignmentEvidence {
+  id: string;
+  sourceTitle: string;
+  label: string;
+  revisionId: string;
+  anchorId: string;
+  pageIndex: number;
+  printedLabel: string | null;
+  excerpt: string;
+  rejected: boolean;
+}
+
+interface AlignmentReviewPage {
+  state: string;
+  totals?: { prescribed: number; equivalents: number; additionalCandidates: number };
+  nextHref: string | null;
+  previousHref: string | null;
+  unlinked: AlignmentEvidence[];
+  rows: {
+    index: number;
+    label: string;
+    reason: string;
+    authority: AlignmentEvidence | null;
+    materials: AlignmentEvidence[];
+    materialCount: number;
+    decision: { action: 'SELECT' | 'EXCLUDE'; materialId: string | null } | null;
+    selectTicket: string | null;
+    excludeTicket: string | null;
+  }[];
+}
+
+function MappingEvidence({ evidence }: { evidence: AlignmentEvidence }) {
+  return (
+    <div>
+      <p><strong>{evidence.sourceTitle}</strong> / {evidence.label}
+        {evidence.printedLabel !== null && ' / printed page ' + evidence.printedLabel}
+        {' / page index ' + evidence.pageIndex}
+        <small> / Revision {evidence.revisionId} / Anchor {evidence.anchorId}</small>
+      </p>
+      {evidence.excerpt && <blockquote>{evidence.excerpt}</blockquote>}
+    </div>
+  );
+}
+
+function AlignmentReview({ page }: { page: AlignmentReviewPage }) {
+  return (
+    <section aria-label="Cross-source alignment">
+      <h3>Cross-source alignment</h3>
+      {page.totals && <p>{page.totals.prescribed} prescribed chapter links / {page.totals.equivalents} objective matches /
+        {' '}{page.totals.additionalCandidates} textbook chapters without a link</p>}
+      {page.state === 'EVIDENCE_LIMIT' && <p>The selected sources exceed the comparison limit.</p>}
+      {page.state === 'MISSING_SOURCE_ROLES' && <p>Select a course outline and learning material for comparison.</p>}
+      {page.state === 'PARTIAL' && <p>Some evidence or proposed links could not be compared in this batch.</p>}
+      {page.rows.length ? (
+        <ul className="clean-list">
+          {page.rows.map(row => (
+            <li key={row.index} className="panel-subtle">
+              <h4>{row.label}</h4>
+              <p>{row.reason}</p>
+              {row.authority && <MappingEvidence evidence={row.authority} />}
+              {row.materials.map(item => <MappingEvidence key={item.id} evidence={item} />)}
+              {row.materialCount > row.materials.length && <p>Showing {row.materials.length} of {row.materialCount} alternatives.</p>}
+              {row.decision && <p>Review choice: {row.decision.action === 'EXCLUDE' ? 'Excluded' :
+                row.materials.find(item => item.id === row.decision?.materialId)?.label ?? 'Selected evidence'}</p>}
+              {row.selectTicket && (
+                <SignedForm ticket={row.selectTicket} submitLabel="Use selected evidence" submitVariant="secondary">
+                  <SelectField label="Source evidence to use" name="materialId" defaultValue={row.decision?.materialId ?? undefined}
+                    options={row.materials.filter(item => !item.rejected).map(item => ({ id: item.id, label: item.sourceTitle + ' / ' + item.label }))} />
+                </SignedForm>
+              )}
+              <SignedForm ticket={row.excludeTicket} submitLabel="Exclude this mapping" submitVariant="secondary" />
+            </li>
+          ))}
+        </ul>
+      ) : <p>No mapping records on this page.</p>}
+      {page.unlinked.length > 0 && (
+        <div><h4>Textbook chapters without a link</h4>
+          {page.unlinked.map(item => <MappingEvidence key={item.id} evidence={item} />)}
+        </div>
+      )}
+      {page.previousHref && <a href={page.previousHref}>Previous mappings</a>}{' '}
+      {page.nextHref && <a href={page.nextHref}>Next mappings</a>}
+    </section>
+  );
+}
+
 export function ModuleOrganizationSection({ moduleData }: { moduleData: any }) {
   const { module: m, active, documents, organization, tickets } = moduleData;
-  const { provider, activeConsent, aiJobs = [], orgCandidates = [], candidatePage } = organization;
+  const { provider, activeConsent, aiJobs = [], orgCandidates = [], candidatePage, alignment } = organization;
   const [batch, setBatch] = useState<OrganizationBatch | null>(organization.batch ?? null);
   const batchRunning = batch?.state === 'RUNNING' || batch?.state === 'CANCELLING';
   const batchId = batch?.batchId;
@@ -255,6 +342,12 @@ export function ModuleOrganizationSection({ moduleData }: { moduleData: any }) {
           </ul>
         </section>
       )}
+
+      {batch?.alignment && (
+        <p><a href={'/?' + new URLSearchParams({ area: 'organisation', module: moduleId,
+          organizationBatch: batch.batchId, alignment: '0' })}>Review cross-source alignment</a></p>
+      )}
+      {alignment && <AlignmentReview page={alignment} />}
 
       <div>
         <h3 style={{ marginBottom: 8 }}>Isolated local AI worker runs</h3>

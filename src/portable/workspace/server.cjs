@@ -54,7 +54,7 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
   const batch=batchId&&organization?organization.service.organizationBatchResult(url.searchParams.get('module'),batchId):null;
   return store.transaction(w,tx=>{
   const a=tx.academic,v=tx.getVersion(w),q=url.searchParams;
-  const ui={esc,link,input,options,form:formFor(v),assessment,taskManagement,taskDependencies,calendar,customDelivery,nativeReminders:native&&q.has('reminders')?native.status():null,documents:documents?{listHandles:documents.listHandles,localFileImport:!!documents.localSelection}:null,updates:updates?{listReminderOperations:()=>reminderOps}:null,curriculum:!!curriculum,organization:organization?{provider:organization.service.provider,batch}:null};
+  const ui={esc,link,input,options,form:formFor(v),assessment,taskManagement,taskDependencies,calendar,customDelivery,nativeReminders:native&&q.has('reminders')?native.status():null,documents:documents?{listHandles:documents.listHandles,localFileImport:!!documents.localSelection}:null,updates:updates?{listReminderOperations:()=>reminderOps}:null,curriculum:!!curriculum,organization:organization?{provider:organization.service.provider,batch,alignmentPage:organizationUI.alignmentPage(tx,q,batch)}:null};
   if(reminderManagement)ui.reminderForm=target=>reminderUI.configureForm(ui,target);
   const htmlBody=reminderManagement&&q.has('reminders')?reminderUI.renderManagement(a,q,ui,session?.now()??Date.now()):render(a,q,ui);
   const v2State=organization?buildV2Payload(a,q,ui,{ticket:(act,ctx)=>ticket(act,ctx,v)}):null;
@@ -244,6 +244,11 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
    return batchLocation(c.moduleId,c.batchId);
   }
   const modExpected=store.transaction(w,tx=>{if(tx.getVersion(w)!==t.version)throw Error('STALE_VERSION');const r=tx.academic.module(c.moduleId);if(!r)throw Error('PERMISSION_DENIED');return Object.fromEntries([w,c.moduleId,r.programme_id,...tx.academic.memberships(c.moduleId).map(p=>p.period_id),...(c.consentId?[c.consentId]:[])].map(k=>[k,tx.getVersion(k)]));});
+  if(action==='ReviewOrganizationAlignment'){
+   organization.service.reviewOrganizationAlignment({commandId:t.commandId,moduleId:c.moduleId,batchId:c.batchId,
+    index:c.index,revision:c.revision,action:c.action,materialId:c.action==='SELECT'?one('materialId'):null,expectedVersions:modExpected});
+   return organizationUI.alignmentHref(c.moduleId,c.batchId,c.page);
+  }
   if(action==='GrantAiConsent'){
    if(!checked('confirmed'))throw Error('INVALID_FORM');
    organization.service.grantConsent({commandId:t.commandId,moduleId:c.moduleId,expectedVersions:modExpected});
@@ -406,7 +411,7 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
    }else form=new URLSearchParams(body.toString('utf8'));
    const where=await command(form,multipart);
    if(typeof where==='object'){send(res,200,where.review);return;}
-   if(native&&!['SetNativeReminders','StartOrganizationBatch','CancelOrganizationBatch'].includes(verify(form.get('ticket')).action))await native.changed();
+   if(native&&!['SetNativeReminders','StartOrganizationBatch','CancelOrganizationBatch','ReviewOrganizationAlignment'].includes(verify(form.get('ticket')).action))await native.changed();
    res.writeHead(303,{Location:where,'Cache-Control':'no-store'});res.end();
   }finally{if(multipart)importingLocalFile=false;}
  }catch(e){error(res,e);}});
