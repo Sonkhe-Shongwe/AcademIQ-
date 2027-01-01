@@ -638,6 +638,11 @@ function buildModuleDetailData(a, q, ui, m, g, ticket) {
    };
   })
  } : null;
+ const setup = ui.organization.setupPage;
+ const setupWithTicket = setup?.completed ? setup : setup ? {
+  plan: setup.plan,
+  confirmTicket: active && setup.plan.items.length ? ticket('ConfirmOrganizationSetup', setup.context) : null
+ } : null;
  const selectedCandidates = page ? page.rows.map(c => ({
   ...c, value: safeJsonParse(c.value_json, {}), locator: safeJsonParse(c.locator_json, {})
  })) : candidates;
@@ -661,7 +666,7 @@ function buildModuleDetailData(a, q, ui, m, g, ticket) {
   documents: { sources, availableSources, docSources, revisions, jobs, candidates, handles, localFileImport: !!ui.documents?.localFileImport },
   updates: { changeSets, reminderOps },
   curriculum: { outline: curriculumOutline, limitError: curriculumLimitError },
-  organization: { provider, activeConsent, aiJobs, orgCandidates, batch, alignment: alignmentWithTickets,
+  organization: { provider, activeConsent, aiJobs, orgCandidates, batch, alignment: alignmentWithTickets, setup: setupWithTicket,
    candidatePage: page ? { total: page.total, nextHref: page.nextHref, firstHref: page.firstHref } : null,
    cancelBatchTicket: batch?.state === 'RUNNING' ? ticket('CancelOrganizationBatch', { moduleId: m.id, batchId: batch.batchId }) : null },
   moduleImpact,

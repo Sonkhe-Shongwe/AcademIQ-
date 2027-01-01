@@ -9,6 +9,7 @@ const { fileIO, MAX } = require('./file_custody.cjs');
 const { extractPagesFromBytes, unsupportedTextCandidate } = require('./document_extraction.cjs');
 const { PDF_READER_VERSION, readPdfText, readStructuredCurriculum, CURRICULUM_WORKER_MEMORY_BYTES } = require('./pdf_text.cjs');
 const { CURRICULUM_VERSION, MAX_CURRICULUM_CANDIDATES } = require('./curriculum_extraction.cjs');
+const { moduleSetupPreview } = require('./curriculum_records.cjs');
 const { ALIGNMENT_VERSION, MAX_ALIGNMENT_EVIDENCE, alignCurriculum } = require('./curriculum_alignment.cjs');
 const { containsPrivatePath } = require('./document_worker_coordinator.cjs');
 const { RESOURCE_BUDGET, evaluateHeadroomBudget } = require('./ai_consent.cjs');
@@ -510,6 +511,26 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   });
  }
 
+ function confirmOrganizationSetup({ commandId, moduleId, batchId, previewDigest, selectedIds, expectedVersions }) {
+  if (![moduleId, batchId].every(id => typeof id === 'string' && ID_RE.test(id)) ||
+      typeof previewDigest !== 'string' || !/^[0-9a-f]{64}$/.test(previewDigest) ||
+      !Array.isArray(selectedIds) || !selectedIds.length || selectedIds.length > 80 ||
+      new Set(selectedIds).size !== selectedIds.length ||
+      selectedIds.some(id => typeof id !== 'string' || !ID_RE.test(id))) fail('INVALID_INPUT');
+  const versions = normalizeVersions(expectedVersions);
+  const selection = [...selectedIds].sort();
+  return runIdempotent('ConfirmOrganizationSetup', commandId, { moduleId, batchId, previewDigest, selection, expectedVersions }, tx => {
+   if (!versions.some(([key]) => key === workspaceId) || versions.some(([key, version]) => tx.getVersion(key) !== version)) fail('STALE_VERSION');
+   const batch = tx.readReceipt(batchId)?.result;
+   if (batch?.batchId !== batchId || batch.moduleId !== moduleId) fail('PERMISSION_DENIED');
+   const plan = moduleSetupPreview(tx, batch);
+   if (!plan || plan.digest !== previewDigest) fail('STALE_VERSION');
+   return tx.academic.applyModuleSetup({
+    commandId, workspaceId, operation: 'ConfirmOrganizationSetup', expectedVersions, payload: { moduleId, batchId }
+   }, plan, selection);
+  });
+ }
+
  async function requestSingleProposal(input, versions, revId, batchSignal = null) {
   const reqDigest = sha256(
    canonical({ op: 'RequestOrganizationProposal', workspaceId, ...input, expectedVersions: Object.fromEntries(versions) })
@@ -978,6 +999,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   startOrganizationBatch,
   organizationBatchResult,
   reviewOrganizationAlignment,
+  confirmOrganizationSetup,
   cancelOrganizationBatch,
   cancelProposal,
   runRuleBasedOrganization

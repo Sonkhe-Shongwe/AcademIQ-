@@ -11,6 +11,11 @@ const EDGE_KINDS = Object.freeze(['CONTAINS', 'RELATED']);
 const EDGE_ACTIONS = Object.freeze(['ADD', 'REMOVE']);
 const COVERAGE_STATES = Object.freeze(['NOT_STARTED', 'IN_PROGRESS', 'COVERED']);
 const MAX_VERSION = 2147483647;
+const MAX_SETUP_ITEMS = 80;
+const MAX_SETUP_EDGES = 240;
+const MAX_SETUP_CANDIDATES = 6000;
+const MAX_SUPPORTING_EVIDENCE = 6;
+const structuredAdapter = require('./curriculum_extraction.cjs').CURRICULUM_VERSION;
 const sha256 = v => createHash('sha256').update(v).digest('hex');
 
 function canonical(v) {
@@ -19,6 +24,196 @@ function canonical(v) {
   return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canonical(v[k])).join(',') + '}';
  }
  return JSON.stringify(v);
+}
+
+function setupKey(title) {
+ return typeof title === 'string' ? title.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim() : '';
+}
+
+function moduleSetupPreview(tx, batch) {
+ if (!batch || !['SUCCEEDED', 'PARTIAL'].includes(batch.state)) return null;
+ const { moduleId, batchId } = batch;
+ if (!tx.academic.moduleActivity(moduleId).active) return null;
+ const { items: existing, scopeKnown } = tx.academic.curriculumOutline(moduleId);
+ const outlineSources = batch.sources.filter(source => source.role === 'COURSE_OUTLINE');
+ const revisionSources = new Map(batch.sources.map(source => [source.revisionId, source]));
+ const eligible = new Map();
+ const isEligible = source => {
+  if (!source) return false;
+  if (!eligible.has(source.revisionId)) {
+   const record = tx.academic.source(source.sourceId);
+   const job = source.jobId ? tx.academic.jobById(source.jobId) : null;
+   eligible.set(source.revisionId, !!record && !record.archived && ['SUCCEEDED', 'PARTIAL'].includes(source.state) &&
+    job?.module_id === moduleId && job.revision_id === source.revisionId && job.adapter_version === structuredAdapter);
+  }
+  return eligible.get(source.revisionId);
+ };
+ const items = [];
+ const edges = [];
+ const flags = {
+  missingOutline: outlineSources.length === 0, incompleteSources: outlineSources.filter(source => source.state !== 'SUCCEEDED').length,
+  competingOutlines: 0, incompatibleCandidates: 0, existingItems: 0,
+  omittedByLimit: 0, evidenceLimitReached: false, alignmentPartial: Boolean(batch.alignment && batch.alignment.state !== 'READY')
+ };
+ const preview = { moduleId, batchId, scopeKnown, items, edges, flags };
+ const existingByTitle = new Map();
+ const existingById = new Map(existing.map(item => [item.id, item]));
+ for (const item of existing) {
+  const identity = item.kind + ':' + setupKey(item.currentRevision.title);
+  const group = existingByTitle.get(identity) ?? [];
+  group.push(item);
+  existingByTitle.set(identity, group);
+ }
+
+ const candidates = new Map();
+ function admit(row) {
+  if (!row || row.review_state === 'REJECTED' || !row.evidence_id || !isEligible(revisionSources.get(row.revision_id))) return null;
+  if (candidates.has(row.id)) return candidates.get(row.id);
+  const value = JSON.parse(row.value_json);
+  if (!KINDS.includes(value.kind) || row.field !== 'curriculum.' + value.kind.toLowerCase()) return null;
+  const title = typeof value.title === 'string' ? value.title.trim() : '';
+  if (!title || title.length > 160) { flags.incompatibleCandidates++; return null; }
+  const locator = JSON.parse(row.locator_json);
+  if (locator.kind !== 'structured_curriculum_line') return null;
+  const candidate = {
+   id: row.id, revisionId: row.revision_id, evidenceId: row.evidence_id, anchorId: row.anchor_id,
+   sourceTitle: tx.academic.source(row.source_id)?.title ?? 'Document',
+   pageIndex: row.page_index, printedLabel: row.printed_label, lineIndex: locator.lineIndex,
+   kind: value.kind, title, excerpt: locator.excerpt, parentHeading: value.parentHeading, parentTopic: value.parentTopic
+  };
+  candidates.set(row.id, candidate);
+  return candidate;
+ }
+
+ const original = [];
+ let inspected = 0;
+ for (const source of outlineSources) {
+  if (outlineSources.some(other => other.sourceId === source.sourceId && other.revisionId !== source.revisionId)) {
+   flags.competingOutlines++;
+   continue;
+  }
+  if (!isEligible(source)) continue;
+  for (let cursor = '';;) {
+   const rows = tx.academic.candidatesWithAnchors(moduleId, cursor, 100, source.jobId);
+   for (const row of rows) {
+    if (++inspected > MAX_SETUP_CANDIDATES) { flags.evidenceLimitReached = true; break; }
+    const candidate = row.evidence_state === 'VALID' && admit(row);
+    if (candidate) original.push(candidate);
+   }
+   if (rows.length < 100 || flags.evidenceLimitReached) break;
+   cursor = rows.at(-1).id;
+  }
+  if (flags.evidenceLimitReached) break;
+ }
+
+ const chapterSources = [];
+ const matchedObjectives = [];
+ for (const [index, row] of (batch.alignment?.rows ?? []).entries()) {
+  const decision = tx.alignmentReview(batchId, index);
+  if (decision?.action === 'EXCLUDE') continue;
+  const statedChapter = row.kind === 'PRESCRIBED_CHAPTER' || (row.chapter != null && decision?.action === 'SELECT');
+  const statedObjective = ['OBJECTIVE_EQUIVALENT', 'SUPPLEMENTARY_OBJECTIVE'].includes(row.kind) ||
+   (row.chapter == null && decision?.action === 'SELECT');
+  if (!statedChapter && !statedObjective) continue;
+  const authority = tx.academic.alignmentEvidence(moduleId, row.authorityId);
+  if (!authority || authority.review_state === 'REJECTED' ||
+      !outlineSources.some(source => source.revisionId === authority.revision_id &&
+       !outlineSources.some(other => other.sourceId === source.sourceId && other.revisionId !== source.revisionId))) continue;
+  const targetIds = decision?.action === 'SELECT' ? [decision.materialId] : row.materialIds;
+  for (const id of targetIds) {
+   const target = admit(tx.academic.alignmentEvidence(moduleId, id));
+   if (statedChapter && target?.kind === 'CHAPTER') chapterSources.push({ target, evidenceId: authority.evidence_id });
+   if (statedObjective && target?.kind === 'OBJECTIVE' && candidates.has(authority.id)) matchedObjectives.push({ authorityId: authority.id, target });
+  }
+ }
+
+ const identities = new Map();
+ const proposedByCandidate = new Map();
+ function propose(candidate) {
+  const identity = candidate.kind + ':' + setupKey(candidate.title);
+  const contexts = [setupKey(candidate.parentHeading), setupKey(candidate.parentTopic)].filter(Boolean);
+  const context = contexts.at(-1);
+  const possible = existingByTitle.get(identity) ?? [];
+  if (possible.some(item => {
+   const parents = item.parentIds.map(id => setupKey(existingById.get(id)?.currentRevision.title));
+   return item.currentRevision.evidence_id === candidate.evidenceId || candidate.kind !== 'OBJECTIVE' ||
+    !context || !parents.length || parents.includes(context);
+  })) { flags.existingItems++; return null; }
+
+  // A shared title in a different stated scope can name a distinct objective.
+  const key = JSON.stringify([identity, ...(candidate.kind === 'OBJECTIVE' ? contexts : [])]);
+  let item = identities.get(key);
+  if (!item) {
+   if (items.length === MAX_SETUP_ITEMS) { flags.omittedByLimit++; return null; }
+   item = {
+    candidateId: candidate.id, kind: candidate.kind, title: candidate.title, evidenceId: candidate.evidenceId,
+    revisionId: candidate.revisionId, anchorId: candidate.anchorId, pageIndex: candidate.pageIndex,
+    sourceTitle: candidate.sourceTitle,
+    printedLabel: candidate.printedLabel, excerpt: candidate.excerpt, supportingEvidenceIds: []
+   };
+   identities.set(key, item);
+   items.push(item);
+  } else addSupport(item, candidate.evidenceId);
+  proposedByCandidate.set(candidate.id, item);
+  return item;
+ }
+
+ function addSupport(item, evidenceId) {
+  if (item && evidenceId && evidenceId !== item.evidenceId && !item.supportingEvidenceIds.includes(evidenceId)) {
+   if (item.supportingEvidenceIds.length === MAX_SUPPORTING_EVIDENCE) flags.alignmentPartial = true;
+   else item.supportingEvidenceIds.push(evidenceId);
+  }
+ }
+
+ for (const { target, evidenceId } of chapterSources) addSupport(propose(target), evidenceId);
+ original.sort((a,b) => a.revisionId.localeCompare(b.revisionId) || a.pageIndex-b.pageIndex ||
+  a.lineIndex-b.lineIndex || a.kind.localeCompare(b.kind) || a.title.localeCompare(b.title) || a.id.localeCompare(b.id));
+ for (const candidate of original) propose(candidate);
+
+ const anchors = new Map();
+ function indexHeading(candidate) {
+  const item = proposedByCandidate.get(candidate.id);
+  if (!item || !['TOPIC','UNIT','CHAPTER'].includes(candidate.kind)) return;
+  const key = JSON.stringify([candidate.revisionId, setupKey(candidate.title)]);
+  if (!anchors.has(key)) anchors.set(key, item);
+  else if (anchors.get(key) !== item) anchors.set(key, null);
+ }
+ original.forEach(indexHeading);
+ for (const { target } of chapterSources) indexHeading(target);
+ const neighbours = new Map();
+ function link(parent, child) {
+  if (!parent || !child || parent === child) return;
+  const a = parent.candidateId;
+  const b = child.candidateId;
+  if (neighbours.get(a)?.has(b)) return;
+  const seen = new Set();
+  const pending = [b];
+  while (pending.length) {
+   const at = pending.pop();
+   if (at === a) { flags.alignmentPartial = true; return; }
+   if (seen.has(at)) continue;
+   seen.add(at);
+   pending.push(...(neighbours.get(at) ?? []));
+  }
+  if (edges.length === MAX_SETUP_EDGES) { flags.omittedByLimit++; return; }
+  if (!neighbours.has(a)) neighbours.set(a, new Set());
+  neighbours.get(a).add(b);
+  edges.push({ parent: a, child: b });
+ }
+ function parentFor(candidate) {
+  for (const label of [candidate.parentTopic, candidate.parentHeading]) {
+   const parent = anchors.get(JSON.stringify([candidate.revisionId, setupKey(label)]));
+   if (parent && parent !== proposedByCandidate.get(candidate.id)) return parent;
+  }
+  return null;
+ }
+ for (const candidate of original) link(parentFor(candidate), proposedByCandidate.get(candidate.id));
+ for (const { authorityId, target } of matchedObjectives) {
+  const item = proposedByCandidate.get(authorityId);
+  addSupport(item, target.evidenceId);
+  link(parentFor(target), item);
+ }
+ return { ...preview, digest: sha256(canonical(preview)) };
 }
 
 function previewDigest(row) {
@@ -242,7 +437,7 @@ function curriculumPort({ db, w, guard, nextId, modules, lifecycle, record, getV
   return Object.fromEntries([...new Set(scopeIds)].map(k => [k, getVersion(k)]));
  }
 
- function createItem(cmd) {
+ function createItem(cmd, emit = record) {
   guard();
   const p = cmd?.payload;
   if (!p || typeof p !== 'object' || Array.isArray(p)) fail('INVALID_INPUT');
@@ -268,7 +463,7 @@ function curriculumPort({ db, w, guard, nextId, modules, lifecycle, record, getV
    p.evidenceId ?? null,
    at
   );
-  record(cmd, itemId, 1, {
+  emit(cmd, itemId, 1, {
    moduleId: p.moduleId,
    itemId,
    kind: p.kind,
@@ -280,7 +475,7 @@ function curriculumPort({ db, w, guard, nextId, modules, lifecycle, record, getV
   return itemId;
  }
 
- function linkItems(cmd) {
+ function linkItems(cmd, emit = record) {
   guard();
   const p = cmd?.payload;
   if (!p || typeof p !== 'object' || Array.isArray(p)) fail('INVALID_INPUT');
@@ -332,7 +527,7 @@ function curriculumPort({ db, w, guard, nextId, modules, lifecycle, record, getV
 
   const nextParentVer = bumpItemVersion(parent.id, parent.version);
   bumpItemVersion(child.id, child.version);
-  record(cmd, parent.id, nextParentVer, {
+  emit(cmd, parent.id, nextParentVer, {
    moduleId: parent.module_id,
    edgeId,
    parentId: parent.id,
@@ -341,6 +536,51 @@ function curriculumPort({ db, w, guard, nextId, modules, lifecycle, record, getV
    action: p.action
   });
   return edgeId;
+ }
+
+ function applyModuleSetup(cmd, plan, selectedIds) {
+  guard();
+  const { moduleId, batchId } = cmd.payload;
+  activeModule(moduleId);
+  const scope = moduleScope(moduleId);
+  checkExpectedVersions(cmd.expectedVersions, scope);
+  if (plan.moduleId !== moduleId || plan.batchId !== batchId || plan.items.length > MAX_SETUP_ITEMS || plan.edges.length > MAX_SETUP_EDGES ||
+      !Array.isArray(selectedIds) || !selectedIds.length || new Set(selectedIds).size !== selectedIds.length) fail('INVALID_INPUT');
+
+  const editable = new Map(plan.items.map(item => [item.candidateId, item]));
+  const selected = selectedIds.map(id => {
+   const item = editable.get(id);
+   if (!item) fail('INVALID_INPUT');
+   return item;
+  });
+  const items = new Map();
+  // Children use the normal validation and writes. The outer command owns their single event and receipt.
+  const skipEvent = () => {};
+  for (const item of selected) {
+   const id = createItem({
+    ...cmd,
+    payload: { moduleId, kind: item.kind, title: item.title, origin: 'SOURCE', evidenceId: item.evidenceId }
+   }, skipEvent);
+   items.set(item.candidateId, { itemId: id, candidateId: item.candidateId, evidenceId: item.evidenceId,
+    supportingEvidenceIds: item.supportingEvidenceIds });
+  }
+
+  const edges = [];
+  for (const link of plan.edges) {
+   const parent = items.get(link.parent);
+   const child = items.get(link.child);
+   if (!parent || !child) continue;
+   const id = linkItems({
+    ...cmd,
+    expectedVersions: { ...cmd.expectedVersions, ...baseVersions([parent.itemId, child.itemId]) },
+    payload: { parentId: parent.itemId, childId: child.itemId, kind: 'CONTAINS', action: 'ADD' }
+   }, skipEvent);
+   edges.push(id);
+  }
+
+  const result = { moduleId, batchId, items: [...items.values()], edges, excludedCount: plan.items.length - items.size };
+  record(cmd, moduleId, getVersion(moduleId), { ...result, selectedCount: items.size });
+  return result;
  }
 
  function recordCoverage(cmd) {
@@ -637,12 +877,13 @@ function curriculumPort({ db, w, guard, nextId, modules, lifecycle, record, getV
  }
 
  return Object.freeze({
+  applyModuleSetup,
   item: itemRow,
   outline,
   evidenceLinks,
   baseVersions,
-  createItem,
-  linkItems,
+  createItem: cmd => createItem(cmd),
+  linkItems: cmd => linkItems(cmd),
   recordCoverage,
   previewRevision,
   confirmRevision,
@@ -794,6 +1035,7 @@ function openCurriculumService(store, workspaceId) {
 }
 
 module.exports = {
+ moduleSetupPreview,
  curriculumMigration,
  curriculumOperations,
  curriculumPort,

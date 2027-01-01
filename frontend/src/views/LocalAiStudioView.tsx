@@ -135,9 +135,89 @@ function AlignmentReview({ page }: { page: AlignmentReviewPage }) {
   );
 }
 
+interface SetupPreview {
+  items: {
+    candidateId: string;
+    kind: string;
+    title: string;
+    sourceTitle: string;
+    pageIndex: number;
+    printedLabel: string | null;
+    anchorId: string;
+    excerpt: string;
+    supportingEvidenceIds: string[];
+  }[];
+  edges: { parent: string; child: string }[];
+  scopeKnown: boolean;
+  flags: {
+    missingOutline: boolean;
+    incompleteSources: number;
+    competingOutlines: number;
+    incompatibleCandidates: number;
+    existingItems: number;
+    omittedByLimit: number;
+    evidenceLimitReached: boolean;
+    alignmentPartial: boolean;
+  };
+}
+
+type SetupState =
+  { completed: { added: number; links: number; excluded: number } } |
+  { plan: SetupPreview; confirmTicket: string | null };
+
+function SetupReview({ setup }: { setup: SetupState }) {
+  if ('completed' in setup) return (
+    <section aria-label="Curriculum setup">
+      <h3>Curriculum setup</h3>
+      <p role="status">Curriculum setup confirmed. {setup.completed.added} items and {setup.completed.links} links added.</p>
+    </section>
+  );
+  const { plan, confirmTicket } = setup;
+  const titles = new Map(plan.items.map(item => [item.candidateId, item.title]));
+  const parents = new Map<string, string[]>();
+  for (const edge of plan.edges) {
+    const title = titles.get(edge.parent);
+    if (title) parents.set(edge.child, [...(parents.get(edge.child) ?? []), title]);
+  }
+  return (
+    <section aria-label="Curriculum setup">
+      <h3>Curriculum setup</h3>
+      <p>{plan.items.length} proposed items / {plan.edges.length} proposed links.</p>
+      {!plan.scopeKnown && <p>Complete curriculum coverage is unknown.</p>}
+      {plan.flags.missingOutline && <p>Choose a course outline to propose curriculum from stated scope.</p>}
+      {!!plan.flags.incompleteSources && <p>Some course documents have incomplete evidence.</p>}
+      {!!plan.flags.competingOutlines && <p>Competing revisions of a course outline were excluded.</p>}
+      {!!plan.flags.incompatibleCandidates && <p>Some candidate titles exceed the curriculum item limit.</p>}
+      {!!plan.flags.existingItems && <p>Existing or archived curriculum records were left in place.</p>}
+      {(plan.flags.omittedByLimit > 0 || plan.flags.evidenceLimitReached) && <p>The preview reached its processing limit.</p>}
+      {plan.flags.alignmentPartial && <p>Some alignment evidence remains unresolved or outside the preview.</p>}
+      {confirmTicket ? (
+        <SignedForm ticket={confirmTicket} submitLabel="Confirm curriculum setup" submittingLabel="Creating curriculum...">
+          <p>Keep the items you want. A link is added when both items are selected.</p>
+          <ul className="clean-list">
+            {plan.items.map(item => (
+              <li key={item.candidateId} className="panel-subtle">
+                <CheckField label={item.kind + ' / ' + item.title} name="selectedId" value={item.candidateId} defaultChecked />
+                <p>{item.sourceTitle} / page index {item.pageIndex}
+                  {item.printedLabel !== null && ' / printed page ' + item.printedLabel}
+                  <small> / Anchor {item.anchorId}</small>
+                </p>
+                {parents.has(item.candidateId) && <p>Under {parents.get(item.candidateId)?.join(', ')}</p>}
+                {!!item.supportingEvidenceIds.length && <p>{item.supportingEvidenceIds.length} supporting source references</p>}
+                <blockquote>{item.excerpt}</blockquote>
+              </li>
+            ))}
+          </ul>
+          <CheckField label="Create the selected curriculum items and links" name="confirmed" required />
+        </SignedForm>
+      ) : <p>No new curriculum items are available to confirm.</p>}
+    </section>
+  );
+}
+
 export function ModuleOrganizationSection({ moduleData }: { moduleData: any }) {
   const { module: m, active, documents, organization, tickets } = moduleData;
-  const { provider, activeConsent, aiJobs = [], orgCandidates = [], candidatePage, alignment } = organization;
+  const { provider, activeConsent, aiJobs = [], orgCandidates = [], candidatePage, alignment, setup } = organization;
   const [batch, setBatch] = useState<OrganizationBatch | null>(organization.batch ?? null);
   const batchRunning = batch?.state === 'RUNNING' || batch?.state === 'CANCELLING';
   const batchId = batch?.batchId;
@@ -348,6 +428,11 @@ export function ModuleOrganizationSection({ moduleData }: { moduleData: any }) {
           organizationBatch: batch.batchId, alignment: '0' })}>Review cross-source alignment</a></p>
       )}
       {alignment && <AlignmentReview page={alignment} />}
+      {batch && ['SUCCEEDED', 'PARTIAL'].includes(batch.state) && (
+        <p><a href={'/?' + new URLSearchParams({ area: 'organisation', module: moduleId,
+          organizationBatch: batch.batchId, courseSetup: '1' })}>Preview curriculum setup</a></p>
+      )}
+      {setup && <SetupReview setup={setup} />}
 
       <div>
         <h3 style={{ marginBottom: 8 }}>Isolated local AI worker runs</h3>

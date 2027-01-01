@@ -22,7 +22,8 @@ async function submitSigned(url, ticket, fields, status = 303) {
  const response = await fetch(url + '/command', {
   method: 'POST', redirect: 'manual',
   headers: { Origin: url, 'Content-Type': 'application/x-www-form-urlencoded' },
-  body: new URLSearchParams({ ticket, ...fields })
+  body: new URLSearchParams([['ticket', ticket], ...Object.entries(fields).flatMap(([key, value]) =>
+   (Array.isArray(value) ? value : [value]).map(entry => [key, entry]))])
  });
  assert.equal(response.status, status, 'Unexpected signed command response');
  return response;
@@ -342,7 +343,7 @@ async function verifyAcademicSetup({ url, send, key, evaluate, waitFor, check })
  });
 }
 
-function seedDocumentBatch(store, workspaceId, custodyRoot) {
+function seedDocumentBatch(store, workspaceId, custodyRoot, small = false) {
  const transact = callback => store.transaction(workspaceId, callback);
  function create(commandId, operation, payload, affected = []) {
   return transact(tx => {
@@ -362,8 +363,11 @@ function seedDocumentBatch(store, workspaceId, custodyRoot) {
  }, [programmeId, periodId]);
  const registry = createSelectionRegistry();
  const importer = openDocumentImporter(store, custodyRoot, workspaceId, registry);
- const textbook = curriculumTextbook();
- const fixtures = [
+ const textbook = small ? null : curriculumTextbook();
+ const fixtures = small ? [
+  ['outline', 'Synthetic Tutorial Letter 101', '--- PAGE 0 (Printed: 3) ---\nUnit 1: Core Systems\nTopic: Queues\nObjective: Explain FIFO queue operations.\nKey terms: dispatcher\nPrescribed reading: Chapter XIV of Synthetic Methods Reader.', 'text/markdown'],
+  ['reader', 'Synthetic Methods Reader', '--- PAGE 0 (Printed: 24) ---\nChapter 14: Queue Models\nObjective: Describe first-in first-out queue operation.', 'text/markdown']
+ ] : [
   ['outline', 'Synthetic Tutorial Letter 101', '--- PAGE 0 (Printed: 3) ---\nTopic: Study planning\nObjective: Describe the implications of the results from case 420.\nPrescribed reading: Chapter XIV of Synthetic Methods Reader.', 'text/markdown'],
   ['reader', 'Synthetic Methods Reader', textbook, 'application/pdf']
  ];
@@ -527,6 +531,67 @@ async function verifyDocumentBatch({ url, moduleId, resultRoute, send, key, eval
  });
 }
 
+async function verifyModuleSetup({ url, resultRoute, send, key, evaluate, waitFor, check }) {
+ async function snapshot(location) {
+  const response = await fetch(url + location);
+  assert.equal(response.status, 200);
+  const markup = await response.text();
+  return { markup, module: workspaceState(markup).data.scopedModule };
+ }
+ await check('Ordinary-user Chrome previews, excludes and confirms grounded curriculum in one signed action', async () => {
+  const setupLink = 'a[href*="courseSetup=1"]';
+  const pageSelector = '[aria-label="Curriculum setup"]';
+  await send('Page.navigate', { url: url + resultRoute });
+  await waitFor('!!document.querySelector(' + JSON.stringify(setupLink) + ')');
+  await evaluate('document.querySelector(' + JSON.stringify(setupLink) + ').focus()');
+  await key('Enter', 13);
+  await waitFor('location.search.includes("courseSetup=1") && document.querySelector(' + JSON.stringify(pageSelector) +
+   ')?.innerText.includes("5 proposed items / 4 proposed links.")');
+  const previewHref = await evaluate('location.pathname + location.search');
+  const preview = await snapshot(previewHref);
+  assert.equal(preview.module.curriculum.outline.items.length, 0);
+  assert.equal(preview.module.organization.setup.plan.scopeKnown, false);
+  assert.match(preview.markup, /Create the selected curriculum items and links/);
+  const items = preview.module.organization.setup.plan.items;
+  const concept = items.find(item => item.kind === 'CONCEPT');
+  const objective = items.find(item => item.kind === 'OBJECTIVE');
+  assert.equal(objective.supportingEvidenceIds.length, 1);
+  const selector = input => 'document.querySelector(' + JSON.stringify(pageSelector + ' ' + input) + ')';
+  const conceptBox = selector('input[value="' + concept.candidateId + '"]');
+  await evaluate(conceptBox + '.focus()');
+  await key(' ', 32);
+  assert.equal(await evaluate(conceptBox + '.checked'), false);
+  await evaluate(selector('input[name="confirmed"]') + '.focus()');
+  await key(' ', 32);
+  const submittedTicket = await evaluate(selector('form input[name="ticket"]') + '.value');
+  assert.notEqual(submittedTicket, preview.module.organization.setup.confirmTicket);
+  await evaluate(selector('form button') + '.focus()');
+  await key('Enter', 13);
+  await waitFor('location.search.includes("setupReceipt=") && document.querySelector(' + JSON.stringify(pageSelector) +
+   ')?.innerText.includes("Curriculum setup confirmed. 4 items and 3 links added.")');
+  const location = await evaluate('location.pathname + location.search');
+  const confirmed = await snapshot(location);
+  assert.deepEqual(confirmed.module.organization.setup.completed, { added: 4, links: 3, excluded: 1 });
+  const outline = confirmed.module.curriculum.outline;
+  assert.equal(outline.scopeKnown, false);
+  assert.equal(outline.distinctObjectiveCount, 1);
+  assert.equal(outline.items.filter(item => item.origin === 'SOURCE' || item.currentRevision.origin === 'SOURCE').length, 4);
+  assert.ok(outline.items.every(item => item.currentRevision.provenance?.anchor_id));
+  assert.equal(outline.items.find(item => item.kind === 'OBJECTIVE').parentIds.length, 2);
+  assert.equal(outline.items.filter(item => item.kind === 'CONCEPT').length, 0);
+  const selection = { confirmed: 'yes', selectedId: items.filter(item => item.kind !== 'CONCEPT').map(item => item.candidateId) };
+  const stale = await submitSigned(url, preview.module.organization.setup.confirmTicket, selection, 400);
+  assert.match(await stale.text(), /STALE_VERSION/);
+  const replay = await submitSigned(url, submittedTicket, selection, 303);
+  assert.equal(replay.headers.get('location'), location);
+  const verifiedReplay = await snapshot(location);
+  const persistedItems = rows => rows.map(row =>
+   Object.fromEntries(Object.entries(row).filter(([name]) => !name.endsWith('Ticket'))));
+  assert.deepEqual(persistedItems(verifiedReplay.module.curriculum.outline.items), persistedItems(outline.items));
+  return { proposed: 5, committed: 4, links: 3, excluded: 1, sharedObjectiveParents: 2, stableAfterReplay: true };
+ });
+}
+
 async function verify(chrome, directory, mode) {
  assert.equal(isOrdinaryWindowsUser(), true, 'Expected an ordinary Windows browser token');
  fs.mkdirSync(directory);
@@ -543,7 +608,7 @@ async function verify(chrome, directory, mode) {
    const store = openAiWorkspaceStore(dbFile);
    try {
     store.initialize(workspaceId, 'Synthetic browser workspace', mode === 'planner-boundaries' ? 'America/New_York' : 'UTC');
-    if (['document-batch', 'alignment-review'].includes(mode)) moduleId = seedDocumentBatch(store, workspaceId, custodyRoot);
+    if (['document-batch', 'alignment-review', 'module-setup'].includes(mode)) moduleId = seedDocumentBatch(store, workspaceId, custodyRoot, mode === 'module-setup');
    } finally { store.close(); }
   });
   app = openOrganizationWorkspace({ dbFile, custodyRoot, workspaceId,
@@ -560,7 +625,7 @@ async function verify(chrome, directory, mode) {
    assert.equal(failures.length, 0, failures.join(', '));
    return;
   }
-  const resultRoute = mode === 'alignment-review' ? await prepareAlignmentBatch(url, moduleId) : null;
+  const resultRoute = ['alignment-review','module-setup'].includes(mode) ? await prepareAlignmentBatch(url, moduleId) : null;
   browser = openBrowser(chrome, directory, () => {});
   const { product } = await browser.send('Browser.getVersion');
   const { targetId } = await browser.send('Target.createTarget', { url: 'about:blank' });
@@ -608,7 +673,7 @@ async function verify(chrome, directory, mode) {
    catch (error) { failures.push(name); console.error(JSON.stringify({ check: name, passed: false, error: error.message })); }
   }
   await width(1280);
-  const journey = { calendar: verifyCalendar, 'academic-setup': verifyAcademicSetup, 'document-batch': verifyDocumentBatch, 'alignment-review': verifyDocumentBatch }[mode];
+  const journey = { calendar: verifyCalendar, 'academic-setup': verifyAcademicSetup, 'document-batch': verifyDocumentBatch, 'alignment-review': verifyDocumentBatch, 'module-setup': verifyModuleSetup }[mode];
   if (journey) {
    await journey({ url, moduleId, resultRoute, send, key, evaluate, waitFor, click, check });
    console.log(JSON.stringify({ browser: product, ordinaryUser: true, scenario: mode, failures }));

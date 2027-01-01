@@ -1,6 +1,6 @@
 # AcademIQ | Final product refinement
 
-**Status:** Active owner-directed backend-first refinement in portable A6. BF-01 through BF-03 have bounded engineering verification under EV-0522 through EV-0524. Independent enhancement acceptance is pending. BF-04 is next.
+**Status:** Active owner-directed backend-first refinement in portable A6. BF-01 through BF-04 have bounded engineering verification under EV-0522 through EV-0525. Independent enhancement acceptance is pending. BF-05 is next.
 **Reviewed source:** [7609cc2](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/7609cc297238a364e73773b77b33123a031e4a79/README.md), 2026-12-31.
 **Accepted baseline:** [EV-0521](../evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md), 32/32 applicable checks, 32/33 original (FX-27 nonapplicable), 12/12 mandatory criteria, 8/8 gates and 11/11 packages. Bounded local Windows use accepted. Final packaging, portfolio preparation, signing and public distribution remain suspended. The owner wants to inspect the working frontend before finalization.
 
@@ -10,7 +10,7 @@ The owner directs backend and substantive functional intelligence first, then au
 
 ## Current continuation
 
-BF-04 builds on the signed batch, structured candidates and reviewed cross-source mappings. Deduplication, atomic curriculum construction and downstream planning remain ordered work. Keep the original v2.0.0 acceptance and all release holds separate.
+BF-05 builds on the signed batch, reviewed cross-source mappings and confirmed curriculum hierarchy. Start with source-backed assessment requirements and their relationship to confirmed academic scope. Keep the original v2.0.0 acceptance and all release holds separate.
 
 The current supported document envelope is the 8 MiB import ceiling and recorded course-worker bounds (1,200 pages, 35 seconds, 200 MB RSS, 2,000 persisted suggestions per revision). Broader realistic textbook sizes and layouts, scan-only ingestion or offline OCR feasibility, and production-corpus accuracy remain limitations to assess within the applicable roadmap and R0 authority. The supported reader uses bounded rules for structured, text-bearing inputs. The review retains limitations and evidence, and confirmation remains an explicit product action.
 
@@ -47,7 +47,7 @@ Implement in dependency order with coherent tested increments; do not create sep
 
 ## Stage 2: Automated acceptance of functional enhancement
 
-Use a separate BF-01..BF-11 refinement matrix within this record, not a changed historical denominator. At initial handoff all were proposed/open. BF-01 through BF-03 now have bounded engineering verification; independent enhancement acceptance remains pending and none earns credit from EV-0521. Translate each objective to positives, negatives, failure recovery and measurable expected outcomes in the existing test harness. Freeze a permitted synthetic/public-safe held-out corpus with ground truth before threshold evaluation; include realistic tutorial-letter-style and generic course-outline pairs and textbook-style chapters, not private owner documents. Existing adopted requirements and acceptance tests remain binding; record exact criterion definitions, measured numerator/denominator and source/build pins. These are proposed enhancement criteria for reconciliation and independent adjudication, not waived or retroactively changed original criteria.
+Use a separate BF-01..BF-11 refinement matrix within this record, not a changed historical denominator. At initial handoff all were proposed/open. BF-01 through BF-04 now have bounded engineering verification; independent enhancement acceptance remains pending and none earns credit from EV-0521. Translate each objective to positives, negatives, failure recovery and measurable expected outcomes in the existing test harness. Freeze a permitted synthetic/public-safe held-out corpus with ground truth before threshold evaluation; include realistic tutorial-letter-style and generic course-outline pairs and textbook-style chapters, not private owner documents. Existing adopted requirements and acceptance tests remain binding; record exact criterion definitions, measured numerator/denominator and source/build pins. These are proposed enhancement criteria for reconciliation and independent adjudication, not waived or retroactively changed original criteria.
 
 | Acceptance area | Minimum evidence expected |
 | --- | --- |
@@ -104,6 +104,20 @@ The existing signed batch now compares course-outline evidence against textbook 
 Eighteen targeted Node checks passed in the existing Ubuntu 24.04 companion, including two new BF-03 cases, affected BF-01/BF-02 cases and the signed workspace contract. TypeScript and Vite passed. The bundle SHA-256 is `49e3b85f5716633d62dbe57084a4cfc03dfe7d8af3a2c8d493d435ca3403fe3a`. The containing commit pins the sources and tests. Native engineering used Administrator PowerShell and the rendered Windows review used an ordinary-user token. [Automated backend checks](../../tests/portable/p8_local_ai_worker_fx26.test.cjs) | [Browser journey](../../tests/portable/workspace_navigation_browser.cjs)
 
 Alignment is offline and uses explicit and normalized word evidence. It compares at most 6,000 eligible candidates, retains up to 72 review rows and reports omitted rows or alternatives. Broad semantic equivalence and production-corpus accuracy remain unverified. BF-04 starts with the reviewable curriculum hierarchy and explicit atomic confirmation.
+
+## BF-04 checkpoint (EV-0525)
+
+A completed source batch now offers one review of proposed chapters, units, topics, objectives and concepts with source anchors and their containment links. The preview uses eligible course-outline evidence, resolved textbook chapters and reviewed matches. It retains prior curriculum and coverage, skips recognized existing records and distinguishes objectives stated in different contexts. The student can exclude individual items. One signed confirmation adds the selected items and their eligible links in the same SQLite transaction as the event and replay receipt. A second source can support the same objective or give it another parent.
+
+| BF-04 engineering criterion | Observed |
+| --- | --- |
+| Preview, selection and confirmation | Before confirmation there were zero new records. In ordinary-user Chrome the signed flow displayed five items and four links, excluded one item, and committed four items and three links. The shared objective retained two parents and counted once. Unknown scope remained unknown. |
+| Grounded hierarchy and coverage | A backend fixture proposed seven items and six links, skipped one existing objective, retained primary and supporting evidence, and preserved the existing covered revision. The eligible selection added six items and five links. Database reopen preserved the graph and receipt. |
+| Atomicity, scope and replay | A late invalid evidence reference rolled back the first insert and left no receipt. An intervening alignment change invalidated the preview without writes. A stale separate ticket was rejected and replay of the submitted ticket returned the same result without duplicates. |
+
+Fifteen final targeted Node checks passed in the existing Ubuntu 24.04 companion under Administrator PowerShell. Chrome 159.0.8154.113 and Node 24.22.0 passed the rendered Windows workflow under an ordinary-user token. TypeScript and Vite passed. The bundle SHA-256 is `1705c5d8d399036f790df0e1cff83a1a2cddd11bd65e5973871f5c6eecc7be42`. The containing commit pins the sources and tests. Early browser attempts compared different signed tickets and then compared freshly issued ticket fields in the readback. The final check replayed the submitted ticket and compared persisted curriculum data. [Backend verification](../../tests/portable/p8_local_ai_worker_fx26.test.cjs) | [Browser journey](../../tests/portable/workspace_navigation_browser.cjs)
+
+The setup adds records and links within bounds of 80 items and 240 links per preview. Changes to existing curriculum still use the established individual revision review. Independent enhancement acceptance and broader input coverage remain pending. BF-05 covers source-backed assessments and links to evidenced curriculum scope.
 
 ## Prior whole-product review scope and findings
 

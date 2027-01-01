@@ -10,7 +10,7 @@ const path = require('node:path');
 const { openAiWorkspaceStore } = require('../../src/portable/core/sqlite_store.cjs');
 const { fromLocal } = require('../../src/portable/core/typed_time.cjs');
 const { createSelectionRegistry, openDocumentImporter } = require('../../src/portable/core/document_import.cjs');
-const { openCurriculumService } = require('../../src/portable/core/curriculum_records.cjs');
+const { openCurriculumService, moduleSetupPreview } = require('../../src/portable/core/curriculum_records.cjs');
 const { openOptionalIntelligenceService } = require('../../src/portable/core/optional_intelligence.cjs');
 const { runP8Benchmark } = require('../../src/portable/core/ai_benchmark.cjs');
 const { createAiWorkerRunner } = require('../../src/portable/core/ai_worker_coordinator.cjs');
@@ -682,6 +682,92 @@ test('BF-03 the signed-batch service preserves both anchors and supports durable
   try {
    assert.deepEqual(reopened.transaction(w, tx=>tx.alignmentReview(batch.batchId,index)),excluded);
    assert.deepEqual(openOptionalIntelligenceService(reopened,custodyRoot,w).organizationBatchResult(mod,batch.batchId),batch);
+  } finally { reopened.close(); }
+ });
+});
+
+
+test('BF-04 previews an additive hierarchy, rolls back on failure, and atomically confirms only selected grounded items', async () => {
+ await withAiWorkspace(async ({ store, dbFile, custodyRoot, w, mod, cur, modScope, itemVersions, step, importSource }) => {
+  const prior = step(tx => tx.academic.curriculumOutline(mod)).items.find(item => item.kind === 'OBJECTIVE');
+  cur.recordCoverage({ commandId: 'bf4-prior-coverage', itemId: prior.id, revisionNo: 1, state: 'COVERED',
+   expectedVersions: itemVersions(prior.id) });
+  const outline = importSource('bf4-outline', 'Networks Tutorial Letter 101', [
+   '--- PAGE 0 (Printed: 2) ---', 'Unit 1: Operating Systems',
+   'Topic: Scheduling', 'Objective: Explain FIFO queue operation.',
+   'Key terms: dispatcher', 'Topic: Messaging',
+   'Objective: Explain queue operation under suspension.',
+   'Objective: O1: Baseline manual objective',
+   'Prescribed reading: Chapter IV of Networks Textbook.'
+  ].join('\n'));
+  const textbook = importSource('bf4-reader', 'Networks Textbook', [
+   '--- PAGE 0 (Printed: 40) ---', 'Chapter 4: Queues and Flow',
+   'Objective: Describe first-in first-out queue operations.',
+   'Chapter 5: Optional Extensions'
+  ].join('\n'));
+  const org = openOptionalIntelligenceService(store, custodyRoot, w);
+  const consent = org.grantConsent({ commandId: 'bf4-consent', moduleId: mod, expectedVersions: modScope() });
+  const batch = await org.startOrganizationBatch({ commandId: 'bf4-batch', moduleId: mod,
+   sourceRevisionIds: [outline, textbook], operation: 'MAP_CURRICULUM', consentReceiptId: consent.consentId,
+   expectedVersions: modScope() }).completion;
+
+  const before = step(tx => tx.academic.curriculumOutline(mod));
+  const draft = step(tx => moduleSetupPreview(tx, batch));
+  assert.equal(draft.flags.existingItems, 1);
+  assert.equal(draft.items.length, 7);
+  assert.equal(draft.edges.length, 6);
+  assert.deepEqual(step(tx => tx.academic.curriculumOutline(mod)), before);
+  const chapter = draft.items.find(item => item.kind === 'CHAPTER');
+  const objective = draft.items.find(item => item.kind === 'OBJECTIVE' && item.title.includes('FIFO'));
+  const concept = draft.items.find(item => item.kind === 'CONCEPT');
+  assert.equal(chapter.printedLabel, '40');
+  assert.equal(chapter.supportingEvidenceIds.length, 1);
+  assert.equal(objective.printedLabel, '2');
+  assert.equal(objective.supportingEvidenceIds.length, 1);
+  assert.equal(draft.edges.filter(edge => edge.child === objective.candidateId).length, 2);
+
+  // The database must roll back the first insert if a later source link fails.
+  const modScopeForRollback = modScope();
+  const invalidDraft = { ...draft, items: [chapter, { ...objective, evidenceId: 'absent-evidence' }] };
+  assert.throws(() => step(tx => tx.academic.applyModuleSetup({
+   commandId: 'bf4-late-failure', workspaceId: w, operation: 'ConfirmOrganizationSetup',
+   expectedVersions: modScopeForRollback, payload: { moduleId: mod, batchId: batch.batchId }
+  }, invalidDraft, [chapter.candidateId, objective.candidateId])), /PERMISSION_DENIED/);
+  assert.deepEqual(step(tx => tx.academic.curriculumOutline(mod)), before);
+  assert.equal(step(tx => tx.readReceipt('bf4-late-failure')), null);
+
+  const selectedIds = draft.items.filter(item => item.candidateId !== concept.candidateId).map(item => item.candidateId);
+  const request = { commandId: 'bf4-confirm', moduleId: mod, batchId: batch.batchId, previewDigest: draft.digest,
+   selectedIds, expectedVersions: modScope() };
+  assert.throws(() => org.confirmOrganizationSetup({ ...request, previewDigest: '0'.repeat(64) }), /STALE_VERSION/);
+  assert.throws(() => org.confirmOrganizationSetup({ ...request, selectedIds: [prior.id] }), /INVALID_INPUT/);
+  const mappingIndex = batch.alignment.rows.findIndex(row => row.kind === 'OBJECTIVE_EQUIVALENT');
+  const mapping = batch.alignment.rows[mappingIndex];
+  org.reviewOrganizationAlignment({ commandId: 'bf4-unlink', moduleId: mod, batchId: batch.batchId, index: mappingIndex,
+   revision: 0, action: 'EXCLUDE', materialId: null, expectedVersions: modScope() });
+  assert.throws(() => org.confirmOrganizationSetup(request), /STALE_VERSION/);
+  org.reviewOrganizationAlignment({ commandId: 'bf4-relink', moduleId: mod, batchId: batch.batchId, index: mappingIndex,
+   revision: 1, action: 'SELECT', materialId: mapping.materialIds[0], expectedVersions: modScope() });
+  assert.deepEqual(step(tx => tx.academic.curriculumOutline(mod)), before);
+  const outcome = org.confirmOrganizationSetup(request);
+  assert.equal(outcome.items.length, 6);
+  assert.equal(outcome.edges.length, 5);
+  assert.equal(outcome.excludedCount, 1);
+  assert.deepEqual(org.confirmOrganizationSetup({ ...request, selectedIds: [...selectedIds].reverse() }), outcome);
+  const after = step(tx => tx.academic.curriculumOutline(mod));
+  assert.deepEqual(after.items.find(item => item.id === prior.id), before.items[0]);
+  assert.equal(after.coveredCurrentCount, 1);
+  assert.equal(after.distinctObjectiveCount, 3);
+  assert.equal(after.scopeKnown, before.scopeKnown);
+  assert.equal(step(tx => tx.getVersion(w)), request.expectedVersions[w] + 1);
+  assert.equal(after.items.filter(item => item.kind === 'CONCEPT').length, 0);
+  assert.equal(after.items.find(item => item.id === outcome.items.find(item => item.candidateId === objective.candidateId).itemId).parentIds.length, 2);
+
+  store.close();
+  const reopened = openAiWorkspaceStore(dbFile);
+  try {
+   assert.deepEqual(reopened.transaction(w, tx => tx.academic.curriculumOutline(mod)), after);
+   assert.deepEqual(reopened.transaction(w, tx => tx.readReceipt(request.commandId).result), outcome);
   } finally { reopened.close(); }
  });
 });

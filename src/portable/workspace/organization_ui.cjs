@@ -2,6 +2,8 @@
 // P8 opt-in local AI organization UI: explicit consent/revocation, isolated CPU worker telemetry,
 // mandatory offline rule/manual fallback, R0 enforcement, and EX-02 exploratory separation.
 
+const { moduleSetupPreview } = require('../core/curriculum_records.cjs');
+
 const ORG_ACTIONS = Object.freeze([
  'GrantAiConsent',
  'RevokeAiConsent',
@@ -10,7 +12,8 @@ const ORG_ACTIONS = Object.freeze([
  'CancelProposal',
  'StartOrganizationBatch',
  'CancelOrganizationBatch',
- 'ReviewOrganizationAlignment'
+ 'ReviewOrganizationAlignment',
+ 'ConfirmOrganizationSetup'
 ]);
 
 const RULE_OPS = Object.freeze([
@@ -94,6 +97,63 @@ function alignmentPage(tx, query, batch) {
     decision: tx.alignmentReview(batch.batchId, index) };
   })
  };
+}
+
+function setupHref(moduleId, batchId, receiptId = null) {
+ const params = new URLSearchParams({ area: 'organisation', module: moduleId, organizationBatch: batchId, courseSetup: '1' });
+ if (receiptId) params.set('setupReceipt', receiptId);
+ return '/?' + params;
+}
+
+function readSetupPage(tx, query, batch) {
+ if (query.get('courseSetup') !== '1' || !batch) return null;
+ const receiptId = query.get('setupReceipt');
+ if (receiptId && /^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(receiptId)) {
+  const receipt = tx.readReceipt(receiptId)?.result;
+  if (receipt?.moduleId === batch.moduleId && receipt.batchId === batch.batchId && Array.isArray(receipt.items) && Array.isArray(receipt.edges)) {
+   return { completed: { added: receipt.items.length, links: receipt.edges.length, excluded: receipt.excludedCount } };
+  }
+ }
+ const plan = moduleSetupPreview(tx, batch);
+ if (!plan) return null;
+ const expectedVersions = tx.academic.curriculumBaseVersions('module', batch.moduleId);
+ return { plan, context: { moduleId: plan.moduleId, batchId: plan.batchId, previewDigest: plan.digest, expectedVersions } };
+}
+
+function renderSetup(ui, setup, active) {
+ if (!setup) return '';
+ const { esc, form } = ui;
+ const open = '<section aria-label="Curriculum setup"><h3>Curriculum setup</h3>';
+ if (setup.completed) {
+  return open + '<p role="status">Curriculum setup confirmed. ' + setup.completed.added + ' items and ' + setup.completed.links + ' links added.</p></section>';
+ }
+ const { plan, context } = setup;
+ const issues = [
+  [plan.flags.missingOutline, 'Choose a course outline to propose curriculum from stated scope.'],
+  [plan.flags.incompleteSources, 'Some course documents have incomplete evidence.'],
+  [plan.flags.competingOutlines, 'Competing revisions of a course outline were excluded.'],
+  [plan.flags.incompatibleCandidates, 'Some candidate titles exceed the curriculum item limit.'],
+  [plan.flags.existingItems, 'Existing or archived curriculum records were left in place.'],
+  [plan.flags.omittedByLimit || plan.flags.evidenceLimitReached, 'The preview reached its processing limit.'],
+  [plan.flags.alignmentPartial, 'Some alignment evidence remains unresolved or outside the preview.']
+ ].filter(([show]) => show).map(([, label]) => '<p>' + esc(label) + '</p>').join('');
+ const titles = new Map(plan.items.map(item => [item.candidateId, item.title]));
+ const rows = plan.items.map(item => {
+  const parents = plan.edges.filter(edge => edge.child === item.candidateId).map(edge => titles.get(edge.parent));
+  return '<li><label><input type="checkbox" name="selectedId" value="' + esc(item.candidateId) + '" checked> ' +
+   esc(item.kind) + ' / ' + esc(item.title) + '</label><p>' + esc(item.sourceTitle) +
+   ' / page index ' + esc(item.pageIndex) + (item.printedLabel !== null ? ' / printed page ' + esc(item.printedLabel) : '') +
+   ' / Anchor ' + esc(item.anchorId) + '</p>' +
+   (parents.length ? '<p>Under ' + esc(parents.join(', ')) + '</p>' : '') +
+   (item.supportingEvidenceIds.length ? '<p>' + item.supportingEvidenceIds.length + ' supporting source references</p>' : '') +
+   '<blockquote>' + esc(item.excerpt) + '</blockquote></li>';
+ }).join('');
+ return open + '<p>' + plan.items.length + ' proposed items / ' + plan.edges.length + ' proposed links.</p>' +
+  (!plan.scopeKnown ? '<p>Complete curriculum coverage is unknown.</p>' : '') + issues +
+  (active && rows ? form('ConfirmOrganizationSetup', context,
+   '<p>Keep the items you want. A link is added when both items are selected.</p><ul>' + rows + '</ul>' +
+   '<label><input type="checkbox" name="confirmed" value="yes" required> Create the selected curriculum items and links</label>',
+   'Confirm curriculum setup') : rows ? '<ul>' + rows + '</ul>' : '<p>No new curriculum items are supported by this batch.</p>') + '</section>';
 }
 
 function renderAlignment(ui, moduleId, batch, page, active) {
@@ -327,6 +387,8 @@ function renderOrganization(a, q, ui, m, active) {
    batchSummary +
    (batch?.alignment ? '<p><a href="' + esc(alignmentHref(m.id, batch.batchId)) + '">Review cross-source alignment</a></p>' : '') +
    renderAlignment(ui, m.id, batch, ui.organization.alignmentPage, active) +
+   (batch && ['SUCCEEDED','PARTIAL'].includes(batch.state) ? '<p><a href="' + esc(setupHref(m.id,batch.batchId)) + '">Preview curriculum setup</a></p>' : '') +
+   renderSetup(ui, ui.organization.setupPage, active) +
    activity +
    '<h3>Organization and fallback candidates (review required)</h3>' +
    (candidatePage ? '<p>Showing ' + candidatePage.rows.length + ' suggestions on this page of ' + candidatePage.total + '.</p>' : '') +
@@ -341,5 +403,7 @@ module.exports = {
  batchCandidatePage,
  alignmentPage,
  alignmentHref,
+ readSetupPage,
+ setupHref,
  renderOrganization
 };
