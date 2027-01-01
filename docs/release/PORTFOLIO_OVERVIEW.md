@@ -2,6 +2,9 @@
 
 **AcademIQ** is an offline-first, zero-cost (`$0.00` R0), privacy-preserving academic operating environment for university students on Windows desktop. Designed as a cohesive academic productivity suite rather than a CRUD dashboard, it unifies course scheduling, deadline governance, private document review, curriculum coverage tracking, local CPU AI assistance, and crash-safe native notifications under strict deterministic data-custody rules.
 
+
+**Scope note:** This is a retained v2.0.0 technical overview, not final portfolio packaging. The historical EV-0500 benchmarks below retain their exact scope. [EV-0521](../evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md) supersedes earlier acceptance figures; [current scorecard](../PROJECT_STATUS_CURRENT.md) and [product refinement](../design/PRODUCT_REFINEMENT_CURRENT.md) track newer work. Final portfolio preparation is suspended until the owner-directed sequence is complete.
+
 ---
 
 ## 1. Product Problem & Engineering Thesis
@@ -99,6 +102,6 @@ All metrics below were measured on ordinary non-elevated Windows x64 (`isOrdinar
 
 | Readiness Dimension | Status | Notes |
 | --- | --- | --- |
-| **Local & Portfolio Release Readiness** | **READY (`v2.0.0`)** | Owner-approved production baseline (`ADR-087`); reproducible per-user installer [`academiq-v2.0.0-setup.exe`](../../.academiq-local/release/academiq-v2.0.0-setup.exe) + [`THIRD_PARTY_NOTICES.txt`](../../THIRD_PARTY_NOTICES.txt) + full post-edit verification (`EV-0500`). |
-| **Formal Governed Scorecard (`A5/A6`)** | **`9/11` packages (`81.8%`), `25/33` checks (`75.8%`)** | `P9`/`P10` (`6/7` active checks at `BOUNDED_PASS` internally) retain formal external `ADR-074` sign-off and `A7` separation without self-awarded credit (`P8-C03` nonapplicable under `ADR-080`). |
-| **Public Internet Distribution Readiness** | **HELD / BLOCKED (`R0`)** | Installer is intentionally **unsigned** (zero-cost R0 policy — no paid Authenticode certificate), so downloaded external runs will trigger Windows SmartScreen warnings until commercial signing + explicit `A7` release authorization occur. |
+| **Local readiness (retained v2.0.0)** | **Accepted for bounded local Windows use** | Exact retained installer independently reviewed under EV-0521; newer BF changes are not included. See the [installation guide](INSTALL_AND_VERIFY.md). Portfolio preparation and final packaging are suspended. |
+| **Formal governed scorecard (EV-0521)** | **11/11 packages; 32/32 applicable checks (100%); 32/33 original (97.0%)** | 12/12 mandatory criteria and 8/8 technical gates accepted at recorded scope. FX-27 remains nonapplicable under ADR-080; newer refinements await independent acceptance. |
+| **Public Internet Distribution Readiness** | **HELD / BLOCKED (`R0`)** | Installer is intentionally **unsigned** (zero-cost R0 policy — no paid Authenticode certificate), so downloaded external runs may trigger Windows SmartScreen warnings. Signing and explicit A7 authorization remain separate decisions. |

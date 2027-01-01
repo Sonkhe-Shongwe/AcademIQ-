@@ -6,6 +6,9 @@ AcademIQ unifies programme and module workspaces, assessment deadlines vs. perso
 
 > **Current status:** The adopted v2.0.0 baseline is independently accepted for bounded local Windows use. [Current scorecard](docs/PROJECT_STATUS_CURRENT.md) and [EV-0521](docs/evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md) record the accepted scope. Backend/functional intelligence, automated verification, premium frontend refinement and owner review precede final packaging and portfolio preparation; signing and public distribution remain suspended.
 
+
+> **Active development:** [Backend-first refinement](docs/design/PRODUCT_REFINEMENT_CURRENT.md) now has bounded engineering verification for multi-document analysis and structured extraction of a synthetic 420-page textbook. Textbook-to-syllabus alignment is next; the complete one-action aligned module setup and independent enhancement acceptance remain pending. The retained v2.0.0 installer does not represent these newer changes.
+
 ---
 
 ## Key Capabilities & Adopted Product Experience

@@ -1,10 +1,11 @@
 # AcademIQ | Documentation index
 
-Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live state](../CONTINUATION_STATE.json) at verified HEAD. This index is navigation, not independent authority. [Current scorecard](PROJECT_STATUS_CURRENT.md) records EV-0521 bounded local product acceptance. [Product refinement](design/PRODUCT_REFINEMENT_CURRENT.md) records owner-directed backend-first functional and subsequent frontend work; the live state governs execution. Codex leads local engineering; dated research, earlier handoffs and evidence are historical unless explicitly admitted.
+Start at [START_HERE](../START_HERE.md), [AGENTS](../AGENTS.md) and [native live state](../CONTINUATION_STATE.json) at verified HEAD. This index is navigation, not independent authority. [Current scorecard](PROJECT_STATUS_CURRENT.md) records EV-0521 bounded local product acceptance. [Product refinement](design/PRODUCT_REFINEMENT_CURRENT.md) is the canonical BF-01 through BF-11 sequence and checkpoint record; BF-03 follows bounded BF-01/BF-02 verification. The live state governs execution. Codex leads local engineering; dated research, earlier handoffs and evidence are historical unless explicitly admitted.
 
 ## Current authority, product and delivery
 
-- [Engineering entry map](continuation/ENGINEERING_ENTRY_MAP.md) — current code, fixtures, tools, test entry points and takeover boundary.
+- [Engineering entry map](continuation/ENGINEERING_ENTRY_MAP.md) — current code, fixtures, tools and test entry points.
+- [Current engineering handover](continuation/ANTIGRAVITY_HANDOVER_CURRENT.md) — active Codex route; no replay of historical grants.
 
 - [Master specification](MASTER_SPECIFICATION.md) — product scope and direction
 - [Requirements baseline](requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md) — A1 contracts
