@@ -75,4 +75,26 @@ function neuralSchedule() {
  ], { labels: '0 << /S /r /St 6 >> 1 << /S /D /St 17 >>' });
 }
 
-module.exports = { structuredSchedule, rasterOnly, neuralSchedule, pdf, textAt };
+function curriculumTextbook() {
+ const pages = Array.from({ length: 420 }, (_, index) => {
+  const id = index + 1;
+  const topics = [
+   'Scheduling and Fairness', 'Asynchronous Communication', 'Coordination and Consensus',
+   'Storage and Recovery', 'Distributed Observation', 'System Reliability'
+  ];
+  const lines = [
+   ...(index % 30 === 0 ? ['Chapter ' + (1 + index / 30) + ': ' + topics[(index / 30) % topics.length]] : []),
+   'Topic: Field analysis case ' + id,
+   'Learning objectives',
+   '- Compare the observations recorded in case ' + id + '.',
+   '- Explain the implications of the results from case ' + id + '.',
+   'Key terms: case identifier ' + id,
+   ...Array.from({ length: 30 }, (_, line) =>
+    'The observations are recorded as sample ' + id + ' with sequence ' + line + '. This section describes the method and its observed constraints.')
+  ];
+  return { commands: lines.map((line, row) => textAt(56, 756 - row * 18, line)).join(''), compressed: index % 2 === 0 };
+ });
+ return pdf(pages, { labels: '0 << /S /D /St 1 >>' });
+}
+
+module.exports = { structuredSchedule, rasterOnly, neuralSchedule, curriculumTextbook, pdf, textAt };

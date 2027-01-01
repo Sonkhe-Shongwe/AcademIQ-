@@ -9,6 +9,7 @@ const { platformCall } = require('../../src/portable/core/v16_platform_custody.c
 const { openAiWorkspaceStore } = require('../../src/portable/core/sqlite_store.cjs');
 const { createSelectionRegistry, openDocumentImporter } = require('../../src/portable/core/document_import.cjs');
 const { openOrganizationWorkspace } = require('../../src/portable/workspace/server.cjs');
+const { curriculumTextbook } = require('./fixtures/structured_pdf_corpus.cjs');
 
 function workspaceState(markup) {
  const template = /<template id="academiq-v2-state">([^]*?)<\/template>/.exec(markup);
@@ -361,14 +362,15 @@ function seedDocumentBatch(store, workspaceId, custodyRoot) {
  }, [programmeId, periodId]);
  const registry = createSelectionRegistry();
  const importer = openDocumentImporter(store, custodyRoot, workspaceId, registry);
+ const textbook = curriculumTextbook();
  const fixtures = [
-  ['outline', 'Synthetic Tutorial Letter 101', '--- PAGE 0 (Printed: 3) ---\nTopic: Study planning\nObjective: Identify course deadlines.'],
-  ['reader', 'Synthetic Methods Reader', '--- PAGE 0 (Printed: 12) ---\nChapter 4: Graph Algorithms\nObjective: Implement Dijkstra shortest path algorithms.']
+  ['outline', 'Synthetic Tutorial Letter 101', '--- PAGE 0 (Printed: 3) ---\nTopic: Study planning\nObjective: Identify course deadlines.', 'text/markdown'],
+  ['reader', 'Synthetic Methods Reader', textbook, 'application/pdf']
  ];
- for (const [key, title, text] of fixtures) {
+ for (const [key, title, content, mediaType] of fixtures) {
   const sourceId = create(key + '-source', 'RegisterSource', { title, kind: 'DOCUMENT', issuer: null });
   create(key + '-association', 'AssociateSource', { sourceId, moduleId }, [sourceId, moduleId, programmeId, periodId]);
-  registry.register(key, Buffer.from(text), 'text/markdown');
+  registry.register(key, Buffer.from(content), mediaType);
   importer.importDocument({
    commandId: key + '-import', sourceId, moduleId, fileSelectionHandle: key, expectedContentDigest: null,
    effectiveDate: null,
@@ -388,7 +390,7 @@ async function verifyDocumentBatch({ url, moduleId, send, key, evaluate, waitFor
   const markup = await response.text();
   return { markup, module: workspaceState(markup).data.scopedModule };
  }
- await check('Signed course-document selection renders and analyzes both sources in ordinary-user Chrome', async () => {
+ await check('Ordinary-user Chrome analyzes a full textbook and paginates its source evidence', async () => {
   const initial = await snapshot();
   assert.equal(initial.module.tickets.startOrganizationBatch, null);
   await submitSigned(url, initial.module.tickets.grantAiConsent, { confirmed: 'yes' });
@@ -428,16 +430,40 @@ async function verifyDocumentBatch({ url, moduleId, send, key, evaluate, waitFor
   ]);
   for (const source of batch.sources) {
    assert.ok(source.candidateCount > 0);
-   assert.ok(result.module.organization.orgCandidates.some(candidate => candidate.revision_id === source.revisionId &&
+   const sourceReview = await snapshot(location + '&batchJob=' + encodeURIComponent(source.jobId));
+   assert.ok(sourceReview.module.organization.orgCandidates.length > 0);
+   assert.ok(sourceReview.module.organization.orgCandidates.every(candidate => candidate.revision_id === source.revisionId &&
     candidate.review_state === 'PENDING' && candidate.anchor_id));
   }
+  const book = batch.sources.find(source => source.revisionId === reader.id);
+  assert.equal(book.candidateCount, 1694);
+  assert.deepEqual(book.coverage, { totalPages: 420, pagesRead: 420, pagesWithText: 420,
+   omittedCandidates: 0, unreadableLines: 0, oversizedPages: 0 });
+  const bookJob = result.module.documents.jobs.find(job => job.id === book.jobId);
+  assert.ok(bookJob.limits.telemetry.workerPeakRssBytes < 200_000_000);
+  const selector = JSON.stringify('a[href*="batchJob=' + book.jobId + '"]');
+  await evaluate('document.querySelector(' + selector + ').focus()');
+  await key('Enter', 13);
+  await waitFor('location.search.includes("batchJob") && document.querySelector("main").innerText.includes("Showing 50 suggestions on this page of 1694.")');
+  const firstPage = await snapshot(await evaluate('location.pathname + location.search'));
+  const nextHref = firstPage.module.organization.candidatePage.nextHref;
+  assert.ok(nextHref);
+  await evaluate('document.querySelector(' + JSON.stringify('a[href*="afterCandidate="]') + ').focus()');
+  await key('Enter', 13);
+  await waitFor('location.search.includes("afterCandidate") && document.querySelector("main").innerText.includes("First suggestions")');
+  const nextPage = await snapshot(await evaluate('location.pathname + location.search'));
+  assert.equal(nextPage.module.organization.orgCandidates.length, 50);
+  const firstIds = new Set(firstPage.module.organization.orgCandidates.map(candidate => candidate.id));
+  assert.ok(nextPage.module.organization.orgCandidates.every(candidate => !firstIds.has(candidate.id)));
   assert.equal(result.module.curriculum.outline.distinctObjectiveCount, 0);
   assert.match(result.markup, /Refresh progress and suggestions/);
   const batchQuery = new URLSearchParams(location.split('?')[1]);
   const monitor = url + '/organization-batch?' + batchQuery;
   assert.equal((await fetch(monitor, { headers: { Origin: 'http://127.0.0.1:1' } })).status, 403);
   assert.deepEqual(await (await fetch(monitor)).json(), batch);
-  return { selected: 2, accountedFor: 2, withProvenance: 2, confirmedCurriculumItemsAdded: 0 };
+  return { selected: 2, accountedFor: 2, withProvenance: 2, confirmedCurriculumItemsAdded: 0,
+   textbookPagesInspected: book.coverage.pagesRead, textbookCandidates: book.candidateCount, consecutiveReviewPages: 2,
+   workerPeakRssBytes: bookJob.limits.telemetry.workerPeakRssBytes, elapsedMs: bookJob.limits.telemetry.elapsedMs };
  });
 }
 

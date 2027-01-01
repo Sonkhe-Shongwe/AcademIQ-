@@ -7,6 +7,7 @@ const { parseCommitmentLabel, classifySession, classifyDeadline } = require('../
 const { capacity } = require('./calendar_capacity.cjs');
 const { view: calendarView, url: calendarUrl, local: calendarLocal, taskLabels } = require('./calendar_ui.cjs');
 const { sourceTopic } = require('./curriculum_ui.cjs');
+const { batchCandidatePage } = require('./organization_ui.cjs');
 const { canCancelExtraction } = require('./document_review_ui.cjs');
 
 function describeCalendarRule(r) {
@@ -623,7 +624,11 @@ function buildModuleDetailData(a, q, ui, m, g, ticket) {
  const aiJobs = jobs.filter(j => j.adapter_version.startsWith(provider.id)).map(j => ({ ...j,
   cancelTicket: j.state === 'RUNNING' && j.adapter_version === provider.id + '@' + provider.version
    ? ticket('CancelProposal', { moduleId: m.id, jobId: j.id }) : null }));
- const orgCandidates = candidates.filter(c => c.field.startsWith('curriculum.') || c.field.startsWith('assessment.') || c.field === 'organization.checklist' || c.field === 'document.text_layer');
+ const page = batchCandidatePage(a, q, batch);
+ const selectedCandidates = page ? page.rows.map(c => ({
+  ...c, value: safeJsonParse(c.value_json, {}), locator: safeJsonParse(c.locator_json, {})
+ })) : candidates;
+ const orgCandidates = selectedCandidates.filter(c => c.field.startsWith('curriculum.') || c.field.startsWith('assessment.') || c.field === 'organization.checklist' || c.field === 'document.text_layer');
 
  let moduleImpact = null;
  if (!m.archived && active) {
@@ -644,6 +649,7 @@ function buildModuleDetailData(a, q, ui, m, g, ticket) {
   updates: { changeSets, reminderOps },
   curriculum: { outline: curriculumOutline, limitError: curriculumLimitError },
   organization: { provider, activeConsent, aiJobs, orgCandidates, batch,
+   candidatePage: page ? { total: page.total, nextHref: page.nextHref, firstHref: page.firstHref } : null,
    cancelBatchTicket: batch?.state === 'RUNNING' ? ticket('CancelOrganizationBatch', { moduleId: m.id, batchId: batch.batchId }) : null },
   moduleImpact,
   history: a.academicHistory('MODULE', m.id, 0, 30),

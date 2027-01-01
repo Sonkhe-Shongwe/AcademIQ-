@@ -2090,7 +2090,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "Continue portable A6 with BF-02 structured curriculum extraction using the verified bounded BF-01 orchestration checkpoint EV-0522. Start with source-grounded chapter headings and explicit objectives, including the observed plain-heading abstention. BF-01 independent acceptance and full-length textbook characterization remain pending. Retain EV-0521 and the A7, final packaging, portfolio, signing and public distribution holds.",
+  "nextAuthorizedAction": "Continue portable A6 with BF-03 cross-source semantic mapping using BF-01 scoped batches and BF-02 structured candidates (EV-0522 and EV-0523). Start with explicitly prescribed chapter identifiers, both source anchors and abstention for ambiguous matches. Retain EV-0521, independent enhancement adjudication and all release holds.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2839,6 +2839,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "0bb1d6418c86b9c90132713b47cfbb1ce2540ad0755e6de3594b8fc9e60a92b7"
+    "canonicalSha256": "e3d5ee96fd1d7123002b42cd27bf1d2ec7999f36af56d200f1e08ff6bf23fa6d"
   }
 }

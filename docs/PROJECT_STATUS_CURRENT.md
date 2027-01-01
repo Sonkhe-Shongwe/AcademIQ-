@@ -2,7 +2,7 @@
 
 Updated 2026-12-31 (**EV-0521**). AcademIQ v2.0.0 has **100% applicable product acceptance** and is ready for bounded local use. The independent reviewer accepted the remaining reminder, integrated quality and local readiness checks. Final packaging, portfolio preparation and public distribution remain suspended. [EV-0521](evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md) | [Exact Windows candidate](evidence/2026-12-31-EV-0519-bounded-windows-and-corpus-adjudication.md)
 
-The active refinement roadmap records BF-01 bounded engineering verification, with independent enhancement acceptance pending and BF-02 next. The published v2.0.0 counts below retain the EV-0521 basis. [EV-0522](design/PRODUCT_REFINEMENT_CURRENT.md#bf-01-checkpoint-ev-0522)
+The active roadmap records bounded BF-01 and BF-02 engineering verification. BF-02 processed 420 textbook pages in the signed workflow. Independent enhancement acceptance is pending and BF-03 is next. The v2.0.0 counts below retain the EV-0521 basis. [EV-0522](design/PRODUCT_REFINEMENT_CURRENT.md#bf-01-checkpoint-ev-0522) | [EV-0523](design/PRODUCT_REFINEMENT_CURRENT.md#bf-02-checkpoint-ev-0523)
 
 Earlier EV-0501 through EV-0520 chronology, scope and limitations are preserved in the [evidence register](evidence/README.md) and [exact prior scorecard](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/7609cc297238a364e73773b77b33123a031e4a79/docs/PROJECT_STATUS_CURRENT.md). Use those records for historical questions.
 

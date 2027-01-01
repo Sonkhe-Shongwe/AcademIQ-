@@ -15,7 +15,7 @@ const { openOptionalIntelligenceService } = require('../../src/portable/core/opt
 const { runP8Benchmark } = require('../../src/portable/core/ai_benchmark.cjs');
 const { createAiWorkerRunner } = require('../../src/portable/core/ai_worker_coordinator.cjs');
 const { RESOURCE_BUDGET } = require('../../src/portable/core/ai_consent.cjs');
-const { rasterOnly } = require('./fixtures/structured_pdf_corpus.cjs');
+const { rasterOnly, curriculumTextbook } = require('./fixtures/structured_pdf_corpus.cjs');
 const { MODEL_ID, EXPECTED_WEIGHTS_SHA256 } = require('../../src/portable/core/local_neural_adapter.cjs');
 
 const sha = s => createHash('sha256').update(s).digest('hex');
@@ -432,7 +432,7 @@ test('BF-01 checks the entire selection and preserves provenance from separate d
  });
 });
 
-test('BF-01 reports a failed revision while continuing to the next selected source', async () => {
+test('BF-02 reports a structurally unreadable text line while continuing to the next selected source', async () => {
  await withAiWorkspace(async ({ store, custodyRoot, w, mod, revId, modScope, step, importSource }) => {
   const oversized = importSource('bf-large', 'Large Synthetic Reader',
    'Illustrative sample data. '.repeat(Math.ceil(RESOURCE_BUDGET.maxInputBytes / 25)));
@@ -444,9 +444,10 @@ test('BF-01 reports a failed revision while continuing to the next selected sour
   });
   assert.equal(result.state, 'PARTIAL');
   assert.deepEqual(result.sources.map(({ revisionId, state, failureCode }) => [revisionId, state, failureCode]), [
-   [oversized, 'FAILED', 'RESOURCE_LIMIT'], [revId, 'SUCCEEDED', null]
+   [oversized, 'PARTIAL', 'NO_CURRICULUM_CANDIDATES'], [revId, 'SUCCEEDED', null]
   ]);
-  assert.equal(step(tx => tx.academic.listExtractionJobs(mod)).length, 1);
+  assert.equal(result.sources[0].coverage.unreadableLines, 1);
+  assert.equal(step(tx => tx.academic.listExtractionJobs(mod)).length, 2);
  });
 });
 
@@ -522,13 +523,62 @@ test('BF-01 accounts for multiple textbooks, a later revision and an image-only 
   }).completion;
   assert.equal(result.state, 'PARTIAL');
   assert.deepEqual(result.sources.map(source => [source.revisionId, source.role, source.state]), [
-   [later, 'TEXTBOOK', 'PARTIAL'], [scanned, 'SUPPLEMENTARY', 'FAILED'], [second, 'TEXTBOOK', 'SUCCEEDED']
+   [later, 'TEXTBOOK', 'SUCCEEDED'], [scanned, 'SUPPLEMENTARY', 'FAILED'], [second, 'TEXTBOOK', 'SUCCEEDED']
   ]);
-  assert.equal(result.sources[0].candidateCount, 0);
+  assert.equal(result.sources[0].candidateCount, 1);
   assert.equal(result.sources[1].failureCode, 'PDF_NO_EXTRACTABLE_TEXT');
   assert.equal(result.sources[1].candidateCount, 0);
   assert.ok(result.sources[2].candidateCount > 0);
   assert.equal(step(tx => tx.academic.extractionTarget(mod, later).rev.previous_id), first);
   assert.equal(step(tx => tx.academic.listExtractionJobs(mod)).some(job => job.revision_id === first), false);
+ });
+});
+
+
+test('BF-02 the production batch persists a full textbook and last-page evidence beyond the old intake limits', async () => {
+ await withAiWorkspace(async ({ store, dbFile, custodyRoot, w, mod, modScope, step, importSource }) => {
+  const textbook = curriculumTextbook();
+  assert.ok(textbook.length > RESOURCE_BUDGET.maxInputBytes);
+  const revision = importSource('long-textbook', 'Sample Academic Textbook', textbook, 'application/pdf');
+  const org = openOptionalIntelligenceService(store, custodyRoot, w);
+  const consent = org.grantConsent({ commandId: 'long-consent', moduleId: mod, expectedVersions: modScope() });
+  const request = {
+   commandId: 'long-curriculum-batch', moduleId: mod, sourceRevisionIds: [revision],
+   operation: 'MAP_CURRICULUM', consentReceiptId: consent.consentId, expectedVersions: modScope()
+  };
+  const result = await org.startOrganizationBatch(request).completion;
+  const [source] = result.sources;
+  assert.equal(result.state, 'SUCCEEDED', JSON.stringify(source));
+  assert.equal(source.candidateCount, 1694);
+  assert.deepEqual(source.coverage, { totalPages: 420, pagesRead: 420, pagesWithText: 420,
+   omittedCandidates: 0, unreadableLines: 0, oversizedPages: 0 });
+  const job = step(tx => tx.academic.jobById(source.jobId));
+  const info = JSON.parse(job.limits_json);
+  assert.equal(info.telemetry.reaped, true);
+  assert.ok(info.telemetry.workerPeakRssBytes < 200_000_000);
+  assert.equal(step(tx => tx.academic.curriculumOutline(mod)).distinctObjectiveCount, 1);
+  store.close();
+  const sequel = openAiWorkspaceStore(dbFile);
+  try {
+   const reread = openOptionalIntelligenceService(sequel, custodyRoot, w);
+   assert.deepEqual(reread.organizationBatchResult(mod, result.batchId), result);
+   const rows = [];
+   for (let after = '';;) {
+    const block = sequel.transaction(w, tx => tx.academic.candidatesWithAnchors(mod, after, 100));
+    rows.push(...block);
+    if (block.length < 100) break;
+    after = block.at(-1).id;
+   }
+   assert.equal(rows.length, source.candidateCount);
+   assert.ok(rows.every(row => row.revision_id === revision && row.review_state === 'PENDING'));
+   const last = rows.filter(row => row.page_index === 419);
+   assert.equal(last.length, 4);
+   assert.ok(last.every(row => row.printed_label === '420'));
+   assert.ok(last.some(row => JSON.parse(row.value_json).title === 'case identifier 420'));
+  } finally {
+   sequel.close();
+  }
+  console.log(JSON.stringify({ textbookBytes: textbook.length, ...source.coverage,
+   candidates: source.candidateCount, workerPeakRssBytes: info.telemetry.workerPeakRssBytes, elapsedMs: info.telemetry.elapsedMs }));
  });
 });

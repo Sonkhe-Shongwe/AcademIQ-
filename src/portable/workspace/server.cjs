@@ -58,7 +58,10 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
   if(reminderManagement)ui.reminderForm=target=>reminderUI.configureForm(ui,target);
   const htmlBody=reminderManagement&&q.has('reminders')?reminderUI.renderManagement(a,q,ui,session?.now()??Date.now()):render(a,q,ui);
   const v2State=organization?buildV2Payload(a,q,ui,{ticket:(act,ctx)=>ticket(act,ctx,v)}):null;
-  return html(htmlBody,q,v2State);
+  return {
+   body:html(htmlBody,q,v2State),
+   batchStatusAccess:q.get('area')==='organisation' && ['RUNNING','CANCELLING'].includes(batch?.state)
+  };
  });}
  function html(body,query,v2State=null){return renderShell(body,{query,overview:taskDependencies,tasks:taskManagement,calendar,reminders:!!session||!!organization,flagship:!!organization,v2State});}
  let workerActive=false, batchCompletion=null;
@@ -354,8 +357,8 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
   return {review:html(assessmentUI.renderReview(result,c,{esc,link,form:formFor(expected[w]),reminderManagement:!!session}),null,v2State)};
  }
  const result=dispatch.execute(raw,context);if(createdTask)where=taskUI.url(c.moduleId,result.recordIds[0]);if(action==='CreateProgramme')where=link('programme',result.recordIds[0]);if(action==='RegisterAssessment')where+='&assessment='+encodeURIComponent(result.recordIds[0]);return where;}
- const policy="default-src 'none'; style-src 'unsafe-inline'"+(organization?" 'self'; connect-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; script-src '"+script.integrity+"'; script-src-attr 'none'":'')+"; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
- const send=(res,code,body)=>{res.writeHead(code,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':policy,'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'});res.end(body);};
+ const policy="default-src 'none'; style-src 'unsafe-inline'"+(organization?" 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; script-src '"+script.integrity+"'; script-src-attr 'none'":'')+"; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
+ const send=(res,code,body,batchStatusAccess=false)=>{res.writeHead(code,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':batchStatusAccess?policy+'; connect-src '+origin+'/organization-batch':policy,'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'});res.end(body);};
  const error=(res,e)=>{const code=['STALE_VERSION','INVALID_INPUT','PERMISSION_DENIED','CONFLICT','NOT_FOUND','INVALID_FORM','RESOURCE_LIMIT','STALE_STORE_EPOCH','CUSTOM_EFFECT_UNSETTLED','CUSTOM_UNAVAILABLE','IDEMPOTENCY_MISMATCH','PROVIDER_DISABLED','CONSENT_REQUIRED','CONSENT_REVOKED','BUDGET_DENIED','DOCUMENT_REJECTED','WORKER_BUSY'].includes(e.code??e.message)?e.code??e.message:'REQUEST_FAILED';const message=code==='WORKER_BUSY'?'AcademIQ is already processing a document. Try again when it finishes.':code;const v2Err=organization?JSON.stringify({nowMs:Date.now(),route:{view:'error',area:null,title:'Request not completed',breadcrumbs:[{label:'Workspace',href:'/'},{label:'Error',href:'/'}]},summary:null,provider:organization.service.provider,searchIndex:{modules:[],assessments:[],tasks:[],documents:[]},tickets:{},data:{errorCode:code,message}}):null;return send(res,code==='WORKER_BUSY'||session&&e.message==='STALE_STORE_EPOCH'?409:400,html('<h1>Request not completed</h1><p role="alert">'+esc(message)+'</p><a href="/">Return to workspace</a>',null,v2Err));};
  let importingLocalFile=false;
  const server=http.createServer(async(req,res)=>{try{if(!origin||req.headers.host!==new URL(origin).host||session&&(req.headers.origin&&req.headers.origin!==origin||req.headers['sec-fetch-site']==='cross-site')){send(res,403,'Forbidden');return;}const url=new URL(req.url,origin);if(url.origin!==origin)throw Error('INVALID_FORM');
@@ -372,7 +375,11 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
     'X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin'});
    res.end(JSON.stringify(batch));return;
   }
-  if(req.method==='GET'&&url.pathname==='/'){send(res,200,page(url));return;}
+  if(req.method==='GET'&&url.pathname==='/'){
+   const rendered=page(url);
+   send(res,200,rendered.body,rendered.batchStatusAccess);
+   return;
+  }
   const contentType=req.headers['content-type']??'';
   const multipart=!!documents?.localSelection&&/^multipart\/form-data;/i.test(contentType);
   if(req.method!=='POST'||url.pathname!=='/command'||req.headers.origin!==origin||

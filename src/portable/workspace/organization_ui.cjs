@@ -28,6 +28,25 @@ function isOrganizationAction(action) {
  return ORG_ACTIONS.includes(action);
 }
 
+function batchCandidateUrl(batch, jobId, after = '') {
+ const query = new URLSearchParams({ area: 'organisation', module: batch.moduleId, organizationBatch: batch.batchId, batchJob: jobId });
+ if (after) query.set('afterCandidate', after);
+ return '/?' + query;
+}
+
+function batchCandidatePage(a, q, batch) {
+ const jobId = q.get('batchJob');
+ const source = jobId && batch?.sources.find(item => item.jobId === jobId && item.candidateCount > 0);
+ if (!source) return null;
+ const after = q.get('afterCandidate') ?? '';
+ const rows = a.candidatesWithAnchors(batch.moduleId, after, 51, jobId);
+ const nextHref = rows.length === 51 ? batchCandidateUrl(batch, jobId, rows[49].id) : null;
+ return {
+  rows: rows.slice(0, 50), total: source.candidateCount, nextHref,
+  firstHref: after ? batchCandidateUrl(batch, jobId) : null
+ };
+}
+
 function renderOrganization(a, q, ui, m, active) {
  const { esc, options, form } = ui;
  const section = (title, body) => '<section><h2>' + esc(title) + '</h2>' + body + '</section>';
@@ -115,15 +134,22 @@ function renderOrganization(a, q, ui, m, active) {
  const finished = batch?.sources.filter(source => !['RUNNING', 'QUEUED'].includes(source.state)).length;
  const batchSummary = batch?.moduleId === m.id
   ? '<section aria-label="Document analysis results"><h3>Document analysis results</h3>' +
-    '<p role="status">' + esc(batch.state) + ' ? ' + finished + '/' + batch.sources.length + ' revisions accounted for</p>' +
+    '<p role="status">' + esc(batch.state) + ' / ' + finished + '/' + batch.sources.length + ' revisions accounted for</p>' +
     '<p><a href="' + esc('/?area=organisation&module=' + encodeURIComponent(m.id) + '&organizationBatch=' + encodeURIComponent(batch.batchId)) +
     '">Refresh progress and suggestions</a></p>' +
     (batch.state === 'RUNNING' ? form('CancelOrganizationBatch', { moduleId: m.id, batchId: batch.batchId }, '', 'Cancel document analysis') : '') +
     ul(batch.sources.map(source => esc(revisionLabels.get(source.revisionId) ?? source.revisionId) +
-     ' ? ' + esc(roleOptions.find(option => option.id === source.role)?.label ?? 'Unknown') +
+     ' / ' + esc(roleOptions.find(option => option.id === source.role)?.label ?? 'Unknown') +
      (source.roleBasis === 'SOURCE_TITLE' ? ' (suggested from title)' : source.roleBasis === 'USER' ? ' (chosen)' : '') +
-     ' ? ' + esc(source.state.replaceAll('_', ' ')) + ' ? ' + source.candidateCount + ' reviewable suggestions' +
-     (source.failureCode ? ' ? ' + esc(source.failureCode.replaceAll('_', ' ')) : ''))) + '</section>'
+     ' / ' + esc(source.state.replaceAll('_', ' ')) + ' / ' + source.candidateCount + ' reviewable suggestions' +
+     (source.coverage?.totalPages != null ? ' / ' + (source.coverage.pagesRead ?? 0) + '/' + source.coverage.totalPages + ' pages inspected' : '') +
+     (source.coverage?.pagesWithText != null && source.coverage.pagesWithText < (source.coverage.pagesRead ?? 0)
+      ? ' / ' + source.coverage.pagesWithText + ' pages with usable text' : '') +
+     (source.coverage?.oversizedPages ? ' / ' + source.coverage.oversizedPages + ' pages exceeded the page limit' : '') +
+     (source.coverage?.unreadableLines ? ' / ' + source.coverage.unreadableLines + ' lines could not be inspected' : '') +
+     (source.coverage?.omittedCandidates ? ' / ' + source.coverage.omittedCandidates + ' suggestions beyond the result limit' : '') +
+     (source.candidateCount ? ' <a href="' + esc(batchCandidateUrl(batch, source.jobId)) + '">Browse source suggestions</a>' : '') +
+     (source.failureCode ? ' / ' + esc(source.failureCode.replaceAll('_', ' ')) : ''))) + '</section>'
   : '';
 
  const ruleForm = active
@@ -168,17 +194,23 @@ function renderOrganization(a, q, ui, m, active) {
     )
   : '<p class="muted">No local AI worker runs recorded yet.</p>';
 
- const orgCandidates = a
-  .candidatesWithAnchors(m.id, '', 50)
+ const candidatePage = batchCandidatePage(a, q, batch);
+ const orgCandidates = (candidatePage?.rows ?? a.candidatesWithAnchors(m.id, '', 50))
   .filter(c => c.field.startsWith('curriculum.') || c.field.startsWith('assessment.') || c.field === 'organization.checklist' || c.field === 'document.text_layer');
  const candList = ul(
   orgCandidates.map(c => {
    let label = c.field;
    let meta = '';
+   let excerpt = '';
    try {
+    const locator = JSON.parse(c.locator_json);
+    if (locator.kind === 'structured_curriculum_line') {
+     excerpt = [locator.headingExcerpt, locator.excerpt, ...(locator.continuations ?? []).map(part => part.excerpt)].filter(Boolean).join(' ');
+    }
     const v = JSON.parse(c.value_json);
     label = String(v.title ?? v.entityKey ?? c.field);
-    if (v.inferredBy) meta = ' · Inferred by: ' + v.inferredBy + (v.confidence !== undefined ? ' (conf ' + v.confidence + ')' : '');
+    if (v.interpretation) meta = v.interpretation === 'SOURCE_STATED' ? ' / Stated in the source' : ' / Inferred from a heading';
+    else if (v.inferredBy) meta = ' · Inferred by: ' + v.inferredBy + (v.confidence !== undefined ? ' (conf ' + v.confidence + ')' : '');
    } catch {}
    return (
     '<strong>' +
@@ -196,7 +228,7 @@ function renderOrganization(a, q, ui, m, active) {
     ' · Page index ' +
     esc(c.page_index === null ? 'None' : String(c.page_index)) +
     ' · Printed label ' +
-    esc(c.printed_label ?? 'None')
+    esc(c.printed_label ?? 'None') + (excerpt ? '<blockquote>' + esc(excerpt) + '</blockquote>' : '')
    );
   })
  );
@@ -213,11 +245,15 @@ function renderOrganization(a, q, ui, m, active) {
    batchSummary +
    activity +
    '<h3>Organization and fallback candidates (review required)</h3>' +
-   candList
+   (candidatePage ? '<p>Showing ' + candidatePage.rows.length + ' suggestions on this page of ' + candidatePage.total + '.</p>' : '') +
+   candList +
+   (candidatePage?.firstHref ? '<a href="' + esc(candidatePage.firstHref) + '">First suggestions</a> ' : '') +
+   (candidatePage?.nextHref ? '<a href="' + esc(candidatePage.nextHref) + '">Next suggestions</a>' : '')
  );
 }
 
 module.exports = {
  isOrganizationAction,
+ batchCandidatePage,
  renderOrganization
 };

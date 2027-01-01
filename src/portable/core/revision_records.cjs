@@ -2,6 +2,7 @@
 // Trusted portable registration after actual custody reconciliation. No renderer import route.
 const {createHash,randomUUID}=require('node:crypto');
 const {openCustody,MAX}=require('./file_custody.cjs');
+const {CURRICULUM_VERSION,MAX_CURRICULUM_CANDIDATES}=require('./curriculum_extraction.cjs');
 const {CommandError}=require('./command_boundary.cjs');
 const fail=code=>{throw new CommandError(code);};
 const hash=s=>createHash('sha256').update(s).digest('hex');
@@ -31,21 +32,24 @@ function revisionPort({db,w,guard,record,sources,modules,dates}){
   priorRevisionValidCandidates(sourceId,moduleId,previousRevisionId){context(sourceId,moduleId);if(!id(previousRevisionId))return [];return db.prepare("SELECT c.id,c.field,c.value_json,c.evidence_id,j.revision_id FROM fact_candidate c JOIN extraction_job j ON j.id=c.job_id AND j.module_id=c.module_id AND j.workspace_id=c.workspace_id WHERE c.workspace_id=? AND c.module_id=? AND j.source_id=? AND j.revision_id=? AND c.evidence_state IN ('VALID','CONFLICTING') ORDER BY c.id LIMIT 500").all(w,moduleId,sourceId,previousRevisionId);},
   listExtractionJobs(moduleId,after='',limit=50){sources.overview(moduleId);page(after,limit);return db.prepare('SELECT id,workspace_id,module_id,source_id,revision_id,input_digest,state,limits_json,adapter_version,attempt FROM extraction_job WHERE workspace_id=? AND module_id=? AND id>? ORDER BY id LIMIT ?').all(w,moduleId,after,limit);},
   jobById(jobId){guard();if(!id(jobId))fail('INVALID_INPUT');const row=db.prepare('SELECT id,workspace_id,module_id,source_id,revision_id,input_digest,state,limits_json,adapter_version,attempt FROM extraction_job WHERE workspace_id=? AND id=?').get(w,jobId);if(!row)return null;sources.overview(row.module_id);return row;},
-  candidatesWithAnchors(moduleId,after='',limit=50){sources.overview(moduleId);page(after,limit);return db.prepare('SELECT c.id,c.module_id,c.job_id,c.evidence_id,c.field,c.value_json,c.origin,c.evidence_state,c.review_state,c.version,j.source_id,j.revision_id,a.id AS anchor_id,a.page_index,a.printed_label,a.section,a.locator_json FROM fact_candidate c JOIN extraction_job j ON j.id=c.job_id AND j.module_id=c.module_id AND j.workspace_id=c.workspace_id LEFT JOIN evidence_link e ON e.id=c.evidence_id AND e.module_id=c.module_id AND e.workspace_id=c.workspace_id LEFT JOIN source_anchor a ON a.id=e.anchor_id AND a.revision_id=e.revision_id AND a.source_id=e.source_id AND a.workspace_id=e.workspace_id WHERE c.workspace_id=? AND c.module_id=? AND c.id>? ORDER BY c.id LIMIT ?').all(w,moduleId,after,limit);},
+  candidatesWithAnchors(moduleId,after='',limit=50,jobId=null){sources.overview(moduleId);page(after,limit);if(jobId!==null&&!id(jobId))fail('INVALID_INPUT');return db.prepare('SELECT c.id,c.module_id,c.job_id,c.evidence_id,c.field,c.value_json,c.origin,c.evidence_state,c.review_state,c.version,j.source_id,j.revision_id,a.id AS anchor_id,a.page_index,a.printed_label,a.section,a.locator_json FROM fact_candidate c JOIN extraction_job j ON j.id=c.job_id AND j.module_id=c.module_id AND j.workspace_id=c.workspace_id LEFT JOIN evidence_link e ON e.id=c.evidence_id AND e.module_id=c.module_id AND e.workspace_id=c.workspace_id LEFT JOIN source_anchor a ON a.id=e.anchor_id AND a.revision_id=e.revision_id AND a.source_id=e.source_id AND a.workspace_id=e.workspace_id WHERE c.workspace_id=? AND c.module_id=? AND c.id>? AND (? IS NULL OR c.job_id=?) ORDER BY c.id LIMIT ?').all(w,moduleId,after,jobId,jobId,limit);},
   beginExtractionJob(cmd,jobInfo){const p=cmd.payload,{rev}=this.extractionTarget(p.moduleId,p.sourceRevisionId);if(!jobInfo||!digest(jobInfo.inputDigest)||typeof jobInfo.adapterVersion!=='string'||!jobInfo.adapterVersion.trim()||!Number.isInteger(jobInfo.attempt)||jobInfo.attempt<1)fail('INVALID_INPUT');
    const jobId='job-'+randomUUID();const limitsJson=JSON.stringify(jobInfo.limits??{});
    db.prepare("INSERT INTO extraction_job VALUES(?,?,?,?,?,?,'RUNNING',?,?,?)").run(jobId,w,p.moduleId,rev.source_id,rev.id,jobInfo.inputDigest,limitsJson,jobInfo.adapterVersion,jobInfo.attempt);
    record(cmd,jobId,1,{moduleId:p.moduleId,sourceId:rev.source_id,revisionId:rev.id,jobId,state:'RUNNING'});
    return Object.freeze({jobId,state:'RUNNING',revisionId:rev.id,sourceId:rev.source_id,moduleId:p.moduleId,attempt:jobInfo.attempt});
   },
-  finalizeExtractionJob(cmd,jobId,finalInfo,items=[]){if(!id(jobId)||!finalInfo||!['SUCCEEDED','PARTIAL','FAILED','CANCELLED','TIMED_OUT'].includes(finalInfo.state)||!Array.isArray(items)||items.length>500)fail('INVALID_INPUT');
+  finalizeExtractionJob(cmd,jobId,finalInfo,items=[]){if(!id(jobId)||!finalInfo||!['SUCCEEDED','PARTIAL','FAILED','CANCELLED','TIMED_OUT'].includes(finalInfo.state)||!Array.isArray(items))fail('INVALID_INPUT');
    const row=db.prepare('SELECT * FROM extraction_job WHERE workspace_id=? AND id=?').get(w,jobId);
    if(!row)fail('PERMISSION_DENIED');
    if(row.state!=='RUNNING')fail('CONFLICT');
+   const compact=row.adapter_version===CURRICULUM_VERSION;
+   if(items.length>(compact?MAX_CURRICULUM_CANDIDATES:500))fail('INVALID_INPUT');
    const isSuccess=finalInfo.state==='SUCCEEDED'||finalInfo.state==='PARTIAL';
+   const manualFallbackRequired=!isSuccess||(compact&&finalInfo.state==='PARTIAL');
    if(!isSuccess&&items.length>0)fail('INVALID_INPUT');
    let priorLimits={};try{priorLimits=JSON.parse(row.limits_json);}catch{priorLimits={};}
-   const mergedLimits={...priorLimits,...(finalInfo.limits&&typeof finalInfo.limits==='object'&&!Array.isArray(finalInfo.limits)?finalInfo.limits:{}),manualFallbackRequired:!isSuccess,failureCode:finalInfo.failureCode??null,reaped:!!finalInfo.reaped};
+   const mergedLimits={...priorLimits,...(finalInfo.limits&&typeof finalInfo.limits==='object'&&!Array.isArray(finalInfo.limits)?finalInfo.limits:{}),manualFallbackRequired,failureCode:finalInfo.failureCode??null,reaped:!!finalInfo.reaped};
    const limitsJson=JSON.stringify(mergedLimits);
    if(Buffer.byteLength(limitsJson)>8192)fail('INVALID_INPUT');
    if(db.prepare("UPDATE extraction_job SET state=?,limits_json=? WHERE workspace_id=? AND id=? AND state='RUNNING'").run(finalInfo.state,limitsJson,w,jobId).changes!==1)fail('CONFLICT');
@@ -58,10 +62,10 @@ function revisionPort({db,w,guard,record,sources,modules,dates}){
     db.prepare('INSERT INTO source_anchor VALUES(?,?,?,?,?,?,?,?)').run(anchorId,row.revision_id,row.source_id,w,item.pageIndex,item.printedLabel,item.section,locJson);
     db.prepare('INSERT INTO evidence_link VALUES(?,?,?,?,?,?)').run(evidenceId,w,row.module_id,row.source_id,row.revision_id,anchorId);
     db.prepare("INSERT INTO fact_candidate VALUES(?,?,?,?,?,?,?,'SOURCE',?,'PENDING',1)").run(candidateId,w,row.module_id,jobId,evidenceId,item.field,valJson,item.evidenceState);
-    created.push(Object.freeze({candidateId,evidenceId,anchorId,field:item.field,evidenceState:item.evidenceState,reviewState:'PENDING',pageIndex:item.pageIndex,printedLabel:item.printedLabel}));
+    if(!compact)created.push(Object.freeze({candidateId,evidenceId,anchorId,field:item.field,evidenceState:item.evidenceState,reviewState:'PENDING',pageIndex:item.pageIndex,printedLabel:item.printedLabel}));
    }
-   record(cmd,jobId,1,{moduleId:row.module_id,sourceId:row.source_id,revisionId:row.revision_id,jobId,state:finalInfo.state,manualFallbackRequired:!isSuccess,failureCode:finalInfo.failureCode??null,reaped:!!finalInfo.reaped,candidateCount:created.length});
-   return Object.freeze({jobId,state:finalInfo.state,revisionId:row.revision_id,sourceId:row.source_id,moduleId:row.module_id,manualFallbackRequired:!isSuccess,failureCode:finalInfo.failureCode??null,reaped:!!finalInfo.reaped,candidateIds:Object.freeze(created.map(c=>c.candidateId)),candidates:Object.freeze(created)});
+   record(cmd,jobId,1,{moduleId:row.module_id,sourceId:row.source_id,revisionId:row.revision_id,jobId,state:finalInfo.state,manualFallbackRequired,failureCode:finalInfo.failureCode??null,reaped:!!finalInfo.reaped,candidateCount:items.length});
+   return Object.freeze({jobId,state:finalInfo.state,revisionId:row.revision_id,sourceId:row.source_id,moduleId:row.module_id,manualFallbackRequired,failureCode:finalInfo.failureCode??null,reaped:!!finalInfo.reaped,...(compact?{candidateCount:items.length}:{candidateIds:Object.freeze(created.map(c=>c.candidateId)),candidates:Object.freeze(created)})});
   },
   cancelExtractionJob(cmd,jobId,meta={}){if(!id(jobId))fail('INVALID_INPUT');
    const row=db.prepare('SELECT * FROM extraction_job WHERE workspace_id=? AND id=?').get(w,jobId);

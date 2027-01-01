@@ -36,12 +36,21 @@ interface OrganizationBatch {
     roleBasis: string;
     candidateCount: number;
     failureCode: string | null;
+    jobId: string | null;
+    coverage?: {
+      totalPages: number | null;
+      pagesRead?: number;
+      pagesWithText?: number;
+      oversizedPages?: number;
+      omittedCandidates?: number;
+      unreadableLines?: number;
+    };
   }[];
 }
 
 export function ModuleOrganizationSection({ moduleData }: { moduleData: any }) {
   const { module: m, active, documents, organization, tickets } = moduleData;
-  const { provider, activeConsent, aiJobs = [], orgCandidates = [] } = organization;
+  const { provider, activeConsent, aiJobs = [], orgCandidates = [], candidatePage } = organization;
   const [batch, setBatch] = useState<OrganizationBatch | null>(organization.batch ?? null);
   const batchRunning = batch?.state === 'RUNNING' || batch?.state === 'CANCELLING';
   const batchId = batch?.batchId;
@@ -228,6 +237,18 @@ export function ModuleOrganizationSection({ moduleData }: { moduleData: any }) {
                 {' · '}{DOCUMENT_ROLES.find(role => role.id === source.role)?.label ?? 'Unknown'}
                 {source.roleBasis === 'SOURCE_TITLE' ? ' (suggested from title)' : source.roleBasis === 'USER' ? ' (chosen)' : ''}
                 {' · '}<StatusBadge state={source.state} />{' · '}{source.candidateCount} reviewable suggestions
+                {source.coverage?.totalPages != null &&
+                  <span> / {source.coverage.pagesRead ?? 0}/{source.coverage.totalPages} pages inspected</span>}
+                {source.coverage?.pagesWithText != null && source.coverage.pagesWithText < (source.coverage.pagesRead ?? 0) &&
+                  <span> / {source.coverage.pagesWithText} pages with usable text</span>}
+                {!!source.coverage?.oversizedPages && <span> / {source.coverage.oversizedPages} pages exceeded the page limit</span>}
+                {!!source.coverage?.unreadableLines && <span> / {source.coverage.unreadableLines} lines could not be inspected</span>}
+                {!!source.coverage?.omittedCandidates &&
+                  <span> / {source.coverage.omittedCandidates} suggestions beyond the result limit</span>}
+                {source.jobId && source.candidateCount > 0 && (
+                  <> <a href={'/?' + new URLSearchParams({ area: 'organisation', module: moduleId,
+                    organizationBatch: batch.batchId, batchJob: source.jobId })}>Browse source suggestions</a></>
+                )}
                 {source.failureCode && <small> · {source.failureCode.replaceAll('_', ' ').toLowerCase()}</small>}
               </li>
             ))}
@@ -269,6 +290,7 @@ export function ModuleOrganizationSection({ moduleData }: { moduleData: any }) {
 
       <div>
         <h3 style={{ marginBottom: 8 }}>Organization and fallback candidates (review required)</h3>
+        {candidatePage && <p>Showing {orgCandidates.length} suggestions on this page of {candidatePage.total}.</p>}
         {orgCandidates.length === 0 ? (
           <p className="muted">No organization or fallback candidates generated for {m.label} yet.</p>
         ) : (
@@ -278,10 +300,17 @@ export function ModuleOrganizationSection({ moduleData }: { moduleData: any }) {
               const meta = c.value?.inferredBy
                 ? ` · Inferred by: ${c.value.inferredBy}${c.value.confidence !== undefined ? ` (conf ${c.value.confidence})` : ''}`
                 : '';
+              const provenance = c.locator?.kind === 'structured_curriculum_line'
+                ? [c.locator.headingExcerpt, c.locator.excerpt, ...(c.locator.continuations ?? []).map((part: { excerpt: string }) => part.excerpt)].filter(Boolean).join(' ')
+                : '';
               return (
                 <li key={c.id} className="row-card">
                   <div>
                     <strong>{title}</strong> ({c.field}){meta}
+                    {c.value?.interpretation && (
+                      <small> / {c.value.interpretation === 'SOURCE_STATED' ? 'Stated in the source' : 'Inferred from a heading'}</small>
+                    )}
+                    {provenance && <blockquote>{provenance}</blockquote>}
                     <small className="muted" style={{ display: 'block', marginTop: 2 }}>
                       Evidence: {c.evidence_state} · Review state: <strong>{c.review_state}</strong> · Revision {c.revision_id} · Page index {c.page_index ?? 'None'} · Printed label {c.printed_label ?? 'None'}
                     </small>
@@ -292,6 +321,8 @@ export function ModuleOrganizationSection({ moduleData }: { moduleData: any }) {
             })}
           </ul>
         )}
+        {candidatePage?.firstHref && <a href={candidatePage.firstHref}>First suggestions</a>}{' '}
+        {candidatePage?.nextHref && <a href={candidatePage.nextHref}>Next suggestions</a>}
       </div>
     </section>
   );

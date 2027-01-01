@@ -7,7 +7,8 @@ const { setTimeout: delay } = require('node:timers/promises');
 const { CommandError } = require('./command_boundary.cjs');
 const { fileIO, MAX } = require('./file_custody.cjs');
 const { extractPagesFromBytes, unsupportedTextCandidate } = require('./document_extraction.cjs');
-const { PDF_READER_VERSION, readPdfText } = require('./pdf_text.cjs');
+const { PDF_READER_VERSION, readPdfText, readStructuredCurriculum, CURRICULUM_WORKER_MEMORY_BYTES } = require('./pdf_text.cjs');
+const { CURRICULUM_VERSION } = require('./curriculum_extraction.cjs');
 const { containsPrivatePath } = require('./document_worker_coordinator.cjs');
 const { RESOURCE_BUDGET, evaluateHeadroomBudget } = require('./ai_consent.cjs');
 const { MODEL_ID, MODEL_VERSION, MODEL_LICENSE, EXPECTED_WEIGHTS_SHA256, PREDICTED_PEAK_BYTES } = require('./local_neural_adapter.cjs');
@@ -319,7 +320,8 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
    jobId: result.jobId ?? null,
    state: result.state,
    failureCode: result.failureCode ?? null,
-   candidateCount: result.candidateCount ?? result.candidateIds?.length ?? 0
+   candidateCount: result.candidateCount ?? result.candidateIds?.length ?? 0,
+   ...(result.coverage ? { coverage: result.coverage } : {})
   };
  }
 
@@ -481,12 +483,18 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
 
   if (activeProposals.size) fail('RESOURCE_LIMIT');
 
-  // Preflight memory budget check before writing RUNNING job or launching child worker
+  const { byte_length: inputSize, media_type: mediaType } = pre.target.rev;
+  const structured = !testFaultProbe && input.operation === 'MAP_CURRICULUM' &&
+   (batchSignal !== null || inputSize > RESOURCE_BUDGET.maxInputBytes);
+  const memoryLimit = Math.min(CURRICULUM_WORKER_MEMORY_BYTES, options.maxIncrementalBytes ?? CURRICULUM_WORKER_MEMORY_BYTES);
+  if (!structured && inputSize > RESOURCE_BUDGET.maxInputBytes) fail('RESOURCE_LIMIT');
+
+  // Preflight memory budget check before writing RUNNING job or launching child worker.
   if (!testFaultProbe) {
    const freeBytes = typeof options.readFreeMemory === 'function' ? options.readFreeMemory() : require('node:os').freemem();
    const budget = evaluateHeadroomBudget({
     freeBytes,
-    predictedPeakBytes: provider.predictedPeakBytes,
+    predictedPeakBytes: structured ? memoryLimit : provider.predictedPeakBytes,
     reserveBytes: options.reserveBytes ?? RESOURCE_BUDGET.minSystemReserveBytes,
     maxIncrementalBytes: options.maxIncrementalBytes ?? RESOURCE_BUDGET.maxIncrementalBytes
    });
@@ -494,8 +502,8 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   }
 
   const bytes = readVerifiedBlob(pre.target.rev);
-  if (bytes.length > RESOURCE_BUDGET.maxInputBytes) fail('RESOURCE_LIMIT');
-  const usePdfReader = pre.target.rev.media_type === 'application/pdf';
+  const usePdfReader = mediaType === 'application/pdf';
+  const adapterVersion = structured ? CURRICULUM_VERSION : provider.id + '@' + provider.version;
 
   const jobCommandId = input.commandId + '-begin';
   const began = runTx(tx => {
@@ -518,8 +526,9 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
     payload: { moduleId: input.moduleId, sourceRevisionId: revId }
    };
    const res = tx.academic.beginExtractionJob(beginCmd, {
-    inputDigest: sha256(canonical({ revId, sha: pre.target.rev.sha256, operation: input.operation, modelId: provider.id })),
-    adapterVersion: provider.id + '@' + provider.version,
+    inputDigest: sha256(canonical({ revId, sha: pre.target.rev.sha256, operation: input.operation,
+     modelId: structured ? CURRICULUM_VERSION : provider.id })),
+    adapterVersion,
     attempt: 1,
     limits: {
      providerId: provider.id,
@@ -540,14 +549,36 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   activeProposals.set(began.jobId, { controller, settled });
   try {
    const signal = batchSignal ? AbortSignal.any([controller.signal, batchSignal]) : controller.signal;
-   return await runProposal(input, pre, versions, reqDigest, began, bytes, usePdfReader, signal);
+   const runOutcome = structured
+    ? await runCurriculumWorker(bytes, mediaType, signal, memoryLimit)
+    : await runLegacyProposal(input, pre, began, bytes, usePdfReader, signal);
+   return settleProposal(input, pre, versions, reqDigest, began, runOutcome, signal);
   } finally {
    activeProposals.delete(began.jobId);
    resolve();
   }
  }
 
- async function runProposal(input, pre, versions, reqDigest, began, bytes, usePdfReader, signal) {
+ async function runCurriculumWorker(bytes, mediaType, signal, memoryLimit) {
+  let extracted;
+  try { extracted = await readStructuredCurriculum(bytes, mediaType, { signal, memoryLimit }); }
+  catch (error) {
+   const timedOut = error.message === 'CURRICULUM_WORKER_FAILED_TIMEOUT';
+   return { ok: false, failureCode: timedOut ? 'CURRICULUM_TIMEOUT' : 'CURRICULUM_WORKER_FAILED',
+    terminalReason: timedOut ? 'TIMED_OUT' : 'FAILED', reaped: error.reaped === true };
+  }
+  const coverage = { totalPages: extracted.totalPages, ...(extracted.coverage ?? {}) };
+  const telemetry = { workerPeakRssBytes: extracted.peakRssBytes, elapsedMs: extracted.elapsedMs, reaped: true, costUsd: 0 };
+  const common = { coverage, telemetry, reaped: true, structured: true };
+  if (extracted.unsupportedReason) return { ...common, ok: false, failureCode: extracted.unsupportedReason };
+  if (containsPrivatePath(extracted.candidates, custodyRoot)) return { ...common, ok: false, failureCode: 'PRIVATE_PATH_LEAK' };
+  const partial = !extracted.candidates.length || coverage.pagesWithText !== coverage.pagesRead ||
+   coverage.omittedCandidates > 0 || coverage.unreadableLines > 0;
+  return { ...common, ok: true, partial, candidates: extracted.candidates,
+   failureCode: partial ? (extracted.candidates.length ? 'CURRICULUM_COVERAGE_PARTIAL' : 'NO_CURRICULUM_CANDIDATES') : null };
+ }
+
+ async function runLegacyProposal(input, pre, began, bytes, usePdfReader, signal) {
   let doc;
   let pdfFailure;
   if (usePdfReader) {
@@ -599,6 +630,10 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
    }
   }
 
+  return runOutcome;
+ }
+
+ function settleProposal(input, pre, versions, reqDigest, began, runOutcome, signal) {
   return runTx(tx => {
    const existing = tx.readReceipt(input.commandId);
    if (existing) {
@@ -635,6 +670,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
        manualFallbackRequired: true,
        reaped: !!runOutcome.reaped,
        ...(runOutcome.telemetry ? { telemetry: runOutcome.telemetry } : {}),
+       ...(runOutcome.coverage ? { coverage: runOutcome.coverage } : {}),
        externalTransferOccurred: false,
        paidFallbackOccurred: false,
        costUsd: 0
@@ -650,6 +686,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
      fallbackRequired: true,
      manualFallbackRequired: true,
      candidateCount: 0,
+     ...(runOutcome.coverage ? { coverage: runOutcome.coverage } : {}),
      confirmedMutationsApplied: 0,
      externalTransferOccurred: false,
      paidFallbackOccurred: false,
@@ -664,7 +701,8 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
     finCmd,
     began.jobId,
     {
-     state: runOutcome.candidates.length ? 'SUCCEEDED' : 'PARTIAL',
+     state: runOutcome.candidates.length && !runOutcome.partial ? 'SUCCEEDED' : 'PARTIAL',
+     failureCode: runOutcome.failureCode ?? null,
      reaped: !!runOutcome.reaped,
      limits: {
       providerId: provider.id,
@@ -673,6 +711,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
       reaped: !!runOutcome.reaped,
       telemetry: runOutcome.telemetry,
       rejectedNoiseOrInjection: runOutcome.rejectedNoiseOrInjection ?? 0,
+      ...(runOutcome.coverage ? { coverage: runOutcome.coverage, providerMode: 'OFFLINE_STRUCTURED_CURRICULUM' } : {}),
       externalTransferOccurred: false,
       paidFallbackOccurred: false,
       costUsd: 0
@@ -683,7 +722,8 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
    const out = Object.freeze({
     ...fin,
     ok: true,
-    mode: 'LOCAL_AI_ISOLATED_WORKER',
+    mode: runOutcome.structured ? 'OFFLINE_STRUCTURED_CURRICULUM' : 'LOCAL_AI_ISOLATED_WORKER',
+    ...(runOutcome.coverage ? { coverage: runOutcome.coverage } : {}),
     providerId: provider.id,
     modelDigest: provider.modelDigest,
     consentReceiptId: pre.consent.id,
@@ -710,7 +750,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
     return prior.result;
    }
    const row = tx.academic.jobById(jobId);
-   if (!row || row.module_id !== moduleId || row.adapter_version !== provider.id + '@' + provider.version) fail('PERMISSION_DENIED');
+   if (!row || row.module_id !== moduleId || ![provider.id + '@' + provider.version, CURRICULUM_VERSION].includes(row.adapter_version)) fail('PERMISSION_DENIED');
    if (!versions.some(([key]) => key === workspaceId) || versions.some(([key, version]) => tx.getVersion(key) !== version)) fail('STALE_VERSION');
    if (row.state !== 'RUNNING') fail('CONFLICT');
    return null;
