@@ -29,7 +29,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const link=(kind,id)=>'/?'+kind+'='+encodeURIComponent(id);
 const nullable=s=>s.trim()||null;
 const localDocumentMedia=new Map([['.pdf','application/pdf'],['.txt','text/plain'],['.md','text/markdown']]);
-const workerActions=new Set(['StartExtraction','RunRuleOrganization','RequestOrganizationProposal']);
+const workerActions=new Set(['StartExtraction','RunRuleOrganization','RequestOrganizationProposal','StartOrganizationBatch']);
+const batchLocation=(moduleId,batchId)=>'/?area=organisation&module='+encodeURIComponent(moduleId)+'&organizationBatch='+encodeURIComponent(batchId);
 function openWorkspaceInternal(file,{assessment=false,personalTargets=false,taskManagement=false,taskDependencies=false,calendar=false}={},session=null,documents=null,updates=null,curriculum=null,organization=null){
  const w=documents?.workspaceId??session?.workspaceId??'workspace',epoch=session?.controller.current()?.epoch;
  const native=organization?.nativeReminders, reminderManagement=!!(session||native);
@@ -49,23 +50,32 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
  function page(url){
   const customDelivery=session?.customDelivery&&url.searchParams.has('reminders')?session.customDelivery.status():null;
   const reminderOps=updates?updates.listReminderOperations():null;
+  const batchId=url.searchParams.get('organizationBatch');
+  const batch=batchId&&organization?organization.service.organizationBatchResult(url.searchParams.get('module'),batchId):null;
   return store.transaction(w,tx=>{
   const a=tx.academic,v=tx.getVersion(w),q=url.searchParams;
-  const ui={esc,link,input,options,form:formFor(v),assessment,taskManagement,taskDependencies,calendar,customDelivery,nativeReminders:native&&q.has('reminders')?native.status():null,documents:documents?{listHandles:documents.listHandles,localFileImport:!!documents.localSelection}:null,updates:updates?{listReminderOperations:()=>reminderOps}:null,curriculum:!!curriculum,organization:organization?{provider:organization.service.provider}:null};
+  const ui={esc,link,input,options,form:formFor(v),assessment,taskManagement,taskDependencies,calendar,customDelivery,nativeReminders:native&&q.has('reminders')?native.status():null,documents:documents?{listHandles:documents.listHandles,localFileImport:!!documents.localSelection}:null,updates:updates?{listReminderOperations:()=>reminderOps}:null,curriculum:!!curriculum,organization:organization?{provider:organization.service.provider,batch}:null};
   if(reminderManagement)ui.reminderForm=target=>reminderUI.configureForm(ui,target);
   const htmlBody=reminderManagement&&q.has('reminders')?reminderUI.renderManagement(a,q,ui,session?.now()??Date.now()):render(a,q,ui);
   const v2State=organization?buildV2Payload(a,q,ui,{ticket:(act,ctx)=>ticket(act,ctx,v)}):null;
   return html(htmlBody,q,v2State);
  });}
  function html(body,query,v2State=null){return renderShell(body,{query,overview:taskDependencies,tasks:taskManagement,calendar,reminders:!!session||!!organization,flagship:!!organization,v2State});}
- let workerActive=false;
+ let workerActive=false, batchCompletion=null;
  async function command(form,multipart=false){
   const ticket=verify(form.get('ticket')??'');
   if(!workerActions.has(ticket.action))return dispatchCommand(form,multipart,ticket);
   if(workerActive)throw Error('WORKER_BUSY');
   workerActive=true;
-  try{return await dispatchCommand(form,multipart,ticket);}
-  finally{workerActive=false;}
+  try{
+   const result=await dispatchCommand(form,multipart,ticket);
+   if(result?.completion){
+    // Keep admission held while the detached loopback batch has a worker or queued sources.
+    batchCompletion=result.completion.catch(()=>null).finally(()=>{batchCompletion=null;workerActive=false;});
+    return result.location;
+   }
+   return result;
+  }finally{if(!batchCompletion)workerActive=false;}
  }
  async function dispatchCommand(form,multipart,t){const c=t.context,snooze=!!native&&t.action==='SnoozeReminder',action=snooze?'ConfigureReminder':t.action,one=(k,optional=false)=>{const a=form.getAll(k);if(optional&&a.length===0)return '';if(a.length!==1||typeof a[0]!=='string')throw Error('INVALID_FORM');return a[0];},checked=k=>{const v=form.getAll(k);if(v.length>1||v.length===1&&v[0]!=='yes')throw Error('INVALID_FORM');return v.length===1;};let payload,where='/',previewRequest=false,planRequest=false,taskReview=null,createdTask=false;
  if(multipart!==(action==='ImportDocument'&&c.localFile===true)||multipart&&!documents?.localSelection)throw Error('INVALID_FORM');
@@ -225,6 +235,11 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
   throw Error('INVALID_FORM');
  }
  if(organization&&organizationUI.isOrganizationAction(action)){
+  if(action==='CancelOrganizationBatch'){
+   // The signed ticket binds cancellation to this exact batch, even as workers advance workspace versions.
+   organization.service.cancelOrganizationBatch(c.moduleId,c.batchId);
+   return batchLocation(c.moduleId,c.batchId);
+  }
   const modExpected=store.transaction(w,tx=>{if(tx.getVersion(w)!==t.version)throw Error('STALE_VERSION');const r=tx.academic.module(c.moduleId);if(!r)throw Error('PERMISSION_DENIED');return Object.fromEntries([w,c.moduleId,r.programme_id,...tx.academic.memberships(c.moduleId).map(p=>p.period_id),...(c.consentId?[c.consentId]:[])].map(k=>[k,tx.getVersion(k)]));});
   if(action==='GrantAiConsent'){
    if(!checked('confirmed'))throw Error('INVALID_FORM');
@@ -240,6 +255,19 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
    const operation=one('operation'),sourceRevisionId=nullable(one('sourceRevisionId',true));
    await organization.service.runRuleBasedOrganization({commandId:t.commandId,moduleId:c.moduleId,sourceRevisionId,operation,expectedVersions:modExpected});
    return link('module',c.moduleId);
+  }
+  if(action==='StartOrganizationBatch'){
+   const sourceRevisionIds=form.getAll('sourceRevisionId');
+   if(sourceRevisionIds.some(value=>typeof value!=='string'))throw Error('INVALID_FORM');
+   const roles=Object.fromEntries(sourceRevisionIds.flatMap(revisionId=>{
+    const value=one('role.'+revisionId,true);
+    return value&&value!=='AUTO'?[[revisionId,value]]:[];
+   }));
+   const result=organization.service.startOrganizationBatch({
+    commandId:t.commandId,moduleId:c.moduleId,sourceRevisionIds,roles,operation:'MAP_CURRICULUM',
+    consentReceiptId:c.consentId||'missing-consent',expectedVersions:modExpected
+   });
+   return {location:batchLocation(c.moduleId,result.batchId),completion:result.completion};
   }
   if(action==='RequestOrganizationProposal'){
    const operation=one('operation'),revId=nullable(one('sourceRevisionId',true));
@@ -326,7 +354,7 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
   return {review:html(assessmentUI.renderReview(result,c,{esc,link,form:formFor(expected[w]),reminderManagement:!!session}),null,v2State)};
  }
  const result=dispatch.execute(raw,context);if(createdTask)where=taskUI.url(c.moduleId,result.recordIds[0]);if(action==='CreateProgramme')where=link('programme',result.recordIds[0]);if(action==='RegisterAssessment')where+='&assessment='+encodeURIComponent(result.recordIds[0]);return where;}
- const policy="default-src 'none'; style-src 'unsafe-inline'"+(organization?" 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; script-src '"+script.integrity+"'; script-src-attr 'none'":'')+"; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
+ const policy="default-src 'none'; style-src 'unsafe-inline'"+(organization?" 'self'; connect-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; script-src '"+script.integrity+"'; script-src-attr 'none'":'')+"; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
  const send=(res,code,body)=>{res.writeHead(code,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':policy,'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'});res.end(body);};
  const error=(res,e)=>{const code=['STALE_VERSION','INVALID_INPUT','PERMISSION_DENIED','CONFLICT','NOT_FOUND','INVALID_FORM','RESOURCE_LIMIT','STALE_STORE_EPOCH','CUSTOM_EFFECT_UNSETTLED','CUSTOM_UNAVAILABLE','IDEMPOTENCY_MISMATCH','PROVIDER_DISABLED','CONSENT_REQUIRED','CONSENT_REVOKED','BUDGET_DENIED','DOCUMENT_REJECTED','WORKER_BUSY'].includes(e.code??e.message)?e.code??e.message:'REQUEST_FAILED';const message=code==='WORKER_BUSY'?'AcademIQ is already processing a document. Try again when it finishes.':code;const v2Err=organization?JSON.stringify({nowMs:Date.now(),route:{view:'error',area:null,title:'Request not completed',breadcrumbs:[{label:'Workspace',href:'/'},{label:'Error',href:'/'}]},summary:null,provider:organization.service.provider,searchIndex:{modules:[],assessments:[],tasks:[],documents:[]},tickets:{},data:{errorCode:code,message}}):null;return send(res,code==='WORKER_BUSY'||session&&e.message==='STALE_STORE_EPOCH'?409:400,html('<h1>Request not completed</h1><p role="alert">'+esc(message)+'</p><a href="/">Return to workspace</a>',null,v2Err));};
  let importingLocalFile=false;
@@ -334,6 +362,15 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
   const asset=organization&&assets.get(url.pathname);
   if(asset&&req.method==='GET'&&!url.search&&req.headers['sec-fetch-site']!=='cross-site'&&(!req.headers.origin||req.headers.origin===origin)){
    res.writeHead(200,{'Content-Type':asset.type,'Cache-Control':'public, max-age=31536000, immutable','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin'});res.end(asset.body);return;
+  }
+  if(organization&&req.method==='GET'&&url.pathname==='/organization-batch'){
+   if(req.headers['sec-fetch-site']==='cross-site'||(req.headers.origin&&req.headers.origin!==origin)){
+    send(res,403,'Forbidden');return;
+   }
+   const batch=organization.service.organizationBatchResult(url.searchParams.get('module'),url.searchParams.get('organizationBatch'));
+   res.writeHead(batch?200:404,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',
+    'X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin'});
+   res.end(JSON.stringify(batch));return;
   }
   if(req.method==='GET'&&url.pathname==='/'){send(res,200,page(url));return;}
   const contentType=req.headers['content-type']??'';
@@ -362,7 +399,7 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
    }else form=new URLSearchParams(body.toString('utf8'));
    const where=await command(form,multipart);
    if(typeof where==='object'){send(res,200,where.review);return;}
-   if(native&&verify(form.get('ticket')).action!=='SetNativeReminders')await native.changed();
+   if(native&&!['SetNativeReminders','StartOrganizationBatch','CancelOrganizationBatch'].includes(verify(form.get('ticket')).action))await native.changed();
    res.writeHead(303,{Location:where,'Cache-Control':'no-store'});res.end();
   }finally{if(multipart)importingLocalFile=false;}
  }catch(e){error(res,e);}});
@@ -372,7 +409,7 @@ function openWorkspaceInternal(file,{assessment=false,personalTargets=false,task
    server.listen(0,'127.0.0.1',()=>{try{origin='http://127.0.0.1:'+server.address().port;native?.start();resolve(origin);}catch(error){server.close();reject(error);}});
   });},
   close(){return new Promise((resolve,reject)=>server.close(async error=>{
-   try{await native?.close();store.close();}catch(err){reject(err);return;}
+   try{await batchCompletion;await native?.close();store.close();}catch(err){reject(err);return;}
    error?reject(error):resolve();
   }));}
  };

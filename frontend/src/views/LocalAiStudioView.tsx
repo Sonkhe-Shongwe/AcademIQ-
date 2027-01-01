@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Cpu, ShieldCheck, Sparkles, Terminal } from 'lucide-react';
 import type { V2State } from '../types';
 import { CheckField, SelectField, SignedForm } from '../components/SignedForm';
@@ -16,17 +17,70 @@ const RULE_OPS = [
   { id: 'PROPOSE_ORGANIZATION', label: 'Generate offline organization checklist (missing fields / coverage gaps)' }
 ];
 
+const DOCUMENT_ROLES = [
+  { id: 'AUTO', label: 'Detect automatically' },
+  { id: 'COURSE_OUTLINE', label: 'Course outline or Tutorial Letter 101' },
+  { id: 'TEXTBOOK', label: 'Textbook' },
+  { id: 'STUDY_GUIDE', label: 'Study guide' },
+  { id: 'SUPPLEMENTARY', label: 'Supplementary material' },
+  { id: 'UNKNOWN', label: 'Unknown' }
+];
+
+interface OrganizationBatch {
+  batchId: string;
+  state: string;
+  sources: {
+    revisionId: string;
+    state: string;
+    role: string;
+    roleBasis: string;
+    candidateCount: number;
+    failureCode: string | null;
+  }[];
+}
+
 export function ModuleOrganizationSection({ moduleData }: { moduleData: any }) {
   const { module: m, active, documents, organization, tickets } = moduleData;
   const { provider, activeConsent, aiJobs = [], orgCandidates = [] } = organization;
+  const [batch, setBatch] = useState<OrganizationBatch | null>(organization.batch ?? null);
+  const batchRunning = batch?.state === 'RUNNING' || batch?.state === 'CANCELLING';
+  const batchId = batch?.batchId;
+  const moduleId: string = m.id;
+  useEffect(() => {
+    if (!batchRunning || !batchId) return;
+    const controller = new AbortController();
+    const query = new URLSearchParams({ module: moduleId, organizationBatch: batchId });
+    let timer = 0;
+    async function refresh() {
+      try {
+        const response = await fetch('/organization-batch?' + query, { signal: controller.signal });
+        if (!response.ok) return;
+        const current: OrganizationBatch = await response.json();
+        if (controller.signal.aborted) return;
+        setBatch(current);
+        if (current.state === 'RUNNING' || current.state === 'CANCELLING') {
+          timer = window.setTimeout(refresh, 850);
+        }
+      } catch {
+        // The refresh link still works if the page loses its local connection.
+      }
+    }
+    timer = window.setTimeout(refresh, 850);
+    return () => { controller.abort(); window.clearTimeout(timer); };
+  }, [batchId, batchRunning, moduleId]);
 
   const revOpts = [
     { id: '', label: 'None (checklist / unconsented probe)' },
     ...(documents?.revisions ?? []).map((r: any) => ({
       id: r.id,
+      recordedAt: r.recorded_at_ms as number,
       label: `${r.sourceTitle} · Rev ${r.id} (${r.effective_date ?? 'Unknown date'})`
     }))
   ];
+
+  const batchOptions = revOpts.slice(1).sort((a, b) =>
+    ('recordedAt' in b ? b.recordedAt : 0) - ('recordedAt' in a ? a.recordedAt : 0)
+  ).slice(0, 100);
 
   return (
     <section className="panel" id="module-organization" tabIndex={-1} style={{ display: 'grid', gap: 16 }}>
@@ -133,6 +187,52 @@ export function ModuleOrganizationSection({ moduleData }: { moduleData: any }) {
             </SignedForm>
           </div>
         </div>
+      )}
+
+      {active && activeConsent && batchOptions.length > 0 && (
+        <SignedForm
+          ticket={tickets.startOrganizationBatch}
+          submitLabel="Analyze selected documents"
+          submittingLabel="Starting document analysis…"
+          submitDisabled={batchRunning}
+        >
+          <fieldset id="org-batch-selection">
+            <legend>Document revisions to analyze (up to 20)</legend>
+            <p>Choose any available course documents. Correct a role before starting, or leave automatic detection enabled.</p>
+            {revOpts.length - 1 > batchOptions.length && <p>The 100 most recent revisions are shown for batch analysis.</p>}
+            {batchOptions.map(revision => (
+              <div key={revision.id} className="panel-subtle">
+                <CheckField label={revision.label} name="sourceRevisionId" value={revision.id} />
+                <SelectField label={'Role for ' + revision.label} name={'role.' + revision.id} options={DOCUMENT_ROLES} />
+              </div>
+            ))}
+          </fieldset>
+        </SignedForm>
+      )}
+
+      {batch && (
+        <section aria-label="Document analysis results">
+          <h3>Document analysis results</h3>
+          <p role="status">
+            <StatusBadge state={batch.state} />{' '}
+            {batch.sources.filter(source => !['QUEUED', 'RUNNING'].includes(source.state)).length}/{batch.sources.length} revisions accounted for
+          </p>
+          <a href={window.location.pathname + window.location.search}>Refresh progress and suggestions</a>
+          {batch.state === 'RUNNING' && (
+            <SignedForm ticket={organization.cancelBatchTicket} submitLabel="Cancel document analysis" submitVariant="secondary" />
+          )}
+          <ul className="clean-list">
+            {batch.sources.map(source => (
+              <li key={source.revisionId}>
+                {revOpts.find(revision => revision.id === source.revisionId)?.label ?? source.revisionId}
+                {' · '}{DOCUMENT_ROLES.find(role => role.id === source.role)?.label ?? 'Unknown'}
+                {source.roleBasis === 'SOURCE_TITLE' ? ' (suggested from title)' : source.roleBasis === 'USER' ? ' (chosen)' : ''}
+                {' · '}<StatusBadge state={source.state} />{' · '}{source.candidateCount} reviewable suggestions
+                {source.failureCode && <small> · {source.failureCode.replaceAll('_', ' ').toLowerCase()}</small>}
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <div>

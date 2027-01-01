@@ -618,6 +618,7 @@ function buildModuleDetailData(a, q, ui, m, g, ticket) {
 
  // Local AI
  const provider = ui.organization.provider;
+ const batch = ui.organization.batch ?? null;
  const activeConsent = a.activeAiConsent ? a.activeAiConsent(m.id, provider.id, provider.modelDigest) : null;
  const aiJobs = jobs.filter(j => j.adapter_version.startsWith(provider.id)).map(j => ({ ...j,
   cancelTicket: j.state === 'RUNNING' && j.adapter_version === provider.id + '@' + provider.version
@@ -642,7 +643,8 @@ function buildModuleDetailData(a, q, ui, m, g, ticket) {
   documents: { sources, availableSources, docSources, revisions, jobs, candidates, handles, localFileImport: !!ui.documents?.localFileImport },
   updates: { changeSets, reminderOps },
   curriculum: { outline: curriculumOutline, limitError: curriculumLimitError },
-  organization: { provider, activeConsent, aiJobs, orgCandidates },
+  organization: { provider, activeConsent, aiJobs, orgCandidates, batch,
+   cancelBatchTicket: batch?.state === 'RUNNING' ? ticket('CancelOrganizationBatch', { moduleId: m.id, batchId: batch.batchId }) : null },
   moduleImpact,
   history: a.academicHistory('MODULE', m.id, 0, 30),
   tickets: {
@@ -662,6 +664,7 @@ function buildModuleDetailData(a, q, ui, m, g, ticket) {
    grantAiConsent: active && !activeConsent ? ticket('GrantAiConsent', { moduleId: m.id }) : null,
    revokeAiConsent: active && activeConsent ? ticket('RevokeAiConsent', { moduleId: m.id, consentId: activeConsent.id }) : null,
    runRuleOrganization: active ? ticket('RunRuleOrganization', { moduleId: m.id }) : null,
+   startOrganizationBatch: active && activeConsent ? ticket('StartOrganizationBatch', { moduleId: m.id, consentId: activeConsent.id }) : null,
    requestOrganizationProposal: active ? ticket('RequestOrganizationProposal', { moduleId: m.id, consentId: activeConsent?.id ?? '' }) : null
   }
  };

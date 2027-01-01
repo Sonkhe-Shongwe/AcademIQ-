@@ -33,7 +33,7 @@
     "nextAuthorizedPackage": {
       "id": "A6",
       "phase": "A6",
-      "title": "Working vertical slices (A6, v2.0.0 applicable product acceptance complete)",
+      "title": "Working vertical slices (A6, backend-first product refinement)",
       "prerequisites": [
         "A5 adopted; ADR-024 phased portable A6 only, with applicable TG prerequisites; ADR-026 bounded native P0 and ADR-031 bounded P1 target purpose fulfilled. P0/P1 closure EV-0110/0150 retained. No new native expansion, installation, irreversible commitment, production data, private transfer, paid services, global changes, deployment/release or A7 authority.",
         "Existing exact R0 project-scoped tools/dependencies and rights preflight; permanent ignored primary-clone workspace, Administrator PowerShell and existing non-root private Ubuntu-24.04 companion. No production data or automatic upload.",
@@ -104,6 +104,7 @@
   },
   "requirementsAndAcceptance": {
     "specRefs": [
+      "docs/design/PRODUCT_REFINEMENT_CURRENT.md",
       "docs/MASTER_SPECIFICATION.md",
       "docs/requirements/A1_PRODUCT_REQUIREMENTS_PROPOSAL_2026-12-09.md",
       "docs/design/DESIGN_BRIEF.md",
@@ -2089,7 +2090,7 @@
     },
     "globallyInstalled": false
   },
-  "nextAuthorizedAction": "Retain EV-0521 as the bounded v2.0.0 product acceptance checkpoint. All applicable A6 product checks are accepted and no further acceptance test is queued. Preserve the consumed EV-0519 and EV-0521 grants. Await separate applicable authority for final packaging, portfolio preparation, signing or A7 release activity.",
+  "nextAuthorizedAction": "Continue portable A6 with BF-02 structured curriculum extraction using the verified bounded BF-01 orchestration checkpoint EV-0522. Start with source-grounded chapter headings and explicit objectives, including the observed plain-heading abstention. BF-01 independent acceptance and full-length textbook characterization remain pending. Retain EV-0521 and the A7, final packaging, portfolio, signing and public distribution holds.",
   "historicalContextRefs": [
     {
       "path": "docs/evidence/history/2026-12-09-pre-eos-continuation.json",
@@ -2838,6 +2839,6 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "canonicalSha256": "979b80b367d697d4a29ce10d4c40012ac760cc5b106f846d63534668e199296b"
+    "canonicalSha256": "0bb1d6418c86b9c90132713b47cfbb1ce2540ad0755e6de3594b8fc9e60a92b7"
   }
 }

@@ -53,6 +53,6 @@ The release builder writes a local installer, checksum inventory and manifest. S
 
 ## Governance, Verification & Current Status
 
-- **Status and acceptance:** [PROJECT_STATUS_CURRENT.md](docs/PROJECT_STATUS_CURRENT.md) is the authoritative scorecard. The EV-0521 baseline passed all applicable product requirements at its bounded scope. [Proposed product refinement](docs/design/PRODUCT_REFINEMENT_CURRENT.md) tracks subsequent findings and recommendations separately.
+- **Status and acceptance:** [PROJECT_STATUS_CURRENT.md](docs/PROJECT_STATUS_CURRENT.md) is the authoritative scorecard. The EV-0521 baseline passed all applicable product requirements at its bounded scope. The [backend-first refinement roadmap](docs/design/PRODUCT_REFINEMENT_CURRENT.md) tracks current engineering and enhancement verification.
 - **Entry, Portfolio & Architecture Docs:** [PORTFOLIO_OVERVIEW.md](docs/release/PORTFOLIO_OVERVIEW.md) · [INSTALL_AND_VERIFY.md](docs/release/INSTALL_AND_VERIFY.md) · [PRODUCTION_RELEASE_CHECKLIST.md](docs/release/PRODUCTION_RELEASE_CHECKLIST.md) · [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) · [START_HERE.md](START_HERE.md) · [DESIGN_SYSTEM.md](docs/design/DESIGN_SYSTEM.md) · [ENGINEERING_DECISIONS_CURRENT.md](docs/ENGINEERING_DECISIONS_CURRENT.md)
 - **Data Custody & Privacy:** Never publish real student documents, personal grades, credentials, or private fixtures. All repository tests and fixtures use synthetic academic data.

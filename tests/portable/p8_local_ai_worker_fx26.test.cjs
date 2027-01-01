@@ -15,6 +15,7 @@ const { openOptionalIntelligenceService } = require('../../src/portable/core/opt
 const { runP8Benchmark } = require('../../src/portable/core/ai_benchmark.cjs');
 const { createAiWorkerRunner } = require('../../src/portable/core/ai_worker_coordinator.cjs');
 const { RESOURCE_BUDGET } = require('../../src/portable/core/ai_consent.cjs');
+const { rasterOnly } = require('./fixtures/structured_pdf_corpus.cjs');
 const { MODEL_ID, EXPECTED_WEIGHTS_SHA256 } = require('../../src/portable/core/local_neural_adapter.cjs');
 
 const sha = s => createHash('sha256').update(s).digest('hex');
@@ -175,9 +176,37 @@ async function withAiWorkspace(fn) {
    expectedVersions: step(tx => Object.fromEntries(tx.academic.revisionAffected(src, mod).map(k => [k, tx.getVersion(k)])))
   });
 
-  const modScope = () => step(tx => Object.fromEntries([w, mod, prog, per].map(k => [k, tx.getVersion(k)])));
+  const modScopeFrom = tx => Object.fromEntries([w, mod, prog, per].map(k => [k, tx.getVersion(k)]));
+  const modScope = () => step(modScopeFrom);
   const itemVersions = id => ({ ...modScope(), [id]: step(tx => tx.getVersion(id)) });
-  return await fn({ store, dbFile, custodyRoot, w, mod, revId: rev.revisionId, cur, modScope, itemVersions, step });
+  function importSource(key, title, text, mediaType = 'text/markdown') {
+   const source = step(tx => {
+    const sourceId = tx.academic.apply({
+     workspaceId: w, commandId: key + '-src', operation: 'RegisterSource',
+     expectedVersions: { [w]: tx.getVersion(w) }, payload: { title, kind: 'DOCUMENT', issuer: 'Synthetic faculty' }
+    });
+    tx.writeReceipt(key + '-src', { operation: 'RegisterSource', digest: sha(key), result: { sourceId } });
+    return sourceId;
+   });
+   step(tx => {
+    tx.academic.apply({
+     workspaceId: w, commandId: key + '-assoc', operation: 'AssociateSource',
+     expectedVersions: { ...modScopeFrom(tx), [source]: tx.getVersion(source) },
+     payload: { sourceId: source, moduleId: mod }
+    });
+    tx.writeReceipt(key + '-assoc', { operation: 'AssociateSource', digest: sha(key + '-assoc'), result: { ok: true } });
+   });
+   return importRevision(key, source, text, mediaType).revisionId;
+  }
+  function importRevision(key, sourceId, content, mediaType = 'text/markdown') {
+   reg.register(key, Buffer.isBuffer(content) ? content : Buffer.from(content, 'utf8'), mediaType);
+   return imp.importDocument({
+    commandId: key + '-imp', sourceId, moduleId: mod, fileSelectionHandle: key,
+    expectedContentDigest: null, effectiveDate: null,
+    expectedVersions: step(tx => Object.fromEntries(tx.academic.revisionAffected(sourceId, mod).map(k => [k, tx.getVersion(k)])))
+   });
+  }
+  return await fn({ store, dbFile, custodyRoot, w, mod, revId: rev.revisionId, cur, modScope, itemVersions, step, importSource, importRevision });
  } finally {
   try {
    store.close();
@@ -341,4 +370,165 @@ test('P8 held-out benchmark (baseline vs isolated local neural worker): measurab
  assert.equal(rep.localAiWorker.anchorHits, rep.localAiWorker.totalCandidates);
  assert.ok(rep.localAiWorker.recall > rep.ruleBaseline.recall, `expected AI recall (${rep.localAiWorker.recall}) > baseline (${rep.ruleBaseline.recall})`);
  assert.ok(rep.localAiWorker.f1 >= 0.9, `expected AI F1 >= 0.90, got ${rep.localAiWorker.f1}`);
+});
+
+
+test('BF-01 checks the entire selection and preserves provenance from separate documents with the real worker', async () => {
+ await withAiWorkspace(async ({ store, dbFile, custodyRoot, w, mod, revId, modScope, step, importSource }) => {
+  const textbook = importSource('bf-book', 'Algorithms Textbook', [
+   '--- PAGE 0 (Printed: 12) ---',
+   'Chapter 4: Graph Algorithms',
+   'Learning objective: Implement Dijkstra shortest path algorithms.'
+  ].join('\n'));
+  const org = openOptionalIntelligenceService(store, custodyRoot, w);
+  const consent = org.grantConsent({ commandId: 'bf-consent', moduleId: mod, expectedVersions: modScope() });
+  const request = {
+   commandId: 'bf-batch', moduleId: mod, sourceRevisionIds: [revId, textbook],
+   operation: 'MAP_CURRICULUM', consentReceiptId: consent.consentId, expectedVersions: modScope()
+  };
+  await assert.rejects(org.requestOrganizationProposal({
+   ...request, sourceRevisionIds: [revId, 'unknown-revision']
+  }), /PERMISSION_DENIED/);
+  await assert.rejects(org.requestOrganizationProposal({
+   ...request, sourceRevisionIds: [revId, revId]
+  }), /INVALID_INPUT/);
+  await assert.rejects(org.requestOrganizationProposal({
+   ...request, consentReceiptId: 'unknown-consent'
+  }), /CONSENT_REQUIRED/);
+  await assert.rejects(org.requestOrganizationProposal({
+   ...request, expectedVersions: { ...request.expectedVersions, [w]: request.expectedVersions[w]-1 }
+  }), /STALE_VERSION/);
+  assert.deepEqual(step(tx => tx.academic.listExtractionJobs(mod)), []);
+
+  const result = await org.requestOrganizationProposal(request);
+  assert.equal(result.state, 'SUCCEEDED');
+  assert.equal(result.confirmedMutationsApplied, 0);
+  assert.deepEqual(result.sources.map(source => [source.revisionId, source.role, source.roleBasis]), [
+   [revId, 'UNKNOWN', 'UNKNOWN'], [textbook, 'TEXTBOOK', 'SOURCE_TITLE']
+  ]);
+  assert.ok(result.sources.every(source => source.state === 'SUCCEEDED' && source.candidateCount > 0));
+  const jobs = step(tx => tx.academic.listExtractionJobs(mod));
+  assert.equal(jobs.length, 2);
+  assert.ok(jobs.every(job => JSON.parse(job.limits_json).reaped === true));
+  const candidates = step(tx => tx.academic.candidatesWithAnchors(mod));
+  for (const [revisionId, printedLabel] of [[revId, '8'], [textbook, '12']]) {
+   assert.ok(candidates.some(candidate => candidate.revision_id === revisionId &&
+    candidate.evidence_state === 'VALID' && candidate.review_state === 'PENDING' &&
+    candidate.page_index === 0 && candidate.printed_label === printedLabel));
+  }
+  assert.deepEqual(await org.requestOrganizationProposal(request), result);
+  assert.equal(org.organizationBatchResult('other-module', result.batchId), null);
+  await assert.rejects(org.requestOrganizationProposal({
+   ...request, sourceRevisionIds: [textbook, revId]
+  }), /IDEMPOTENCY_MISMATCH/);
+  assert.equal(step(tx => tx.academic.listExtractionJobs(mod)).length, 2);
+  store.close();
+  const reopened = openAiWorkspaceStore(dbFile);
+  try {
+   assert.deepEqual(openOptionalIntelligenceService(reopened, custodyRoot, w).organizationBatchResult(mod, result.batchId), result);
+  } finally {
+   reopened.close();
+  }
+ });
+});
+
+test('BF-01 reports a failed revision while continuing to the next selected source', async () => {
+ await withAiWorkspace(async ({ store, custodyRoot, w, mod, revId, modScope, step, importSource }) => {
+  const oversized = importSource('bf-large', 'Large Synthetic Reader',
+   'Illustrative sample data. '.repeat(Math.ceil(RESOURCE_BUDGET.maxInputBytes / 25)));
+  const org = openOptionalIntelligenceService(store, custodyRoot, w);
+  const consent = org.grantConsent({ commandId: 'bf-consent', moduleId: mod, expectedVersions: modScope() });
+  const result = await org.requestOrganizationProposal({
+   commandId: 'bf-partial', moduleId: mod, sourceRevisionIds: [oversized, revId],
+   operation: 'MAP_CURRICULUM', consentReceiptId: consent.consentId, expectedVersions: modScope()
+  });
+  assert.equal(result.state, 'PARTIAL');
+  assert.deepEqual(result.sources.map(({ revisionId, state, failureCode }) => [revisionId, state, failureCode]), [
+   [oversized, 'FAILED', 'RESOURCE_LIMIT'], [revId, 'SUCCEEDED', null]
+  ]);
+  assert.equal(step(tx => tx.academic.listExtractionJobs(mod)).length, 1);
+ });
+});
+
+test('BF-01 cancellation settles the active worker and fences queued revisions', async () => {
+ await withAiWorkspace(async ({ store, custodyRoot, w, mod, revId, modScope, step, importSource }) => {
+  const textbook = importSource('bf-book', 'Companion Textbook', 'Chapter 4: Clocks\nObjective: Describe clock drift.');
+  const entered = Promise.withResolvers();
+  const release = Promise.withResolvers();
+  const org = openOptionalIntelligenceService(store, custodyRoot, w, {
+   async testFaultProbe({ jobId }) {
+    entered.resolve(jobId);
+    await release.promise;
+    return { ok: true, candidates: [] };
+   }
+  });
+  const consent = org.grantConsent({ commandId: 'bf-consent', moduleId: mod, expectedVersions: modScope() });
+  const run = org.startOrganizationBatch({
+   commandId: 'bf-cancelled', moduleId: mod, sourceRevisionIds: [revId, textbook],
+   roles: { [textbook]: 'STUDY_GUIDE' },
+   operation: 'MAP_CURRICULUM', consentReceiptId: consent.consentId, expectedVersions: modScope()
+  });
+  await entered.promise;
+  const running = org.organizationBatchResult(mod, run.batchId);
+  assert.equal(running.state, 'RUNNING');
+  assert.deepEqual(running.sources.map(source => source.state), ['RUNNING', 'QUEUED']);
+  assert.equal(running.sources[1].role, 'STUDY_GUIDE');
+  assert.equal(running.sources[1].suggestedRole, 'TEXTBOOK');
+  assert.equal(running.sources[1].roleBasis, 'USER');
+  assert.throws(() => org.cancelOrganizationBatch('other-module', run.batchId), /CONFLICT/);
+  org.cancelOrganizationBatch(mod, run.batchId);
+  assert.equal(org.organizationBatchResult(mod, run.batchId).state, 'CANCELLING');
+  release.resolve();
+  const result = await run.completion;
+  assert.equal(result.state, 'CANCELLED');
+  assert.deepEqual(result.sources.map(source => source.state), ['CANCELLED', 'NOT_RUN']);
+  assert.equal(step(tx => tx.academic.listExtractionJobs(mod)).length, 1);
+ });
+});
+
+
+test('BF-01 a single unknown document needs no prescribed companion and rejects roles outside the selection', async () => {
+ await withAiWorkspace(async ({ store, custodyRoot, w, mod, revId, modScope, importSource }) => {
+  const reader = importSource('bf-reader', 'Methods Reader', 'Chapter 5: Clock synchronization\nObjective: Describe clock drift.');
+  const org = openOptionalIntelligenceService(store, custodyRoot, w);
+  const consent = org.grantConsent({ commandId: 'bf-consent', moduleId: mod, expectedVersions: modScope() });
+  const request = {
+   commandId: 'bf-single-batch', moduleId: mod, sourceRevisionIds: [reader],
+   operation: 'MAP_CURRICULUM', consentReceiptId: consent.consentId, expectedVersions: modScope()
+  };
+  assert.throws(() => org.startOrganizationBatch({ ...request, roles: { [revId]: 'TEXTBOOK' } }), /INVALID_INPUT/);
+  const result = await org.startOrganizationBatch(request).completion;
+  assert.equal(result.sources.length, 1);
+  assert.equal(result.sources[0].revisionId, reader);
+  assert.equal(result.sources[0].role, 'UNKNOWN');
+  assert.equal(result.sources[0].roleBasis, 'UNKNOWN');
+  assert.ok(['SUCCEEDED', 'PARTIAL'].includes(result.sources[0].state));
+ });
+});
+
+
+test('BF-01 accounts for multiple textbooks, a later revision and an image-only PDF in one batch', async () => {
+ await withAiWorkspace(async ({ store, custodyRoot, w, mod, modScope, step, importSource, importRevision }) => {
+  const first = importSource('bf-edition-1', 'Algorithms Textbook', 'Chapter 3: Trees and Traversal');
+  const { rev: firstEdition } = step(tx => tx.academic.extractionTarget(mod, first));
+  const later = importRevision('bf-edition-2', firstEdition.source_id, '# Graph Algorithms').revisionId;
+  const second = importSource('bf-book-2', 'Systems Textbook', '# Replicated State Machines');
+  const scanned = importSource('bf-scan', 'Supplementary Scan', rasterOnly(), 'application/pdf');
+  const org = openOptionalIntelligenceService(store, custodyRoot, w);
+  const consent = org.grantConsent({ commandId: 'bf-consent', moduleId: mod, expectedVersions: modScope() });
+  const result = await org.startOrganizationBatch({
+   commandId: 'bf-textbook-versions', moduleId: mod, sourceRevisionIds: [later, scanned, second],
+   operation: 'MAP_CURRICULUM', consentReceiptId: consent.consentId, expectedVersions: modScope()
+  }).completion;
+  assert.equal(result.state, 'PARTIAL');
+  assert.deepEqual(result.sources.map(source => [source.revisionId, source.role, source.state]), [
+   [later, 'TEXTBOOK', 'PARTIAL'], [scanned, 'SUPPLEMENTARY', 'FAILED'], [second, 'TEXTBOOK', 'SUCCEEDED']
+  ]);
+  assert.equal(result.sources[0].candidateCount, 0);
+  assert.equal(result.sources[1].failureCode, 'PDF_NO_EXTRACTABLE_TEXT');
+  assert.equal(result.sources[1].candidateCount, 0);
+  assert.ok(result.sources[2].candidateCount > 0);
+  assert.equal(step(tx => tx.academic.extractionTarget(mod, later).rev.previous_id), first);
+  assert.equal(step(tx => tx.academic.listExtractionJobs(mod)).some(job => job.revision_id === first), false);
+ });
 });

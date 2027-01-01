@@ -2,7 +2,7 @@
 
 **Status:** ADOPTED PRODUCTION BASELINE (**ADR-087**, adopted 2026-12-17 on owner visual approval of `experiment/antigravity-product-v2`).
 
-[Proposed post-acceptance refinement](PRODUCT_REFINEMENT_CURRENT.md) records backend-first functional work and subsequent source-review findings and frontend refinements. The adopted visual baseline below remains unchanged; future implementation and verification are separate.
+The [backend-first refinement roadmap](PRODUCT_REFINEMENT_CURRENT.md) records current functional work and later frontend refinement. The adopted visual baseline below guides that frontend work.
 
 ## 1. Adopted Brand Identity & Visual Standards (v2 Production Flagship)
 

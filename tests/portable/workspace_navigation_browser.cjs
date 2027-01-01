@@ -7,7 +7,7 @@ const { openBrowser } = require('./installed_document_browser.cjs');
 const { isOrdinaryWindowsUser, openOrdinaryWindowsCustody } = require('../../src/portable/core/windows_ordinary_custody.cjs');
 const { platformCall } = require('../../src/portable/core/v16_platform_custody.cjs');
 const { openAiWorkspaceStore } = require('../../src/portable/core/sqlite_store.cjs');
-const { createSelectionRegistry } = require('../../src/portable/core/document_import.cjs');
+const { createSelectionRegistry, openDocumentImporter } = require('../../src/portable/core/document_import.cjs');
 const { openOrganizationWorkspace } = require('../../src/portable/workspace/server.cjs');
 
 function workspaceState(markup) {
@@ -341,6 +341,106 @@ async function verifyAcademicSetup({ url, send, key, evaluate, waitFor, check })
  });
 }
 
+function seedDocumentBatch(store, workspaceId, custodyRoot) {
+ const transact = callback => store.transaction(workspaceId, callback);
+ function create(commandId, operation, payload, affected = []) {
+  return transact(tx => {
+   const expectedVersions = Object.fromEntries([workspaceId, ...affected].map(id => [id, tx.getVersion(id)]));
+   const recordId = tx.academic.apply({ workspaceId, commandId, operation, payload, expectedVersions });
+   tx.writeReceipt(commandId, { operation, digest: '0'.repeat(64), result: { recordId } });
+   return recordId;
+  });
+ }
+ const programmeId = create('batch-programme', 'CreateProgramme', { label: 'Synthetic Science', institution: null, qualification: null });
+ const periodId = create('batch-period', 'CreatePeriod', {
+  programmeId, label: '2099 Term 1', startDate: '2099-01-10', endDate: '2099-06-30', zone: 'UTC'
+ }, [programmeId]);
+ const moduleId = create('batch-module', 'RegisterModule', {
+  programmeId, label: 'Synthetic Methods', code: 'SM01', creditsMilli: null, startDate: null, endDate: null,
+  scopeKnown: false, homePeriodId: periodId, additionalPeriodIds: []
+ }, [programmeId, periodId]);
+ const registry = createSelectionRegistry();
+ const importer = openDocumentImporter(store, custodyRoot, workspaceId, registry);
+ const fixtures = [
+  ['outline', 'Synthetic Tutorial Letter 101', '--- PAGE 0 (Printed: 3) ---\nTopic: Study planning\nObjective: Identify course deadlines.'],
+  ['reader', 'Synthetic Methods Reader', '--- PAGE 0 (Printed: 12) ---\nChapter 4: Graph Algorithms\nObjective: Implement Dijkstra shortest path algorithms.']
+ ];
+ for (const [key, title, text] of fixtures) {
+  const sourceId = create(key + '-source', 'RegisterSource', { title, kind: 'DOCUMENT', issuer: null });
+  create(key + '-association', 'AssociateSource', { sourceId, moduleId }, [sourceId, moduleId, programmeId, periodId]);
+  registry.register(key, Buffer.from(text), 'text/markdown');
+  importer.importDocument({
+   commandId: key + '-import', sourceId, moduleId, fileSelectionHandle: key, expectedContentDigest: null,
+   effectiveDate: null,
+   expectedVersions: transact(tx => Object.fromEntries(
+    tx.academic.revisionAffected(sourceId, moduleId).map(id => [id, tx.getVersion(id)])
+   ))
+  });
+ }
+ return moduleId;
+}
+
+async function verifyDocumentBatch({ url, moduleId, send, key, evaluate, waitFor, check }) {
+ const route = '/?area=organisation&module=' + encodeURIComponent(moduleId);
+ async function snapshot(location = route) {
+  const response = await fetch(url + location);
+  assert.equal(response.status, 200);
+  const markup = await response.text();
+  return { markup, module: workspaceState(markup).data.scopedModule };
+ }
+ await check('Signed course-document selection renders and analyzes both sources in ordinary-user Chrome', async () => {
+  const initial = await snapshot();
+  assert.equal(initial.module.tickets.startOrganizationBatch, null);
+  await submitSigned(url, initial.module.tickets.grantAiConsent, { confirmed: 'yes' });
+  const admitted = await snapshot();
+  assert.match(admitted.markup, /Document revisions to analyze/);
+  const reader = admitted.module.documents.revisions.find(revision => revision.sourceTitle === 'Synthetic Methods Reader');
+  const selection = '#org-batch-selection input[type=checkbox]';
+  await send('Page.navigate', { url: url + route });
+  await waitFor('document.querySelectorAll(' + JSON.stringify(selection) + ').length === 2 && !!document.querySelector(".chrome-actions")');
+  await evaluate('document.querySelector(' + JSON.stringify(selection) + ').focus()');
+  await key(' ', 32);
+  const role = '[name="role.' + reader.id + '"]';
+  await evaluate('document.querySelector(' + JSON.stringify(role) + ').focus()');
+  await key('End', 35);
+  await key('ArrowUp', 38);
+  await key('ArrowUp', 38);
+  await key('ArrowUp', 38);
+  await key('Enter', 13);
+  assert.equal(await evaluate('document.querySelector(' + JSON.stringify(role) + ').value'), 'TEXTBOOK');
+  await evaluate('document.querySelectorAll(' + JSON.stringify(selection) + ')[1].focus()');
+  await key(' ', 32);
+  assert.equal(await evaluate('document.querySelectorAll(' + JSON.stringify(selection + ':checked') + ').length'), 2);
+  await evaluate("document.querySelector('#org-batch-selection').closest('form').querySelector('button').focus()");
+  await key('Enter', 13);
+  await waitFor('location.search.includes("organizationBatch") && !!document.querySelector("[aria-label=\\"Document analysis results\\"]")',
+   'Document analysis route and result', 130);
+  await waitFor('document.querySelector("[aria-label=\\"Document analysis results\\"]").innerText.includes("2/2 revisions accounted for")',
+   'Both revisions settle in the rendered results', 130);
+  const location = await evaluate('location.pathname + location.search');
+  const result = await snapshot(location);
+  const batch = result.module.organization.batch;
+  assert.equal(batch.state, 'SUCCEEDED', JSON.stringify(batch.sources.map(source => ({
+   state: source.state, failureCode: source.failureCode, candidateCount: source.candidateCount
+  }))));
+  assert.deepEqual(batch.sources.map(source => [source.role, source.roleBasis]).sort(), [
+   ['COURSE_OUTLINE', 'SOURCE_TITLE'], ['TEXTBOOK', 'USER']
+  ]);
+  for (const source of batch.sources) {
+   assert.ok(source.candidateCount > 0);
+   assert.ok(result.module.organization.orgCandidates.some(candidate => candidate.revision_id === source.revisionId &&
+    candidate.review_state === 'PENDING' && candidate.anchor_id));
+  }
+  assert.equal(result.module.curriculum.outline.distinctObjectiveCount, 0);
+  assert.match(result.markup, /Refresh progress and suggestions/);
+  const batchQuery = new URLSearchParams(location.split('?')[1]);
+  const monitor = url + '/organization-batch?' + batchQuery;
+  assert.equal((await fetch(monitor, { headers: { Origin: 'http://127.0.0.1:1' } })).status, 403);
+  assert.deepEqual(await (await fetch(monitor)).json(), batch);
+  return { selected: 2, accountedFor: 2, withProvenance: 2, confirmedCurriculumItemsAdded: 0 };
+ });
+}
+
 async function verify(chrome, directory, mode) {
  assert.equal(isOrdinaryWindowsUser(), true, 'Expected an ordinary Windows browser token');
  fs.mkdirSync(directory);
@@ -350,12 +450,15 @@ async function verify(chrome, directory, mode) {
  const workspaceId = 'WA11Y';
  let app;
  let browser;
+ let moduleId;
  try {
   custody.run(() => {
    platformCall('mkdir', [custodyRoot]);
    const store = openAiWorkspaceStore(dbFile);
-   try { store.initialize(workspaceId, 'Synthetic browser workspace', mode === 'planner-boundaries' ? 'America/New_York' : 'UTC'); }
-   finally { store.close(); }
+   try {
+    store.initialize(workspaceId, 'Synthetic browser workspace', mode === 'planner-boundaries' ? 'America/New_York' : 'UTC');
+    if (mode === 'document-batch') moduleId = seedDocumentBatch(store, workspaceId, custodyRoot);
+   } finally { store.close(); }
   });
   app = openOrganizationWorkspace({ dbFile, custodyRoot, workspaceId,
    selectionRegistry: createSelectionRegistry(), custodyScope: fn => custody.run(fn) });
@@ -381,8 +484,8 @@ async function verify(chrome, directory, mode) {
    assert.ok(!exceptionDetails, 'Browser inspection failed');
    return result.value;
   }
-  async function waitFor(expression, description = expression) {
-   for (let attempt = 0; attempt < 40; attempt++) {
+  async function waitFor(expression, description = expression, attempts = 40) {
+   for (let attempt = 0; attempt < attempts; attempt++) {
     if (await evaluate(expression)) return;
     await delay(100);
    }
@@ -418,9 +521,9 @@ async function verify(chrome, directory, mode) {
    catch (error) { failures.push(name); console.error(JSON.stringify({ check: name, passed: false, error: error.message })); }
   }
   await width(1280);
-  if (mode === 'calendar' || mode === 'academic-setup') {
-   const journey = mode === 'calendar' ? verifyCalendar : verifyAcademicSetup;
-   await journey({ url, send, key, evaluate, waitFor, click, check });
+  const journey = { calendar: verifyCalendar, 'academic-setup': verifyAcademicSetup, 'document-batch': verifyDocumentBatch }[mode];
+  if (journey) {
+   await journey({ url, moduleId, send, key, evaluate, waitFor, click, check });
    console.log(JSON.stringify({ browser: product, ordinaryUser: true, scenario: mode, failures }));
    assert.equal(failures.length, 0, failures.join(', '));
    return;

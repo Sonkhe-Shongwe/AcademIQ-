@@ -1,6 +1,6 @@
 # AcademIQ | Final product refinement
 
-**Status:** Owner-directed backend-first product refinement; prepared for Codex reconciliation and implementation within applicable authority. All new refinement work is open. No release authorization.
+**Status:** Active owner-directed backend-first refinement in portable A6. BF-01 has bounded engineering verification under EV-0522. Independent enhancement acceptance is pending. BF-02 is next.
 **Reviewed source:** [7609cc2](https://github.com/Sonkhe-Shongwe/AcademIQ-/blob/7609cc297238a364e73773b77b33123a031e4a79/README.md), 2026-12-31.
 **Accepted baseline:** [EV-0521](../evidence/2026-12-31-EV-0521-physical-notification-and-local-acceptance.md), 32/32 applicable checks, 32/33 original (FX-27 nonapplicable), 12/12 mandatory criteria, 8/8 gates and 11/11 packages. Bounded local Windows use accepted. Final packaging, portfolio preparation, signing and public distribution remain suspended. The owner wants to inspect the working frontend before finalization.
 
@@ -55,6 +55,20 @@ Use a separate BF-01..BF-11 refinement matrix within this record, not a changed 
 
 Record pass/fail/blocked with exact scope and reproducible evidence in the existing test/evidence mechanisms. Reuse unaffected accepted evidence at matching source/build scope; run targeted regressions first and broader integrated verification when affected. Verify the actual rendered end-to-end application, not just HTTP or static source. Use automation first for all tests. Ask the owner only for genuinely indispensable observations or decisions, batch them; no routine manual/admin drills. Owner-local engineering elevation remains governed by AGENTS, ordinary app use is non-admin. Keep independent review distinct from implementation; no invented completion percent or test results.
 
+
+## BF-01 checkpoint (EV-0522)
+
+One signed action accepts 1 to 20 module-scoped revisions. It validates the selection and consent before starting, runs one isolated local worker at a time, and records progress and candidate counts for every selected revision. Source titles supply role cues. Ambiguous or unmarked titles stay unknown, and the student can override each role for the batch. Cancellation settles the active source and fences queued work. Completed results and provenance survive database reopen.
+
+| BF-01 engineering criterion | Observed |
+| --- | --- |
+| Multi-source completeness and provenance | Ordinary-user Chrome selected two scoped documents, resolved 2/2 with reviewable provenance and added zero confirmed curriculum items. The existing AI consent workflow remained in use. Linux separately verified exact physical and printed page anchors for both sources. |
+| Variable source sets and failures | One document succeeded or returned an explicit partial result without a prescribed companion. A later textbook revision, a second textbook and an image-only PDF were all accounted for in one selection. The scan produced zero suggestions and an explicit no-text result. An oversized revision did not prevent the next eligible source from running. |
+| Scope, cancellation and durability | Duplicate, unscoped, stale and unconsented selections were refused before launching a worker. An in-flight cancellation settled one worker and marked queued work as not run. Replay did not duplicate jobs, settled results survived database reopen, and the browser check verified rejection of a foreign-origin status request. |
+
+**Verification.** Twelve distinct automated backend checks passed on Ubuntu 24.04, Node 22.16.0, under the Administrator PowerShell controller. Eight checks were run on the final P8 worker suite, including five BF-01 cases. Four matching PDF and rule fallback checks were retained from this batch. An ordinary-user Windows Chrome 159.0.8154.113 journey passed through the current bundle and Node 24.22.0. TypeScript and Vite passed. The bundle SHA-256 is `ad405942a324575b0bd905dd3cf53d51be5593d079651d0f4e141fd808f121fd`. The containing commit pins the implementation and both test harnesses. The initial browser fixture encoded literal newline escapes and returned partial output. Its corrected fixture passed. The later-revision test exposed an existing plain-heading abstention and now checks that the orchestrator reports it truthfully. Raw receipts remain in the private primary clone. [Backend checks](../../tests/portable/p8_local_ai_worker_fx26.test.cjs) | [Browser journey](../../tests/portable/workspace_navigation_browser.cjs)
+
+**Scope.** The local neural route retains its 256 KiB per-revision input limit. Full-length textbook throughput and content-based role classification remain unmeasured. BF-02 starts with structured chapter and objective extraction and the observed plain-heading gap. Semantic alignment and confirmed curriculum construction are later objectives. Independent adjudication and the original EV-0521 acceptance remain separate.
 
 ## Prior whole-product review scope and findings
 

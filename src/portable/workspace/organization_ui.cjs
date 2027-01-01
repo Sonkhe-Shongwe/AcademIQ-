@@ -7,7 +7,9 @@ const ORG_ACTIONS = Object.freeze([
  'RevokeAiConsent',
  'RunRuleOrganization',
  'RequestOrganizationProposal',
- 'CancelProposal'
+ 'CancelProposal',
+ 'StartOrganizationBatch',
+ 'CancelOrganizationBatch'
 ]);
 
 const RULE_OPS = Object.freeze([
@@ -47,7 +49,7 @@ function renderOrganization(a, q, ui, m, active) {
  const revisions = [];
  for (const s of sources) {
   for (const r of a.revisionsForSource(s.id, m.id, '', 50)) {
-   revisions.push({ id: r.id, label: s.title + ' · Rev ' + r.id + ' (' + (r.effective_date ?? 'Unknown date') + ')' });
+   revisions.push({ id: r.id, recordedAt: r.recorded_at_ms, label: s.title + ' · Rev ' + r.id + ' (' + (r.effective_date ?? 'Unknown date') + ')' });
   }
  }
  const revOpts = [{ id: '', label: 'None (checklist / unconsented probe)' }, ...revisions];
@@ -86,6 +88,42 @@ function renderOrganization(a, q, ui, m, active) {
       '</select>',
      'Run local AI organization'
     )
+  : '';
+
+ const roleOptions = [
+  { id: 'AUTO', label: 'Detect automatically' }, { id: 'COURSE_OUTLINE', label: 'Course outline or Tutorial Letter 101' },
+  { id: 'TEXTBOOK', label: 'Textbook' }, { id: 'STUDY_GUIDE', label: 'Study guide' },
+  { id: 'SUPPLEMENTARY', label: 'Supplementary material' }, { id: 'UNKNOWN', label: 'Unknown' }
+ ];
+ const batchOptions = revisions.toSorted((a, b) => b.recordedAt - a.recordedAt).slice(0, 100);
+ const batchForm = active && activeConsent && batchOptions.length
+  ? form(
+     'StartOrganizationBatch',
+     { moduleId: m.id, consentId: activeConsent.id },
+     '<fieldset><legend>Document revisions to analyze (up to 20)</legend>' +
+      '<p>Choose any available course documents. Correct a role before starting, or leave automatic detection enabled.</p>' +
+      (revisions.length > batchOptions.length ? '<p>The 100 most recent revisions are shown for batch analysis.</p>' : '') +
+      batchOptions.map(r => '<div><label><input type="checkbox" name="sourceRevisionId" value="' + esc(r.id) +
+       '"> ' + esc(r.label) + '</label><label>Role for ' + esc(r.label) +
+       '<select name="role.' + esc(r.id) + '">' + options(roleOptions, 'AUTO') + '</select></label></div>').join('') +
+      '</fieldset>',
+     'Analyze selected documents'
+    )
+  : '';
+ const batch = ui.organization.batch;
+ const revisionLabels = new Map(revisions.map(r => [r.id, r.label]));
+ const finished = batch?.sources.filter(source => !['RUNNING', 'QUEUED'].includes(source.state)).length;
+ const batchSummary = batch?.moduleId === m.id
+  ? '<section aria-label="Document analysis results"><h3>Document analysis results</h3>' +
+    '<p role="status">' + esc(batch.state) + ' ? ' + finished + '/' + batch.sources.length + ' revisions accounted for</p>' +
+    '<p><a href="' + esc('/?area=organisation&module=' + encodeURIComponent(m.id) + '&organizationBatch=' + encodeURIComponent(batch.batchId)) +
+    '">Refresh progress and suggestions</a></p>' +
+    (batch.state === 'RUNNING' ? form('CancelOrganizationBatch', { moduleId: m.id, batchId: batch.batchId }, '', 'Cancel document analysis') : '') +
+    ul(batch.sources.map(source => esc(revisionLabels.get(source.revisionId) ?? source.revisionId) +
+     ' ? ' + esc(roleOptions.find(option => option.id === source.role)?.label ?? 'Unknown') +
+     (source.roleBasis === 'SOURCE_TITLE' ? ' (suggested from title)' : source.roleBasis === 'USER' ? ' (chosen)' : '') +
+     ' ? ' + esc(source.state.replaceAll('_', ' ')) + ' ? ' + source.candidateCount + ' reviewable suggestions' +
+     (source.failureCode ? ' ? ' + esc(source.failureCode.replaceAll('_', ' ')) : ''))) + '</section>'
   : '';
 
  const ruleForm = active
@@ -171,6 +209,8 @@ function renderOrganization(a, q, ui, m, active) {
   statusBanner +
    consentForm +
    controls +
+   batchForm +
+   batchSummary +
    activity +
    '<h3>Organization and fallback candidates (review required)</h3>' +
    candList

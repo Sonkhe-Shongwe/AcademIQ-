@@ -18,6 +18,20 @@ const sha256 = v => createHash('sha256').update(v).digest('hex');
 const ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/;
 const MAX_VERSION = 2147483647;
 const RULE_ADAPTER_VERSION = 'offline-rule-org-v1';
+const DOCUMENT_ROLES = Object.freeze([
+ 'COURSE_OUTLINE', 'TEXTBOOK', 'STUDY_GUIDE', 'SUPPLEMENTARY', 'UNKNOWN'
+]);
+
+function inferDocumentRole(title) {
+ const signals = [
+  ['COURSE_OUTLINE', /\b(?:tutorial\s+letter\s*101|syllabus|(?:course|module)\s+outline)\b/i],
+  ['TEXTBOOK', /\b(?:textbook|coursebook)\b/i],
+  ['STUDY_GUIDE', /\bstudy\s+guide\b/i],
+  ['SUPPLEMENTARY', /\b(?:supplement(?:ary)?|errat(?:a|um))\b/i]
+ ];
+ const matches = signals.filter(([, cue]) => cue.test(title));
+ return matches.length === 1 ? matches[0][0] : 'UNKNOWN';
+}
 
 const ORGANIZATION_OPERATIONS = Object.freeze([
  'EXTRACT_FACTS',
@@ -157,6 +171,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
  const custodyScope = options.custodyScope ?? (fn => fn());
  const runTx = fn => custodyScope(() => store.transaction(workspaceId, fn));
  const activeProposals = new Map();
+ let activeBatch = null;
  const runner = createAiWorkerRunner({
   workerCommand: options.workerCommand,
   workerScript: options.workerScript,
@@ -253,8 +268,20 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   });
  }
 
- /** Run opt-in isolated CPU-only local AI worker (or fault-isolated probe) returning candidate-only output. */
- async function requestOrganizationProposal(input) {
+ function checkProposalConsent(tx, input) {
+  if (!tx.academic.readAiConsent) fail('CONSENT_REQUIRED');
+  const consent = tx.academic.readAiConsent(input.consentReceiptId);
+  if (!consent) fail('CONSENT_REQUIRED');
+  if (consent.module_id !== input.moduleId || consent.provider_id !== provider.id || consent.model_digest !== provider.modelDigest) {
+   fail('PERMISSION_DENIED');
+  }
+  if (consent.state !== 'GRANTED') fail('CONSENT_REVOKED');
+  const scope = JSON.parse(consent.scope_json);
+  if (!Array.isArray(scope.operations) || !scope.operations.includes(input.operation)) fail('PERMISSION_DENIED');
+  return consent;
+ }
+
+ function validateProposal(input) {
   if (
    !input ||
    typeof input !== 'object' ||
@@ -266,12 +293,173 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
    !Array.isArray(input.sourceRevisionIds) ||
    input.sourceRevisionIds.length < 1 ||
    input.sourceRevisionIds.length > 20 ||
-   input.sourceRevisionIds.some(id => !ID_RE.test(String(id ?? '')))
+   input.sourceRevisionIds.some(id => typeof id !== 'string' || !ID_RE.test(id)) ||
+   new Set(input.sourceRevisionIds).size !== input.sourceRevisionIds.length
   ) {
    fail('INVALID_INPUT');
   }
-  const versions = normalizeVersions(input.expectedVersions);
-  const revId = input.sourceRevisionIds[0];
+  return normalizeVersions(input.expectedVersions);
+ }
+
+ /** Run opt-in isolated CPU-only local AI, with bounded serial admission for a revision selection. */
+ async function requestOrganizationProposal(input) {
+  const versions = validateProposal(input);
+  if (input.sourceRevisionIds.length > 1) return startOrganizationBatch(input).completion;
+  if (activeBatch) fail('RESOURCE_LIMIT');
+  return requestSingleProposal(input, versions, input.sourceRevisionIds[0]);
+ }
+
+ function batchChildId(batchId, revisionId) {
+  return 'batch-source-' + sha256(canonical([batchId, revisionId])).slice(0, 48);
+ }
+
+ function projectBatchSource(source, result) {
+  return {
+   ...source,
+   jobId: result.jobId ?? null,
+   state: result.state,
+   failureCode: result.failureCode ?? null,
+   candidateCount: result.candidateCount ?? result.candidateIds?.length ?? 0
+  };
+ }
+
+ function batchProgress({ batchId, moduleId, sources, state }) {
+  return { batchId, moduleId, state, sources: sources.map(source => ({ ...source })), confirmedMutationsApplied: 0 };
+ }
+
+ function interruptedSources(tx, batchId, expectedSources) {
+  return expectedSources.map(source => {
+   const childId = batchChildId(batchId, source.revisionId);
+   const terminal = tx.readReceipt(childId)?.result;
+   if (terminal) return projectBatchSource(source, terminal);
+   const started = tx.readReceipt(childId + '-begin')?.result;
+   return projectBatchSource(source, { jobId: started?.jobId, state: 'INTERRUPTED', failureCode: 'INTERRUPTED_RESTART' });
+  });
+ }
+
+ const batchStartId = batchId => 'batch-start-' + sha256(batchId);
+
+ function organizationBatchResult(moduleId, batchId) {
+  if (![moduleId, batchId].every(id => typeof id === 'string' && ID_RE.test(id))) return null;
+  if (activeBatch?.batchId === batchId && activeBatch.moduleId === moduleId) return batchProgress(activeBatch);
+  return runTx(tx => {
+   const row = tx.readReceipt(batchId)?.result;
+   if (row?.batchId === batchId && row.moduleId === moduleId) return row;
+   const start = tx.readReceipt(batchStartId(batchId))?.result;
+   if (start?.batchId !== batchId || start.moduleId !== moduleId) return null;
+   return batchProgress({
+    ...start, state: 'INTERRUPTED', sources: interruptedSources(tx, batchId, start.sources)
+   });
+  });
+ }
+
+ function cancelOrganizationBatch(moduleId, batchId) {
+  const batch = activeBatch;
+  if (!batch || batch.batchId !== batchId || batch.moduleId !== moduleId) fail('CONFLICT');
+  batch.state = 'CANCELLING';
+  batch.controller.abort();
+ }
+
+ function startOrganizationBatch(input) {
+  const versions = validateProposal(input);
+  const { commandId, moduleId, operation, consentReceiptId } = input;
+  const sourceRevisionIds = [...input.sourceRevisionIds];
+  const roles = input.roles ?? {};
+  if (typeof roles !== 'object' || Array.isArray(roles) ||
+   Object.entries(roles).some(([key, value]) => !sourceRevisionIds.includes(key) || !DOCUMENT_ROLES.includes(value))) fail('INVALID_INPUT');
+  const expectedVersions = Object.fromEntries(versions);
+  if (!Object.hasOwn(expectedVersions, workspaceId)) fail('STALE_VERSION');
+  const reqDigest = sha256(canonical({
+   op: 'RequestOrganizationBatch', workspaceId, commandId, moduleId, operation,
+   consentReceiptId, sourceRevisionIds, expectedVersions, roles
+  }));
+  const startId = batchStartId(commandId);
+  const admitted = runTx(tx => {
+   const prior = tx.readReceipt(commandId);
+   if (prior) {
+    if (prior.digest !== reqDigest) fail('IDEMPOTENCY_MISMATCH');
+    return { settled: prior.result };
+   }
+   if (activeBatch || activeProposals.size) fail('RESOURCE_LIMIT');
+   const start = tx.readReceipt(startId);
+   if (start) {
+    if (start.digest !== reqDigest) fail('IDEMPOTENCY_MISMATCH');
+    return { settled: batchProgress({
+     ...start.result, state: 'INTERRUPTED', sources: interruptedSources(tx, commandId, start.result.sources)
+    }) };
+   }
+   checkProposalConsent(tx, input);
+   if (versions.some(([key, version]) => tx.getVersion(key) !== version)) fail('STALE_VERSION');
+   const sources = sourceRevisionIds.map(revisionId => {
+    const { rev } = tx.academic.extractionTarget(moduleId, revisionId);
+    const title = tx.academic.source(rev.source_id).title;
+    const suggestedRole = inferDocumentRole(title);
+    const overridden = Object.hasOwn(roles, revisionId);
+    return {
+     revisionId, sourceId: rev.source_id, suggestedRole,
+     role: overridden ? roles[revisionId] : suggestedRole,
+     roleBasis: overridden ? 'USER' : suggestedRole === 'UNKNOWN' ? 'UNKNOWN' : 'SOURCE_TITLE'
+    };
+   });
+   tx.writeReceipt(startId, {
+    operation: 'PrepareOrganizationBatch', digest: reqDigest, result: { batchId: commandId, moduleId, sources }
+   });
+   return { sources };
+  });
+  if (admitted.settled) return { batchId: commandId, completion: Promise.resolve(admitted.settled) };
+
+  const batch = {
+   batchId: commandId, moduleId, state: 'RUNNING', controller: new AbortController(),
+   sources: admitted.sources.map(source => projectBatchSource(source, { state: 'QUEUED' }))
+  };
+  activeBatch = batch;
+  const completion = runOrganizationBatch(batch, admitted.sources, input, expectedVersions, reqDigest).finally(() => {
+   activeBatch = null;
+  });
+  return { batchId: commandId, completion };
+ }
+
+ async function runOrganizationBatch(batch, selection, { commandId, moduleId, operation, consentReceiptId }, expectedVersions, reqDigest) {
+  let stopped = null;
+  let expectedWorkspaceVersion = expectedVersions[workspaceId];
+  for (const [index, source] of selection.entries()) {
+   const { revisionId } = source;
+   if (batch.controller.signal.aborted) stopped = 'CANCELLED_BY_USER';
+   let result;
+   if (stopped) {
+    result = { state: 'NOT_RUN', failureCode: stopped };
+   } else {
+    batch.sources[index] = projectBatchSource(source, { state: 'RUNNING' });
+    const currentVersions = { ...expectedVersions, [workspaceId]: expectedWorkspaceVersion };
+    const childInput = {
+     commandId: batchChildId(commandId, revisionId), moduleId, operation, consentReceiptId,
+     sourceRevisionIds: [revisionId], expectedVersions: currentVersions
+    };
+    try {
+     result = await requestSingleProposal(childInput, normalizeVersions(currentVersions), revisionId, batch.controller.signal);
+     // An admitted child writes one start and one terminal domain event.
+     expectedWorkspaceVersion += 2;
+     if (result.state === 'CANCELLED' || result.failureCode === 'CONSENT_REVOKED') stopped = result.failureCode;
+    } catch (error) {
+     const code = ['ENOENT', 'FILE_CHANGED', 'UNSAFE_CUSTODY_FILE'].includes(error.code) ? 'SOURCE_UNAVAILABLE' : error.code;
+     if (!['STALE_VERSION', 'CONSENT_REVOKED', 'RESOURCE_LIMIT', 'BUDGET_DENIED', 'FILE_INTEGRITY', 'SOURCE_UNAVAILABLE', 'CONFLICT'].includes(code)) throw error;
+     result = { state: 'FAILED', failureCode: code };
+     if (code === 'STALE_VERSION' || code === 'CONSENT_REVOKED') stopped = code;
+    }
+   }
+   batch.sources[index] = projectBatchSource(source, result);
+  }
+  batch.state = stopped === 'CANCELLED_BY_USER' ? 'CANCELLED'
+   : batch.sources.every(source => source.state === 'SUCCEEDED') ? 'SUCCEEDED'
+   : batch.sources.some(source => source.state === 'SUCCEEDED' || source.state === 'PARTIAL') ? 'PARTIAL' : 'FAILED';
+  const result = batchProgress(batch);
+  return runTx(tx => {
+   tx.writeReceipt(commandId, { operation: 'RequestOrganizationBatch', digest: reqDigest, result });
+   return result;
+  });
+ }
+
+ async function requestSingleProposal(input, versions, revId, batchSignal = null) {
   const reqDigest = sha256(
    canonical({ op: 'RequestOrganizationProposal', workspaceId, ...input, expectedVersions: Object.fromEntries(versions) })
   );
@@ -283,14 +471,7 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
     if (prior.digest !== reqDigest) fail('IDEMPOTENCY_MISMATCH');
     return { replay: prior.result };
    }
-   if (!tx.academic.readAiConsent) fail('CONSENT_REQUIRED');
-   const consent = tx.academic.readAiConsent(input.consentReceiptId);
-   if (!consent) fail('CONSENT_REQUIRED');
-   if (consent.module_id !== input.moduleId) fail('PERMISSION_DENIED');
-   if (consent.provider_id !== provider.id || consent.model_digest !== provider.modelDigest) fail('PERMISSION_DENIED');
-   if (consent.state !== 'GRANTED') fail('CONSENT_REVOKED');
-   const scope = JSON.parse(consent.scope_json);
-   if (!Array.isArray(scope.operations) || !scope.operations.includes(input.operation)) fail('PERMISSION_DENIED');
+   const consent = checkProposalConsent(tx, input);
 
    const target = tx.academic.extractionTarget(input.moduleId, revId);
    if (versions.some(([k, v]) => tx.getVersion(k) !== v)) fail('STALE_VERSION');
@@ -358,7 +539,8 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   const { promise: settled, resolve } = Promise.withResolvers();
   activeProposals.set(began.jobId, { controller, settled });
   try {
-   return await runProposal(input, pre, versions, reqDigest, began, bytes, usePdfReader, controller.signal);
+   const signal = batchSignal ? AbortSignal.any([controller.signal, batchSignal]) : controller.signal;
+   return await runProposal(input, pre, versions, reqDigest, began, bytes, usePdfReader, signal);
   } finally {
    activeProposals.delete(began.jobId);
    resolve();
@@ -704,6 +886,9 @@ function openOptionalIntelligenceService(store, custodyRoot, workspaceId, option
   revokeConsent,
   organizationStatus,
   requestOrganizationProposal,
+  startOrganizationBatch,
+  organizationBatchResult,
+  cancelOrganizationBatch,
   cancelProposal,
   runRuleBasedOrganization
  });
